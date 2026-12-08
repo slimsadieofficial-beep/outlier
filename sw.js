@@ -1,7 +1,7 @@
 // Offline support: keeps a copy of the game on the phone.
 // Online: always tries the newest version first (gives up after 4 seconds).
 // Offline: plays the saved copy. Nothing is ever sent anywhere.
-const CACHE = 'vanity-v1';
+const CACHE = 'outlier-v1';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
