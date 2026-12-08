@@ -53,7 +53,11 @@ h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;margin:0
 #toast.on{transform:translate(-50%,0)}
 #pad{position:absolute;inset:auto 0 0 0;display:flex;justify-content:space-between;padding:0 max(14px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));pointer-events:none;z-index:3}
 #pad div{display:flex;gap:14px;pointer-events:auto}
-#pad button{width:clamp(54px,calc(var(--u)*78px),78px);height:clamp(54px,calc(var(--u)*78px),78px);border-radius:50%;border:1.5px solid rgba(239,233,223,.32);background:rgba(8,8,10,.3);display:grid;place-items:center;touch-action:none;padding:0}
+#pad{--bs:clamp(54px,calc(var(--u)*78px),78px)}#pad.s-s{--bs:clamp(46px,calc(var(--u)*62px),62px)}#pad.s-l{--bs:clamp(64px,calc(var(--u)*96px),96px)}
+#pad.swap{flex-direction:row-reverse}#pad.faint button,#pad.faint #stick{opacity:.45}
+#stick{width:calc(var(--bs)*2.2);height:var(--bs);border-radius:999px;border:1.5px solid rgba(239,233,223,.32);background:rgba(8,8,10,.3);position:relative;touch-action:none}
+#knob{position:absolute;left:50%;top:50%;width:calc(var(--bs)*.72);height:calc(var(--bs)*.72);margin:calc(var(--bs)*-.36) 0 0 calc(var(--bs)*-.36);border-radius:50%;background:rgba(239,233,223,.28);border:1.5px solid rgba(239,233,223,.6);transition:transform .08s}
+#pad button{width:var(--bs);height:var(--bs);border-radius:50%;border:1.5px solid rgba(239,233,223,.32);background:rgba(8,8,10,.3);display:grid;place-items:center;touch-action:none;padding:0}
 #pad button.down{background:rgba(239,233,223,.22)}
 #pad button.hot{border-color:var(--rasp);box-shadow:0 0 14px rgba(214,51,108,.6)}
 #pad svg{width:46%;height:46%;fill:none;stroke:#efe9df;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -62,17 +66,18 @@ h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;margin:0
 <div id="hud" hidden>
   <button class="ib" id="bHint" aria-label="Hint"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V17h5v-1.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></button>
   <button class="ib" id="bFiles" aria-label="Case files"><svg viewBox="0 0 24 24"><path d="M4 5h6l2 2h8v12H4z"/><path d="M8 12h8M8 15h5"/></svg></button>
-  <button class="ib" id="bBright" aria-label="Brighter screen"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <button class="ib" id="bSet" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   <button class="ib" id="bMap" aria-label="Institute map"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></button>
 </div>
 <div id="thought"></div>
 <div id="toast"></div>
 <div id="pad" hidden>
-  <div>
+  <div id="padL">
+    <div id="stick" aria-label="Joystick: slide left or right to move" hidden><div id="knob"></div></div>
     <button data-k="left" aria-label="Move left"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
     <button data-k="right" aria-label="Move right"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
-  <div>
+  <div id="padR">
     <button data-k="act" id="bAct" aria-label="Use or hide"><svg viewBox="0 0 24 24"><path d="M8 13V6.5a1.5 1.5 0 0 1 3 0V12M11 11V5a1.5 1.5 0 0 1 3 0v6M14 11V6.5a1.5 1.5 0 0 1 3 0V14c0 4-2.5 6-5.5 6S7 18.5 5.5 16L4 13.5a1.5 1.5 0 0 1 2.5-1.6L8 14"/></svg></button>
     <button data-k="jump" aria-label="Jump"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg></button>
   </div>
@@ -101,7 +106,7 @@ h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;margin:0
 <div id="hub" class="ov">
   <h1>Out<b>l</b>ier</h1>
   <p class="sub">The Institute is waiting for you to be average.</p>
-  <div class="hubrow"><button class="btn" id="hFiles">Case files</button></div>
+  <div class="hubrow"><button class="btn" id="hFiles">Case files</button><button class="btn" id="hSet">Settings</button></div>
   <section class="wing"><h3>Wing one: Assessment and Research</h3><div class="chs" id="chs"></div></section>
   <p class="later">Six more wings open later: Ethics, Culture, Development, Career, Counseling and Group.</p>
   <p class="later">Play sideways. Move, jump, and tap the hand to use things. Stuck? Tap the light bulb for a hint.<span class="keys"> Keyboard: arrows or A/D, Space to jump, E to use, H for a hint, J for case files.</span></p>
@@ -130,6 +135,14 @@ h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;margin:0
 .nb .opts .btn.no{background:#7a2346;border-color:#ff9fbf}
 .nb .why{margin:10px 0;color:#d9d2c6}
 .nb .prog{color:#a99fb0;font-size:.85em}
+#settings{z-index:10;background:rgba(9,8,11,.96);overflow-y:auto;touch-action:pan-y;padding:max(14px,env(safe-area-inset-top)) 5% 16px}
+#settings h2{font-size:clamp(26px,calc(var(--u)*40px),40px)}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid rgba(239,233,223,.12);max-width:720px;flex-wrap:wrap}
+.srow .lab{display:flex;flex-direction:column}.srow .lab span{font-size:.84em;color:#b9b0bd}
+.seg{display:flex;border:1px solid rgba(239,233,223,.35);border-radius:999px;overflow:hidden}
+.seg button{min-height:40px;padding:6px 14px;border:0;background:transparent}
+.seg button.on{background:var(--ink);color:#141114;font-weight:700}
+#box.big #thought{font-size:clamp(18px,calc(var(--u)*29px),29px)}#box.big .file,#box.big .nb,#box.big #thought.hint{font-size:1.14em}
 #rotate{z-index:20;background:#050607;align-items:center;justify-content:center;text-align:center;gap:12px}
 #rotate svg{width:70px;height:70px;fill:none;stroke:#efe9df;stroke-width:1.5;animation:tilt 2s ease-in-out infinite}
 @keyframes tilt{50%{transform:rotate(-90deg)}}
@@ -139,6 +152,10 @@ h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;margin:0
   <div id="jlist"></div>
 </div>
 <div id="notebook" class="ov" hidden><div class="nb" id="nb"></div></div>
+<div id="settings" class="ov" hidden>
+  <div class="jtop"><h2>Settings</h2><button class="btn" id="sClose">Done</button></div>
+  <div id="slist"></div>
+</div>
 <div id="rotate" class="ov" hidden>
   <svg viewBox="0 0 48 48"><rect x="15" y="6" width="18" height="36" rx="3"/><path d="M22 37h4"/></svg>
   <p>Turn your phone sideways to play.</p>
@@ -194,8 +211,42 @@ let toastTimer=0;
 function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('on'),3200)}
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const ord=n=>n+(n%10===1&&n!==11?'st':n%10===2&&n!==12?'nd':n%10===3&&n!==13?'rd':'th');
-function setBright(){cv.style.filter=save.bright?'brightness(1.45) contrast(1.06)':'none';$('bBright').style.color=save.bright?'#ffd166':''}
-$('bBright').onclick=()=>{save.bright=!save.bright;persist();setBright();toast(save.bright?'Bright mode on (for sunlight)':'Bright mode off')};setBright();
+/* ---------- settings ---------- */
+const DEF={ctrl:'buttons',size:'m',swap:false,faint:false,text:'n',autoHint:true,calm:false,bright:false};
+save.set=Object.assign({},DEF,save.set||{},save.bright?{bright:true}:{});
+const SET=()=>save.set;
+const SROWS=[
+ {k:'ctrl',t:'Movement controls',d:'Arrow buttons, or a joystick you slide left and right.',o:[['buttons','Buttons'],['stick','Joystick']]},
+ {k:'size',t:'Control size',d:'How big the on-screen controls are.',o:[['s','Small'],['m','Medium'],['l','Large']]},
+ {k:'swap',t:'Swap sides',d:'Put movement on the right and jump/use on the left.',o:[[false,'Off'],[true,'On']]},
+ {k:'faint',t:'See-through controls',d:'Makes the controls fainter so more of the scene shows.',o:[[false,'Off'],[true,'On']]},
+ {k:'bright',t:'Bright mode',d:'Lifts the dark scenes for sunlight, like on the boat.',o:[[false,'Off'],[true,'On']]},
+ {k:'text',t:'Text size',d:"June's thoughts, hints, case files and the notebook.",o:[['n','Normal'],['l','Large']]},
+ {k:'autoHint',t:'Automatic hints',d:'If you are stuck for a while, the first hint appears on its own.',o:[[true,'On'],[false,'Off']]},
+ {k:'calm',t:'Calm effects',d:'Turns off red flashes, static bursts and glitching.',o:[[false,'Off'],[true,'On']]}
+];
+function applySettings(){const s=SET(),pad=$('pad');
+  pad.classList.toggle('s-s',s.size==='s');pad.classList.toggle('s-l',s.size==='l');pad.classList.toggle('swap',!!s.swap);pad.classList.toggle('faint',!!s.faint);
+  const st=s.ctrl==='stick';$('stick').hidden=!st;document.querySelectorAll('#padL button').forEach(b=>b.hidden=st);
+  cv.style.filter=s.bright?'brightness(1.45) contrast(1.06)':'none';box.classList.toggle('big',s.text==='l')}
+let resetArm=false;
+function renderSettings(){
+  $('slist').innerHTML=SROWS.map(r=>`<div class="srow"><div class="lab"><b>${r.t}</b><span>${r.d}</span></div><div class="seg">${r.o.map(([v,l])=>`<button data-k="${r.k}" data-v="${v}" class="${String(SET()[r.k])===String(v)?'on':''}">${l}</button>`).join('')}</div></div>`).join('')+
+   `<div class="srow"><div class="lab"><b>Reset progress</b><span>Erases your chapter progress and case files on this phone.</span></div><button class="btn" id="sReset">${resetArm?'Tap again to erase':'Reset'}</button></div>`;
+  $('slist').querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{const k=b.dataset.k,v=b.dataset.v;SET()[k]=v==='true'?true:v==='false'?false:v;persist();applySettings();renderSettings()});
+  $('sReset').onclick=()=>{if(!resetArm){resetArm=true;renderSettings();return}resetArm=false;const keep=save.set;save=fresh();save.set=keep;persist();renderSettings();toast('Progress erased');if(mode==='hub')showHub()};
+}
+let prevPaused=false;
+function openSettings(){renderSettings();$('settings').hidden=false;prevPaused=paused;paused=true}
+$('bSet').onclick=openSettings;$('hSet').onclick=openSettings;
+$('sClose').onclick=()=>{$('settings').hidden=true;resetArm=false;paused=!$('journal').hidden||!$('notebook').hidden};
+/* joystick */
+{const stick=$('stick'),knob=$('knob');let sid=null;
+ const mv=e=>{const r=stick.getBoundingClientRect(),dx=Math.max(-1,Math.min(1,(e.clientX-(r.left+r.width/2))/(r.width/2)));knob.style.transform=`translateX(${dx*r.width*.32}px)`;key.left=dx<-.22?1:0;key.right=dx>.22?1:0};
+ stick.addEventListener('pointerdown',e=>{e.preventDefault();sid=e.pointerId;try{stick.setPointerCapture(sid)}catch(_){ }mv(e)});
+ stick.addEventListener('pointermove',e=>{if(e.pointerId===sid)mv(e)});
+ ['pointerup','pointercancel','lostpointercapture'].forEach(t=>stick.addEventListener(t,e=>{if(e.pointerId===sid){sid=null;key.left=key.right=0;knob.style.transform=''}}));}
+applySettings();
 
 /* ================= case files ================= */
 const FILES=[
@@ -301,7 +352,7 @@ function drawSubject(x,t,phase,s,alpha){ // gray participant, x = center at floo
 function drawOrderly(n,t){
   const x=n.x,d=n.dir;
   if(!n.chase){ctx.save();ctx.globalCompositeOperation='lighter';const hx=x+16*d,hy=FLOOR-62,L=270;const g=ctx.createRadialGradient(hx,hy,4,hx,hy,L);g.addColorStop(0,'rgba(255,252,236,.42)');g.addColorStop(1,'rgba(255,252,236,0)');ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(hx,hy);ctx.lineTo(hx+L*d,hy-70);ctx.lineTo(hx+L*d,FLOOR+6);ctx.closePath();ctx.fill();ctx.restore()}
-  const j=Math.random()<.12?(Math.random()-.5)*9:0,run=n.chase?Math.sin(t*.35)*10:0;
+  const j=!SET().calm&&Math.random()<.12?(Math.random()-.5)*9:0,run=n.chase?Math.sin(t*.35)*10:0;
   const body=(ox,col)=>{ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(x-11+ox,FLOOR-88);ctx.lineTo(x+11+ox,FLOOR-88);ctx.lineTo(x+16+ox,FLOOR-14);ctx.lineTo(x-16+ox,FLOOR-14);ctx.fill();ctx.fillRect(x-9+ox+run*.4,FLOOR-14,6,14);ctx.fillRect(x+3+ox-run*.4,FLOOR-14,6,14)};
   if(j){ctx.globalAlpha=.45;body(j,'#3fd8e8');body(-j,'#e8324a');ctx.globalAlpha=1}
   body(0,'#0c0f10');
@@ -341,9 +392,9 @@ const ROOMS=[
     const bed=x=>{rect(x-66,FLOOR-44,140,16,SIL2);rect(x-70,FLOOR-86,9,86,SIL);rect(x+66,FLOOR-62,7,62,SIL);rect(x-58,FLOOR-28,4,28,SIL);rect(x+56,FLOOR-28,4,28,SIL)};
     bed(130);bed(1120);bed(1370);
     ctx.fillStyle=SIL;ctx.beginPath();ctx.moveTo(150,40);ctx.lineTo(190,40);ctx.lineTo(210,90);ctx.lineTo(130,90);ctx.fill();shaft(130,80,160,0,.12);
-    rr(420,FLOOR-230,100,70,6,'#11171a');rr(426,FLOOR-224,88,58,4,'#0d2a2e');
+    rr(405,FLOOR-232,132,72,6,'#11171a');rr(411,FLOOR-226,120,60,4,'#0d2a2e');
     ctx.font='700 11px Karla, sans-serif';ctx.textAlign='left';ctx.fillStyle=`rgba(140,240,235,${.75+.2*Math.sin(t*.1)})`;
-    ['SUBJECT 7','z = +3.10','STATUS: OUTLIER','NEXT: STANDARDIZE'].forEach((s,i)=>ctx.fillText(s,432,FLOOR-208+i*13));
+    ['SUBJECT 7','z = +3.10','STATUS: OUTLIER','NEXT: STANDARDIZE'].forEach((s,i)=>ctx.fillText(s,418,FLOOR-210+i*13));
     glowDot(470,FLOOR-195,70,'rgba(110,230,230,.12)');rect(466,FLOOR-160,8,160,SIL);
     plate(720,170,190,34,'THE MEAN IS SAFE',15);plate(1010,150,250,34,'ALL SUBJECTS WILL BE MEASURED',14);
     rect(860,FLOOR-44,96,12,SIL);rect(866,FLOOR-32,4,26,SIL);rect(946,FLOOR-32,4,26,SIL);
@@ -387,7 +438,7 @@ const ROOMS=[
       rr(x-62,y-30,124,24,4,'rgba(250,246,236,.95)');sign(x,y-13,c.n,12,'#1b1a18')}
     for(let i=0;i<this.need;i++)lamp(1120+(i%4)*22-33,120+(i>3?22:0),i<this.ok||this.solved);
     const dy=this.door*200;rect(1218,FLOOR-220-dy,28,220,'#1c2224');
-    if(this.flash){ctx.fillStyle=`rgba(220,40,60,${this.flash/180})`;ctx.fillRect(0,0,1300,H)}
+    if(this.flash&&!SET().calm){ctx.fillStyle=`rgba(220,40,60,${this.flash/180})`;ctx.fillRect(0,0,1300,H)}
     if(this.good)glowDot(this.bins[this.lev]||800,FLOOR-60,90,`rgba(127,224,160,${this.good/120})`);
     floor([[0,1300]]);
   },
@@ -419,7 +470,7 @@ const ROOMS=[
     plate(2190,230,250,34,'CRITERION: REACH THE LINE',13);
     floor([[0,2300]]);
   },
-  overlay(t){if(this.ph==='stop'){ctx.fillStyle='rgba(120,10,30,.12)';ctx.fillRect(0,0,W,H)}},
+  overlay(t){if(this.ph==='stop'&&!SET().calm){ctx.fillStyle='rgba(120,10,30,.12)';ctx.fillRect(0,0,W,H)}},
   exitOpen:()=>true },
 
 /* ---------- 3 balance (mean / median / skew) ---------- */
@@ -532,7 +583,7 @@ const ROOMS=[
     ctx.fillStyle=grad(FLOOR,H,'rgba(0,0,0,.2)','rgba(0,0,0,.98)');ctx.fillRect(1565,FLOOR,70,H);ctx.fillRect(1960,FLOOR-2,300,H);
     for(let i=0;i<8;i++)glowDot(1990+i*20,FLOOR+40+Math.sin(t*.05+i)*8,6,'rgba(214,51,108,.5)');
   },
-  overlay(t){ctx.fillStyle=`rgba(140,10,30,${.08+.05*Math.sin(t*.2)})`;ctx.fillRect(0,0,W,H)},
+  overlay(t){if(SET().calm)return;ctx.fillStyle=`rgba(140,10,30,${.08+.05*Math.sin(t*.2)})`;ctx.fillRect(0,0,W,H)},
   exitOpen:()=>false }
 ];
 
@@ -541,7 +592,7 @@ let mode='hub',ri=0,room=ROOMS[0],cam=0,T=0,hot=null,caughtT=0,fallT=0,roomT=0,h
 const P={x:110,y:FLOOR-58,w:22,h:58,vx:0,vy:0,on:false,face:1,step:0};
 const fade={a:0,dir:0,cb:null};
 function fadeTo(cb){if(fade.dir)return;fade.dir=1;fade.cb=cb}
-function loadRoom(i){ri=i;room=ROOMS[i];room.init();P.x=room.spawn;P.y=FLOOR-58;P.vx=P.vy=0;save.room=i;persist();cam=0;roomT=0;hintLvl=0;$('bHint').classList.remove('pulse')}
+function loadRoom(i){ri=i;room=ROOMS[i];room.init();P.x=room.spawn;P.y=FLOOR-58;P.vx=P.vy=0;save.room=i;persist();cam=Math.max(0,Math.min(room.w-W,P.x+11-W*.45));roomT=0;hintLvl=0;$('bHint').classList.remove('pulse')}
 function respawn(x){P.x=x;P.y=FLOOR-58;P.vx=P.vy=0}
 function caught(){if(mode!=='play')return;mode='caught';caughtT=55}
 const overlap=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
@@ -549,7 +600,7 @@ function hint(){if(mode!=='play'&&mode!=='caught')return;const hs=room.hints||[]
 $('bHint').onclick=hint;
 
 function updatePlay(){
-  roomT++;if(roomT===60*50)$('bHint').classList.add('pulse');
+  roomT++;if(roomT===60*45){$('bHint').classList.add('pulse');if(SET().autoHint&&hintLvl===0)hint()}
   room.update&&room.update(T);
   if(mode!=='play')return;
   const solids=room.solids();
@@ -568,7 +619,7 @@ function updatePlay(){
   if(actQ&&hot)hot.act();actQ=false;
   (room.th||[]).forEach(o=>{if(!o.done&&P.x>=o.x){o.done=true;think(o.t,6000)}});
   if(P.x>room.w-40&&room.exitOpen()&&ri<ROOMS.length-1)fadeTo(()=>loadRoom(ri+1));
-  cam=Math.max(0,Math.min(room.w-W,P.x+11-W*.45));
+  const ct=Math.max(0,Math.min(room.w-W,P.x+11-W*.45));cam+=(ct-cam)*.12;
 }
 function drawRoom(t){
   ctx.fillStyle=grad(0,H,room.c0,room.c1);ctx.fillRect(0,0,W,H);
@@ -580,6 +631,7 @@ function drawRoom(t){
   if(hot&&mode==='play'){const y=(hot.y||FLOOR-120)-12+Math.sin(t*.12)*4;ctx.fillStyle='rgba(255,240,245,.92)';ctx.beginPath();ctx.moveTo(hot.x,y-8);ctx.lineTo(hot.x+7,y);ctx.lineTo(hot.x,y+8);ctx.lineTo(hot.x-7,y);ctx.fill()}
   ctx.restore();
   fog(.2);
+  ctx.save();ctx.globalCompositeOperation='lighter';for(let i=0;i<34;i++){const x=((i*263.7-cam*.6+t*(.08+i%5*.03))%(W+40)+W+40)%(W+40)-20,y=((i*131.3+t*(.05+i%3*.02)+Math.sin(t*.01+i)*10)%(FLOOR-20)+FLOOR)%(FLOOR-20);ctx.fillStyle=`rgba(255,250,235,${.05+.06*Math.sin(t*.03+i)})`;ctx.fillRect(x,y,2,2)}ctx.restore();
   room.overlay&&room.overlay(t);
   vignette();grain(.09);
 }
@@ -659,7 +711,7 @@ function frame(){
   if(mode==='hub'){room=ROOMS[2];if(!room.th)room.init();room.update&&room.ph&&(room.cx+=1.05);cam=(Math.sin(T*.0015)*.5+.5)*(room.w-W);
     ctx.fillStyle=grad(0,H,room.c0,room.c1);ctx.fillRect(0,0,W,H);ctx.save();ctx.translate(-cam*.35,0);room.far(T);ctx.restore();ctx.save();ctx.translate(-cam,0);room.mid(T);ctx.restore();fog(.2);vignette();grain(.09)}
   else if(mode==='play'||mode==='caught'){drawRoom(T);
-    if(mode==='caught'){const n=caughtT/55;ctx.save();ctx.globalAlpha=.75*n+.25;ctx.fillStyle=grainPat||'#888';ctx.translate(-Math.random()*180,-Math.random()*180);ctx.fillRect(0,0,W+180,H+180);ctx.restore();ctx.fillStyle=`rgba(0,0,0,${.4*(1-n)})`;ctx.fillRect(0,0,W,H)}}
+    if(mode==='caught'){const n=caughtT/55;if(SET().calm){ctx.fillStyle=`rgba(0,0,0,${.85-.5*n})`;ctx.fillRect(0,0,W,H)}else{ctx.save();ctx.globalAlpha=.75*n+.25;ctx.fillStyle=grainPat||'#888';ctx.translate(-Math.random()*180,-Math.random()*180);ctx.fillRect(0,0,W+180,H+180);ctx.restore();ctx.fillStyle=`rgba(0,0,0,${.4*(1-n)})`;ctx.fillRect(0,0,W,H)}}}
   else if(mode==='fall'||mode==='notebook')drawFall(T);
   if(fade.dir){fade.a+=fade.dir*.045;if(fade.dir>0&&fade.a>=1){fade.a=1;const cb=fade.cb;fade.cb=null;fade.dir=-1;cb&&cb()}else if(fade.dir<0&&fade.a<=0){fade.a=0;fade.dir=0}}
   if(fade.a>0){ctx.fillStyle=`rgba(0,0,0,${fade.a})`;ctx.fillRect(0,0,W,H)}
