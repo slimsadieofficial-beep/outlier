@@ -3488,7 +3488,7 @@ const DEFWHY=['Refusing to accept a painful reality is denial.','Putting your ow
 const KIDS=[{label:'"I WAS THE ONLY ONE, UNTIL HE CAME."',k:0},{label:'"SQUEEZED IN THE MIDDLE. ALWAYS COMPETING."',k:1},{label:'"EVERYONE STILL DOES THINGS FOR ME."',k:2},{label:'"I LIKE GROWN-UPS BETTER THAN KIDS."',k:3}];
 const RIDES=['OLDEST · THE CROWN TOWER','MIDDLE · THE TIGHTROPE','YOUNGEST · THE GOLDEN CARRIAGE','ONLY · THE GROWN-UPS\' TABLE'];
 const RIDEWHY=['Firstborns are often "dethroned" when a sibling arrives. They tend to be responsible, achievement-driven, and rule-following.','Middle children often feel squeezed and compete or become peacemakers.','Youngest children can be pampered and charming, and may expect others to do for them.','Only children are often mature and adult-oriented, and used to being the center of attention.'];
-const ROOMS12=[
+const G12OLD=[
 /* ---------- the basement: psychoanalytic ---------- */
 { name:'basement',toy:1,gospel:1,w:1450,c0:'#9ea4a6',c1:'#4f5558',spawn:60,card:'Everything he couldn\'t look at, he locked down here. It\'s getting crowded.',
   hints:["Each cage holds a shadow creature, and a scene showing what it does. Tap the stamp under each cage to name the defense mechanism, then pull FILE.","Opposite of what you feel = reaction formation. Kicking the dog = displacement. Accusing others of your own feelings = projection. Can't remember = repression. Refusing reality = denial. Turning it into something useful = sublimation.","Then talk to Mr. Abernathy by the safe: free association, then interpret transference, then interpret resistance, gently."],
@@ -3600,7 +3600,7 @@ const ROOMS12=[
 /* ================= gospel 4: the last session ================= */
 const EXC=[{x:300,t:'Tuesday. A walk with my neighbor. I laughed.'},{x:430,t:'Sunday night. I slept eight hours.'},{x:560,t:'Last week. I cooked a real dinner.'}];
 const TALK=[{t:'"I want to be there for my grandkids."',c:1},{t:'"It helps me sleep."',c:0},{t:'"I hate how I feel in the mornings."',c:1},{t:'"Everyone drinks a little."',c:0},{t:'"My daughter deserves better."',c:1},{t:'"I\'ve cut back before."',c:1}];
-const ROOMS13=[
+const G13OLD=[
 /* ---------- the endless dawn: solution-focused ---------- */
 { name:'dawn',toy:1,gospel:1,w:1300,c0:'#d8c8c8',c1:'#8a7a80',spawn:60,card:'The sun has been about to rise for a year.',
   hints:["Three doorways glow faintly: times the problem wasn't there. Tap each to find the exceptions. Then talk to Noor.","Solution-focused counseling looks for what's already working, not what caused the problem.","Session: an exception question, a scaling question, then the miracle question."],
@@ -3743,6 +3743,205 @@ const ROOMS13=[
     planks([[0,1200]],'#9a9caa','rgba(40,40,60,.3)')},
   exitOpen:()=>false }
 ];
+/* ================= gospel rebuild 3+4 ================= */
+function carryTag(){if(P.carry&&P.carry.label)drawTag(P.x+11,P.y-12,P.carry.label,'rgba(255,236,190,.97)')}
+function sessNeed(s,round,clue){const o=s.rounds[round].opts.find(o=>o.ok);if(o)o.need=clue;return s}
+const LDEF={'DISPLACEMENT':'Displacement moves a feeling from a dangerous target onto a safer one.','DENIAL':'Denial refuses to accept that something painful is real.','PROJECTION':'Projection puts your own unacceptable feeling onto someone else.','SUBLIMATION':'Sublimation channels an urge into something useful, like art or sport.','REACTION FORMATION':'Reaction formation acts out the opposite of what you really feel.','REGRESSION':'Regression slips back to behavior from an earlier age.','REPRESSION':'Repression pushes a painful memory out of awareness, without trying.','RATIONALIZATION':'Rationalization invents a reasonable-sounding excuse.'};
+const BGATE=[{x:640,a:'DISPLACEMENT',t:'Furious at his boss, he comes home and kicks the dog.'},{x:1020,a:'PROJECTION',t:'Secretly attracted to a coworker, he accuses his wife of flirting.'},{x:1400,a:'REACTION FORMATION',t:'He hates his stepbrother, so he is sickly sweet to him.'},{x:1780,a:'REPRESSION',t:'He can\'t remember anything about the summer he was nine.'}];
+const BLAB=[['DISPLACEMENT',330,FLOOR-90],['DENIAL',480,FLOOR],['PROJECTION',800,FLOOR-100],['SUBLIMATION',910,FLOOR-190],['REACTION FORMATION',1205,FLOOR-170],['REGRESSION',1280,FLOOR],['REPRESSION',1640,FLOOR-235],['RATIONALIZATION',1520,FLOOR]];
+const RAFTS=[{c:'"I WANT TO HOLD MY GRANDKIDS AGAIN."',s:'"IT\'S THE ONLY THING THAT HELPS ME SLEEP."',hi:0},{c:'"I COULD CUT BACK TO WEEKENDS."',s:'"EVERYONE MY AGE HAS A FEW."',hi:1},{c:'"MY DAUGHTER WOULD TRUST ME AGAIN."',s:'"I\'M NOT AN ALCOHOLIC, YOU KNOW."',hi:1},{c:'"I HAVE TO. MY DOCTOR SCARED ME."',s:'"MAYBE AFTER THE HOLIDAYS."',hi:0},{c:'"I\'LL CALL THE CLINIC ON MONDAY."',s:'"IT\'S THE ONLY THING I ENJOY."',hi:1}];
+const RTYPE=['DESIRE','ABILITY','REASON','NEED','COMMITMENT'];
+const ORBS=[{x:300,fy:FLOOR,e:1,t:'"TUESDAY, MY NEIGHBOR MADE ME LAUGH."'},{x:520,fy:FLOOR-100,e:0,t:'"IT STARTED WHEN I LOST THE JOB. IT\'S ALL BECAUSE OF THAT."'},{x:700,fy:FLOOR-190,e:1,t:'"SUNDAY I SLEPT EIGHT HOURS."'},{x:960,fy:FLOOR,e:0,t:'"I\'VE ALWAYS BEEN THE ANXIOUS ONE IN MY FAMILY."'},{x:1150,fy:FLOOR-110,e:1,t:'"LAST WEEK I COOKED A REAL DINNER."'},{x:1300,fy:FLOOR-200,e:0,t:'"EVERY SINGLE DAY IS THE SAME. ALL BAD."'}];
+const ROOMS12=[
+/* ---------- 1 the basement: psychoanalytic ---------- */
+{ name:'basement',toy:1,gospel:1,art:'cellar',feat:[['basement',1700,{p:.15,a:.8}]],w:2100,c0:'#9ea4a6',c1:'#4f5558',spawn:60,card:'Everything he couldn\'t look at, he locked down here. It\'s getting crowded.',
+  hints:["Each cage blocks the way down. Read what the creature inside DOES, then carry the matching defense-mechanism label to its cage. A named creature loses its power and the cage opens.","There are more labels than cages. Some are decoys. Kicking the dog = displacement. Accusing your wife of your own feelings = projection.","Sickly sweet to someone you hate = reaction formation. A whole summer forgotten = repression. Also look high up between the cages: an unsent letter."],
+  init(){this.th=trig([[60,"A basement full of cages. Things with too many eyes press against the bars. The deeper I go, the darker it gets."],[700,"The unconscious doesn't open for force. It opens when you name what you see."],[1850,"An old man beside a chained safe. Scratched into the steel: R. My initial."]]);const d=!!save.run.psychoanalytic;this.op=BGATE.map(()=>d);this.lb=BLAB.map(([t,x,fy])=>({label:t,x,fy}));if(d)this.lb.forEach(l=>l.placed=true);this.bloom=d?1:0},
+  isles:[[280,FLOOR-90,100],[760,FLOOR-100,90],[870,FLOOR-190,90],[1080,FLOOR-85,90],[1160,FLOOR-170,90],[1270,FLOOR-250,90],[1460,FLOOR-80,90],[1530,FLOOR-160,90],[1600,FLOOR-235,90]],
+  sess:sessNeed(G12OLD[0].sess,1,'letterd'),
+  solids(){const s=solidsOf([[0,2100]]);this.isles.forEach(([x,y,w])=>s.push({x,y,w,h:12}));BGATE.forEach((g,i)=>{if(!this.op[i])s.push({x:g.x,y:FLOOR-320,w:26,h:320})});return s},
+  items(){if(save.run.psychoanalytic)return[];const it=[];const c=clueItem(1315,FLOOR-250,'letterd',"An unsent letter in shaky handwriting: \"Dear Hanna, I know I was never there. I'm sorry I never call.\" It's to his daughter.");if(c)it.push(c);
+    if(P.carry){const gi=this.op.findIndex(o=>!o);if(gi>=0&&Math.abs(P.x+11-BGATE[gi].x)<200)it.push({x:BGATE[gi].x-30,y:FLOOR-130,act:()=>{const l=P.carry,g=BGATE[gi];P.carry=null;l.held=false;if(l.label===g.a){l.placed=true;this.op[gi]=true;this.bloom=Math.max(this.bloom,.08*(gi+1));think(l.label+'. Named, the creature shrinks into a harmless shadow and slips through the bars. '+LDEF[l.label],8000)}else{homeOf(l);missed();think(LDEF[l.label]+' That isn\'t what this one does. The label flies back to where I found it.',7500)}}});return it}
+    it.push(...pickables(this.lb,l=>holdItem(l)));if(this.op.every(Boolean))it.push(sessItem(1950,this.sess));return it},
+  drop(){dropHome()},
+  far(t){},
+  mid(t){prism(2100,t,'#a8aeb0','#50575a');
+    tb(300,150,330,'PSYCHOANALYTIC (FREUD): DEFENSE MECHANISMS KEEP ANXIETY AWAY FROM THE EGO. NAMING THEM BRINGS THE UNCONSCIOUS INTO THE LIGHT.',10,'#8a6ab0');
+    this.isles.forEach(([x,y,w])=>{rr(x,y,w,12,3,'#5a5e62');for(let k=6;k<w;k+=14)rect(x+k,y+12,3,10,'#45484c')});drawClue(1315,FLOOR-250,'letterd',t,'rgba(160,190,255,.7)');
+    BGATE.forEach((g,i)=>{tb(g.x-95,FLOOR-262-(i%2)*48,200,'WHAT IT DOES: '+g.t,10,'#8a6ab0');if(this.op[i])return;rr(g.x-8,FLOOR-320,42,320,4,'#2a2c30');for(let k=0;k<4;k++)rect(g.x-4+k*11,FLOOR-320,3,320,'#7a8084');
+      const bl=(T>>4)%7===i?0:1;ctx.fillStyle='rgba(18,12,24,.92)';ctx.beginPath();ctx.ellipse(g.x+13,FLOOR-110,26,34,0,0,7);ctx.fill();for(let k=0;k<4;k++){ctx.strokeStyle='rgba(18,12,24,.8)';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(g.x+13,FLOOR-90);ctx.quadraticCurveTo(g.x-20+k*16,FLOOR-60+Math.sin(T*.05+k)*8,g.x-24+k*20,FLOOR-30);ctx.stroke()}
+      ctx.fillStyle='#ffd166';for(let k=0;k<3;k++){ctx.beginPath();ctx.arc(g.x+3+k*10,FLOOR-118+(k%2)*6,3.2*bl+.4,0,7);ctx.fill()}});
+    const near=nearTag(this.lb,l=>!l.held&&!l.placed);this.lb.forEach(l=>{if(l.held||l.placed)return;const y=l.fy-30+Math.sin(T*.05+l.x)*3;rr(l.x-20,y-10,40,22,4,'#efe4cf');rect(l.x-14,y-3,28,2,'#8a6ab0');rect(l.x-14,y+3,20,2,'#8a6ab0');glowDot(l.x,y,24,'rgba(255,230,170,.35)');if(l===near&&!P.carry)drawTag(l.x,y-16,l.label)});
+    rr(1990,FLOOR-110,90,110,6,'#7a8084');rr(2000,FLOOR-100,70,90,4,'#6a7074');if(!save.run.psychoanalytic){ctx.strokeStyle='#9aa0a4';ctx.lineWidth=4;line(1980,FLOOR-90,2090,FLOOR-20);line(1980,FLOOR-20,2090,FLOOR-90)}sign(2035,FLOOR-50,'R.',16,'#b8323f');
+    ethereal(1950,FLOOR,{c:'#8a8aa0',sit:true,t});glowDot(1915,FLOOR-30,40,'rgba(255,210,120,.5)');tp(1950,FLOOR-124,'MR. ABERNATHY',9,'#8a6ab0');
+    planks([[0,2100]],'#6a7074','rgba(20,20,24,.35)');carryTag()},
+  front(t){if(save.run.psychoanalytic)return;const d=Math.max(0,Math.min(.85,(P.x-450)/1100*.85));if(d<=0)return;const cx=P.x+11,cy=P.y+30,g=ctx.createRadialGradient(cx,cy,60,cx,cy,300);g.addColorStop(0,'rgba(8,6,14,0)');g.addColorStop(1,`rgba(8,6,14,${d})`);ctx.fillStyle=g;ctx.fillRect(cam-10,0,W+20,H)},
+  exitOpen:()=>!!save.run.psychoanalytic },
+
+/* ---------- 2 the carnival: Adlerian ---------- */
+{ name:'carnival',toy:1,gospel:1,art:'fair',feat:[['carnival',2060,{p:.12,a:.85}]],w:2250,c0:'#c9b8c6',c1:'#6e5a70',spawn:60,fallX:1500,card:'Every child in the carnival is still waiting to be picked first.',
+  hints:["Leo is stuck on the far side. You can't climb over others to reach him. Each child you help adds a plank to the bridge: that's social interest.","The middle child is stuck on the tightrope (climb the steps). Push the youngest's golden carriage to the TRY IT YOURSELF sandbox. Bring the only child a carousel ticket from up on the ledges.","The last gap has no bridge you can see. Adlerian 'acting as if': walk out as if it's there. Also find Leo's early-memory ticket near the tightrope."],
+  init(){this.th=trig([[60,"A carnival under the ground. A girl frozen on a tightrope, a baby in a golden carriage, a girl alone at the grown-ups' table. Far away, a boy in a paper crown."],[1460,"A tower of crowns: THE WAY TO THE TOP: BE THE BEST."],[1760,"The bridge ends in nothing. A sign: ACT AS IF IT'S THERE."]]);const d=!!save.run.adlerian;this.help=d?[1,1,1]:[0,0,0];this.boxes=d?[]:[{x:860,y:FLOOR-44,w:52,h:44}];this.crn=0;this.seen=!!save.run.ad_invis;this.tkt={x:1205,fy:FLOOR-200,label:'A CAROUSEL TICKET: "ADMIT ONE CHILD"'};if(d)this.tkt.placed=true;this.bloom=d?1:0},
+  isles:[[560,FLOOR-205,80],[1090,FLOOR-100,90],[1160,FLOOR-200,90]],
+  crowns:[[1470,FLOOR-55],[1520,FLOOR-115],[1570,FLOOR-175]],
+  sess:sessNeed(G12OLD[1].sess,0,'ticket'),
+  planksN(){return this.help.filter(Boolean).length},
+  solids(){const s=solidsOf([[0,1620],[1950,2250]]);this.isles.forEach(([x,y,w])=>s.push({x,y,w,h:12}));s.push({x:400,y:FLOOR-45,w:40,h:45},{x:440,y:FLOOR-120,w:320,h:8},{x:1330,y:FLOOR-55,w:40,h:55},{x:1370,y:FLOOR-110,w:130,h:12});if(this.crn<=0)this.crowns.forEach(([x,y])=>s.push({x,y,w:46,h:12}));for(let i=0;i<this.planksN();i++)s.push({x:1620+i*55,y:FLOOR,w:55,h:14});s.push({x:1785,y:FLOOR,w:165,h:14});return s},
+  items(){if(save.run.adlerian)return[];const it=[];const c=clueItem(600,FLOOR-205,'ticket',"A crumpled ticket: ADMIT ONE EARLY MEMORY. \"I'm four. They bring the baby home. Everyone crowds around him. I stand by the door in my paper crown, and nobody looks.\"");if(c)it.push(c);
+    if(!this.help[0])it.push({x:600,y:FLOOR-180,fy:FLOOR-120,act:()=>{this.help[0]=1;this.bloom=Math.max(this.bloom,.12);think("The middle child, squeezed between an older sister and a baby brother, always balancing. I tell her: you don't have to compete for your place. She steps off the rope on her own. A plank appears in the bridge.",8000)}});
+    if(!this.tkt.placed){if(P.carry===this.tkt)it.push({x:1430,y:FLOOR-150,fy:FLOOR-110,act:()=>{P.carry=null;this.tkt.held=false;this.tkt.placed=true;this.help[2]=1;this.bloom=Math.max(this.bloom,.3);think("The only child, more at home with adults than kids. I hand her the ticket and she runs to the carousel, laughing. Another plank.",7000)}});else if(!this.tkt.held)it.push({x:this.tkt.x,y:this.tkt.fy-50,fy:this.tkt.fy,act:()=>holdItem(this.tkt)})}
+    if(this.planksN()>=3)it.push(sessItem(2120,this.sess));return it},
+  drop(){dropHome()},
+  update(){const b=this.boxes[0];if(b&&!this.help[1]&&b.x+26>1100&&b.x+26<1220){this.help[1]=1;this.boxes=[];this.bloom=Math.max(this.bloom,.2);think("The youngest, used to everyone doing things for him. In the sandbox he climbs out of the golden carriage and builds something himself. Encouragement, not rescuing. Another plank.",8000)}
+    if(this.crn>0){this.crn--}else if(P.on&&Math.abs(P.y+P.h-(FLOOR-175))<3&&P.x+11>1560&&P.x+11<1630){this.crn=220;missed(.3);think("The crown tower collapses under me. Adler: striving to be superior to everyone is a dead end. The healthy goal is belonging, social interest.",8000)}
+    if(P.x>1790&&P.on&&!this.seen){this.seen=true;save.run.ad_invis=1;persist();this.bloom=Math.max(this.bloom,.4);think("I stepped out... and the floor was there. 'Acting as if': behave as if the change has already happened, and it starts to.",7500)}},
+  far(t){},
+  mid(t){prism(2250,t,'#d4c4d2','#6e5a70');
+    for(let i=0;i<22;i++){ctx.fillStyle=['#ff8fab','#ffd166','#8fd3ff','#9be7b0'][i%4];ctx.beginPath();ctx.moveTo(40+i*100,40);ctx.lineTo(72+i*100,40);ctx.lineTo(56+i*100,70);ctx.fill()}
+    tb(250,150,320,'ADLERIAN: BIRTH ORDER, LIFESTYLE, INFERIORITY AND STRIVING, SOCIAL INTEREST, ENCOURAGEMENT, "ACTING AS IF"',10,'#c9a24a');
+    mvBlock(400,FLOOR-45,40,45,'#f3d9a8','#b8605a');rect(440,FLOOR-140,6,140,'#6e4a70');rect(754,FLOOR-140,6,140,'#6e4a70');ctx.strokeStyle='#f3e9d2';ctx.lineWidth=3;line(440,FLOOR-120,760,FLOOR-120);tp(600,FLOOR-235-30,'MIDDLE · SQUEEZED',9,'#6a8aa8');
+    if(!this.help[0]){person(600,FLOOR-120,{body:'#6a8aa8',hair:'#d8b04a',long:true,s:.7});person(470,FLOOR-120,{body:'rgba(80,60,90,.5)',s:.8,a:.5});person(730,FLOOR-120,{body:'rgba(80,60,90,.5)',s:.55,a:.5})}else person(520,FLOOR,{body:'#6a8aa8',hair:'#d8b04a',long:true,s:.7});
+    this.isles.forEach(([x,y,w])=>isle(x,y,w,'#e8c8d8'));drawClue(600,FLOOR-205,'ticket',t,'rgba(255,210,120,.8)');
+    rr(1100,FLOOR-30,120,30,8,'#e8d4a0');tp(1160,FLOOR-48,'TRY IT YOURSELF',8,'#c9a24a');const b=this.boxes[0];if(b){rr(b.x,b.y,b.w,b.h,14,'#e0b45a');ctx.strokeStyle='#fff3c8';ctx.lineWidth=2;ctx.strokeRect(b.x+6,b.y+6,b.w-12,b.h-14);ctx.fillStyle='#f0d0b8';ctx.beginPath();ctx.arc(b.x+26,b.y+4,8,0,7);ctx.fill();tp(b.x+26,b.y-24,'YOUNGEST · EVERYONE DOES IT FOR ME',8,'#c9a24a')}else if(this.help[1])person(1180,FLOOR-30,{body:'#e0b45a',s:.5});
+    if(!this.tkt.held&&!this.tkt.placed){rr(this.tkt.x-14,this.tkt.fy-26,28,16,3,'#ffd166');glowDot(this.tkt.x,this.tkt.fy-18,22,'rgba(255,220,130,.6)')}
+    mvBlock(1330,FLOOR-55,40,55,'#f3d9a8','#8a7ab8');rr(1370,FLOOR-110,130,12,3,'#8a6a4a');rect(1380,FLOOR-98,6,98,'#6a4a3a');rect(1484,FLOOR-98,6,98,'#6a4a3a');tp(1435,FLOOR-180,'ONLY · THE GROWN-UPS\' TABLE',8,'#8a7ab8');if(!this.help[2])person(1435,FLOOR-110,{sit:true,body:'#8a7ab8',hair:'#2a1a1a',s:.65});
+    if(this.crn<=0)this.crowns.forEach(([x,y])=>{ctx.fillStyle='#e0b45a';ctx.beginPath();ctx.moveTo(x,y+12);ctx.lineTo(x,y);ctx.lineTo(x+10,y+7);ctx.lineTo(x+23,y-6);ctx.lineTo(x+36,y+7);ctx.lineTo(x+46,y);ctx.lineTo(x+46,y+12);ctx.fill()});else{for(let i=0;i<8;i++){ctx.fillStyle='rgba(224,180,90,.6)';ctx.fillRect(1480+i*14,FLOOR-10-((220-this.crn)*2+i*9)%40,8,6)}}tp(1530,FLOOR-215,'BE THE BEST',8,'#b8605a');
+    ctx.fillStyle=grad(FLOOR,H,'rgba(60,30,60,.6)','rgba(20,10,20,.95)');ctx.fillRect(1620,FLOOR,330,H);for(let i=0;i<this.planksN();i++)rr(1622+i*55,FLOOR,51,14,3,'#e8c8d8');
+    if(this.seen){ctx.save();ctx.globalAlpha=.55;rr(1785,FLOOR,165,14,3,'#c4b3ff');ctx.restore()}tb(1860,FLOOR-150,160,'ACT AS IF IT\'S THERE.',10,'#c4b3ff');
+    person(2120,FLOOR,{body:'#4a3a6a',hair:'#5a3a2a'});if(!save.run.adlerian){ctx.fillStyle='#ffd166';ctx.beginPath();ctx.moveTo(2110,FLOOR-62);ctx.lineTo(2110,FLOOR-72);ctx.lineTo(2116,FLOOR-66);ctx.lineTo(2120,FLOOR-75);ctx.lineTo(2124,FLOOR-66);ctx.lineTo(2130,FLOOR-72);ctx.lineTo(2130,FLOOR-62);ctx.fill()}tp(2120,FLOOR-100,'LEO (THE OLDEST)',9,'#c9a24a');
+    planks([[0,1620],[1950,2250]],'#8a7088','rgba(60,30,60,.3)');carryTag()},
+  exitOpen:()=>!!save.run.adlerian },
+
+/* ---------- 3 the clockwork family: family systems ---------- */
+{ name:'clockwork',toy:1,gospel:1,feat:[['clockwork',1150,{p:.15,a:.9}]],w:2050,c0:'#cbbd9e',c1:'#7a6a4c',spawn:60,card:'The family runs like clockwork. That is the problem.',
+  hints:["The child's gear is jammed between Mom's and Dad's gears, up on the parents' shelf. That's a triangle. Carry her gear down to the KIDS' LEVEL slot under the shelf.","Then find the small MARRIAGE gear up on the ledges to the right, and put it between Mom and Dad so they connect directly.","Finally, the gap in the fence needs a boundary. A brick wall is rigid; mist is diffuse; a DOOR is clear. Also find the genogram scroll up on the left."],
+  init(){this.th=trig([[60,"A family of clockwork puppets on a shelf of gears. Mom's gear and Dad's gear never touch. Between them, jammed in, a small gear: their daughter."],[700,"Three generations of clocks on the wall, all stopped at the same time."]]);const d=!!save.run.family;this.kid=d?2:0;this.mar=d;this.fence=d?'DOOR':'';this.bloom=d?1:0;
+    this.gk={x:1100,fy:FLOOR-150,label:'THE CHILD\'S GEAR',hx:1100,hfy:FLOOR-150};this.gm={x:1710,fy:FLOOR-255,label:'A SMALL GOLD GEAR: THE MARRIAGE'};this.fp=[{x:480,fy:FLOOR,label:'A BRICK WALL',v:'RIGID'},{x:570,fy:FLOOR,label:'A DOOR',v:'CLEAR'},{x:660,fy:FLOOR,label:'A PATCH OF MIST',v:'DIFFUSE'}];if(d){this.gk.placed=true;this.gm.placed=true;this.fp.forEach(f=>f.placed=true)}},
+  isles:[[240,FLOOR-95,90],[350,FLOOR-180,90],[1480,FLOOR-90,90],[1580,FLOOR-170,90],[1670,FLOOR-250,90]],
+  sess:sessNeed(G12OLD[2].sess,1,'genogram'),
+  ok(){return this.kid===2&&this.mar&&this.fence==='DOOR'},
+  solids(){const s=solidsOf([[0,2050]]);this.isles.forEach(([x,y,w])=>s.push({x,y,w,h:12}));s.push({x:820,y:FLOOR-75,w:60,h:12},{x:900,y:FLOOR-150,w:420,h:12});if(!this.ok())s.push({x:1820,y:FLOOR-320,w:26,h:320});return s},
+  items(){if(save.run.family)return[];const it=[];const c=clueItem(395,FLOOR-180,'genogram',"A rolled-up genogram, three generations: Grandma and Grandpa, zigzag conflict lines. Mom's parents, the same. In every generation, one child is drawn right in the middle.");if(c)it.push(c);
+    if(P.carry){const k=P.carry;if(k===this.gk)it.push({x:1100,y:FLOOR-70,fy:FLOOR,act:()=>{P.carry=null;k.held=false;k.placed=true;this.kid=2;this.bloom=Math.max(this.bloom,.12);think("Her gear clicks into the KIDS' LEVEL. A child back in the child's generation: Minuchin's hierarchy. She isn't the parents' messenger anymore.",7500)}});
+      if(k===this.gm)it.push({x:1100,y:FLOOR-200,fy:FLOOR-150,act:()=>{if(this.kid!==2){think("The middle slot is still jammed with the child's gear.",4000);return}P.carry=null;k.held=false;k.placed=true;this.mar=true;this.bloom=Math.max(this.bloom,.25);think("Mom's gear and Dad's gear finally mesh, directly. When parents talk to each other, the child can step out of the triangle (Bowen).",7500)}});
+      if(this.fp.includes(k))it.push({x:860,y:FLOOR-150,act:()=>{P.carry=null;k.held=false;if(k.v==='CLEAR'){k.placed=true;this.fence='DOOR';this.fp.forEach(f=>{if(f!==k){f.placed=true}});this.bloom=Math.max(this.bloom,.35);think("A door. Clear boundary: the parents have their own space, and the child can still knock. Rigid boundaries make disengaged families; diffuse ones make enmeshed families.",8500)}else{homeOf(k);missed();think(k.v==='RIGID'?'A brick wall: a RIGID boundary. Nobody gets in or out. Families like that become disengaged: the child can\'t reach her parents even when she needs them.':'Mist: a DIFFUSE boundary. Everyone in everyone\'s business. Families like that become enmeshed.',8000)}}});return it}
+    if(this.kid===0)it.push({x:1100,y:FLOOR-200,fy:FLOOR-150,act:()=>{this.kid=1;holdItem(this.gk);think("I pull her gear out of the middle. A triangle: two people in conflict pulling in a third to ease the tension.",6500)}});
+    if(!this.gm.placed&&!this.gm.held)it.push({x:this.gm.x,y:this.gm.fy-50,fy:this.gm.fy,act:()=>holdItem(this.gm)});
+    if(this.fence!=='DOOR')it.push(...pickables(this.fp,f=>holdItem(f)));
+    if(this.ok())it.push(sessItem(1920,this.sess));return it},
+  drop(){const c=P.carry;if(c===this.gk){P.carry=null;c.held=false;this.kid=0}else dropHome()},
+  far(t){},
+  mid(t){prism(2050,t,'#d8caa8','#7a6a4c');
+    tb(260,150,330,'FAMILY SYSTEMS: TRIANGLES (BOWEN), HIERARCHY AND BOUNDARIES (MINUCHIN). THE PROBLEM LIVES IN THE PATTERN, NOT ONE PERSON.',10,'#8a9f7a');
+    this.isles.forEach(([x,y,w])=>isle(x,y,w,'#e0d0a8'));drawClue(395,FLOOR-180,'genogram',t);
+    for(let i=0;i<3;i++){const x=600+i*90,y=170;ctx.strokeStyle='#7a6a4c';ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,y,24,0,7);ctx.stroke();line(x,y,x,y-16);line(x,y,x+10,y+6);tp(x,y+40,['GRANDPARENTS','PARENTS','NOW'][i],7,'#8a7a5c')}
+    rr(820,FLOOR-75,60,12,3,'#8a7a5c');rr(900,FLOOR-150,420,12,3,'#8a7a5c');tp(1110,FLOOR-170-90,'THE PARENTS\' SHELF',8,'#7a6a4c');
+    const spin=this.ok()?T*.03:this.mar?T*.015:0;const gear=(x,y,r,c,a)=>{ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.fillStyle=c;ctx.beginPath();for(let k=0;k<12;k++){const an=k/12*Math.PI*2;ctx.lineTo(Math.cos(an)*r,Math.sin(an)*r);ctx.lineTo(Math.cos(an+.13)*(r+7),Math.sin(an+.13)*(r+7));ctx.lineTo(Math.cos(an+.39)*(r+7),Math.sin(an+.39)*(r+7));ctx.lineTo(Math.cos(an+.52)*r,Math.sin(an+.52)*r)}ctx.fill();ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.arc(0,0,r*.3,0,7);ctx.fill();ctx.restore()};
+    gear(960,FLOOR-195,36,'#b8605a',spin);tp(960,FLOOR-250,'MOM',8,'#b8605a');gear(1240,FLOOR-195,36,'#5a7aa8',-spin);tp(1240,FLOOR-250,'DAD',8,'#5a7aa8');
+    if(this.mar)gear(1100,FLOOR-195,22,'#e0b45a',-spin*1.6);else if(this.kid===0){gear(1100,FLOOR-180,20,'#d8b866',Math.sin(T*.2)*.1);ctx.save();ctx.globalCompositeOperation='lighter';ctx.strokeStyle='rgba(255,220,120,.8)';ctx.lineWidth=3;line(960,FLOOR-195,1100,FLOOR-180);line(1240,FLOOR-195,1100,FLOOR-180);ctx.restore();tp(1100,FLOOR-215,'CHILD',8,'#c9a24a')}
+    rr(1060,FLOOR-14,80,14,4,'#8a7a5c');tp(1100,FLOOR-32-70,'KIDS\' LEVEL',8,'#8a7a5c');if(this.kid===2)gear(1100,FLOOR-40,20,'#d8b866',spin*1.8);
+    if(this.gm.held||this.gm.placed){}else{gear(this.gm.x,this.gm.fy-24,12,'#e0b45a',T*.02);glowDot(this.gm.x,this.gm.fy-24,24,'rgba(255,220,130,.6)')}
+    rect(800,FLOOR-150,8,150,'#6a5a3c');rect(880,FLOOR-230,8,80,'#6a5a3c');if(this.fence==='DOOR'){rr(845,FLOOR-140,30,60,4,'#a07a4c');ctx.fillStyle='#e0b45a';ctx.beginPath();ctx.arc(870,FLOOR-108,3,0,7);ctx.fill()}else tp(860,FLOOR-240,'BOUNDARY: EMPTY',8,'#6a5a3c');
+    const near=nearTag(this.fp,f=>!f.held&&!f.placed);this.fp.forEach(f=>{if(f.held||f.placed)return;if(f.v==='RIGID'){rr(f.x-16,FLOOR-28,32,28,2,'#a85a4a');for(let r=0;r<3;r++)rect(f.x-16,FLOOR-28+r*9,32,1,'#e8d8c8')}else if(f.v==='CLEAR'){rr(f.x-12,FLOOR-34,24,34,3,'#a07a4c')}else{ctx.fillStyle='rgba(230,230,240,.7)';ctx.beginPath();ctx.arc(f.x-6,FLOOR-14,12,0,7);ctx.arc(f.x+8,FLOOR-18,14,0,7);ctx.fill()}if(f===near&&!P.carry)drawTag(f.x,FLOOR-40,f.label)});
+    if(P.carry===this.gk)gear(P.x+11,P.y-6,12,'#d8b866',0);if(P.carry===this.gm)gear(P.x+11,P.y-6,10,'#e0b45a',T*.05);
+    if(!this.ok())rr(1820,FLOOR-320,26,320,6,'#6a5a3c');
+    [[1890,'#b8605a',1],[1950,'#5a7aa8',1],[1920,'#d8b866',.65]].forEach(([x,c,s])=>person(x,FLOOR,{body:c,skin:'#d8b878',hair:'#8a6a3a',s}));tp(1920,FLOOR-100,'THE FAMILY',9,'#8a9f7a');
+    planks([[0,2050]],'#9a8a6a','rgba(60,40,10,.3)');carryTag()},
+  exitOpen:()=>!!save.run.family }
+];
+
+const ROOMS13=[
+/* ---------- 1 the endless dawn: solution-focused ---------- */
+{ name:'dawn',toy:1,gospel:1,w:2050,c0:'#d8c8c8',c1:'#8a7a80',spawn:60,card:'The sun has been about to rise for a year.',
+  hints:["Six memories float around Noor's world. Only some are EXCEPTIONS: times the problem was smaller. The rest are problem talk. Collect only the exceptions.","Each exception raises the scaling stairs (1 to 10). Problem talk pulls the sun back down.","Exceptions: the neighbor's joke, eight hours of sleep, a real dinner. Also find Noor's journal on the high ledge at the start."],
+  init(){this.th=trig([[60,"A world stuck at dawn. The sun sits on the horizon and won't come up. Memories drift in the air like dust."],[1380,"A staircase numbered 1 to 10. Only the first step is solid."]]);const d=!!save.run.sfbt;this.got=ORBS.map(o=>d&&o.e);this.bad=0;this.bloom=d?1:0},
+  isles:[[90,FLOOR-95,90],[470,FLOOR-100,100],[650,FLOOR-190,100],[1100,FLOOR-110,100],[1250,FLOOR-200,100]],
+  ex(){return ORBS.filter((o,i)=>o.e&&this.got[i]).length},lv(){return save.run.sfbt?10:[1,3,5,10][this.ex()]},
+  sess:sessNeed(G13OLD[0].sess,2,'journal'),
+  solids(){const s=solidsOf([[0,2050]]);this.isles.forEach(([x,y,w])=>s.push({x,y,w,h:12}));const L=this.lv();for(let i=0;i<L;i++)s.push({x:1440+i*30,y:FLOOR-(i+1)*30,w:30,h:(i+1)*30});s.push({x:1740,y:FLOOR-310,w:26,h:310});return s},
+  items(){if(save.run.sfbt)return[];const it=[];const c=clueItem(135,FLOOR-95,'journal',"Noor's journal, one line, underlined twice: \"If I woke up and it was gone, I'd make coffee for two again.\"");if(c)it.push(c);
+    ORBS.forEach((o,i)=>{if(this.got[i])return;it.push({x:o.x,y:o.fy-60,fy:o.fy,act:()=>{if(o.e){this.got[i]=true;const n=this.ex();this.bloom=Math.max(this.bloom,.1*n);think('An exception: '+o.t.replace(/"/g,'')+(n<3?' The stairs rise.':' The stairs reach the top. That\'s a 10.'),6000)}else{this.got[i]=true;this.bad++;missed(.5);think('That\'s problem talk. Solution-focused counseling doesn\'t dig into causes; it looks for what\'s already working. The sun sinks a little.',7000)}}})});
+    it.push(sessItem(1880,this.sess));return it},
+  far(t){},
+  mid(t){prism(2050,t,'#efd8d0','#9a7a80');const ex=save.run.sfbt?3:this.ex(),sy=FLOOR-30-ex*60+this.bad*12;
+    ctx.fillStyle='rgba(255,200,120,.85)';ctx.beginPath();ctx.arc(cam*.8+W*.62,Math.min(FLOOR+20,sy),70,0,7);ctx.fill();glowDot(cam*.8+W*.62,Math.min(FLOOR+20,sy),180,'rgba(255,200,140,.45)');
+    tb(260,150,340,'SOLUTION-FOCUSED (DE SHAZER, BERG): EXCEPTIONS, SCALING QUESTIONS, THE MIRACLE QUESTION. FIND WHAT ALREADY WORKS.',10,'#e0b84a');
+    this.isles.forEach(([x,y,w])=>isle(x,y,w,'#f0d8d0'));drawClue(135,FLOOR-95,'journal',t);
+    let nearO=null,nd=60;ORBS.forEach((o,i)=>{if(this.got[i])return;const y=o.fy-34+Math.sin(T*.05+i)*5;bubble(o.x,y,16,T);glowDot(o.x,y,26,'rgba(255,230,170,.55)');const d=Math.abs(P.x+11-o.x);if(d<nd&&Math.abs(P.y+P.h-o.fy)<40){nd=d;nearO=[o,y]}});if(nearO)tb(nearO[0].x,nearO[1]-50,210,nearO[0].t,10,'#e0b84a');
+    const L=this.lv();for(let i=0;i<10;i++){const on=i<L;rr(1440+i*30,FLOOR-(i+1)*30,28,(i+1)*30,2,on?'#e8c070':'rgba(255,255,255,.22)');sign(1454+i*30,FLOOR-(i+1)*30+16,String(i+1),9,on?'#7a5a4a':'rgba(120,90,90,.5)')}
+    rr(1740,FLOOR-310,26,310,6,'#9a7a80');
+    ethereal(1880,FLOOR,{c:'#c87aa0',sit:true,t});tp(1880,FLOOR-124,'NOOR',9,'#c9a24a');
+    planks([[0,2050]],'#a89098','rgba(70,40,50,.3)')},
+  exitOpen:()=>!!save.run.sfbt },
+
+/* ---------- 2 the story archive: narrative ---------- */
+{ name:'archive',toy:1,gospel:1,w:2150,c0:'#c4c0cc',c1:'#6a667a',spawn:60,card:'A man whose whole biography is one sentence long.',
+  hints:["The giant book reads IVO = DEPRESSED, and the whole archive is dark. Rewrite the title: separate the person from the problem.","Once it's separate, the Gloom drifts after YOU. Pages hidden under it can't be seen. Lead it away, then double back for the three glowing pages up on the book stacks.","The person is not the problem; the problem is the problem. Bring all three pages to Ivo."],
+  init(){this.th=trig([[60,"An archive with one book on the stand. Its whole title is the whole story: IVO = DEPRESSED. Every shelf beyond it is dark."]]);const d=!!save.run.narrative;this.lab=d;this.pg=d?[1,1,1]:[0,0,0];this.gx=-400;this.bloom=d?1:0},
+  stacks:[[480,FLOOR-80,90],[570,FLOOR-170,100],[900,FLOOR-90,80],[980,FLOOR-175,80],[1060,FLOOR-255,90],[1380,FLOOR-90,80],[1460,FLOOR-165,100]],
+  pages:[[620,FLOOR-170,'A page: the day he helped his friend Sam move, and stayed until midnight building the bookshelf.'],[1105,FLOOR-255,'A page: the night he laughed so hard at his sister\'s story that he cried.'],[1510,FLOOR-165,'A page: the morning he walked to work instead of calling in sick, because the dog needed a walk too.']],
+  sess:sessNeed(sessNeed(G13OLD[1].sess,0,'named'),1,'pages'),
+  covered(x){return this.lab&&Math.abs(this.gx-x)<150&&!save.run.narrative},
+  solids(){const s=solidsOf([[0,2150]]);this.stacks.forEach(([x,y,w])=>s.push({x,y,w,h:FLOOR-y}));if(!this.pg.every(Boolean))s.push({x:1780,y:FLOOR-320,w:26,h:320});return s},
+  items(){if(save.run.narrative)return[];const it=[];if(!this.lab)it.push({x:260,y:FLOOR-120,act:()=>{this.lab=true;this.gx=260;save.run.clue_named=1;persist();this.bloom=Math.max(this.bloom,.12);think("I cross out IVO = DEPRESSED and write: IVO, WHO THE GLOOM VISITS. The ink peels off the page, gathers into a cloud... and turns to follow me. The person is not the problem. The problem is the problem.",9500)}});
+    else this.pages.forEach(([x,fy,txt],i)=>{if(!this.pg[i]&&!this.covered(x))it.push({x,y:fy-60,fy,act:()=>{this.pg[i]=1;this.bloom=Math.max(this.bloom,.12+.08*this.pg.filter(Boolean).length);think(txt+' A unique outcome: a moment the problem story can\'t explain.',7500);if(this.pg.every(Boolean)){save.run.clue_pages=1;persist()}}})});
+    if(this.pg.every(Boolean))it.push(sessItem(1950,this.sess));return it},
+  update(){if(this.lab&&!save.run.narrative){const tx=P.x+11,d=tx-this.gx;this.gx+=Math.sign(d)*Math.min(Math.abs(d),1.25)}},
+  far(t){},
+  mid(t){prism(2150,t,'#d0ccd8','#6a667a');
+    for(let i=0;i<14;i++){rect(i*150+20,40,120,FLOOR-40,'rgba(90,80,110,.14)');for(let k=0;k<8;k++)rect(i*150+24,60+k*48,112,4,'rgba(90,80,110,.22)')}
+    tb(560,120,340,'NARRATIVE (WHITE, EPSTON): EXTERNALIZE THE PROBLEM, FIND UNIQUE OUTCOMES, RE-AUTHOR THE STORY.',10,'#5fa0a0');
+    rr(220,FLOOR-80,80,80,6,'#6a5a4a');rr(200,FLOOR-110,120,34,4,'#efe8dc');sign(260,FLOOR-88,this.lab?'IVO, WHO THE GLOOM VISITS':'IVO = DEPRESSED',this.lab?8:11,this.lab?'#5fa0a0':'#3a3040');
+    this.stacks.forEach(([x,y,w])=>{for(let yy=y;yy<FLOOR;yy+=12)rr(x+(yy%24?4:0),yy,w-6,11,2,['#8a6ab0','#5fa0a0','#b8605a','#d8b866'][((yy>>4)+x)%4])});
+    this.pages.forEach(([x,fy],i)=>{if(this.pg[i])return;if(!this.lab||this.covered(x))return;const y=fy-34+Math.sin(t*.05+i)*4;rr(x-10,y,20,26,2,'#fffaf0');glowDot(x,y+12,28,'rgba(255,240,180,.7)')});
+    if(!this.pg.every(Boolean))rr(1780,FLOOR-320,26,320,6,'#6a667a');
+    if(!save.run.narrative&&this.lab){const gx=this.gx;ctx.fillStyle='rgba(40,36,54,.8)';ctx.beginPath();ctx.arc(gx-30,150+Math.sin(t*.03)*6,40,0,7);ctx.arc(gx+15,135,48,0,7);ctx.arc(gx+52,155,34,0,7);ctx.fill();ctx.fillStyle='rgba(40,36,54,.18)';ctx.fillRect(gx-150,170,300,FLOOR-170);for(let i=0;i<8;i++){ctx.fillStyle='rgba(120,150,200,.5)';ctx.fillRect(gx-60+i*16,190+((t*3+i*29)%(FLOOR-200)),2,8)}ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(gx,140,3,0,7);ctx.arc(gx+20,140,3,0,7);ctx.fill();tp(gx+10,88,'THE GLOOM',8,'#5a5670')}
+    ethereal(1950,FLOOR,{c:'#7a7ab0',sit:true,t});tp(1950,FLOOR-124,'IVO',9,'#5fa0a0');
+    planks([[0,2150]],'#8a8698','rgba(40,30,60,.3)')},
+  front(t){if(this.lab||save.run.narrative)return;ctx.fillStyle=grad(0,0,'rgba(0,0,0,0)','rgba(0,0,0,0)');const g=ctx.createLinearGradient(340,0,760,0);g.addColorStop(0,'rgba(20,16,30,0)');g.addColorStop(1,'rgba(20,16,30,.88)');ctx.fillStyle=g;ctx.fillRect(340,0,2200,H)},
+  exitOpen:()=>!!save.run.narrative },
+
+/* ---------- 3 the lighthouse: motivational interviewing ---------- */
+{ name:'lighthouse',toy:1,gospel:1,w:2150,c0:'#b8c4cc',c1:'#5a6a74',spawn:60,fallX:420,card:'The light only turns when he says why he wants it to.',
+  hints:["Marlow's words float on the water as rafts. CHANGE TALK holds your weight. SUSTAIN TALK sinks. Read each pair and jump only on change talk.","Change talk (DARN-CAT): desire, ability, reasons, need, commitment. Sustain talk defends the drinking.","If a raft sinks, you wash back to the last safe raft. Also look for something hidden on the high ledge at the start."],
+  init(){this.th=trig([[60,"A lighthouse across dark water, its lamp out. Between here and there, Marlow's words float like rafts."],[1650,"Marlow: \"A woman with a lantern climbed up here once. She said she was looking for her client. She said you'd come.\""]]);const d=!!save.run.mi;this.sk=RAFTS.map(()=>[0,0]);this.ok=RAFTS.map(()=>d);this.cp=[440,FLOOR];this.lit=d;this.bloom=d?1:0},
+  rx:c=>520+c*190,ry:(c,hi)=>hi?FLOOR-95:FLOOR-12,
+  sess:sessNeed(G13OLD[2].sess,2,'nosmoke'),
+  solids(){const s=solidsOf([[0,480],[1480,2150]]);s.push({x:150,y:FLOOR-95,w:90,h:12});RAFTS.forEach((r,c)=>[0,1].forEach(hi=>{const isC=(hi===r.hi),k=this.sk[c][hi];if(isC||k<30)s.push({x:this.rx(c),y:this.ry(c,hi)+(isC?0:k*2),w:140,h:12})}));return s},
+  items(){if(save.run.mi)return[];const it=[];const c=clueItem(195,FLOOR-95,'nosmoke',"A tin box. Inside, a bronze chip engraved: MARLOW · 10 YEARS SMOKE-FREE.");if(c)it.push(c);if(this.ok.every(Boolean))it.push(sessItem(1850,this.sess));return it},
+  update(){RAFTS.forEach((r,c)=>[0,1].forEach(hi=>{const on=P.on&&Math.abs(P.y+P.h-this.ry(c,hi))<4&&P.x+22>this.rx(c)&&P.x<this.rx(c)+140;if(hi===r.hi){if(on){this.cp=[this.rx(c)+60,this.ry(c,hi)];if(!this.ok[c]){this.ok[c]=true;this.bloom=Math.max(this.bloom,.07*this.ok.filter(Boolean).length);think('Change talk ('+RTYPE[c]+'): '+r.c.replace(/"/g,'')+' It holds.',4500)}}}else{if(on||this.sk[c][hi]>0){if(this.sk[c][hi]===0){missed(.4);think('Sustain talk: '+r.s.replace(/"/g,'')+' It argues for staying the same. It sinks.',5500)}this.sk[c][hi]=Math.min(60,this.sk[c][hi]+1)}if(this.sk[c][hi]>=60&&!on)this.sk[c][hi]=0}}));
+    if(P.y+P.h>FLOOR+40&&P.x>480&&P.x<1480){P.x=this.cp[0];P.y=this.cp[1]-58;P.vy=0;P.vx=0;if(P.carry){P.carry=null}}
+    if(!this.lit&&this.ok.every(Boolean)&&P.x>1500){this.lit=true;this.bloom=Math.max(this.bloom,.45);think("The lamp sputters on. You can't argue someone into changing. You help them hear their own reasons.",7000)}},
+  far(t){ctx.fillStyle='rgba(80,110,130,.35)';for(let i=0;i<12;i++){ctx.beginPath();ctx.ellipse(i*170+40,380+Math.sin(t*.02+i)*6,90,14,0,0,7);ctx.fill()}},
+  mid(t){prism(2150,t,'#c8d2d8','#5a6a74');
+    tb(250,150,330,'MOTIVATIONAL INTERVIEWING (MILLER, ROLLNICK): OARS, CHANGE TALK (DARN-CAT), ROLL WITH RESISTANCE, DEVELOP DISCREPANCY.',10,'#e8907a');
+    rr(150,FLOOR-95,90,12,3,'#7a8a94');drawClue(195,FLOOR-95,'nosmoke',t,'rgba(255,220,140,.7)');
+    ctx.fillStyle=grad(FLOOR-20,H,'rgba(70,110,130,.75)','rgba(20,40,60,.95)');ctx.fillRect(480,FLOOR-6,1000,H);ctx.strokeStyle='rgba(255,255,255,.3)';ctx.lineWidth=1.5;for(let i=0;i<30;i++){const x=480+((i*67+t*.6)%1000),y=FLOOR+4+(i*17)%70;line(x,y,x+24,y)}
+    RAFTS.forEach((r,c)=>[0,1].forEach(hi=>{const isC=hi===r.hi,k=this.sk[c][hi],x=this.rx(c),y=this.ry(c,hi)+(isC?0:k*2);if(!isC&&k>=30)return;ctx.save();ctx.globalAlpha=isC?1:1-k/40;rr(x,y,140,12,4,'#c9b088');for(let j=8;j<140;j+=20)rect(x+j,y+2,2,8,'#a08a68');tb(x+70,y-30,170,isC?r.c:r.s,9,'#e8907a');ctx.restore()}));
+    rr(1980,FLOOR-330,70,330,8,'#e8e0d4');for(let y=FLOOR-320;y<FLOOR;y+=40)rect(1980,y,70,16,'#b8605a');rr(1970,FLOOR-370,90,40,6,'#5a6a74');if(this.lit){glowDot(2015,FLOOR-350,90,'rgba(255,230,150,.85)');ctx.save();ctx.globalCompositeOperation='lighter';ctx.fillStyle='rgba(255,235,170,.18)';const a=Math.sin(T*.02)*.5;ctx.beginPath();ctx.moveTo(2015,FLOOR-350);ctx.lineTo(2015-900,FLOOR-350-200+a*300);ctx.lineTo(2015-900,FLOOR-350+40+a*300);ctx.fill();ctx.restore()}
+    ethereal(1850,FLOOR,{c:'#6a8aa8',sit:true,t});rr(1815,FLOOR-30,10,22,3,'#4a6a3a');tp(1850,FLOOR-124,'MARLOW',9,'#e8907a');
+    planks([[0,480],[1480,2150]],'#7a8a94','rgba(20,40,50,.3)')},
+  exitOpen:()=>!!save.run.mi },
+
+/* ---------- 4 the mirror room: the twist ---------- */
+{ name:'mirrorroom',toy:1,gospel:1,feat:[['vane',1450,{p:.12,a:.85}]],w:1750,c0:'#cfd0d6',c1:'#7a7c88',spawn:60,card:'Every client you met was waiting for you here.',
+  hints:["Walk along the mirror wall. Then talk to the reflection in the last mirror.","Look for a photo on the high ledge near the start.","Reflect, then find a time she was just herself, then summarize, then choose to come back."],
+  init(){this.th=trig([[60,"A long hall of mirrors. In each one, someone I helped: Clara, Vera, Bram, Mr. Abernathy, Leo, Noor, Ivo, Marlow."],[700,"My reflection is a step behind me. Then two."],[1250,"It stopped. It's just standing there, watching me walk."],[1450,"Dr. Vane's voice, through the headphones: \"Remy. It's time. Talk to her.\""]]);this.hist=[];this.bloom=save.run.helping?1:0},
+  sess:sessNeed(G13OLD[3].sess,1,'photo'),
+  solids(){const s=solidsOf([[0,1750]]);s.push({x:200,y:FLOOR-95,w:90,h:12});return s},
+  items(){if(save.run.helping)return[];const it=[];const c=clueItem(245,FLOOR-95,'photo',"A photo, soft at the corners: me at nine, painting at the kitchen table. Mom is laughing so hard she's crying. I'm not helping anyone. I'm just there.");if(c)it.push(c);it.push(sessItem(1560,this.sess));return it},
+  update(){this.hist.push(P.x);if(this.hist.length>200)this.hist.shift()},
+  far(t){},
+  mid(t){prism(1750,t,'#dcdde2','#7a7c88');
+    rr(250,90,1150,FLOOR-110,20,'rgba(235,238,245,.55)');ctx.strokeStyle='rgba(160,150,190,.8)';ctx.lineWidth=4;ctx.strokeRect(254,94,1142,FLOOR-118);
+    const C=['CLARA','VERA','BRAM','ABERNATHY','LEO','NOOR','IVO','MARLOW'],CC=['#bfe0ea','#a07ae0','#9a9ea4','#8a8aa0','#c9a24a','#c87aa0','#7a7ab0','#6a8aa8'];C.forEach((n,i)=>{const x=330+i*130,dk=P.x>x+60;ctx.save();ctx.globalAlpha=dk?.25:.8;ethereal(x,FLOOR-30,{c:CC[i],s:.9,t});ctx.restore();tp(x,FLOOR-140,n,7,'#7a7c88')});
+    const lag=Math.min(60,Math.max(0,(P.x-500)/10)),stop=P.x>1250,rx=stop?1240:(this.hist[Math.max(0,this.hist.length-1-Math.round(lag))]||P.x);if(!save.run.helping){ctx.save();ctx.globalAlpha=.5;ctx.beginPath();ctx.rect(254,94,1142,FLOOR-118);ctx.clip();drawRemy(rx,FLOOR-88,stop?-1:1,T,!stop&&Math.abs(rx-P.x)>2,false);ctx.restore()}
+    rr(200,FLOOR-95,90,12,3,'#9a9caa');drawClue(245,FLOOR-95,'photo',t);
+    rr(1500,FLOOR-280,120,280,60,'#e8eaf0');ctx.fillStyle='#cfd8e6';ctx.beginPath();ctx.ellipse(1560,FLOOR-140,52,128,0,0,7);ctx.fill();ctx.save();ctx.beginPath();ctx.ellipse(1560,FLOOR-140,52,128,0,0,7);ctx.clip();drawRemy(1550,FLOOR-66,-1,T,false,false);ctx.restore();tp(1560,FLOOR-300,'REMY',9,'#7a7c88');
+    planks([[0,1750]],'#9a9caa','rgba(40,40,60,.3)')},
+  exitOpen:()=>false }
+];
+
 const RECALL10=[
  {q:"\"You sound overwhelmed\" is a ___.",o:['reflection of feeling','paraphrase','closed question'],a:0,w:"Reflection = feeling. Paraphrase = content."},
  {q:"In SOLER, the L stands for ___.",o:['lean toward the client','listen','look away'],a:0,w:"Squarely, Open posture, Lean in, Eye contact, Relaxed (Egan)."},
@@ -4163,8 +4362,8 @@ const ROOMS17=[
   init(){this.th=trig([[60,"Vale & Associates: therapist to the stars. I'm the newest counselor. A pop star's file is lying open on my desk."],[700,"\"Confidentiality is my duty. Privilege is HER right, in court. Only she can waive it.\" Dr. Vale's first lesson."]]);this.reset();this.file={x:260,fy:FLOOR-56,label:'CELESTE MOREAU · SESSION NOTES'};this.done=!!save.run.confidentiality;this.cov=[{x:560,w:80},{x:900,w:80}]},
   reset(){this.n={x:1150,dir:-1,t:0,flash:0};if(this.file&&this.file.held){this.file.held=false;P.carry=null}if(this.file){this.file.x=260;this.file.fy=FLOOR-56}},
   hidden(){const c=P.x+11;return this.cov.some(o=>c>o.x-2&&c<o.x+o.w+2)},
-  solids(){return[...solidsOf([[0,1500]]),{x:220,y:FLOOR-56,w:80,h:56},...(this.done?[]:[{x:1380,y:FLOOR-240,w:26,h:240}])]},
-  items(){if(this.done)return[];if(P.carry)return[{x:1240,y:FLOOR-120,act:()=>{P.carry=null;this.file.held=false;this.file.gone=true;this.done=true;save.run.confidentiality=1;persist();think("Locked. Confidentiality is the counselor's ethical duty to protect what clients share. It has limits: danger to self or others, abuse, a court order, and the client's own written consent.",9500);unlock('confidentiality')}}];return this.file.gone?[]:[{x:260,y:FLOOR-110,fy:FLOOR,act:()=>holdItem(this.file)}]},
+  solids(){return[...solidsOf([[0,1500]]),{x:238,y:FLOOR-56,w:44,h:56},...(this.done?[]:[{x:1380,y:FLOOR-240,w:26,h:240}])]},
+  items(){if(this.done)return[];if(P.carry)return[{x:1240,y:FLOOR-120,act:()=>{P.carry=null;this.file.held=false;this.file.gone=true;this.done=true;save.run.confidentiality=1;persist();think("Locked. Confidentiality is the counselor's ethical duty to protect what clients share. It has limits: danger to self or others, abuse, a court order, and the client's own written consent.",9500);unlock('confidentiality')}}];return this.file.gone?[]:[{x:260,y:FLOOR-110,act:()=>holdItem(this.file)}]},
   drop(){dropHome()},
   update(){const n=this.n;n.t++;n.x+=n.dir*1.3;if(n.x<420){n.dir=1}if(n.x>1300){n.dir=-1}n.flash=(n.t%140)<14?1:0;
     const c0=P.x+11,o=this.cov.find(o=>c0>o.x-2&&c0<o.x+o.w+2);if(o&&!key.left&&!key.right&&P.on)P.x+=(o.x+o.w/2-c0)*.25;
@@ -4172,7 +4371,7 @@ const ROOMS17=[
   far(t){for(let i=0;i<10;i++){neon(i*170+80,80+(i%2)*30,['★','♦','✦'][i%3],20,'rgba(255,80,160,.5)')}},
   mid(t){velvet(1500,t);
     neon(330,110,'VALE & ASSOCIATES',18,'#ff5fa2');tb(330,170,300,'CONFIDENTIALITY: AN ETHICAL DUTY. PRIVILEGED COMMUNICATION: A LEGAL RIGHT THAT BELONGS TO THE CLIENT.',9,'#e0b45a');
-    rr(220,FLOOR-56,80,56,4,'#5a2a1a');if(!this.file.held&&!this.file.gone){rr(this.file.x-18,this.file.fy-8,36,8,2,'#f6f1e6');glowDot(this.file.x,this.file.fy-6,20,'rgba(255,240,200,.5)')}
+    rr(238,FLOOR-56,44,56,4,'#5a2a1a');if(!this.file.held&&!this.file.gone){rr(this.file.x-18,this.file.fy-8,36,8,2,'#f6f1e6');glowDot(this.file.x,this.file.fy-6,20,'rgba(255,240,200,.5)')}
     this.cov.forEach(o=>{});
     rr(1210,FLOOR-130,60,130,4,'#2a2a30');rect(1215,FLOOR-125,50,4,'#e0b45a');tp(1240,FLOOR-145,'LOCKED CABINET',8,'#e0b45a');
     headline(800,200,save.run.confidentiality?'NOTHING TO REPORT':'POP STAR\'S THERAPY SECRETS: EXCLUSIVE?');
