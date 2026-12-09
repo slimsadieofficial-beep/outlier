@@ -119,7 +119,7 @@ h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;margin:0
 <div id="hub" class="ov">
   <h1>Out<b>l</b>ier</h1>
   <p class="sub">The Institute is waiting for you to be average.</p>
-  <div class="hubrow"><button class="btn" id="hFiles">Case files</button><button class="btn" id="hSet">Settings</button><button class="btn" id="hDev">The Dollhouse ↓</button><button class="btn" id="hGos">The Gospel Rooms ↓</button><button class="btn main" id="hMir">The Mirror District ↓</button></div>
+  <div class="hubrow"><button class="btn" id="hFiles">Case files</button><button class="btn" id="hSet">Settings</button><button class="btn" id="hDev">The Dollhouse ↓</button><button class="btn" id="hGos">The Gospel Rooms ↓</button><button class="btn" id="hMir">The Mirror District ↓</button><button class="btn main" id="hEth">Ethics demo ↓</button></div>
   <div id="wings"></div>
   <p class="later">Chapters marked Test are new: play them and tell Claude what you think. Three more wings open later: Ethics, Career and Group.</p>
   <p class="later">Play sideways. Move, jump, and tap the hand to use things. Stuck? Tap the light bulb for a hint.<span class="keys"> Keyboard: arrows or A/D, Space to jump, E to use, H for a hint, J for case files.</span></p>
@@ -800,7 +800,19 @@ const FILES=[
   why:'Multicultural counseling isn\'t complete without addressing the systems that harm clients.',
   ex:'<b>ACA Advocacy Competencies</b> (Lewis et al.): client/student, school/community, and public arena levels, each acting <b>with</b> or <b>on behalf of</b> clients.',
   trap:'MSJCC start with the counselor\'s own self-awareness, not with learning about clients.',
-  say:'Your client is repeatedly denied housing. Give one advocacy action at each level.'}
+  say:'Your client is repeatedly denied housing. Give one advocacy action at each level.'},
+ {id:'confidentiality',ch:17,t:'Confidentiality and privilege',w:'Ethics demo: the green room',
+  what:'<b>Confidentiality</b>: the counselor\'s ethical duty to protect what clients share. <b>Privileged communication</b>: a legal right, defined by state law, that protects clients from having counselors testify about them. The privilege belongs to the <b>client</b>, who can waive it.',
+  why:'Trust depends on privacy. Clients need to know what stays private and what doesn\'t, from the very first session (informed consent).',
+  ex:'Common limits: danger to self or others (duty to warn or protect, <i>Tarasoff</i>), suspected child or elder abuse, a court order, and the client\'s written consent. HIPAA protects health records; FERPA protects school records; 42 CFR Part 2 protects substance use treatment records.',
+  trap:'A subpoena is not the same as a court order. With a subpoena, contact the client and get legal advice; don\'t just hand over records.',
+  say:'A reporter calls asking whether a celebrity is your client. What can you say?'},
+ {id:'dualrel',ch:17,t:'Boundaries and dual relationships',w:'Ethics demo: the afterparty',
+  what:'<b>Multiple (dual) relationships</b>: having another role with a client besides counselor (friend, business partner, relative). The ACA Code says to avoid nonprofessional relationships that could harm the client, and to weigh potential benefits when a relationship might help.',
+  why:'Extra roles can cloud judgment, exploit the power difference, and confuse the client.',
+  ex:'<b>Boundary crossing</b> (attending a client\'s graduation, a small gift) may be beneficial if it\'s for the client\'s welfare and documented. <b>Boundary violation</b> harms the client. Sexual or romantic relationships with current clients are prohibited, and with former clients for <b>5 years</b> (ACA), then only if not exploitative.',
+  trap:'Gifts: consider monetary value, the client\'s motivation, the counselor\'s motivation, timing, and culture. Social media: no personal "friending" of clients.',
+  say:'A client invites you to her wedding. What would you consider before deciding?'}
 ];
 function unlock(id){
   if(!id||save.files.includes(id))return;save.files.push(id);persist();
@@ -814,7 +826,7 @@ function fileHTML(f){return`<section class="file"><h3>${f.t}</h3><p class="where
   <div class="fp key"><b>Exam trap.</b> ${f.trap}</div>
   <details class="say"><summary>Say it back</summary><p>${f.say}</p><p class="hintline">Answer it out loud or in your head before you look anything up. Explaining it in your own words is what makes it stick.</p></details></section>`}
 function renderJournal(){
-  const groups=[[1,'Chapter 1: Intake'],[2,'Chapter 2: The Calibration Floor'],[3,'Chapter 3: The Specimen Archive'],[4,'Chapter 4: The Trial Floors'],[5,'Chapter 5: The Mean Engine'],[6,'Chapter 6: The Tail'],[7,'Dollhouse 1: The Nursery'],[8,'Dollhouse 2: The Schoolhouse'],[9,'Dollhouse 3: The Upper Floors'],[10,'Gospel Rooms 1: Intake'],[11,'Gospel Rooms 2: The Machine'],[12,'Gospel Rooms 3: The Basement'],[13,'Gospel Rooms 4: The Last Session'],[14,'Mirror District 1: The Rotating Quarter'],[15,'Mirror District 2: The Mirrored Streets'],[16,'Mirror District 3: The Glass Ministry']];
+  const groups=[[1,'Chapter 1: Intake'],[2,'Chapter 2: The Calibration Floor'],[3,'Chapter 3: The Specimen Archive'],[4,'Chapter 4: The Trial Floors'],[5,'Chapter 5: The Mean Engine'],[6,'Chapter 6: The Tail'],[7,'Dollhouse 1: The Nursery'],[8,'Dollhouse 2: The Schoolhouse'],[9,'Dollhouse 3: The Upper Floors'],[10,'Gospel Rooms 1: Intake'],[11,'Gospel Rooms 2: The Machine'],[12,'Gospel Rooms 3: The Basement'],[13,'Gospel Rooms 4: The Last Session'],[14,'Mirror District 1: The Rotating Quarter'],[15,'Mirror District 2: The Mirrored Streets'],[16,'Mirror District 3: The Glass Ministry'],[17,'Ethics demo']];
   $('jlist').innerHTML=groups.map(([c,name])=>`<h3 class="jch">${name}</h3>`+FILES.filter(f=>f.ch===c).map(f=>save.files.includes(f.id)?fileHTML(f):`<section class="file locked"><h3>Locked file</h3><p class="where">Keep exploring the Institute.</p></section>`).join('')+(c===3?podLog():'')).join('');
 }
 function podLog(){const got=save.pods||[];return`<section class="file"><h3>Specimen log: ${got.length} of 12</h3><p class="where">Collected from the glass pods in Chapter 3</p><ul>${PODS.map((p,i)=>got.includes(i)?`<li><b>${p.n}</b>: ${p.f}</li>`:`<li class="lockedli">Not logged yet</li>`).join('')}</ul><p class="fp"><b>Also on the shelves:</b> WPPSI (young children), WJ and WRAT and KTEA (achievement), ACT and GRE (aptitude), MCMI-IV, 16PF and CPI (personality), BAI, PHQ-9 and GAD-7, AUDIT and CAGE and SASSI (substance use), MoCA and MMSE (cognitive screening), C-SSRS (suicide risk).</p></section>`}
@@ -3095,7 +3107,7 @@ function pickCard(i){const R=S.s.rounds[S.r],o=R.opts[i],last=S.r===S.s.rounds.l
   if(o.ok){room.bloom=Math.max(room.bloom||0,Math.min(1,.35+.65*(S.r+1)/S.s.rounds.length));$('sc').querySelectorAll('.scard').forEach(b=>{b.disabled=true;if(+b.dataset.i===i)b.classList.add('ok')});
     $('sf').innerHTML=`<p class="good">${o.resp?`<b>${S.s.who}:</b> “${o.resp}” `:''}</p><p class="why">${o.why}</p><button class="btn main" id="sNext">${last?'End session':'Continue'}</button>`;
     $('sNext').onclick=()=>{S.r++;S.tried=[];if(S.r>=S.s.rounds.length){const s=S.s;S=null;$('sess').hidden=true;$('pad').hidden=false;paused=false;s.done&&s.done()}else renderSess()}}
-  else{S.tried.push(i);missed();room.dim=50;renderSess();$('sf').innerHTML=`<p class="bad">${o.resp?`<b>${S.s.who}:</b> “${o.resp}” `:''}</p><p class="why">${o.why}</p>`}}
+  else{S.tried.push(i);missed();room.dim=50;renderSess();const hd=o.resp&&o.resp.startsWith('THE NEXT MORNING');$('sf').innerHTML=`<p class="bad">${o.resp?(hd?`<b style="letter-spacing:.04em">${o.resp}</b>`:`<b>${S.s.who}:</b> “${o.resp}” `):''}</p><p class="why">${o.why}</p>`}}
 function closeSession(){if(!S)return;S=null;$('sess').hidden=true;$('pad').hidden=false;paused=false}
 function sessItem(x,sess,cond){return{x,y:FLOOR-130,act:()=>{if(cond&&!cond())return;openSession(sess)}}}
 /* ================= gospel 1: intake ================= */
@@ -4057,6 +4069,104 @@ const RECALL16=[
  {q:"The first MSJCC domain is counselor ___.",o:['self-awareness','advocacy','relationship'],a:0,w:"Self-awareness → client worldview → relationship → interventions and advocacy."},
  {q:"The ACA Advocacy Competencies work at the client, community and ___ levels.",o:['public arena','federal','school board'],a:0,w:"Acting with, or on behalf of, clients."}
 ];
+/* ================= ethics demo: the hearing ================= */
+function drawSloane(x,y,face,t,moving,air){const cx=x+11,by=y+58;ctx.save();ctx.translate(cx,by);ctx.scale(face*1.06,1.06);ctx.shadowColor='rgba(255,60,140,.45)';ctx.shadowBlur=6;
+  const sw=moving?Math.sin(t*.28)*9:0;ctx.lineCap='round';ctx.strokeStyle='#1a1418';ctx.lineWidth=4.5;
+  if(air){line(-1,-22,6,-8);line(6,-8,3,-1);line(1,-22,-5,-11);line(-5,-11,-2,-3)}else{line(-1,-22,sw,-2);line(1,-22,-sw,-2)}
+  ctx.fillStyle='#b0203f';if(!air){rr(sw-2,-4,7,4,2,'#b0203f');rr(-sw-2,-4,7,4,2,'#b0203f')}
+  const bg=ctx.createLinearGradient(-9,0,9,0);bg.addColorStop(0,'#0f4a3a');bg.addColorStop(1,'#1f7a5e');ctx.fillStyle=bg;ctx.beginPath();ctx.moveTo(-8,-46);ctx.lineTo(8,-46);ctx.lineTo(9,-22);ctx.lineTo(-9,-22);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#120e10';ctx.beginPath();ctx.moveTo(-2,-46);ctx.lineTo(2,-46);ctx.lineTo(0,-34);ctx.fill();ctx.strokeStyle='#1f7a5e';ctx.lineWidth=3.5;line(3,-43,5-sw*.4,-28);line(-3,-43,-5+sw*.4,-29);
+  ctx.fillStyle='#e0b45a';ctx.beginPath();ctx.arc(6,-29,2.6,0,7);ctx.fill();
+  ctx.fillStyle='#e2b996';ctx.beginPath();ctx.arc(1,-53,7.5,0,7);ctx.fill();
+  ctx.fillStyle='#0c0a0c';ctx.beginPath();ctx.moveTo(-9,-45);ctx.lineTo(-10,-57);ctx.quadraticCurveTo(-8,-64,1,-63);ctx.quadraticCurveTo(10,-63,9,-55);ctx.lineTo(9,-48);ctx.lineTo(5,-48);ctx.lineTo(6,-56);ctx.quadraticCurveTo(0,-57,-5,-56);ctx.lineTo(-5,-45);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#c0203f';ctx.beginPath();ctx.arc(5,-49,1.3,0,7);ctx.fill();ctx.fillStyle='#e0b45a';ctx.beginPath();ctx.arc(-6,-48,1.6,0,7);ctx.fill();ctx.restore()}
+function neon(x,y,t,size,col){ctx.save();ctx.shadowColor=col;ctx.shadowBlur=14;sign(x,y,t,size,col);ctx.restore()}
+function velvet(w,t,c1,c2){ctx.fillStyle=grad(0,FLOOR,c1||'#3a0f22',c2||'#14060d');ctx.fillRect(0,0,w,FLOOR);for(let x=0;x<w;x+=60){ctx.fillStyle='rgba(0,0,0,.18)';ctx.fillRect(x+30,0,30,FLOOR)}}
+function headline(x,y,t){rr(x-110,y-40,220,80,3,'#f6f1e6');rect(x-110,y-40,220,16,'#c0203f');sign(x,y-28,'THE DAILY WHISPER',9,'#fff');const fs=Math.round(10*TS());ctx.font=`900 ${fs}px Karla, sans-serif`;ctx.textAlign='center';ctx.fillStyle='#1a1418';wrapLines(t,200).forEach((l,i)=>ctx.fillText(l,x,y-4+i*fs*1.2))}
+function paparazzo(x,t,dir,flash){ctx.save();ctx.translate(x,FLOOR);ctx.scale(dir,1);ctx.fillStyle='#1a1418';ctx.beginPath();ctx.moveTo(-10,-52);ctx.lineTo(10,-52);ctx.lineTo(13,-16);ctx.lineTo(-13,-16);ctx.fill();ctx.strokeStyle='#1a1418';ctx.lineWidth=5;line(-4,-18,-6,0);line(4,-18,6,0);ctx.beginPath();ctx.arc(0,-60,8,0,7);ctx.fill();rect(-12,-70,24,5,'#1a1418');rr(8,-50,16,12,2,'#2a2428');ctx.fillStyle=flash?'#fff':'#6a6a70';ctx.beginPath();ctx.arc(24,-44,4,0,7);ctx.fill();ctx.restore()}
+const ROOMS17=[
+/* ---------- demo 1: the green room (stealth + confidentiality) ---------- */
+{ name:'greenroom',toy:1,eth:1,w:1500,c0:'#3a0f22',c1:'#14060d',spawn:60,card:'In this building, every secret has a price, and a photographer.',
+  hints:["Pick up Celeste's file from the desk and carry it to the locked cabinet. A photographer is prowling with his camera.","Hide behind the velvet curtains when his flash points your way. If he catches the file, the Retouch rewinds you.","Move when he's walking away from you. Curtains at the middle and the far end."],
+  init(){this.th=trig([[60,"Vale & Associates: therapist to the stars. I'm the newest counselor. A pop star's file is lying open on my desk."],[700,"\"Confidentiality is my duty. Privilege is HER right, in court. Only she can waive it.\" Dr. Vale's first lesson."]]);this.reset();this.file={x:260,fy:FLOOR-56,label:'CELESTE MOREAU · SESSION NOTES'};this.done=!!save.run.confidentiality;this.cov=[{x:560,w:80},{x:900,w:80}]},
+  reset(){this.n={x:1150,dir:-1,t:0,flash:0};if(this.file&&this.file.held){this.file.held=false;P.carry=null}if(this.file){this.file.x=260;this.file.fy=FLOOR-56}},
+  hidden(){const c=P.x+11;return this.cov.some(o=>c>o.x-2&&c<o.x+o.w+2)},
+  solids(){return[...solidsOf([[0,1500]]),{x:220,y:FLOOR-56,w:80,h:56},...(this.done?[]:[{x:1380,y:FLOOR-240,w:26,h:240}])]},
+  items(){if(this.done)return[];if(P.carry)return[{x:1240,y:FLOOR-120,act:()=>{P.carry=null;this.file.held=false;this.file.gone=true;this.done=true;save.run.confidentiality=1;persist();think("Locked. Confidentiality is the counselor's ethical duty to protect what clients share. It has limits: danger to self or others, abuse, a court order, and the client's own written consent.",9500);unlock('confidentiality')}}];return this.file.gone?[]:[{x:260,y:FLOOR-110,fy:FLOOR,act:()=>holdItem(this.file)}]},
+  drop(){dropHome()},
+  update(){const n=this.n;n.t++;n.x+=n.dir*1.3;if(n.x<420){n.dir=1}if(n.x>1300){n.dir=-1}n.flash=(n.t%140)<14?1:0;
+    const c0=P.x+11,o=this.cov.find(o=>c0>o.x-2&&c0<o.x+o.w+2);if(o&&!key.left&&!key.right&&P.on)P.x+=(o.x+o.w/2-c0)*.25;
+    if(P.carry&&!this.hidden()){const d=(c0-n.x)*n.dir;if(d>0&&d<260&&n.flash)caught()}},
+  far(t){for(let i=0;i<10;i++){neon(i*170+80,80+(i%2)*30,['★','♦','✦'][i%3],20,'rgba(255,80,160,.5)')}},
+  mid(t){velvet(1500,t);
+    neon(330,110,'VALE & ASSOCIATES',18,'#ff5fa2');tb(330,170,300,'CONFIDENTIALITY: AN ETHICAL DUTY. PRIVILEGED COMMUNICATION: A LEGAL RIGHT THAT BELONGS TO THE CLIENT.',9,'#e0b45a');
+    rr(220,FLOOR-56,80,56,4,'#5a2a1a');if(!this.file.held&&!this.file.gone){rr(this.file.x-18,this.file.fy-8,36,8,2,'#f6f1e6');glowDot(this.file.x,this.file.fy-6,20,'rgba(255,240,200,.5)')}
+    this.cov.forEach(o=>{});
+    rr(1210,FLOOR-130,60,130,4,'#2a2a30');rect(1215,FLOOR-125,50,4,'#e0b45a');tp(1240,FLOOR-145,'LOCKED CABINET',8,'#e0b45a');
+    headline(800,200,save.run.confidentiality?'NOTHING TO REPORT':'POP STAR\'S THERAPY SECRETS: EXCLUSIVE?');
+    const n=this.n;if(n.flash){ctx.save();ctx.globalCompositeOperation='lighter';ctx.fillStyle='rgba(255,255,255,.35)';ctx.beginPath();ctx.moveTo(n.x+24*n.dir,FLOOR-44);ctx.lineTo(n.x+260*n.dir,FLOOR-150);ctx.lineTo(n.x+260*n.dir,FLOOR+10);ctx.fill();ctx.restore()}
+    paparazzo(n.x,t,n.dir,n.flash);
+    if(!this.done)rect(1380,FLOOR-240,26,240,'#2a1018');
+    planks([[0,1500]],'#2a1018','rgba(255,80,160,.08)')},
+  front(t){this.cov.forEach(o=>{rr(o.x,FLOOR-190,o.w,190,4,'#6a0f2a');for(let k=0;k<4;k++)rect(o.x+6+k*20,FLOOR-190,6,190,'rgba(0,0,0,.25)');rect(o.x-6,FLOOR-196,o.w+12,8,'#e0b45a')})},
+  exitOpen(){return this.done} },
+
+/* ---------- demo 2: the afterparty (dual relationships + rewind) ---------- */
+{ name:'afterparty',toy:1,eth:1,w:1200,c0:'#2a0a2a',c1:'#0e040e',spawn:60,card:'Celeste Moreau wants a counselor. She also wants a best friend.',
+  hints:["Talk to Celeste. If a choice goes badly, you'll see tomorrow's headline, and the Retouch rewinds you to try again.","Counselors avoid extra relationships with clients that could harm them or cloud judgment.","Session: decline the party kindly, handle the gift thoughtfully, and keep social media professional."],
+  init(){this.th=trig([[60,"Celeste's afterparty. Glitter on the floor, my client in a silver dress, waving me over."]])},
+  sess:{who:'CELESTE MOREAU',rounds:[
+   {say:"You HAVE to come to my birthday party Saturday. You're basically my best friend now.",opts:[
+    {k:'Genuine',t:'I\'m honored you\'d want me there. To keep our sessions a safe space just for you, I keep our relationship to sessions.',ok:true,resp:'...Okay. That\'s actually kind of nice. Nobody keeps anything just for me.',why:'Avoid nonprofessional relationships that could harm the client or impair judgment (ACA A.6). Declining warmly protects the therapy.'},
+    {k:'Advice',t:'Sure! I\'ll stay for one drink.',resp:'THE NEXT MORNING: "POP STAR\'S THERAPIST DANCES ON TABLES AT B-DAY BASH." ⟲ RETOUCH',why:'A social relationship with a current client is a boundary violation risk: it blurs roles and can harm her.'},
+    {k:'Judge',t:'That would be totally inappropriate.',resp:'(She goes quiet. She cancels her next session.)',why:'Right boundary, wrong delivery. Shaming her damages the relationship.'},
+    {k:'Closed question',t:'Will there be press there?',why:'The press isn\'t the issue. The relationship is.'}]},
+   {say:"Okay, then take this. It's a little thank-you.",opts:[
+    {k:'Open question',t:'That\'s so thoughtful. Can we talk about what giving me a gift means to you, before I decide?',ok:true,resp:'(It\'s a handwritten card and a candle.) I just wanted you to know it helped.',why:'The ACA Code (A.10.f) asks counselors to weigh the gift\'s value, the client\'s motivation, the timing, and cultural norms. Small, symbolic gifts may be fine.'},
+    {k:'Advice',t:'(Accept the diamond watch inside.)',resp:'THE NEXT MORNING: "THERAPIST SPOTTED WEARING CLIENT\'S $40K WATCH." ⟲ RETOUCH',why:'An expensive gift can create obligation and a conflict of interest.'},
+    {k:'Judge',t:'I can never accept gifts.',resp:'(She looks hurt. In her family, refusing a gift is an insult.)',why:'A blanket refusal ignores culture and meaning. The Code calls for judgment, not a rigid rule.'},
+    {k:'Reassure',t:'You didn\'t have to do that!',why:'Polite, but skips the decision you need to make.'}]},
+   {say:"Last thing. I followed you on InstaFame. Follow me back?",opts:[
+    {k:'Genuine',t:'I don\'t connect with clients on personal social media. It protects your privacy, too.',ok:true,resp:'Fair. My fans would totally figure out who you are.',why:'ACA H.6: keep professional and personal online presences separate, and don\'t accept clients as friends on personal accounts. Ideally, explain this in informed consent at the start.'},
+    {k:'Advice',t:'Sure, following you now!',resp:'THE NEXT MORNING: "FANS UNMASK POP STAR\'S SECRET THERAPIST." ⟲ RETOUCH',why:'A public connection can reveal that she\'s in counseling, a confidentiality breach.'},
+    {k:'Judge',t:'You shouldn\'t have looked me up.',why:'Clients are curious. Set the boundary without shame.'},
+    {k:'Closed question',t:'Did you tell anyone you see me?',why:'Off target.'}]}],
+   done(){save.run.dualrel=1;persist();unlock('dualrel');think("No headlines tomorrow. Boundary crossings can sometimes help; boundary violations harm. The difference is the client's welfare.",8000)}},
+  solids(){return solidsOf([[0,1200]])},
+  items(){return save.run.dualrel?[]:[sessItem(820,this.sess)]},
+  far(t){for(let i=0;i<14;i++){ctx.fillStyle=`hsla(${(i*47+t)%360},80%,70%,.35)`;ctx.beginPath();ctx.arc(i*120+40,60+Math.sin(t*.03+i)*20,6,0,7);ctx.fill()}},
+  mid(t){velvet(1200,t,'#3a0f3a','#0e040e');for(let i=0;i<30;i++){ctx.fillStyle=`rgba(255,255,255,${.3+.3*Math.sin(t*.1+i)})`;ctx.fillRect((i*83)%1200,FLOOR-10-(i*17)%30,2,2)}
+    neon(600,90,'CELESTE ✦ 25',22,'#c38bff');tb(300,170,300,'ACA CODE: AVOID NONPROFESSIONAL RELATIONSHIPS WITH CLIENTS THAT COULD CAUSE HARM. BOUNDARY CROSSING ≠ BOUNDARY VIOLATION.',9,'#e0b45a');
+    person(820,FLOOR,{body:'#c8ccd8',skin:'#c9946c',hair:'#f0d080',long:true,dress:true,up:true});tp(820,FLOOR-80,'CELESTE',9,'#c38bff');
+    for(let i=0;i<5;i++)person(1000+i*40,FLOOR,{body:'#2a1a2a',hair:'#1a1a1a',a:.5,s:.9});
+    planks([[0,1200]],'#1a081a','rgba(200,120,255,.08)')},
+  exitOpen:()=>!!save.run.dualrel },
+
+/* ---------- demo 3: Dr. Vale's office (teaser) ---------- */
+{ name:'valeoffice',toy:1,eth:1,w:1100,c0:'#1e1418',c1:'#0a0608',spawn:60,card:'Dr. Vale records every session. For "training purposes."',
+  hints:["Walk to the shelf of tapes and tap it."],
+  init(){this.th=trig([[60,"Dr. Vale's office, after hours. A shelf of tapes, each labeled with a famous name."]]);this.seen=false},
+  solids(){return solidsOf([[0,1100]])},
+  items(){return this.seen?[]:[{x:760,y:FLOOR-130,act:()=>{this.seen=true;think("Recordings of every client, and no consent forms in the files. Recording sessions needs the client's informed consent. The last tape has my name on it, dated tomorrow.",9000);setTimeout(()=>startEnd(),5000)}}]},
+  far(t){},
+  mid(t){velvet(1100,t,'#24161c','#0a0608');rr(640,FLOOR-230,240,230,4,'#3a2418');for(let r=0;r<4;r++)for(let c=0;c<8;c++){rr(652+c*28,FLOOR-220+r*54,22,40,2,['#1a1418','#2a1a20'][(r+c)%2]);rect(654+c*28,FLOOR-214+r*54,18,6,'#f6f1e6')}if(!this.seen)glowDot(760,FLOOR-120,60,'rgba(255,90,160,.25)');
+    neon(300,120,'DR. VALE',20,'#ff5fa2');tb(300,190,280,'RECORDING A SESSION REQUIRES THE CLIENT\'S INFORMED CONSENT.',10,'#e0b45a');
+    rr(180,FLOOR-70,140,70,4,'#3a2418');rr(200,FLOOR-100,40,30,3,'#2a2a30');glowDot(220,FLOOR-86,16,'rgba(255,60,60,.6)');
+    planks([[0,1100]],'#1a1014','rgba(255,80,160,.06)')},
+  exitOpen:()=>false }
+];
+const RECALL17=[
+ {q:"Privileged communication is a legal right that belongs to the ___.",o:['client','counselor','court'],a:0,w:"Only the client can waive it. Confidentiality is the counselor's ethical duty."},
+ {q:"A boundary ___ can sometimes help; a boundary ___ harms the client.",o:['crossing, violation','violation, crossing','break, bend'],a:0,w:"The difference is the client's welfare."},
+ {q:"When deciding about a gift, the ACA Code asks you to consider value, motivation, timing and ___.",o:['culture','price only','your own wishes'],a:0,w:"ACA A.10.f."},
+ {q:"Accepting a current client as a friend on personal social media is ___.",o:['to be avoided','required','fine if they ask'],a:0,w:"ACA H.6: keep personal and professional online presences separate."},
+ {q:"Recording a session requires the client's ___.",o:['informed consent','verbal hint','supervisor\'s approval only'],a:0,w:"Always get consent before recording or observing."}
+];
+function drawE1(t){ctx.fillStyle=grad(0,H,'#24161c','#0a0608');ctx.fillRect(0,0,W,H);const k=Math.min(1,endT/200);
+  rr(W/2-60,180,120,80,4,'#2a2a30');rect(W/2-50,190,100,14,'#f6f1e6');sign(W/2,201,'SLOANE · TOMORROW, 11:42 PM',9,'#c0203f');drawSloane(W/2-130,FLOOR-58,1,0,false,false);
+  for(let i=0;i<10;i++){ctx.strokeStyle=`rgba(255,95,162,${.25*k})`;ctx.lineWidth=2;line(0,i*54+((endT*4)%54),W,i*54+((endT*4)%54))}vignette(.6);grain(.06);
+  if(endT>140){ctx.globalAlpha=Math.min(1,(endT-140)/70);tb(W/2,90,520,'The last tape has my name on it. It\'s dated tomorrow.',15,'#ff5fa2');ctx.globalAlpha=1}
+  if(endT>280){ctx.globalAlpha=Math.min(1,(endT-280)/60);tb(W/2,470,520,'END OF THE ETHICS DEMO. TELL CLAUDE WHAT YOU THINK.',12,'#e0b45a');ctx.globalAlpha=1}}
 /* ================= chapters & state ================= */
 const CHAPTERS=[
  {id:'ch1',n:1,t:'Intake',s:'Scales, norms, mean and skew, standard scores, SEM',rooms:ROOMS1,recall:RECALL1,end:'fall',next:'Chapter 2, The Calibration Floor, is next.'},
@@ -4074,7 +4184,8 @@ const CHAPTERS=[
  {id:'g4',wing:2,n:4,t:'The Last Session',s:'Solution-focused, narrative, motivational interviewing, the helping relationship',rooms:ROOMS13,recall:RECALL13,end:'g4',test:true,next:'That\'s the end of the Gospel Rooms. Culture is next.'},
  {id:'m1',wing:3,n:1,t:'The Rotating Quarter',s:'Emic and etic, Sue\'s worldview, Hofstede, cultural humility',rooms:ROOMS14,recall:RECALL14,end:'m1',test:true,next:'The Mirrored Streets are next.'},
  {id:'m2',wing:3,n:2,t:'The Mirrored Streets',s:'Cross, R/CID, Helms, acculturation, culture and family',rooms:ROOMS15,recall:RECALL15,end:'m2',test:true,next:'The Glass Ministry is next.'},
- {id:'m3',wing:3,n:3,t:'The Glass Ministry',s:'Privilege, intersectionality, microaggressions, broaching, cultural concepts of distress, MSJCC',rooms:ROOMS16,recall:RECALL16,end:'m3',test:true,next:'That\'s the end of the Mirror District. Ethics is next.'}
+ {id:'m3',wing:3,n:3,t:'The Glass Ministry',s:'Privilege, intersectionality, microaggressions, broaching, cultural concepts of distress, MSJCC',rooms:ROOMS16,recall:RECALL16,end:'m3',test:true,next:'That\'s the end of the Mirror District. Ethics is next.'},
+ {id:'e0',wing:4,n:'★',t:'Demo: The Green Room',s:'A 10–15 minute sample: confidentiality, boundaries, the Retouch rewind',rooms:ROOMS17,recall:RECALL17,end:'e1',test:true,next:'That\'s the Ethics demo. Tell Claude what works and what doesn\'t; the full wing gets built from your notes.'}
 ];
 if(save.active===undefined){save.active=save.room>0&&!save.done.ch1;save.ch=0}
 let chI=save.ch||0,ROOMS=CHAPTERS[chI].rooms||ROOMS1;
@@ -4087,7 +4198,7 @@ function respawn(x){P.x=x;P.y=FLOOR-58;P.vx=P.vy=0;if(P.carry){P.carry.held=fals
 function caught(){if(mode!=='play')return;mode='caught';caughtT=55}
 const overlap=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
 function missed(w){room.tm=(room.tm||0)+(w||1);room.misses=(room.misses||0)+(w||1);if(room.misses>=5){room.misses=0;hint(true)}}
-const SKIPFILES={intake:['z'],sorting:['noir'],normline:['norm'],balance:['center'],bell:['curve'],error:['sem'],relbay:['relTypes'],length:['relFactors'],vault:['valTypes'],screen:['sensSpec'],items:['items'],fair:['bias'],archive:['intake'],helmet:['wechsler'],inkblot:['projective'],truefalse:['mmpi'],mindwin:['mse'],dsm:['dsm'],net:['risk'],recruit:['hyp'],sampling:['sampling'],wheel:['assign'],blind:['blind'],sabotage:['threatsInt'],watched:['threatsExt'],jfile:['designs'],sea:['descinf'],corr:['corr'],court:['pvals'],power:['power'],chooser:['tests'],core:['regress'],tail:['qual'],listen:['traditions'],bridge:['trust'],streams:['mixed'],kitchen:['progeval'],consent:['irb'],nursery:['piagetSM','freud'],firstfloors:['erik1'],fit:['temper'],nanny:[],strange:['attach'],mountains:['preop'],pour:['conserve'],scaffold:['zpd'],bobo:['learning'],seriation:['concrete'],parenting:['baumrind'],moral:['kohlberg'],pendulum:['formal'],audience:['elkind'],wigs:['marcia'],nest:['bronf'],pairs:['erik6'],garden:['erik7'],library:['aging'],tide:['grief'],attic:['erik8'],clinic:['microskills'],glass:['personcentered'],opera:['gestalt'],desert:['existential'],factory:['cbt'],abc:['rebt'],ladder:['behavioral'],station:['reality'],basement:['psychoanalytic'],carnival:['adlerian'],clockwork:['family'],dawn:['sfbt'],archive:['narrative'],lighthouse:['mi'],mirrorroom:['helping'],guild:['emicetic'],towers:['worldview'],hofstede:['hofstede'],vacant:['humility'],spiral:['cross'],pool:['identitymodels'],harbor:['acculturation'],table:['familycult'],beams:['privilege'],gallery:['micro'],broach:['broaching'],names:['distress'],compass:['msjcc']};
+const SKIPFILES={intake:['z'],sorting:['noir'],normline:['norm'],balance:['center'],bell:['curve'],error:['sem'],relbay:['relTypes'],length:['relFactors'],vault:['valTypes'],screen:['sensSpec'],items:['items'],fair:['bias'],archive:['intake'],helmet:['wechsler'],inkblot:['projective'],truefalse:['mmpi'],mindwin:['mse'],dsm:['dsm'],net:['risk'],recruit:['hyp'],sampling:['sampling'],wheel:['assign'],blind:['blind'],sabotage:['threatsInt'],watched:['threatsExt'],jfile:['designs'],sea:['descinf'],corr:['corr'],court:['pvals'],power:['power'],chooser:['tests'],core:['regress'],tail:['qual'],listen:['traditions'],bridge:['trust'],streams:['mixed'],kitchen:['progeval'],consent:['irb'],nursery:['piagetSM','freud'],firstfloors:['erik1'],fit:['temper'],nanny:[],strange:['attach'],mountains:['preop'],pour:['conserve'],scaffold:['zpd'],bobo:['learning'],seriation:['concrete'],parenting:['baumrind'],moral:['kohlberg'],pendulum:['formal'],audience:['elkind'],wigs:['marcia'],nest:['bronf'],pairs:['erik6'],garden:['erik7'],library:['aging'],tide:['grief'],attic:['erik8'],clinic:['microskills'],glass:['personcentered'],opera:['gestalt'],desert:['existential'],factory:['cbt'],abc:['rebt'],ladder:['behavioral'],station:['reality'],basement:['psychoanalytic'],carnival:['adlerian'],clockwork:['family'],dawn:['sfbt'],archive:['narrative'],lighthouse:['mi'],mirrorroom:['helping'],guild:['emicetic'],towers:['worldview'],hofstede:['hofstede'],vacant:['humility'],spiral:['cross'],pool:['identitymodels'],harbor:['acculturation'],table:['familycult'],beams:['privilege'],gallery:['micro'],broach:['broaching'],names:['distress'],compass:['msjcc'],greenroom:['confidentiality'],afterparty:['dualrel'],valeoffice:[]};
 function hint(auto){if(mode!=='play'&&mode!=='caught')return;const hs=room.hints||[];if(!hs.length)return;
   if(!auto&&(room.hintsSeen||0)>=hs.length){$('skip').hidden=false;paused=true;return}
   think(hs[Math.min(hintLvl,hs.length-1)],9000,true);if(!auto)room.hintsSeen=(room.hintsSeen||0)+1;hintLvl=Math.min(hintLvl+1,hs.length-1);$('bHint').classList.remove('pulse');
@@ -4132,7 +4243,7 @@ function drawRoom(t){
   if(!room.toy){ctx.fillStyle='rgba(110,125,128,.12)';ctx.fillRect(0,0,W,H)}
   ctx.save();ctx.translate(-cam,0);room.mid&&room.mid(t);
   if(room.n&&room.n.on&&!(room.n.delay>0))drawOrderly(room.n,t);
-  if(room.possess){drawJune(room.jx-11,FLOOR-58,1,0,false,false);drawHelmet(room.jx+1,FLOOR-62);drawSpec(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.mv){if(P.on){ctx.fillStyle='rgba(30,20,40,.25)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawMira(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.gospel){if(P.on){ctx.fillStyle='rgba(30,12,24,.25)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawRemy(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.toy){if(P.on){ctx.fillStyle='rgba(30,12,24,.28)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawBallerina(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else drawJune(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on);
+  if(room.possess){drawJune(room.jx-11,FLOOR-58,1,0,false,false);drawHelmet(room.jx+1,FLOOR-62);drawSpec(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.eth){if(P.on){ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawSloane(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.mv){if(P.on){ctx.fillStyle='rgba(30,20,40,.25)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawMira(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.gospel){if(P.on){ctx.fillStyle='rgba(30,12,24,.25)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawRemy(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.toy){if(P.on){ctx.fillStyle='rgba(30,12,24,.28)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawBallerina(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else drawJune(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on);
   if(trail.length>10&&((chI===3&&save.run.jFree&&room.name!=='blind')||(chI===4&&!(room.name==='core'&&P.x>950))||(chI===5&&(save.jSaved||save.run.jFound)))){const q=trail[0];drawJ41(q.x-38*q.f,q.y,q.f,q.s,q.m,q.a,.7)}
   if(P.carry){if(P.carry.label)drawTag(P.x+11,P.y-12,P.carry.label,'rgba(255,232,180,.97)')}
   room.front&&room.front(t);
@@ -4141,7 +4252,7 @@ function drawRoom(t){
   if(!room.toy)fog(.2);
   ctx.save();ctx.globalCompositeOperation='lighter';for(let i=0;i<34;i++){const x=((i*263.7-cam*.6+t*(.08+i%5*.03))%(W+40)+W+40)%(W+40)-20,y=((i*131.3+t*(.05+i%3*.02)+Math.sin(t*.01+i)*10)%(FLOOR-20)+FLOOR)%(FLOOR-20);ctx.fillStyle=`rgba(255,250,235,${.05+.06*Math.sin(t*.03+i)})`;ctx.fillRect(x,y,2,2)}ctx.restore();
   room.overlay&&room.overlay(t);
-  if(room.mv){const f='saturate(.95) contrast(1.03)';if(lastF!==f){cv.style.filter=f;lastF=f}ctx.fillStyle='rgba(90,50,70,.06)';ctx.fillRect(0,0,W,H);vignette(.38);grain(.035)}else if(room.gospel){const b=room.bloom||0,f='saturate('+(.08+1.1*b).toFixed(2)+') contrast(1.05)';if(lastF!==f){cv.style.filter=f;lastF=f}if(b>0){ctx.save();ctx.globalCompositeOperation='soft-light';const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,'#ff8fc0');g.addColorStop(.35,'#ffd27a');g.addColorStop(.65,'#7fe0d0');g.addColorStop(1,'#a38cff');ctx.globalAlpha=.75*b;ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.globalCompositeOperation='source-over';ctx.globalAlpha=.22*b;[[.15,.25,'#ff9ec7'],[.5,.15,'#ffd98a'],[.82,.3,'#8fe3d0'],[.35,.6,'#b9a6ff']].forEach(([x,y,c])=>wash(W*x,H*y,170,110,c));ctx.restore();if(b>.6)for(let i=0;i<4;i++)bubble(120+i*230+Math.sin(T*.01+i)*30,90+(i%2)*70,14+i*5,T)}if(room.dim>0){ctx.fillStyle=`rgba(20,10,30,${room.dim/150})`;ctx.fillRect(0,0,W,H);room.dim--}ctx.fillStyle='rgba(60,40,50,.08)';ctx.fillRect(0,0,W,H);vignette(.45);grain(.05)}else if(room.toy){if(lastF){lastF=null;applySettings()}ctx.fillStyle='rgba(60,30,40,.12)';ctx.fillRect(0,0,W,H);vignette(.5);grain(.055)}else if(lastF){lastF=null;applySettings()}else{vignette();grain(.045)}
+  if(room.eth){if(lastF!=='none'){cv.style.filter='none';lastF='none'}vignette(.55);grain(.05)}else if(room.mv){const f='saturate(.95) contrast(1.03)';if(lastF!==f){cv.style.filter=f;lastF=f}ctx.fillStyle='rgba(90,50,70,.06)';ctx.fillRect(0,0,W,H);vignette(.38);grain(.035)}else if(room.gospel){const b=room.bloom||0,f='saturate('+(.08+1.1*b).toFixed(2)+') contrast(1.05)';if(lastF!==f){cv.style.filter=f;lastF=f}if(b>0){ctx.save();ctx.globalCompositeOperation='soft-light';const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,'#ff8fc0');g.addColorStop(.35,'#ffd27a');g.addColorStop(.65,'#7fe0d0');g.addColorStop(1,'#a38cff');ctx.globalAlpha=.75*b;ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.globalCompositeOperation='source-over';ctx.globalAlpha=.22*b;[[.15,.25,'#ff9ec7'],[.5,.15,'#ffd98a'],[.82,.3,'#8fe3d0'],[.35,.6,'#b9a6ff']].forEach(([x,y,c])=>wash(W*x,H*y,170,110,c));ctx.restore();if(b>.6)for(let i=0;i<4;i++)bubble(120+i*230+Math.sin(T*.01+i)*30,90+(i%2)*70,14+i*5,T)}if(room.dim>0){ctx.fillStyle=`rgba(20,10,30,${room.dim/150})`;ctx.fillRect(0,0,W,H);room.dim--}ctx.fillStyle='rgba(60,40,50,.08)';ctx.fillRect(0,0,W,H);vignette(.45);grain(.05)}else if(room.toy){if(lastF){lastF=null;applySettings()}ctx.fillStyle='rgba(60,30,40,.12)';ctx.fillRect(0,0,W,H);vignette(.5);grain(.055)}else if(lastF){lastF=null;applySettings()}else{vignette();grain(.045)}
 }
 
 /* ---------- chapter endings ---------- */
@@ -4193,7 +4304,7 @@ function drawLiftEnd(t){
   if(endT>240){ctx.globalAlpha=Math.min(1,(endT-240)/80);sign(W/2,90,'"which one is the real June?"',18,'#ffb3cb');ctx.globalAlpha=1}
   if(endT>330){ctx.globalAlpha=Math.min(1,(endT-330)/60);sign(W/2,490,'NEXT STOP: THE MEAN ENGINE',13,'rgba(140,240,235,.85)');ctx.globalAlpha=1}
 }
-function drawEnd(t){(CHAPTERS[chI].end==='mirror'?drawMirror:CHAPTERS[chI].end==='helmet'?drawHelmetEnd:CHAPTERS[chI].end==='lift'?drawLiftEnd:CHAPTERS[chI].end==='engine'?drawEngineEnd:CHAPTERS[chI].end==='tail'?drawTailEnd:CHAPTERS[chI].end==='crib'?drawCribEnd:CHAPTERS[chI].end==='wren'?drawWrenEnd:CHAPTERS[chI].end==='roof'?drawRoofEnd:CHAPTERS[chI].end==='g1'?drawG1:CHAPTERS[chI].end==='g2'?drawG2:CHAPTERS[chI].end==='g3'?drawG3:CHAPTERS[chI].end==='g4'?drawG4:CHAPTERS[chI].end==='m1'?drawM1:CHAPTERS[chI].end==='m2'?drawM2:CHAPTERS[chI].end==='m3'?drawM3:drawFall)(t);if(mode==='end'&&++endT===430)openNotebook()}
+function drawEnd(t){(CHAPTERS[chI].end==='mirror'?drawMirror:CHAPTERS[chI].end==='helmet'?drawHelmetEnd:CHAPTERS[chI].end==='lift'?drawLiftEnd:CHAPTERS[chI].end==='engine'?drawEngineEnd:CHAPTERS[chI].end==='tail'?drawTailEnd:CHAPTERS[chI].end==='crib'?drawCribEnd:CHAPTERS[chI].end==='wren'?drawWrenEnd:CHAPTERS[chI].end==='roof'?drawRoofEnd:CHAPTERS[chI].end==='g1'?drawG1:CHAPTERS[chI].end==='g2'?drawG2:CHAPTERS[chI].end==='g3'?drawG3:CHAPTERS[chI].end==='g4'?drawG4:CHAPTERS[chI].end==='m1'?drawM1:CHAPTERS[chI].end==='m2'?drawM2:CHAPTERS[chI].end==='m3'?drawM3:CHAPTERS[chI].end==='e1'?drawE1:drawFall)(t);if(mode==='end'&&++endT===430)openNotebook()}
 
 /* ---------- notebook recall ---------- */
 let rq=0,rscore=0,rorder=[];
@@ -4201,10 +4312,10 @@ function openNotebook(){mode='notebook';rq=0;rscore=0;$('notebook').hidden=false
 function renderNB(){
   const nb=$('nb'),C=CHAPTERS[chI],RC=C.recall;
   if(rq>=RC.length){save.done[C.id]=1;save.best[C.id]=Math.max(save.best[C.id]||0,rscore);persist();
-    nb.innerHTML=`<h2>Chapter ${C.n} complete</h2><p class="q">June kept ${rscore} of ${RC.length} memories.</p><p class="why">Everything you missed is explained in the case files, with a "say it back" question for each. ${C.next}</p><div class="opts"><button class="btn main" id="nbMap">Institute map</button><button class="btn" id="nbFiles">Read the case files</button></div>`;
+    nb.innerHTML=`<h2>Chapter ${C.n} complete</h2><p class="q">You kept ${rscore} of ${RC.length} memories.</p><p class="why">Everything you missed is explained in the case files, with a "say it back" question for each. ${C.next}</p><div class="opts"><button class="btn main" id="nbMap">Institute map</button><button class="btn" id="nbFiles">Read the case files</button></div>`;
     $('nbMap').onclick=()=>{$('notebook').hidden=true;showHub()};$('nbFiles').onclick=()=>toggleJournal(true);return}
   const it=RC[rq];rorder=shuffle([0,1,2]);
-  nb.innerHTML=`<p class="prog">June's notebook, page ${rq+1} of ${RC.length}: piece the memory back together before the wipe takes it.</p><p class="q">${it.q.replace('___','<u></u>')}</p><div class="opts">${rorder.map(i=>`<button class="btn" data-i="${i}">${it.o[i]}</button>`).join('')}</div><div id="nbw"></div>`;
+  nb.innerHTML=`<p class="prog">Memory check, page ${rq+1} of ${RC.length}: piece it back together before it fades.</p><p class="q">${it.q.replace('___','<u></u>')}</p><div class="opts">${rorder.map(i=>`<button class="btn" data-i="${i}">${it.o[i]}</button>`).join('')}</div><div id="nbw"></div>`;
   nb.querySelectorAll('.opts .btn').forEach(b=>b.onclick=()=>{
     const i=+b.dataset.i,ok=i===it.a;if(ok)rscore++;
     nb.querySelectorAll('.opts .btn').forEach(x=>{x.disabled=true;if(+x.dataset.i===it.a)x.classList.add('ok');else if(x===b)x.classList.add('no')});
@@ -4216,7 +4327,7 @@ function renderNB(){
 /* ---------- hub ---------- */
 function showHub(){
   mode='hub';paused=false;$('skipPill').hidden=true;$('hub').hidden=false;$('hud').hidden=true;$('pad').hidden=true;$('thought').classList.remove('on');$('notebook').hidden=true;
-  const WINGS=['Wing one: Assessment and Research · Outlier','Wing two: Development · The Dollhouse','Wing three: Counseling · The Gospel Rooms','Wing four: Culture · The Mirror District'];
+  const WINGS=['Wing one: Assessment and Research · Outlier','Wing two: Development · The Dollhouse','Wing three: Counseling · The Gospel Rooms','Wing four: Culture · The Mirror District','Wing five: Ethics · The Hearing (demo first)'];
   $('wings').innerHTML=WINGS.map((wn,w)=>`<section class="wing"><h3>${wn}</h3><div class="chs">`+CHAPTERS.map((c,i)=>{if((c.wing||0)!==w)return'';const live=!!c.rooms,inProg=live&&save.active&&save.ch===i;
     const st=(!live?'Coming soon':inProg?'Continue':save.done[c.id]?`Done · memory ${save.best[c.id]||0}/${c.recall.length}`:'Play')+(live&&c.test?' · Test':'');
     return`<button class="ch" ${live?'':'disabled'} data-i="${i}"><span class="n">${c.n}</span><span class="t"><b>${c.t}</b><span>${c.s}</span></span><span class="s">${st}</span></button>`}).join('')+'</div></section>').join('');
@@ -4231,7 +4342,7 @@ function startChapter(c,roomI,freshRun){
 $('bMap').onclick=()=>fadeTo(()=>showHub());
 $('sLeave').onclick=()=>closeSession();
 $('skipPill').onclick=()=>{};$('bSkip').onclick=()=>{if(mode==='play'||mode==='caught'){$('skip').hidden=false;paused=true}};
-$('hMir').onclick=()=>{const w=document.querySelectorAll('#wings .wing')[3];w&&w.scrollIntoView({behavior:'smooth'})};$('hGos').onclick=()=>{const w=document.querySelectorAll('#wings .wing')[2];w&&w.scrollIntoView({behavior:'smooth'})};$('hDev').onclick=()=>{const w=document.querySelectorAll('#wings .wing')[1];w&&w.scrollIntoView({behavior:'smooth'})};
+$('hEth').onclick=()=>{const w=document.querySelectorAll('#wings .wing')[4];w&&w.scrollIntoView({behavior:'smooth'})};$('hMir').onclick=()=>{const w=document.querySelectorAll('#wings .wing')[3];w&&w.scrollIntoView({behavior:'smooth'})};$('hGos').onclick=()=>{const w=document.querySelectorAll('#wings .wing')[2];w&&w.scrollIntoView({behavior:'smooth'})};$('hDev').onclick=()=>{const w=document.querySelectorAll('#wings .wing')[1];w&&w.scrollIntoView({behavior:'smooth'})};
 
 function frame(){
   T++;ctx.setTransform(R,0,0,R,0,0);
@@ -4242,7 +4353,7 @@ function frame(){
   if(mode==='hub'){room=ROOMS1[2];if(!room.th)room.init();room.cx+=1.05;cam=(Math.sin(T*.0015)*.5+.5)*(room.w-W);
     ctx.fillStyle=grad(0,H,room.c0,room.c1);ctx.fillRect(0,0,W,H);ctx.save();ctx.translate(-cam*.35,0);room.far(T);ctx.restore();ctx.save();ctx.translate(-cam,0);room.mid(T);ctx.restore();fog(.2);vignette();grain(.045)}
   else if(mode==='play'||mode==='caught'){drawRoom(T);
-    if(mode==='caught'){const n=caughtT/55;if(SET().calm){ctx.fillStyle=`rgba(0,0,0,${.85-.5*n})`;ctx.fillRect(0,0,W,H)}else{ctx.save();ctx.globalAlpha=.75*n+.25;ctx.fillStyle=grainPat||'#888';ctx.translate(-Math.random()*180,-Math.random()*180);ctx.fillRect(0,0,W+180,H+180);ctx.restore();ctx.fillStyle=`rgba(0,0,0,${.4*(1-n)})`;ctx.fillRect(0,0,W,H)}}}
+    if(mode==='caught'&&room.eth){const n=caughtT/55;ctx.fillStyle=`rgba(40,0,20,${.5*(1-n)+.2})`;ctx.fillRect(0,0,W,H);for(let i=0;i<14;i++){ctx.fillStyle=`rgba(255,95,162,${.25+.2*Math.random()})`;ctx.fillRect(0,(i*40+caughtT*9)%H,W,3)}neon(W/2,H/2,'⟲ RETOUCH',34,'#ff5fa2');sign(W/2,H/2+34,'REWINDING...',13,'#f6f1e6')}else if(mode==='caught'){const n=caughtT/55;if(SET().calm){ctx.fillStyle=`rgba(0,0,0,${.85-.5*n})`;ctx.fillRect(0,0,W,H)}else{ctx.save();ctx.globalAlpha=.75*n+.25;ctx.fillStyle=grainPat||'#888';ctx.translate(-Math.random()*180,-Math.random()*180);ctx.fillRect(0,0,W+180,H+180);ctx.restore();ctx.fillStyle=`rgba(0,0,0,${.4*(1-n)})`;ctx.fillRect(0,0,W,H)}}}
   else if(mode==='end'||mode==='notebook')drawEnd(T);
   if(fade.dir){fade.a+=fade.dir*.045;if(fade.dir>0&&fade.a>=1){fade.a=1;const cb=fade.cb;fade.cb=null;fade.dir=-1;cb&&cb()}else if(fade.dir<0&&fade.a<=0){fade.a=0;fade.dir=0}}
   if(fade.a>0){ctx.fillStyle=`rgba(0,0,0,${fade.a})`;ctx.fillRect(0,0,W,H)}
