@@ -121,7 +121,7 @@ h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;margin:0
 .file .where{margin:2px 0 6px;font-size:.82em;color:#a99fb0}
 .file p{margin:6px 0}.file ul{margin:6px 0;padding-left:20px}
 .file .key{border-left:3px solid var(--rasp);padding-left:10px}
-.file.locked{opacity:.45}
+.file.locked{opacity:.45}.lockedli{opacity:.45}
 .fp{margin:7px 0}.fp.key{border-left:3px solid var(--rasp);padding-left:10px}
 details.say{margin-top:8px;border:1px dashed rgba(214,51,108,.6);border-radius:10px;padding:6px 12px}details.say summary{cursor:pointer;font-weight:700;color:#ffb3cb;min-height:32px;display:flex;align-items:center}details.say p{margin:6px 0}.hintline{font-size:.85em;color:#b9b0bd}
 .jch{font-size:clamp(20px,calc(var(--u)*28px),28px);margin:14px 0 8px;color:#f6f0e6}
@@ -175,7 +175,7 @@ let R=1;
 function fit(){
   const vw=innerWidth,vh=innerHeight,w=Math.min(vw,vh*16/9),h=w*9/16;
   box.style.width=w+'px';box.style.height=h+'px';box.style.setProperty('--u',w/960);
-  R=Math.max(1,Math.min(1.6,(w/960)*(devicePixelRatio||1)));
+  R=Math.max(1,Math.min(2.2,(w/960)*(devicePixelRatio||1)));
   cv.width=Math.round(W*R);cv.height=Math.round(H*R);
   $('rotate').hidden=!(vh>vw&&matchMedia('(pointer:coarse)').matches);
 }
@@ -328,7 +328,49 @@ const FILES=[
   why:'If an ability test also measures language, culture or physical access, group differences reflect that irrelevant part (construct-irrelevant variance), not the ability.',
   ex:'The gate measured height, not ability. The box gave fair access without changing what was measured: an <b>accommodation</b>. A <b>modification</b> (like easier items) changes the construct itself.',
   trap:'<b>Griggs v. Duke Power</b> (1971): job tests must relate to the job. <b>Diana v. State Board of Education</b> (1970): children must be tested in their primary language. <b>Larry P. v. Riles</b> (1979): California barred IQ tests for placing Black students in classes for the "educable mentally retarded," the term used then. <b>Debra P. v. Turlington</b> (1981): a graduation test must cover what was actually taught.',
-  say:'A newly arrived student takes an English word-problem math test. What might the score really be measuring?'}
+  say:'A newly arrived student takes an English word-problem math test. What might the score really be measuring?'},
+ {id:'intake',ch:3,t:'The intake interview',w:'The intake desk',
+  what:'The intake gathers a <b>biopsychosocial</b> picture: presenting problem, psychiatric and medical history, family and social history, substance use, risk, strengths and goals.',
+  why:'It sets up diagnosis, treatment planning and safety, and it starts the working relationship.',
+  ex:'<b>Structured</b> interviews ask fixed questions in a fixed order (like the DIS). <b>Semi-structured</b> interviews have core questions plus follow-ups (like the SCID-5). <b>Unstructured</b> interviews follow the client.',
+  trap:'Structured = most reliable across interviewers, least flexible. Unstructured = most flexible and best for rapport, least reliable. The SCID-5 is semi-structured, not fully structured.',
+  say:'You need a diagnosis another clinician would reach too. Which interview type, and what do you give up?'},
+ {id:'wechsler',ch:3,t:'Intelligence, achievement and aptitude tests',w:'The Wechsler chamber',
+  what:'Wechsler tests: <b>WAIS</b> (ages 16–90), <b>WISC</b> (6–16), <b>WPPSI</b> (about 2½–7). The WISC-V and WAIS-5 give five index scores (Verbal Comprehension, Visual Spatial, Fluid Reasoning, Working Memory, Processing Speed) that combine into the <b>Full Scale IQ</b> (mean 100, SD 15). The <b>Stanford-Binet 5</b> covers ages 2 to 85+.',
+  why:'Subtests sample different abilities, indexes group related subtests, and the Full Scale IQ summarizes general ability (Spearman\'s <b>g</b>). Cattell-Horn-Carroll theory splits ability into <b>fluid</b> (solving new problems) and <b>crystallized</b> (knowledge you\'ve built up).',
+  ex:'Similarities → verbal comprehension. Block Design → visual spatial. Matrix Reasoning → fluid reasoning. Digit Span → working memory. Coding and Symbol Search → processing speed.',
+  trap:'<b>Intelligence</b> = broad ability. <b>Achievement</b> = what you\'ve already learned (WIAT, WJ, WRAT, KTEA). <b>Aptitude</b> = potential to learn or perform later (SAT, ACT, GRE, ASVAB). With a big gap between indexes, the Full Scale IQ can mislead, so look at the indexes. Fluid ability declines earlier with age; crystallized holds steady or grows.',
+  say:'Why might a student with a learning disability show a gap between ability (IQ) and achievement scores?'},
+ {id:'projective',ch:3,t:'Projective tests',w:'The inkblot hall',
+  what:'Projective tests use <b>ambiguous stimuli</b> and assume people project their needs, conflicts and personality onto them: the <b>Rorschach</b> (10 inkblots), the <b>TAT</b> (ambiguous pictures you tell stories about; Murray\'s needs and press), sentence completion, House-Tree-Person and the Kinetic Family Drawing.',
+  why:'With no "right" answer, they\'re harder to fake and may reveal material a person can\'t or won\'t report directly.',
+  ex:'The same shadow read as a bat, a butterfly and a staircase depending on where the light stood. The meaning came from the viewer.',
+  trap:'Projective tests are less standardized, with weaker reliability and validity than objective tests. Scoring systems (Exner\'s Comprehensive System, R-PAS) try to fix this. <b>Objective</b> tests use fixed answers (like true/false) and score the same way every time.',
+  say:'Why is a projective test harder to fake than a true/false inventory, and what do you give up?'},
+ {id:'mmpi',ch:3,t:'Objective personality tests and validity scales',w:'The true/false floor',
+  what:'<b>Objective</b> personality tests use structured items with fixed answers. <b>MMPI-3</b> (335 true/false items): psychopathology. <b>MCMI-IV</b>: personality disorders. <b>NEO-PI-3</b>: the Big Five. <b>MBTI</b>: 16 types. <b>16PF</b> and <b>CPI</b>: normal personality.',
+  why:'Fixed items score reliably, but people can shape their answers, so the MMPI has <b>validity scales</b> to catch it.',
+  ex:'"I have never told a lie" → <b>L</b> (Lie): faking good. Many rare symptoms at once → <b>F</b> (Infrequency): faking bad, exaggeration or severe distress. Defensiveness → <b>K</b> (Correction). Random or inconsistent answering → VRIN and TRIN.',
+  trap:'Response sets: social desirability (looking good), acquiescence (agreeing with everything). The MMPI is for psychopathology, the NEO for normal personality, and the MBTI isn\'t a clinical tool.',
+  say:'A client answers "true" to "I never get angry." Which scale rises, and what might it mean?'},
+ {id:'mse',ch:3,t:'The Mental Status Exam (MSE)',w:'The mind window',
+  what:'A snapshot of functioning <b>right now</b>: appearance, behavior, speech, mood, affect, thought process, thought content, perception, cognition (orientation, memory, attention), insight and judgment.',
+  why:'It\'s organized observation, so another clinician can picture the client and changes can be tracked over time.',
+  ex:'Says she\'s "fine" (mood) while tearful (affect): incongruent. Believes the speakers broadcast her thoughts: thought content (a delusion). Hears a voice: perception (a hallucination). Fast, hard-to-interrupt talk: speech (pressured).',
+  trap:'<b>Mood</b> is reported; <b>affect</b> is observed. Thought <b>process</b> = how; thought <b>content</b> = what. <b>Circumstantial</b> = long detours but reaches the point. <b>Tangential</b> = drifts off and never returns. Loose associations = no logical link. Flight of ideas = rapid jumps (mania). Oriented ×3 = person, place, time (×4 adds situation).',
+  say:'A client takes ten minutes to answer "How did you sleep?" but does answer. Circumstantial or tangential?'},
+ {id:'dsm',ch:3,t:'DSM-5-TR',w:'The DSM stacks',
+  what:'<b>DSM-5-TR</b> (2022) is the diagnostic manual. It\'s nonaxial (since DSM-5 in 2013), uses ICD-10-CM codes, and added <b>prolonged grief disorder</b> plus codes for suicidal behavior and nonsuicidal self-injury.',
+  why:'It gives clinicians, researchers and insurers one shared language for diagnosis.',
+  ex:'Depressive symptoms short of full criteria, and the clinician states why → "other specified depressive disorder (short-duration depressive episode)." In the ER with no reason recorded → "unspecified depressive disorder."',
+  trap:'<b>Other specified</b> = you state the reason. <b>Unspecified</b> = you don\'t. <b>Z codes</b> mark other conditions that may be a focus of care (housing, relationship problems) and aren\'t mental disorders. Specifiers (like "with anxious distress") add detail.',
+  say:'When would a clinician choose "unspecified" over "other specified"?'},
+ {id:'risk',ch:3,t:'Suicide risk assessment and safety planning',w:'The safety net',
+  what:'Ask <b>directly</b> about thoughts of suicide, plan, intent, means, timeline and past attempts, then weigh risk factors against protective factors.',
+  why:'Asking directly doesn\'t plant the idea; it opens the door. A <b>past attempt</b> is the strongest single predictor.',
+  ex:'Risk: prior attempt, hopelessness, access to lethal means, substance use, recent loss, isolation. Protective: support, reasons for living, engagement in treatment, faith, responsibility to others.',
+  trap:'A <b>safety plan</b> (warning signs, coping steps, people and places, professional contacts, reducing access to means; the Stanley-Brown model) is recommended. <b>No-suicide contracts</b> aren\'t. Screeners include the Columbia (C-SSRS) and PHQ-9 item 9. Danger to others brings in duty to warn/protect (Tarasoff).',
+  say:'Name three things you would ask directly and two protective factors you would look for.'}
 ];
 function unlock(id){
   if(!id||save.files.includes(id))return;save.files.push(id);persist();
@@ -342,9 +384,10 @@ function fileHTML(f){return`<section class="file"><h3>${f.t}</h3><p class="where
   <div class="fp key"><b>Exam trap.</b> ${f.trap}</div>
   <details class="say"><summary>Say it back</summary><p>${f.say}</p><p class="hintline">Answer it out loud or in your head before you look anything up. Explaining it in your own words is what makes it stick.</p></details></section>`}
 function renderJournal(){
-  const groups=[[1,'Chapter 1: Intake'],[2,'Chapter 2: The Calibration Floor']];
-  $('jlist').innerHTML=groups.map(([c,name])=>`<h3 class="jch">${name}</h3>`+FILES.filter(f=>f.ch===c).map(f=>save.files.includes(f.id)?fileHTML(f):`<section class="file locked"><h3>Locked file</h3><p class="where">Keep exploring the Institute.</p></section>`).join('')).join('');
+  const groups=[[1,'Chapter 1: Intake'],[2,'Chapter 2: The Calibration Floor'],[3,'Chapter 3: The Specimen Archive']];
+  $('jlist').innerHTML=groups.map(([c,name])=>`<h3 class="jch">${name}</h3>`+FILES.filter(f=>f.ch===c).map(f=>save.files.includes(f.id)?fileHTML(f):`<section class="file locked"><h3>Locked file</h3><p class="where">Keep exploring the Institute.</p></section>`).join('')+(c===3?podLog():'')).join('');
 }
+function podLog(){const got=save.pods||[];return`<section class="file"><h3>Specimen log: ${got.length} of 12</h3><p class="where">Collected from the glass pods in Chapter 3</p><ul>${PODS.map((p,i)=>got.includes(i)?`<li><b>${p.n}</b>: ${p.f}</li>`:`<li class="lockedli">Not logged yet</li>`).join('')}</ul><p class="fp"><b>Also on the shelves:</b> WPPSI (young children), WJ and WRAT and KTEA (achievement), ACT and GRE (aptitude), MCMI-IV, 16PF and CPI (personality), BAI, PHQ-9 and GAD-7, AUDIT and CAGE and SASSI (substance use), MoCA and MMSE (cognitive screening), C-SSRS (suicide risk).</p></section>`}
 let paused=false;
 function toggleJournal(force){
   const j=$('journal'),open=force!==undefined?force:j.hidden;
@@ -358,9 +401,12 @@ const rect=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(x,y,w,h)};
 function rr(x,y,w,h,r,c){ctx.fillStyle=c;ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h);ctx.fill()}
 function line(x1,y1,x2,y2){ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()}
 function shaft(x,top,bot,skew,a,col){ctx.save();ctx.globalCompositeOperation='lighter';const c=col||'255,248,232';ctx.fillStyle=grad(0,FLOOR,`rgba(${c},${a})`,`rgba(${c},0)`);ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+top,0);ctx.lineTo(x+skew+bot,FLOOR);ctx.lineTo(x+skew,FLOOR);ctx.fill();ctx.restore()}
-function sign(x,y,t,size,col,align){ctx.font=`700 ${size||16}px Karla, sans-serif`;ctx.textAlign=align||'center';ctx.fillStyle=col||'rgba(235,240,238,.8)';ctx.fillText(t,x,y)}
-function plate(x,y,w,h,t,size){rr(x-w/2,y-h/2,w,h,3,'rgba(16,20,22,.82)');ctx.strokeStyle='rgba(220,230,228,.35)';ctx.lineWidth=1;ctx.strokeRect(x-w/2+3,y-h/2+3,w-6,h-6);sign(x,y+(size||14)*.36,t,size||14,'rgba(232,238,236,.9)')}
+const TS=()=>(typeof SET==='function'&&SET().text==='l')?1.4:1.2;
+function sign(x,y,t,size,col,align){ctx.font=`700 ${Math.round((size||16)*TS())}px Karla, sans-serif`;ctx.textAlign=align||'center';ctx.fillStyle=col||'rgba(235,240,238,.8)';ctx.fillText(t,x,y)}
+function plate(x,y,w,h,t,size){const fs=Math.round((size||14)*TS());ctx.font=`700 ${fs}px Karla, sans-serif`;w=Math.max(w,ctx.measureText(t).width+22);h=Math.max(h,fs*1.7);rr(x-w/2,y-h/2,w,h,3,'rgba(16,20,22,.82)');ctx.strokeStyle='rgba(220,230,228,.35)';ctx.lineWidth=1;ctx.strokeRect(x-w/2+3,y-h/2+3,w-6,h-6);sign(x,y+(size||14)*.36,t,size||14,'rgba(232,238,236,.9)')}
 const SIL='#14181a',SIL2='#22292c';
+function wrapLines(t,maxW){const ws=t.split(' ');const out=[];let cur='';ws.forEach(w=>{const tr=cur?cur+' '+w:w;if(ctx.measureText(tr).width>maxW&&cur){out.push(cur);cur=w}else cur=tr});if(cur)out.push(cur);return out}
+function board(x,y,w,t,size,col){const fs=Math.round((size||12)*TS());ctx.font=`700 ${fs}px Karla, sans-serif`;const L=wrapLines(t,w-24),h=L.length*fs*1.25+16;rr(x-w/2,y-h/2,w,h,4,'rgba(16,20,22,.86)');ctx.strokeStyle='rgba(220,230,228,.3)';ctx.lineWidth=1;ctx.strokeRect(x-w/2+3,y-h/2+3,w-6,h-6);ctx.textAlign='center';ctx.fillStyle=col||'rgba(236,240,238,.95)';L.forEach((l,i)=>ctx.fillText(l,x,y-h/2+8+fs*(i+.85)*1.25-fs*.2))}
 function floor(segs,c){segs.forEach(([a,b])=>{rect(a,FLOOR,b-a,H-FLOOR,c||'#101416');rect(a,FLOOR,b-a,2,'rgba(200,215,215,.18)')})}
 function fog(a){ctx.fillStyle=grad(FLOOR-160,FLOOR+10,'rgba(205,218,220,0)',`rgba(205,218,220,${a})`);ctx.fillRect(0,FLOOR-160,W,170)}
 function vignette(s){const g=ctx.createRadialGradient(W/2,H/2,H*.25,W/2,H/2,H*.95);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,`rgba(0,0,0,${s||.72})`);ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
@@ -461,7 +507,7 @@ const ROOMS1=[
     if(c.st==='belt'){c.x+=1.7;if(c.x>=this.JX){c.st='drop';c.ch=this.lev;c.k=0}}
     else{c.k+=1/46;if(c.k>=1){
       if(c.ch===c.t){this.ok++;this.good=40;if(this.ok>=this.need){this.solved=true;save.run.noir=1;persist();think("Sorted. Names, then order, then equal steps, then a true zero. Each scale keeps everything below it.");unlock('noir')}}
-      else{this.flash=50;this.miss=(this.miss||0)+1;think(`${c.n} is ${SCALE[c.t].toLowerCase()}: ${c.why}`,6500)}
+      else{this.flash=50;missed();think(`${c.n} is ${SCALE[c.t].toLowerCase()}: ${c.why}`,6500)}
       this.crate=null;this.wait=40}}
   },
   far(t){for(let x=0;x<1300*.35+W+300;x+=240){rect(x+20,40,26,380,'rgba(70,74,70,.5)')}piston(300,30,80,t,.012,50);piston(620,60,60,t,.015,30)},
@@ -522,7 +568,7 @@ const ROOMS1=[
     this.sets=[[3,4,4,5,5,5,6,6,7],[1,2,2,2,3,3,8]];this.round=save.run.center?2:0;this.f=1;this.ang=0;this.drop=0},
   mean(){const s=this.sets[Math.min(this.round,1)];return s.reduce((a,b)=>a+b,0)/s.length},
   solids(){const s=solidsOf([[0,1100]]);if(this.round<2)s.push({x:1000,y:FLOOR-220,w:28,h:220});return s},
-  items(){return this.round>=2?[]:[{x:900,y:FLOOR-130,act:()=>{this.f=this.f%9+1;this.check()}}]},
+  items(){return this.round>=2?[]:[{x:900,y:FLOOR-130,act:()=>{this.f=this.f%9+1;missed(.25);this.check()}}]},
   check(){if(this.f===this.mean()){this.round++;
     if(this.round===1){this.drop=1;think("Balanced at 5. Mean, median and mode all land in the same spot. Symmetrical. Then a new set of subjects drops in...",6500)}
     else{save.run.center=1;persist();think("Balanced at 3. The one subject way out at 8 dragged the mean to 3, but the median is still at 2. The mean chases the tail. Positive skew.",7500);unlock('center')}}},
@@ -554,7 +600,7 @@ const ROOMS1=[
     this.round=save.run.curve?2:0;this.d=[2,2,2,2];this.tgt=[1,-2];this.bridge=this.round>=2?1:0;this.dx=[300,460,620,780];
     this.vals=[[30,40,50,60,70],[70,85,100,115,130],[2,16,50,84,98],[1,3,5,7,9]];this.names=['T-score','IQ','Percentile','Stanine']},
   solids(){const s=solidsOf([[0,1000],[1260,1500]]);if(this.bridge>=1)s.push({x:1000,y:FLOOR,w:260,h:14});return s},
-  items(){return this.round>=2?[]:this.dx.map((x,i)=>({x,y:262,act:()=>{this.d[i]=(this.d[i]+1)%5;this.check()}}))},
+  items(){return this.round>=2?[]:this.dx.map((x,i)=>({x,y:262,act:()=>{this.d[i]=(this.d[i]+1)%5;missed(.25);this.check()}}))},
   check(){const z=this.tgt[this.round];if(this.d.every(v=>v===z+2)){this.round++;
     if(this.round===1)think("+1 SD: T 60, IQ 115, 84th percentile, stanine 7. Same spot, four languages. The light is moving...",6500);
     else{save.run.curve=1;persist();think("−2 SD: T 30, IQ 70, 2nd percentile, stanine 1. The bridge is coming out.");unlock('curve')}}},
@@ -587,7 +633,7 @@ const ROOMS1=[
   init(){this.th=trig([[140,"A scanner reads my band again. The score flickers. No measurement is perfect; there's always error."]]);
     this.round=save.run.sem?2:0;this.lo=0;this.hi=0;this.LO=[106,109,112,115];this.HI=[115,118,121,124];this.tg=[[112,118],[109,121]];this.ghost=115},
   solids(){const s=solidsOf([[0,1150]]);if(this.round<2)s.push({x:1020,y:FLOOR-230,w:30,h:230});return s},
-  items(){return this.round>=2?[]:[{x:430,y:FLOOR-160,act:()=>{this.lo=(this.lo+1)%4;this.check()}},{x:690,y:FLOOR-160,act:()=>{this.hi=(this.hi+1)%4;this.check()}}]},
+  items(){return this.round>=2?[]:[{x:430,y:FLOOR-160,act:()=>{this.lo=(this.lo+1)%4;missed(.25);this.check()}},{x:690,y:FLOOR-160,act:()=>{this.hi=(this.hi+1)%4;missed(.25);this.check()}}]},
   check(){const g=this.tg[this.round];if(this.LO[this.lo]===g[0]&&this.HI[this.hi]===g[1]){this.round++;
     if(this.round===1)think("112 to 118: one SEM each way. That's the 68% band. Now it wants 95%...",6000);
     else{save.run.sem=1;persist();think("109 to 121. Two SEMs each way for 95%. The true score is somewhere in there. The gate is opening, and something is coming.",7000);unlock('sem')}}},
@@ -630,10 +676,10 @@ const ROOMS1=[
 ];
 
 /* ================= chapter 2 rooms: the calibration floor ================= */
-function drawTag(x,y,label,col){ctx.font='700 11px Karla, sans-serif';const w=ctx.measureText(label).width+16;rr(x-w/2,y-18,w,20,4,col||'rgba(250,246,236,.94)');ctx.textAlign='center';ctx.fillStyle='#1b1a18';ctx.fillText(label,x,y-4)}
+function drawTag(x,y,label,col){const fs=Math.round(11*TS());ctx.font=`700 ${fs}px Karla, sans-serif`;const w=ctx.measureText(label).width+16,h=fs+9;rr(x-w/2,y-h+2,w,h,4,col||'rgba(250,246,236,.96)');ctx.textAlign='center';ctx.fillStyle='#141312';ctx.fillText(label,x,y-4)}
 function graffiti(x,y,t,rot){ctx.save();ctx.translate(x,y);ctx.rotate(rot||-.04);ctx.font="italic 700 19px 'Cormorant Garamond', Georgia, serif";ctx.textAlign='center';ctx.fillStyle='rgba(214,51,108,.78)';ctx.fillText(t,0,0);ctx.restore()}
-function machine(x,name,filled,bad){rr(x-40,FLOOR-170,80,170,6,'#141b1f');rr(x-32,FLOOR-160,64,36,4,'#0c2428');
-  ctx.font='700 10px Karla, sans-serif';ctx.textAlign='center';ctx.fillStyle='rgba(140,240,235,.85)';name.split(' ').forEach((w,i,a)=>ctx.fillText(w,x,FLOOR-145+i*12-(a.length-1)*6));
+function machine(x,name,filled,bad){rr(x-52,FLOOR-170,104,170,6,'#141b1f');rr(x-46,FLOOR-162,92,42,4,'#0c2428');
+  ctx.font=`700 ${Math.round(10*TS())}px Karla, sans-serif`;ctx.textAlign='center';ctx.fillStyle='rgba(140,240,235,.85)';name.split(' ').forEach((w,i,a)=>ctx.fillText(w,x,FLOOR-145+i*12-(a.length-1)*6));
   rr(x-20,FLOOR-114,40,10,3,filled?'#2f7d55':bad?'#7a2346':'#05090a');if(filled)glowDot(x,FLOOR-109,30,'rgba(127,224,160,.35)');
   rect(x-30,FLOOR-60,60,4,'rgba(140,240,235,.2)')}
 function pickables(list,extra){return list.filter(c=>!c.held&&!c.placed&&!c.gone).map(c=>({x:c.x,y:c.fy-40,fy:c.fy,act:()=>extra(c)}))}
@@ -692,19 +738,19 @@ const ROOMS2=[
   hints:["Pick up a cartridge with the hand, carry it to a machine, and tap the hand to slot it in. Tap the hand away from a machine to set it down.","Each cartridge describes a way to check consistency. Each machine is named for one kind of reliability.","Twice over time → TEST-RETEST. Two versions → ALTERNATE FORMS. Two halves → SPLIT-HALF. Items agreeing → INTERNAL CONSISTENCY. Two judges → INTERRATER."],
   init(){this.th=trig([[150,"Five machines, each missing its cartridge. Each cartridge describes one way to check whether a measure is consistent."]]);
     this.mx=[400,580,760,940,1120];this.slot=[-1,-1,-1,-1,-1];this.bad=-1;this.badT=0;
-    const spots=[[150,FLOOR],[255,FLOOR-90],[640,FLOOR-50],[860,FLOOR],[1310,FLOOR-100]];const ord=shuffle([0,1,2,3,4]);
+    const spots=[[150,FLOOR],[255,FLOOR-90],[685,FLOOR-50],[860,FLOOR],[1310,FLOOR-100]];const ord=shuffle([0,1,2,3,4]);
     this.carts=ord.map((k,i)=>Object.assign({},RELC[k],{x:spots[i][0],fy:spots[i][1]}));
     this.solved=!!save.run.relTypes;if(this.solved){this.slot=[0,1,2,3,4];this.carts.forEach(c=>c.placed=true)}this.door=this.solved?1:0},
-  solids(){const s=[...solidsOf([[0,1520]]),{x:200,y:FLOOR-90,w:110,h:14},{x:610,y:FLOOR-50,w:60,h:50},{x:1250,y:FLOOR-100,w:120,h:14}];if(this.door<.85)s.push({x:1420,y:FLOOR-230,w:28,h:230});return s},
+  solids(){const s=[...solidsOf([[0,1520]]),{x:200,y:FLOOR-90,w:110,h:14},{x:655,y:FLOOR-50,w:60,h:50},{x:1250,y:FLOOR-100,w:120,h:14}];if(this.door<.85)s.push({x:1420,y:FLOOR-230,w:28,h:230});return s},
   items(){if(this.solved)return[];if(P.carry)return this.mx.map((x,i)=>this.slot[i]<0?{x,y:FLOOR-120,act:()=>this.insert(i)}:null).filter(Boolean);return pickables(this.carts,c=>holdItem(c))},
   drop(){dropHere()},
   insert(i){const c=P.carry;P.carry=null;c.held=false;
     if(c.t===i){c.placed=true;this.slot[i]=c.t;if(this.slot.every(v=>v>=0)){this.solved=true;save.run.relTypes=1;persist();think("All five running. Same question every time: how much of a score is real, and how much is error? Each machine catches a different kind of error.",7000);unlock('relTypes')}else think('It clicks into place.',1800)}
-    else{c.x=this.mx[i]-34;c.fy=FLOOR;this.bad=i;this.badT=60;think(`That machine is ${REL[i].toLowerCase()}. ${c.why}`,7000)}},
+    else{c.x=this.mx[i]-34;c.fy=FLOOR;this.bad=i;this.badT=60;missed();think(`That machine is ${REL[i].toLowerCase()}. ${c.why}`,7000)}},
   update(){if(this.badT)this.badT--;if(this.solved)this.door=Math.min(1,this.door+.012)},
   far(t){for(let x=0;x<1520*.35+W+300;x+=200)rect(x+10,60,30,330,'rgba(80,96,106,.45)')},
   mid(t){
-    rect(200,FLOOR-90,110,14,'#1b2226');rect(610,FLOOR-50,60,50,'#1e2427');rect(1250,FLOOR-100,120,14,'#1b2226');rect(1300,FLOOR-86,6,86,SIL);rect(250,FLOOR-76,6,76,SIL);
+    rect(200,FLOOR-90,110,14,'#1b2226');rect(655,FLOOR-50,60,50,'#1e2427');rect(1250,FLOOR-100,120,14,'#1b2226');rect(1300,FLOOR-86,6,86,SIL);rect(250,FLOOR-76,6,76,SIL);
     this.mx.forEach((x,i)=>machine(x,REL[i],this.slot[i]>=0,this.badT&&this.bad===i));
     graffiti(1230,190,'EACH ONE CATCHES A DIFFERENT KIND OF ERROR. —J');
     this.carts.forEach(c=>{if(c.held)return;if(c.placed){rr(this.mx[c.t]-14,FLOOR-116,28,14,2,'#b8a67a');return}rr(c.x-16,c.fy-18,32,18,3,'#b8a67a');rect(c.x-12,c.fy-14,24,3,'#3a332a');if(Math.abs(P.x+11-c.x)<130)drawTag(c.x,c.fy-24,c.label);else glowDot(c.x,c.fy-10,16,'rgba(255,220,160,.3)')});
@@ -720,7 +766,7 @@ const ROOMS2=[
     this.len=save.run.relFactors?2:0;this.sp=save.run.relFactors?1:0;this.R=[[.60,.75,.86],[.70,.82,.90]];this.ly=FLOOR;this.done=!!save.run.relFactors},
   r(){return this.R[this.sp][this.len]},
   solids(){return[...solidsOf([[0,1150]]),{x:960,y:FLOOR-150,w:190,h:150},{x:880,y:this.ly,w:80,h:12}]},
-  items(){return[{x:380,y:FLOOR-130,act:()=>{this.len=(this.len+1)%3;this.check()}},{x:560,y:FLOOR-130,act:()=>{this.sp=1-this.sp;this.check()}}]},
+  items(){return[{x:380,y:FLOOR-130,act:()=>{this.len=(this.len+1)%3;missed(.25);this.check()}},{x:560,y:FLOOR-130,act:()=>{this.sp=1-this.sp;missed(.25);this.check()}}]},
   check(){if(this.r()>=.9&&!this.done){this.done=true;save.run.relFactors=1;persist();think("Forty items, a wide range of people: r = .90. And the error band shrank from 9.5 to 4.7 points. More reliable means a smaller SEM.",7000);unlock('relFactors')}},
   update(){const on=P.on&&P.x+11>880&&P.x+11<960&&Math.abs(P.y+P.h-this.ly)<3;const tgt=this.r()>=.9&&on?FLOOR-150:(this.r()>=.9&&this.ly<FLOOR-140?FLOOR-150:FLOOR);this.ly+=Math.max(-1.6,Math.min(1.6,tgt-this.ly))},
   far(t){for(let x=0;x<1150*.35+W+300;x+=260)rect(x,80,90,280,'rgba(170,185,195,.2)')},
@@ -751,7 +797,7 @@ const ROOMS2=[
   drop(){dropHere()},
   insert(i){const o=P.carry;P.carry=null;o.held=false;
     if(o.t===i){o.placed=true;this.lock[i]=i;if(this.lock.every(v=>v>=0)){this.solved=true;save.run.valTypes=1;persist();think("Five kinds of evidence, all pointing the same way. That's validity: evidence, not a feeling.",6500);unlock('valTypes')}else think('The lock turns.',1800)}
-    else{o.x=this.lx[i]-30;o.fy=FLOOR;this.bad=i;this.badT=60;think(`That lock is ${VAL[i].toLowerCase()}. ${o.why}`,7000)}},
+    else{o.x=this.lx[i]-30;o.fy=FLOOR;this.bad=i;this.badT=60;missed();think(`That lock is ${VAL[i].toLowerCase()}. ${o.why}`,7000)}},
   update(){if(this.badT)this.badT--;if(this.solved)this.door=Math.min(1,this.door+.01)},
   far(t){for(let x=0;x<1650*.35+W+300;x+=300){rect(x,70,140,250,'rgba(190,200,210,.18)')}},
   mid(t){
@@ -771,7 +817,7 @@ const ROOMS2=[
     this.t=3;this.round=save.run.sensSpec?3:0;this.subs=SCREEN.map(([s,c],i)=>({s,c,x:220+i*42}))},
   stats(){let TP=0,FP=0,FN=0,TN=0;this.subs.forEach(o=>{const f=o.s>=this.t;if(o.c&&f)TP++;else if(o.c)FN++;else if(f)FP++;else TN++});return{TP,FP,FN,TN,sens:TP/(TP+FN),spec:TN/(TN+FP)}},
   solids(){const s=solidsOf([[0,1380]]);if(this.round<3)s.push({x:1270,y:FLOOR-230,w:30,h:230});return s},
-  items(){return this.round>=3?[]:[{x:1150,y:FLOOR-130,act:()=>{this.t=this.t>=9?3:this.t+1;this.check()}}]},
+  items(){return this.round>=3?[]:[{x:1150,y:FLOOR-130,act:()=>{this.t=this.t>=9?3:this.t+1;missed(.2);this.check()}}]},
   check(){const s=this.stats(),r=this.round;let ok=false;
     if(r===0)ok=s.sens>=.85&&s.spec>=.8;else if(r===1)ok=s.sens===1&&s.spec>.6;else if(r===2)ok=s.FP===0&&s.TP>=3;
     if(!ok)return;this.round++;
@@ -802,7 +848,7 @@ const ROOMS2=[
   items(){if(this.solved)return[];return[...this.bx.map((x,i)=>({x,y:FLOOR-110,act:()=>{this.st[i]=this.st[i]===1?2:1}})),{x:930,y:FLOOR-120,act:()=>this.test()}]},
   test(){const i=BRICKS.findIndex((b,k)=>this.st[k]===0||(this.st[k]===1)!==b.keep);
     if(i<0){this.solved=true;save.run.items=1;persist();think("Only the items that actually separate people made it into the bridge. It holds.",6000);unlock('items');return}
-    think(this.st[i]===0?'One brick still has no decision.':BRICKS[i].why,7000)},
+    missed();think(this.st[i]===0?'One brick still has no decision.':BRICKS[i].why,7000)},
   update(){if(this.solved)this.bridge=Math.min(1,this.bridge+.015)},
   far(t){for(let x=0;x<1260*.35+W+300;x+=220){rect(x,60,60,300,'rgba(120,110,100,.25)')}piston(500,20,100,t,.014,50)},
   mid(t){
@@ -862,6 +908,273 @@ const ROOMS2=[
   exitOpen:()=>false }
 ];
 
+/* ================= chapter 3 rooms: the specimen archive ================= */
+const PODS=[
+ {n:'WAIS-5',f:'Adult intelligence, ages 16 to 90. Five index scores combine into a Full Scale IQ.'},
+ {n:'WISC-V',f:'Child intelligence, ages 6 to 16. Same five indexes as the adult version.'},
+ {n:'STANFORD-BINET 5',f:'Intelligence from age 2 to 85+. Descended from Binet and Simon\'s first test.'},
+ {n:'WIAT-4',f:'Achievement: reading, writing and math. Measures what you\'ve already learned.'},
+ {n:'SAT',f:'Aptitude: predicts later academic performance.'},
+ {n:'ASVAB',f:'Aptitude: used for military job placement.'},
+ {n:'MMPI-3',f:'335 true/false items on psychopathology, with validity scales that catch faking.'},
+ {n:'NEO-PI-3',f:'The Big Five: openness, conscientiousness, extraversion, agreeableness, neuroticism.'},
+ {n:'MBTI',f:'16 types from E/I, S/N, T/F and J/P. Popular, but not a clinical tool.'},
+ {n:'RORSCHACH',f:'10 inkblots. A projective test: you see what you bring to it.'},
+ {n:'BDI-II',f:'21 items rating depression severity, ages 13 and up.'},
+ {n:'PCL-5',f:'20 items rating PTSD symptoms.'}
+];
+function pod(x,i,t){const got=(save.pods||[]).includes(i);
+  rr(x-34,FLOOR-210,68,180,30,'rgba(150,200,210,.13)');ctx.strokeStyle='rgba(190,230,235,.45)';ctx.lineWidth=2;ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x-34,FLOOR-210,68,180,30);else ctx.rect(x-34,FLOOR-210,68,180);ctx.stroke();
+  ctx.save();ctx.globalAlpha=got?.55:.9;drawSubject(x,t,0,.95,1);ctx.restore();ctx.save();ctx.translate(0,-50);ctx.restore();
+  rect(x-40,FLOOR-30,80,30,'#151b1e');sign(x,FLOOR-11,PODS[i].n,10,got?'rgba(127,224,160,.95)':'rgba(220,235,235,.85)');
+  if(!got)glowDot(x,FLOOR-120,46,'rgba(150,220,230,.16)')}
+function podItem(x,i){return{x,y:FLOOR-230,act:()=>{save.pods=save.pods||[];if(!save.pods.includes(i)){save.pods.push(i);persist();toast(`Specimen logged: ${PODS[i].n} (${save.pods.length}/12)`)}think(`${PODS[i].n}: ${PODS[i].f}`,6500)}}}
+function drawHelmet(cx,top){ctx.fillStyle='#c9d1d3';ctx.beginPath();ctx.ellipse(cx,top,12,9,0,Math.PI,0);ctx.fill();rect(cx-12,top-1,24,4,'#8a9599');ctx.strokeStyle='#0d1112';ctx.lineWidth=2;line(cx,top-9,cx+10,-10);line(cx-4,top-9,cx-30,-10);glowDot(cx,top-4,14,'rgba(140,240,235,.6)')}
+function drawSpec(x,y,face,t,moving,air){const cx=x+11,by=y+58;ctx.save();ctx.translate(cx,by);ctx.scale(face,1);const sw=moving?Math.sin(t*.28)*9:0;
+  ctx.strokeStyle='#cfd6d8';ctx.fillStyle='#cfd6d8';ctx.lineCap='round';ctx.lineWidth=5;if(air){line(-1,-24,6,-6);line(1,-24,-5,-10)}else{line(-1,-24,sw,0);line(1,-24,-sw,0)}
+  ctx.beginPath();ctx.moveTo(-7,-47);ctx.lineTo(7,-47);ctx.lineTo(8,-22);ctx.lineTo(-8,-22);ctx.closePath();ctx.fill();ctx.lineWidth=3.5;line(0,-44,3-sw*.5,-26);ctx.beginPath();ctx.arc(1,-54,7.5,0,7);ctx.fill();ctx.restore();
+  glowDot(cx,by-54,16,'rgba(140,240,235,.55)')}
+const VCI_Q={q:'SIMILARITIES: HOW ARE A DANCER AND A PAINTER ALIKE?',o:['BOTH MAKE ART','BOTH USE BRUSHES','BOTH WEAR SHOES'],a:0};
+const SEQCOL=['#ff5d6c','#5da9ff','#ffd166','#7fe0a0'];
+const TF=[
+ {q:'"I HAVE NEVER TOLD A LIE, NOT EVEN A SMALL ONE."',ok:false,right:"Everyone has told a small lie. Saying 'true' is faking good, and the L (Lie) scale catches it.",wrong:"The floor gave way. 'I have never told a lie' is the classic fake-good item. The L (Lie) scale flags people trying to look perfect."},
+ {q:'"I HEAR VOICES, SEE SHAPES NO ONE ELSE SEES, AND CAN\'T FEEL MY HANDS. EVERY DAY."',ok:false,right:"Piling on rare symptoms all at once is what the F (Infrequency) scale watches for: exaggeration, or distress worth checking.",wrong:"The floor gave way. Endorsing lots of rare symptoms at once pushes up the F (Infrequency) scale: faking bad, or severe distress."},
+ {q:'"I SOMETIMES GET ANGRY."',ok:true,right:"Just honest. Denying ordinary flaws would push up the defensive scales, like K (Correction).",wrong:"The floor gave way. Everyone gets angry sometimes. Denying it looks defensive, and the K (Correction) scale picks that up."}
+];
+const SLIPS=[
+ {label:'SAYS "I\'M FINE" WHILE TEARING UP',t:0,why:'What she says is her mood; what you see is her affect. Here they don\'t match.'},
+ {label:'BELIEVES THE SPEAKERS BROADCAST HER THOUGHTS',t:1,why:'A fixed false belief is about thought content: a delusion (thought broadcasting).'},
+ {label:'HEARS A VOICE NO ONE ELSE HEARS',t:2,why:'Sensing something that isn\'t there is perception: a hallucination.'},
+ {label:'TALKS FAST, HARD TO INTERRUPT',t:3,why:'Rate and pressure belong under speech: pressured speech.'}
+];
+const DRAWERS=['AFFECT','THOUGHT CONTENT','PERCEPTION','SPEECH'];
+
+const ROOMS3=[
+/* ---------- 0 the archive ---------- */
+{ name:'archive',w:1700,c0:'#7c8a92',c1:'#2d363c',spawn:60,
+  hints:["Tap the hand at the glass pods to log each specimen. Collecting them is optional, but each one is a test you'll see on the exam.","Check the intake desk near the end, then head right.","The exit is at the far right."],
+  init(){this.th=trig([[0,"The Specimen Archive. Every test the Institute ever used, kept in glass like something alive."],[740,"Lipstick again. J was here."]]);this.px=[250,420,590,920,1090,1260]},
+  solids(){return solidsOf([[0,1700]])},
+  items(){return[...this.px.map((x,i)=>podItem(x,i)),{x:1480,y:FLOOR-150,act:()=>{think("An intake desk. Blank forms ask for the presenting problem, history, family, medical, substance use, risk, strengths and goals. Everyone starts here.",7000);unlock('intake')}}]},
+  far(t){for(let i=0;i<30;i++){const x=i*70;rr(x,90,40,110,16,'rgba(150,190,200,.12)');rr(x+10,230,40,110,16,'rgba(150,190,200,.08)')}},
+  mid(t){plate(330,120,260,34,'SPECIMEN ARCHIVE · WING B',15);this.px.forEach((x,i)=>pod(x,i,t));graffiti(760,240,'THEY KEEP THE TESTS. THEY THROW OUT THE PEOPLE. —J');
+    rr(1430,FLOOR-90,120,90,4,'#1c2326');rr(1442,FLOOR-112,40,26,2,'#e8e0cc');rr(1490,FLOOR-110,40,24,2,'#d8cfba');plate(1490,FLOOR-140,140,26,'INTAKE',12);floor([[0,1700]])},
+  exitOpen:()=>true },
+
+/* ---------- 1 the helmet (mind control, Wechsler indexes) ---------- */
+{ name:'helmet',w:2520,c0:'#83919a',c1:'#323c43',spawn:120,
+  hints:["Put on the helmet (tap the hand at it). You'll control the pale specimen inside the test chamber. Each door is one ability the test measures.","Similarities: pick what they truly share. Block design: push the block onto the outline. Matrix: find the missing piece. Memory: watch the lights, then step on the pads in the same order. Speed: hit the button and run.","Verbal: BOTH MAKE ART. Matrix: the big square. Then pull the lever past the last gate to wake back up as June."],
+  init(){this.th=trig([[60,"A helmet hangs from cables. On the other side of the glass, something pale is standing very still."]]);
+    this.jx=300;this.possess=false;this.done=[false,false,false,false,false];this.fsiq=!!save.run.wechsler;if(this.fsiq)this.done=[true,true,true,true,true];
+    this.vci=shuffle([0,1,2]);this.fri=shuffle([0,1,2]);this.seq=[0,1,2,3].map(()=>Math.random()*4|0);this.inp=[];this.show=-1;this.showT=0;this.psiT=0;
+    this.boxes=this.fsiq?[]:[{x:830,y:FLOOR-50,w:50,h:50}];this.wall=this.fsiq?0:1},
+  solids(){const s=solidsOf([[0,2520]]);if(this.wall)s.push({x:432,y:0,w:12,h:FLOOR});
+    [760,1060,1360,1660].forEach((x,i)=>{if(!this.done[i])s.push({x,y:FLOOR-220,w:24,h:220})});
+    if(!this.done[4]&&!this.psiT)s.push({x:1960,y:FLOOR-220,w:24,h:220});
+    if(!this.done.every(Boolean))s.push({x:2250,y:FLOOR-220,w:30,h:220});
+    s.push({x:1790,y:FLOOR-44,w:40,h:44},{x:1880,y:FLOOR-44,w:40,h:44});return s},
+  items(){
+    if(!this.possess){return this.fsiq?[]:[{x:this.jx,y:FLOOR-110,act:()=>this.wear()}]}
+    const it=[];
+    if(!this.done[0])this.vci.forEach((k,j)=>it.push({x:540+j*80,y:FLOOR-70,act:()=>{if(k===VCI_Q.a){this.done[0]=true;think('Both make art. That\'s abstract reasoning with words: verbal comprehension.',5000)}else{missed();think(`"${VCI_Q.o[k]}" is a surface detail. Similarities asks what they share at a deeper level.`,6000)}}}));
+    if(this.done[1]&&!this.done[2])this.fri.forEach((k,j)=>it.push({x:1140+j*80,y:FLOOR-110,act:()=>{if(k===0){this.done[2]=true;think('Small to big, circle then square: the missing piece is a big square. New problem, no prior knowledge needed. That\'s fluid reasoning.',6500)}else{missed();think('Look across the rows: size grows left to right. Look down the columns: the shape changes.',6000)}}}));
+    if(this.done[2]&&!this.done[3]&&this.show<0)[0,1,2,3].forEach(c=>it.push({x:1430+c*62,y:FLOOR-70,act:()=>this.pad(c)}));
+    if(this.done[3]&&!this.done[4])it.push({x:1720,y:FLOOR-110,act:()=>{if(!this.psiT){this.psiT=480;think('The door is open. Go!',2000)}}});
+    if(this.done.every(Boolean)&&!this.fsiq)it.push({x:2380,y:FLOOR-120,act:()=>this.wake()});
+    return it},
+  wear(){this.possess=true;P.x=470;P.y=FLOOR-58;P.vx=0;think("I can feel its body like it's mine. Its arms. Its feet. It's waiting for instructions.",5500)},
+  wake(){this.fsiq=true;save.run.wechsler=1;persist();this.possess=false;this.wall=0;P.x=this.jx-11;P.y=FLOOR-58;P.vx=P.vy=0;
+    think("Five abilities, one Full Scale IQ. And for a second, I was the one wearing the helmet. Who's wearing mine?",7500);unlock('wechsler')},
+  pad(c){this.inp.push(c);const k=this.inp.length-1;if(this.seq[k]!==c){missed();this.inp=[];this.show=0;this.showT=0;think('Wrong order. Watch again. Holding a sequence in mind is working memory.',4500);return}
+    if(this.inp.length===4){this.done[3]=true;think('Four in a row, held in mind and repeated back. That\'s working memory, like Digit Span.',5500)}},
+  update(){
+    const b=this.boxes[0];if(b&&!this.done[1]&&b.x>=945&&b.x<=975){this.done[1]=true;think('The block fits the outline. Seeing and building patterns in space: visual spatial.',5500)}
+    if(this.possess&&this.done[2]&&!this.done[3]&&P.x>1390&&this.show<0&&!this.inp.length&&!this.seen){this.seen=1;this.show=0;this.showT=0}
+    if(this.show>=0){this.showT++;if(this.showT>45){this.showT=0;this.show++;if(this.show>=5)this.show=-1}}
+    if(this.psiT>0){this.psiT--;if(P.x>1990&&!this.done[4]){this.done[4]=true;this.psiT=0;think('Made it before the door closed. Working fast and accurately: processing speed.',5500)}if(this.psiT===0&&!this.done[4])think('Too slow. The door shut. Hit the button again.',3500)}
+    if(this.done.every(Boolean)&&!this.fsiqLit){this.fsiqLit=1;think('All five indexes lit. The Full Scale gate is opening.',4000)}
+  },
+  far(t){for(let x=0;x<2520*.35+W+300;x+=260)rect(x,50,20,360,'rgba(90,105,112,.5)')},
+  mid(t){
+    rect(this.jx-30,0,6,FLOOR-160,SIL);rr(this.jx-40,FLOOR-170,60,14,4,'#1a2124');
+    if(!this.possess&&!this.fsiq)drawHelmet(this.jx+2,FLOOR-176);
+    if(this.wall){ctx.fillStyle='rgba(150,200,210,.18)';ctx.fillRect(432,0,12,FLOOR);ctx.strokeStyle='rgba(200,230,240,.5)';ctx.lineWidth=2;line(432,0,432,FLOOR)}
+    plate(1350,60,560,30,'WECHSLER CHAMBER: FIVE INDEXES → ONE FULL SCALE IQ',12);
+    const doorN=['VERBAL COMPREHENSION','VISUAL SPATIAL','FLUID REASONING','WORKING MEMORY','PROCESSING SPEED'];
+    [760,1060,1360,1660,1960].forEach((x,i)=>{const open=this.done[i]||(i===4&&this.psiT>0);rect(x,FLOOR-220-(open?200:0),24,220,'#1b2225');plate(x+12,FLOOR-240,160,22,doorN[i],9);lamp(x+12,FLOOR-262,this.done[i])});
+    board(620,150,330,VCI_Q.q,10);
+    if(!this.done[0])this.vci.forEach((k,j)=>{const x=540+j*80,ty=FLOOR-72-j*34;rr(x-30,FLOOR-60,60,60,4,'#1c2326');ctx.strokeStyle='rgba(255,240,220,.35)';ctx.lineWidth=1;line(x,FLOOR-60,x,ty);drawTag(x,ty,VCI_Q.o[k])});
+    plate(910,150,240,30,'BLOCK DESIGN',11);ctx.setLineDash([6,5]);ctx.strokeStyle='rgba(255,220,150,.8)';ctx.lineWidth=2;ctx.strokeRect(955,FLOOR-50,50,50);ctx.setLineDash([]);
+    const b=this.boxes[0];if(b){ctx.fillStyle='#c0392b';ctx.fillRect(b.x,b.y,b.w/2,b.h/2);ctx.fillRect(b.x+b.w/2,b.y+b.h/2,b.w/2,b.h/2);ctx.fillStyle='#f1ece2';ctx.fillRect(b.x+b.w/2,b.y,b.w/2,b.h/2);ctx.fillRect(b.x,b.y+b.h/2,b.w/2,b.h/2)}
+    plate(1220,150,240,30,'MATRIX REASONING',11);
+    const shp=(x,y,kind,big)=>{const r=big?14:7;ctx.fillStyle='#f3ead2';if(kind==='c'){ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill()}else ctx.fillRect(x-r,y-r,r*2,r*2)};
+    rr(1170,180,100,90,6,'#0c2428');shp(1195,203,'c',0);shp(1245,203,'c',1);shp(1195,248,'s',0);sign(1245,256,'?',20,'#ffd166');
+    if(this.done[1]&&!this.done[2])this.fri.forEach((k,j)=>{const x=1140+j*80;rr(x-26,FLOOR-56,52,56,4,'#1c2326');shp(x,FLOOR-80,k===2?'c':'s',k!==1)});
+    plate(1525,150,220,30,'DIGIT SPAN · LIGHTS',11);
+    for(let c=0;c<4;c++){const x=1430+c*62;const lit=(this.show>=1&&this.show<=4&&this.seq[this.show-1]===c&&this.showT<34);rr(x-24,FLOOR-8,48,8,3,SEQCOL[c]);ctx.fillStyle=lit?SEQCOL[c]:'#20282b';ctx.beginPath();ctx.arc(x,290,16,0,7);ctx.fill();if(lit)glowDot(x,290,44,'rgba(255,255,255,.45)')}
+    sign(1525,330,this.inp.length?'●'.repeat(this.inp.length):'',14,'#ffd166');
+    plate(1840,150,240,30,'PROCESSING SPEED',11);rr(1705,FLOOR-110,30,30,4,this.psiT?'#7fe0a0':'#d6336c');
+    if(this.psiT){rect(1690,FLOOR-140,300*this.psiT/480,6,'#ffd166')}
+    rect(1790,FLOOR-44,40,44,'#1e2427');rect(1880,FLOOR-44,40,44,'#1e2427');
+    rect(2250,FLOOR-220-(this.done.every(Boolean)?200:0),30,220,'#1b2225');plate(2265,FLOOR-245,110,24,'FULL SCALE',11);
+    rr(2365,FLOOR-90,30,90,4,'#1a2022');ctx.save();ctx.translate(2380,FLOOR-86);ctx.rotate(this.fsiq?.7:-.7);ctx.strokeStyle=SIL;ctx.lineWidth=6;line(0,0,0,-36);ctx.fillStyle='#d6336c';ctx.beginPath();ctx.arc(0,-38,5,0,7);ctx.fill();ctx.restore();
+    floor([[0,2520]]);
+  },
+  exitOpen(){return this.fsiq&&!this.possess} },
+
+/* ---------- 2 inkblot hall (projective, shadow platforms) ---------- */
+{ name:'inkblot',w:1560,c0:'#3e4450',c1:'#15181d',spawn:60,
+  hints:["Push the lamp along its track and watch the shadow on the wall change.","The shadow only becomes something you can stand on at one spot. Try pushing the lamp further right.","Push the lamp right until the shadow turns into stairs, then climb them."],
+  init(){this.th=trig([[80,"Dark in here. One lamp, one strange sculpture, and its shadow on the far wall."]]);this.boxes=[{x:300,y:FLOOR-44,w:40,h:44}];this.zone=-1;this.seenZ={}},
+  lampZone(){const x=this.boxes[0].x;return x<450?0:x<590?1:x<760?2:3},
+  solids(){const s=[...solidsOf([[0,1560]]),{x:1320,y:FLOOR-215,w:240,h:215}];if(this.lampZone()===2)s.push({x:1000,y:FLOOR-75,w:90,h:12},{x:1110,y:FLOOR-145,w:90,h:12},{x:1220,y:FLOOR-215,w:100,h:12});return s},
+  items(){return[podItem(170,9),{x:430,y:FLOOR-200,act:()=>{think("An ambiguous picture: a woman at a door, a figure in the dark behind her. Everyone tells a different story about it. That's the TAT (Murray): your story shows your needs and the pressures you feel.",8500);unlock('projective')}}]},
+  update(){const z=this.lampZone();if(z!==this.zone){this.zone=z;if(!this.seenZ[z]){this.seenZ[z]=1;
+    if(z===1)think('From here the shadow looks like a butterfly.',4000);else if(z===2){think('Now it\'s a staircase. Same shape, different reading. The meaning isn\'t in the blot; it\'s in whoever is looking.',7000);unlock('projective')}else if(z===3)think('Too far. Now it\'s just a smear.',3500)}}},
+  far(t){},
+  mid(t){
+    const lx=this.boxes[0].x+20,z=this.lampZone();
+    rect(250,FLOOR-6,560,4,'#2a3036');
+    ctx.save();ctx.globalCompositeOperation='lighter';ctx.fillStyle=grad(0,FLOOR,'rgba(255,240,200,.0)','rgba(255,240,200,.10)');ctx.beginPath();ctx.moveTo(lx,FLOOR-40);ctx.lineTo(1540,60);ctx.lineTo(1540,FLOOR);ctx.lineTo(lx,FLOOR-30);ctx.fill();ctx.restore();
+    rect(this.boxes[0].x,FLOOR-44,40,44,'#2a2620');ctx.fillStyle='#ffe9b0';ctx.beginPath();ctx.arc(lx,FLOOR-48,10,0,7);ctx.fill();glowDot(lx,FLOOR-48,60,'rgba(255,230,170,.5)');
+    rr(680,FLOOR-80,40,80,3,'#1a1d22');ctx.fillStyle='#0c0e10';ctx.beginPath();for(let a=0;a<14;a++){const r=18+((a*37)%11);ctx.lineTo(700+Math.cos(a/14*6.28)*r,FLOOR-110+Math.sin(a/14*6.28)*r*.8)}ctx.fill();
+    ctx.fillStyle='rgba(8,9,12,.92)';
+    if(z===0){ctx.beginPath();ctx.moveTo(1050,250);ctx.quadraticCurveTo(1130,170,1180,240);ctx.quadraticCurveTo(1200,200,1220,240);ctx.quadraticCurveTo(1270,170,1350,250);ctx.quadraticCurveTo(1200,300,1050,250);ctx.fill()}
+    else if(z===1){[[1150,230],[1250,230],[1150,300],[1250,300]].forEach(([x,y])=>{ctx.beginPath();ctx.ellipse(x,y,48,32,0,0,7);ctx.fill()});rect(1195,200,10,130,'rgba(8,9,12,.92)')}
+    else if(z===2){rect(1000,FLOOR-75,90,12,'rgba(8,9,12,.95)');rect(1110,FLOOR-145,90,12,'rgba(8,9,12,.95)');rect(1220,FLOOR-215,100,12,'rgba(8,9,12,.95)');glowDot(1160,FLOOR-140,90,'rgba(214,51,108,.12)')}
+    else{ctx.globalAlpha=.5;ctx.beginPath();ctx.ellipse(1250,260,160,60,0,0,7);ctx.fill();ctx.globalAlpha=1}
+    rr(380,140,100,80,4,'#2b2a24');rr(386,146,88,68,3,'#5d5a50');ctx.fillStyle='#232220';ctx.fillRect(400,160,14,48);ctx.globalAlpha=.6;ctx.fillRect(440,170,16,38);ctx.globalAlpha=1;plate(430,238,90,22,'TAT · 3GF',9);
+    pod(170,9,t);
+    rect(1320,FLOOR-215,240,215,'#14171b');rect(1320,FLOOR-215,240,3,'rgba(200,215,215,.2)');
+    floor([[0,1560]],'#0b0d10');
+  },
+  exitOpen:()=>true },
+
+/* ---------- 3 the true/false floor (MMPI validity scales) ---------- */
+{ name:'truefalse',w:1720,c0:'#8d939d',c1:'#3b414b',spawn:60,
+  hints:["Each gap has two bridges. Walk on the lower one for FALSE, or jump onto the high one for TRUE. Answer the statement honestly, the way June would.","The test has scales that catch people who answer to look perfect (L) or to look worse than they are (F).","FALSE, FALSE, then TRUE."],
+  init(){this.th=trig([[480,"Every statement is a question on the inventory. The floor knows if I'm lying."]]);this.x0=[600,1000,1400];this.seg=save.run.mmpi?3:0;this.crumble=-1;this.cT=0;this.gone=-1},
+  solids(){const s=solidsOf([[0,600],[840,1000],[1240,1400],[1640,1720]]);
+    this.x0.forEach((x0,i)=>{s.push({x:x0-70,y:FLOOR-60,w:50,h:60});const lowGone=this.gone===i*2,hiGone=this.gone===i*2+1;if(!lowGone)s.push({x:x0,y:FLOOR,w:240,h:12});if(!hiGone)s.push({x:x0+20,y:FLOOR-120,w:200,h:12})});return s},
+  items(){return[podItem(150,6),podItem(260,7),podItem(370,8)]},
+  update(){
+    this.x0.forEach((x0,i)=>{const c=P.x+11;if(!P.on||c<x0||c>x0+240)return;const onHi=P.y+P.h<=FLOOR-118;const ans=onHi;const it=TF[i];
+      if(ans!==it.ok){if(this.crumble<0){this.crumble=i*2+(onHi?1:0);this.cT=18}}
+      else if(this.seg===i&&c>x0+200){this.seg=i+1;think(it.right,7000);if(this.seg===3){save.run.mmpi=1;persist();unlock('mmpi')}}});
+    if(this.crumble>=0&&--this.cT<=0){this.gone=this.crumble;const i=this.crumble>>1;this.crumble=-1;missed();think(TF[i].wrong,7500);setTimeout(()=>{this.gone=-1},1600)}
+    if(P.y>H+40){P.x=this.x0[Math.min(this.seg,2)]-140;P.y=FLOOR-58;P.vy=0}},
+  far(t){for(let x=0;x<1720*.35+W+300;x+=240)rect(x,60,80,280,'rgba(170,180,195,.18)')},
+  mid(t){
+    pod(150,6,t);pod(260,7,t);pod(370,8,t);
+    this.x0.forEach((x0,i)=>{const it=TF[i];board(x0+120,105,330,it.q,10);
+      rect(x0-70,FLOOR-60,50,60,'#1e2427');
+      const shake=(k)=>this.crumble===k?(Math.random()-.5)*4:0;
+      if(this.gone!==i*2){rect(x0+shake(i*2),FLOOR,240,12,'#2b3337');sign(x0+120,FLOOR+30,'FALSE',13,'#ff9fbf')}
+      if(this.gone!==i*2+1){rect(x0+20+shake(i*2+1),FLOOR-120,200,12,'#2b3337');sign(x0+120,FLOOR-130,'TRUE',13,'#7fe0a0')}
+      lamp(x0+120,150,this.seg>i)});
+    plate(300,140,340,30,'MMPI-3 · 335 ITEMS · TRUE OR FALSE',11);
+    floor([[0,600],[840,1000],[1240,1400],[1640,1720]]);
+    [[600,240],[1000,240],[1400,240]].forEach(([x,w])=>{ctx.fillStyle=grad(FLOOR+12,H,'rgba(0,0,0,.3)','rgba(0,0,0,.95)');ctx.fillRect(x,FLOOR+12,w,H)});
+  },
+  exitOpen(){return this.seg>=3} },
+
+/* ---------- 4 the mind window (MSE + thought process paths) ---------- */
+{ name:'mindwin',w:1950,c0:'#7b8693',c1:'#2a3139',spawn:60,fallX:1080,
+  hints:["File each observation slip into the cabinet drawer that names it. Pick one up with the hand, then tap the hand at a drawer.","Mood is what she says; affect is what you see. A false belief is thought content. Hearing a voice is perception. Fast, hard-to-interrupt talk is speech.","Past the cabinet, her thoughts become a path. The upper path drifts away and dead-ends (tangential). The lower one wanders but gets there (circumstantial)."],
+  init(){this.th=trig([[150,"Behind the glass, a patient in a pageant sash. Dolly? She's crying and smiling at the same time."],[1130,"Her thoughts, built into a path. Two ways across. Only one ever gets back to the point."]]);
+    const spots=[[330,FLOOR],[560,FLOOR],[770,FLOOR],[1010,FLOOR]];const ord=shuffle([0,1,2,3]);this.slips=ord.map((k,i)=>Object.assign({},SLIPS[k],{x:spots[i][0],fy:spots[i][1]}));
+    this.dx=[870,910,950,990];this.dr=[-1,-1,-1,-1];this.filed=!!save.run.mse;if(this.filed){this.dr=[0,1,2,3];this.slips.forEach(o=>o.placed=true)}this.deadSeen=false},
+  solids(){const s=[...solidsOf([[0,1100],[1800,1950]]),{x:1100,y:FLOOR-70,w:70,h:12},{x:1200,y:FLOOR-145,w:70,h:12},{x:1300,y:FLOOR-215,w:70,h:12},{x:1400,y:FLOOR-285,w:90,h:12},
+    {x:1180,y:FLOOR-5,w:70,h:12},{x:1300,y:FLOOR+10,w:70,h:12},{x:1420,y:FLOOR-40,w:70,h:12},{x:1540,y:FLOOR-5,w:70,h:12},{x:1660,y:FLOOR-30,w:70,h:12}];if(!this.filed)s.push({x:1060,y:FLOOR-240,w:24,h:240});return s},
+  items(){const it=[podItem(120,10),podItem(240,11)];if(this.filed)return it;
+    if(P.carry)return[...it,...this.dx.map((x,i)=>this.dr[i]<0?{x,y:FLOOR-150,act:()=>this.file(i)}:null).filter(Boolean)];
+    return[...it,...pickables(this.slips,c=>holdItem(c))]},
+  drop(){dropHere()},
+  file(i){const c=P.carry;P.carry=null;c.held=false;
+    if(c.t===i){c.placed=true;this.dr[i]=i;if(this.dr.every(v=>v>=0)){this.filed=true;save.run.mse=1;persist();think("Filed. Appearance, behavior, speech, mood, affect, thought, perception, cognition, insight, judgment: a snapshot of her mind, right now.",7500);unlock('mse')}else think('The drawer slides shut.',1800)}
+    else{c.x=this.dx[i]-60;c.fy=FLOOR;missed();think(`That drawer is ${DRAWERS[i].toLowerCase()}. ${c.why}`,7000)}},
+  update(){if(!this.deadSeen&&P.on&&P.x+11>1400&&P.y+P.h<=FLOOR-280){this.deadSeen=true;think("Dead end. That's tangential thinking: it drifts off and never comes back to the question.",7000)}
+    if(P.x>1790&&!this.arrived){this.arrived=true;think("Long and winding, but it got there. That's circumstantial thinking: lots of detours, but it reaches the point.",7000)}},
+  far(t){for(let x=0;x<1950*.35+W+300;x+=200)rect(x,50,14,370,'rgba(80,90,100,.5)')},
+  mid(t){
+    rr(330,90,420,250,6,'#11171b');rr(340,100,400,230,4,'rgba(170,200,210,.14)');
+    const dx=540,dy=300;rr(dx-50,dy,100,30,6,'#20262a');ctx.save();ctx.translate(dx,dy);ctx.scale(.7,.7);
+    rr(-13,-32,9,32,4,'#e6c9b5');rr(4,-32,9,32,4,'#e6c9b5');ctx.fillStyle='#e7a3b8';ctx.beginPath();ctx.moveTo(-16,-96);ctx.lineTo(16,-96);ctx.lineTo(34,-30);ctx.lineTo(-34,-30);ctx.fill();ctx.strokeStyle='#f4efe6';ctx.lineWidth=6;line(-14,-92,24,-48);
+    ctx.fillStyle='#f1d3bd';ctx.beginPath();ctx.arc(0,-118,22,0,7);ctx.fill();for(let a=2.75;a<=6.7;a+=.45){ctx.fillStyle='#e9c25a';ctx.beginPath();ctx.arc(Math.cos(a)*22,-120+Math.sin(a)*20,10,0,7);ctx.fill()}
+    ctx.fillStyle='#3a2430';ctx.beginPath();ctx.arc(-7,-120,2.5,0,7);ctx.arc(7,-120,2.5,0,7);ctx.fill();ctx.strokeStyle='#7a2346';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,-112,6,.2,Math.PI-.2);ctx.stroke();
+    ctx.fillStyle='rgba(140,200,255,.9)';ctx.beginPath();ctx.arc(-9,-110+(t%60)/4,2.5,0,7);ctx.fill();ctx.restore();
+    if((t>>6)%2)drawTag(dx+70,dy-110,'"I\'M FINE. TOTALLY FINE."','rgba(255,240,246,.95)');
+    pod(120,10,t);pod(240,11,t);
+    rr(845,FLOOR-130,170,130,4,'#1c2326');plate(930,FLOOR-160,170,26,'MSE CABINET',11);
+    this.dx.forEach((x,i)=>{rr(x-17,FLOOR-110,34,90,3,this.dr[i]>=0?'#2f7d55':'#283034');ctx.save();ctx.translate(x+4,FLOOR-24);ctx.rotate(-Math.PI/2);sign(0,0,DRAWERS[i],8,'#f3ead2','left');ctx.restore()});
+    this.slips.forEach(c=>{if(c.held||c.placed)return;rr(c.x-12,c.fy-14,24,14,2,'#e8e0cc');if(Math.abs(P.x+11-c.x)<120)drawTag(c.x,c.fy-20,c.label);else glowDot(c.x,c.fy-8,14,'rgba(255,240,200,.35)')});
+    if(!this.filed)rect(1060,FLOOR-240,24,240,'#1c2224');
+    ctx.fillStyle=grad(FLOOR-300,H,'rgba(60,30,60,0)','rgba(40,10,40,.5)');ctx.fillRect(1100,FLOOR-320,700,H);
+    [[1100,FLOOR-70,70],[1200,FLOOR-145,70],[1300,FLOOR-215,70],[1400,FLOOR-285,90]].forEach(([x,y,w])=>{rr(x,y,w,12,6,'rgba(214,180,255,.55)');glowDot(x+w/2,y+6,26,'rgba(214,180,255,.2)')});
+    [[1180,FLOOR-5],[1300,FLOOR+10],[1420,FLOOR-40],[1540,FLOOR-5],[1660,FLOOR-30]].forEach(([x,y])=>{rr(x,y,70,12,6,'rgba(255,220,180,.6)');glowDot(x+35,y+6,26,'rgba(255,220,180,.2)')});
+    for(let i=0;i<7;i++){const x=1150+i*95+Math.sin(t*.02+i)*20,y=120+((i*53)%120);rr(x,y,30+i%3*10,8,4,'rgba(200,200,230,.18)')}
+    if(this.deadSeen)sign(1445,FLOOR-305,'TANGENTIAL',13,'#ff9fbf');if(this.arrived)sign(1860,FLOOR-30,'CIRCUMSTANTIAL',12,'#7fe0a0');sign(1720,170,'LOOSE ASSOCIATIONS',11,'rgba(200,200,230,.55)');
+    floor([[0,1100],[1800,1950]]);ctx.fillStyle=grad(FLOOR,H,'rgba(0,0,0,.2)','rgba(0,0,0,.95)');ctx.fillRect(1100,FLOOR+22,700,H);
+  },
+  exitOpen:()=>true },
+
+/* ---------- 5 the DSM stacks ---------- */
+{ name:'dsm',w:1500,c0:'#8b8476',c1:'#3a3530',spawn:60,fallX:180,
+  hints:["Ride the drifting pages across the gap, then read the case board and tap the hand at the door that fits.","OTHER SPECIFIED: the clinician writes down why full criteria aren't met. UNSPECIFIED: no reason is recorded.","Case 1: OTHER SPECIFIED. Case 2: UNSPECIFIED."],
+  init(){this.th=trig([[100,"A diagnostic manual the size of a building. Its pages drift like rafts."],[900,"Two doors, and a case on the board. The manual has two ways of saying 'not quite.'"]]);this.round=save.run.dsm?2:0;this.ph=0},
+  pageY(i){return FLOOR-40-Math.sin(this.ph+i*2.1)*46},
+  solids(){const s=[...solidsOf([[0,300],[720,1500]])];[340,470,600].forEach((x,i)=>s.push({x,y:this.pageY(i),w:80,h:10}));if(this.round<2)s.push({x:1360,y:FLOOR-230,w:30,h:230});return s},
+  items(){return this.round>=2?[]:[{x:1020,y:FLOOR-150,act:()=>this.pick(0)},{x:1200,y:FLOOR-150,act:()=>this.pick(1)}]},
+  pick(d){const want=this.round===0?0:1;if(d===want){this.round++;if(this.round===1)think("Other specified: the clinician states the reason, like 'short-duration depressive episode.' Next case.",6500);else{save.run.dsm=1;persist();think("Unspecified: no reason recorded, often because there isn't enough information yet, like in an ER.",6500);unlock('dsm')}}
+    else{missed();think(this.round===0?"The clinician wrote down why, so it's other specified, not unspecified.":"No reason was recorded here, so it's unspecified.",6000)}},
+  update(){this.ph+=.02},
+  far(t){for(let x=0;x<1500*.35+W+300;x+=90){rect(x,60,60,300,`rgba(${120+(x%3)*10},110,95,.25)`)}},
+  mid(t){
+    rr(60,70,260,120,6,'#2b2620');rr(68,78,244,104,4,'#7a2346');sign(190,124,'DSM-5-TR',26,'#f3ead2');sign(190,152,'2022 · TEXT REVISION',12,'#f3ead2');
+    [[520,120,'NONAXIAL SINCE 2013'],[520,160,'USES ICD-10-CM CODES'],[520,200,'NEW: PROLONGED GRIEF DISORDER'],[520,240,'Z CODES: FOCUS OF CARE, NOT DISORDERS']].forEach(([x,y,n])=>plate(x,y,320,28,n,10));
+    [340,470,600].forEach((x,i)=>{const y=this.pageY(i);rr(x,y,80,10,2,'#efe6d0');rect(x+8,y+3,60,1,'#b9ad92');rect(x+8,y+6,48,1,'#b9ad92')});
+    sign(1100,96,'CASE '+(Math.min(this.round,1)+1),12,'rgba(140,240,235,.9)');
+    ctx.save();board(1100,140,440,this.round===0?'Depressive symptoms, two weeks short of full criteria. The clinician records why.':this.round===1?'3 a.m. in the ER. Not enough information yet. No reason recorded.':'Both cases filed.',10,'#f3ead2');ctx.restore();
+    [[1020,'OTHER SPECIFIED'],[1200,'UNSPECIFIED']].forEach(([x,n])=>{rr(x-45,FLOOR-170,90,170,6,'#1d2225');plate(x,FLOOR-190,150,24,n,10)});
+    [0,1].forEach(k=>lamp(1375,FLOOR-250-k*16,this.round>k));if(this.round<2)rect(1360,FLOOR-230,30,230,'#1c2224');
+    floor([[0,300],[720,1500]]);ctx.fillStyle=grad(FLOOR,H,'rgba(0,0,0,.2)','rgba(0,0,0,.95)');ctx.fillRect(300,FLOOR,420,H);
+  },
+  exitOpen(){return this.round>=2} },
+
+/* ---------- 6 the safety net (risk assessment, gentle) ---------- */
+{ name:'net',w:1450,c0:'#a08f84',c1:'#4a3f3a',spawn:60,
+  hints:["Light each lantern by tapping the hand at it. Every lantern adds a strand to the net across the gap.","Then choose at the two levers on the far side: which one actually helps keep someone safe?","Pull SAFETY PLAN."],
+  init(){this.th=trig([[80,"A gap, and an unfinished net. Lanterns line the edge, each with a question carved into it. Asking directly doesn't plant the idea; it opens the door."]]);
+    this.L=[['ARE YOU THINKING ABOUT KILLING YOURSELF?','Asking directly about ideation.'],['DO YOU HAVE A PLAN?','A plan raises the level of risk.'],['DO YOU HAVE ACCESS TO MEANS?','Access to lethal means matters most to reduce.'],['HAVE YOU TRIED BEFORE?','A past attempt is the strongest single predictor.'],['WHAT KEEPS YOU HERE?','Protective factors: people, reasons for living, treatment.']];
+    this.lit=save.run.risk?[1,1,1,1,1]:[0,0,0,0,0];this.done=!!save.run.risk},
+  solids(){const s=solidsOf([[0,620],[900,1450]]);if(this.lit.every(Boolean))s.push({x:620,y:FLOOR-6,w:280,h:12});if(!this.done)s.push({x:1340,y:FLOOR-230,w:30,h:230});return s},
+  items(){const it=this.L.map((q,i)=>({x:150+i*100,y:FLOOR-150,act:()=>{if(!this.lit[i]){this.lit[i]=1;think(`"${q[0].charAt(0)+q[0].slice(1).toLowerCase()}" ${q[1]}`,6500)}}}));
+    if(this.lit.every(Boolean)&&!this.done)it.push({x:1100,y:FLOOR-120,act:()=>{this.done=true;save.run.risk=1;persist();think("A safety plan: warning signs, coping steps, people and places, professional contacts, and making means harder to reach. That's what's recommended.",8000);unlock('risk')}},{x:1230,y:FLOOR-120,act:()=>{missed();think("A no-suicide contract is just a promise on paper. It doesn't keep anyone safe, and it isn't recommended. Try the other lever.",7000)}});
+    return it},
+  far(t){for(let x=0;x<1450*.35+W+300;x+=260){rect(x,120,120,200,'rgba(255,220,190,.10)')}},
+  mid(t){
+    this.L.forEach((q,i)=>{const x=150+i*100;rect(x-3,FLOOR-120,6,120,SIL);rr(x-14,FLOOR-150,28,30,6,'#2a2420');if(this.lit[i]){ctx.fillStyle='#ffd88a';ctx.beginPath();ctx.arc(x,FLOOR-135,8,0,7);ctx.fill();glowDot(x,FLOOR-135,50,'rgba(255,210,140,.45)')}
+      if(Math.abs(P.x+11-x)<60)drawTag(x,FLOOR-162,q[0])});
+    const n=this.lit.filter(Boolean).length;ctx.strokeStyle='rgba(255,230,190,.75)';ctx.lineWidth=2;for(let k=0;k<n;k++){ctx.beginPath();ctx.moveTo(620,FLOOR-2-k*3);ctx.quadraticCurveTo(760,FLOOR+20-k*3,900,FLOOR-2-k*3);ctx.stroke()}
+    if(n===5){for(let x=630;x<900;x+=18){line(x,FLOOR-14,x+9,FLOOR+10)}}
+    [[1100,'SAFETY PLAN'],[1230,'NO-SUICIDE CONTRACT']].forEach(([x,nm])=>{rr(x-15,FLOOR-90,30,90,4,'#1a2022');plate(x,FLOOR-110,nm.length*8+20,22,nm,9);ctx.save();ctx.translate(x,FLOOR-86);ctx.rotate(this.done&&x===1100?.7:-.7);ctx.strokeStyle=SIL;ctx.lineWidth=6;line(0,0,0,-30);ctx.fillStyle='#d6336c';ctx.beginPath();ctx.arc(0,-32,5,0,7);ctx.fill();ctx.restore()});
+    if(!this.done)rect(1340,FLOOR-230,30,230,'#1c2224');
+    floor([[0,620],[900,1450]]);ctx.fillStyle=grad(FLOOR,H,'rgba(0,0,0,.2)','rgba(0,0,0,.95)');ctx.fillRect(620,FLOOR+8,280,H);
+  },
+  exitOpen(){return this.done} },
+
+/* ---------- 7 the files (ending) ---------- */
+{ name:'files',w:1300,c0:'#5f6671',c1:'#1c2026',spawn:60,
+  hints:["Walk to the glowing drawer and tap the hand.","It's near the far end.","The drawer marked 7."],
+  init(){this.th=trig([[100,"Files. Thousands of them. Every drawer is labeled with a number like mine."],[800,"One drawer is warm. It's humming."]])},
+  solids(){return solidsOf([[0,1300]])},
+  items(){return[{x:1000,y:FLOOR-140,act:()=>{think("SUBJECT 7. JUNE. CONSENT: NOT ON FILE.",4000);setTimeout(()=>startEnd(),2200)}}]},
+  far(t){for(let x=0;x<1300*.35+W+300;x+=34)for(let y=60;y<400;y+=30)rect(x,y,28,24,'rgba(90,100,110,.25)')},
+  mid(t){for(let x=120;x<1260;x+=60)for(let y=FLOOR-300;y<FLOOR;y+=42){rr(x,y,54,38,2,'#1a1f24');rect(x+20,y+16,14,4,'#3a434a')}
+    rr(973,FLOOR-146,54,38,2,'#3a2630');glowDot(1000,FLOOR-127,40,`rgba(214,51,108,${.35+.15*Math.sin(t*.08)})`);sign(1000,FLOOR-122,'7',14,'#ffb3cb');floor([[0,1300]])},
+  exitOpen:()=>false }
+];
+
 /* ================= recall ================= */
 const RECALL1=[
  {q:"My band reads +3.1. That's a ___ score: how many standard deviations I am from the mean.",o:['z','T','percentile'],a:0,w:"z = (raw − mean) ÷ SD. Mean 0, SD 1."},
@@ -883,11 +1196,21 @@ const RECALL2=[
  {q:"Griggs v. Duke Power ruled that employment tests must be ___.",o:['related to the job','given in English','norm-referenced'],a:0,w:"Tests that screen people out must measure what the job actually requires."}
 ];
 
+const RECALL3=[
+ {q:"The Wechsler's five index scores combine into the ___.",o:['Full Scale IQ','g factor','stanine'],a:0,w:"Verbal Comprehension, Visual Spatial, Fluid Reasoning, Working Memory and Processing Speed combine into the Full Scale IQ."},
+ {q:"Repeating a sequence back, like Digit Span, measures ___.",o:['working memory','processing speed','fluid reasoning'],a:0,w:"Holding and manipulating information in mind is working memory."},
+ {q:"An inkblot, an ambiguous picture, an unfinished sentence: these are ___ tests.",o:['projective','objective','achievement'],a:0,w:"Projective tests use ambiguous stimuli and assume people project their inner world onto them."},
+ {q:"\"I have never told a lie\" raises the MMPI's ___ scale.",o:['L','F','K'],a:0,w:"L (Lie) catches faking good. F catches faking bad or exaggeration. K catches defensiveness."},
+ {q:"She says she's fine but she's crying: her ___ doesn't match her mood.",o:['affect','insight','orientation'],a:0,w:"Mood is reported by the client; affect is what you observe."},
+ {q:"Long detours that eventually reach the point = ___ thinking.",o:['circumstantial','tangential','loose'],a:0,w:"Circumstantial gets there eventually. Tangential drifts off and never returns."},
+ {q:"The clinician records why full criteria aren't met. That's an ___ diagnosis.",o:['other specified','unspecified','provisional'],a:0,w:"Other specified = the reason is stated. Unspecified = no reason given."},
+ {q:"Instead of a no-suicide contract, best practice is a ___.",o:['safety plan','signed promise','referral only'],a:0,w:"Safety plans (warning signs, coping, contacts, reducing means) are recommended; no-suicide contracts are not."}
+];
 /* ================= chapters & state ================= */
 const CHAPTERS=[
  {id:'ch1',n:1,t:'Intake',s:'Scales, norms, mean and skew, standard scores, SEM',rooms:ROOMS1,recall:RECALL1,end:'fall',next:'Chapter 2, The Calibration Floor, is next.'},
- {id:'ch2',n:2,t:'The Calibration Floor',s:'Reliability, validity, sensitivity, item analysis, test bias',rooms:ROOMS2,recall:RECALL2,end:'mirror',test:true,next:'Chapter 3, The Specimen Archive, is coming next.'},
- {n:3,t:'The Specimen Archive',s:'The instruments, intake, the MSE, DSM-5-TR'},
+ {id:'ch2',n:2,t:'The Calibration Floor',s:'Reliability, validity, sensitivity, item analysis, test bias',rooms:ROOMS2,recall:RECALL2,end:'mirror',next:'Chapter 3, The Specimen Archive, is next.'},
+ {id:'ch3',n:3,t:'The Specimen Archive',s:'The instruments, intake, the MSE, DSM-5-TR, risk',rooms:ROOMS3,recall:RECALL3,end:'helmet',test:true,next:'Chapter 4, The Trial Floors, is coming next.'},
  {n:4,t:'The Trial Floors',s:'Hypotheses, sampling, designs, threats to validity'},
  {n:5,t:'The Mean Engine',s:'Statistics and choosing the right test'},
  {n:6,t:'The Tail',s:'Qualitative research, evaluation, ethics, the ending'}
@@ -902,6 +1225,7 @@ function loadRoom(i){ri=i;room=ROOMS[i];P.carry=null;room.init();P.x=room.spawn;
 function respawn(x){P.x=x;P.y=FLOOR-58;P.vx=P.vy=0;if(P.carry){P.carry.held=false;P.carry.x=x+40;P.carry.fy=FLOOR;P.carry=null}}
 function caught(){if(mode!=='play')return;mode='caught';caughtT=55}
 const overlap=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
+function missed(w){room.misses=(room.misses||0)+(w||1);if(room.misses>=5){room.misses=0;hint()}}
 function hint(){if(mode!=='play'&&mode!=='caught')return;const hs=room.hints||[];if(!hs.length)return;think(hs[Math.min(hintLvl,hs.length-1)],9000,true);hintLvl=Math.min(hintLvl+1,hs.length-1);$('bHint').classList.remove('pulse')}
 $('bHint').onclick=hint;
 
@@ -912,7 +1236,7 @@ function updatePlay(){
   const ax=key.right-key.left;P.vx=ax*3.1;if(ax){P.face=ax;if(!save.run.moved){save.run.moved=1}}
   if(jumpQ&&P.on){P.vy=-11.6;P.on=false}jumpQ=false;
   P.vy=Math.min(P.vy+.6,14);
-  P.x+=P.vx;if(P.x<0)P.x=0;
+  P.x+=P.vx;if(P.x<0)P.x=0;if(P.x>room.w-22)P.x=room.w-22;
   const boxes=room.boxes||[];
   if(P.vx&&P.on)for(const b of boxes)if(overlap(P,b)){const ox=b.x;b.x+=P.vx;if(b.x<0||b.x+b.w>room.w||room.solids().some(s=>overlap(b,s)))b.x=ox}
   const solids=[...room.solids(),...boxes];
@@ -935,7 +1259,7 @@ function drawRoom(t){
   ctx.fillStyle='rgba(110,125,128,.12)';ctx.fillRect(0,0,W,H);
   ctx.save();ctx.translate(-cam,0);room.mid&&room.mid(t);
   if(room.n&&room.n.on&&!(room.n.delay>0))drawOrderly(room.n,t);
-  drawJune(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on);
+  if(room.possess){drawJune(room.jx-11,FLOOR-58,1,0,false,false);drawHelmet(room.jx+1,FLOOR-62);drawSpec(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else drawJune(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on);
   if(P.carry){if(P.carry.label)drawTag(P.x+11,P.y-12,P.carry.label,'rgba(255,232,180,.97)')}
   room.front&&room.front(t);
   if(hot&&mode==='play'){const y=(hot.y||FLOOR-120)-12+Math.sin(t*.12)*4;ctx.fillStyle='rgba(255,240,245,.92)';ctx.beginPath();ctx.moveTo(hot.x,y-8);ctx.lineTo(hot.x+7,y);ctx.lineTo(hot.x,y+8);ctx.lineTo(hot.x-7,y);ctx.fill()}
@@ -943,7 +1267,7 @@ function drawRoom(t){
   fog(.2);
   ctx.save();ctx.globalCompositeOperation='lighter';for(let i=0;i<34;i++){const x=((i*263.7-cam*.6+t*(.08+i%5*.03))%(W+40)+W+40)%(W+40)-20,y=((i*131.3+t*(.05+i%3*.02)+Math.sin(t*.01+i)*10)%(FLOOR-20)+FLOOR)%(FLOOR-20);ctx.fillStyle=`rgba(255,250,235,${.05+.06*Math.sin(t*.03+i)})`;ctx.fillRect(x,y,2,2)}ctx.restore();
   room.overlay&&room.overlay(t);
-  vignette();grain(.09);
+  vignette();grain(.045);
 }
 
 /* ---------- chapter endings ---------- */
@@ -974,7 +1298,17 @@ function drawMirror(t){
   if(endT>190){ctx.globalAlpha=Math.min(1,(endT-190)/80);sign(W/2,120,"There's more than one of me.",22,'#f4efe6');ctx.globalAlpha=1}
   if(endT>290){ctx.globalAlpha=Math.min(1,(endT-290)/60);sign(W/2,160,'SUBJECT 7-41 · REPLICATION IN PROGRESS',13,'rgba(140,240,235,.8)');ctx.globalAlpha=1}
 }
-function drawEnd(t){(CHAPTERS[chI].end==='mirror'?drawMirror:drawFall)(t);if(mode==='end'&&++endT===430)openNotebook()}
+function drawHelmetEnd(t){
+  ctx.fillStyle=grad(0,H,'#0c0e11','#030405');ctx.fillRect(0,0,W,H);rect(0,FLOOR,W,H-FLOOR,'#060708');
+  const k=Math.min(1,endT/240),cx=W/2;
+  ctx.strokeStyle='#15191b';ctx.lineWidth=5;for(let i=-3;i<=3;i++){ctx.beginPath();ctx.moveTo(cx+i*40,-10);ctx.quadraticCurveTo(cx+i*20,(FLOOR-150)*k*.5,cx+i*4,FLOOR-70-(1-k)*300);ctx.stroke()}
+  drawJune(cx-11,FLOOR-58,1,0,false,false);
+  ctx.save();ctx.globalAlpha=k;drawHelmet(cx+1,FLOOR-62);ctx.restore();
+  vignette(.85);grain(.1);
+  if(endT>190){ctx.globalAlpha=Math.min(1,(endT-190)/80);sign(W/2,110,'Somewhere, someone is wearing a helmet.',20,'#f4efe6');ctx.globalAlpha=1}
+  if(endT>290){ctx.globalAlpha=Math.min(1,(endT-290)/70);sign(W/2,150,'Every time they move, I move.',20,'#ffb3cb');ctx.globalAlpha=1}
+}
+function drawEnd(t){(CHAPTERS[chI].end==='mirror'?drawMirror:CHAPTERS[chI].end==='helmet'?drawHelmetEnd:drawFall)(t);if(mode==='end'&&++endT===430)openNotebook()}
 
 /* ---------- notebook recall ---------- */
 let rq=0,rscore=0,rorder=[];
@@ -1017,7 +1351,7 @@ function frame(){
     if(mode==='caught'){caughtT--;if(caughtT<=0){respawn(room.spawn);room.reset&&room.reset();mode='play'}}
   }
   if(mode==='hub'){room=ROOMS1[2];if(!room.th)room.init();room.cx+=1.05;cam=(Math.sin(T*.0015)*.5+.5)*(room.w-W);
-    ctx.fillStyle=grad(0,H,room.c0,room.c1);ctx.fillRect(0,0,W,H);ctx.save();ctx.translate(-cam*.35,0);room.far(T);ctx.restore();ctx.save();ctx.translate(-cam,0);room.mid(T);ctx.restore();fog(.2);vignette();grain(.09)}
+    ctx.fillStyle=grad(0,H,room.c0,room.c1);ctx.fillRect(0,0,W,H);ctx.save();ctx.translate(-cam*.35,0);room.far(T);ctx.restore();ctx.save();ctx.translate(-cam,0);room.mid(T);ctx.restore();fog(.2);vignette();grain(.045)}
   else if(mode==='play'||mode==='caught'){drawRoom(T);
     if(mode==='caught'){const n=caughtT/55;if(SET().calm){ctx.fillStyle=`rgba(0,0,0,${.85-.5*n})`;ctx.fillRect(0,0,W,H)}else{ctx.save();ctx.globalAlpha=.75*n+.25;ctx.fillStyle=grainPat||'#888';ctx.translate(-Math.random()*180,-Math.random()*180);ctx.fillRect(0,0,W+180,H+180);ctx.restore();ctx.fillStyle=`rgba(0,0,0,${.4*(1-n)})`;ctx.fillRect(0,0,W,H)}}}
   else if(mode==='end'||mode==='notebook')drawEnd(T);
