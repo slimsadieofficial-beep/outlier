@@ -50,7 +50,7 @@ h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;margin:0
 #thought.on{opacity:1}
 #skip{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(88%,520px);z-index:8;background:rgba(14,13,18,.96);border:1px solid rgba(214,51,108,.7);border-radius:14px;padding:14px 18px;text-align:center}#skip p{margin:0 0 10px}#skip .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 #thought.hint{font:600 clamp(13px,calc(var(--u)*17px),17px)/1.4 Karla,sans-serif;font-style:normal;background:rgba(14,13,18,.82);border:1px solid rgba(214,51,108,.6);border-radius:12px;padding:8px 14px;text-shadow:none}
-#toast{position:absolute;left:50%;top:max(10px,env(safe-area-inset-top));transform:translate(-50%,-260%);padding:8px 16px;border-radius:999px;background:var(--panel);border:1px solid rgba(214,51,108,.7);font-weight:600;white-space:nowrap;transition:transform .5s;z-index:6;pointer-events:none}
+#toast{position:absolute;left:50%;top:auto;bottom:max(12px,env(safe-area-inset-bottom));transform:translate(-50%,260%);padding:8px 16px;border-radius:999px;background:var(--panel);border:1px solid rgba(214,51,108,.7);font-weight:600;white-space:nowrap;transition:transform .5s;z-index:6;pointer-events:none}
 #toast.on{transform:translate(-50%,0)}
 #pad{position:absolute;inset:auto 0 0 0;display:flex;justify-content:space-between;padding:0 max(14px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));pointer-events:none;z-index:3}
 #pad div{display:flex;gap:14px;pointer-events:auto}
@@ -108,9 +108,9 @@ h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;margin:0
 <div id="hub" class="ov">
   <h1>Out<b>l</b>ier</h1>
   <p class="sub">The Institute is waiting for you to be average.</p>
-  <div class="hubrow"><button class="btn" id="hFiles">Case files</button><button class="btn" id="hSet">Settings</button></div>
-  <section class="wing"><h3>Wing one: Assessment and Research</h3><div class="chs" id="chs"></div></section>
-  <p class="later">Chapters marked Test are new: play them and tell Claude what you think. Six more wings open later: Ethics, Culture, Development, Career, Counseling and Group.</p>
+  <div class="hubrow"><button class="btn" id="hFiles">Case files</button><button class="btn" id="hSet">Settings</button><button class="btn main" id="hDev">The Dollhouse ↓</button></div>
+  <div id="wings"></div>
+  <p class="later">Chapters marked Test are new: play them and tell Claude what you think. Five more wings open later: Ethics, Culture, Career, Counseling and Group.</p>
   <p class="later">Play sideways. Move, jump, and tap the hand to use things. Stuck? Tap the light bulb for a hint.<span class="keys"> Keyboard: arrows or A/D, Space to jump, E to use, H for a hint, J for case files.</span></p>
 </div>
 
@@ -488,7 +488,129 @@ const FILES=[
   why:'People who take part in research need protection from harm, coercion and exploitation. Consent has to be real.',
   ex:'<b>Informed consent</b> covers purpose, procedures, duration, risks, benefits, limits of confidentiality, and that participation is <b>voluntary</b> with the <b>right to withdraw at any time without penalty</b>. Minors need a parent or guardian\'s <b>permission</b> plus their own <b>assent</b>. IRB review can be exempt, expedited or full board.',
   trap:'<b>Deception</b> is allowed only when justified and when no alternative exists, never about things that would change someone\'s willingness to take part, and always followed by <b>debriefing</b>. <b>Anonymity</b> = even the researcher can\'t link data to a person; <b>confidentiality</b> = the researcher can, but protects it. See ACA Code Section G.',
-  say:'A 16-year-old wants to join your study. What two kinds of agreement do you need, and from whom?'}
+  say:'A 16-year-old wants to join your study. What two kinds of agreement do you need, and from whom?'},
+ {id:'piagetSM',ch:7,t:'Piaget\'s sensorimotor stage',w:'The nursery',
+  what:'Piaget\'s first stage (<b>birth to about 2</b>). Babies understand the world through their <b>senses and actions</b>: looking, grabbing, mouthing, moving. Key milestone: <b>object permanence</b>, knowing things still exist when out of sight.',
+  more:'<div class="fp"><b>Piaget\'s four stages.</b> <b>Sensorimotor</b> (0–2), <b>preoperational</b> (2–7), <b>concrete operational</b> (7–11), <b>formal operational</b> (11/12+). Children learn by <b>assimilation</b> (fitting new things into existing schemas) and <b>accommodation</b> (changing schemas to fit new things), working toward <b>equilibration</b>.</div>',
+  why:'Before object permanence, out of sight really is out of mind. That\'s why peekaboo is so thrilling for babies.',
+  ex:'A 5-month-old stops reaching when a blanket covers a toy. A 10-month-old pulls the blanket away. Object permanence starts around 8 months and is solid by 18–24 months. <b>Deferred imitation</b> (copying something seen earlier) and the beginnings of symbols close out the stage.',
+  trap:'Object permanence belongs to the <i>sensorimotor</i> stage. Conservation belongs to <i>concrete operational</i>. Egocentrism is the hallmark of <i>preoperational</i>.',
+  say:'A baby cries when her mom leaves the room and looks for her at the door. What cognitive milestone does that show?'},
+ {id:'freud',ch:7,t:'Freud\'s psychosexual stages',w:'The music box',
+  what:'Freud thought personality forms as pleasure focuses on different body zones: <b>oral</b> (0–1), <b>anal</b> (1–3), <b>phallic</b> (3–6), <b>latency</b> (6–puberty), <b>genital</b> (puberty on).',
+  why:'Each stage has a conflict. Too much or too little gratification can cause <b>fixation</b>, carrying that stage\'s issues into adulthood.',
+  ex:'Oral fixation: smoking, nail-biting, overeating. Anal: very orderly and stingy (anal-retentive) or messy (anal-expulsive). Phallic: the <b>Oedipus complex</b> (boys) and <b>Electra complex</b> (Jung\'s term for girls), resolved by identifying with the same-sex parent. Latency: sexual energy goes quiet; school and friends take over.',
+  trap:'Line them up with Erikson: oral ↔ trust, anal ↔ autonomy, phallic ↔ initiative, latency ↔ industry, genital ↔ identity. Freud focused on sexual and aggressive drives; Erikson focused on social tasks across the whole lifespan.',
+  say:'A 4-year-old boy announces he will marry his mother. Which Freudian stage, and what complex?'},
+ {id:'erik1',ch:7,t:'Erikson\'s early stages (1–3)',w:'The first floors',
+  what:'Erikson described 8 psychosocial stages, each a crisis with a virtue. First three: <b>trust vs mistrust</b> (birth–1, hope), <b>autonomy vs shame and doubt</b> (1–3, will), <b>initiative vs guilt</b> (3–6, purpose).',
+  why:'Each stage builds on the last. A baby who learns the world is reliable has the security to try things alone, then to start things.',
+  ex:'Consistent, responsive caregiving → trust. Letting a toddler dress herself, even badly → autonomy. Over-controlling or shaming → doubt. Letting a preschooler lead pretend play → initiative. Scolding every attempt → guilt.',
+  trap:'Know the order and ages. Autonomy (toddler) comes <i>before</i> initiative (preschool). Erikson covers the whole lifespan; Freud stops at adolescence.',
+  say:'A parent always ties their 2-year-old\'s shoes because it\'s faster. What might the child develop, by Erikson\'s theory?'},
+ {id:'attach',ch:7,t:'Attachment and temperament',w:'The observation gallery',
+  what:'<b>Bowlby</b>: babies are biologically driven to bond with a caregiver, who becomes a <b>secure base</b>. <b>Ainsworth\'s Strange Situation</b> sorts attachment: <b>secure</b>, <b>insecure-avoidant</b>, <b>insecure-resistant (ambivalent)</b>, and later <b>disorganized</b> (Main).',
+  why:'Early attachment shapes a child\'s internal working model of relationships, which carries into adult relationships.',
+  ex:'Secure: upset when mom leaves, comforted fast on return (about 60–65%). Avoidant: ignores mom\'s leaving and return. Resistant: very upset, clingy but angry on return, hard to soothe. Disorganized: confused, frozen, contradictory; linked to frightening or abusive care. <b>Harlow</b>\'s monkeys chose a soft cloth mother over a wire one with milk: <b>contact comfort</b> matters more than feeding.',
+  trap:'The <b>reunion</b> behavior is the key to classifying. <b>Temperament</b> (Thomas and Chess) is inborn: <b>easy</b> (about 40%), <b>difficult</b> (10%), <b>slow-to-warm-up</b> (15%). <b>Goodness of fit</b> between temperament and parenting matters.',
+  say:'On reunion, a toddler runs to her dad, then hits him and keeps crying. Which attachment style?'},
+ {id:'preop',ch:7,t:'Preoperational thinking',w:'The three mountains',
+  what:'Piaget\'s second stage (<b>2–7</b>). Children use symbols, language and pretend play, but their thinking is <b>egocentric</b> and illogical by adult standards.',
+  why:'They can\'t yet mentally "operate" on things: reverse a change, or hold two dimensions in mind at once.',
+  ex:'<b>Three mountains task</b>: asked what a doll on the other side sees, a preschooler picks her own view. Also: <b>animism</b> (the sun is sad), <b>centration</b> (focusing on one feature), <b>irreversibility</b>, <b>symbolic play</b> (a banana is a phone), and <b>transductive reasoning</b> (linking unrelated events).',
+  trap:'Piagetian egocentrism means not understanding other <i>perspectives</i>, not selfishness. <b>Theory of mind</b> (knowing others have different beliefs) usually appears around 4–5, tested by false-belief tasks.',
+  say:'A 3-year-old covers her eyes and says "You can\'t see me!" Which feature of preoperational thought is that?'},
+ {id:'conserve',ch:7,t:'Conservation',w:'The pouring room',
+  what:'<b>Conservation</b> = understanding that an amount stays the same when its shape or arrangement changes. It marks the shift into <b>concrete operations</b> (around 7).',
+  why:'It takes two mental skills: <b>decentration</b> (noticing height <i>and</i> width) and <b>reversibility</b> (pour it back and it\'s the same).',
+  ex:'Liquid: the same water in a tall glass "looks like more" to a 4-year-old. Number: a spread-out row of coins "has more." Mass: a clay ball rolled into a snake. Number conservation usually comes first, around 6–7; volume comes later.',
+  trap:'Failing conservation = preoperational (centration). Passing it = concrete operational. "Same amount because you can pour it back" is reversibility; "taller but thinner" is decentration.',
+  say:'A child says the flattened clay pancake has more clay than the ball, then changes her mind when you roll it back. Which stage is she moving into, and which skill is emerging?'},
+ {id:'zpd',ch:7,t:'Vygotsky and the ZPD',w:'The toy shelves',
+  what:'<b>Vygotsky</b>\'s sociocultural theory: children learn through social interaction and culture. The <b>zone of proximal development (ZPD)</b> is the gap between what a child can do alone and what she can do with help.',
+  why:'Teaching works best inside the ZPD: too easy is boring, too hard is impossible even with help.',
+  ex:'<b>Scaffolding</b> (Bruner\'s term): support that\'s gradually removed as skill grows. The <b>more knowledgeable other (MKO)</b> gives the help (an adult, an older child). <b>Private speech</b>, children talking themselves through tasks, becomes inner thought.',
+  trap:'Piaget: development leads learning, and kids discover alone. Vygotsky: learning, through other people and language, leads development. Private speech is healthy, not egocentric.',
+  say:'A tutor gives lots of hints at first, then fewer each week. What is that called, and whose theory is it from?'},
+ {id:'learning',ch:8,t:'Learning theories',w:'The Bobo room',
+  what:'<b>Bandura\'s social learning theory</b>: we learn by watching models. The steps: <b>attention → retention → reproduction → motivation</b>. <b>Vicarious reinforcement</b>: seeing a model rewarded makes us more likely to copy.',
+  more:'<div class="fp"><b>Conditioning.</b> <b>Classical</b> (Pavlov; Watson\'s Little Albert): a neutral stimulus paired with one that triggers a response comes to trigger it too. <b>Operant</b> (Skinner): consequences shape behavior. Positive = add something, negative = take something away; reinforcement increases behavior, punishment decreases it. Variable-ratio schedules (like slot machines) resist extinction most.</div>',
+  why:'Children pick up behavior, including aggression, without being rewarded themselves, just by watching.',
+  ex:'In the Bobo doll study, kids who watched an adult hit a Bobo doll hit it too. <b>Self-efficacy</b> (belief you can succeed) and <b>reciprocal determinism</b> (person, behavior and environment shape each other) are also Bandura\'s.',
+  trap:'<b>Negative reinforcement</b> is not punishment: taking away something unpleasant increases a behavior (the seatbelt beep stops when you buckle). Learning can happen without performance: kids may learn a behavior but only do it once there\'s a reason.',
+  say:'A teen starts vaping after seeing a popular older sibling get attention for it. Name the process.'},
+ {id:'concrete',ch:8,t:'Concrete operations and industry',w:'The classroom',
+  what:'Piaget\'s third stage (<b>7–11</b>): logical thinking about <b>concrete</b>, real things. Erikson\'s fourth stage, <b>industry vs inferiority</b> (6–12), happens at the same time.',
+  why:'Kids can now reverse operations, decenter and classify, but abstract or hypothetical problems are still hard.',
+  ex:'<b>Seriation</b> (ordering by size), <b>classification</b> (grouping by category, including <b>class inclusion</b>: more flowers than roses), <b>conservation</b>, <b>reversibility</b>, <b>transitivity</b> (A > B and B > C, so A > C). Erikson: success at school and skills builds <b>competence</b>; repeated failure builds inferiority.',
+  trap:'Concrete = real objects; formal = abstract and hypothetical. Freud calls this period <b>latency</b>.',
+  say:'A 9-year-old can line up sticks by length but struggles with "What if gravity didn\'t exist?" Which stage?'},
+ {id:'baumrind',ch:8,t:'Parenting styles',w:'The parenting dollhouse',
+  what:'<b>Baumrind</b> (with Maccoby and Martin adding the fourth): parenting varies on <b>warmth/responsiveness</b> and <b>control/demandingness</b>.',
+  why:'The combination predicts typical child outcomes, though culture and temperament matter too.',
+  ex:'<b>Authoritative</b> (high warmth, high control): clear rules with reasons; kids are confident and competent. <b>Authoritarian</b> (low warmth, high control): "because I said so"; kids are obedient but can be anxious or rebellious. <b>Permissive</b> (high warmth, low control): few rules; kids struggle with self-control. <b>Uninvolved/neglectful</b> (low, low): worst outcomes.',
+  trap:'Authorit<b>ative</b> (the good one) vs authorit<b>arian</b>. Both are high in control; the difference is warmth and explaining reasons.',
+  say:'A parent sets a curfew, explains why, and listens when the teen pushes back. Which style?'},
+ {id:'kohlberg',ch:8,t:'Kohlberg and Gilligan',w:'The moral staircase',
+  what:'<b>Kohlberg</b>: moral reasoning develops in 3 levels and 6 stages, judged by <b>why</b> someone decides, not what they decide. <b>Preconventional</b>: 1 punishment and obedience, 2 self-interest. <b>Conventional</b>: 3 good girl / good boy, 4 law and order. <b>Postconventional</b>: 5 social contract, 6 universal principles.',
+  why:'He used dilemmas like Heinz\'s to see how reasoning changes with age. Few adults reach stage 6.',
+  ex:'"Don\'t steal or you\'ll get caught" = stage 1. "Everyone would think he\'s a good husband" = stage 3. "Laws exist to protect life, so this one failed" = stage 5.',
+  trap:'<b>Gilligan</b> argued Kohlberg\'s research (mostly boys) undervalued an <b>ethic of care</b> (relationships and responsibility) compared with an ethic of justice. Her levels: self-survival → goodness as self-sacrifice → nonviolence (caring for self and others).',
+  say:'"He should steal it because the law should serve people, and this law fails her." Which level and stage?'},
+ {id:'formal',ch:8,t:'Formal operations',w:'The pendulum',
+  what:'Piaget\'s last stage (<b>about 11/12 and up</b>): thinking about the <b>abstract</b> and the <b>hypothetical</b>, and testing ideas systematically.',
+  why:'Teens can reason about possibilities, not just real things: "What if...?", "If X, then Y."',
+  ex:'<b>Hypothetical-deductive reasoning</b>: form a hypothesis and test it. In Piaget and Inhelder\'s <b>pendulum problem</b>, formal thinkers test one variable at a time and find that only string length changes the speed. Also <b>propositional thought</b> and abstract ideas like justice or identity.',
+  trap:'Not everyone reaches formal operations in every area; it depends on education and experience. Adolescent egocentrism (Elkind) comes <i>with</i> this new ability to think about thinking.',
+  say:'A teen changes the weight and the length of a pendulum at the same time and says weight matters. What did she do wrong?'},
+ {id:'elkind',ch:8,t:'Adolescent egocentrism',w:'The hall of eyes',
+  what:'<b>Elkind</b>: newly able to think about others\' thoughts, teens overestimate how much others think about <i>them</i>. Two parts: the <b>imaginary audience</b> and the <b>personal fable</b>.',
+  why:'It explains intense self-consciousness and risk-taking in early adolescence.',
+  ex:'<b>Imaginary audience</b>: "Everyone will notice this pimple." <b>Personal fable</b>: "No one has ever felt what I feel," and "It won\'t happen to me" (invincibility), which fuels risky driving, sex or substance use.',
+  trap:'Both peak in early adolescence and fade with time. Don\'t confuse them with Piaget\'s preschool egocentrism (not understanding other viewpoints at all).',
+  say:'A 14-year-old won\'t go to school because she\'s sure everyone will stare at her haircut. Which concept?'},
+ {id:'marcia',ch:8,t:'Identity statuses',w:'The wig room',
+  what:'Erikson\'s fifth stage is <b>identity vs role confusion</b> (adolescence; virtue: fidelity). <b>Marcia</b> split identity into four statuses using two questions: has the person <b>explored</b> (crisis)? Have they <b>committed</b>?',
+  why:'It shows identity isn\'t just "found or not": people can commit without exploring, or explore without committing.',
+  ex:'<b>Diffusion</b>: no exploring, no commitment. <b>Foreclosure</b>: committed without exploring (often a parent\'s plan). <b>Moratorium</b>: exploring now, not committed. <b>Achievement</b>: explored, then committed.',
+  trap:'Moratorium is healthy and normal, not a failure. Foreclosure can look mature but skips the exploring. People can cycle through statuses again later in life.',
+  say:'A college student switches majors three times and isn\'t ready to choose. Which status?'},
+ {id:'bronf',ch:9,t:'Bronfenbrenner\'s ecological systems',w:'The nested house',
+  what:'<b>Bronfenbrenner</b>: development happens inside nested systems. <b>Microsystem</b> (family, school, friends), <b>mesosystem</b> (links between microsystems), <b>exosystem</b> (settings the child isn\'t in that affect her), <b>macrosystem</b> (culture, laws, values), <b>chronosystem</b> (time and life transitions).',
+  why:'A child\'s problems can come from any layer, so counselors look beyond the individual.',
+  ex:'Micro: a strict teacher. Meso: a parent-teacher conference. Exo: a parent\'s job loss or a school board decision. Macro: cultural norms about gender. Chrono: a divorce at age 6 vs at 16.',
+  trap:'Exo vs meso: meso is two of the child\'s <i>own</i> settings interacting; exo is a setting she\'s <i>not</i> in. The later version is called the bioecological model.',
+  say:'A child\'s grades drop after his mom\'s employer switches her to night shifts. Which system is the employer?'},
+ {id:'erik6',ch:9,t:'Intimacy vs isolation',w:'The two-person doors',
+  what:'Erikson\'s sixth stage (<b>young adulthood, about 18–40</b>): forming close, committed relationships without losing yourself. Virtue: <b>love</b>.',
+  why:'Erikson believed a solid identity (stage 5) makes real intimacy possible.',
+  ex:'Success: deep friendships, a committed partnership. Failure: <b>isolation</b>, avoiding closeness out of fear. <b>Arnett</b>\'s <b>emerging adulthood</b> (about 18–25) describes a modern stretch of exploring identity, love and work before settling down.',
+  trap:'Know the order: identity (adolescence) → intimacy (young adulthood) → generativity (middle) → integrity (late).',
+  say:'A 28-year-old keeps ending relationships as soon as they get serious. Which Erikson crisis is she struggling with?'},
+ {id:'erik7',ch:9,t:'Generativity and midlife',w:'The greenhouse',
+  what:'Erikson\'s seventh stage (<b>middle adulthood, about 40–65</b>): <b>generativity vs stagnation</b>. Virtue: <b>care</b>. Generativity means contributing to the next generation through parenting, mentoring, work or community.',
+  why:'Adults find meaning in what will outlast them. Without it comes stagnation: self-absorption and feeling stuck.',
+  ex:'<b>Levinson</b>\'s "seasons of life": the <b>midlife transition</b> (about 40–45) is a time to reassess and restructure. <b>Havighurst</b> described <b>developmental tasks</b> for each life period (for example, helping teens become responsible adults in midlife). The <b>sandwich generation</b> cares for both kids and aging parents.',
+  trap:'A dramatic "midlife crisis" is less universal than pop culture says; most people experience a reassessment, not a crisis.',
+  say:'A 50-year-old starts mentoring new nurses and says it gives her life meaning. Which stage, and which virtue?'},
+ {id:'aging',ch:9,t:'Intelligence and aging',w:'The library',
+  what:'<b>Cattell and Horn</b>: <b>fluid intelligence</b> (speed, reasoning about new problems) peaks in early adulthood and slowly declines. <b>Crystallized intelligence</b> (knowledge, vocabulary, experience) holds steady or grows into late life.',
+  why:'Older adults may be slower but often know more, and they compensate well.',
+  ex:'Theories of aging: <b>activity theory</b> (staying active brings satisfaction), <b>disengagement theory</b> (gradual withdrawal is natural and mutual), <b>continuity theory</b> (people keep their earlier patterns). Baltes\'s <b>selective optimization with compensation (SOC)</b>: focus on what matters, practice it, and work around losses.',
+  trap:'Normal aging is not dementia. Decline in fluid intelligence is gradual; crystallized knowledge stays. <b>Ageism</b> is stereotyping or discrimination based on age.',
+  say:'An 80-year-old crushes her grandkids at crossword puzzles but loses at a fast video game. Explain both.'},
+ {id:'grief',ch:9,t:'Grief and loss',w:'The tide room',
+  what:'<b>Kübler-Ross</b>\'s five stages (from work with dying patients): <b>denial, anger, bargaining, depression, acceptance</b>. They are not a strict sequence. Modern models see grief as more flexible.',
+  why:'Counselors normalize grief rather than force it through stages.',
+  ex:'<b>Worden</b>\'s four <b>tasks</b> of mourning: accept the reality of the loss, work through the pain, adjust to a world without the person, find an enduring connection while moving on. <b>Stroebe and Schut\'s dual process model</b>: healthy grievers oscillate between loss-oriented and restoration-oriented coping.',
+  trap:'<b>Disenfranchised grief</b>: a loss that isn\'t openly acknowledged (an ex-partner, a pet, a miscarriage). <b>Prolonged grief disorder</b> is in DSM-5-TR (12+ months for adults). <b>Anticipatory grief</b> starts before a death.',
+  say:'A widow spends mornings looking through photos and afternoons learning to manage the finances. Which model does that fit?'},
+ {id:'erik8',ch:9,t:'Integrity vs despair',w:'The attic',
+  what:'Erikson\'s final stage (<b>late adulthood, 65+</b>): <b>integrity vs despair</b>. Virtue: <b>wisdom</b>. Looking back on life with acceptance, or with regret and fear of death.',
+  why:'Making peace with the life you actually lived, mistakes included, is the last developmental task.',
+  ex:'<b>Butler</b>\'s <b>life review</b>: older adults naturally revisit their past to make sense of it, and counselors can use it therapeutically (reminiscence therapy). All 8 stages and virtues: trust (hope), autonomy (will), initiative (purpose), industry (competence), identity (fidelity), intimacy (love), generativity (care), integrity (wisdom).',
+  trap:'Despair isn\'t just sadness; it\'s feeling that life was wasted and time has run out to change it.',
+  say:'An 82-year-old tells her counselor, "I made mistakes, but I wouldn\'t trade my life." Which stage outcome and virtue?'}
 ];
 function unlock(id){
   if(!id||save.files.includes(id))return;save.files.push(id);persist();
@@ -502,7 +624,7 @@ function fileHTML(f){return`<section class="file"><h3>${f.t}</h3><p class="where
   <div class="fp key"><b>Exam trap.</b> ${f.trap}</div>
   <details class="say"><summary>Say it back</summary><p>${f.say}</p><p class="hintline">Answer it out loud or in your head before you look anything up. Explaining it in your own words is what makes it stick.</p></details></section>`}
 function renderJournal(){
-  const groups=[[1,'Chapter 1: Intake'],[2,'Chapter 2: The Calibration Floor'],[3,'Chapter 3: The Specimen Archive'],[4,'Chapter 4: The Trial Floors'],[5,'Chapter 5: The Mean Engine'],[6,'Chapter 6: The Tail']];
+  const groups=[[1,'Chapter 1: Intake'],[2,'Chapter 2: The Calibration Floor'],[3,'Chapter 3: The Specimen Archive'],[4,'Chapter 4: The Trial Floors'],[5,'Chapter 5: The Mean Engine'],[6,'Chapter 6: The Tail'],[7,'Dollhouse 1: The Nursery'],[8,'Dollhouse 2: The Schoolhouse'],[9,'Dollhouse 3: The Upper Floors']];
   $('jlist').innerHTML=groups.map(([c,name])=>`<h3 class="jch">${name}</h3>`+FILES.filter(f=>f.ch===c).map(f=>save.files.includes(f.id)?fileHTML(f):`<section class="file locked"><h3>Locked file</h3><p class="where">Keep exploring the Institute.</p></section>`).join('')+(c===3?podLog():'')).join('');
 }
 function podLog(){const got=save.pods||[];return`<section class="file"><h3>Specimen log: ${got.length} of 12</h3><p class="where">Collected from the glass pods in Chapter 3</p><ul>${PODS.map((p,i)=>got.includes(i)?`<li><b>${p.n}</b>: ${p.f}</li>`:`<li class="lockedli">Not logged yet</li>`).join('')}</ul><p class="fp"><b>Also on the shelves:</b> WPPSI (young children), WJ and WRAT and KTEA (achievement), ACT and GRE (aptitude), MCMI-IV, 16PF and CPI (personality), BAI, PHQ-9 and GAD-7, AUDIT and CAGE and SASSI (substance use), MoCA and MMSE (cognitive screening), C-SSRS (suicide risk).</p></section>`}
@@ -543,7 +665,7 @@ function drawJune(x,y,face,t,moving,air){
   ctx.fillStyle='#0a0c0d';ctx.beginPath();ctx.moveTo(-6,-46);ctx.lineTo(6,-46);ctx.lineTo(10,-21);ctx.lineTo(-10,-21);ctx.closePath();ctx.fill();
   ctx.lineWidth=3.5;const hx=4-sw*.5,hy=-27;line(0,-44,hx,hy);line(0,-44,-3+sw*.5,-28);
   ctx.beginPath();ctx.arc(1,-53,7.5,0,7);ctx.fill();
-  ctx.fillStyle='#d6336c';ctx.beginPath();ctx.moveTo(9,-49);ctx.lineTo(4,-56);ctx.lineTo(-3,-55);ctx.lineTo(-4,-44);ctx.quadraticCurveTo(-9,-41,-11,-46);ctx.quadraticCurveTo(-13,-63,1,-63.5);ctx.quadraticCurveTo(12,-63,10,-52);ctx.closePath();ctx.fill();
+  ctx.fillStyle=HAIR||'#d6336c';ctx.beginPath();ctx.moveTo(9,-49);ctx.lineTo(4,-56);ctx.lineTo(-3,-55);ctx.lineTo(-4,-44);ctx.quadraticCurveTo(-9,-41,-11,-46);ctx.quadraticCurveTo(-13,-63,1,-63.5);ctx.quadraticCurveTo(12,-63,10,-52);ctx.closePath();ctx.fill();
   ctx.fillStyle='rgba(255,190,210,.35)';ctx.beginPath();ctx.ellipse(-2,-59,5,1.8,-.3,0,7);ctx.fill();
   ctx.restore();
   glowDot(cx+(4-sw*.5)*face,by-27,7,'rgba(190,240,255,.9)');
@@ -1299,7 +1421,8 @@ const ROOMS3=[
 ];
 
 /* ================= chapter 4 rooms: the trial floors ================= */
-function drawJ41(x,y,face,t,moving,air,alpha){ctx.save();ctx.globalAlpha=alpha==null?1:alpha;drawJune(x,y,face,t,moving,air);ctx.restore();sign(x+11,y-8,'J-41',9,'rgba(255,179,203,.85)')}
+let HAIR=null;
+function drawJ41(x,y,face,t,moving,air,alpha){ctx.save();ctx.globalAlpha=alpha==null?1:alpha;HAIR=save.jName?'#d9dde8':null;drawJune(x,y,face,t,moving,air);HAIR=null;ctx.restore();sign(x+11,y-8,save.jName||'J-41',9,save.jName?'rgba(200,205,225,.95)':'rgba(255,179,203,.85)')}
 function visorOrderly(n,t){drawOrderly(Object.assign({},n,{chase:true}),t);rect(n.x-10,FLOOR-106,20,6,'#050506')}
 const SMODES=['SIMPLE RANDOM','STRATIFIED','CLUSTER','CONVENIENCE','PURPOSIVE'];
 const SMEMO=[
@@ -1970,6 +2093,681 @@ const RECALL6=[
  {q:"A child participant needs a parent's permission plus the child's own ___.",o:['assent','debriefing','anonymity'],a:0,w:"Parental permission + the minor's assent."},
  {q:"The Belmont Report's principles: respect for persons, beneficence and ___.",o:['justice','fidelity','confidentiality'],a:0,w:"Respect for persons, beneficence and justice, written after the Tuskegee study."}
 ];
+/* ================= the dollhouse: bright toy-world kit ================= */
+function tb(x,y,w,t,size,acc){const fs=Math.round((size||12)*TS());ctx.font=`700 ${fs}px Karla, sans-serif`;const L=wrapLines(t,w-26),h=L.length*fs*1.25+18;
+  rr(x-w/2+3,y-h/2+4,w,h,10,'rgba(90,50,70,.16)');rr(x-w/2,y-h/2,w,h,10,'#fffaf2');ctx.strokeStyle=acc||'#f39abb';ctx.lineWidth=3;ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x-w/2+4,y-h/2+4,w-8,h-8,7);else ctx.rect(x-w/2+4,y-h/2+4,w-8,h-8);ctx.stroke();
+  ctx.textAlign='center';ctx.fillStyle='#4b2e3c';L.forEach((l,i)=>ctx.fillText(l,x,y-h/2+9+fs*(i+.85)*1.25-fs*.2))}
+function tp(x,y,t,size,bg){const fs=Math.round((size||11)*TS());ctx.font=`800 ${fs}px Karla, sans-serif`;const w=ctx.measureText(t).width+22,h=fs*1.8;rr(x-w/2,y-h/2,w,h,h/2,bg||'#ff7fa8');ctx.textAlign='center';ctx.fillStyle='#fff';ctx.fillText(t,x,y+fs*.36)}
+function star(x,y,r){ctx.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,q=i%2?r*.45:r;ctx.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}ctx.closePath();ctx.fill()}
+function wallp(x0,x1,top,a,b,kind){rect(x0,top,x1-x0,FLOOR-top,a);ctx.fillStyle=b;
+  if(kind==='stripes'){for(let x=x0;x<x1;x+=44)ctx.fillRect(x,top,18,FLOOR-top)}
+  else if(kind==='dots'){for(let y=top+20,r=0;y<FLOOR-40;y+=40,r++)for(let x=x0+(r%2)*20;x<x1;x+=40){ctx.beginPath();ctx.arc(x,y,5,0,7);ctx.fill()}}
+  else if(kind==='stars'){for(let y=top+30,r=0;y<FLOOR-40;y+=60,r++)for(let x=x0+(r%2)*35;x<x1;x+=70)star(x,y,7)}
+  else if(kind==='check'){for(let y=top,r=0;y<FLOOR-40;y+=40,r++)for(let x=x0+(r%2)*40;x<x1;x+=80)ctx.fillRect(x,y,40,40)}
+  else if(kind==='leaves'){for(let y=top+24,r=0;y<FLOOR-40;y+=48,r++)for(let x=x0+(r%2)*30;x<x1;x+=60){ctx.beginPath();ctx.ellipse(x,y,10,5,.6,0,7);ctx.fill()}}
+  rect(x0,FLOOR-44,x1-x0,44,'rgba(255,255,255,.38)');rect(x0,FLOOR-46,x1-x0,4,'rgba(255,255,255,.75)')}
+function planks(segs,a,b){segs.forEach(([x0,x1])=>{rect(x0,FLOOR,x1-x0,H-FLOOR,a);rect(x0,FLOOR,x1-x0,5,'rgba(255,255,255,.5)');ctx.fillStyle=b;for(let x=x0+60;x<x1;x+=90)ctx.fillRect(x,FLOOR+5,2,H-FLOOR);for(let y=FLOOR+30;y<H;y+=30)ctx.fillRect(x0,y,x1-x0,2)})}
+function pit(x0,x1,c){ctx.fillStyle=grad(FLOOR,H,c||'rgba(120,80,140,.35)','rgba(60,30,80,.75)');ctx.fillRect(x0,FLOOR,x1-x0,H-FLOOR)}
+function skywin(x,y,w,h,t,night){rr(x-7,y-7,w+14,h+14,8,'#fffaf2');ctx.fillStyle=night?grad(y,y+h,'#2b2d6e','#6a4c9c'):grad(y,y+h,'#7fcfff','#e6f6ff');ctx.fillRect(x,y,w,h);
+  ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();
+  if(night){ctx.fillStyle='#fff8d6';for(let i=0;i<16;i++){ctx.globalAlpha=.45+.5*Math.sin(t*.05+i);ctx.fillRect(x+(i*53)%w,y+(i*31)%h,2,2)}ctx.globalAlpha=1;ctx.beginPath();ctx.arc(x+w*.7,y+h*.3,13,0,7);ctx.fill()}
+  else{ctx.fillStyle='rgba(255,255,255,.95)';for(let i=0;i<3;i++){const cx=x+((i*97+t*.25)%(w+90))-45,cy=y+18+i*h/4;ctx.beginPath();ctx.arc(cx,cy,11,0,7);ctx.arc(cx+14,cy-6,13,0,7);ctx.arc(cx+29,cy,10,0,7);ctx.fill()}}
+  ctx.restore();rect(x+w/2-2,y,4,h,'#fffaf2');rect(x,y+h/2-2,w,4,'#fffaf2')}
+function doll(x,fy,o){o=o||{};const s=o.s||1;ctx.save();ctx.globalAlpha=o.a==null?1:o.a;ctx.translate(x,fy);ctx.scale(s*(o.f||1),s);
+  const skin=o.skin||'#ffe1cc';rect(-6,-16,4,16,'#6b4a3a');rect(2,-16,4,16,'#6b4a3a');
+  ctx.fillStyle=o.dress||'#ff8fab';ctx.beginPath();ctx.moveTo(-8,-44);ctx.lineTo(8,-44);ctx.lineTo(15,-14);ctx.lineTo(-15,-14);ctx.closePath();ctx.fill();
+  ctx.strokeStyle=skin;ctx.lineWidth=4;ctx.lineCap='round';if(o.up){line(-7,-40,-15,-58);line(7,-40,15,-58)}else if(o.out){line(-7,-40,-19,-38);line(7,-40,19,-38)}else{line(-7,-40,-11,-24);line(7,-40,11,-24)}
+  ctx.fillStyle=skin;ctx.beginPath();ctx.arc(0,-55,11,0,7);ctx.fill();
+  ctx.fillStyle=o.hair||'#8a5a3b';ctx.beginPath();ctx.arc(0,-58,12,Math.PI*1.05,Math.PI*1.95);ctx.fill();ctx.fillRect(-12,-60,5,16);ctx.fillRect(7,-60,5,16);
+  ctx.fillStyle='#1d1418';ctx.beginPath();ctx.arc(-4,-55,2.3,0,7);ctx.arc(4,-55,2.3,0,7);ctx.fill();
+  ctx.fillStyle='rgba(255,120,150,.5)';ctx.beginPath();ctx.arc(-7,-50,2.6,0,7);ctx.arc(7,-50,2.6,0,7);ctx.fill();
+  if(o.cry){ctx.fillStyle='#6cc3ff';ctx.beginPath();ctx.arc(-5,-48+(o.t||0)%10,1.8,0,7);ctx.arc(5,-46+((o.t||0)+5)%10,1.8,0,7);ctx.fill()}
+  ctx.restore()}
+function ablock(x,y,sz,col,ch){rr(x,y,sz,sz,4,col);ctx.strokeStyle='rgba(255,255,255,.7)';ctx.lineWidth=2;ctx.strokeRect(x+4,y+4,sz-8,sz-8);if(ch)sign(x+sz/2,y+sz*.68,ch,Math.round(sz*.45),'#fff')}
+function sunbeam(x,w,t){ctx.save();ctx.globalCompositeOperation='lighter';ctx.fillStyle=`rgba(255,245,210,${.10+.03*Math.sin(t*.02)})`;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+w,0);ctx.lineTo(x+w+160,FLOOR);ctx.lineTo(x+160,FLOOR);ctx.fill();ctx.restore()}
+function speech(x,y,t,size){const fs=Math.round((size||11)*TS());ctx.font=`700 ${fs}px Karla, sans-serif`;const L=wrapLines(t,170),w=Math.min(190,Math.max(...L.map(l=>ctx.measureText(l).width))+20),h=L.length*fs*1.25+12;
+  rr(x-w/2,y-h,w,h,10,'#ffffff');ctx.fillStyle='#ffffff';ctx.beginPath();ctx.moveTo(x-6,y-1);ctx.lineTo(x+6,y-1);ctx.lineTo(x,y+9);ctx.fill();ctx.textAlign='center';ctx.fillStyle='#3b2430';L.forEach((l,i)=>ctx.fillText(l,x,y-h+6+fs*(i+.85)*1.25-fs*.2))}
+function nearTag(list,ok){let near=null,nd=130;list.forEach(c=>{if(!ok(c))return;const d=Math.abs(P.x+11-c.x);if(d<nd){nd=d;near=c}});return near}
+
+/* ================= dollhouse 1: the nursery ================= */
+const STY=['SECURE','AVOIDANT','RESISTANT','DISORGANIZED'];
+const STRANGE_WIN=[2,0,3,1];
+const SCAP=[
+ ['Plays happily. Checks on mom now and then.','Upset. Cries and stops playing.','Wary of the stranger. Still upset.','Runs to mom, is comforted fast, goes back to playing.'],
+ ['Plays alone. Mostly ignores mom.','No reaction. Keeps playing.','Plays with the stranger like anyone else.','Ignores mom. Turns away from her.'],
+ ['Clings to mom. Barely explores.','Extremely upset. Screams.','The stranger can\'t calm her.','Reaches for mom, then pushes her away. Stays upset.'],
+ ['Odd, frozen moments.','Dazed. Rocks in place.','Freezes. Looks afraid.','Walks toward mom backward, then freezes.']];
+const MTN=[{x:-55,z:15,h:115,w:80,c:'#f4f7ff',cap:'#ffffff',b:'#9ec9a0'},{x:45,z:-35,h:82,w:64,c:'#c9a27a',house:1,b:'#e0b98f'},{x:70,z:55,h:58,w:46,c:'#9fd18b',cross:1,b:'#8cc278'}];
+const SEATS=['SOUTH (YOU)','EAST','NORTH','WEST'];
+const VESS=[{n:'TALL GLASS',c:2,w:16,h:78},{n:'WIDE BOWL',c:3,w:66,h:24},{n:'LITTLE CUP',c:1,w:24,h:26}];
+
+const ROOMS7=[
+/* ---------- 0 the nursery: object permanence ---------- */
+{ name:'nursery',toy:1,w:1400,c0:'#fde2ea',c1:'#f6c6d6',spawn:60,fallX:440,
+  hints:["Tap the nightlight to turn it on. Look carefully at where the toy blocks are before it clicks off.","The blocks don't vanish in the dark. They're still there. Remember the pattern: low, high, low, high.","Turn the light on, then hurry to the edge and jump while you still remember. After a few falls, faint outlines show up to help."],
+  init(){this.th=trig([[60,"A dollhouse the size of a building. And we're the size of its dolls."],[240,"Cribs everywhere. Every one has a label: J-01, J-02, J-03..."]]);this.light=save.run.piagetSM?1e9:1e9;this.falls=0;this.fell=false;this.dark=!!save.run.piagetSM?false:true;this.armed=false},
+  st:[[560,FLOOR-30],[680,FLOOR-75],[800,FLOOR-40],[920,FLOOR-85]],
+  solids(){return[...solidsOf([[0,520],[1000,1400]]),...this.st.map(([x,y])=>({x,y,w:60,h:14}))]},
+  items(){const it=[{x:380,y:FLOOR-120,act:()=>{this.light=230;think('Click. Light. Now look, and remember.',2500)}}];
+    if(!save.run.freud)it.push({x:1220,y:FLOOR-120,act:()=>{save.run.freud=1;persist();think("A music box. The tune is a lullaby, and the lid is engraved with five stages: oral, anal, phallic, latency, genital. Freud thought pleasure moves to a new body zone at each age, and getting stuck is a fixation.",9500);unlock('freud')}});return it},
+  update(){if(!this.armed&&P.x>470&&!save.run.piagetSM){this.armed=true;this.light=0;think("Click. The nightlight's timer ran out. Pitch dark. Were the blocks even real?",5000)}
+    if(this.light>0&&this.light<1e8)this.light--;
+    if(P.y>FLOOR+30&&!this.fell){this.fell=true;this.falls++;missed(.6);if(this.falls===3)think("J-41: \"Babies think a toy is gone when a blanket covers it. You know better. The blocks are still there.\"",6500)}if(P.on)this.fell=false;
+    if(P.x>1010&&!save.run.piagetSM){save.run.piagetSM=1;persist();this.light=1e9;think("They were there the whole time, in the dark. Object permanence: knowing something still exists when you can't see it. Babies start getting this around 8 months.",9000);unlock('piagetSM')}},
+  far(t){for(let i=0;i<9;i++){const x=i*170+40;rr(x,250,110,90,8,'rgba(255,255,255,.35)');for(let k=0;k<6;k++)rect(x+8+k*18,250,5,90,'rgba(255,255,255,.55)');sign(x+55,240,'J-'+String(i*4+1).padStart(2,'0'),12,'rgba(160,90,120,.6)')}},
+  mid(t){
+    wallp(0,1400,0,'#ffe4ee','#ffd1e1','stars');skywin(150,80,150,110,t,true);skywin(1100,80,150,110,t,true);
+    ctx.strokeStyle='#e7a6c0';ctx.lineWidth=2;line(780,0,780,60);ctx.save();ctx.translate(780,60);ctx.rotate(t*.01);['#ffd166','#8fd3ff','#ff8fab','#b8f2c8'].forEach((c,i)=>{const a=i*Math.PI/2;ctx.fillStyle=c;line(0,0,Math.cos(a)*50,Math.sin(a)*12);star(Math.cos(a)*50,Math.sin(a)*12+16,9)});ctx.restore();
+    tb(250,300,250,'SENSORIMOTOR STAGE (0–2): BABIES LEARN BY SEEING, GRABBING, MOUTHING AND MOVING',10);
+    tb(760,170,300,'OBJECT PERMANENCE: THINGS STILL EXIST WHEN YOU CAN\'T SEE THEM',11,'#8fc9ff');
+    rr(360,FLOOR-70,40,70,8,'#fff6d6');glowDot(380,FLOOR-80,this.light>0?60:18,'rgba(255,220,120,.6)');ctx.fillStyle='#ffd166';ctx.beginPath();ctx.arc(380,FLOOR-82,14,0,7);ctx.fill();tp(380,FLOOR-108,'NIGHTLIGHT',9,'#f39abb');
+    const show=this.light>0||!this.dark,cols=['#ff8fab','#8fd3ff','#ffd166','#9be7b0'];
+    this.st.forEach(([x,y],i)=>{if(show){rect(x+8,y+14,44,H-y,'rgba(255,255,255,.25)');ablock(x,y,60,cols[i],'ABCD'[i])}else if(this.falls>=4){ctx.strokeStyle='rgba(255,230,160,.35)';ctx.lineWidth=2;ctx.strokeRect(x,y,60,14)}});
+    rr(1180,FLOOR-60,80,60,8,'#c98bb0');rr(1186,FLOOR-74,68,18,6,'#f6c6d6');if(!save.run.freud)glowDot(1220,FLOOR-70,26,'rgba(255,220,160,.5)');tp(1220,FLOOR-96,'MUSIC BOX',9,'#b17fd6');
+    graffiti(1240,300,'ORAL · ANAL · PHALLIC · LATENCY · GENITAL —J');
+    planks([[0,520],[1000,1400]],'#f2b8cc','rgba(200,120,150,.35)');pit(520,1000);
+  },
+  overlay(t){if(this.light>0||!this.dark)return;const sx=P.x+11-cam,sy=P.y+30;const g=ctx.createRadialGradient(sx,sy,20,sx,sy,170);g.addColorStop(0,'rgba(25,12,35,0)');g.addColorStop(1,'rgba(25,12,35,.9)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)},
+  exitOpen:()=>!!save.run.piagetSM },
+
+/* ---------- 1 the first floors: Erikson 1-3 ---------- */
+{ name:'firstfloors',toy:1,w:1800,c0:'#e3f4ec',c1:'#bfe6d3',spawn:60,fallX:200,
+  hints:["Two paths of cradles. The upper ones blink in a steady rhythm. The lower ones flicker at random. Which one can you trust?","Next: stand on the STEP BACK plate so the big hand stops doing everything for the toddler. Wait until she stacks all three blocks herself, then climb them.","Last: tap the little girl with the tea set and let her start the game."],
+  init(){this.th=trig([[60,"Two ways across. One path keeps a steady beat. The other one never does the same thing twice."],[790,"A giant hand keeps doing everything for this toddler. She just wants to try."],[1240,"Over here, a girl with a tea set, waiting for someone to play."]]);
+    this.tt=0;this.low=[1,1,1];this.s1=!!save.run.erik1;this.k=save.run.erik1?3:0;this.prog=0;this.s3=!!save.run.erik1;this.handY=0},
+  up(i){return(this.tt+i*8)%120<80},
+  solids(){const s=solidsOf([[0,260],[720,1800]]);[320,450,580].forEach((x,i)=>{if(this.up(i))s.push({x,y:FLOOR-90,w:70,h:12});if(this.low[i])s.push({x:x+10,y:FLOOR-15,w:70,h:12})});
+    for(let i=0;i<this.k;i++)s.push({x:1060+i*40,y:FLOOR-40*(i+1),w:40,h:40*(i+1)});s.push({x:1180,y:FLOOR-170,w:30,h:170});return s},
+  items(){if(this.s3)return[];return P.x>1200?[{x:1450,y:FLOOR-110,act:()=>{this.s3=true;save.run.erik1=1;persist();think("She lights up: \"You be the dragon, I'm the queen!\" She made up the whole game herself. Erikson's third stage: initiative vs guilt. Let kids start things, and they learn purpose.",9000);unlock('erik1')}}]:[]},
+  update(){this.tt++;if(this.tt%22===0)this.low=this.low.map(()=>Math.random()<.5?1:0);
+    if(!this.s1&&P.x>730){this.s1=true;think("The steady platforms, I could count on. The random ones, I couldn't. Erikson's first stage: trust vs mistrust. Babies who get consistent care learn the world is safe. Virtue: hope.",9500)}
+    const onPlate=P.on&&Math.abs(P.x+11-870)<26&&P.y+P.h>=FLOOR-2;
+    if(this.k<3){if(onPlate){this.handY=Math.max(0,this.handY-6);this.prog++;if(this.prog>=70){this.prog=0;this.k++;if(this.k===3)think("\"I DID IT MYSELF!\" Erikson's second stage: autonomy vs shame and doubt. When toddlers get to try, they build will. Doing it all for them breeds doubt.",9000)}}
+      else{this.handY=Math.min(140,this.handY+4);if(this.k>0&&this.handY>=140){this.k=0;this.prog=0;missed(.5);think("The hand swooped back in and did it for her. She's crying. That's how shame and doubt grow.",5500)}}}},
+  far(t){for(let i=0;i<10;i++){ctx.fillStyle='rgba(255,255,255,.35)';ctx.beginPath();ctx.arc(i*190+60,150,40,0,7);ctx.fill()}},
+  mid(t){
+    wallp(0,1800,0,'#e6f7ef','#d1efe0','dots');skywin(80,70,130,100,t);skywin(1600,70,130,100,t);sunbeam(1500,80,t);
+    tb(450,140,330,'TRUST vs MISTRUST (BIRTH–1): CONSISTENT CARE → TRUST. VIRTUE: HOPE. (FREUD: ORAL STAGE)',10,'#7fcfa0');
+    [320,450,580].forEach((x,i)=>{const on=this.up(i);ctx.globalAlpha=on?1:.18;rr(x,FLOOR-90,70,12,6,'#7fcfa0');ctx.strokeStyle='#5aa97f';ctx.lineWidth=2;line(x+8,FLOOR-90,x+35,FLOOR-130);line(x+62,FLOOR-90,x+35,FLOOR-130);ctx.globalAlpha=this.low[i]?1:.15;rr(x+10,FLOOR-15,70,12,6,'#ff9fb8');ctx.globalAlpha=1});
+    tp(320,FLOOR-150,'STEADY ♥',10,'#5aa97f');tp(400,FLOOR+30,'RANDOM',10,'#e86a8e');
+    tb(1000,140,320,'AUTONOMY vs SHAME & DOUBT (1–3): LET THEM TRY IT THEMSELVES. VIRTUE: WILL. (FREUD: ANAL STAGE)',10,'#ffb36b');
+    rr(845,FLOOR-8,50,8,3,'#ffb36b');tp(870,FLOOR-30,'STEP BACK',9,'#ff9f4a');
+    const cols=['#ff8fab','#8fd3ff','#ffd166'];for(let i=0;i<this.k;i++)for(let j=0;j<=i;j++)ablock(1060+i*40,FLOOR-40*(j+1),40,cols[(i+j)%3],'');
+    if(this.k<3&&this.prog>0)ablock(1060+this.k*40,FLOOR-40-(70-this.prog)*.3,40,'rgba(255,209,102,.7)','');
+    doll(1030,FLOOR,{s:.7,dress:'#ffd166',hair:'#3b2a20',cry:this.handY>100,t:T,up:this.k<3&&this.handY<40});
+    ctx.fillStyle='#ffd9c2';const hy=FLOOR-260+this.handY;rr(1000,hy-120,70,120,18,'#ffd9c2');rr(985,hy-10,100,50,22,'#ffd9c2');for(let i=0;i<4;i++)rr(990+i*24,hy+30,18,38,9,'#ffd9c2');
+    rect(1180,FLOOR-170,30,170,'#e6c3a8');rect(1180,FLOOR-170,30,6,'#fff');
+    tb(1500,140,330,'INITIATIVE vs GUILT (3–6): LET THEM START THINGS. VIRTUE: PURPOSE. (FREUD: PHALLIC STAGE)',10,'#b28bff');
+    rr(1400,FLOOR-40,110,40,8,'#fff');['#ff8fab','#8fd3ff','#ffd166'].forEach((c,i)=>{ctx.fillStyle=c;ctx.beginPath();ctx.arc(1420+i*35,FLOOR-46,8,0,7);ctx.fill()});
+    doll(1450,FLOOR-40,{s:.75,dress:'#b28bff',hair:'#d98b3a',up:this.s3&&Math.sin(t*.1)>0});if(this.s3){ctx.fillStyle='#ffd166';star(1450,FLOOR-140,10)}
+    doll(1690,FLOOR,{s:.6,dress:'#a0a0b8',hair:'#555',a:.8});tb(1690,FLOOR-110,150,'SHE WAS SCOLDED EVERY TIME SHE STARTED SOMETHING',8,'#a0a0b8');
+    planks([[0,260],[720,1800]],'#a8dcc0','rgba(80,150,110,.3)');pit(260,720,'rgba(90,150,120,.35)');
+  },
+  exitOpen(){return this.s3} },
+
+/* ---------- 2 the strange situation ---------- */
+{ name:'strange',toy:1,w:1450,c0:'#fff1d6',c1:'#ffd9a8',spawn:60,
+  hints:["You're behind the one-way glass. Run the experiment with the three buttons, in order: MOM LEAVES, STRANGER ENTERS, MOM RETURNS.","Watch each baby's REUNION most of all: what do they do when mom comes back? Then tap the stamp under each window to label it.","Calms fast and goes back to play = secure. Ignores mom = avoidant. Wants her but pushes her away = resistant (ambivalent). Confused, frozen = disorganized."],
+  init(){this.th=trig([[60,"An observation gallery. Four playrooms behind one-way glass, a baby in each. A clipboard says: THE STRANGE SITUATION (AINSWORTH)."]]);this.ph=save.run.attach?3:0;this.stp=save.run.attach?STRANGE_WIN.slice():[-1,-1,-1,-1];this.done=!!save.run.attach;this.pt=0},
+  solids(){const s=solidsOf([[0,1450]]);if(!this.done)s.push({x:1385,y:FLOOR-240,w:26,h:240});return s},
+  items(){if(this.done)return[];const it=[['MOM LEAVES',1],['STRANGER ENTERS',2],['MOM RETURNS',3]].map(([n,k],j)=>({x:1080+j*80,y:FLOOR-120,act:()=>{if(this.ph===k-1){this.ph=k;this.pt=0;think(['Mom walks out. Watch how each baby reacts to being left.','A stranger comes in. Who will let her help?','Mom comes back. This is the part that matters most: the reunion.'][k-1],5000)}else if(this.ph>=k){think('Already done. The steps run in order.',2500)}else{missed();think('Out of order. The Strange Situation runs step by step: mom leaves, a stranger enters, then mom returns.',6000)}}}));
+    if(this.ph===3){for(let i=0;i<4;i++)it.push({x:200+i*250,y:FLOOR-110,act:()=>{this.stp[i]=(this.stp[i]+1)%4}});it.push({x:1320,y:FLOOR-120,act:()=>this.check()})}return it},
+  check(){const bad=[0,1,2,3].filter(i=>this.stp[i]!==STRANGE_WIN[i]);if(!bad.length){this.done=true;save.run.attach=1;persist();think("All four stamped. Secure, avoidant, resistant, disorganized. The reunion tells you the most. And these patterns grow out of how reliably someone came when the baby needed them.",9500);unlock('attach');return}
+    missed();const i=bad[0];think(`Window ${'ABCD'[i]} isn't right yet. Look at its reunion: "${SCAP[STRANGE_WIN[i]][3]}"`,8000)},
+  update(){this.pt++},
+  far(t){for(let i=0;i<8;i++)rr(i*200+30,60,140,260,10,'rgba(255,255,255,.25)')},
+  mid(t){
+    wallp(0,1450,0,'#fff3e0','#ffe6c4','check');
+    for(let i=0;i<4;i++){const x0=95+i*250,s=STRANGE_WIN[i],ph=this.ph;rr(x0-8,92,226,236,10,'#fffaf2');rect(x0,100,210,220,'#ffeeda');rect(x0,280,210,40,'#f5d0a8');
+      ctx.strokeStyle='rgba(160,210,240,.6)';ctx.lineWidth=2;line(x0+20,110,x0+60,150);line(x0+150,110,x0+190,150);
+      ablock(x0+150,260,20,'#8fd3ff','');ablock(x0+172,260,20,'#ffd166','');
+      const mom=ph===0||ph===3,str=ph>=2;let bx=x0+105,bf=1,cry=false,up=false;
+      if(s===0){cry=ph===1||ph===2;if(ph===3){bx=x0+70;up=true}}
+      if(s===1){bx=x0+160;bf=ph===3?1:-1}
+      if(s===2){cry=ph>=1;if(ph===0)bx=x0+70;if(ph===3){bx=x0+68+Math.sin(t*.3)*6;up=Math.sin(t*.15)>0}}
+      if(s===3){if(ph===3){bx=x0+95-Math.min(25,this.pt*.2);bf=-1}else if(ph>=1)bx=x0+105+Math.sin(t*.1)*3}
+      if(mom)doll(x0+45,300,{s:.95,dress:'#ff8fab',hair:'#6b3d2a'});if(str)doll(x0+185,300,{s:.95,dress:'#9aa3b5',hair:'#333'});
+      doll(bx,300,{s:.55,dress:'#fff',hair:'#e0a85c',cry,t:T,up,f:bf});
+      sign(x0+105,120,'WINDOW '+'ABCD'[i],10,'#a07050');
+      if(ph>0)tb(x0+105,355,210,SCAP[s][ph],9,'#ffb36b');else tb(x0+105,355,210,SCAP[s][0],9,'#ffb36b');
+      if(ph===3){rr(x0+75,FLOOR-30,60,30,6,'#c98b5a');tp(x0+105,FLOOR-46,this.stp[i]<0?'STAMP: ?':STY[this.stp[i]],9,this.stp[i]<0?'#c9a080':'#e86a8e')}}
+    [['MOM LEAVES',1],['STRANGER ENTERS',2],['MOM RETURNS',3]].forEach(([n,k],j)=>{const x=1080+j*80;rr(x-16,FLOOR-80,32,80,5,'#c98b5a');ctx.fillStyle=this.ph>=k?'#9be7b0':'#ff7fa8';ctx.beginPath();ctx.arc(x,FLOOR-92,11,0,7);ctx.fill();tp(x,FLOOR-125-j*22,(j+1)+'. '+n,8,this.ph>=k?'#5aa97f':'#e86a8e')});
+    if(this.ph===3){rr(1300,FLOOR-80,40,80,5,'#c98b5a');ctx.fillStyle='#ffd166';ctx.beginPath();ctx.arc(1320,FLOOR-92,11,0,7);ctx.fill();tp(1320,FLOOR-115,'FILE IT',9,'#ffb36b')}
+    tb(1230,170,300,'TEMPERAMENT (THOMAS & CHESS): EASY 40% · DIFFICULT 10% · SLOW-TO-WARM-UP 15% · THE REST, A MIX',9,'#8fc9ff');
+    graffiti(1200,250,'THE WIRE MOTHER HAD MILK.');graffiti(1200,280,'THEY CLUNG TO THE CLOTH ONE. —J');
+    if(!this.done)rect(1385,FLOOR-240,26,240,'#e6c3a8');
+    planks([[0,1450]],'#f0c48e','rgba(170,110,60,.3)');
+  },
+  exitOpen(){return this.done} },
+
+/* ---------- 3 the three mountains: egocentrism ---------- */
+{ name:'mountains',toy:1,w:1300,c0:'#ece9ff',c1:'#cdc6f6',spawn:60,
+  hints:["A doll sits at the diorama table. Turn the crank to rotate the diorama, then pull SHOW HER VIEW when you see what SHE sees from her seat.","The little map shows where she's sitting. Turn the diorama until her side faces you.","She sits north first (turn twice), then east, then west. The bridge builds one piece per correct view."],
+  init(){this.th=trig([[60,"A diorama of three mountains, and a doll sitting on the other side of the table. A sign: WHAT DOES SHE SEE?"]]);this.v=0;this.a=0;this.r=save.run.preop?3:0},
+  seat(){return[2,1,3][Math.min(this.r,2)]},
+  solids(){const s=solidsOf([[0,520],[880,1300]]);for(let i=0;i<this.r;i++)s.push({x:520+i*120,y:FLOOR,w:120,h:140});return s},
+  items(){if(this.r>=3)return[];return[{x:360,y:FLOOR-120,act:()=>{this.v=(this.v+1)%4}},{x:450,y:FLOOR-120,act:()=>{
+    if(Math.round(this.a/(Math.PI/2))%4!==this.v)return;
+    if(this.v===this.seat()){this.r++;think(this.r<3?"That's her view. A piece of the bridge clicks into place. She moves to another seat.":"Three views, three bridge pieces. Seeing from someone else's spot is the opposite of egocentrism, and preschoolers usually can't do it yet.",7000);if(this.r>=3){save.run.preop=1;persist();unlock('preop')}}
+    else{missed();think(this.v===0?"That's MY view, not hers. Picking your own view is exactly the mistake preschoolers make in this task: egocentrism.":"Not quite. Check the little map: which side of the table is she sitting on?",7000)}}}]},
+  update(){const tgt=this.v*Math.PI/2;let d=tgt-this.a;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;this.a+=d*.12;if(Math.abs(d)<.002)this.a=tgt},
+  far(t){for(let i=0;i<7;i++){ctx.fillStyle='rgba(255,255,255,.3)';ctx.beginPath();ctx.arc(i*220+80,330,110,Math.PI,0);ctx.fill()}},
+  mid(t){
+    wallp(0,1300,0,'#efecff','#e2dcff','stripes');skywin(60,70,120,90,t);
+    const cx=700,ty=300,th=this.a;rr(cx-200,ty-6,400,26,10,'#c9a27a');rect(cx-180,ty+20,14,FLOOR-ty-20,'#a8805a');rect(cx+166,ty+20,14,FLOOR-ty-20,'#a8805a');
+    ctx.fillStyle='#bfe3a8';ctx.beginPath();ctx.ellipse(cx,ty,190,26,0,0,7);ctx.fill();
+    const pr=MTN.map(m=>({m,sx:m.x*Math.cos(th)+m.z*Math.sin(th),far:-m.x*Math.sin(th)+m.z*Math.cos(th)})).sort((a,b)=>b.far-a.far);
+    pr.forEach(({m,sx,far})=>{const bx=cx+sx*1.6,by=ty+6-far*.25,k=1-far*.002;ctx.fillStyle=m.b;ctx.beginPath();ctx.moveTo(bx-m.w*k,by);ctx.lineTo(bx,by-m.h*k);ctx.lineTo(bx+m.w*k,by);ctx.fill();
+      if(!m.house&&!m.cross){ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(bx-m.w*k*.3,by-m.h*k*.7);ctx.lineTo(bx,by-m.h*k);ctx.lineTo(bx+m.w*k*.3,by-m.h*k*.7);ctx.fill()}
+      if(m.house){rect(bx-9,by-m.h*k-12,18,14,'#fff');ctx.fillStyle='#e86a8e';ctx.beginPath();ctx.moveTo(bx-12,by-m.h*k-12);ctx.lineTo(bx,by-m.h*k-24);ctx.lineTo(bx+12,by-m.h*k-12);ctx.fill()}
+      if(m.cross){rect(bx-2,by-m.h*k-22,4,22,'#e63946');rect(bx-8,by-m.h*k-16,16,4,'#e63946')}});
+    if(this.r<3){const s=this.seat(),dpos=[[cx,ty+40],[cx+235,ty-10],[cx,ty-60],[cx-235,ty-10]][s];doll(dpos[0],dpos[1],{s:s===2?.6:.8,dress:'#b28bff',hair:'#d98b3a'});tp(dpos[0],dpos[1]-(s===2?48:62),'HER SEAT',9,'#b28bff')}
+    const mx=1100,my=170;ctx.fillStyle='#fffaf2';ctx.beginPath();ctx.arc(mx,my,62,0,7);ctx.fill();ctx.strokeStyle='#b28bff';ctx.lineWidth=3;ctx.stroke();ctx.fillStyle='#c9a27a';ctx.beginPath();ctx.arc(mx,my,34,0,7);ctx.fill();
+    sign(mx,my+82,'TABLE, FROM ABOVE',9,'#6b4fa8');[[0,44],[1,0],[2,-44],[3,0]].forEach(([k])=>{const p=[[mx,my+48],[mx+48,my],[mx,my-48],[mx-48,my]][k];ctx.fillStyle=k===0?'#1d1418':(this.r<3&&k===this.seat()?'#b28bff':'#e0d6f5');ctx.beginPath();ctx.arc(p[0],p[1],7,0,7);ctx.fill()});sign(mx,my+70,'● YOU',9,'#1d1418');
+    tb(240,150,300,'PREOPERATIONAL (2–7): EGOCENTRISM MEANS ASSUMING EVERYONE SEES WHAT YOU SEE',10,'#b28bff');
+    rr(342,FLOOR-80,36,80,5,'#a98ad6');ctx.fillStyle='#ffd166';ctx.beginPath();ctx.arc(360,FLOOR-92,11,0,7);ctx.fill();tp(360,FLOOR-115,'TURN',9,'#b28bff');
+    rr(432,FLOOR-80,36,80,5,'#a98ad6');ctx.fillStyle='#ff7fa8';ctx.beginPath();ctx.arc(450,FLOOR-92,11,0,7);ctx.fill();tp(450,FLOOR-138,'SHOW HER VIEW',9,'#e86a8e');
+    sign(700,FLOOR-160,'VIEW FROM: '+SEATS[this.v],11,'#6b4fa8');
+    for(let i=0;i<3;i++){if(i<this.r){rr(520+i*120,FLOOR,120,14,3,['#ff8fab','#8fd3ff','#ffd166'][i])}else{ctx.strokeStyle='rgba(120,90,180,.35)';ctx.setLineDash([6,6]);ctx.strokeRect(522+i*120,FLOOR,116,12);ctx.setLineDash([])}}
+    planks([[0,520],[880,1300]],'#c9b8f0','rgba(110,80,170,.3)');pit(520+this.r*120,880,'rgba(130,100,190,.35)');
+  },
+  exitOpen(){return this.r>=3} },
+
+/* ---------- 4 the pouring room: conservation ---------- */
+{ name:'pour',toy:1,w:1300,c0:'#e2f5ff',c1:'#b6e0f7',spawn:60,
+  hints:["The float lift needs 3 cups of water to reach the ledge. Carry a container to the tank and tap to pour.","The little girl insists the tall glass has the most. Does it? Carry each one to the MEASURE station first.","The wide bowl holds 3 cups. The tall glass only looks like more."],
+  init(){this.th=trig([[60,"A float lift in a water tank, and three containers. The lift only rises as high as the water."],[640,"\"THE TALL ONE HAS THE MOST!\" she shouts. She's very sure."]]);
+    this.vs=VESS.map((v,i)=>Object.assign({},v,{x:200+i*70,fy:FLOOR,home:200+i*70}));this.cups=save.run.conserve?3:0;this.ly=FLOOR-10-this.cups*70;this.meas=-1;this.mt=0},
+  movers(){return[{id:0,x:860,y:this.ly,w:80,h:12}]},
+  solids(){return[...solidsOf([[0,1300]]),{x:960,y:FLOOR-300,w:34,h:300},...this.movers()]},
+  items(){if(P.carry)return[{x:600,y:FLOOR-120,act:()=>this.measure()},{x:810,y:FLOOR-120,act:()=>this.pour()}];return pickables(this.vs,c=>holdItem(c))},
+  drop(){dropHere()},
+  measure(){const c=P.carry;this.meas=VESS.findIndex(v=>v.n===c.n);this.mt=200;think(`Poured into identical measuring cups: the ${c.n.toLowerCase()} holds ${c.c} cup${c.c>1?'s':''}. Pour it back, and it's the same amount again. Reversibility.`,7000)},
+  pour(){const c=P.carry;P.carry=null;c.held=false;c.x=c.home;c.fy=FLOOR;this.cups=c.c;
+    if(c.c===3){think("Three cups. The wide bowl looked like less because it's short. Same water, different shape: conservation. Preschoolers fix on one dimension (height) and miss the other. That's centration.",9500);save.run.conserve=1;persist();unlock('conserve')}
+    else{missed(.6);think(c.c===2?"Only 2 cups. The tall glass LOOKED like more because it's taller, but it's thin. The tank drains.":"Just 1 cup. Not enough. The tank drains.",6500);setTimeout(()=>{if(!save.run.conserve)this.cups=0},2600)}},
+  update(){const ty=FLOOR-10-this.cups*70;this.ly+=(ty-this.ly)*.03;if(this.mt)this.mt--},
+  far(t){for(let i=0;i<9;i++){ctx.fillStyle='rgba(255,255,255,.4)';ctx.beginPath();ctx.ellipse(i*170+60,120+(i%3)*30,50,16,0,0,7);ctx.fill()}},
+  mid(t){
+    wallp(0,1300,0,'#e6f6ff','#cfeaf9','dots');skywin(1080,70,140,100,t);sunbeam(1050,60,t);
+    tb(330,140,320,'CONSERVATION: THE AMOUNT STAYS THE SAME EVEN WHEN THE SHAPE CHANGES',11,'#6cc3ff');
+    rr(560,FLOOR-70,80,70,8,'#fff');tp(600,FLOOR-90,'MEASURE',9,'#6cc3ff');for(let i=0;i<3;i++){rr(568+i*24,FLOOR-56,18,24,3,'#d6eefc');if(this.mt&&this.meas>=0&&i<VESS[this.meas].c)rect(570+i*24,FLOOR-50,14,16,'#6cc3ff')}
+    ctx.fillStyle='rgba(120,200,255,.25)';ctx.fillRect(840,FLOOR-300,120,300);ctx.strokeStyle='#fff';ctx.lineWidth=4;ctx.strokeRect(840,FLOOR-300,120,300);
+    ctx.fillStyle='rgba(80,170,240,.55)';ctx.fillRect(842,this.ly+12,116,FLOOR-this.ly-12);for(let k=1;k<=3;k++){rect(842,FLOOR-10-k*70+12,10,2,'#fff');sign(830,FLOOR-10-k*70+17,k+' CUP'+(k>1?'S':''),8,'#3a7fb5','right')}
+    rr(860,this.ly,80,12,4,'#ffd166');tp(810,FLOOR-140,'POUR',9,'#6cc3ff');rr(790,FLOOR-110,40,110,5,'#9ccbe8');
+    rect(960,FLOOR-300,34,300,'#9ccbe8');rect(960,FLOOR-300,34,6,'#fff');
+    doll(700,FLOOR,{s:.7,dress:'#ffd166',hair:'#3b2a20',up:Math.sin(t*.08)>0});speech(700,FLOOR-70,'THE TALL ONE HAS THE MOST!',9);
+    const near=nearTag(this.vs,c=>!c.held);this.vs.forEach(c=>{if(c.held)return;const x=c.x;ctx.fillStyle='rgba(255,255,255,.75)';ctx.fillRect(x-c.w/2,c.fy-c.h,c.w,c.h);ctx.fillStyle='rgba(80,170,240,.75)';ctx.fillRect(x-c.w/2+2,c.fy-c.h*.8,c.w-4,c.h*.8-2);if(c===near&&!P.carry)drawTag(x,c.fy-c.h-8,c.n)});
+    if(P.carry){const c=P.carry;ctx.fillStyle='rgba(255,255,255,.8)';ctx.fillRect(P.x+11-c.w/2,P.y-4-c.h,c.w,c.h);ctx.fillStyle='rgba(80,170,240,.8)';ctx.fillRect(P.x+13-c.w/2,P.y-4-c.h*.8,c.w-4,c.h*.8-2)}
+    planks([[0,1300]],'#9ccbe8','rgba(60,120,170,.3)');
+  },
+  exitOpen(){return !!save.run.conserve} },
+
+/* ---------- 5 the toy shelves: zone of proximal development ---------- */
+{ name:'scaffold',toy:1,w:1350,c0:'#fff0f5',c1:'#ffd0e0',spawn:60,
+  hints:["Pip can climb the low cubby by herself. Push the toy box under a higher cubby and she'll try to climb it with that help.","The middle cubby is in her zone: she can't do it alone, but she can with a boost. The top one is beyond her even with help.","Push the box under the MIDDLE cubby (the one with the key)."],
+  init(){this.th=trig([[60,"A little doll named Pip. She's guarding a key in a cubby, but she's too small to reach it on her own."]]);
+    this.boxes=save.run.zpd?[]:[{x:470,y:FLOOR-50,w:50,h:50}];this.px=300;this.py=FLOOR-50;this.st='low';this.key=!!save.run.zpd;this.triedHigh=false},
+  solids(){const s=[...solidsOf([[0,1350]]),{x:270,y:FLOOR-50,w:60,h:50}];if(!this.key)s.push({x:1250,y:FLOOR-240,w:28,h:240});return s},
+  update(){const b=this.boxes[0];if(this.key||!b)return;const bc=b.x+25;
+    let tgt=null;if(Math.abs(bc-700)<24)tgt='mid';else if(Math.abs(bc-1020)<24)tgt='high';
+    if(tgt&&this.st!=='climb'){this.st='walk';const gx=bc-34;this.py=Math.min(FLOOR,this.py+3);if(Math.abs(this.px-gx)>3)this.px+=Math.sign(gx-this.px)*2.2;else{this.st='climb';this.ct=0;this.tg=tgt}}
+    if(this.st==='climb'){this.ct++;if(this.ct<40)this.py=FLOOR-Math.min(50,this.ct*1.5);else if(this.tg==='mid'){if(this.ct===41){this.key=true;save.run.zpd=1;persist();think("With the box, she reaches it! Pip couldn't do this alone, but with a little help she could. That's her zone of proximal development. The help is the scaffold.",9500);unlock('zpd');setTimeout(()=>think("J-41: \"Next time, give her a smaller box. Then none. That's how scaffolding works: you pull it away as she learns.\"",7000),9600)}}
+      else if(this.ct===41&&!this.triedHigh){this.triedHigh=true;missed(.3);think("She stretches and stretches, and can't reach. Even with help, the top cubby is too far beyond her right now. That's outside her zone.",7500)}
+      if(this.ct>140&&this.tg==='high'){this.st='walk';this.tg=null}}
+    if(!tgt&&this.st!=='low'&&this.st!=='climb'){this.py=Math.min(FLOOR,this.py+3)}},
+  far(t){for(let i=0;i<8;i++){ctx.fillStyle='rgba(255,255,255,.35)';star(i*200+90,100+(i%2)*60,18)}},
+  mid(t){
+    wallp(0,1350,0,'#fff2f7','#ffe0ec','stripes');skywin(80,70,120,90,t);
+    rr(600,FLOOR-340,520,340,10,'#e7a6c0');[[700,FLOOR-130,'WITH HELP','#7fcfa0'],[1020,FLOOR-290,'NOT YET','#c0a0b0']].forEach(([x,y,n,c])=>{rr(x-40,y,80,60,6,'#fff3f8');tp(x,y-14,n,9,c)});
+    if(!this.key){ctx.fillStyle='#ffd166';ctx.beginPath();ctx.arc(700,FLOOR-102,8,0,7);ctx.fill();rect(706,FLOOR-104,16,4,'#ffd166');glowDot(700,FLOOR-102,24,'rgba(255,210,100,.5)')}
+    rr(270,FLOOR-50,60,50,6,'#f39abb');tp(300,FLOOR-64,'ALONE',9,'#ff7fa8');
+    tb(330,150,360,'ZONE OF PROXIMAL DEVELOPMENT (VYGOTSKY): WHAT A CHILD CAN DO WITH HELP, BUT NOT YET ALONE',10,'#7fcfa0');
+    tb(860,90,380,'CAN DO ALONE  ·  CAN DO WITH HELP (THE ZPD)  ·  CAN\'T DO YET',10,'#f39abb');
+    const b=this.boxes[0];if(b)ablock(b.x,b.y,50,'#8fd3ff','');
+    const climbing=this.st==='climb';let py=this.py;if(climbing&&this.tg==='mid'&&this.ct>40)py=FLOOR-50-Math.min(30,(this.ct-40)*1.2);if(climbing&&this.tg==='high'&&this.ct>40)py=FLOOR-50-Math.min(30,(this.ct-40));
+    doll(this.st==='low'?300:this.px,climbing?py:this.py,{s:.55,dress:'#ffd166',hair:'#3b2a20',up:climbing&&this.ct>40});
+    if(!this.key)rect(1250,FLOOR-240,28,240,'#e6a8c0');
+    planks([[0,1350]],'#f2b8cc','rgba(200,120,150,.3)');
+  },
+  exitOpen(){return this.key} }
+];
+/* ================= dollhouse 2: the schoolhouse ================= */
+const CRAY=[{h:40,c:'#ff8fab'},{h:80,c:'#ffd166'},{h:120,c:'#8fd3ff'},{h:160,c:'#9be7b0'}];
+const PARENTS={'1,1':['AUTHORITATIVE','"Bedtime is nine. Here\'s why. What do you think?"','Kids tend to be confident, self-reliant and do well in school.'],
+ '0,1':['AUTHORITARIAN','"Because I said so."','Kids tend to obey, but can be anxious, less happy, or rebel.'],
+ '1,0':['PERMISSIVE','"Stay up as late as you want, sweetie!"','Kids tend to be warm but struggle with self-control.'],
+ '0,0':['UNINVOLVED','(on the phone, not looking up)','Kids tend to struggle the most, in school and with relationships.']};
+const PORDERS=[{t:'MAKE THE PARENT WHO SAYS "BECAUSE I SAID SO."',k:'0,1'},{t:'MAKE THE PARENT WHOSE KIDS ARE MOST OFTEN CONFIDENT AND SELF-RELIANT.',k:'1,1'},{t:'MAKE THE PARENT WITH LOTS OF LOVE AND ALMOST NO RULES.',k:'1,0'}];
+const KSTAGE=['1 · PUNISHMENT','2 · SELF-INTEREST','3 · GOOD GIRL / GOOD BOY','4 · LAW AND ORDER','5 · SOCIAL CONTRACT','6 · UNIVERSAL PRINCIPLES'];
+const KREASON=[
+ {label:'"HE\'LL GO TO JAIL."',k:0,why:'Avoiding punishment is stage 1: right and wrong is whatever gets you punished.'},
+ {label:'"HE NEEDS HER. IT\'S WORTH IT TO HIM."',k:1,why:'What\'s in it for me is stage 2: self-interest and fair trades.'},
+ {label:'"A GOOD HUSBAND WOULD."',k:2,why:'Being seen as good by others is stage 3: the good girl / good boy stage.'},
+ {label:'"IF EVERYONE STOLE, SOCIETY WOULD FALL APART."',k:3,why:'Keeping the law and social order is stage 4.'},
+ {label:'"LAWS ARE AGREEMENTS. A LIFE MATTERS MORE THAN PROFIT."',k:4,why:'Laws as social contracts that should serve people is stage 5.'},
+ {label:'"ANY HUMAN LIFE COMES FIRST, EVEN A STRANGER\'S."',k:5,why:'Universal ethical principles that apply to everyone is stage 6.'}];
+const MARCIA=[{n:'RUE',s:'"I\'m trying everything right now: theater, nursing, art. I\'m not ready to pick."',e:1,c:0,wig:'#8fd3ff'},
+ {n:'MARA',s:'"I\'ll be a dentist like my mom. I never really thought about anything else."',e:0,c:1,wig:'#6b3d2a'},
+ {n:'IVY',s:'"Whatever. I don\'t really think about it."',e:0,c:0,wig:'#c0c0c8'},
+ {n:'TESS',s:'"I tried theater, nursing and art school. Now I know: I\'m a painter."',e:1,c:1,wig:'#ff8fab'}];
+const MSTAT={'0,1':'FORECLOSURE','1,1':'ACHIEVEMENT','0,0':'DIFFUSION','1,0':'MORATORIUM'};
+
+const ROOMS8=[
+/* ---------- 0 the bobo room: social learning ---------- */
+{ name:'bobo',toy:1,w:1350,c0:'#fff5cc',c1:'#ffe08a',spawn:60,
+  hints:["Three dolls watch you through the glass and copy what you do. Their stairs need three stacked blocks each.","Stack a block, then ring the bell. When they see you get rewarded for stacking, they'll copy it.","STACK, then REWARD bell, then STACK twice more. (Hitting the Bobo doll? They'll copy that too.)"],
+  init(){this.th=trig([[60,"A playroom with a big inflatable clown. Behind the glass, three dolls watch every move I make."]]);this.js=save.run.learning?3:0;this.rw=!!save.run.learning;this.ds=save.run.learning?3:0;this.hit=0;this.hitD=0},
+  solids(){const s=solidsOf([[0,1350]]);if(this.ds<3)s.push({x:1270,y:FLOOR-240,w:26,h:240});return s},
+  items(){if(this.ds>=3)return[];return[
+   {x:300,y:FLOOR-130,act:()=>{this.hit=30;setTimeout(()=>{this.hitD=90},900);if(!this.hitOnce){this.hitOnce=1;missed(.3);think("I punched the Bobo doll... and a second later, all three punch theirs. Nobody rewarded them. They learned it just by watching. That's Bandura's Bobo doll study.",9000)}}},
+   {x:430,y:FLOOR-110,act:()=>{if(this.js<3)this.js++;if(this.rw){this.ds=this.js;think(this.ds<3?'They copy it right away now.':'',3000)}else think("I stacked a block. They watched... and did nothing. Nothing happened to me for doing it, so why should they?",6500);this.fin()}},
+   {x:540,y:FLOOR-120,act:()=>{if(!this.js){missed(.3);think("A gold star for doing nothing? Reinforcement works when it follows the behavior.",5000);return}if(!this.rw){this.rw=true;this.ds=this.js;think("Ding! A gold star. Now they're all stacking. They saw me rewarded, so they copy: vicarious reinforcement.",7000)}this.fin()}}]},
+  fin(){if(this.ds>=3&&!save.run.learning){save.run.learning=1;persist();setTimeout(()=>think("Attention, retention, reproduction, motivation: Bandura's four steps of observational learning. They watched, remembered, could do it, and had a reason to.",9000),3200);unlock('learning')}},
+  update(){if(this.hit)this.hit--;if(this.hitD)this.hitD--},
+  far(t){for(let i=0;i<9;i++){ctx.fillStyle='rgba(255,255,255,.45)';ctx.beginPath();ctx.arc(i*180+40,90,30,0,7);ctx.arc(i*180+70,80,36,0,7);ctx.arc(i*180+100,92,28,0,7);ctx.fill()}},
+  mid(t){
+    wallp(0,1350,0,'#fff7d6','#ffeeb0','stripes');skywin(60,70,140,100,t);sunbeam(150,70,t);
+    tb(330,140,330,'BANDURA: KIDS LEARN BY WATCHING A MODEL (OBSERVATIONAL LEARNING)',11,'#ffb36b');
+    const w=Math.sin(t*.4)*(this.hit?.5:.05);ctx.save();ctx.translate(300,FLOOR);ctx.rotate(w);ctx.fillStyle='#ff6b6b';ctx.beginPath();ctx.ellipse(0,-50,30,50,0,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(0,-100,18,0,7);ctx.fill();ctx.fillStyle='#ff6b6b';ctx.beginPath();ctx.arc(0,-98,5,0,7);ctx.fill();ctx.restore();tp(300,FLOOR-150,'BOBO',9,'#ff6b6b');
+    for(let i=0;i<this.js;i++)ablock(410,FLOOR-40*(i+1),40,['#ff8fab','#8fd3ff','#9be7b0'][i],'ABC'[i]);if(!this.js)ablock(410,FLOOR-40,40,'rgba(255,255,255,.5)','+');tp(430,FLOOR-(this.js+1)*40-18,'STACK',9,'#8fd3ff');
+    rect(538,FLOOR-80,4,80,'#c9a050');ctx.fillStyle='#ffd166';ctx.beginPath();ctx.moveTo(526,FLOOR-80);ctx.quadraticCurveTo(540,FLOOR-120,554,FLOOR-80);ctx.fill();if(this.rw){ctx.fillStyle='#ffd166';star(540,FLOOR-150,14)}tp(540,FLOOR-100,'REWARD',9,'#ffb36b');
+    rr(640,110,580,FLOOR-110,10,'rgba(200,235,255,.35)');ctx.strokeStyle='#fff';ctx.lineWidth=4;ctx.strokeRect(640,110,580,FLOOR-110);
+    [740,900,1060].forEach((x,i)=>{ctx.save();ctx.translate(x+50,FLOOR);ctx.rotate(this.hitD?Math.sin(t*.4)*.4:0);ctx.fillStyle='#ff9a9a';ctx.beginPath();ctx.ellipse(0,-30,18,30,0,0,7);ctx.fill();ctx.restore();
+      for(let k=0;k<this.ds;k++)ablock(x-40,FLOOR-30*(k+1),30,['#ff8fab','#8fd3ff','#9be7b0'][k],'');
+      doll(x,FLOOR,{s:.65,dress:['#b28bff','#7fcfa0','#ffb36b'][i],hair:['#3b2a20','#e0a85c','#1d1418'][i],out:!!this.hitD,up:this.ds>i&&this.ds<3&&Math.sin(t*.1)>0})});
+    tb(930,90,460,'ATTENTION → RETENTION → REPRODUCTION → MOTIVATION',10,'#ffb36b');
+    if(this.ds<3)rect(1270,FLOOR-240,26,240,'#e6c890');
+    planks([[0,1350]],'#f0c77a','rgba(170,120,40,.3)');
+  },
+  exitOpen(){return this.ds>=3} },
+
+/* ---------- 1 the classroom: seriation ---------- */
+{ name:'seriation',toy:1,w:1300,c0:'#e9f7ff',c1:'#c4e3ff',spawn:60,
+  hints:["Carry the giant crayons to the four slots by the wall and stand them up. They become steps.","Steps only work in order. Put them shortest to tallest, going toward the wall.","Slots, left to right: the 40, 80, 120, then 160 crayon."],
+  init(){this.th=trig([[60,"A classroom. Desks, gold stars, and giant crayons. The wall is too high, but crayons in a row could make stairs."]]);
+    const xs=[180,280,380,480],ord=shuffle([0,1,2,3]);this.cr=ord.map((k,i)=>Object.assign({},CRAY[k],{k,x:xs[i],fy:FLOOR,label:CRAY[k].h+' TALL'}));this.slot=[-1,-1,-1,-1];
+    if(save.run.concrete){this.slot=[0,1,2,3];this.cr.forEach(c=>c.placed=true)}},
+  sx:[760,800,840,880],
+  solids(){const s=solidsOf([[0,1300]]);this.slot.forEach((k,i)=>{if(k>=0)s.push({x:this.sx[i],y:FLOOR-CRAY[k].h,w:40,h:CRAY[k].h})});s.push({x:920,y:FLOOR-200,w:30,h:200});return s},
+  items(){if(P.carry){let best=null,bd=1e9;this.sx.forEach((x,i)=>{if(this.slot[i]<0){const d=Math.abs(P.x+11-x-20);if(d<bd){bd=d;best=i}}});return best==null?[]:[{x:this.sx[best]+20,y:FLOOR-140,act:()=>this.put(best)}]}
+    const it=pickables(this.cr,c=>holdItem(c));if(!save.run.concrete)this.slot.forEach((k,i)=>{if(k>=0&&P.y+P.h>=FLOOR-4)it.push({x:this.sx[i]+20,y:FLOOR-CRAY[k].h-20,act:()=>{const c=this.cr.find(c=>c.k===k);c.placed=false;this.slot[i]=-1;holdItem(c)}})});return it},
+  drop(){dropHere()},
+  put(i){const c=P.carry;P.carry=null;c.held=false;c.placed=true;this.slot[i]=c.k;if(this.slot.every(k=>k>=0)){const ok=this.slot.every((k,j)=>k===j);think(ok?"Shortest to tallest. Now they're stairs.":"All four are standing. Try climbing. If one step is too tall, the order is off. (Stand next to a crayon on the floor and tap to pick it back up.)",6500);if(!ok)missed(.5)}},
+  update(){if(P.x>960&&!save.run.concrete){save.run.concrete=1;persist();think("Lining things up by size is seriation, a concrete operational skill (about 7–11). Kids this age can also classify, reverse, and conserve, as long as it's about real, concrete things.",9500);unlock('concrete')}},
+  far(t){for(let i=0;i<8;i++)rr(i*200+30,250,120,60,6,'rgba(255,255,255,.3)')},
+  mid(t){
+    wallp(0,1300,0,'#eaf6ff','#d4ecff','check');skywin(1000,80,150,110,t);
+    rr(80,90,420,150,8,'#3d7a5a');rr(88,98,404,134,6,'#2f6a4c');sign(290,130,'2 + 2 = 4',16,'rgba(255,255,255,.85)');sign(290,165,'CAT · HAT · BAT',14,'rgba(255,255,255,.7)');sign(290,200,'☆ ☆ ☆',16,'#ffd166');
+    tb(650,140,300,'SERIATION: ARRANGING THINGS IN ORDER (CONCRETE OPERATIONAL, 7–11)',11,'#6cc3ff');
+    tb(1150,250,240,'INDUSTRY vs INFERIORITY (6–12): KIDS BUILD COMPETENCE THROUGH WORK AND SKILLS. VIRTUE: COMPETENCE. (FREUD: LATENCY)',9,'#ffd166');
+    [620,680].forEach(x=>{rr(x-20,FLOOR-40,40,40,4,'#c9a27a');doll(x,FLOOR-40,{s:.5,dress:'#9be7b0',hair:'#3b2a20'})});
+    this.sx.forEach((x,i)=>{const k=this.slot[i];if(k<0){ctx.strokeStyle='rgba(80,140,200,.4)';ctx.setLineDash([5,5]);ctx.strokeRect(x+2,FLOOR-30,36,30);ctx.setLineDash([])}else{const c=CRAY[k];rr(x+2,FLOOR-c.h,36,c.h,6,c.c);ctx.fillStyle='rgba(255,255,255,.4)';ctx.fillRect(x+8,FLOOR-c.h+10,6,c.h-20);ctx.fillStyle=c.c;ctx.beginPath();ctx.moveTo(x+4,FLOOR-c.h);ctx.lineTo(x+20,FLOOR-c.h-16);ctx.lineTo(x+36,FLOOR-c.h);ctx.fill()}});
+    const near=nearTag(this.cr,c=>!c.held&&!c.placed);this.cr.forEach(c=>{if(c.held||c.placed)return;rr(c.x-60,FLOOR-22,120*c.h/160+20,20,6,c.c);if(c===near&&!P.carry)drawTag(c.x,FLOOR-28,c.label)});
+    rect(920,FLOOR-200,30,200,'#a8cce8');rect(920,FLOOR-200,30,6,'#fff');
+    planks([[0,1300]],'#a8cce8','rgba(60,110,160,.3)');
+  },
+  exitOpen:()=>!!save.run.concrete },
+
+/* ---------- 2 the parenting dollhouse ---------- */
+{ name:'parenting',toy:1,w:1250,c0:'#fff0e0',c1:'#ffd2b0',spawn:60,
+  hints:["Two dials: WARMTH and CONTROL. Set them, watch the parent in the little house, then pull MAKE IT when it matches the order on the board.","Warmth = love and responsiveness. Control = rules and expectations. The four mixes are the four parenting styles.","Order 1: low warmth, high control. Order 2: high, high. Order 3: high warmth, low control."],
+  init(){this.th=trig([[60,"A tiny house with a parent doll and a child doll. Two dials change the parent."]]);this.wm=0;this.cl=0;this.k=save.run.baumrind?3:0},
+  solids(){const s=solidsOf([[0,1250]]);if(this.k<3)s.push({x:1140,y:FLOOR-240,w:26,h:240});return s},
+  items(){if(this.k>=3)return[];return[{x:250,y:FLOOR-120,act:()=>{this.wm=1-this.wm}},{x:360,y:FLOOR-120,act:()=>{this.cl=1-this.cl}},{x:470,y:FLOOR-120,act:()=>{const o=PORDERS[this.k],key=this.wm+','+this.cl,p=PARENTS[key];
+    if(key===o.k){this.k++;think(p[0].charAt(0)+p[0].slice(1).toLowerCase()+': '+(this.wm?'high':'low')+' warmth, '+(this.cl?'high':'low')+' control. '+p[2],8000);if(this.k>=3){save.run.baumrind=1;persist();unlock('baumrind')}}
+    else{missed();think(`That's ${p[0].toLowerCase()} (${this.wm?'high':'low'} warmth, ${this.cl?'high':'low'} control). Not what the order asks for.`,6500)}}}]},
+  far(t){for(let i=0;i<9;i++){ctx.fillStyle='rgba(255,255,255,.35)';ctx.beginPath();ctx.arc(i*170+50,110,24,0,7);ctx.fill()}},
+  mid(t){
+    wallp(0,1250,0,'#fff3e6','#ffe4cc','dots');
+    if(this.k<3)tb(330,150,330,'ORDER '+(this.k+1)+' OF 3: '+PORDERS[this.k].t,11,'#ffb36b');else tb(330,150,300,'ALL ORDERS FILLED',12,'#7fcfa0');
+    [[250,'WARMTH',this.wm,'#ff8fab'],[360,'CONTROL',this.cl,'#8fd3ff']].forEach(([x,n,v,c])=>{rr(x-20,FLOOR-80,40,80,6,'#d9a27a');ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x,FLOOR-98,18,0,7);ctx.fill();ctx.strokeStyle=c;ctx.lineWidth=5;line(x,FLOOR-98,x+(v?12:-12),FLOOR-110);tp(x,FLOOR-128,n+': '+(v?'HIGH':'LOW'),9,c)});
+    rr(450,FLOOR-80,40,80,6,'#d9a27a');ctx.fillStyle='#ffd166';ctx.beginPath();ctx.arc(470,FLOOR-92,12,0,7);ctx.fill();tp(470,FLOOR-115,'MAKE IT',9,'#ffb36b');
+    const p=PARENTS[this.wm+','+this.cl];const hx=600,hy=120;
+    ctx.fillStyle=this.wm?'#ffb3a0':'#c9d3e0';ctx.beginPath();ctx.moveTo(hx-20,hy+60);ctx.lineTo(hx+200,hy-20);ctx.lineTo(hx+420,hy+60);ctx.fill();
+    rr(hx,hy+60,400,FLOOR-hy-60,6,this.wm?'#fff0e0':'#eef2f7');
+    if(this.cl)for(let i=0;i<5;i++)rect(hx+20+i*80,hy+90,50,6,'#8fd3ff');
+    if(this.wm)glowDot(hx+200,hy+200,140,'rgba(255,180,120,.25)');
+    doll(hx+130,FLOOR,{s:1.25,dress:'#b28bff',hair:'#6b3d2a',out:this.wm&&!this.cl,up:!this.wm&&this.cl});doll(hx+270,FLOOR,{s:.7,dress:'#ffd166',hair:'#3b2a20',cry:!this.wm,t:T,up:this.wm&&!this.cl});
+    speech(hx+130,FLOOR-95,p[1],9);tp(hx+200,hy+80,p[0],11,this.wm?'#ff7fa8':'#7f8fa8');
+    tb(hx+200,hy-50,380,'BAUMRIND: WARMTH × CONTROL = FOUR PARENTING STYLES',10,'#ffb36b');
+    if(this.k<3)rect(1140,FLOOR-240,26,240,'#e6b890');
+    planks([[0,1250]],'#e8b48c','rgba(160,100,60,.3)');
+  },
+  exitOpen(){return this.k>=3} },
+
+/* ---------- 3 the moral staircase: Kohlberg ---------- */
+{ name:'moral',toy:1,w:1400,c0:'#f3ecff',c1:'#d9c9ff',spawn:60,
+  hints:["Each scroll is a reason someone gave about Heinz. Carry it to the pedestal of its stage. Correct ones rise into stairs.","The stages go from 'what happens to me' (1–2), to 'what others and the law expect' (3–4), to 'principles' (5–6).","Jail → 1. Worth it to him → 2. Good husband → 3. Society falls apart → 4. Laws are agreements → 5. Any human life → 6."],
+  init(){this.th=trig([[60,"A story on the wall about a man named Heinz, and six scrolls of reasons. Kohlberg cared about the reasoning, not the answer."]]);
+    const xs=[140,220,300,380,460,540],ord=shuffle([0,1,2,3,4,5]);this.sc=ord.map((k,i)=>Object.assign({},KREASON[k],{x:xs[i],fy:FLOOR}));this.ped=save.run.kohlberg?[1,1,1,1,1,1]:[0,0,0,0,0,0];if(save.run.kohlberg)this.sc.forEach(c=>c.placed=true)},
+  px:i=>680+i*46,
+  solids(){const s=solidsOf([[0,1400]]);this.ped.forEach((f,i)=>s.push({x:this.px(i),y:FLOOR-(f?(i+1)*35:12),w:46,h:f?(i+1)*35:12}));s.push({x:960,y:FLOOR-250,w:30,h:250});return s},
+  items(){if(P.carry){let best=null,bd=1e9;this.ped.forEach((f,i)=>{if(!f){const d=Math.abs(P.x+11-this.px(i)-23);if(d<bd){bd=d;best=i}}});return best==null?[]:[{x:this.px(best)+23,y:FLOOR-150,act:()=>this.put(best)}]}return pickables(this.sc,c=>holdItem(c))},
+  drop(){dropHere()},
+  put(i){const c=P.carry;P.carry=null;c.held=false;if(c.k===i){c.placed=true;this.ped[i]=1;think(c.why,6000);if(this.ped.every(f=>f)){save.run.kohlberg=1;persist();setTimeout(()=>think("Preconventional (1–2), conventional (3–4), postconventional (5–6). The stairs only work in order, and Kohlberg thought people climb them in order too.",9000),6100);unlock('kohlberg')}}
+    else{c.x=this.px(i)-40;c.fy=FLOOR;missed();think(`That pedestal is stage ${KSTAGE[i]}. ${c.why}`,7500)}},
+  far(t){for(let i=0;i<7;i++){ctx.fillStyle='rgba(255,255,255,.3)';ctx.fillRect(i*220+40,60,70,280)}},
+  mid(t){
+    wallp(0,1400,0,'#f4eeff','#e6dcff','stars');skywin(1180,70,140,100,t);
+    tb(330,140,380,"HEINZ'S WIFE IS DYING. THE ONLY DRUG COSTS TEN TIMES WHAT IT SHOULD. HE STEALS IT. WAS HE RIGHT, AND WHY?",10,'#b28bff');
+    tb(820,140,300,'PRECONVENTIONAL (1–2) · CONVENTIONAL (3–4) · POSTCONVENTIONAL (5–6)',10,'#b28bff');
+    this.ped.forEach((f,i)=>{const x=this.px(i),h=f?(i+1)*35:12;rr(x+1,FLOOR-h,44,h,4,f?['#ff8fab','#ffb36b','#ffd166','#9be7b0','#8fd3ff','#b28bff'][i]:'#cfc3ee');sign(x+23,FLOOR-h-6,String(i+1),11,'#5a3f8a')});
+    if(P.x>600&&P.x<980){const i=Math.max(0,Math.min(5,Math.round((P.x+11-this.px(0)-23)/46)));tp(this.px(i)+23,FLOOR-280,'STAGE '+KSTAGE[i],9,'#b28bff')}
+    rect(960,FLOOR-250,30,250,'#c3b2ec');rect(960,FLOOR-250,30,6,'#fff');
+    const near=nearTag(this.sc,c=>!c.held&&!c.placed);this.sc.forEach(c=>{if(c.held||c.placed)return;rr(c.x-14,FLOOR-30,28,30,5,'#fff6dd');rect(c.x-16,FLOOR-32,32,5,'#d9b26b');rect(c.x-16,FLOOR-3,32,5,'#d9b26b');if(c===near&&!P.carry)drawTag(c.x,FLOOR-38,c.label)});
+    tb(1180,260,280,'GILLIGAN: KOHLBERG STUDIED MOSTLY BOYS. MANY PEOPLE REASON FROM CARE AND RELATIONSHIPS: THE ETHIC OF CARE.',9,'#ff8fab');
+    planks([[0,1400]],'#c9b8f0','rgba(110,80,170,.3)');
+  },
+  exitOpen:()=>!!save.run.kohlberg },
+
+/* ---------- 4 the pendulum: formal operations ---------- */
+{ name:'pendulum',toy:1,w:1350,c0:'#e5fff1',c1:'#b8f0d2',spawn:60,fallX:440,
+  hints:["The swing is too fast and too high to ride. Three dials might change it: LENGTH, WEIGHT and PUSH. Change ONE, then press TEST.","If you change two things before a test, you can't tell which one did it. Test each dial on its own.","Only the string's LENGTH changes how fast it swings. Test weight alone, push alone, and length alone, then ride the long swing across."],
+  init(){this.th=trig([[60,"A swing over a gap. It's way too fast. A sign: WHAT MAKES A PENDULUM SWING FASTER OR SLOWER? PROVE IT."]]);
+    this.L=save.run.formal?1:0;this.Wt=1;this.Pu=1;this.last=[0,1,1];this.log=save.run.formal?['LENGTH','WEIGHT','PUSH']:[];this.tt=0},
+  ang(){const len=this.L?330:160,per=this.L?216:150,A=Math.asin(Math.min(.99,(this.Pu?260:215)/330));return A*Math.cos(this.tt*2*Math.PI/per)},
+  movers(){const len=this.L?330:160,a=this.ang();return[{id:0,x:725+len*Math.sin(a)-40,y:130+len*Math.cos(a),w:80,h:10}]},
+  solids(){const s=[...solidsOf([[0,500],[950,1350]]),...this.movers()];if(!save.run.formal)s.push({x:1260,y:FLOOR-240,w:26,h:240});return s},
+  items(){return[{x:200,y:FLOOR-120,act:()=>{this.L=1-this.L}},{x:280,y:FLOOR-120,act:()=>{this.Wt=1-this.Wt}},{x:360,y:FLOOR-120,act:()=>{this.Pu=1-this.Pu}},{x:440,y:FLOOR-120,act:()=>this.test()}]},
+  test(){const cur=[this.L,this.Wt,this.Pu],ch=[0,1,2].filter(i=>cur[i]!==this.last[i]);
+    if(!ch.length){think('Nothing changed since the last test. Change one dial first.',4000);return}
+    if(ch.length>1){missed();think(`I changed ${ch.map(i=>['length','weight','push'][i]).join(' and ')} at once. If the swing changes, which one did it? That test is confounded. Change one thing at a time.`,8000);this.last=cur;return}
+    const v=['LENGTH','WEIGHT','PUSH'][ch[0]];if(!this.log.includes(v))this.log.push(v);this.last=cur;
+    think(v==='LENGTH'?'Only the length changed, and the swing speed changed. Longer string, slower swing.':v==='WEIGHT'?'Only the weight changed. The swing takes the same time. Weight doesn\'t matter.':'Only the push changed. It swings wider, but takes the same time per swing.',7000);
+    if(this.log.length===3&&!save.run.formal){save.run.formal=1;persist();setTimeout(()=>think("Testing one variable at a time, like a scientist: hypothetical-deductive reasoning. That's formal operations (about 12 and up). Piaget used this exact pendulum problem.",9000),7100);unlock('formal')}},
+  update(){this.tt++},
+  far(t){for(let i=0;i<8;i++){ctx.fillStyle='rgba(255,255,255,.35)';ctx.beginPath();ctx.ellipse(i*200+80,80,60,18,0,0,7);ctx.fill()}},
+  mid(t){
+    wallp(0,1350,0,'#e9fff3','#d2f5e2','leaves');skywin(1100,70,140,100,t);
+    tb(250,140,360,'FORMAL OPERATIONS (12+): ABSTRACT, HYPOTHETICAL THINKING. TEST ONE VARIABLE AT A TIME.',10,'#7fcfa0');
+    const m=this.movers()[0];ctx.strokeStyle='#5aa97f';ctx.lineWidth=3;line(725,130,m.x+40,m.y);rect(705,116,40,14,'#5aa97f');rr(m.x,m.y,80,10,4,'#ffd166');ctx.fillStyle=this.Wt?'#e86a8e':'#ffb3cb';ctx.beginPath();ctx.arc(m.x+40,m.y+22,this.Wt?14:8,0,7);ctx.fill();
+    [[200,'LENGTH',this.L?'LONG':'SHORT'],[280,'WEIGHT',this.Wt?'HEAVY':'LIGHT'],[360,'PUSH',this.Pu?'HARD':'GENTLE']].forEach(([x,n,v],i)=>{rr(x-17,FLOOR-80,34,80,5,'#7fcfa0');ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x,FLOOR-96,13,0,7);ctx.fill();tp(x,FLOOR-118-(i%2)*24,n+': '+v,8,'#5aa97f')});
+    rr(422,FLOOR-80,36,80,5,'#ffb36b');ctx.fillStyle='#ff7fa8';ctx.beginPath();ctx.arc(440,FLOOR-96,13,0,7);ctx.fill();tp(440,FLOOR-170,'TEST',9,'#ff7fa8');
+    rr(1010,170,220,120,8,'#fffaf2');sign(1120,195,'TEST LOG',12,'#3d7a5a');['LENGTH','WEIGHT','PUSH'].forEach((v,i)=>sign(1120,222+i*22,this.log.includes(v)?(v+(v==='LENGTH'?' → SPEED CHANGES ✓':' → NO CHANGE ✓')):(v+' → ?'),10,this.log.includes(v)?'#3d7a5a':'#9ab5a5'));
+    if(!save.run.formal)rect(1260,FLOOR-240,26,240,'#9fd8b8');
+    planks([[0,500],[950,1350]],'#9fd8b8','rgba(60,140,100,.3)');pit(500,950,'rgba(80,160,120,.35)');
+  },
+  exitOpen:()=>!!save.run.formal },
+
+/* ---------- 5 the hall of eyes: adolescent egocentrism ---------- */
+{ name:'audience',toy:1,w:1500,c0:'#ffe7f7',c1:'#f7c1e3',spawn:60,fallX:700,
+  hints:["The spotlights and whispers feel scary, but walk through them. See what actually happens.","The shortcut bridge says nothing bad can happen to you. The safe way is the steps above it.","Take the stepping stones over the gap, not the bridge."],
+  init(){this.th=trig([[150,"Spotlights. Painted eyes. Whispers. It feels like the whole school is staring at me."],[640,"A girl on the ledge: \"That bridge? It won't break for ME.\""]]);this.cr=0;this.gone=0;this.falls=0;this.fell=false;this.seen=false},
+  solids(){const s=[...solidsOf([[0,750],[1050,1500]]),{x:770,y:FLOOR-70,w:70,h:12},{x:880,y:FLOOR-135,w:70,h:12},{x:990,y:FLOOR-70,w:60,h:12}];if(!this.gone)s.push({x:750,y:FLOOR,w:300,h:10});return s},
+  update(){if(!this.seen&&P.x>600){this.seen=true;think("I flinched the whole way, and nothing happened. Nobody was actually watching. The imaginary audience: teens feel like everyone is noticing them (Elkind).",9000)}
+    if(!this.gone&&P.on&&P.x+11>760&&P.x+11<1040&&Math.abs(P.y+P.h-FLOOR)<3){this.cr++;if(this.cr>22){this.gone=170;this.cr=0}}else this.cr=0;if(this.gone)this.gone--;
+    if(P.y>FLOOR+30&&!this.fell){this.fell=true;this.falls++;missed(.6);think(this.falls===1?"It broke. \"It won't happen to me\" is the personal fable: feeling unique and invincible, which is why teens take risks.":"The bridge still isn't safe. Try the stones above it.",7000)}if(P.on)this.fell=false;
+    if(P.x>1080&&!save.run.elkind){save.run.elkind=1;persist();think("Imaginary audience and personal fable: Elkind's adolescent egocentrism. Both fade as teens get older.",7000);unlock('elkind')}},
+  far(t){for(let i=0;i<10;i++){const x=i*160+40,y=150;ctx.fillStyle='rgba(255,255,255,.5)';ctx.beginPath();ctx.ellipse(x,y,36,20,0,0,7);ctx.fill();ctx.fillStyle='rgba(120,60,120,.5)';ctx.beginPath();ctx.arc(x+Math.sin(t*.02+i)*8,y,9,0,7);ctx.fill()}},
+  mid(t){
+    wallp(0,1500,0,'#ffeaf8','#ffd6ef','stars');
+    if(P.x<720)for(let i=0;i<3;i++){const sx=200+i*180,lx=P.x+11+Math.sin(t*.03+i)*30;ctx.save();ctx.globalCompositeOperation='lighter';ctx.fillStyle='rgba(255,250,220,.22)';ctx.beginPath();ctx.moveTo(sx-6,0);ctx.lineTo(sx+6,0);ctx.lineTo(lx+36,FLOOR);ctx.lineTo(lx-36,FLOOR);ctx.fill();ctx.restore()}
+    if(P.x>150&&P.x<650){const W2=['EVERYONE NOTICED.','THEY\'RE ALL LOOKING AT YOUR HAIR.','SO EMBARRASSING.'];sign(P.x+11,P.y-30-((T>>4)%3)*14,W2[(T>>6)%3],10,'rgba(160,60,120,.75)')}
+    tb(400,330,340,'IMAGINARY AUDIENCE: FEELING LIKE EVERYONE IS WATCHING YOU',10,'#ff8fab');
+    doll(700,FLOOR,{s:.9,dress:'#ff8fab',hair:'#1d1418'});speech(700,FLOOR-90,'IT WON\'T HAPPEN TO ME!',9);
+    if(!this.gone){rr(750,FLOOR,300,10,3,this.cr>8?'#d9a0c0':'#f39abb');tp(900,FLOOR-24,'ONLY I CAN CROSS THIS',9,'#e86a8e')}
+    [[770,FLOOR-70,70],[880,FLOOR-135,70],[990,FLOOR-70,60]].forEach(([x,y,w])=>rr(x,y,w,12,6,'#b28bff'));
+    tb(1250,180,320,'PERSONAL FABLE: FEELING UNIQUE AND INVINCIBLE, SO RISKS SEEM SAFE',10,'#b28bff');
+    planks([[0,750],[1050,1500]],'#f2b8dd','rgba(200,110,170,.3)');pit(750,1050,'rgba(190,110,170,.35)');
+  },
+  exitOpen:()=>!!save.run.elkind },
+
+/* ---------- 6 the wig room: Marcia's identity statuses ---------- */
+{ name:'wigs',toy:1,w:1500,c0:'#fde6ff',c1:'#e9c6f5',spawn:60,
+  hints:["Talk to each girl (tap once), then take her wig (tap again) and hang it on the wall chart.","The chart has two questions. Left or right: has she EXPLORED options? Up on the shelf or down on the floor: has she COMMITTED?","Rue: explored, not committed (floor, right). Mara: committed without exploring (shelf, left). Ivy: neither (floor, left). Tess: both (shelf, right)."],
+  init(){this.th=trig([[60,"A vanity room full of wigs. Four girls, each trying to figure out who she is."],[820,"A wall chart with two questions: DID SHE EXPLORE? DID SHE COMMIT?"]]);
+    this.xs=[180,330,480,630];this.asked=[0,0,0,0];this.wg=MARCIA.map((m,i)=>({i,x:this.xs[i],fy:FLOOR,label:m.n+"'S WIG",e:m.e,c:m.c,placed:!!save.run.marcia}));this.done=!!save.run.marcia;this.fin=false},
+  slots:[{x:980,fy:FLOOR-110,e:0,c:1},{x:1220,fy:FLOOR-110,e:1,c:1},{x:980,fy:FLOOR,e:0,c:0},{x:1220,fy:FLOOR,e:1,c:0}],
+  solids(){return[...solidsOf([[0,1500]]),{x:860,y:FLOOR-55,w:50,h:55},{x:920,y:FLOOR-110,w:380,h:12}]},
+  items(){if(this.done){return this.fin?[]:[{x:1400,y:FLOOR-120,act:()=>{this.fin=true;save.jName='Wren';persist();think("J-41 picks up a silver wig nobody assigned her, looks at it for a long time, and puts it on.",5000);setTimeout(()=>startEnd(),3800)}}]}
+    if(P.carry)return this.slots.filter(s=>!this.wg.some(w=>w.placed&&w.e===s.e&&w.c===s.c)).map(s=>({x:s.x,y:s.fy-100,fy:s.fy,act:()=>this.hang(s)}));
+    return this.xs.map((x,i)=>this.wg[i].placed?null:{x,y:FLOOR-120,act:()=>{if(!this.asked[i]){this.asked[i]=1;const m=MARCIA[i];think(m.n+': '+m.s,7500)}else holdItem(this.wg[i])}}).filter(Boolean)},
+  drop(){dropHere()},
+  hang(s){const w=P.carry;P.carry=null;w.held=false;
+    if(w.e===s.e&&w.c===s.c){w.placed=true;think(MARCIA[w.i].n+': '+MSTAT[s.e+','+s.c].toLowerCase()+'. '+{FORECLOSURE:'Committed without ever exploring, often taking on a parent\'s plan.',ACHIEVEMENT:'Explored, then committed. The healthiest status.',DIFFUSION:'No exploring, no commitment. Drifting.',MORATORIUM:'Exploring right now, not committed yet. A normal, healthy stage.'}[MSTAT[s.e+','+s.c]],7500);
+      if(this.wg.every(w=>w.placed)){this.done=true;save.run.marcia=1;persist();setTimeout(()=>think("Marcia's four identity statuses, built on Erikson's identity vs role confusion. J-41 is looking at the last wig on the rack.",7000),7600);unlock('marcia')}}
+    else{w.x=this.xs[w.i];w.fy=FLOOR;missed();const m=MARCIA[w.i];think(`Listen to ${m.n} again: ${m.e?'she HAS explored':'she hasn\'t explored'}, and ${m.c?'she HAS committed':'she hasn\'t committed'}. ${m.e?'Explored goes right.':'Not explored goes left.'} ${m.c?'Committed goes up on the shelf.':'Not committed stays on the floor.'}`,9000)}},
+  far(t){for(let i=0;i<9;i++){ctx.fillStyle='rgba(255,255,255,.35)';ctx.beginPath();ctx.ellipse(i*180+60,120,40,50,0,0,7);ctx.fill()}},
+  mid(t){
+    wallp(0,1500,0,'#fdeaff','#f5d6ff','dots');
+    this.xs.forEach((x,i)=>{const m=MARCIA[i],w=this.wg[i];rr(x-50,FLOOR-230,100,130,40,'#fffaf2');ctx.strokeStyle='#ffd166';ctx.lineWidth=5;ctx.beginPath();ctx.ellipse(x,FLOOR-165,50,65,0,0,7);ctx.stroke();
+      for(let k=0;k<5;k++){ctx.fillStyle='#ffd166';ctx.beginPath();ctx.arc(x-46+k*23,FLOOR-235,4,0,7);ctx.fill()}
+      doll(x,FLOOR,{s:.95,dress:['#b28bff','#7fcfa0','#ffb36b','#ff8fab'][i],hair:w.placed||w.held?'#e8d8c8':m.wig});tp(x,FLOOR-88,m.n,9,'#b17fd6');
+      if(this.asked[i])sign(x,FLOOR-105,(m.e?'EXPLORED':'NOT EXPLORED')+' · '+(m.c?'COMMITTED':'NOT COMMITTED'),8,'#6b3f8a')});
+    rr(920,FLOOR-110,380,12,4,'#c9a0e0');rect(860,FLOOR-55,50,55,'#d9b8ec');
+    tb(1100,110,380,'IDENTITY (MARCIA): DID SHE EXPLORE? (LEFT: NO · RIGHT: YES)  DID SHE COMMIT? (SHELF: YES · FLOOR: NO)',9,'#b17fd6');
+    this.slots.forEach(s=>{const w=this.wg.find(w=>w.placed&&w.e===s.e&&w.c===s.c);ctx.fillStyle=w?MARCIA[w.i].wig:'rgba(180,140,210,.3)';ctx.beginPath();ctx.ellipse(s.x,s.fy-40,24,28,0,0,7);ctx.fill();rect(s.x-2,s.fy-14,4,14,'#b28bff');
+      if(w)tp(s.x,s.fy-82,MSTAT[s.e+','+s.c],9,'#b17fd6');else sign(s.x,s.fy-80,'?',16,'rgba(150,100,190,.6)')});
+    if(P.carry){ctx.fillStyle=MARCIA[P.carry.i].wig;ctx.beginPath();ctx.ellipse(P.x+11,P.y-18,14,12,0,0,7);ctx.fill()}
+    rr(1360,FLOOR-140,80,140,8,'#fffaf2');ctx.fillStyle='#d9dde8';ctx.beginPath();ctx.ellipse(1400,FLOOR-100,26,30,0,0,7);ctx.fill();tp(1400,FLOOR-160,this.done?'THE LAST WIG':'',9,this.done?'#9aa3b5':'rgba(0,0,0,0)');
+    tb(600,330,320,'ERIKSON (12–18): IDENTITY vs ROLE CONFUSION. VIRTUE: FIDELITY. (FREUD: GENITAL)',9,'#ff8fab');
+    planks([[0,1500]],'#e0b8f0','rgba(150,90,190,.3)');
+  },
+  exitOpen:()=>false }
+];
+/* ================= dollhouse 3: the upper floors ================= */
+const NEST=['CHRONOSYSTEM','MACROSYSTEM','EXOSYSTEM','MESOSYSTEM','MICROSYSTEM'];
+const NTOK=[
+ {label:'A PANDEMIC HITS WHEN SHE\'S 8',k:0,why:'Changes and events across time, and when they happen in a life, are the chronosystem.'},
+ {label:'HER COUNTRY\'S LAWS AND BELIEFS',k:1,why:'Culture, values, laws and the economy make up the macrosystem.'},
+ {label:'MOM\'S BOSS CUTS HER HOURS',k:2,why:'A setting she\'s never in, that still affects her (a parent\'s job), is the exosystem.'},
+ {label:'HER PARENTS MEET HER TEACHER',k:3,why:'Two parts of her microsystem interacting (home and school) is the mesosystem.'},
+ {label:'HER FAMILY, CLASSROOM AND FRIENDS',k:4,why:'The people and places she deals with directly are the microsystem.'}];
+const LOSS=[{x:180,t:'Her old coat still smells like her.'},{x:300,t:'Her chair. Nobody sits in it.'},{x:420,t:'A voicemail I can\'t delete.'}];
+const REST=[{x:1080,t:'Learning to make her soup myself.'},{x:1200,t:'A new Tuesday routine.'},{x:1320,t:'Saying yes to a friend\'s invite.'}];
+const PHOTOS=['A NIGHTLIGHT LEFT ON FOR ME','TYING MY OWN SHOES','A TEA PARTY I MADE UP','A GOLD STAR FOR SPELLING','TRYING ON EVERY WIG','HOLDING HANDS AT A DOOR','PLANTING FOR THE LITTLE ONES','THIS CHAIR, LOOKING BACK'];
+const PSTAGE=['TRUST','AUTONOMY','INITIATIVE','INDUSTRY','IDENTITY','INTIMACY','GENERATIVITY','INTEGRITY'];
+function jname(){return save.jName||'J-41'}
+
+const ROOMS9=[
+/* ---------- 0 the nested house: Bronfenbrenner ---------- */
+{ name:'nest',toy:1,w:1600,c0:'#dff0ff',c1:'#a9d3f5',spawn:60,
+  hints:["Five nested doorways, like dolls inside dolls. Each one opens for the influence that belongs to that layer. Carry the cards to the doors.","Outside in: CHRONO (time) → MACRO (culture, laws) → EXO (places she's never in that still affect her) → MESO (her places interacting) → MICRO (her own people and places).","Pandemic → chrono. Laws and beliefs → macro. Mom's boss → exo. Parents meet teacher → meso. Family and friends → micro."],
+  init(){this.th=trig([[60,"The upper floors. Doorways inside doorways, like nesting dolls. Somewhere at the center there's a child."]]);this.ax=[300,550,800,1050,1300];this.open=save.run.bronf?[1,1,1,1,1]:[0,0,0,0,0];
+    const pos=[[140,0],[220,1],[650,2],[720,3],[1150,4]];this.tk=pos.map(([x,k])=>Object.assign({},NTOK[k],{x,fy:FLOOR}));if(save.run.bronf)this.tk.forEach(t=>t.placed=true)},
+  solids(){const s=solidsOf([[0,1600]]);this.ax.forEach((x,i)=>{if(!this.open[i])s.push({x:x-12,y:FLOOR-280,w:24,h:280})});return s},
+  items(){if(P.carry){const i=this.open.indexOf(0);return i<0?[]:[{x:this.ax[i]-24,y:FLOOR-130,act:()=>this.put(i)}]}return pickables(this.tk,c=>holdItem(c))},
+  drop(){dropHere()},
+  put(i){const c=P.carry;P.carry=null;c.held=false;if(c.k===i){c.placed=true;this.open[i]=1;think(NEST[i].charAt(0)+NEST[i].slice(1).toLowerCase()+'. '+c.why,7000);if(i===4){save.run.bronf=1;persist();setTimeout(()=>think("Bronfenbrenner's ecological systems: a child is shaped by layers around her, from her own family out to her whole culture and moment in history.",9000),7100);unlock('bronf')}}
+    else{c.x=this.ax[i]-60;c.fy=FLOOR;missed();think(`This door is the ${NEST[i].toLowerCase()}. ${c.why}`,8000)}},
+  far(t){for(let i=0;i<8;i++){ctx.fillStyle='rgba(255,255,255,.45)';ctx.beginPath();ctx.arc(i*200+70,100,26,0,7);ctx.arc(i*200+100,90,32,0,7);ctx.arc(i*200+130,102,24,0,7);ctx.fill()}},
+  mid(t){
+    wallp(0,1600,0,'#e2f2ff','#cde6fb','stripes');sunbeam(1350,80,t);
+    const cols=['#b28bff','#8fd3ff','#7fcfa0','#ffd166','#ff8fab'];
+    this.ax.forEach((x,i)=>{const h=300-i*24,c=cols[i];ctx.strokeStyle=c;ctx.lineWidth=14;ctx.beginPath();ctx.moveTo(x-55+i*4,FLOOR);ctx.lineTo(x-55+i*4,FLOOR-h+40);ctx.quadraticCurveTo(x,FLOOR-h-20,x+55-i*4,FLOOR-h+40);ctx.lineTo(x+55-i*4,FLOOR);ctx.stroke();
+      tp(x,FLOOR-h-22,NEST[i],9,c);if(!this.open[i])rr(x-12,FLOOR-280,24,280,6,c)});
+    doll(1450,FLOOR,{s:.6,dress:'#fff',hair:'#e0a85c',up:!!save.run.bronf});glowDot(1450,FLOOR-30,50,'rgba(255,230,160,.4)');
+    tb(700,110,420,'BRONFENBRENNER: A CHILD GROWS UP INSIDE NESTED SYSTEMS',11,'#6cc3ff');
+    const near=nearTag(this.tk,c=>!c.held&&!c.placed);this.tk.forEach(c=>{if(c.held||c.placed)return;rr(c.x-16,FLOOR-22,32,22,4,'#fffaf2');rect(c.x-12,FLOOR-16,24,3,'#8fd3ff');if(c===near&&!P.carry)drawTag(c.x,FLOOR-28,c.label)});
+    planks([[0,1600]],'#a8cce8','rgba(60,110,160,.3)');
+  },
+  exitOpen:()=>!!save.run.bronf },
+
+/* ---------- 1 the two-person doors: intimacy vs isolation ---------- */
+{ name:'pairs',toy:1,w:1400,c0:'#ffe9e3',c1:'#ffc4b5',spawn:60,
+  hints:["Each door opens only while someone stands on one of its plates. Tap your companion to say \"wait here\" or \"come with me.\" Standing on a plate, you can call her from anywhere.","Leave her on the plate before the door, walk through, stand on the plate on the other side, then tap her so she follows you through.","Same trick for the second door. Neither of you can get through alone."],
+  init(){this.th=trig([[60,"Doors with two plates each. One plate on each side. Nobody gets through these alone."],[260,"A little side room with one chair, labeled ALONE."]]);this.j={x:30,f:true,face:1};this.pl=[520,700,970,1150];this.dx=[610,1060];this.done=!!save.run.erik6;if(this.done)this.j.x=1250},
+  pressed(px){return(P.on&&Math.abs(P.x+11-px)<24&&P.y+P.h>=FLOOR-2)||Math.abs(this.j.x+11-px)<24},
+  dopen(d){return this.pressed(this.pl[d*2])||this.pressed(this.pl[d*2+1])},
+  solids(){const s=solidsOf([[0,1400]]);this.dx.forEach((x,d)=>{if(!this.dopen(d))s.push({x:x-12,y:FLOOR-280,w:24,h:280})});return s},
+  items(){const onPl=this.pl.some(px=>P.on&&Math.abs(P.x+11-px)<24&&P.y+P.h>=FLOOR-2),cx=(!this.j.f&&onPl)?P.x+11:this.j.x+11;const it=[{x:cx,y:FLOOR-110,act:()=>{this.j.f=!this.j.f;think(this.j.f?jname()+': "Coming."':jname()+': "I\'ll wait here."',2500)}}];
+    if(!this.alone)it.push({x:300,y:FLOOR-110,act:()=>{this.alone=1;think("Safe in here. Nobody can hurt me. Nobody can reach me, either. That's isolation, the other side of Erikson's sixth stage.",7500)}});return it},
+  update(){const j=this.j;if(j.f){const tx=P.x-40*P.face;let nx=j.x+Math.sign(tx-j.x)*Math.min(3.2,Math.abs(tx-j.x));
+      this.dx.forEach((x,d)=>{if(!this.dopen(d)){if(j.x+22<=x-12&&nx+22>x-12)nx=x-12-22;if(j.x>=x+12&&nx<x+12)nx=x+12}});if(Math.abs(nx-j.x)>.5)j.face=Math.sign(nx-j.x);j.mv=Math.abs(nx-j.x)>.5;j.x=nx}else j.mv=false;
+    if(!this.done&&P.x>1200&&j.x>1170){this.done=true;save.run.erik6=1;persist();think("We made it, and only because we each trusted the other to hold the door. Erikson's sixth stage: intimacy vs isolation. Real closeness means risking depending on someone. Virtue: love.",9500);unlock('erik6')}},
+  far(t){for(let i=0;i<9;i++){ctx.fillStyle='rgba(255,255,255,.35)';ctx.beginPath();ctx.arc(i*170+60,120,20,0,7);ctx.fill();ctx.beginPath();ctx.arc(i*170+80,120,20,0,7);ctx.fill();ctx.beginPath();ctx.moveTo(i*170+42,128);ctx.lineTo(i*170+70,158);ctx.lineTo(i*170+98,128);ctx.fill()}},
+  mid(t){
+    wallp(0,1400,0,'#ffede8','#ffdcd3','dots');skywin(80,70,120,90,t);
+    rr(240,FLOOR-200,120,200,8,'#f3d0c6');rr(250,FLOOR-190,100,190,6,'#e9b9ad');rr(285,FLOOR-50,30,50,4,'#c98b7a');tp(300,FLOOR-215,'ALONE',9,'#c98b7a');
+    this.dx.forEach((x,d)=>{const o=this.dopen(d);rr(x-40,FLOOR-300,80,300,10,'#ff9f8a');rr(x-30,FLOOR-290,60,290,8,'#ffe9e3');if(!o)rr(x-12,FLOOR-280,24,280,6,'#ff7f6a');tp(x,FLOOR-316,o?'OPEN':'TWO TO OPEN',9,o?'#5aa97f':'#ff7f6a')});
+    this.pl.forEach(px=>{const p=this.pressed(px);rr(px-24,FLOOR-(p?3:8),48,p?3:8,3,p?'#5aa97f':'#ffb36b')});
+    tb(840,120,380,'INTIMACY vs ISOLATION (YOUNG ADULTHOOD): CLOSE, COMMITTED RELATIONSHIPS. VIRTUE: LOVE.',10,'#ff8fab');
+    const j=this.j;HAIR=save.jName?'#d9dde8':null;drawJune(j.x,FLOOR-58,j.face||1,T,j.mv,false);HAIR=null;sign(j.x+11,FLOOR-66,jname()+(j.f?'':' · WAITING'),9,'rgba(200,90,120,.9)');
+    planks([[0,1400]],'#f2b8a8','rgba(190,110,90,.3)');
+  },
+  exitOpen(){return this.done} },
+
+/* ---------- 2 the greenhouse: generativity ---------- */
+{ name:'garden',toy:1,w:1350,c0:'#e8ffe0',c1:'#bfe8a8',spawn:60,
+  hints:["Carry seedlings to the pots. Each one you plant grows into a vine you can climb.","Plant all three, then climb the vines over the wall.","Pots are at the right. Any seedling works in any pot."],
+  init(){this.th=trig([[60,"A greenhouse. Every seed planted up here drops a vine down to the nursery, for the little ones."],[420,"A woman at a mirror. She hasn't looked away in years."]]);this.sd=[150,210,270].map((x,i)=>({x,fy:FLOOR,label:'SEEDLING',i}));this.pots=[700,820,940];this.g=save.run.erik7?[1,1,1]:[0,0,0];if(save.run.erik7)this.sd.forEach(s=>s.placed=true)},
+  hgt:[75,150,225],
+  solids(){const s=solidsOf([[0,1350]]);this.pots.forEach((x,i)=>{if(this.g[i]>=1)s.push({x:x-35,y:FLOOR-this.hgt[i],w:70,h:12})});s.push({x:1020,y:FLOOR-260,w:30,h:260});return s},
+  items(){if(P.carry){let b=null,bd=1e9;this.pots.forEach((x,i)=>{if(!this.g[i]){const d=Math.abs(P.x+11-x);if(d<bd){bd=d;b=i}}});return b==null?[]:[{x:this.pots[b],y:FLOOR-110,act:()=>{const c=P.carry;P.carry=null;c.held=false;c.placed=true;this.g[b]=.01;think(this.g.filter(v=>v).length<3?'It sprouts, and grows, and keeps growing.':'Three vines, climbing toward the ceiling. And three more reaching down to the nursery.',4000)}}]}
+    const it=pickables(this.sd,c=>holdItem(c));if(!this.mir)it.push({x:470,y:FLOOR-120,act:()=>{this.mir=1;think("She only talks about herself. Her looks, her plans, her. Erikson called that stagnation: self-absorption instead of caring for the next generation.",7500)}});return it},
+  drop(){dropHere()},
+  update(){this.g=this.g.map(v=>v>0&&v<1?Math.min(1,v+.012):v);if(P.x>1060&&!save.run.erik7){save.run.erik7=1;persist();think("Giving to the next generation lifted me up here. Erikson's seventh stage: generativity vs stagnation (middle adulthood). Raising kids, mentoring, creating things that outlast you. Virtue: care.",9500);unlock('erik7')}},
+  far(t){for(let i=0;i<10;i++){ctx.strokeStyle='rgba(255,255,255,.5)';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(i*160,0);ctx.lineTo(i*160+80,120);ctx.lineTo(i*160+160,0);ctx.stroke()}},
+  mid(t){
+    wallp(0,1350,0,'#ecffe6','#d6f5c9','leaves');sunbeam(600,90,t);sunbeam(900,60,t);
+    rr(430,FLOOR-170,80,120,30,'#fffaf2');ctx.fillStyle='#d6f0ff';ctx.beginPath();ctx.ellipse(470,FLOOR-110,30,45,0,0,7);ctx.fill();doll(420,FLOOR,{s:1,dress:'#c9a0e0',hair:'#6b3d2a',f:1});tp(470,FLOOR-190,'MIRROR',9,'#b28bff');
+    tb(300,140,320,'GENERATIVITY vs STAGNATION (MIDDLE ADULTHOOD): CARING FOR THE NEXT GENERATION. VIRTUE: CARE.',10,'#7fcfa0');
+    tb(1180,140,300,'LEVINSON: THE MIDLIFE TRANSITION (ABOUT 40–45) IS A TIME TO REASSESS YOUR LIFE STRUCTURE',9,'#ffb36b');
+    this.pots.forEach((x,i)=>{const g=this.g[i];if(g>0){const top=FLOOR-this.hgt[i]*g;ctx.strokeStyle='#5aa97f';ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(x,FLOOR-30);ctx.quadraticCurveTo(x+20*Math.sin(t*.03+i),(FLOOR-30+top)/2,x,top);ctx.stroke();for(let k=1;k<5;k++){const y=FLOOR-30-(FLOOR-30-top)*k/5;ctx.fillStyle='#7fcfa0';ctx.beginPath();ctx.ellipse(x+(k%2?10:-10),y,10,5,k%2?.5:-.5,0,7);ctx.fill()}if(g>=1)rr(x-35,top,70,12,6,'#9be7b0')}
+      rr(x-25,FLOOR-34,50,34,6,'#e86a8e');rect(x-28,FLOOR-36,56,6,'#ff8fab')});
+    const near=nearTag(this.sd,c=>!c.held&&!c.placed);this.sd.forEach(c=>{if(c.held||c.placed)return;rr(c.x-8,FLOOR-14,16,14,3,'#c98b5a');ctx.fillStyle='#7fcfa0';ctx.beginPath();ctx.ellipse(c.x-5,FLOOR-20,6,3,.5,0,7);ctx.ellipse(c.x+5,FLOOR-20,6,3,-.5,0,7);ctx.fill();if(c===near&&!P.carry)drawTag(c.x,FLOOR-28,c.label)});
+    rect(1020,FLOOR-260,30,260,'#a8d898');rect(1020,FLOOR-260,30,6,'#fff');
+    planks([[0,1350]],'#b5dc9e','rgba(70,140,60,.3)');
+  },
+  exitOpen:()=>!!save.run.erik7 },
+
+/* ---------- 3 the library: fluid and crystallized intelligence ---------- */
+{ name:'library',toy:1,w:1400,c0:'#f5ead6',c1:'#e2c99e',spawn:60,
+  hints:["Ask the Keeper (tap her). She knows exactly which book hides the key, but she's too slow for the lifts.","Ride the fast lifts up to the shelves and tap the right book.","Green almanac, top shelf. Ride the first lift to the low shelf, then the second lift to the top."],
+  init(){this.th=trig([[60,"A library. An old doll in a cardigan sits by the lifts. She looks a little like me."]]);this.told=!!save.run.aging;this.key=!!save.run.aging;this.tt=0},
+  movers(){return[{id:0,x:480,y:FLOOR-75+65*Math.sin(this.tt*.035),w:70,h:10},{id:1,x:760,y:FLOOR-195+65*Math.sin(this.tt*.035+2),w:70,h:10}]},
+  solids(){const s=[...solidsOf([[0,1400]]),{x:560,y:FLOOR-130,w:180,h:12},{x:840,y:FLOOR-250,w:240,h:12},...this.movers()];if(!this.key)s.push({x:1290,y:FLOOR-240,w:26,h:240});return s},
+  items(){const it=[{x:270,y:FLOOR-110,act:()=>{if(!this.told){this.told=true;think("The Keeper: \"My legs are slow now, dear. Those lifts are too quick for me. But I remember every book in this house. The key is in the GREEN ALMANAC, top shelf.\"",9000)}else think("The Keeper: \"Green almanac. Top shelf. Mind the lifts.\"",4000)}}];
+    if(!this.key)[[600,FLOOR-130,'RED ATLAS'],[690,FLOOR-130,'BLUE DICTIONARY'],[900,FLOOR-250,'GREEN ALMANAC'],[1010,FLOOR-250,'YELLOW POEMS']].forEach(([x,fy,n])=>it.push({x,y:fy-40,fy,act:()=>{if(!this.told){think('Which one? The Keeper would know.',3500);return}if(n==='GREEN ALMANAC'){this.key=true;save.run.aging=1;persist();think("The key! She knew where it was (crystallized intelligence, which holds up or grows with age). I got there fast (fluid intelligence, which peaks young and slowly declines). We needed both.",9500);unlock('aging')}else{missed();think('Not this one. The Keeper said the green almanac, top shelf.',4000)}}}));return it},
+  update(){this.tt++},
+  far(t){for(let i=0;i<10;i++)rr(i*160+20,80,120,260,6,'rgba(170,120,70,.18)')},
+  mid(t){
+    wallp(0,1400,0,'#f7eedd','#efe0c4','stripes');sunbeam(300,70,t);
+    [[560,FLOOR-130,180],[840,FLOOR-250,240]].forEach(([x,y,w])=>{rr(x,y,w,12,3,'#a8743f');for(let k=0;k<w/18;k++){const c=['#e86a8e','#6cc3ff','#ffd166','#7fcfa0','#b28bff'][k%5];rr(x+4+k*18,y-34+(k%3)*4,14,34-(k%3)*4,2,c)}});
+    [[600,FLOOR-130,'#e63946'],[690,FLOOR-130,'#3a7fd5'],[900,FLOOR-250,'#2e9e5b'],[1010,FLOOR-250,'#f2c230']].forEach(([x,y,c])=>{if(!this.key||c!=='#2e9e5b'){rr(x-10,y-46,20,46,3,c);rect(x-10,y-40,20,3,'#fff')}});
+    this.movers().forEach(m=>{rect(m.x+33,0,4,m.y,'rgba(120,80,40,.5)');rr(m.x,m.y,70,10,3,'#c98b5a')});
+    doll(270,FLOOR,{s:1,dress:'#9b8ec4',hair:'#e8e8ef',skin:'#f6dcc8'});rr(240,FLOOR-30,60,30,6,'#c98b5a');tp(270,FLOOR-80,'THE KEEPER',9,'#9b8ec4');
+    tb(250,150,320,'CRYSTALLIZED INTELLIGENCE (KNOWLEDGE, VOCABULARY) HOLDS STEADY OR GROWS WITH AGE',10,'#b28bff');
+    tb(1180,150,320,'FLUID INTELLIGENCE (SPEED, NEW PROBLEMS) PEAKS IN EARLY ADULTHOOD, THEN SLOWLY DECLINES',10,'#6cc3ff');
+    if(!this.key){rect(1290,FLOOR-240,26,240,'#c9a070');ctx.fillStyle='#ffd166';ctx.beginPath();ctx.arc(1303,FLOOR-120,6,0,7);ctx.fill()}
+    planks([[0,1400]],'#d9b583','rgba(140,90,40,.3)');
+  },
+  exitOpen(){return this.key} },
+
+/* ---------- 4 the tide room: grief ---------- */
+{ name:'tide',toy:1,w:1500,c0:'#dfe9ff',c1:'#b9c9f0',spawn:60,
+  hints:["Grief has two sides here: LOSS (left) and RESTORATION (right). Touch a memory, then something new, back and forth.","Staying on one side too long doesn't count. Go back and forth between them.","Alternate: loss, restoration, loss, restoration, loss, restoration."],
+  init(){this.th=trig([[60,"The Keeper's room. She lost a lot of people in this house. Half the room is memories, the other half is a new life."],[700,"KÜBLER-ROSS: DENIAL · ANGER · BARGAINING · DEPRESSION · ACCEPTANCE"]]);this.last=null;this.got=save.run.grief?6:0;this.used={};},
+  solids(){return solidsOf([[0,1500]])},
+  items(){if(this.got>=6)return[];return[...LOSS.map((o,i)=>({o,s:'L',i})),...REST.map((o,i)=>({o,s:'R',i}))].filter(q=>!this.used[q.s+q.i]).map(q=>({x:q.o.x,y:FLOOR-110,act:()=>{
+    if(this.last===q.s){missed(.5);think(q.s==='L'?"I keep sinking into the memories. Grieving well means stepping out sometimes, too.":"Staying busy with the new life and never looking back isn't healing either. Go back to her for a bit.",7000);return}
+    this.last=q.s;this.used[q.s+q.i]=1;this.got++;think(q.o.t,4000);
+    if(this.got>=6){save.run.grief=1;persist();setTimeout(()=>think("Back and forth: loss, then restoration, then loss again. That's the dual process model (Stroebe and Schut). Healthy grief oscillates. It doesn't march in a straight line.",9500),4200);unlock('grief')}}}))},
+  far(t){ctx.fillStyle='rgba(255,255,255,.3)';for(let i=0;i<12;i++){ctx.beginPath();ctx.arc(i*140+40,330+Math.sin(t*.02+i)*8,40,Math.PI,0);ctx.fill()}},
+  mid(t){
+    rect(0,0,750,FLOOR,'#c9d6f5');rect(750,0,750,FLOOR,'#ffe8c9');wallp(0,750,0,'#ccd8f7','#bccbf0','dots');wallp(750,1500,0,'#ffeacc','#ffdcb0','leaves');
+    tp(300,110,'LOSS',12,'#6c86c9');tp(1200,110,'RESTORATION',12,'#e8a04a');
+    LOSS.forEach((o,i)=>{const u=this.used['L'+i];rr(o.x-24,FLOOR-70,48,70,8,u?'#9fb2e0':'#7b93d0');glowDot(o.x,FLOOR-40,u?12:24,'rgba(140,170,255,.4)')});
+    REST.forEach((o,i)=>{const u=this.used['R'+i];rr(o.x-24,FLOOR-70,48,70,8,u?'#ffd9a8':'#ffb36b');glowDot(o.x,FLOOR-40,u?12:24,'rgba(255,200,120,.4)')});
+    const sw=Math.sin(t*.02)*6;ctx.strokeStyle='#fff';ctx.lineWidth=4;line(600,FLOOR-140+sw,900,FLOOR-140-sw);
+    tb(750,220,360,'DUAL PROCESS MODEL: GRIEVING PEOPLE MOVE BACK AND FORTH BETWEEN FACING THE LOSS AND REBUILDING LIFE',10,'#9b8ec4');
+    tb(750,320,360,'KÜBLER-ROSS\'S FIVE STAGES ARE NOT A STRICT ORDER. WORDEN: GRIEF HAS TASKS, NOT STAGES.',9,'#9b8ec4');
+    for(let i=0;i<6;i++)lamp(690+i*24,FLOOR-30,this.got>i);
+    planks([[0,750]],'#a9bbe6','rgba(70,90,160,.3)');planks([[750,1500]],'#f0c48e','rgba(170,110,60,.3)');
+  },
+  exitOpen(){return this.got>=6} },
+
+/* ---------- 5 the attic: integrity vs despair ---------- */
+{ name:'attic',toy:1,w:1300,c0:'#efe3ff',c1:'#cdb6ef',spawn:60,
+  hints:["The Keeper wants to look back at her life. Hang her photos on the line in order, from her earliest years to now.","The line goes left (birth) to right (now). One photo per stage of life.","Order: nightlight, shoes, tea party, gold star, wigs, holding hands, planting, this chair."],
+  init(){this.th=trig([[60,"The attic. A skylight, a rocking chair, and the Keeper. Up close, her name tag says J-01."],[420,"J-01: \"I was the first. Every one of you was made from me. Help me look back?\""]]);
+    const xs=[140,200,260,320,380,440,500,560],ord=shuffle([0,1,2,3,4,5,6,7]);this.ph=ord.map((k,i)=>({k,x:xs[i],fy:FLOOR,label:PHOTOS[k]}));this.n=save.run.erik8?8:0;if(this.n>=8)this.ph.forEach(p=>p.placed=true)},
+  pegs:i=>650+i*52,
+  solids(){return solidsOf([[0,1300]])},
+  items(){if(this.n>=8)return[];if(P.carry)return[{x:this.pegs(this.n),y:FLOOR-120,act:()=>{const c=P.carry;P.carry=null;c.held=false;
+      if(c.k===this.n){c.placed=true;this.n++;think('J-01: "'+['I was afraid of the dark. Someone always came.','I wanted to do everything myself. Shoes, buttons, all of it.','I made up games and bossed everyone around.','I worked so hard for those stars.','Who was I? I tried on so many versions.','I let someone in. It was terrifying.','I spent years planting for children who weren\'t mine.','And now I get to look back at all of it.'][c.k]+'"',6000);
+        if(this.n>=8){save.run.erik8=1;persist();setTimeout(()=>{think("J-01: \"It was mine. All of it. Even the bad parts.\" Erikson's last stage: integrity vs despair. Looking back and accepting your life brings wisdom. Regret brings despair.",9000);unlock('erik8');setTimeout(()=>startEnd(),9500)},6200)}}
+      else{c.x=this.pegs(this.n)-60;c.fy=FLOOR;missed(.6);think(`That's from her ${PSTAGE[c.k].toLowerCase()} years. Next on the line is ${PSTAGE[this.n].toLowerCase()}.`,6000)}}}];
+    return pickables(this.ph,c=>holdItem(c))},
+  drop(){dropHere()},
+  far(t){for(let i=0;i<8;i++){ctx.fillStyle='rgba(255,255,255,.25)';ctx.beginPath();ctx.moveTo(i*200,FLOOR);ctx.lineTo(i*200+100,60);ctx.lineTo(i*200+200,FLOOR);ctx.fill()}},
+  mid(t){
+    wallp(0,1300,0,'#f1e7ff','#e4d4fb','stars');skywin(700,40,260,60,t);sunbeam(700,260,t);
+    ctx.strokeStyle='#9b8ec4';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(620,FLOOR-170);ctx.quadraticCurveTo(840,FLOOR-140,1060,FLOOR-170);ctx.stroke();
+    for(let i=0;i<8;i++){const x=this.pegs(i),y=FLOOR-162+Math.sin((i/7)*Math.PI)*16;rect(x-2,y-6,4,10,'#c98b5a');const p=this.ph.find(p=>p.placed&&p.k===i);if(p){rr(x-20,y+4,40,46,3,'#fffaf2');ctx.fillStyle=['#ffd166','#8fd3ff','#ff8fab','#ffb36b','#b28bff','#ff7f6a','#7fcfa0','#c9b8f0'][i];ctx.fillRect(x-16,y+8,32,30);sign(x,y+47,PSTAGE[i].slice(0,5),7,'#6b4f8a')}else if(i===this.n)tp(x,y+30,'?',10,'#b28bff')}
+    rr(1110,FLOOR-80,90,14,6,'#a8743f');rect(1120,FLOOR-66,8,66,'#a8743f');rect(1182,FLOOR-66,8,66,'#a8743f');ctx.strokeStyle='#a8743f';ctx.lineWidth=5;ctx.beginPath();ctx.arc(1155,FLOOR-2,48,Math.PI*1.1,Math.PI*1.9);ctx.stroke();
+    doll(1155,FLOOR-66+Math.sin(t*.04)*3,{s:.95,dress:'#9b8ec4',hair:'#e8e8ef',skin:'#f6dcc8',up:this.n>=8});tp(1155,FLOOR-150,'J-01',9,'#9b8ec4');
+    tb(300,140,360,'INTEGRITY vs DESPAIR (LATE ADULTHOOD): LOOKING BACK WITH ACCEPTANCE. VIRTUE: WISDOM.',10,'#b28bff');
+    tb(1100,300,240,'LIFE REVIEW (BUTLER): OLDER ADULTS LOOK BACK TO MAKE SENSE OF THEIR LIVES',9,'#ff8fab');
+    const near=nearTag(this.ph,c=>!c.held&&!c.placed);this.ph.forEach(c=>{if(c.held||c.placed)return;rr(c.x-14,FLOOR-18,28,18,2,'#fffaf2');rect(c.x-11,FLOOR-15,22,10,'#d9c9f5');if(c===near&&!P.carry)drawTag(c.x,FLOOR-24,c.label)});
+    planks([[0,1300]],'#c9b8f0','rgba(110,80,170,.3)');
+  },
+  exitOpen:()=>false }
+];
+
+/* ---------- dollhouse endings ---------- */
+function drawCribEnd(t){
+  ctx.fillStyle=grad(0,H,'#ffe4ee','#f6c6d6');ctx.fillRect(0,0,W,H);ctx.fillStyle='#ffd1e1';for(let y=30,r=0;y<FLOOR;y+=60,r++)for(let x=(r%2)*35;x<W;x+=70)star(x,y,7);
+  rect(0,FLOOR,W,H-FLOOR,'#f2b8cc');
+  const k=Math.min(1,endT/260),off=-k*900;
+  for(let i=0;i<14;i++){const x=120+i*150+off,lab=i===8?'7-41':'J-'+String(i*3+2).padStart(2,'0');rr(x-55,FLOOR-110,110,80,8,'#fff');for(let s=0;s<6;s++)rect(x-50+s*20,FLOOR-110,5,80,'#ffe0ea');rect(x-55,FLOOR-30,6,30,'#fff');rect(x+49,FLOOR-30,6,30,'#fff');tp(x,FLOOR-126,lab,10,i===8?'#e86a8e':'#f39abb');if(i===8)doll(x,FLOOR-40,{s:.5,dress:'#1d1418',hair:'#d6336c'})}
+  drawJune(W/2-60,FLOOR-58,1,0,false,false);
+  vignette(.35);
+  if(endT>190){ctx.globalAlpha=Math.min(1,(endT-190)/80);tb(W/2,140,520,'Every crib has a name. One of them is mine.',17,'#ff8fab');ctx.globalAlpha=1}
+  if(endT>300){ctx.globalAlpha=Math.min(1,(endT-300)/60);sign(W/2,215,'SUBJECT 7-41 · AGE 0 · RAISED BY: THE DOLLHOUSE',12,'#9a4a6a');ctx.globalAlpha=1}
+}
+function drawWrenEnd(t){
+  ctx.fillStyle=grad(0,H,'#fdeaff','#e9c6f5');ctx.fillRect(0,0,W,H);rect(0,FLOOR,W,H-FLOOR,'#e0b8f0');
+  rr(W/2-150,90,300,FLOOR-90,40,'#fffaf2');ctx.fillStyle='#e6f2ff';ctx.beginPath();ctx.ellipse(W/2,FLOOR-180,120,170,0,0,7);ctx.fill();
+  for(let k=0;k<9;k++){ctx.fillStyle='#ffd166';ctx.beginPath();ctx.arc(W/2-120+k*30,96,6,0,7);ctx.fill()}
+  const s=Math.min(1,endT/200);HAIR=endT>120?'#d9dde8':null;drawJune(W/2-40,FLOOR-58,1,0,false,false);ctx.save();ctx.globalAlpha=.55;drawJune(W/2+18,FLOOR-180,-1,0,false,false);ctx.restore();HAIR=null;
+  drawJune(W/2-130,FLOOR-58,1,0,false,false);
+  vignette(.3);
+  if(endT>150){ctx.globalAlpha=Math.min(1,(endT-150)/80);tb(W/2,60,560,'"I tried on every name they gave me. This one I picked myself."',14,'#b17fd6');ctx.globalAlpha=1}
+  if(endT>270){ctx.globalAlpha=Math.min(1,(endT-270)/60);tb(W/2,480,300,'"Call me Wren."',18,'#9aa3b5');ctx.globalAlpha=1}
+}
+function drawRoofEnd(t){
+  const k=Math.min(1,endT/280);ctx.fillStyle=grad(0,H,'#f1e7ff','#cdb6ef');ctx.fillRect(0,0,W,H);
+  ctx.fillStyle=grad(0,200,'#ffcf8a','#ffe9c7');ctx.fillRect(0,0,W,200*k);
+  ctx.fillStyle='#b9a0dc';ctx.save();ctx.translate(W/2,40-k*160);ctx.rotate(-k*.25);ctx.beginPath();ctx.moveTo(-500,40);ctx.lineTo(0,-120);ctx.lineTo(500,40);ctx.fill();ctx.restore();
+  if(k>.6){const a=(k-.6)/.4;ctx.globalAlpha=a;[[W/2-130,90],[W/2+130,90]].forEach(([x,y])=>{ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(x,y,80,40,0,0,7);ctx.fill();ctx.fillStyle='#5a4a8a';ctx.beginPath();ctx.arc(x+Math.sin(t*.02)*14,y,26,0,7);ctx.fill();ctx.fillStyle='#1d1418';ctx.beginPath();ctx.arc(x+Math.sin(t*.02)*14,y,12,0,7);ctx.fill()});ctx.globalAlpha=1}
+  rect(0,FLOOR,W,H-FLOOR,'#c9b8f0');
+  doll(W/2+120,FLOOR,{s:.95,dress:'#9b8ec4',hair:'#e8e8ef',skin:'#f6dcc8',up:true});drawJune(W/2-60,FLOOR-58,1,0,false,false);HAIR=save.jName?'#d9dde8':null;drawJune(W/2-20,FLOOR-58,1,0,false,false);HAIR=null;
+  vignette(.3);
+  if(endT>200){ctx.globalAlpha=Math.min(1,(endT-200)/80);tb(W/2,250,520,'The roof lifts. Someone is still playing with the house.',15,'#b28bff');ctx.globalAlpha=1}
+  if(endT>320){ctx.globalAlpha=Math.min(1,(endT-320)/60);sign(W/2,320,'NEXT WING: ETHICS · THE HEARING',13,'#6b4f8a');ctx.globalAlpha=1}
+}
+const RECALL7=[
+ {q:"Knowing a toy still exists under a blanket is ___.",o:['object permanence','conservation','egocentrism'],a:0,w:"Object permanence develops in the sensorimotor stage, starting around 8 months."},
+ {q:"Erikson's first stage is ___.",o:['trust vs mistrust','autonomy vs shame and doubt','initiative vs guilt'],a:0,w:"Trust (birth–1, hope) → autonomy (1–3, will) → initiative (3–6, purpose)."},
+ {q:"Freud's stage for ages 1–3 is the ___ stage.",o:['anal','oral','phallic'],a:0,w:"Oral (0–1), anal (1–3), phallic (3–6), latency, genital."},
+ {q:"In the Strange Situation, the most telling moment is the ___.",o:['reunion','separation','stranger\'s entry'],a:0,w:"How the baby responds when the caregiver returns classifies the attachment."},
+ {q:"A baby who ignores mom when she leaves and when she returns is ___.",o:['avoidant','resistant','secure'],a:0,w:"Avoidant ignores; resistant clings but is angry; secure is comforted and returns to play."},
+ {q:"A preschooler picks her own view in the three mountains task. That's ___.",o:['egocentrism','animism','centration'],a:0,w:"Egocentrism = not understanding that others see things differently."},
+ {q:"Thinking the tall glass has more water shows ___.",o:['centration','reversibility','object permanence'],a:0,w:"Centration = focusing on one dimension (height). Conservation needs decentration and reversibility."},
+ {q:"What a child can do with help but not alone is her ___.",o:['zone of proximal development','scaffold','schema'],a:0,w:"Vygotsky's ZPD. Scaffolding is the help, removed as she learns."}
+];
+const RECALL8=[
+ {q:"Kids imitating an adult who hit a Bobo doll shows ___ learning.",o:['observational','classical','operant'],a:0,w:"Bandura: attention → retention → reproduction → motivation."},
+ {q:"Seeing someone else rewarded makes you more likely to copy them: ___.",o:['vicarious reinforcement','negative reinforcement','extinction'],a:0,w:"Vicarious = experienced through watching someone else."},
+ {q:"Arranging sticks from shortest to longest is ___.",o:['seriation','classification','conservation'],a:0,w:"Seriation is a concrete operational skill (about 7–11)."},
+ {q:"High warmth and high control is the ___ style.",o:['authoritative','authoritarian','permissive'],a:0,w:"Authoritative = rules with reasons and warmth. Authoritarian = control without warmth."},
+ {q:"\"He shouldn't steal, or he'll go to jail\" is Kohlberg stage ___.",o:['1','4','5'],a:0,w:"Stage 1: punishment and obedience (preconventional)."},
+ {q:"Testing one variable at a time shows ___ operations.",o:['formal','concrete','preoperational'],a:0,w:"Formal operations: hypothetical-deductive reasoning, like Piaget's pendulum problem."},
+ {q:"\"It won't happen to me\" is the ___.",o:['personal fable','imaginary audience','identity diffusion'],a:0,w:"Personal fable = feeling unique and invincible. Imaginary audience = feeling watched."},
+ {q:"Committed to a parent's plan without exploring is identity ___.",o:['foreclosure','moratorium','achievement'],a:0,w:"Foreclosure: committed, not explored. Moratorium: exploring, not committed."}
+];
+const RECALL9=[
+ {q:"A parent's job, which the child never sees but which affects her, is in the ___.",o:['exosystem','mesosystem','microsystem'],a:0,w:"Exo = a setting she's not in. Meso = two of her own settings interacting."},
+ {q:"Erikson's young adulthood crisis is ___.",o:['intimacy vs isolation','identity vs role confusion','generativity vs stagnation'],a:0,w:"Identity (teens) → intimacy (young adults) → generativity (middle) → integrity (late)."},
+ {q:"Mentoring the next generation reflects ___.",o:['generativity','integrity','industry'],a:0,w:"Generativity vs stagnation, middle adulthood. Virtue: care."},
+ {q:"Knowledge and vocabulary that hold up with age are ___ intelligence.",o:['crystallized','fluid','emotional'],a:0,w:"Crystallized holds or grows; fluid (speed, new problems) slowly declines."},
+ {q:"Gradual, mutual withdrawal from social roles in old age is ___ theory.",o:['disengagement','activity','continuity'],a:0,w:"Activity theory says the opposite: staying active brings satisfaction."},
+ {q:"Moving back and forth between loss and rebuilding is the ___ model.",o:['dual process','Kübler-Ross','Worden'],a:0,w:"Stroebe and Schut's dual process model. Worden describes tasks; Kübler-Ross, stages."},
+ {q:"Grief that isn't openly recognized, like for an ex-partner, is ___.",o:['disenfranchised','anticipatory','complicated'],a:0,w:"Disenfranchised grief lacks social acknowledgment."},
+ {q:"Erikson's last stage ends in either integrity or ___.",o:['despair','stagnation','isolation'],a:0,w:"Integrity vs despair. Virtue: wisdom."}
+];
 /* ================= chapters & state ================= */
 const CHAPTERS=[
  {id:'ch1',n:1,t:'Intake',s:'Scales, norms, mean and skew, standard scores, SEM',rooms:ROOMS1,recall:RECALL1,end:'fall',next:'Chapter 2, The Calibration Floor, is next.'},
@@ -1977,7 +2775,10 @@ const CHAPTERS=[
  {id:'ch3',n:3,t:'The Specimen Archive',s:'The instruments, intake, the MSE, DSM-5-TR, risk',rooms:ROOMS3,recall:RECALL3,end:'helmet',next:'Chapter 4, The Trial Floors, is next.'},
  {id:'ch4',n:4,t:'The Trial Floors',s:'Hypotheses, sampling, designs, threats to validity',rooms:ROOMS4,recall:RECALL4,end:'lift',next:'Chapter 5, The Mean Engine, is next.'},
  {id:'ch5',n:5,t:'The Mean Engine',s:'Statistics, Type I and II errors, power, choosing the right test',rooms:ROOMS5,recall:RECALL5,end:'engine',next:'Chapter 6, The Tail, is next.'},
- {id:'ch6',n:6,t:'The Tail',s:'Qualitative research, mixed methods, evaluation, research ethics',rooms:ROOMS6,recall:RECALL6,end:'tail',next:'That\'s the end of Outlier, the Assessment and Research wing. More wings are coming.'}
+ {id:'ch6',n:6,t:'The Tail',s:'Qualitative research, mixed methods, evaluation, research ethics',rooms:ROOMS6,recall:RECALL6,end:'tail',next:'That\'s the end of Outlier. The Development wing, The Dollhouse, is open on the map.'},
+ {id:'d1',wing:1,n:1,t:'The Nursery',s:'Piaget (sensorimotor to conservation), Erikson 1–3, Freud, attachment, Vygotsky',rooms:ROOMS7,recall:RECALL7,end:'crib',test:true,next:'The Schoolhouse is next.'},
+ {id:'d2',wing:1,n:2,t:'The Schoolhouse',s:'Bandura, concrete and formal operations, Baumrind, Kohlberg and Gilligan, Elkind, Marcia',rooms:ROOMS8,recall:RECALL8,end:'wren',test:true,next:'The Upper Floors are next.'},
+ {id:'d3',wing:1,n:3,t:'The Upper Floors',s:'Bronfenbrenner, Erikson 6–8, aging and intelligence, grief',rooms:ROOMS9,recall:RECALL9,end:'roof',test:true,next:'That\'s the end of the Dollhouse. The Ethics wing is next.'}
 ];
 if(save.active===undefined){save.active=save.room>0&&!save.done.ch1;save.ch=0}
 let chI=save.ch||0,ROOMS=CHAPTERS[chI].rooms||ROOMS1;
@@ -1990,7 +2791,7 @@ function respawn(x){P.x=x;P.y=FLOOR-58;P.vx=P.vy=0;if(P.carry){P.carry.held=fals
 function caught(){if(mode!=='play')return;mode='caught';caughtT=55}
 const overlap=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
 function missed(w){room.misses=(room.misses||0)+(w||1);if(room.misses>=5){room.misses=0;hint(true)}}
-const SKIPFILES={intake:['z'],sorting:['noir'],normline:['norm'],balance:['center'],bell:['curve'],error:['sem'],relbay:['relTypes'],length:['relFactors'],vault:['valTypes'],screen:['sensSpec'],items:['items'],fair:['bias'],archive:['intake'],helmet:['wechsler'],inkblot:['projective'],truefalse:['mmpi'],mindwin:['mse'],dsm:['dsm'],net:['risk'],recruit:['hyp'],sampling:['sampling'],wheel:['assign'],blind:['blind'],sabotage:['threatsInt'],watched:['threatsExt'],jfile:['designs'],sea:['descinf'],corr:['corr'],court:['pvals'],power:['power'],chooser:['tests'],core:['regress'],tail:['qual'],listen:['traditions'],bridge:['trust'],streams:['mixed'],kitchen:['progeval'],consent:['irb']};
+const SKIPFILES={intake:['z'],sorting:['noir'],normline:['norm'],balance:['center'],bell:['curve'],error:['sem'],relbay:['relTypes'],length:['relFactors'],vault:['valTypes'],screen:['sensSpec'],items:['items'],fair:['bias'],archive:['intake'],helmet:['wechsler'],inkblot:['projective'],truefalse:['mmpi'],mindwin:['mse'],dsm:['dsm'],net:['risk'],recruit:['hyp'],sampling:['sampling'],wheel:['assign'],blind:['blind'],sabotage:['threatsInt'],watched:['threatsExt'],jfile:['designs'],sea:['descinf'],corr:['corr'],court:['pvals'],power:['power'],chooser:['tests'],core:['regress'],tail:['qual'],listen:['traditions'],bridge:['trust'],streams:['mixed'],kitchen:['progeval'],consent:['irb'],nursery:['piagetSM','freud'],firstfloors:['erik1'],strange:['attach'],mountains:['preop'],pour:['conserve'],scaffold:['zpd'],bobo:['learning'],seriation:['concrete'],parenting:['baumrind'],moral:['kohlberg'],pendulum:['formal'],audience:['elkind'],wigs:['marcia'],nest:['bronf'],pairs:['erik6'],garden:['erik7'],library:['aging'],tide:['grief'],attic:['erik8']};
 function hint(auto){if(mode!=='play'&&mode!=='caught')return;const hs=room.hints||[];if(!hs.length)return;
   if(!auto&&(room.hintsSeen||0)>=hs.length){$('skip').hidden=false;paused=true;return}
   think(hs[Math.min(hintLvl,hs.length-1)],9000,true);if(!auto)room.hintsSeen=(room.hintsSeen||0)+1;if(!auto&&room.hintsSeen===1)toast('Hint 1 of '+hs.length+'. Still stuck after all of them? The bulb, or Settings, lets you skip the room.');hintLvl=Math.min(hintLvl+1,hs.length-1);$('bHint').classList.remove('pulse');
@@ -2032,19 +2833,19 @@ function updatePlay(){
 function drawRoom(t){
   ctx.fillStyle=grad(0,H,room.c0,room.c1);ctx.fillRect(0,0,W,H);
   ctx.save();ctx.translate(-cam*.35,0);room.far&&room.far(t);ctx.restore();
-  ctx.fillStyle='rgba(110,125,128,.12)';ctx.fillRect(0,0,W,H);
+  if(!room.toy){ctx.fillStyle='rgba(110,125,128,.12)';ctx.fillRect(0,0,W,H)}
   ctx.save();ctx.translate(-cam,0);room.mid&&room.mid(t);
   if(room.n&&room.n.on&&!(room.n.delay>0))drawOrderly(room.n,t);
   if(room.possess){drawJune(room.jx-11,FLOOR-58,1,0,false,false);drawHelmet(room.jx+1,FLOOR-62);drawSpec(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else drawJune(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on);
-  if(trail.length>10&&((chI===3&&save.run.jFree&&room.name!=='blind')||(chI===4&&!(room.name==='core'&&P.x>950))||(chI===5&&(save.jSaved||save.run.jFound)))){const q=trail[0];drawJ41(q.x-38*q.f,q.y,q.f,q.s,q.m,q.a,.7)}
+  if(trail.length>10&&((chI===3&&save.run.jFree&&room.name!=='blind')||(chI===4&&!(room.name==='core'&&P.x>950))||(chI===5&&(save.jSaved||save.run.jFound))||(chI>=6&&room.name!=='pairs'))){const q=trail[0];drawJ41(q.x-38*q.f,q.y,q.f,q.s,q.m,q.a,.7)}
   if(P.carry){if(P.carry.label)drawTag(P.x+11,P.y-12,P.carry.label,'rgba(255,232,180,.97)')}
   room.front&&room.front(t);
   if(hot&&mode==='play'){const y=(hot.y||FLOOR-120)-12+Math.sin(t*.12)*4;ctx.fillStyle='rgba(255,240,245,.92)';ctx.beginPath();ctx.moveTo(hot.x,y-8);ctx.lineTo(hot.x+7,y);ctx.lineTo(hot.x,y+8);ctx.lineTo(hot.x-7,y);ctx.fill()}
   ctx.restore();
-  fog(.2);
+  if(!room.toy)fog(.2);
   ctx.save();ctx.globalCompositeOperation='lighter';for(let i=0;i<34;i++){const x=((i*263.7-cam*.6+t*(.08+i%5*.03))%(W+40)+W+40)%(W+40)-20,y=((i*131.3+t*(.05+i%3*.02)+Math.sin(t*.01+i)*10)%(FLOOR-20)+FLOOR)%(FLOOR-20);ctx.fillStyle=`rgba(255,250,235,${.05+.06*Math.sin(t*.03+i)})`;ctx.fillRect(x,y,2,2)}ctx.restore();
   room.overlay&&room.overlay(t);
-  vignette();grain(.045);
+  if(room.toy){vignette(.26);grain(.012)}else{vignette();grain(.045)}
 }
 
 /* ---------- chapter endings ---------- */
@@ -2096,7 +2897,7 @@ function drawLiftEnd(t){
   if(endT>240){ctx.globalAlpha=Math.min(1,(endT-240)/80);sign(W/2,90,'"which one is the real June?"',18,'#ffb3cb');ctx.globalAlpha=1}
   if(endT>330){ctx.globalAlpha=Math.min(1,(endT-330)/60);sign(W/2,490,'NEXT STOP: THE MEAN ENGINE',13,'rgba(140,240,235,.85)');ctx.globalAlpha=1}
 }
-function drawEnd(t){(CHAPTERS[chI].end==='mirror'?drawMirror:CHAPTERS[chI].end==='helmet'?drawHelmetEnd:CHAPTERS[chI].end==='lift'?drawLiftEnd:CHAPTERS[chI].end==='engine'?drawEngineEnd:CHAPTERS[chI].end==='tail'?drawTailEnd:drawFall)(t);if(mode==='end'&&++endT===430)openNotebook()}
+function drawEnd(t){(CHAPTERS[chI].end==='mirror'?drawMirror:CHAPTERS[chI].end==='helmet'?drawHelmetEnd:CHAPTERS[chI].end==='lift'?drawLiftEnd:CHAPTERS[chI].end==='engine'?drawEngineEnd:CHAPTERS[chI].end==='tail'?drawTailEnd:CHAPTERS[chI].end==='crib'?drawCribEnd:CHAPTERS[chI].end==='wren'?drawWrenEnd:CHAPTERS[chI].end==='roof'?drawRoofEnd:drawFall)(t);if(mode==='end'&&++endT===430)openNotebook()}
 
 /* ---------- notebook recall ---------- */
 let rq=0,rscore=0,rorder=[];
@@ -2119,10 +2920,11 @@ function renderNB(){
 /* ---------- hub ---------- */
 function showHub(){
   mode='hub';paused=false;$('hub').hidden=false;$('hud').hidden=true;$('pad').hidden=true;$('thought').classList.remove('on');$('notebook').hidden=true;
-  $('chs').innerHTML=CHAPTERS.map((c,i)=>{const live=!!c.rooms,inProg=live&&save.active&&save.ch===i;
+  const WINGS=['Wing one: Assessment and Research · Outlier','Wing two: Development · The Dollhouse'];
+  $('wings').innerHTML=WINGS.map((wn,w)=>`<section class="wing"><h3>${wn}</h3><div class="chs">`+CHAPTERS.map((c,i)=>{if((c.wing||0)!==w)return'';const live=!!c.rooms,inProg=live&&save.active&&save.ch===i;
     const st=(!live?'Coming soon':inProg?'Continue':save.done[c.id]?`Done · memory ${save.best[c.id]||0}/${c.recall.length}`:'Play')+(live&&c.test?' · Test':'');
-    return`<button class="ch" ${live?'':'disabled'} data-i="${i}"><span class="n">${c.n}</span><span class="t"><b>${c.t}</b><span>${c.s}</span></span><span class="s">${st}</span></button>`}).join('');
-  $('chs').querySelectorAll('.ch:not(:disabled)').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,inProg=save.active&&save.ch===i;fadeTo(()=>startChapter(i,inProg?save.room:0,!inProg))});
+    return`<button class="ch" ${live?'':'disabled'} data-i="${i}"><span class="n">${c.n}</span><span class="t"><b>${c.t}</b><span>${c.s}</span></span><span class="s">${st}</span></button>`}).join('')+'</div></section>').join('');
+  $('wings').querySelectorAll('.ch:not(:disabled)').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,inProg=save.active&&save.ch===i;fadeTo(()=>startChapter(i,inProg?save.room:0,!inProg))});
 }
 function startChapter(c,roomI,freshRun){
   chI=c;ROOMS=CHAPTERS[c].rooms;
@@ -2131,6 +2933,7 @@ function startChapter(c,roomI,freshRun){
   loadRoom(roomI||0);mode='play';
 }
 $('bMap').onclick=()=>fadeTo(()=>showHub());
+$('hDev').onclick=()=>{const w=document.querySelectorAll('#wings .wing')[1];w&&w.scrollIntoView({behavior:'smooth'})};
 
 function frame(){
   T++;ctx.setTransform(R,0,0,R,0,0);
