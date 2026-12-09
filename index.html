@@ -46,7 +46,7 @@ h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;margin:0
 .ib.pulse{animation:pulse 1.3s ease-in-out infinite}
 .ib.once{animation:pulse 1.2s ease-in-out 3}
 @keyframes pulse{50%{box-shadow:0 0 0 8px rgba(214,51,108,.45);border-color:var(--rasp)}}
-#thought{position:absolute;left:50%;top:max(62px,14%);transform:translateX(-50%);width:min(80%,640px);text-align:center;font:italic 600 clamp(15px,calc(var(--u)*23px),23px)/1.3 'Cormorant Garamond',Georgia,serif;color:#f4efe6;text-shadow:0 1px 8px #000;background:rgba(8,8,10,.72);padding:6px 16px;border-radius:12px;opacity:0;transition:opacity .6s;pointer-events:none;z-index:4}
+#thought{position:absolute;left:max(10px,env(safe-area-inset-left));top:max(6px,env(safe-area-inset-top));width:min(calc(100% - 250px),660px);text-align:center;font:italic 600 clamp(15px,calc(var(--u)*22px),22px)/1.25 'Cormorant Garamond',Georgia,serif;color:#f4efe6;text-shadow:0 1px 8px #000;background:rgba(8,8,10,.72);padding:6px 16px;border-radius:12px;opacity:0;transition:opacity .6s;pointer-events:none;z-index:4}
 #thought.on{opacity:1}
 #skip{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(88%,520px);z-index:8;background:rgba(14,13,18,.96);border:1px solid rgba(214,51,108,.7);border-radius:14px;padding:14px 18px;text-align:center}#skip p{margin:0 0 10px}#skip .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 #thought.hint{font:600 clamp(13px,calc(var(--u)*17px),17px)/1.4 Karla,sans-serif;font-style:normal;background:rgba(14,13,18,.82);border:1px solid rgba(214,51,108,.6);border-radius:12px;padding:8px 14px;text-shadow:none}
@@ -158,7 +158,7 @@ details.say{margin-top:8px;border:1px dashed rgba(214,51,108,.6);border-radius:1
 </div>
 <div id="notebook" class="ov" hidden><div class="nb" id="nb"></div></div>
 <div id="settings" class="ov" hidden>
-  <div class="jtop"><h2>Settings</h2><button class="btn" id="sClose">Done</button></div>
+  <div class="jtop"><h2>Settings</h2><button class="btn" id="sSkip">Skip this room</button><button class="btn" id="sClose">Done</button></div>
   <div id="slist"></div>
 </div>
 <div id="rotate" class="ov" hidden>
@@ -194,7 +194,7 @@ try{const s=JSON.parse(localStorage.getItem(SKEY));if(s&&typeof s==='object')sav
 function persist(){try{localStorage.setItem(SKEY,JSON.stringify(save))}catch(e){}}
 
 /* ================= input ================= */
-const key={left:0,right:0,jump:0,act:0};let actQ=false,jumpQ=false;
+const key={left:0,right:0,jump:0,act:0};let actQ=false,jumpQ=false,jb=0,coy=0;
 const KM={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',Space:'jump',ArrowUp:'jump',KeyW:'jump',KeyE:'act',Enter:'act',ArrowDown:'act',KeyS:'act'};
 addEventListener('keydown',e=>{
   if(e.code==='KeyJ'){toggleJournal();return}
@@ -244,6 +244,7 @@ function renderSettings(){
 let prevPaused=false;
 function openSettings(){renderSettings();$('settings').hidden=false;prevPaused=paused;paused=true}
 $('bSet').onclick=openSettings;$('hSet').onclick=openSettings;
+$('sSkip').onclick=()=>{$('settings').hidden=true;resetArm=false;if(mode==='play'||mode==='caught'){$('skip').hidden=false;paused=true}else{paused=false;toast('Start a chapter first, then you can skip a room.')}};
 $('sClose').onclick=()=>{$('settings').hidden=true;resetArm=false;paused=!$('journal').hidden||!$('notebook').hidden};
 /* joystick */
 {const stick=$('stick'),knob=$('knob');let sid=null;
@@ -1007,7 +1008,7 @@ const ROOMS2=[
     this.cov=[{x:420,w:74},{x:700,w:74},{x:980,w:74},{x:1260,w:74}];this.reset()},
   reset(){this.ph=0},
   lx(){return 1500-(1500-260)*(.5-.5*Math.cos(this.ph))},
-  hidden(){const c=P.x+11;return this.cov.some(o=>c>o.x+6&&c<o.x+o.w-6)},
+  hidden(){const c=P.x+11;return this.cov.some(o=>c>o.x-2&&c<o.x+o.w+2)},
   solids(){return[...solidsOf([[0,1800]]),{x:1582,y:0,w:20,h:FLOOR}]},
   items(){return[{x:1560,y:FLOOR-120,act:()=>startEnd()}]},
   update(){this.ph+=.0105;const lx=this.lx();if(!this.hidden()&&Math.abs(P.x+11-lx)<58&&P.x<1520)caught()},
@@ -1307,7 +1308,8 @@ const SMEMO=[
  {m:'MEMO: TOO MANY TO REACH ONE BY ONE. PICK WHOLE ROOMS AT RANDOM AND TAKE EVERYONE IN THEM.',a:2},
  {m:'MEMO: WE ONLY WANT OUTLIERS. HAND-PICK THEM.',a:4}
 ];
-const SEXPL=['Simple random: everyone had the same chance.','Stratified: random picks inside each color group, in proportion, so the sample matches the tank.','Cluster: a whole room picked at random, and everyone in it taken.','Convenience: just whoever was closest to the door. Easy, but they may not represent anyone else.','Purposive: hand-picked for a reason. Here, the reason is outliers.'];
+const SMEMO2=['MEMO 1: EVERY PERSON MUST HAVE THE SAME CHANCE OF BEING PICKED. DRAW 3.','MEMO 2: A SAMPLE OF 10 THAT MATCHES THE TANK, GROUP BY GROUP.','MEMO 3: TOO MANY TO REACH ONE BY ONE. TAKE ONE WHOLE ROOM, CHOSEN AT RANDOM.','MEMO 4: WE ONLY WANT OUTLIERS. HAND-PICK 3.'];
+const SEXPL=['Simple random: everyone had the same chance.','Stratified: random picks inside each color group, in proportion, so the sample matches the tank.','Cluster: a whole room picked at random, and everyone in it taken.','Convenience: whoever is easiest to reach. Easy, but they may not represent anyone else.','Purposive: hand-picked for a reason. Here, the reason is outliers.'];
 const DESIGNS=['TRUE EXPERIMENT','QUASI-EXPERIMENTAL','SINGLE-SUBJECT AB','ABAB REVERSAL','SOLOMON FOUR-GROUP','CAUSAL-COMPARATIVE'];
 const PAGES=[
  {t:'Subjects randomly assigned to treatment or control, measured before and after.',a:0,j:"\"So that's why they flipped a coin over us.\""},
@@ -1342,35 +1344,49 @@ const ROOMS4=[
 
 /* ---------- 1 the sampling tank ---------- */
 { name:'sampling',w:1280,c0:'#8a97a2',c1:'#37424b',spawn:60,
-  hints:["Read the memo on the board. Turn the MODE lever until it matches, then press RUN.","Same chance for everyone = SIMPLE RANDOM. Same proportions from each group = STRATIFIED. Whole rooms = CLUSTER. Hand-picked for a reason = PURPOSIVE.","Memo 1: SIMPLE RANDOM. Memo 2: STRATIFIED. Memo 3: CLUSTER. Memo 4: PURPOSIVE."],
-  init(){this.th=trig([[120,"A tank full of people waiting to be sampled. I need to get chosen, so I can get to J."]]);
-    this.mode=3;this.round=0;this.sel=[];this.selT=0;this.grab=0;
-    this.dots=[];let k=0;for(let r=0;r<6;r++)for(let c=0;c<9;c++){const x=225+c*52+(r%2)*14,y=200+r*36,col=(k*7)%20<12?0:(k*7)%20<17?1:2;this.dots.push({x,y,col,room:c<3?0:c<6?1:2});k++}},
+  hints:["You run the claw now. It follows you under the tank. Read the memo on the right, then use the floor controls to sample the way it says.","Memo 1: pull the LOTTERY lever, then stand under the lit person and tap to grab. Memo 2: tap the color chutes to build a sample that matches the tank (6 gray, 3 blue, 1 pink), then RUN. Memo 3: pull the ROOM lottery, then open the lit room's hatch. Memo 4: grab only the pink ones.","If a grab is refused, read why: in random sampling, YOU don't get to choose. Chance does."],
+  init(){this.th=trig([[120,"A tank full of people waiting to be sampled. The claw is mine to drive. If I sample them right, it will carry me to J."]]);
+    this.round=0;this.lit=-1;this.got=0;this.cnt=[0,0,0];this.room=-1;this.drop=-1;this.dropT=0;this.grab=0;this.sel=[];this.selT=0;
+    this.dots=[];let k=0;for(let r=0;r<6;r++)for(let c=0;c<9;c++){const x=225+c*52+(r%2)*14,y=200+r*36,m=(k*7)%10,col=m<6?0:m<9?1:2;this.dots.push({x,y,col,c,room:c<3?0:c<6?1:2});k++}},
+  col(){const cx=P.x+11;if(cx<205||cx>715)return -1;return Math.max(0,Math.min(8,Math.round((cx-232)/52)))},
+  alive(c){return this.dots.filter(o=>o.c===c&&!o.gone)},
   solids(){return solidsOf([[0,1280]])},
-  items(){if(this.round>=4||this.grab)return[];return[{x:820,y:FLOOR-130,act:()=>{this.mode=(this.mode+1)%5;missed(.2)}},{x:900,y:FLOOR-130,act:()=>this.run()}]},
-  run(){const d=this.dots;let s=[];
-    if(this.mode===0)s=shuffle(d.map((_,i)=>i)).slice(0,9);
-    else if(this.mode===1){[0,1,2].forEach(c=>{const g=d.map((o,i)=>o.col===c?i:-1).filter(i=>i>=0);s.push(...shuffle(g).slice(0,Math.round(g.length/6)))})}
-    else if(this.mode===2){const r=Math.random()*3|0;s=d.map((o,i)=>o.room===r?i:-1).filter(i=>i>=0)}
-    else if(this.mode===3)s=d.map((o,i)=>[i,o.x]).sort((a,b)=>b[1]-a[1]).slice(0,9).map(a=>a[0]);
-    else s=d.map((o,i)=>o.col===2?i:-1).filter(i=>i>=0);
-    this.sel=s;this.selT=150;
-    const want=SMEMO[this.round].a;
-    if(this.mode===want){this.round++;if(this.round===4){think("Purposive: hand-picked for a reason, and the reason is outliers. The claw is turning toward me.",6000);unlock('sampling');this.grab=1}else think(SEXPL[this.mode]+' That matches the memo. Next memo.',6500)}
-    else{missed();think(SEXPL[this.mode]+' But that\'s not what the memo asked for.',7000)}},
-  update(){if(this.selT)this.selT--;
+  items(){if(this.round>=4||this.grab)return[];const it=[],R=this.round,c=this.col();
+    if(R===0){it.push({x:820,y:FLOOR-130,act:()=>{const a=this.dots.map((o,i)=>o.gone?-1:i).filter(i=>i>=0);this.lit=a[Math.random()*a.length|0];think('The lottery drum spins and lands on one person. Nobody chose them: everyone had the same chance.',5000)}});
+      if(c>=0)it.push({x:P.x+11,y:FLOOR-150,act:()=>{if(this.lit<0){missed();think("I haven't drawn anyone yet. If I just pick someone I like, that's my choice, not chance. Pull the lottery lever first.",6500);return}
+        if(this.dots[this.lit].c!==c){missed();think('The lit person is in a different column. Walk under the glowing one.',4500);return}
+        this.dots[this.lit].gone=true;this.lit=-1;this.got++;if(this.got>=3)this.next(SEXPL[0]+' Three drawn by lottery, none by me.');else think('Grabbed. Draw again.',2500)}})}
+    if(R===1){[[280,0],[450,1],[620,2]].forEach(([x,k])=>it.push({x,y:FLOOR-70,act:()=>{this.cnt[k]=(this.cnt[k]+1)%11}}));
+      it.push({x:900,y:FLOOR-130,act:()=>{const s=this.cnt.reduce((a,b)=>a+b,0);
+        if(this.cnt[0]===6&&this.cnt[1]===3&&this.cnt[2]===1){this.sel=[];[0,1,2].forEach(k=>this.sel.push(...shuffle(this.dots.map((o,i)=>o.col===k?i:-1).filter(i=>i>=0)).slice(0,this.cnt[k])));this.selT=150;this.next(SEXPL[1]+' 60% gray, 30% blue, 10% pink, just like the tank.')}
+        else{missed();think(`My sample is ${this.cnt[0]} gray, ${this.cnt[1]} blue, ${this.cnt[2]} pink (${s} people). The tank is 60% gray, 30% blue, 10% pink. Out of 10, what should each be?`,8000);this.cnt=[0,0,0]}}})}
+    if(R===2){it.push({x:820,y:FLOOR-130,act:()=>{this.room=Math.random()*3|0;think('The room lottery lands on Room '+(this.room+1)+'. The whole room gets sampled, not individuals.',5000)}});
+      if(c>=0){const rm=c<3?0:c<6?1:2;it.push({x:P.x+11,y:FLOOR-150,act:()=>{if(this.room<0){missed();think("I can't just choose a room. Rooms have to be picked at random too. Pull the ROOM lottery first.",6000);return}
+        if(rm!==this.room){missed();think(`That's Room ${rm+1}. The lottery picked Room ${this.room+1}.`,4000);return}
+        this.drop=rm;this.dropT=90;this.dots.forEach(o=>{if(o.room===rm)o.gone=true});this.next(SEXPL[2]+' Every single person in Room '+(rm+1)+'.')}})}}
+    if(R===3&&c>=0)it.push({x:P.x+11,y:FLOOR-150,act:()=>{const pk=this.alive(c).find(o=>o.col===2);
+      if(!pk){missed();think("No outlier above me. Purposive sampling means hand-picking for a reason, and the memo's reason is outliers: pink only.",6500);return}
+      pk.gone=true;this.got++;if(this.got>=3){this.round=4;think("Purposive: hand-picked for a reason. And the reason is outliers. The claw stops. It's turning toward me.",6500);unlock('sampling');this.grab=1}else think('An outlier, hand-picked on purpose. More.',2500)}});
+    return it},
+  next(msg){this.round++;if(this.round===1)this.dots.forEach(o=>o.gone=false);this.got=0;this.lit=-1;this.room=-1;think(msg+' Next memo.',7000)},
+  update(){if(this.selT)this.selT--;if(this.dropT){this.dropT--;if(!this.dropT)this.dots.forEach(o=>o.gone=false)}
     if(this.grab){this.grab++;if(this.grab>120){P.vx=0;P.y-=3;P.vy=0;if(this.grab>200&&!fade.dir)fadeTo(()=>loadRoom(ri+1))}}},
   far(t){for(let x=0;x<1280*.35+W+300;x+=220)rect(x+20,40,18,380,'rgba(90,100,110,.5)')},
   mid(t){
-    rr(200,170,500,230,10,'rgba(150,200,210,.12)');ctx.strokeStyle='rgba(190,230,235,.5)';ctx.lineWidth=2;ctx.strokeRect(200,170,500,230);[366,533].forEach(x=>line(x,170,x,400));
-    sign(283,190,'ROOM 1',10);sign(450,190,'ROOM 2',10);sign(616,190,'ROOM 3',10);sign(712,390,'DOOR →',10,'rgba(220,235,235,.7)','left');
-    const C=['#8e9aa0','#5da9ff','#d6336c'];this.dots.forEach((o,i)=>{const on=this.selT&&this.sel.includes(i);ctx.fillStyle=C[o.col];ctx.beginPath();ctx.arc(o.x,o.y+Math.sin(t*.03+i)*2,on?9:7,0,7);ctx.fill();if(on)glowDot(o.x,o.y,22,'rgba(255,240,200,.6)')});
-    board(450,130,480,'THE POPULATION: GRAY 60% · BLUE 25% · PINK 15%',10);
-    board(1100,150,300,this.round<4?SMEMO[this.round].m:'SAMPLE COMPLETE. COLLECT SUBJECT 7.',11);
-    rr(790,FLOOR-80,60,80,4,'#1a2022');rr(760,FLOOR-140,120,28,4,'#0c2428');sign(820,FLOOR-120,SMODES[this.mode],10,'rgba(140,240,235,.95)');plate(820,FLOOR-160,80,22,'MODE',10);
-    rr(880,FLOOR-80,40,80,4,'#1a2022');ctx.fillStyle='#d6336c';ctx.beginPath();ctx.arc(900,FLOOR-130,13,0,7);ctx.fill();plate(900,FLOOR-160,60,22,'RUN',10);
+    rr(200,170,520,230,10,'rgba(150,200,210,.12)');ctx.strokeStyle='rgba(190,230,235,.5)';ctx.lineWidth=2;ctx.strokeRect(200,170,520,230);[373,546].forEach(x=>line(x,170,x,400));
+    sign(286,190,'ROOM 1',10);sign(460,190,'ROOM 2',10);sign(633,190,'ROOM 3',10);
+    const C=['#8e9aa0','#5da9ff','#d6336c'];this.dots.forEach((o,i)=>{if(o.gone)return;const on=(this.selT&&this.sel.includes(i))||i===this.lit||(this.round===2&&o.room===this.room);ctx.fillStyle=C[o.col];ctx.beginPath();ctx.arc(o.x,o.y+Math.sin(t*.03+i)*2,on?9:7,0,7);ctx.fill();if(on)glowDot(o.x,o.y,22,'rgba(255,240,200,.6)')});
+    if(this.dropT){const x0=[200,373,546][this.drop];ctx.fillStyle=`rgba(255,240,200,${this.dropT/200})`;ctx.fillRect(x0,170,173,230)}
+    board(460,130,500,'THE POPULATION: GRAY 60% · BLUE 30% · PINK 10%',10);
+    board(900,125,270,this.round<4?SMEMO2[this.round]:'SAMPLE COMPLETE. COLLECT SUBJECT 7.',11);
+    const R=this.round;
+    if(R===0||R===2){rr(800,FLOOR-80,40,80,4,'#1a2022');ctx.fillStyle='#ffd166';ctx.beginPath();ctx.arc(820,FLOOR-130,14,0,7);ctx.fill();plate(820,FLOOR-162,120,22,R?'ROOM LOTTERY':'LOTTERY',10)}
+    if(R===1){[[280,0,'GRAY'],[450,1,'BLUE'],[620,2,'PINK']].forEach(([x,k,n])=>{rr(x-30,FLOOR-46,60,46,4,'#1a2022');ctx.fillStyle=C[k];ctx.fillRect(x-26,FLOOR-42,52,14);sign(x,FLOOR-31,n,9,'#101416');sign(x,FLOOR-6,String(this.cnt[k]),17,'#f3ead2')});
+      rr(880,FLOOR-80,40,80,4,'#1a2022');ctx.fillStyle='#d6336c';ctx.beginPath();ctx.arc(900,FLOOR-130,13,0,7);ctx.fill();plate(900,FLOOR-160,60,22,'RUN',10);sign(900,FLOOR-190,'SAMPLE OF 10',10,'#ffd166')}
+    if((R===2)&&this.col()>=0){const rm=this.col()<3?0:this.col()<6?1:2;sign([286,460,633][rm],415,'HATCH',10,'#ffd166')}
     [0,1,2,3].forEach(k=>lamp(1000+k*22,FLOOR-40,this.round>k));
-    const cx=this.grab?Math.min(P.x+11,450+this.grab*4):450;ctx.strokeStyle=SIL;ctx.lineWidth=4;const cy=this.grab>120?P.y-6:120;line(cx,0,cx,cy);ctx.fillStyle=SIL;ctx.fillRect(cx-16,cy,32,8);line(cx-14,cy+8,cx-20,cy+22);line(cx+14,cy+8,cx+20,cy+22);
+    const tc=this.col(),cx=this.grab?Math.min(P.x+11,450+this.grab*4):(tc>=0?232+tc*52:460);this.cx=(this.cx||460)+(cx-(this.cx||460))*.2;const X=this.cx;
+    ctx.strokeStyle=SIL;ctx.lineWidth=4;const cy=this.grab>120?P.y-6:150;line(X,0,X,cy);ctx.fillStyle=SIL;ctx.fillRect(X-16,cy,32,8);line(X-14,cy+8,X-20,cy+22);line(X+14,cy+8,X+20,cy+22);
     floor([[0,1280]]);
   },
   exitOpen:()=>false },
@@ -1467,14 +1483,15 @@ const ROOMS4=[
 
 /* ---------- 5 the watched lab: external validity ---------- */
 { name:'watched',w:1560,c0:'#8f9aa3',c1:'#38414a',spawn:60,
-  hints:["Stay behind a pillar whenever a camera's light sweeps over you. Watch how the subjects straighten up when a camera looks at them.","Move when the camera beams have passed. At the far end, tap the hand at the window.","The window at the end isn't real. Peel it."],
-  init(){this.th=trig([[80,"Cameras. When one looks at them, the subjects sit up straight and smile. They act different because they know they're watched."],[1300,"The window shows a city. But the city doesn't move."]]);this.ph=0;this.peeled=!!save.run.threatsExt;this.cov=[{x:330,w:60},{x:620,w:60},{x:910,w:60},{x:1190,w:60}]},
+  hints:["Stay behind a pillar whenever a camera's light sweeps over you. If you glow red, get back behind one fast. Watch how the subjects straighten up when a camera looks at them.","Move when the camera beams have passed. At the far end, tap the hand at the window.","The window at the end isn't real. Peel it."],
+  init(){this.th=trig([[80,"Cameras. When one looks at them, the subjects sit up straight and smile. They act different because they know they're watched."],[1300,"The window shows a city. But the city doesn't move."]]);this.ph=0;this.peeled=!!save.run.threatsExt;this.cov=[{x:318,w:84},{x:608,w:84},{x:898,w:84},{x:1178,w:84}];this.exp=0},
   reset(){this.ph=0},
   cams(){return[[480,.011,0],[780,.009,1.5],[1060,.013,3]].map(([x,sp,o])=>({x,lx:x+Math.sin(this.ph*sp*100+o)*170}))},
-  hidden(){const c=P.x+11;return this.cov.some(o=>c>o.x+6&&c<o.x+o.w-6)},
+  hidden(){const c=P.x+11;return this.cov.some(o=>c>o.x-2&&c<o.x+o.w+2)},
   solids(){return solidsOf([[0,1560]])},
   items(){return this.peeled?[]:[{x:1420,y:FLOOR-150,act:()=>{this.peeled=true;save.run.threatsExt=1;persist();think("Painted on. Behind it, just concrete. Their \"real world\" is a picture. Results from a fake setting with only Institute subjects can't speak for everyone, everywhere.",8500);unlock('threatsExt')}}]},
-  update(){this.ph+=.01;if(!this.hidden()&&P.x<1340)this.cams().forEach(c=>{if(Math.abs(P.x+11-c.lx)<40)caught()})},
+  update(){this.ph+=.01;const c0=P.x+11,o=this.cov.find(o=>c0>o.x-2&&c0<o.x+o.w+2);if(o&&!key.left&&!key.right&&P.on)P.x+=(o.x+o.w/2-c0)*.25;
+    const lit=!this.hidden()&&P.x<1340&&this.cams().some(c=>Math.abs(P.x+11-c.lx)<32);this.exp=lit?this.exp+1:Math.max(0,this.exp-2);if(this.exp>14){this.exp=0;caught()}},
   far(t){for(let x=0;x<1560*.35+W+300;x+=240)rect(x,70,100,260,'rgba(190,200,210,.16)')},
   mid(t){
     const cams=this.cams();
@@ -1487,7 +1504,7 @@ const ROOMS4=[
     else{rect(1350,100,160,FLOOR-140,'#3a3f44');for(let y=110;y<FLOOR-40;y+=24)rect(1350,y,160,2,'#2a2e32');sign(1430,240,'NO OUTSIDE',12,'rgba(220,230,230,.6)')}
     floor([[0,1560]]);
   },
-  front(t){this.cov.forEach(o=>{rr(o.x,FLOOR-170,o.w,170,4,'#0b0e10')})},
+  front(t){this.cov.forEach(o=>{rr(o.x,FLOOR-170,o.w,170,4,'#0b0e10')});if(this.exp>0){glowDot(P.x+11,P.y+20,40,`rgba(255,60,90,${.15+this.exp*.03})`);sign(P.x+11,P.y-14,'!',22,'#ff6b8b')}},
   exitOpen(){return this.peeled} },
 
 /* ---------- 6 J's file: research designs ---------- */
@@ -1607,7 +1624,7 @@ const ROOMS5=[
   hints:["Each section has a lever and two platforms, X and Y. The lever moves X. Watch what Y does, then climb over the wall.","Section 1: Y follows X (positive). Section 2: Y does the opposite (negative). Section 3: Y never moves (zero), so climb using X itself.","Section 1: lever to HIGH. Section 2: lever to LOW. Section 3: lever to HIGH, then hop from Y onto X."],
   init(){this.th=trig([[60,"Lifts tied together by invisible threads. Move one and see what the other does."]]);this.x0=[150,600,1050];this.kind=[1,-1,0];this.L=[1,1,1];this.passed=[false,false,false]},
   plats(i){const x0=this.x0[i],L=this.L[i],k=this.kind[i];const xh=FLOOR-40-L*40;let yh=k===1?xh:k===-1?FLOOR-40-(2-L)*40:FLOOR-40;
-    if(k===0)return{X:{x:x0+200,y:xh,w:60,h:10},Y:{x:x0+110,y:yh,w:60,h:10}};return{X:{x:x0+80,y:xh,w:60,h:10},Y:{x:x0+190,y:yh,w:60,h:10}}},
+    if(k===0)return{X:{x:x0+200,y:xh,w:90,h:10},Y:{x:x0+110,y:yh,w:60,h:10}};return{X:{x:x0+80,y:xh,w:60,h:10},Y:{x:x0+190,y:yh,w:100,h:10}}},
   solids(){const s=solidsOf([[0,1750]]);this.x0.forEach((x0,i)=>{const p=this.plats(i);s.push(p.X,p.Y,{x:x0+40,y:FLOOR-50,w:30,h:50},{x:x0+290,y:FLOOR-200,w:30,h:200})});return s},
   items(){return this.x0.map((x0,i)=>({x:x0+15,y:FLOOR-120,act:()=>{this.L[i]=(this.L[i]+1)%3;missed(.15)}}))},
   update(){this.x0.forEach((x0,i)=>{if(!this.passed[i]&&P.x>x0+330){this.passed[i]=true;
@@ -1800,13 +1817,13 @@ const ROOMS6=[
 
 /* ---------- 2 the trust bridge (carry) ---------- */
 { name:'bridge',w:1300,c0:'#7d7468',c1:'#25201c',spawn:60,fallX:300,
-  hints:["Pick up a plank, carry it to the edge of the gap and tap the hand to lay it in the next slot. Tap away from the gap to set a plank down.","Each slot is one way qualitative research earns trust. Two planks are quantitative tools and will break.","Credibility: member checking. Transferability: thick description. Dependability: audit trail. Confirmability: reflexive journal."],
+  hints:["Pick up a plank, carry it to the rope at the edge of the gap and tap the hand to lay it in the next slot. The rope keeps you from falling. Tap away from the gap to set a plank down.","Each slot is one way qualitative research earns trust. Two planks are quantitative tools and will break.","Credibility: member checking. Transferability: thick description. Dependability: audit trail. Confirmability: reflexive journal."],
   init(){this.th=trig([[60,"A broken bridge. Each gap needs a plank, and each plank is a way to make a study trustworthy without any numbers."]]);
     this.slot=[false,false,false,false];const spots=[100,150,200,250,300,350];const ord=shuffle([0,1,2,3,4,5]);this.pl=ord.map((k,i)=>Object.assign({},PLANKS[k],{x:spots[i],fy:FLOOR}));
     if(save.run.trust){this.slot=[true,true,true,true];this.pl.forEach(p=>{if(p.k>=0)p.placed=true;else p.gone=true})}},
   nxt(){return this.slot.indexOf(false)},
-  solids(){const s=solidsOf([[0,400],[840,1300]]);this.slot.forEach((f,i)=>{if(f)s.push({x:400+i*110,y:FLOOR,w:110,h:140})});return s},
-  items(){const n=this.nxt();if(P.carry){return n>=0?[{x:400+n*110+10,y:FLOOR-120,act:()=>this.lay(n)}]:[]}return pickables(this.pl,c=>holdItem(c))},
+  solids(){const s=solidsOf([[0,400],[840,1300]]);this.slot.forEach((f,i)=>{if(f)s.push({x:400+i*110,y:FLOOR,w:110,h:140})});const n=this.nxt();if(n>=0)s.push({x:398+n*110,y:FLOOR-280,w:4,h:280});return s},
+  items(){const n=this.nxt();if(P.carry){return n>=0?[{x:400+n*110-12,y:FLOOR-120,act:()=>this.lay(n)}]:[]}return pickables(this.pl,c=>holdItem(c))},
   drop(){dropHere()},
   lay(i){const c=P.carry;P.carry=null;c.held=false;
     if(c.k===i){c.placed=true;this.slot[i]=true;think(c.why,6500);if(this.nxt()<0){save.run.trust=1;persist();setTimeout(()=>think("Credibility, transferability, dependability, confirmability. Qualitative research's own version of validity and reliability. Lincoln and Guba called it trustworthiness.",8000),6600);unlock('trust')}}
@@ -1818,7 +1835,7 @@ const ROOMS6=[
       if(this.slot[i]){rr(400+i*110,FLOOR,110,12,2,'#8a6f4a');rect(400+i*110,FLOOR+12,110,3,'rgba(0,0,0,.4)')}else{ctx.strokeStyle='rgba(255,220,150,.25)';ctx.setLineDash([6,6]);ctx.strokeRect(402+i*110,FLOOR,106,10);ctx.setLineDash([])}});
     let near=null,nd=130;this.pl.forEach(c=>{if(c.held||c.placed||c.gone)return;const d=Math.abs(P.x+11-c.x);if(d<nd){nd=d;near=c}});
     this.pl.forEach(c=>{if(c.held||c.placed||c.gone)return;rr(c.x-24,c.fy-10,48,10,2,c.k<0?'#7a6a5a':'#8a6f4a');if(c===near&&!P.carry)drawTag(c.x,c.fy-16,c.label);else glowDot(c.x,c.fy-6,14,'rgba(255,220,160,.25)')});
-    floor([[0,400],[840,1300]],'#1a1412');ctx.fillStyle=grad(FLOOR,H,'rgba(0,0,0,.3)','rgba(0,0,0,.95)');ctx.fillRect(400,FLOOR+16,440,H);
+    {const n=this.nxt();if(n>=0){const x=400+n*110;rect(x-4,FLOOR-70,6,70,'#3a2e24');ctx.strokeStyle='#b08a5a';ctx.lineWidth=3;line(x-1,FLOOR-60,x-1,FLOOR-10)}}floor([[0,400],[840,1300]],'#1a1412');ctx.fillStyle=grad(FLOOR,H,'rgba(0,0,0,.3)','rgba(0,0,0,.95)');ctx.fillRect(400,FLOOR+16,440,H);
   },
   exitOpen:()=>true },
 
@@ -1958,9 +1975,9 @@ const CHAPTERS=[
  {id:'ch1',n:1,t:'Intake',s:'Scales, norms, mean and skew, standard scores, SEM',rooms:ROOMS1,recall:RECALL1,end:'fall',next:'Chapter 2, The Calibration Floor, is next.'},
  {id:'ch2',n:2,t:'The Calibration Floor',s:'Reliability, validity, sensitivity, item analysis, test bias',rooms:ROOMS2,recall:RECALL2,end:'mirror',next:'Chapter 3, The Specimen Archive, is next.'},
  {id:'ch3',n:3,t:'The Specimen Archive',s:'The instruments, intake, the MSE, DSM-5-TR, risk',rooms:ROOMS3,recall:RECALL3,end:'helmet',next:'Chapter 4, The Trial Floors, is next.'},
- {id:'ch4',n:4,t:'The Trial Floors',s:'Hypotheses, sampling, designs, threats to validity',rooms:ROOMS4,recall:RECALL4,end:'lift',test:true,next:'Chapter 5, The Mean Engine, is next.'},
- {id:'ch5',n:5,t:'The Mean Engine',s:'Statistics, Type I and II errors, power, choosing the right test',rooms:ROOMS5,recall:RECALL5,end:'engine',test:true,next:'Chapter 6, The Tail, is next.'},
- {id:'ch6',n:6,t:'The Tail',s:'Qualitative research, mixed methods, evaluation, research ethics',rooms:ROOMS6,recall:RECALL6,end:'tail',test:true,next:'That\'s the end of Outlier, the Assessment and Research wing. More wings are coming.'}
+ {id:'ch4',n:4,t:'The Trial Floors',s:'Hypotheses, sampling, designs, threats to validity',rooms:ROOMS4,recall:RECALL4,end:'lift',next:'Chapter 5, The Mean Engine, is next.'},
+ {id:'ch5',n:5,t:'The Mean Engine',s:'Statistics, Type I and II errors, power, choosing the right test',rooms:ROOMS5,recall:RECALL5,end:'engine',next:'Chapter 6, The Tail, is next.'},
+ {id:'ch6',n:6,t:'The Tail',s:'Qualitative research, mixed methods, evaluation, research ethics',rooms:ROOMS6,recall:RECALL6,end:'tail',next:'That\'s the end of Outlier, the Assessment and Research wing. More wings are coming.'}
 ];
 if(save.active===undefined){save.active=save.room>0&&!save.done.ch1;save.ch=0}
 let chI=save.ch||0,ROOMS=CHAPTERS[chI].rooms||ROOMS1;
@@ -1976,7 +1993,7 @@ function missed(w){room.misses=(room.misses||0)+(w||1);if(room.misses>=5){room.m
 const SKIPFILES={intake:['z'],sorting:['noir'],normline:['norm'],balance:['center'],bell:['curve'],error:['sem'],relbay:['relTypes'],length:['relFactors'],vault:['valTypes'],screen:['sensSpec'],items:['items'],fair:['bias'],archive:['intake'],helmet:['wechsler'],inkblot:['projective'],truefalse:['mmpi'],mindwin:['mse'],dsm:['dsm'],net:['risk'],recruit:['hyp'],sampling:['sampling'],wheel:['assign'],blind:['blind'],sabotage:['threatsInt'],watched:['threatsExt'],jfile:['designs'],sea:['descinf'],corr:['corr'],court:['pvals'],power:['power'],chooser:['tests'],core:['regress'],tail:['qual'],listen:['traditions'],bridge:['trust'],streams:['mixed'],kitchen:['progeval'],consent:['irb']};
 function hint(auto){if(mode!=='play'&&mode!=='caught')return;const hs=room.hints||[];if(!hs.length)return;
   if(!auto&&(room.hintsSeen||0)>=hs.length){$('skip').hidden=false;paused=true;return}
-  think(hs[Math.min(hintLvl,hs.length-1)],9000,true);if(!auto)room.hintsSeen=(room.hintsSeen||0)+1;hintLvl=Math.min(hintLvl+1,hs.length-1);$('bHint').classList.remove('pulse');
+  think(hs[Math.min(hintLvl,hs.length-1)],9000,true);if(!auto)room.hintsSeen=(room.hintsSeen||0)+1;if(!auto&&room.hintsSeen===1)toast('Hint 1 of '+hs.length+'. Still stuck after all of them? The bulb, or Settings, lets you skip the room.');hintLvl=Math.min(hintLvl+1,hs.length-1);$('bHint').classList.remove('pulse');
   if(!auto&&room.hintsSeen>=hs.length)toast('Still stuck? Tap the light bulb again to skip this room.')}
 function skipRoom(){$('skip').hidden=true;paused=false;(SKIPFILES[room.name]||[]).forEach(id=>{if(!save.files.includes(id)){save.files.push(id)}});persist();
   if(room.possess){room.possess=false}P.carry=null;
@@ -1991,7 +2008,8 @@ function updatePlay(){
   if(ride!=null){const m=room.movers().find(q=>q.id===ride);if(m){P.x+=m.x-rb.x;P.y+=m.y-rb.y}}
   if(mode!=='play')return;
   const ax=room.hiding?0:key.right-key.left;P.vx=ax*3.1;if(room.hiding)jumpQ=false;if(ax){P.face=ax;if(!save.run.moved){save.run.moved=1}}
-  if(jumpQ&&P.on){P.vy=-11.6;P.on=false}jumpQ=false;
+  if(jumpQ){jb=9;jumpQ=false}if(P.on)coy=7;else if(coy>0)coy--;
+  if(jb>0){jb--;if(P.on||coy>0){P.vy=-11.6;P.on=false;jb=0;coy=0}}
   P.vy=Math.min(P.vy+.6,14);
   P.x+=P.vx;if(P.x<0)P.x=0;if(P.x>room.w-22)P.x=room.w-22;
   const boxes=room.boxes||[];
@@ -2018,7 +2036,7 @@ function drawRoom(t){
   ctx.save();ctx.translate(-cam,0);room.mid&&room.mid(t);
   if(room.n&&room.n.on&&!(room.n.delay>0))drawOrderly(room.n,t);
   if(room.possess){drawJune(room.jx-11,FLOOR-58,1,0,false,false);drawHelmet(room.jx+1,FLOOR-62);drawSpec(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else drawJune(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on);
-  if(trail.length>10&&((chI===3&&save.run.jFree&&room.name!=='blind')||(chI===4&&!(room.name==='core'&&P.x>950))||(chI===5&&(save.jSaved||save.run.jFound)))){const q=trail[0];drawJ41(q.x-18*q.f,q.y,q.f,q.s,q.m,q.a,.92)}
+  if(trail.length>10&&((chI===3&&save.run.jFree&&room.name!=='blind')||(chI===4&&!(room.name==='core'&&P.x>950))||(chI===5&&(save.jSaved||save.run.jFound)))){const q=trail[0];drawJ41(q.x-38*q.f,q.y,q.f,q.s,q.m,q.a,.7)}
   if(P.carry){if(P.carry.label)drawTag(P.x+11,P.y-12,P.carry.label,'rgba(255,232,180,.97)')}
   room.front&&room.front(t);
   if(hot&&mode==='play'){const y=(hot.y||FLOOR-120)-12+Math.sin(t*.12)*4;ctx.fillStyle='rgba(255,240,245,.92)';ctx.beginPath();ctx.moveTo(hot.x,y-8);ctx.lineTo(hot.x+7,y);ctx.lineTo(hot.x,y+8);ctx.lineTo(hot.x-7,y);ctx.fill()}
