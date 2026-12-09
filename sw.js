@@ -1,8 +1,9 @@
 // Offline support: keeps a copy of the game on the phone.
 // Online: always tries the newest version first (gives up after 4 seconds).
 // Offline: plays the saved copy. Nothing is ever sent anywhere.
-const CACHE = 'outlier-v14';
-const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-512.png'];
+const CACHE = 'outlier-v15';
+const ART = ['clinic','glass','opera','factory','basement','carnival','clockwork','greenhouse','hourglass','scale','abcm','ladder','station','vane','cellar','fair','transition'].map(k => 'art/' + k + '.webp');
+const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-512.png', ...ART];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
