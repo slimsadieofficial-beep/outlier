@@ -181,10 +181,10 @@ function fit(){
   const vw=innerWidth,vh=innerHeight,w=Math.min(vw,vh*16/9),h=w*9/16;
   box.style.width=w+'px';box.style.height=h+'px';box.style.setProperty('--u',w/960);
   R=Math.max(1,Math.min(2.2,(w/960)*(devicePixelRatio||1)));
-  cv.width=Math.round(W*R);cv.height=Math.round(H*R);
-  $('rotate').hidden=!(vh>vw&&matchMedia('(pointer:coarse)').matches);
+  const cw=Math.round(W*R),chh=Math.round(H*R);if(cv.width!==cw)cv.width=cw;if(cv.height!==chh)cv.height=chh;
+  const port=vh>vw&&matchMedia('(pointer:coarse)').matches;clearTimeout(rotT);if(!port)$('rotate').hidden=true;else rotT=setTimeout(()=>{if(innerHeight>innerWidth)$('rotate').hidden=false},900);
 }
-addEventListener('resize',fit);fit();
+let rotT=0,fitT=0;addEventListener('resize',()=>{clearTimeout(fitT);fitT=setTimeout(fit,120)});fit();
 const noise=document.createElement('canvas');noise.width=noise.height=180;
 {const n=noise.getContext('2d'),d=n.createImageData(180,180);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255|0;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}n.putImageData(d,0,0)}
 let grainPat=null;
