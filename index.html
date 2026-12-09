@@ -57,6 +57,10 @@ h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;margin:0
 #pad{--bs:clamp(54px,calc(var(--u)*78px),78px)}#pad.s-s{--bs:clamp(46px,calc(var(--u)*62px),62px)}#pad.s-l{--bs:clamp(64px,calc(var(--u)*96px),96px)}
 #pad.onlight button,#pad.onlight #stick{background:rgba(48,22,48,.62);border-color:rgba(255,255,255,.8);color:#fff}
 #skipPill{position:absolute;top:calc(max(8px,env(safe-area-inset-top)) + 52px);right:max(10px,env(safe-area-inset-right));z-index:5;padding:7px 14px;border-radius:999px;border:1.5px solid rgba(255,179,203,.9);background:rgba(30,14,26,.82);color:#ffe3ee;font-weight:700;font-size:14px}
+#sess{position:absolute;inset:0;z-index:7;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:10px max(14px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));background:linear-gradient(to top,rgba(14,10,18,.88),rgba(14,10,18,.55) 55%,rgba(14,10,18,.15))}
+#sq{align-self:center;max-width:780px;text-align:center;color:#f6efe6;text-shadow:0 1px 8px #000}#sq .who{display:block;font-weight:800;letter-spacing:.08em;font-size:12px;color:#ffd9a8}#sq .say{display:block;font:italic 600 clamp(17px,calc(var(--u)*24px),24px)/1.3 'Cormorant Garamond',Georgia,serif}#sq .rnd{display:block;font-size:11px;opacity:.7}
+#sc{display:flex;gap:8px}.scard{flex:1;text-align:left;border-radius:14px;padding:8px 10px;background:rgba(255,252,246,.95);color:#2b2430;border:2px solid rgba(255,255,255,.6);font-size:clamp(11px,calc(var(--u)*14px),14px);line-height:1.25;box-shadow:0 4px 14px rgba(0,0,0,.25)}.scard b{display:flex;align-items:center;gap:6px;font-size:1.05em;margin-bottom:3px}.scard b i{width:10px;height:10px;border-radius:50%;display:inline-block}.scard.used{opacity:.35}.scard.ok{border-color:#9be7b0;box-shadow:0 0 18px rgba(155,231,176,.8)}
+#sf{align-self:center;max-width:780px;text-align:center;color:#f6efe6;font-size:clamp(12px,calc(var(--u)*15px),15px)}#sf p{margin:3px 0}#sf .good{color:#bff5cf}#sf .bad{color:#ffc2cf}#sf .why{opacity:.92}#sLeave{position:absolute;top:max(8px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));padding:6px 12px;font-size:13px}
 #card{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);width:min(70%,560px);text-align:center;font:italic 600 clamp(18px,calc(var(--u)*27px),27px)/1.35 'Cormorant Garamond',Georgia,serif;color:#f6efe6;text-shadow:0 2px 14px #000,0 0 3px #000;background:radial-gradient(ellipse at center,rgba(10,6,10,.55),rgba(10,6,10,0) 70%);padding:18px 26px;opacity:0;transition:opacity 1.4s;pointer-events:none;z-index:4}#card.on{opacity:1}
 #pad.swap{flex-direction:row-reverse}#pad.faint button,#pad.faint #stick{opacity:.45}
 #stick{width:calc(var(--bs)*2.2);height:var(--bs);border-radius:999px;border:1.5px solid rgba(239,233,223,.32);background:rgba(8,8,10,.3);position:relative;touch-action:none}
@@ -77,6 +81,7 @@ h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;margin:0
 </div>
 <div id="thought"></div>
 <div id="card"></div>
+<div id="sess" hidden><div id="sq"></div><div id="sf"></div><div id="sc"></div><button id="sLeave" class="btn">Step back</button></div>
 <div id="skip" hidden><p><b>Stuck?</b> You can skip this room. Its case file unlocks, so you still get the idea.</p><div class="row"><button class="btn main" id="skYes">Skip this room</button><button class="btn" id="skNo">Keep trying</button></div></div>
 <div id="toast"></div>
 <div id="pad" hidden>
@@ -114,9 +119,9 @@ h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;margin:0
 <div id="hub" class="ov">
   <h1>Out<b>l</b>ier</h1>
   <p class="sub">The Institute is waiting for you to be average.</p>
-  <div class="hubrow"><button class="btn" id="hFiles">Case files</button><button class="btn" id="hSet">Settings</button><button class="btn main" id="hDev">The Dollhouse ↓</button></div>
+  <div class="hubrow"><button class="btn" id="hFiles">Case files</button><button class="btn" id="hSet">Settings</button><button class="btn" id="hDev">The Dollhouse ↓</button><button class="btn main" id="hGos">The Gospel Rooms ↓</button></div>
   <div id="wings"></div>
-  <p class="later">Chapters marked Test are new: play them and tell Claude what you think. Five more wings open later: Ethics, Culture, Career, Counseling and Group.</p>
+  <p class="later">Chapters marked Test are new: play them and tell Claude what you think. Four more wings open later: Culture, Ethics, Career and Group.</p>
   <p class="later">Play sideways. Move, jump, and tap the hand to use things. Stuck? Tap the light bulb for a hint.<span class="keys"> Keyboard: arrows or A/D, Space to jump, E to use, H for a hint, J for case files.</span></p>
 </div>
 
@@ -623,7 +628,99 @@ const FILES=[
   why:'Making peace with the life you actually lived, mistakes included, is the last developmental task.',
   ex:'<b>Butler</b>\'s <b>life review</b>: older adults naturally revisit their past to make sense of it, and counselors can use it therapeutically (reminiscence therapy). All 8 stages and virtues: trust (hope), autonomy (will), initiative (purpose), industry (competence), identity (fidelity), intimacy (love), generativity (care), integrity (wisdom).',
   trap:'Despair isn\'t just sadness; it\'s feeling that life was wasted and time has run out to change it.',
-  say:'An 82-year-old tells her counselor, "I made mistakes, but I wouldn\'t trade my life." Which stage outcome and virtue?'}
+  say:'An 82-year-old tells her counselor, "I made mistakes, but I wouldn\'t trade my life." Which stage outcome and virtue?'},
+ {id:'microskills',ch:10,t:'Microskills and attending',w:'The clinic',
+  what:'<b>Ivey\'s microskills</b>: attending behavior, <b>open and closed questions</b>, <b>minimal encouragers</b> ("mm-hm"), <b>paraphrasing</b> (content), <b>reflection of feeling</b> (emotion), and <b>summarizing</b>. Egan\'s <b>SOLER</b>: face the client Squarely, Open posture, Lean in, Eye contact, Relaxed.',
+  why:'These basic skills build rapport and help clients feel heard, which is the base for every theory.',
+  ex:'Open: "What brings you in?" Closed: "Are you sleeping?" Paraphrase: "Work has been busy." Reflection of feeling: "You sound overwhelmed." Summary: "So three things are weighing on you..."',
+  trap:'"Why" questions can feel accusatory. Paraphrase = content; reflection = feeling. Premature advice and reassurance shut clients down. Eye contact and SOLER norms vary across cultures.',
+  say:'A client says, "My mom keeps calling me at work and I just stare at my phone." Write one paraphrase and one reflection of feeling.'},
+ {id:'personcentered',ch:10,t:'Person-centered therapy',w:'The glass house',
+  what:'<b>Carl Rogers</b>: clients have an innate drive toward growth (<b>actualizing tendency</b>). Growth happens when the counselor offers three <b>core conditions</b>: <b>empathy</b>, <b>unconditional positive regard</b> and <b>congruence (genuineness)</b>.',
+  why:'Distress comes from <b>incongruence</b> between the real self and the ideal self, often created by <b>conditions of worth</b>: love that depends on meeting others\' expectations.',
+  ex:'The counselor is nondirective: reflecting, accepting, and being real, trusting the client to find her own answers. The relationship itself is the treatment.',
+  trap:'Rogers said the core conditions are "necessary and sufficient." Person-centered counselors don\'t diagnose, interpret or give advice. Empathy is understanding the client\'s world as if it were your own, without losing the "as if."',
+  say:'A teen says her parents only seem proud when she wins. What Rogerian concept is that, and which core condition would you lean on?'},
+ {id:'gestalt',ch:10,t:'Gestalt therapy',w:'The opera house',
+  what:'<b>Fritz and Laura Perls</b>: focus on <b>awareness</b> in the <b>here and now</b>, wholeness, and personal responsibility. <b>Unfinished business</b>, unexpressed feelings from the past, shows up in the present.',
+  why:'Experiencing a feeling now, not talking about it, lets it complete.',
+  ex:'<b>Empty chair</b> and <b>two-chair</b> work (top dog vs underdog), exaggeration, staying with a feeling, "I" statements, "what" and "how" questions instead of "why." Contact boundary disturbances: <b>introjection</b>, <b>projection</b>, <b>retroflection</b>, <b>deflection</b>, <b>confluence</b>.',
+  trap:'Gestalt is experiential and confrontive, not interpretive. "Top dog / underdog" is Gestalt; "ego states" are Transactional Analysis.',
+  say:'A client keeps explaining why he is angry at his late father. What Gestalt technique would bring it into the present?'},
+ {id:'existential',ch:10,t:'Existential therapy',w:'The desert of clocks',
+  what:'A philosophical approach to the human condition. <b>Yalom</b>\'s four givens: <b>death</b>, <b>freedom</b> (and responsibility), <b>isolation</b> and <b>meaninglessness</b>. <b>Frankl</b>\'s logotherapy: the will to meaning. <b>Rollo May</b>: anxiety is part of living.',
+  why:'Facing the givens honestly leads to a more authentic, chosen life.',
+  ex:'Existential anxiety is normal; neurotic anxiety comes from avoiding it. The counselor offers a real relationship (Buber\'s I-Thou) and helps clients own their choices and create meaning, even in suffering.',
+  trap:'Existential therapy is an approach more than a set of techniques. Frankl\'s meaning came from surviving the concentration camps ("Man\'s Search for Meaning").',
+  say:'A client says, "Nothing I do matters anyway." Name the given, and one existential response.'},
+ {id:'cbt',ch:11,t:'Cognitive behavioral therapy',w:'The thought factory',
+  what:'<b>Aaron Beck</b>: thoughts shape feelings and behavior. <b>Automatic thoughts</b> sit on top of <b>intermediate beliefs</b> (rules, assumptions) and <b>core beliefs</b> (schemas). Depression features the <b>cognitive triad</b>: negative views of self, world and future.',
+  why:'Change distorted thinking and the emotions and behaviors follow.',
+  ex:'<b>Cognitive distortions</b>: catastrophizing, all-or-nothing, mind reading, overgeneralization, personalization, should statements, emotional reasoning, labeling. Techniques: <b>Socratic questioning</b>, <b>collaborative empiricism</b>, <b>thought records</b>, behavioral experiments, homework.',
+  trap:'CBT is present-focused, structured, time-limited and collaborative (not the counselor lecturing, which is more REBT). Meichenbaum\'s stress inoculation and self-instructional training are cognitive-behavioral too.',
+  say:'"My friend didn\'t text back, so she must hate me." Name the distortion, and ask one Socratic question.'},
+ {id:'rebt',ch:11,t:'Rational emotive behavior therapy',w:'The ABC engine',
+  what:'<b>Albert Ellis</b>: <b>A</b> (activating event) + <b>B</b> (belief) → <b>C</b> (emotional and behavioral consequence). Then <b>D</b> (dispute) and <b>E</b> (effective new philosophy).',
+  why:'People disturb themselves through <b>irrational beliefs</b>, mostly rigid demands, the "musts."',
+  ex:'Irrational beliefs: <b>demandingness</b> ("I must"), <b>awfulizing</b>, <b>low frustration tolerance</b> ("I can\'t stand it"), and <b>global self-rating</b> ("I\'m worthless"). Goal: <b>unconditional self-acceptance</b>. Techniques: disputing, shame-attacking exercises, rational emotive imagery, homework.',
+  trap:'REBT is more directive, didactic and confrontive than Beck\'s CBT. Ellis would actively argue with the belief; Beck would test it collaboratively.',
+  say:'Map this onto ABC: "I failed the test, I\'m an idiot, and I\'m skipping class all week."'},
+ {id:'behavioral',ch:11,t:'Behavioral counseling',w:'The fear ladder',
+  what:'Behavior is learned, so it can be unlearned. <b>Classical conditioning</b> (Pavlov, Watson), <b>operant conditioning</b> (Skinner), and social learning (Bandura).',
+  why:'Change the learning history and the behavior changes.',
+  ex:'<b>Systematic desensitization</b> (Wolpe): relaxation + an <b>anxiety hierarchy</b> rated in <b>SUDS</b>, based on <b>reciprocal inhibition</b>. <b>Exposure</b>, <b>flooding</b> (all at once), <b>shaping</b> (successive approximations), <b>token economies</b>, <b>extinction</b>, <b>functional analysis</b> (antecedent → behavior → consequence).',
+  trap:'Avoidance is maintained by <b>negative reinforcement</b> (escape removes the fear). An <b>extinction burst</b> (behavior gets worse before it stops) is expected. Flooding ≠ systematic desensitization.',
+  say:'Why does leaving a panic-inducing store make the panic worse over time?'},
+ {id:'reality',ch:11,t:'Reality therapy and choice theory',w:'The looping station',
+  what:'<b>William Glasser</b>\'s <b>choice theory</b>: we choose our behavior to meet five needs: <b>survival</b>, <b>love and belonging</b>, <b>power</b>, <b>freedom</b> and <b>fun</b>. Behavior is "total behavior": acting, thinking, feeling and physiology.',
+  why:'We can\'t directly control feelings, but we can control actions, and feelings follow.',
+  ex:'<b>Wubbolding</b>\'s <b>WDEP</b>: Wants, Doing, Evaluation, Plan. Good plans are SAMI2C3: simple, attainable, measurable, immediate, involved, controlled by the client, committed to, consistent. The <b>quality world</b> holds what we most want.',
+  trap:'No excuses, no punishment, no criticism; present-focused; little interest in the past or in diagnosis. Self-evaluation (E) is the key step.',
+  say:'A teen keeps skipping school and says teachers are unfair. Write one W, one D and one E question.'},
+ {id:'psychoanalytic',ch:12,t:'Psychoanalytic therapy and defenses',w:'The basement',
+  what:'<b>Freud</b>: behavior is driven by unconscious forces. Personality = <b>id</b> (pleasure principle), <b>ego</b> (reality principle) and <b>superego</b> (conscience). Anxiety triggers <b>defense mechanisms</b>.',
+  more:'<div class="fp"><b>Defense mechanisms.</b> Repression, denial, projection, displacement, reaction formation, sublimation, rationalization, regression, intellectualization. Anna Freud expanded the list.</div>',
+  why:'Making the unconscious conscious frees the client from repeating old conflicts.',
+  ex:'<b>Free association</b>, <b>dream analysis</b> (manifest vs latent content), <b>interpretation</b>, analysis of <b>transference</b> and <b>resistance</b>, <b>working through</b>. The analyst stays relatively neutral (the "blank screen").',
+  trap:'<b>Transference</b> = client onto counselor. <b>Countertransference</b> = counselor\'s reactions onto client. Interpretations depend on timing: too early raises resistance. Object relations, self psychology and ego psychology are later psychodynamic branches.',
+  say:'A client is furious at his partner but snaps at his coworker. Which defense?'},
+ {id:'adlerian',ch:12,t:'Adlerian therapy',w:'The birth-order carnival',
+  what:'<b>Alfred Adler</b>: people are social and goal-directed. Everyone feels <b>inferiority</b> and strives for <b>significance</b> (superiority). Mental health = <b>social interest</b> (Gemeinschaftsgefühl).',
+  why:'Each person builds a <b>lifestyle</b> and <b>private logic</b> early in life, sometimes based on <b>mistaken beliefs</b>.',
+  ex:'<b>Family constellation</b> and <b>birth order</b> (psychological position matters more than the number), <b>early recollections</b>, <b>encouragement</b>. Techniques: <b>acting as if</b>, <b>spitting in the client\'s soup</b>, <b>the question</b>, push-button, catching oneself. Four phases: relationship, assessment, insight, reorientation.',
+  trap:'Adler focused on social belonging and goals, not sexual drives (that\'s Freud). Adlerian work is educational and optimistic.',
+  say:'A client says, "If I\'m not perfect, I\'m nothing." What would Adler call that, and what technique might you use?'},
+ {id:'family',ch:12,t:'Family systems',w:'The clockwork family',
+  what:'Problems live in the family <b>system</b>, not one person (the <b>identified patient</b>). Key ideas: homeostasis, circular causality, subsystems and boundaries.',
+  more:'<div class="fp"><b>Models.</b> <b>Bowen</b>: differentiation of self, triangles, multigenerational transmission, emotional cutoff, genograms. <b>Minuchin (structural)</b>: subsystems, boundaries (enmeshed, disengaged, clear), joining, enactments. <b>Haley and Madanes (strategic)</b>: directives, paradox. <b>Satir</b>: communication stances (placater, blamer, computer, distracter, congruent), family sculpting. <b>Milan</b>: circular questioning. <b>Whitaker</b>: symbolic-experiential.</div>',
+  why:'Change the pattern and everyone in the system changes with it.',
+  ex:'A child "acting out" may be absorbing the parents\' conflict. A genogram over three generations reveals repeating patterns.',
+  trap:'Enmeshed = diffuse boundaries (too close). Disengaged = rigid boundaries (too distant). Differentiation (Bowen) = balancing thinking and feeling, and self and togetherness.',
+  say:'Mom complains to her son about Dad every night. Name the Bowen concept and one intervention.'},
+ {id:'sfbt',ch:13,t:'Solution-focused brief therapy',w:'The endless dawn',
+  what:'<b>Steve de Shazer</b> and <b>Insoo Kim Berg</b>: build solutions instead of analyzing problems. The client is the expert. Brief and future-focused.',
+  why:'Small changes snowball. Whatever already works can be done more.',
+  ex:'<b>Miracle question</b>, <b>scaling questions</b> (1–10), <b>exception questions</b>, <b>coping questions</b> ("How have you kept going?"), compliments, the formula first-session task.',
+  trap:'SFBT doesn\'t look for causes. "If it works, do more of it; if it doesn\'t, do something different." It\'s postmodern, like narrative therapy.',
+  say:'A client rates her mood a 2. What do you ask next?'},
+ {id:'narrative',ch:13,t:'Narrative therapy',w:'The story archive',
+  what:'<b>Michael White</b> and <b>David Epston</b>: people live by stories. A <b>problem-saturated story</b> can crowd out other truths. Postmodern and social constructionist.',
+  why:'"The person is not the problem; the problem is the problem." Separating them gives people agency.',
+  ex:'<b>Externalizing</b> the problem (giving it a name), finding <b>unique outcomes</b>, <b>re-authoring</b> a preferred story, <b>deconstructing</b> cultural messages, <b>outsider witnesses</b>, therapeutic letters and certificates.',
+  trap:'The counselor takes a curious, <b>not-knowing</b> stance, not an expert one. Externalizing ≠ blaming others; the problem, not other people, is put outside.',
+  say:'Rewrite "I\'m an anxious person" as an externalizing question.'},
+ {id:'mi',ch:13,t:'Motivational interviewing',w:'The lighthouse',
+  what:'<b>Miller and Rollnick</b>: a collaborative style for strengthening a person\'s own motivation to change. The spirit: partnership, acceptance, compassion, evocation.',
+  why:'People are more persuaded by reasons they hear themselves say. Arguing for change makes clients argue against it.',
+  ex:'<b>OARS</b>: open questions, affirmations, reflections, summaries. Evoke <b>change talk</b> (DARN-CAT: desire, ability, reasons, need, commitment, activation, taking steps). Develop <b>discrepancy</b>, roll with resistance, support <b>self-efficacy</b>.',
+  trap:'MI pairs with <b>Prochaska and DiClemente\'s stages of change</b>: precontemplation, contemplation, preparation, action, maintenance (and relapse). Avoid the "righting reflex," the urge to fix it for them.',
+  say:'"I know I should cut back, but drinking is the only thing that relaxes me." Which stage, and what would you reflect?'},
+ {id:'helping',ch:13,t:'The helping relationship',w:'The mirror room',
+  what:'Across theories, the <b>therapeutic alliance</b> (bond, goals, tasks; Bordin) is one of the strongest predictors of outcome. Common stages: <b>rapport</b>, <b>assessment</b>, <b>goal setting</b>, <b>intervention</b>, <b>termination and follow-up</b>.',
+  why:'Techniques work through the relationship, not around it.',
+  ex:'Termination is planned from the start: review progress, consolidate gains, plan for setbacks, and say goodbye. <b>Flight into health</b> = a sudden "I\'m cured" to avoid deeper work. Counselors watch their own <b>countertransference</b> and use supervision.',
+  trap:'Under the ACA Code, counselors don\'t abandon clients; they terminate when clients are no longer benefiting, and refer when needed. Self-care protects against burnout and impairment.',
+  say:'Three sessions after a big breakthrough, a client says she\'s totally better and wants to stop. What might be happening, and how would you respond?'}
 ];
 function unlock(id){
   if(!id||save.files.includes(id))return;save.files.push(id);persist();
@@ -637,7 +734,7 @@ function fileHTML(f){return`<section class="file"><h3>${f.t}</h3><p class="where
   <div class="fp key"><b>Exam trap.</b> ${f.trap}</div>
   <details class="say"><summary>Say it back</summary><p>${f.say}</p><p class="hintline">Answer it out loud or in your head before you look anything up. Explaining it in your own words is what makes it stick.</p></details></section>`}
 function renderJournal(){
-  const groups=[[1,'Chapter 1: Intake'],[2,'Chapter 2: The Calibration Floor'],[3,'Chapter 3: The Specimen Archive'],[4,'Chapter 4: The Trial Floors'],[5,'Chapter 5: The Mean Engine'],[6,'Chapter 6: The Tail'],[7,'Dollhouse 1: The Nursery'],[8,'Dollhouse 2: The Schoolhouse'],[9,'Dollhouse 3: The Upper Floors']];
+  const groups=[[1,'Chapter 1: Intake'],[2,'Chapter 2: The Calibration Floor'],[3,'Chapter 3: The Specimen Archive'],[4,'Chapter 4: The Trial Floors'],[5,'Chapter 5: The Mean Engine'],[6,'Chapter 6: The Tail'],[7,'Dollhouse 1: The Nursery'],[8,'Dollhouse 2: The Schoolhouse'],[9,'Dollhouse 3: The Upper Floors'],[10,'Gospel Rooms 1: Intake'],[11,'Gospel Rooms 2: The Machine'],[12,'Gospel Rooms 3: The Basement'],[13,'Gospel Rooms 4: The Last Session']];
   $('jlist').innerHTML=groups.map(([c,name])=>`<h3 class="jch">${name}</h3>`+FILES.filter(f=>f.ch===c).map(f=>save.files.includes(f.id)?fileHTML(f):`<section class="file locked"><h3>Locked file</h3><p class="where">Keep exploring the Institute.</p></section>`).join('')+(c===3?podLog():'')).join('');
 }
 function podLog(){const got=save.pods||[];return`<section class="file"><h3>Specimen log: ${got.length} of 12</h3><p class="where">Collected from the glass pods in Chapter 3</p><ul>${PODS.map((p,i)=>got.includes(i)?`<li><b>${p.n}</b>: ${p.f}</li>`:`<li class="lockedli">Not logged yet</li>`).join('')}</ul><p class="fp"><b>Also on the shelves:</b> WPPSI (young children), WJ and WRAT and KTEA (achievement), ACT and GRE (aptitude), MCMI-IV, 16PF and CPI (personality), BAI, PHQ-9 and GAD-7, AUDIT and CAGE and SASSI (substance use), MoCA and MMSE (cognitive screening), C-SSRS (suicide risk).</p></section>`}
@@ -1434,7 +1531,7 @@ const ROOMS3=[
 ];
 
 /* ================= chapter 4 rooms: the trial floors ================= */
-let HAIR=null;
+let HAIR=null,lastF=null;
 function drawJ41(x,y,face,t,moving,air,alpha){ctx.save();ctx.globalAlpha=alpha==null?1:alpha;HAIR=save.jName?'#d9dde8':null;drawJune(x,y,face,t,moving,air);HAIR=null;ctx.restore();sign(x+11,y-8,save.jName||'J-41',9,save.jName?'rgba(200,205,225,.95)':'rgba(255,179,203,.85)')}
 function visorOrderly(n,t){drawOrderly(Object.assign({},n,{chase:true}),t);rect(n.x-10,FLOOR-106,20,6,'#050506')}
 const SMODES=['SIMPLE RANDOM','STRATIFIED','CLUSTER','CONVENIENCE','PURPOSIVE'];
@@ -2881,6 +2978,655 @@ const RECALL9=[
  {q:"Grief that isn't openly recognized, like for an ex-partner, is ___.",o:['disenfranchised','anticipatory','complicated'],a:0,w:"Disenfranchised grief lacks social acknowledgment."},
  {q:"Erikson's last stage ends in either integrity or ___.",o:['despair','stagnation','isolation'],a:0,w:"Integrity vs despair. Virtue: wisdom."}
 ];
+/* ================= the gospel rooms: engine ================= */
+function drawRemy(x,y,face,t,moving,air){const cx=x+11,by=y+58;ctx.save();ctx.translate(cx,by);ctx.scale(face*1.06,1.06);ctx.shadowColor='rgba(20,10,20,.55)';ctx.shadowBlur=4;
+  const sw=moving?Math.sin(t*.28)*9:0;ctx.lineCap='round';ctx.strokeStyle='#4f5d40';ctx.lineWidth=5;
+  if(air){line(-1,-22,6,-8);line(6,-8,3,-1);line(1,-22,-5,-11);line(-5,-11,-2,-3)}else{line(-1,-22,sw,-2);line(1,-22,-sw,-2)}
+  ctx.fillStyle='#5e3f2a';if(!air){rr(sw-3,-4,8,4,2,'#5e3f2a');rr(-sw-3,-4,8,4,2,'#5e3f2a')}
+  rr(-14,-44,8,19,3,'#7a5636');rect(-13,-40,6,2,'#5e3f2a');
+  const jg=ctx.createLinearGradient(-9,0,9,0);jg.addColorStop(0,'#a8814e');jg.addColorStop(1,'#d3ad74');ctx.fillStyle=jg;ctx.beginPath();ctx.moveTo(-7,-46);ctx.lineTo(7,-46);ctx.lineTo(9,-22);ctx.lineTo(-9,-22);ctx.closePath();ctx.fill();
+  rect(-1,-45,2,22,'#efe4cf');ctx.strokeStyle='#b8915c';ctx.lineWidth=4;const hx=4-sw*.5;line(2,-43,hx+2,-28);line(-2,-43,-4+sw*.5,-29);
+  ctx.fillStyle='#e7c7a6';ctx.beginPath();ctx.arc(1,-53,7.5,0,7);ctx.fill();
+  ctx.fillStyle='#5a3824';ctx.beginPath();ctx.moveTo(8,-55);ctx.quadraticCurveTo(9,-63,1,-63);ctx.quadraticCurveTo(-9,-63,-9,-54);ctx.quadraticCurveTo(-11,-46,-8,-41);ctx.quadraticCurveTo(-5,-44,-4,-50);ctx.quadraticCurveTo(2,-57,8,-55);ctx.fill();
+  ctx.strokeStyle='#8e98a3';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(1,-46,7,Math.PI*.15,Math.PI*.85);ctx.stroke();rr(-7,-48,4,6,2,'#6f7884');rr(6,-48,4,6,2,'#6f7884');
+  ctx.fillStyle='#2a1c18';ctx.beginPath();ctx.arc(5,-53,1.2,0,7);ctx.fill();ctx.restore()}
+function person(x,fy,o){o=o||{};const s=o.s||1;ctx.save();ctx.globalAlpha=o.a==null?1:o.a;ctx.translate(x,fy);ctx.scale(s*(o.f||1),s);
+  if(o.sit){rr(-14,-34,28,6,3,o.chair||'#8a8f99');rect(-12,-28,3,28,o.chair||'#8a8f99');rect(9,-28,3,28,o.chair||'#8a8f99');rect(9,-60,3,30,o.chair||'#8a8f99')}
+  ctx.strokeStyle=o.legs||'#3a3540';ctx.lineWidth=5;ctx.lineCap='round';if(o.sit){line(-3,-32,-12,-30);line(-12,-30,-12,-2);line(3,-32,-6,-30);line(-6,-30,-6,-2)}else{line(-3,-24,-4,-1);line(3,-24,4,-1)}
+  const bg=ctx.createLinearGradient(-10,0,10,0);bg.addColorStop(0,o.body||'#6b6f80');bg.addColorStop(1,'rgba(0,0,0,.25)');ctx.fillStyle=o.body||'#6b6f80';const top=o.sit?-58:-48,bot=o.sit?-30:-20;ctx.beginPath();ctx.moveTo(-7,top);ctx.lineTo(7,top);ctx.lineTo(o.dress?14:9,bot);ctx.lineTo(o.dress?-14:-9,bot);ctx.closePath();ctx.fill();ctx.fillStyle=bg;ctx.fill();
+  ctx.strokeStyle=o.skin||'#d9b99c';ctx.lineWidth=3.5;if(o.up){line(-6,top+4,-14,top-14);line(6,top+4,14,top-14)}else if(o.out){line(6,top+4,18,top+8);line(-6,top+4,-12,top+18)}else{line(-6,top+4,-9,top+22);line(6,top+4,9,top+22)}
+  ctx.fillStyle=o.skin||'#d9b99c';ctx.beginPath();ctx.arc(0,top-8,7.5,0,7);ctx.fill();
+  if(o.hair){ctx.fillStyle=o.hair;ctx.beginPath();ctx.arc(0,top-10,8,Math.PI,0);ctx.fill();if(o.long)ctx.fillRect(-8,top-10,4,16)}
+  ctx.fillStyle='#1d1418';ctx.beginPath();ctx.arc(3,top-8,1.1,0,7);ctx.fill();ctx.restore()}
+function wash(x,y,rx,ry,col){ctx.save();ctx.translate(x,y);ctx.scale(1,ry/rx);const g=ctx.createRadialGradient(0,0,0,0,0,rx);g.addColorStop(0,col);g.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,rx,0,7);ctx.fill();ctx.restore()}
+function paperBg(w,c1,c2,c3,t){ctx.fillStyle=grad(0,H,c1,c2);ctx.fillRect(0,0,w,H);for(let i=0;i<w/140;i++){wash(i*140+60+Math.sin(i*1.7)*40,90+(i*53)%200,120+(i%3)*30,80,c3)}}
+function rocks(segs,col,edge){segs.forEach(([a,b])=>{ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(a,FLOOR);ctx.lineTo(b,FLOOR);ctx.lineTo(b-8,FLOOR+30);ctx.lineTo(b-30,H);ctx.lineTo(a+30,H);ctx.lineTo(a+8,FLOOR+30);ctx.closePath();ctx.fill();ctx.strokeStyle=edge||'rgba(40,30,40,.45)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(a,FLOOR);ctx.lineTo(b,FLOOR);ctx.stroke();ctx.fillStyle='rgba(255,255,255,.18)';ctx.fillRect(a,FLOOR,b-a,4);for(let x=a+20;x<b-20;x+=47){ctx.strokeStyle='rgba(40,30,40,.18)';line(x,FLOOR+8,x+10,FLOOR+36)}})}
+function bubble(x,y,r,t){ctx.save();ctx.globalAlpha=.55;const g=ctx.createRadialGradient(x-r*.3,y-r*.3,1,x,y,r);g.addColorStop(0,'rgba(255,255,255,.7)');g.addColorStop(.7,'rgba(200,220,255,.12)');g.addColorStop(1,'rgba(255,180,230,.35)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y+Math.sin(t*.02+x)*6,r,0,7);ctx.fill();ctx.restore()}
+function crystal(x,y,h,c){ctx.fillStyle=c||'rgba(210,190,255,.8)';ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+h*.2,y-h);ctx.lineTo(x+h*.4,y);ctx.fill();ctx.fillStyle='rgba(255,255,255,.45)';ctx.beginPath();ctx.moveTo(x+h*.2,y-h);ctx.lineTo(x+h*.4,y);ctx.lineTo(x+h*.25,y);ctx.fill()}
+function stairs(x0,y0,n,dx,dy,k,t){for(let i=0;i<n;i++){if(i/n>k)break;const x=x0+i*dx,y=y0-i*dy;ctx.fillStyle=`hsla(${(i*37+t*.3)%360},70%,80%,.85)`;ctx.fillRect(x,y,dx+4,10);ctx.fillStyle='rgba(255,255,255,.5)';ctx.fillRect(x,y,dx+4,2)}}
+const KC={Reflect:'#e8907a',Paraphrase:'#e8a07a',Summarize:'#d98a9e',Question:'#6fa0cf','Open question':'#6fa0cf','Closed question':'#8aa0b8',Advice:'#9b8ec4',Reassure:'#9b8ec4',Judge:'#8a7aa8',Miracle:'#e0b84a',Scale:'#d8a84a',Exception:'#c9a24a',Gestalt:'#6fb08a','Empty chair':'#6fb08a','Here and now':'#5fa07a',Empathy:'#e8907a',Accept:'#e8907a',Genuine:'#d98a7a',Dispute:'#c97a5a',Evidence:'#6fa0cf',Reframe:'#7aa0b0',Interpret:'#8a6ab0','Free associate':'#7a6aa0',Encourage:'#e0b84a',Externalize:'#5fa0a0','Unique outcome':'#5fa0b0',Confront:'#b87a7a',Meaning:'#c9a24a',Responsibility:'#b0905a',Plan:'#6f9f6f',Evaluate:'#8aa06f',Wants:'#6fa0cf',Doing:'#7a9fbf',Expose:'#c98a5a',Relax:'#7ab0a0',Join:'#6fb08a',Detriangulate:'#5fa07a',Genogram:'#8a9f7a','Early memory':'#c9a24a','Acting as if':'#d8a84a','Change talk':'#e8907a','Roll with it':'#9fb0c9',Affirm:'#e0b84a'};
+let S=null;
+function openSession(sess){if(S)return;$('card').classList.remove('on');$('thought').classList.remove('on');S={s:sess,r:0,tried:[]};paused=true;P.vx=0;$('sess').hidden=false;$('pad').hidden=true;renderSess()}
+function renderSess(){const R=S.s.rounds[S.r];if(!R.ord)R.ord=shuffle(R.opts.map((_,i)=>i));
+  $('sq').innerHTML=`<span class="who">${S.s.who}</span><span class="say">“${R.say}”</span><span class="rnd">${S.r+1} / ${S.s.rounds.length}</span>`;
+  $('sc').innerHTML=R.ord.map(i=>{const o=R.opts[i],u=S.tried.includes(i);return`<button class="scard${u?' used':''}" data-i="${i}" ${u?'disabled':''}><b><i style="background:${KC[o.k]||'#a99'}"></i>${o.k}</b><span>“${o.t}”</span></button>`}).join('');
+  $('sf').innerHTML='';$('sc').querySelectorAll('.scard').forEach(b=>b.onclick=()=>pickCard(+b.dataset.i))}
+function pickCard(i){const R=S.s.rounds[S.r],o=R.opts[i],last=S.r===S.s.rounds.length-1;
+  if(o.ok){room.bloom=Math.max(room.bloom||0,Math.min(1,.35+.65*(S.r+1)/S.s.rounds.length));$('sc').querySelectorAll('.scard').forEach(b=>{b.disabled=true;if(+b.dataset.i===i)b.classList.add('ok')});
+    $('sf').innerHTML=`<p class="good">${o.resp?`<b>${S.s.who}:</b> “${o.resp}” `:''}</p><p class="why">${o.why}</p><button class="btn main" id="sNext">${last?'End session':'Continue'}</button>`;
+    $('sNext').onclick=()=>{S.r++;S.tried=[];if(S.r>=S.s.rounds.length){const s=S.s;S=null;$('sess').hidden=true;$('pad').hidden=false;paused=false;s.done&&s.done()}else renderSess()}}
+  else{S.tried.push(i);missed();room.dim=50;renderSess();$('sf').innerHTML=`<p class="bad">${o.resp?`<b>${S.s.who}:</b> “${o.resp}” `:''}</p><p class="why">${o.why}</p>`}}
+function closeSession(){if(!S)return;S=null;$('sess').hidden=true;$('pad').hidden=false;paused=false}
+function sessItem(x,sess,cond){return{x,y:FLOOR-130,act:()=>{if(cond&&!cond())return;openSession(sess)}}}
+/* ================= gospel 1: intake ================= */
+const VANE='DR. ADA VANE';
+const ROOMS10=[
+/* ---------- the clinic: microskills ---------- */
+{ name:'clinic',toy:1,gospel:1,w:1300,c0:'#cfd3d6',c1:'#8e959b',spawn:60,card:'The Gospel Rooms. Put on the headphones. Walk into someone else\'s mind.',
+  hints:["Walk to the empty rig chair and tap it. That starts your first practice session.","Open questions invite a story. Reflect the feeling, not just the facts. Summarize when there's a lot.","Session answers: open question, reflect the feeling, summarize."],
+  init(){this.th=trig([[60,"My first day at the Gospel Rooms. The headphones let a counselor walk into a client's mind."],[420,"Dr. Vane's chair. She went in forty-one days ago and never woke up. Her lantern is still lit."]]);this.bloom=save.run.microskills?1:0},
+  sess:{who:'THEO · PRACTICE CLIENT',rounds:[
+   {say:"I don't really know why I'm here. My sister kind of made me come.",opts:[
+    {k:'Open question',t:'What would make coming here worth it for you?',ok:true,resp:'Honestly? I want to sleep again.',why:'Open questions (what, how, could you) invite the client to tell their story in their own words.'},
+    {k:'Closed question',t:'Did your sister force you to come?',why:'Closed questions get yes or no. Useful for facts, but they shut a story down early.'},
+    {k:'Advice',t:'You should give it a chance.',resp:'...Sure.',why:'Advice this early makes you the expert and the client passive.'},
+    {k:'Reassure',t:'Don\'t worry, everyone feels that way.',why:'Quick reassurance brushes past what he actually feels.'}]},
+   {say:"Work's been a lot. I lie awake replaying every meeting.",opts:[
+    {k:'Reflect',t:'You\'re exhausted, and worried about how things went.',ok:true,resp:'Yeah. Worried is the word.',why:'A reflection of feeling names the emotion under the words. It shows you understand, and it goes deeper than a paraphrase of the facts.'},
+    {k:'Paraphrase',t:'You think about meetings at night.',why:'That paraphrases the content. Accurate, but it misses the feeling underneath.'},
+    {k:'Question',t:'Why do you do that?',resp:'I don\'t know. Why does anyone?',why:'"Why" questions can sound like blame and push people to defend themselves.'},
+    {k:'Judge',t:'That seems like an overreaction.',resp:'...Okay.',why:'Judging breaks the relationship. He\'ll share less.'}]},
+   {say:"So there's my sister, and the job, and I haven't been sleeping, and...",opts:[
+    {k:'Summarize',t:'So three things are weighing on you: your sister, work, and sleep. Where should we start?',ok:true,resp:'Sleep. Definitely sleep.',why:'A summary pulls several threads together, checks your understanding, and helps the client choose a focus.'},
+    {k:'Closed question',t:'Is the job the main problem?',why:'That picks a focus for him with a yes/no question.'},
+    {k:'Advice',t:'Try a sleep app.',why:'Fixing one piece too early skips understanding the whole picture.'},
+    {k:'Reassure',t:'This all sounds very normal.',why:'Normalizing can help later, but right now he needs to feel heard and organized.'}]}],
+   done(){save.run.microskills=1;persist();unlock('microskills');think("The rig hums. The headphones are mine now. Somewhere inside, a door opens onto glass.",6000)}},
+  solids(){return solidsOf([[0,1300]])},
+  items(){return save.run.microskills?[]:[sessItem(900,this.sess)]},
+  far(t){for(let i=0;i<9;i++)rect(i*170+30,70,110,260,'rgba(255,255,255,.12)')},
+  mid(t){paperBg(1300,'#dcdfe0','#9aa1a6','rgba(255,255,255,.35)',t);
+    tb(240,140,300,'MICROSKILLS (IVEY): ATTENDING, OPEN QUESTIONS, ENCOURAGERS, PARAPHRASE, REFLECTION OF FEELING, SUMMARIZING',9,'#7a8a9a');
+    tb(240,250,280,'SOLER (EGAN): SIT SQUARELY, OPEN POSTURE, LEAN IN, EYE CONTACT, RELAXED',9,'#7a8a9a');
+    person(520,FLOOR,{sit:true,body:'#6a5a7a',skin:'#d9c0a8',hair:'#3a2a30',long:true,chair:'#7a7f88'});rr(500,FLOOR-80,40,6,3,'#5a6068');glowDot(560,FLOOR-40,30,'rgba(255,220,140,.6)');ctx.fillStyle='#e8c26a';rr(552,FLOOR-52,16,22,4,'#e8c26a');tp(520,FLOOR-120,VANE+' · IN SESSION, DAY 41',8,'#7a6a8a');
+    rr(870,FLOOR-70,60,10,4,'#7a7f88');rect(875,FLOOR-60,4,60,'#7a7f88');rect(921,FLOOR-60,4,60,'#7a7f88');rect(921,FLOOR-110,4,50,'#7a7f88');ctx.strokeStyle='#8e98a3';ctx.lineWidth=3;ctx.beginPath();ctx.arc(900,FLOOR-112,12,Math.PI,0);ctx.stroke();tp(900,FLOOR-140,save.run.microskills?'RIG: ACTIVE':'THE RIG · TAP TO BEGIN',9,'#6f8aa0');
+    person(1060,FLOOR,{sit:true,body:'#7a8a6a',hair:'#4a3a2a',a:.9});tp(1060,FLOOR-95,'THEO',9,'#7a8a6a');
+    planks([[0,1300]],'#a7aeb2','rgba(60,70,80,.3)')},
+  exitOpen:()=>!!save.run.microskills },
+
+/* ---------- the glass house: person-centered ---------- */
+{ name:'glass',toy:1,gospel:1,w:1350,c0:'#c9d2d6',c1:'#8c979c',spawn:60,card:'Everyone loved her as long as she never cracked.',
+  hints:["Signs hang over Clara. Tap each one to cut it down. They're the rules she believes she must follow to be loved.","Once the signs are down, talk to Clara. She needs empathy, acceptance without judgment, and honesty.","Session: empathy, unconditional positive regard, then genuineness (congruence)."],
+  init(){this.th=trig([[60,"A greenhouse made of glass, and a girl made of glass inside it. She's cracking."],[700,"\"A woman with a lantern was here before you,\" Clara whispers. \"She looked a lot like you.\""]]);this.cut=save.run.personcentered?[1,1,1]:[0,0,0];this.bloom=save.run.personcentered?1:0},
+  signs:[{x:520,t:'YOU\'RE ONLY LOVED IF YOU\'RE PERFECT'},{x:660,t:'GOOD GIRLS DON\'T GET ANGRY'},{x:800,t:'STRAIGHT A\'S OR NOTHING'}],
+  sess:{who:'CLARA',rounds:[
+   {say:"Everyone thinks I'm fine. I have to be fine.",opts:[
+    {k:'Empathy',t:'It sounds exhausting to hold everything together so no one sees you hurting.',ok:true,resp:'It is. Nobody\'s ever said that.',why:'Accurate empathic understanding: sensing her world as if it were your own, and saying it back.'},
+    {k:'Advice',t:'You should tell people how you really feel.',why:'Rogers trusted the client to find her own direction. Advice takes that away.'},
+    {k:'Reassure',t:'You seem fine to me!',resp:'...Right. Fine.',why:'That agrees with the mask instead of meeting the person behind it.'},
+    {k:'Judge',t:'Pretending all the time isn\'t healthy.',why:'Judgment is exactly what taught her to hide.'}]},
+   {say:"I yelled at my mom yesterday. I'm a terrible person.",opts:[
+    {k:'Accept',t:'I don\'t see a terrible person. I see someone who got angry, and anger makes sense.',ok:true,resp:'You\'re not disgusted with me?',why:'Unconditional positive regard: accepting the whole person, without conditions, even the parts she hates.'},
+    {k:'Judge',t:'Yelling at your mom wasn\'t okay.',why:'Conditional acceptance is the very thing that cracked her.'},
+    {k:'Advice',t:'Go apologize to her.',why:'Jumps to fixing before she feels accepted.'},
+    {k:'Question',t:'Why did you yell?',why:'"Why" can sound like a demand to justify herself.'}]},
+   {say:"Do you actually like me, or is that just your job?",opts:[
+    {k:'Genuine',t:'It isn\'t just my job. I honestly care what happens to you.',ok:true,resp:'The cracks... they\'re closing.',why:'Congruence (genuineness): the counselor is real and transparent, not hiding behind a role.'},
+    {k:'Reassure',t:'Of course! I like everyone.',why:'Not genuine. She\'d hear the script.'},
+    {k:'Interpret',t:'You\'re testing me because you fear rejection.',why:'Maybe true, but it dodges her question and makes you the expert.'},
+    {k:'Closed question',t:'Does it matter?',why:'Deflects instead of being real with her.'}]}],
+   done(){save.run.personcentered=1;persist();unlock('personcentered');think("Empathy, acceptance, genuineness. Rogers said those three conditions are enough for a person to grow. The glass is warm now.",8000)}},
+  solids(){return solidsOf([[0,1350]])},
+  items(){if(save.run.personcentered)return[];if(this.cut.includes(0))return this.signs.map((s,i)=>this.cut[i]?null:{x:s.x,y:FLOOR-170,act:()=>{this.cut[i]=1;this.bloom=Math.max(this.bloom,.1*this.cut.filter(Boolean).length);think(['A condition of worth: love she only gets if she earns it.','Another one. She learned her anger made her unlovable, so she buried it.','The last one. Her real self and the self she thinks she must be are miles apart. Rogers called that incongruence.'][this.cut.filter(Boolean).length-1],6000)}}).filter(Boolean);return[sessItem(1000,this.sess)]},
+  far(t){for(let i=0;i<8;i++){ctx.strokeStyle='rgba(255,255,255,.3)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(i*200+80,360,150,Math.PI,0);ctx.stroke()}},
+  mid(t){paperBg(1350,'#dfe8ea','#9fb0b6','rgba(190,230,220,.35)',t);
+    ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(420,FLOOR);ctx.lineTo(420,180);ctx.quadraticCurveTo(700,40,1180,180);ctx.lineTo(1180,FLOOR);ctx.stroke();for(let x=470;x<1180;x+=70)line(x,FLOOR,x,190-Math.sin((x-420)/760*Math.PI)*110);
+    tb(230,150,300,'PERSON-CENTERED (ROGERS): EMPATHY, UNCONDITIONAL POSITIVE REGARD, GENUINENESS',10,'#7aa0a0');
+    this.signs.forEach((s,i)=>{if(this.cut[i])return;ctx.strokeStyle='#5a5a60';ctx.lineWidth=1.5;line(s.x,0,s.x,210);tb(s.x,240,120,s.t,8,'#b87a7a')});
+    const crack=1-this.cut.filter(Boolean).length/3*.6-(save.run.personcentered?.4:0);
+    ctx.save();ctx.globalAlpha=.85;person(1000,FLOOR,{body:'rgba(190,225,235,.9)',skin:'rgba(220,240,245,.95)',hair:'rgba(170,210,225,.95)',long:true,dress:true});ctx.restore();
+    if(crack>0){ctx.strokeStyle=`rgba(80,90,100,${crack})`;ctx.lineWidth=1;line(996,FLOOR-60,1004,FLOOR-40);line(1004,FLOOR-40,998,FLOOR-25);line(994,FLOOR-66,988,FLOOR-56)}
+    tp(1000,FLOOR-90,'CLARA',9,'#7aa0a0');for(let i=0;i<5;i++)crystal(1080+i*30,FLOOR,30+i*8,'rgba(210,235,245,.7)');
+    planks([[0,1350]],'#a9bcc0','rgba(60,90,100,.3)')},
+  exitOpen:()=>!!save.run.personcentered },
+
+/* ---------- the opera house: Gestalt ---------- */
+{ name:'opera',toy:1,gospel:1,w:1400,c0:'#c9c2c6',c1:'#7d7378',spawn:60,card:'She has been singing to an empty seat for nine years.',
+  hints:["Three spotlights: THEN, NOW and LATER. Vera can't hear you while she's lost in the past or the future. Light only NOW.","Gestalt stays in the here and now. Then talk to Vera on the stage.","Session: ask what she feels right now, then the empty chair, then have her switch chairs."],
+  init(){this.th=trig([[60,"An opera house, overgrown. A singer on the stage, and in the spotlight, one empty chair."]]);this.L=save.run.gestalt?[0,1,0]:[1,0,1];this.bloom=save.run.gestalt?1:0},
+  sess:{who:'VERA',rounds:[
+   {say:"Mother always said I'd never be a real singer. She died a week before my debut.",opts:[
+    {k:'Here and now',t:'What are you feeling right now, as you say that?',ok:true,resp:'My chest. It\'s tight. Like a note I can\'t let go of.',why:'Gestalt focuses on present awareness: what and how, here and now, not the story about then.'},
+    {k:'Question',t:'Why do you think she said that?',why:'"Why" invites explaining and intellectualizing. Gestalt asks "what" and "how" instead.'},
+    {k:'Interpret',t:'You\'re still trying to win her approval.',why:'An interpretation hands her an insight. Gestalt wants her to discover it by experiencing it.'},
+    {k:'Reassure',t:'I\'m sure she was proud of you.',why:'Reassurance smooths over the very feeling that needs room.'}]},
+   {say:"I never got to say anything to her. It just... stopped.",opts:[
+    {k:'Empty chair',t:'Imagine your mother is sitting in that chair. Tell her.',ok:true,resp:'(to the chair) You never once came to hear me sing.',why:'The empty chair technique brings unfinished business into the present so it can be felt and finished.'},
+    {k:'Reflect',t:'You never got closure.',why:'Kind and accurate, but it keeps her talking ABOUT it. Gestalt wants her to experience it.'},
+    {k:'Advice',t:'Maybe write her a letter someday.',why:'"Someday" moves away from the here and now.'},
+    {k:'Closed question',t:'Is this grief?',why:'A label won\'t move the feeling.'}]},
+   {say:"(to the chair) You never once came to hear me sing.",opts:[
+    {k:'Gestalt',t:'Now sit in her chair. Answer as your mother.',ok:true,resp:'(as Mother) I was afraid you\'d leave me behind.',why:'Switching chairs (two-chair dialogue) lets her own both sides and integrate them.'},
+    {k:'Reassure',t:'That must have hurt so much.',why:'Warm, but it interrupts the experiment right when it\'s working.'},
+    {k:'Interpret',t:'You\'re angry at her.',why:'Let her find the anger herself. Naming it for her takes it away.'},
+    {k:'Advice',t:'Try to forgive her.',why:'Forgiveness can\'t be prescribed; it comes from finishing the business.'}]}],
+   done(){save.run.gestalt=1;persist();unlock('gestalt');think("She sings. The whole house lights up. Unfinished business, finished. Gestalt: awareness in the here and now makes a person whole.",8000)}},
+  solids(){return solidsOf([[0,1400]])},
+  items(){if(save.run.gestalt)return[];const it=[[300,0],[400,1],[500,2]].map(([x,i])=>({x,y:FLOOR-120,act:()=>{this.L[i]=1-this.L[i];if(this.L[0]===0&&this.L[1]===1&&this.L[2]===0){this.bloom=Math.max(this.bloom,.3);think("Only NOW is lit. Vera looks up. She can hear me.",4000)}}}));if(this.L[0]===0&&this.L[1]===1&&this.L[2]===0)it.push(sessItem(960,this.sess));else it.push({x:960,y:FLOOR-130,act:()=>{missed(.4);think(this.L[0]?"She's lost in THEN: replaying the past. She can't hear me.":this.L[2]?"She's drifting to LATER: worrying about the future. She can't hear me.":"The stage is dark. She needs the NOW light.",6000)}});return it},
+  far(t){for(let i=0;i<7;i++){ctx.strokeStyle='rgba(120,90,70,.3)';ctx.lineWidth=10;ctx.beginPath();ctx.arc(i*240+100,300,90,Math.PI,0);ctx.stroke()}},
+  mid(t){paperBg(1400,'#ddd2cc','#8a7e7a','rgba(200,150,120,.3)',t);
+    rr(700,FLOOR-30,560,30,4,'#7a5a44');for(let i=0;i<5;i++){ctx.strokeStyle='rgba(120,30,40,.5)';ctx.lineWidth=18;line(720+i*130,40,720+i*130,FLOOR-40)}
+    tb(240,150,300,'GESTALT (PERLS): HERE AND NOW, AWARENESS, UNFINISHED BUSINESS',10,'#b8907a');
+    [[300,'THEN',0],[400,'NOW',1],[500,'LATER',2]].forEach(([x,n,i])=>{rr(x-14,FLOOR-80,28,80,5,'#5a4a44');ctx.fillStyle=this.L[i]?'#ffe08a':'#4a3a34';ctx.beginPath();ctx.arc(x,FLOOR-92,10,0,7);ctx.fill();tp(x,FLOOR-118,n,9,this.L[i]?'#d8a84a':'#8a7a74')});
+    const now=this.L[1]&&!this.L[0]&&!this.L[2];if(now||save.run.gestalt){ctx.save();ctx.globalCompositeOperation='lighter';ctx.fillStyle='rgba(255,240,200,.18)';ctx.beginPath();ctx.moveTo(1060,0);ctx.lineTo(1080,0);ctx.lineTo(1120,FLOOR-30);ctx.lineTo(1020,FLOOR-30);ctx.fill();ctx.restore()}
+    ctx.strokeStyle='#f4efe6';ctx.lineWidth=3;const cx=1070;line(cx-12,FLOOR-60,cx+12,FLOOR-60);line(cx-12,FLOOR-60,cx-12,FLOOR-30);line(cx+12,FLOOR-60,cx+12,FLOOR-30);line(cx+12,FLOOR-60,cx+12,FLOOR-95);line(cx-12,FLOOR-95,cx+12,FLOOR-95);
+    ctx.save();ctx.translate(960,FLOOR-30);for(let i=0;i<6;i++){ctx.strokeStyle=`rgba(170,110,220,${.5-.06*i})`;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,-60);ctx.bezierCurveTo(-30-i*8,-80+Math.sin(t*.05+i)*10,-50-i*10,-20,-70-i*12,-10+Math.sin(t*.04+i)*8);ctx.stroke()}ctx.restore();
+    person(960,FLOOR-30,{body:'#e8e0d8',skin:'#cfc4dc',hair:'#7a4ab0',long:true,dress:true,up:!!save.run.gestalt,out:!save.run.gestalt});tp(960,FLOOR-130,'VERA',9,'#9a6ac0');
+    for(let i=0;i<14;i++)rr(80+i*44,FLOOR-28,34,28,6,'rgba(120,30,40,.55)');
+    planks([[0,1400]],'#8a7068','rgba(50,30,30,.3)')},
+  exitOpen:()=>!!save.run.gestalt },
+
+/* ---------- the desert of clocks: existential ---------- */
+{ name:'desert',toy:1,gospel:1,w:1500,c0:'#d8ccb8',c1:'#9c8a70',spawn:60,card:'Out here, every clock is melting, and nobody is coming to wind them.',
+  hints:["Four stones are half buried in the sand. Tap each one to uncover it. Then the hourglass turns, and you can reach Elias.","The stones are Yalom's four givens of existence: death, freedom, isolation, meaninglessness.","Session: help him find meaning, own his choices, and meet you in the moment."],
+  init(){this.th=trig([[60,"A desert of melting clocks. A man sits under a giant hourglass, watching the sand fall."]]);this.dug=save.run.existential?[1,1,1,1]:[0,0,0,0];this.bloom=save.run.existential?1:0},
+  stones:[{x:300,n:'DEATH',t:'We all die. Facing it can make life matter more.'},{x:470,n:'FREEDOM',t:'We are free, which means we are responsible for our choices.'},{x:640,n:'ISOLATION',t:'No one can fully share our inner world.'},{x:810,n:'MEANINGLESSNESS',t:'Life has no built-in meaning. We have to make it.'}],
+  sess:{who:'ELIAS',rounds:[
+   {say:"What's the point? I'm sixty. I'll die, and none of this will matter.",opts:[
+    {k:'Meaning',t:'What has mattered to you, even knowing it won\'t last forever?',ok:true,resp:'My students. Thirty years of them.',why:'Frankl (logotherapy): people can find meaning even in suffering. Meaning is created, not handed out.'},
+    {k:'Reassure',t:'You have plenty of time left!',why:'Dodges the real concern. Existential work faces death instead of denying it.'},
+    {k:'Advice',t:'Maybe pick up a new hobby.',why:'A hobby won\'t answer "what\'s the point?"'},
+    {k:'Closed question',t:'Are you feeling depressed?',why:'Labeling it skips the deeper question he\'s asking.'}]},
+   {say:"My life just happened to me. I never chose any of it.",opts:[
+    {k:'Responsibility',t:'Even not choosing is a choice. What are you choosing right now?',ok:true,resp:'...To sit here and wait. That\'s a choice, isn\'t it.',why:'Freedom comes with responsibility. Existential counselors help clients own their choices and live authentically.'},
+    {k:'Reassure',t:'None of that was your fault.',why:'Comforting, but it keeps him a passenger in his own life.'},
+    {k:'Judge',t:'That sounds like an excuse.',why:'Confrontation without care just makes him defensive.'},
+    {k:'Interpret',t:'You\'re afraid of failing.',why:'Possibly, but he needs to discover his freedom, not hear a diagnosis.'}]},
+   {say:"Even with my wife beside me, I feel completely alone.",opts:[
+    {k:'Here and now',t:'Right now, in this room, I\'m here with you. What\'s that like?',ok:true,resp:'It\'s... less alone. Strange.',why:'The real, present relationship (Buber\'s "I-Thou") is how existential isolation is met, not solved.'},
+    {k:'Advice',t:'Talk to your wife about it tonight.',why:'Points outward before he feels met right here.'},
+    {k:'Question',t:'How long has this been going on?',why:'Gathering history moves away from the encounter.'},
+    {k:'Reassure',t:'Everyone feels lonely sometimes.',why:'True, but it shrinks what he\'s sharing.'}]}],
+   done(){save.run.existential=1;persist();unlock('existential');think("The clocks stop melting. Death, freedom, isolation, meaninglessness: we can't escape them, but we can face them honestly. That's existential therapy (Yalom, Frankl, May).",8500)}},
+  solids(){return[...solidsOf([[0,1500]]),...(this.dug.every(Boolean)?[]:[{x:960,y:FLOOR-240,w:26,h:240}])]},
+  items(){if(save.run.existential)return[];if(!this.dug.every(Boolean))return this.stones.map((s,i)=>this.dug[i]?null:{x:s.x,y:FLOOR-110,act:()=>{this.dug[i]=1;this.bloom=Math.max(this.bloom,.08*this.dug.filter(Boolean).length);think(s.n+': '+s.t,6000);if(this.dug.every(Boolean))setTimeout(()=>think("The hourglass turns over. The sand wall falls.",3000),6100)}}).filter(Boolean);return[sessItem(1150,this.sess)]},
+  far(t){ctx.fillStyle='rgba(200,170,130,.35)';for(let i=0;i<8;i++){ctx.beginPath();ctx.ellipse(i*220+60,360,180,60,0,Math.PI,0);ctx.fill()}},
+  mid(t){paperBg(1500,'#efe2c8','#b8a07c','rgba(240,200,150,.35)',t);
+    for(let i=0;i<6;i++){const x=150+i*230,y=120+(i%3)*40;ctx.fillStyle='rgba(255,250,240,.8)';ctx.beginPath();ctx.ellipse(x,y,24,18,Math.sin(t*.01+i)*.3,0,7);ctx.fill();ctx.fillStyle='rgba(255,250,240,.6)';ctx.beginPath();ctx.moveTo(x-10,y+12);ctx.quadraticCurveTo(x,y+40+Math.sin(t*.02+i)*5,x+4,y+52);ctx.lineTo(x+8,y+12);ctx.fill();ctx.strokeStyle='#5a4a3a';ctx.lineWidth=1.5;line(x,y,x+8,y-8);line(x,y,x,y-12)}
+    tb(240,150,320,'EXISTENTIAL (YALOM, FRANKL, MAY): DEATH, FREEDOM, ISOLATION, MEANINGLESSNESS',10,'#c9a24a');
+    this.stones.forEach((s,i)=>{const h=this.dug[i]?90:30;rr(s.x-22,FLOOR-h,44,h,4,'#a8946e');if(this.dug[i])tp(s.x,FLOOR-h-16,s.n,8,'#8a6a3a');ctx.fillStyle='#d8c49c';ctx.beginPath();ctx.ellipse(s.x,FLOOR,40,8,0,0,7);ctx.fill()});
+    if(!this.dug.every(Boolean)){rr(960,FLOOR-240,26,240,6,'#c8b088')}
+    const hx=1150;ctx.strokeStyle='#6a5a3a';ctx.lineWidth=4;line(hx-50,FLOOR-260,hx+50,FLOOR-260);line(hx-50,FLOOR-10,hx+50,FLOOR-10);ctx.fillStyle='rgba(255,255,255,.3)';ctx.beginPath();ctx.moveTo(hx-40,FLOOR-255);ctx.lineTo(hx+40,FLOOR-255);ctx.lineTo(hx+4,FLOOR-135);ctx.lineTo(hx+40,FLOOR-15);ctx.lineTo(hx-40,FLOOR-15);ctx.lineTo(hx-4,FLOOR-135);ctx.closePath();ctx.fill();ctx.fillStyle='#d8b878';ctx.fillRect(hx-2,FLOOR-135,4,120);
+    person(hx-80,FLOOR,{sit:true,body:'#7a6a5a',hair:'#d8d8d8',skin:'#d9b99c',chair:'#6a5a4a'});tp(hx-80,FLOOR-110,'ELIAS',9,'#8a6a3a');
+    planks([[0,1500]],'#c9b088','rgba(110,80,40,.25)')},
+  exitOpen:()=>!!save.run.existential }
+];
+
+/* ================= gospel 2: the machine ================= */
+const THOUGHTS=[{t:'"If I mess up this report, I\'ll get fired and lose my house."',a:0},{t:'"I got one thing wrong, so I\'m a total failure."',a:1},{t:'"My boss didn\'t smile. She thinks I\'m useless."',a:2},{t:'"I should never, ever make mistakes."',a:3},{t:'"I stuttered once, so the whole talk was ruined."',a:1},{t:'"They\'re whispering. They must be talking about me."',a:2}];
+const DIST=['CATASTROPHIZING','ALL-OR-NOTHING','MIND READING','SHOULD STATEMENTS'];
+const DWHY=['Jumping to the worst possible outcome is catastrophizing.','Seeing things in black and white, total success or total failure, is all-or-nothing thinking.','Assuming you know what others think without evidence is mind reading.','Rigid rules about how you or others "should" or "must" be are should statements.'];
+const ABCB=[{label:'A: HE DIDN\'T TEXT BACK',k:0},{label:'B: HE MUST TEXT, OR I\'M UNLOVABLE',k:1},{label:'C: PANIC, AND 40 TEXTS',k:2},{label:'D: WHERE\'S THE PROOF I\'M UNLOVABLE?',k:3},{label:'E: I\'D PREFER A TEXT, BUT I\'M OKAY',k:4}];
+const ABCN=['A · ACTIVATING EVENT','B · BELIEF','C · CONSEQUENCE','D · DISPUTE','E · EFFECTIVE NEW BELIEF'];
+const HIER=[{label:'LOOK AT A PHOTO OF AN ELEVATOR',k:0,s:10},{label:'STAND NEAR AN ELEVATOR',k:1,s:30},{label:'PRESS THE BUTTON',k:2,s:50},{label:'STEP IN, DOORS OPEN',k:3,s:70},{label:'RIDE ONE FLOOR',k:4,s:90}];
+const ROOMS11=[
+/* ---------- the thought factory: CBT ---------- */
+{ name:'factory',toy:1,gospel:1,w:1400,c0:'#bfc2c4',c1:'#73787c',spawn:60,card:'The machine makes the same thought, every morning, forever.',
+  hints:["Thought boxes come down the line. Read each one and drop it into the chute for its distortion.","Worst outcome = catastrophizing. Total success or total failure = all-or-nothing. Knowing what others think = mind reading. Rigid rules = should statements.","Then talk to Bram: examine the evidence, build a balanced thought, and give homework."],
+  init(){this.th=trig([[60,"A factory. A giant machine-man runs the line, and every box it stamps is a thought."],[880,"\"She came through here with a lantern,\" Bram rumbles. \"Asked me if I'd seen a girl named Remy.\""]]);this.k=save.run.cbt?6:0;this.bloom=save.run.cbt?1:0},
+  sess:{who:'BRAM',rounds:[
+   {say:"I'm worthless. I can't do anything right.",opts:[
+    {k:'Evidence',t:'What\'s the evidence for that thought? And what\'s the evidence against it?',ok:true,resp:'Against it? ...I fixed the line twice last week.',why:'Socratic questioning: test the automatic thought like a hypothesis. That\'s collaborative empiricism.'},
+    {k:'Reassure',t:'You\'re not worthless!',why:'Arguing for him doesn\'t teach him to examine his own thoughts.'},
+    {k:'Interpret',t:'That belief comes from your childhood.',why:'CBT works mostly in the present, testing thoughts rather than digging up the past.'},
+    {k:'Advice',t:'Just think positive.',why:'Positive thinking isn\'t CBT. Balanced, evidence-based thinking is.'}]},
+   {say:"So... I did fix the line. Twice.",opts:[
+    {k:'Reframe',t:'So a more balanced thought might be: "I make mistakes, and I also fix things."',ok:true,resp:'That one I can actually believe.',why:'Cognitive restructuring: replace the distorted thought with a balanced, realistic one.'},
+    {k:'Judge',t:'See? You were being dramatic.',why:'Shaming him for the thought makes him hide it next time.'},
+    {k:'Closed question',t:'So you\'re fine now?',why:'One insight doesn\'t erase a core belief. Keep building.'},
+    {k:'Free associate',t:'Say whatever comes to mind.',why:'That\'s a psychoanalytic technique, not CBT.'}]},
+   {say:"But the thought comes back every single morning.",opts:[
+    {k:'Plan',t:'This week, try a thought record: the thought, the evidence, and a balanced version.',ok:true,resp:'Homework. Like a real job.',why:'CBT uses homework, like thought records, so clients practice catching and testing thoughts between sessions.'},
+    {k:'Advice',t:'Just stop thinking it.',why:'Thought suppression usually makes thoughts come back stronger.'},
+    {k:'Reassure',t:'It\'ll go away on its own.',why:'Core beliefs change with practice, not waiting.'},
+    {k:'Interpret',t:'Mornings remind you of your father.',why:'An interpretation, not a CBT skill.'}]}],
+   done(){save.run.cbt=1;persist();unlock('cbt');think("The line slows. The boxes come out a softer color. Beck: change the thoughts, and the feelings and behavior change with them.",8000)}},
+  solids(){return[...solidsOf([[0,1400]]),...(this.k<6?[{x:1000,y:FLOOR-240,w:26,h:240}]:[])]},
+  items(){if(save.run.cbt)return[];if(this.k<6)return[260,400,540,680].map((x,i)=>({x,y:FLOOR-120,act:()=>{const b=THOUGHTS[this.k];if(b.a===i){this.k++;this.bloom=Math.max(this.bloom,.05*this.k);think(DWHY[i],5500)}else{missed();think(`That chute is ${DIST[i].toLowerCase()}. Read the box again. ${DWHY[b.a]}`,7000)}}}));return[sessItem(1180,this.sess)]},
+  far(t){for(let i=0;i<8;i++){rect(i*200+40,40,30,320,'rgba(60,60,64,.35)');ctx.fillStyle='rgba(80,80,84,.25)';ctx.beginPath();ctx.arc(i*200+55,40+Math.sin(t*.02+i)*6,30,0,7);ctx.fill()}},
+  mid(t){paperBg(1400,'#c8cacb','#7a7f82','rgba(160,160,170,.3)',t);
+    rect(180,FLOOR-170,560,12,'#4a4c50');for(let x=190;x<740;x+=24){ctx.fillStyle='#5e6064';ctx.beginPath();ctx.arc(x+((t*1.5)%24),FLOOR-164,5,0,7);ctx.fill()}
+    if(this.k<6)tb(460,FLOOR-215,330,'BOX '+(this.k+1)+' OF 6: '+THOUGHTS[this.k].t,10,'#8a8f96');else tb(460,FLOOR-215,260,'THE LINE IS SORTED',11,'#7fae86');
+    DIST.forEach((n,i)=>{const x=260+i*140;rr(x-36,FLOOR-80,72,80,6,'#5a5d62');rr(x-28,FLOOR-70,56,30,4,'#2e3034');tp(x,FLOOR-100,n,8,'#8a8f96')});
+    tb(240,110,300,'CBT (BECK): AUTOMATIC THOUGHTS → FEELINGS → BEHAVIOR. CATCH THE THOUGHT, TEST IT.',10,'#8a8f96');
+    ctx.save();ctx.translate(1180,FLOOR);ctx.fillStyle='#8a8e94';rr(-60,-200,120,160,14,'#8a8e94');rr(-36,-260,72,64,12,'#9a9ea4');ctx.fillStyle='#ffe08a';ctx.beginPath();ctx.arc(-14,-230,7,0,7);ctx.arc(14,-230,7,0,7);ctx.fill();rr(-24,-150,48,30,6,'#ffd166');rect(-50,-40,22,40,'#6a6e74');rect(28,-40,22,40,'#6a6e74');ctx.strokeStyle='#6a6e74';ctx.lineWidth=14;line(-60,-180,-110,-120);line(60,-180,110,-120);ctx.restore();tp(1180,FLOOR-280,'BRAM',9,'#8a8f96');
+    if(this.k<6)rr(1000,FLOOR-240,26,240,6,'#6a6e74');
+    planks([[0,1400]],'#8a8f93','rgba(40,40,44,.3)')},
+  exitOpen:()=>!!save.run.cbt },
+
+/* ---------- the ABC engine: REBT ---------- */
+{ name:'abc',toy:1,gospel:1,w:1350,c0:'#d6c6bc',c1:'#8e7a6e',spawn:60,card:'Five sockets. Five pieces. One phone that never stops buzzing.',
+  hints:["Carry each piece of Delia's story into the engine's sockets, A through E, in order.","A is what happened. B is what she believes about it. C is how she feels and acts. D argues with B. E is the healthier belief.","Then talk to Delia: dispute the 'can't stand it,' dispute the 'worthless,' then offer self-acceptance."],
+  init(){this.th=trig([[60,"An engine with five empty sockets, and a woman staring at a phone that won't stop buzzing."]]);const xs=[140,210,280,350,420],ord=shuffle([0,1,2,3,4]);this.bl=ord.map((k,i)=>Object.assign({},ABCB[k],{x:xs[i],fy:FLOOR}));this.n=save.run.rebt?5:0;if(this.n>=5)this.bl.forEach(b=>b.placed=true);this.bloom=save.run.rebt?1:0},
+  sx:i=>560+i*90,
+  sess:{who:'DELIA',rounds:[
+   {say:"It's awful. I can't stand it when he ignores me.",opts:[
+    {k:'Dispute',t:'Can\'t stand it? Or really, really don\'t like it? You\'re standing it right now.',ok:true,resp:'...Okay. I hate it. But I\'m standing it.',why:'Ellis disputes "I-can\'t-stand-it-itis" (low frustration tolerance) and "awfulizing." REBT is direct and active.'},
+    {k:'Reflect',t:'You feel hurt and ignored.',why:'Fine for rapport, but REBT moves quickly to challenging the irrational belief.'},
+    {k:'Advice',t:'Just put your phone away.',why:'Changes the behavior but leaves the belief untouched.'},
+    {k:'Reassure',t:'I\'m sure he\'ll text soon.',why:'If he does, the belief never gets tested.'}]},
+   {say:"If he leaves me, it means I'm worthless.",opts:[
+    {k:'Dispute',t:'Does one person leaving make your whole self worthless? Where is that rule written?',ok:true,resp:'Nowhere, I guess. It just feels like it.',why:'Disputing global self-rating: one event can\'t rate a whole human being.'},
+    {k:'Reassure',t:'He would never leave you.',why:'Reassurance protects the belief instead of challenging it.'},
+    {k:'Interpret',t:'You fear abandonment from childhood.',why:'REBT focuses on the belief now, not where it came from.'},
+    {k:'Judge',t:'That\'s a pretty dramatic thing to say.',why:'Disputing the belief is different from shaming the person.'}]},
+   {say:"So what am I supposed to believe instead?",opts:[
+    {k:'Accept',t:'That you\'re worthwhile because you exist, not because of a text. That\'s unconditional self-acceptance.',ok:true,resp:'Unconditional. I like that word.',why:'Ellis: unconditional self-acceptance. Prefer things, but don\'t demand them.'},
+    {k:'Advice',t:'Find a guy who actually texts back.',why:'Swapping boyfriends won\'t change the "must."'},
+    {k:'Closed question',t:'Do you love him?',why:'Off target. The belief is the problem.'},
+    {k:'Reassure',t:'You\'ll figure it out.',why:'She asked for a new belief. Give her one.'}]}],
+   done(){save.run.rebt=1;persist();unlock('rebt');think("The phone stops buzzing. It wasn't the text that upset her. It was the 'must.' Ellis: it's our beliefs about events, not the events, that disturb us.",8500)}},
+  solids(){return[...solidsOf([[0,1350]]),...(this.n<5?[{x:1030,y:FLOOR-240,w:26,h:240}]:[])]},
+  items(){if(save.run.rebt)return[];if(this.n<5){if(P.carry)return[{x:this.sx(this.n),y:FLOOR-130,act:()=>{const c=P.carry;P.carry=null;c.held=false;if(c.k===this.n){c.placed=true;this.n++;this.bloom=Math.max(this.bloom,.06*this.n);think(ABCN[c.k]+'. '+(this.n<5?'Next socket.':'The engine turns over.'),4000)}else{homeOf(c);missed();think(`That's ${ABCN[c.k].toLowerCase()}, but this socket is ${ABCN[this.n].toLowerCase()}.`,6000)}}}];return pickables(this.bl,c=>holdItem(c))}return[sessItem(1180,this.sess)]},
+  drop(){dropHome()},
+  far(t){for(let i=0;i<8;i++){ctx.fillStyle='rgba(120,90,80,.15)';ctx.beginPath();ctx.arc(i*200+80,200,70,0,7);ctx.fill()}},
+  mid(t){paperBg(1350,'#e2d4ca','#9a8578','rgba(210,150,140,.3)',t);
+    tb(250,140,320,'REBT (ELLIS): A + B = C. IT\'S THE BELIEF (B), NOT THE EVENT (A), THAT CAUSES THE FEELING (C).',10,'#c97a5a');
+    rr(520,FLOOR-170,460,120,12,'#6a5a54');for(let i=0;i<5;i++){const x=this.sx(i),f=i<this.n;rr(x-30,FLOOR-150,60,70,6,f?'#e8a07a':'#4a3e3a');sign(x,FLOOR-110,'ABCDE'[i],18,f?'#fff':'#8a7a74');tp(x,FLOOR-185-(i%2)*20,ABCN[i],7,'#c97a5a')}
+    const near=nearTag(this.bl,c=>!c.held&&!c.placed);this.bl.forEach(c=>{if(c.held||c.placed)return;rr(c.x-14,FLOOR-24,28,24,4,'#e8a07a');sign(c.x,FLOOR-7,'ABCDE'[c.k],12,'#fff');if(c===near&&!P.carry)drawTag(c.x,FLOOR-30,c.label)});
+    person(1180,FLOOR,{sit:true,body:'#b8605a',hair:'#2a1a18',long:true,chair:'#7a6a64'});rr(1190,FLOOR-70,10,16,2,'#2a2a30');if(!save.run.rebt&&(T>>3)%4<2)sign(1210,FLOOR-80,'bzz',9,'#c97a5a');tp(1180,FLOOR-115,'DELIA',9,'#c97a5a');
+    if(this.n<5)rr(1030,FLOOR-240,26,240,6,'#7a6a64');
+    planks([[0,1350]],'#a89080','rgba(70,40,30,.3)')},
+  exitOpen:()=>!!save.run.rebt },
+
+/* ---------- the fear ladder: behavioral ---------- */
+{ name:'ladder',toy:1,gospel:1,w:1300,c0:'#c4ccd0',c1:'#7c8a92',spawn:60,card:'Otto built the elevator shaft himself, out of every time he ran away.',
+  hints:["First, build Otto's fear hierarchy: carry the five cards to the ladder from least scary (bottom) to most scary (top).","Then climb it like Otto would: on each rung, tap RELAX before going higher. If you rush, your fear spikes and you slide down.","Order: photo, stand near, press button, step in, ride one floor."],
+  init(){this.th=trig([[60,"An elevator shaft that goes up forever. A man named Otto won't go near it."]]);const xs=[120,190,260,330,400],ord=shuffle([0,1,2,3,4]);this.cd=ord.map((k,i)=>Object.assign({},HIER[k],{x:xs[i],fy:FLOOR}));this.n=save.run.behavioral?5:0;if(this.n>=5)this.cd.forEach(c=>c.placed=true);this.rel=save.run.behavioral?[1,1,1,1,1]:[0,0,0,0,0];this.suds=0;this.bloom=save.run.behavioral?1:0},
+  rx:i=>620+i*70,ry:i=>FLOOR-40-i*45,
+  sess:{who:'OTTO',rounds:[
+   {say:"Just looking at that elevator makes my heart pound.",opts:[
+    {k:'Relax',t:'Let\'s slow your breathing first, then stay with the picture until the fear drops.',ok:true,resp:'In... and out. Okay. It\'s a 30 now, not a 60.',why:'Systematic desensitization (Wolpe): pair relaxation with each step of the hierarchy. Calm and fear can\'t fully coexist (reciprocal inhibition).'},
+    {k:'Expose',t:'Let\'s ride it to the top floor right now.',resp:'NO.',why:'That\'s flooding: maximum exposure all at once. It can work, but it isn\'t gradual and he didn\'t agree to it.'},
+    {k:'Reassure',t:'Elevators are perfectly safe.',why:'He already knows that. Fear isn\'t changed by facts alone.'},
+    {k:'Interpret',t:'You feel trapped in your marriage.',why:'Behavior therapy targets the learned fear itself, not hidden meanings.'}]},
+   {say:"I made it to step three. Then I ran.",opts:[
+    {k:'Encourage',t:'Step three is real progress. Let\'s go back to step two and build from there.',ok:true,resp:'Back to two. I can do two.',why:'Reinforce progress and shape the behavior in small steps (successive approximations).'},
+    {k:'Judge',t:'You have to stop running.',why:'Punishing the attempt makes him less likely to try again.'},
+    {k:'Advice',t:'Just push through it next time.',why:'Pushing past the hierarchy skips the relaxation pairing.'},
+    {k:'Closed question',t:'So it didn\'t work?',why:'It did work. Three steps is progress.'}]},
+   {say:"Why does staying make it better? Running feels so good.",opts:[
+    {k:'Question',t:'Running feels good, so your brain learns to run again. If you stay, the fear peaks and then falls.',ok:true,resp:'So running is what keeps it alive.',why:'Escape is negatively reinforced (fear goes away), so avoidance grows. Staying lets fear habituate and extinguish.'},
+    {k:'Reassure',t:'It just does, trust me.',why:'Clients do better when they understand the learning behind it.'},
+    {k:'Interpret',t:'Running protects you from your feelings.',why:'Psychodynamic framing. The behavioral answer is reinforcement.'},
+    {k:'Advice',t:'Stop thinking about it so much.',why:'Doesn\'t explain anything.'}]}],
+   done(){save.run.behavioral=1;persist();unlock('behavioral');think("Otto steps into the elevator. Learned fears can be unlearned, one rung at a time.",7000)}},
+  solids(){const s=solidsOf([[0,1300]]);for(let i=0;i<this.n;i++)s.push({x:this.rx(i)-30,y:this.ry(i),w:60,h:10});if(!this.rel[4])s.push({x:1000,y:FLOOR-300,w:26,h:300});return s},
+  items(){if(save.run.behavioral&&this.rel[4])return[];if(this.n<5){if(P.carry)return[{x:this.rx(this.n),y:FLOOR-150,act:()=>{const c=P.carry;P.carry=null;c.held=false;if(c.k===this.n){c.placed=true;this.n++;think(this.n<5?'Rung '+this.n+' of 5. SUDS '+c.s+'.':'The fear hierarchy is built: least scary at the bottom, most scary at the top. Now climb it, relaxing on every rung.',6000)}else{homeOf(c);missed();think(`That one rates ${c.s} on the fear scale (SUDS). This rung needs the next-least-scary step.`,6500)}}}];return pickables(this.cd,c=>holdItem(c))}
+    const it=[];for(let i=0;i<5;i++){if(!this.rel[i])it.push({x:this.rx(i),y:this.ry(i)-40,fy:this.ry(i),act:()=>{this.rel[i]=1;this.suds=Math.max(0,this.suds-40);this.bloom=Math.max(this.bloom,.06*(i+1));think('Breathe in, breathe out. Fear drops. Rung '+(i+1)+' feels safe now.',3000)}})}
+    if(this.rel[4]&&!save.run.behavioral)it.push(sessItem(1150,this.sess));return it},
+  drop(){dropHome()},
+  update(){for(let i=1;i<5;i++){if(!this.rel[i-1]&&P.on&&Math.abs(P.y+P.h-this.ry(i))<4&&Math.abs(P.x+11-this.rx(i))<34){this.suds=100;missed(.5);think("Too fast. My heart is pounding, SUDS 100. I slide back down. Relax on each rung first.",5000);respawn(560)}}if(this.suds>0)this.suds-=.3},
+  far(t){for(let i=0;i<7;i++)rect(i*220+40,50,16,330,'rgba(60,70,80,.3)')},
+  mid(t){paperBg(1300,'#d2d9dc','#86949c','rgba(150,190,210,.3)',t);
+    tb(250,140,330,'SYSTEMATIC DESENSITIZATION (WOLPE): RELAXATION + A FEAR HIERARCHY, ONE STEP AT A TIME',10,'#7ab0a0');
+    for(let i=0;i<5;i++){const x=this.rx(i),y=this.ry(i),c=this.cd.find(c=>c.placed&&c.k===i);if(c){rr(x-30,y,60,10,3,this.rel[i]?'#7ab0a0':'#c9d6dc');sign(x,y+24,String(HIER[i].s),9,'#3a5a6a');if(!this.rel[i]&&this.n>=5&&(i===0||this.rel[i-1]))tp(x,y-18,'RELAX',8,'#7ab0a0')}else{ctx.strokeStyle='rgba(60,90,110,.35)';ctx.setLineDash([5,5]);ctx.strokeRect(x-30,y,60,10);ctx.setLineDash([])}}
+    rect(588,FLOOR-260,4,260,'#6a7a84');rect(938,FLOOR-260,4,260,'#6a7a84');
+    rr(1040,140,120,40,6,'#fffaf2');sign(1100,166,'SUDS '+Math.round(this.suds),12,this.suds>60?'#b8323f':'#3a5a6a');
+    const near=nearTag(this.cd,c=>!c.held&&!c.placed);this.cd.forEach(c=>{if(c.held||c.placed)return;rr(c.x-14,FLOOR-20,28,20,3,'#c9d6dc');sign(c.x,FLOOR-6,String(c.s),9,'#3a5a6a');if(c===near&&!P.carry)drawTag(c.x,FLOOR-26,c.label)});
+    if(!this.rel[4])rr(1000,FLOOR-300,26,300,6,'#7a8a94');
+    rr(1110,FLOOR-170,90,170,4,'#9aa6ac');rect(1153,FLOOR-170,4,170,'#7a8a94');person(1240,FLOOR,{body:'#5a6a7a',hair:'#3a2a2a'});tp(1240,FLOOR-80,'OTTO',9,'#5a7a8a');
+    planks([[0,1300]],'#8f9da4','rgba(40,60,70,.3)')},
+  exitOpen(){return!!save.run.behavioral} },
+
+/* ---------- the looping station: reality therapy ---------- */
+{ name:'station',toy:1,gospel:1,w:1300,c0:'#c9c4bc',c1:'#857c70',spawn:60,card:'The train goes around and around. Jules keeps buying the same ticket.',
+  hints:["Jules's train is stuck in a loop. Throw the four track switches in WDEP order to send it somewhere new.","W: Wants. D: Doing. E: Evaluation. P: Plan. That's Wubbolding's WDEP.","Then talk to Jules: ask what she wants, what she's doing, whether it's working, and plan."],
+  init(){this.th=trig([[60,"A train station where one train runs in a circle. Jules sits on the platform with a stack of identical tickets."]]);this.sw=[];this.bloom=save.run.reality?1:0;this.ok=!!save.run.reality},
+  sess:{who:'JULES',rounds:[
+   {say:"Everyone keeps telling me what to do with my life.",opts:[
+    {k:'Wants',t:'What do YOU want?',ok:true,resp:'My own place. Somewhere that\'s mine.',why:'W: explore wants and needs. Glasser\'s choice theory says we all choose behavior to meet five needs: survival, love and belonging, power, freedom, and fun.'},
+    {k:'Advice',t:'Maybe listen to them a little.',why:'Reality therapy puts responsibility on the client\'s own choices.'},
+    {k:'Interpret',t:'You resent authority because of your father.',why:'Reality therapy stays in the present and avoids digging into the past.'},
+    {k:'Reflect',t:'You feel controlled.',why:'Not wrong, but reality therapy moves to what she wants.'}]},
+   {say:"I want my own place. I'm saving... sort of.",opts:[
+    {k:'Doing',t:'What are you doing right now to get there?',ok:true,resp:'Honestly? Spending it all on weekends.',why:'D: focus on current behavior. Glasser called the whole package "total behavior": acting, thinking, feeling, physiology. Acting is the easiest to change.'},
+    {k:'Question',t:'Why haven\'t you saved more?',why:'"Why" invites excuses. Reality therapy accepts no excuses but doesn\'t blame.'},
+    {k:'Reassure',t:'Saving is hard for everyone.',why:'Lets her off the hook too early.'},
+    {k:'Judge',t:'Sort of doesn\'t count.',why:'Criticism damages the relationship, which Glasser saw as essential.'}]},
+   {say:"I spend most of it going out.",opts:[
+    {k:'Evaluate',t:'Is what you\'re doing getting you what you want?',ok:true,resp:'...No. Not even close.',why:'E: self-evaluation is the heart of reality therapy. The client judges her own behavior, not the counselor.'},
+    {k:'Advice',t:'Stop going out so much.',why:'The counselor doesn\'t judge for her. She has to evaluate it herself.'},
+    {k:'Judge',t:'That\'s pretty irresponsible.',why:'No criticism or punishment in reality therapy.'},
+    {k:'Closed question',t:'Do you go out every weekend?',why:'Facts, not evaluation.'}]},
+   {say:"So what do I do?",opts:[
+    {k:'Plan',t:'What\'s one small thing you could do this week? Something simple you can start right away.',ok:true,resp:'One weekend in. Put that money aside. I can do one.',why:'P: a good plan is simple, attainable, measurable, immediate, controlled by the client, committed to, and consistent (SAMI2C3).'},
+    {k:'Advice',t:'Make a monthly budget and stick to it.',why:'A plan works best when the client builds it and it\'s small enough to succeed.'},
+    {k:'Reassure',t:'You\'ll figure it out eventually.',why:'Eventually isn\'t a plan.'},
+    {k:'Interpret',t:'You\'re avoiding adulthood.',why:'No interpretation needed. Make a plan.'}]}],
+   done(){save.run.reality=1;persist();unlock('reality');think("The track switches. The train leaves the loop. Wants, doing, evaluation, plan: Glasser and Wubbolding's reality therapy.",8000)}},
+  solids(){return[...solidsOf([[0,1300]]),...(this.ok?[]:[{x:980,y:FLOOR-240,w:26,h:240}])]},
+  items(){if(save.run.reality)return[];if(!this.ok)return['W','D','E','P'].map((n,i)=>({x:300+i*130,y:FLOOR-120,act:()=>{const want='WDEP'[this.sw.length];if(n===want){this.sw.push(n);this.bloom=Math.max(this.bloom,.07*this.sw.length);think(['W: what does she want?','D: what is she doing?','E: is it working?','P: what\'s the plan?'][i]+(this.sw.length===4?' The tracks line up.':''),4000);if(this.sw.length===4)this.ok=true}else{missed();this.sw=[];think('The train jumps back onto the loop. The switches go in order: W, D, E, P.',5500)}}}));return[sessItem(1150,this.sess)]},
+  far(t){for(let i=0;i<8;i++)rect(i*180+30,80,120,220,'rgba(120,100,80,.15)')},
+  mid(t){paperBg(1300,'#ddd6cc','#8f8576','rgba(200,170,130,.3)',t);
+    tb(250,140,330,'REALITY THERAPY (GLASSER, WUBBOLDING): WANTS, DOING, EVALUATION, PLAN. FIVE NEEDS: SURVIVAL, LOVE, POWER, FREEDOM, FUN.',9,'#8aa06f');
+    ctx.strokeStyle='#6a5a4a';ctx.lineWidth=4;ctx.beginPath();ctx.ellipse(650,FLOOR-170,280,60,0,0,7);ctx.stroke();const a=(T*.02)%(Math.PI*2);if(!this.ok){rr(650+Math.cos(a)*280-20,FLOOR-170+Math.sin(a)*60-12,40,24,5,'#b8605a')}else{rr(650+((T*2)%400),FLOOR-182,40,24,5,'#b8605a')}
+    ['W','D','E','P'].forEach((n,i)=>{const x=300+i*130,on=this.sw.includes(n)||this.ok;rr(x-14,FLOOR-80,28,80,5,'#5a4a3a');ctx.fillStyle=on?'#8aa06f':'#c9a080';ctx.beginPath();ctx.arc(x,FLOOR-92,11,0,7);ctx.fill();tp(x,FLOOR-118,n+' · '+['WANTS','DOING','EVALUATION','PLAN'][i],8,on?'#6f8f5a':'#8a7a64')});
+    if(!this.ok)rr(980,FLOOR-240,26,240,6,'#7a6a5a');
+    person(1150,FLOOR,{sit:true,body:'#4a6a8a',hair:'#d8a84a',long:true,chair:'#6a5a4a'});for(let i=0;i<5;i++)rr(1110+i*6,FLOOR-36-i*2,14,8,1,'#efe4cf');tp(1150,FLOOR-110,'JULES',9,'#6a8aa8');
+    planks([[0,1300]],'#a09080','rgba(70,50,30,.3)')},
+  exitOpen:()=>!!save.run.reality }
+];
+/* ================= gospel 3: the basement ================= */
+const DEFS=['DENIAL','PROJECTION','DISPLACEMENT','REACTION FORMATION','SUBLIMATION','REPRESSION'];
+const CAGES=[{t:'Furious at his boss, he goes home and kicks the dog.',a:2},{t:'Gets the diagnosis and says, "The lab must have mixed up the results."',a:0},{t:'Secretly attracted to a coworker, he accuses his wife of flirting.',a:1},{t:'Can\'t recall the car accident at all.',a:5},{t:'Hates her stepbrother, so she\'s sickly sweet to him.',a:3},{t:'Full of rage, he takes up boxing.',a:4}];
+const DEFWHY=['Refusing to accept a painful reality is denial.','Putting your own unacceptable feelings onto someone else is projection.','Moving feelings from a threatening target to a safer one is displacement.','Acting the opposite of what you really feel is reaction formation.','Channeling unacceptable urges into something socially useful is sublimation (the "healthy" defense).','Pushing a painful memory out of awareness, without knowing you did it, is repression.'];
+const KIDS=[{label:'"I WAS THE ONLY ONE, UNTIL HE CAME."',k:0},{label:'"SQUEEZED IN THE MIDDLE. ALWAYS COMPETING."',k:1},{label:'"EVERYONE STILL DOES THINGS FOR ME."',k:2},{label:'"I LIKE GROWN-UPS BETTER THAN KIDS."',k:3}];
+const RIDES=['OLDEST · THE CROWN TOWER','MIDDLE · THE TIGHTROPE','YOUNGEST · THE GOLDEN CARRIAGE','ONLY · THE GROWN-UPS\' TABLE'];
+const RIDEWHY=['Firstborns are often "dethroned" when a sibling arrives. They tend to be responsible, achievement-driven, and rule-following.','Middle children often feel squeezed and compete or become peacemakers.','Youngest children can be pampered and charming, and may expect others to do for them.','Only children are often mature and adult-oriented, and used to being the center of attention.'];
+const ROOMS12=[
+/* ---------- the basement: psychoanalytic ---------- */
+{ name:'basement',toy:1,gospel:1,w:1450,c0:'#9ea4a6',c1:'#4f5558',spawn:60,card:'Everything he couldn\'t look at, he locked down here. It\'s getting crowded.',
+  hints:["Each cage holds a shadow creature, and a scene showing what it does. Tap the stamp under each cage to name the defense mechanism, then pull FILE.","Opposite of what you feel = reaction formation. Kicking the dog = displacement. Accusing others of your own feelings = projection. Can't remember = repression. Refusing reality = denial. Turning it into something useful = sublimation.","Then talk to Mr. Abernathy by the safe: free association, then interpret transference, then interpret resistance, gently."],
+  init(){this.th=trig([[60,"A basement full of cages. Things with too many eyes press against the bars. An old man sits beside a chained safe."],[1000,"Scratched into the safe: R. My initial."]]);this.st=save.run.psychoanalytic?CAGES.map(c=>c.a):[-1,-1,-1,-1,-1,-1];this.open=!!save.run.psychoanalytic;this.bloom=save.run.psychoanalytic?1:0},
+  cx:i=>160+i*130,
+  sess:{who:'MR. ABERNATHY',rounds:[
+   {say:"I don't remember much of my childhood. It was fine. Normal.",opts:[
+    {k:'Free associate',t:'Just say whatever comes to mind, even if it seems silly or unimportant.',ok:true,resp:'...A blue door. I don\'t know why I said that.',why:'Free association is the "fundamental rule" of psychoanalysis: say everything, and the unconscious leaks through.'},
+    {k:'Interpret',t:'You\'re repressing something traumatic.',why:'A premature interpretation. He isn\'t ready, and it raises his defenses.'},
+    {k:'Closed question',t:'Was it really fine?',why:'Invites a yes. Nothing new comes up.'},
+    {k:'Advice',t:'Ask your siblings what happened.',why:'Psychoanalysis works from what emerges in the room.'}]},
+   {say:"You remind me of my daughter. She never calls, either.",opts:[
+    {k:'Interpret',t:'I wonder if some of what you feel about your daughter is showing up here, with me.',ok:true,resp:'...She left. Everyone leaves.',why:'Transference: feelings from important past relationships get placed onto the counselor. Noticing it, at the right time, is a key interpretation.'},
+    {k:'Reassure',t:'I\'m not going anywhere.',why:'Reassuring hides the transference instead of exploring it.'},
+    {k:'Advice',t:'You should call her first.',why:'Misses what\'s happening between you two.'},
+    {k:'Judge',t:'That\'s not fair to me.',why:'Reacting from your own feelings is countertransference. Notice it; don\'t act it out.'}]},
+   {say:"I've missed our last three sessions. Traffic, mostly.",opts:[
+    {k:'Interpret',t:'Maybe part of you doesn\'t want to open that safe.',ok:true,resp:'(long pause) The blue door. It was my brother\'s room.',why:'Resistance: anything that blocks unconscious material from surfacing. Gently interpreting it helps the client work through it.'},
+    {k:'Advice',t:'Try leaving earlier.',why:'Takes "traffic" at face value. The missed sessions mean something.'},
+    {k:'Judge',t:'That\'s just an excuse.',why:'Accusing him strengthens the resistance.'},
+    {k:'Closed question',t:'Is the commute long?',why:'Stays on the surface.'}]}],
+   done(){save.run.psychoanalytic=1;persist();unlock('psychoanalytic');think("The safe clicks open. Inside: a file. CLIENT: REMY. COUNSELOR: DR. ADA VANE. My hands are shaking.",9000)}},
+  solids(){return[...solidsOf([[0,1450]]),...(this.open?[]:[{x:1000,y:FLOOR-240,w:26,h:240}])]},
+  items(){if(save.run.psychoanalytic)return[];if(!this.open){const it=CAGES.map((c,i)=>({x:this.cx(i),y:FLOOR-110,act:()=>{this.st[i]=(this.st[i]+1)%6}}));it.push({x:940,y:FLOOR-120,act:()=>{const bad=CAGES.findIndex((c,i)=>this.st[i]!==c.a);if(bad<0){this.open=true;this.bloom=Math.max(this.bloom,.3);think("Every creature named. The cages go quiet. Defenses protect the ego from anxiety, and naming them takes away some of their power.",7500)}else{missed();think('Cage '+(bad+1)+': "'+CAGES[bad].t+'" '+(this.st[bad]<0?'It has no name yet.':'That isn\'t '+DEFS[this.st[bad]].toLowerCase()+'.'),7500)}}});return it}return[sessItem(1180,this.sess)]},
+  far(t){for(let i=0;i<9;i++)rect(i*170+20,60,8,300,'rgba(30,30,34,.35)')},
+  mid(t){paperBg(1450,'#a8aeb0','#50575a','rgba(120,130,140,.3)',t);
+    tb(400,70,560,'PSYCHOANALYTIC (FREUD): DEFENSE MECHANISMS KEEP ANXIETY AWAY FROM THE EGO. THE UNCONSCIOUS LEAKS OUT ANYWAY.',9,'#8a6ab0');
+    CAGES.forEach((c,i)=>{const x=this.cx(i);rr(x-55,FLOOR-280,110,150,6,'#3a3e42');ctx.fillStyle='#1a1c1e';ctx.fillRect(x-48,FLOOR-272,96,134);for(let k=0;k<7;k++)rect(x-48+k*16,FLOOR-272,3,134,'#6a7074');
+      const e=(T>>4)%6===i?0:1;ctx.fillStyle='rgba(20,15,25,.9)';ctx.beginPath();ctx.ellipse(x,FLOOR-190,30,26,0,0,7);ctx.fill();ctx.fillStyle='#ffd166';for(let k=0;k<3;k++){ctx.beginPath();ctx.arc(x-12+k*12,FLOOR-196+(k%2)*6,3.5*e+.5,0,7);ctx.fill()}
+      tb(x,FLOOR-232-(i%2)*0,104,c.t,7,'#8a7a9a');rr(x-26,FLOOR-40,52,40,5,'#4a4048');tp(x,FLOOR-58,this.st[i]<0?'?':DEFS[this.st[i]],7,this.st[i]<0?'#7a7080':'#8a6ab0')});
+    if(!this.open){rr(920,FLOOR-80,40,80,5,'#4a4048');ctx.fillStyle='#ffd166';ctx.beginPath();ctx.arc(940,FLOOR-92,11,0,7);ctx.fill();tp(940,FLOOR-116,'FILE',9,'#8a6ab0');rr(1000,FLOOR-240,26,240,6,'#3a3e42')}
+    rr(1230,FLOOR-110,90,110,6,'#7a8084');rr(1240,FLOOR-100,70,90,4,'#6a7074');ctx.strokeStyle='#9aa0a4';ctx.lineWidth=4;line(1220,FLOOR-90,1330,FLOOR-20);line(1220,FLOOR-20,1330,FLOOR-90);sign(1275,FLOOR-50,'R.',16,'#b8323f');
+    person(1180,FLOOR,{sit:true,body:'#6a6a6a',hair:'#cfcfcf',skin:'#d9b99c',chair:'#5a5e62'});glowDot(1150,FLOOR-30,40,'rgba(255,210,120,.5)');tp(1180,FLOOR-110,'MR. ABERNATHY',8,'#8a6ab0');
+    planks([[0,1450]],'#6a7074','rgba(20,20,24,.35)')},
+  exitOpen:()=>!!save.run.psychoanalytic },
+
+/* ---------- the birth-order carnival: Adlerian ---------- */
+{ name:'carnival',toy:1,gospel:1,w:1500,c0:'#c9b8c6',c1:'#6e5a70',spawn:60,card:'Every child in the carnival is still waiting to be picked first.',
+  hints:["Four kids, four rides. Carry each kid's ticket to the ride that matches their place in the family.","Oldest: dethroned by a new sibling. Middle: squeezed, competitive. Youngest: pampered. Only: grown-up around adults.","Then talk to Leo, the dethroned prince all grown up: ask for an early memory, encourage, then 'acting as if.'"],
+  init(){this.th=trig([[60,"A carnival under the ground. A crying boy in a crown, a girl on a tightrope, a baby in a golden carriage."]]);const xs=[130,200,270,340],ord=shuffle([0,1,2,3]);this.tk=ord.map((k,i)=>Object.assign({},KIDS[k],{x:xs[i],fy:FLOOR}));this.got=save.run.adlerian?[1,1,1,1]:[0,0,0,0];if(save.run.adlerian)this.tk.forEach(t=>t.placed=true);this.bloom=save.run.adlerian?1:0},
+  rx:i=>520+i*150,
+  sess:{who:'LEO (THE OLDEST, GROWN UP)',rounds:[
+   {say:"I have to be the best at work. Second place feels like nothing.",opts:[
+    {k:'Early memory',t:'What\'s your earliest memory? Tell it like a scene.',ok:true,resp:'My brother came home from the hospital. Everyone forgot me in the doorway.',why:'Lifestyle assessment: early recollections reveal a person\'s private logic, their beliefs about self, others, and life.'},
+    {k:'Advice',t:'Try to care less about rankings.',why:'Doesn\'t touch the belief driving it.'},
+    {k:'Reassure',t:'Second place is still great!',why:'Not to him. His private logic says otherwise.'},
+    {k:'Closed question',t:'Is your job stressful?',why:'Misses the pattern underneath.'}]},
+   {say:"After that, I decided: if I'm not first, I don't count.",opts:[
+    {k:'Encourage',t:'That little boy found a way to belong. What would it be like to belong without being first?',ok:true,resp:'I don\'t know. I\'ve never tried.',why:'Adler saw striving for superiority as an answer to inferiority feelings. Encouragement is the core intervention: building courage and belonging.'},
+    {k:'Interpret',t:'You want to replace your father.',why:'That\'s Freud, not Adler. Adler focused on social belonging, not sexual drives.'},
+    {k:'Judge',t:'That\'s a pretty selfish rule.',why:'Discouragement makes him cling harder to the rule.'},
+    {k:'Advice',t:'Just let your coworkers win sometimes.',why:'He needs to see his mistaken belief first.'}]},
+   {say:"I don't know how to just... be one of the group.",opts:[
+    {k:'Acting as if',t:'For one week, act as if you already belong. What would you do differently?',ok:true,resp:'I\'d ask for help. I\'d eat lunch with them. Okay. One week.',why:'"Acting as if" is an Adlerian technique: try on the new role before you believe it. The goal is social interest, caring about others and the community.'},
+    {k:'Advice',t:'Join a team sport.',why:'An idea, but it isn\'t his.'},
+    {k:'Reassure',t:'You\'ll fit in eventually.',why:'Leaves him waiting instead of acting.'},
+    {k:'Closed question',t:'Do you have friends at work?',why:'A dead end.'}]}],
+   done(){save.run.adlerian=1;persist();unlock('adlerian');think("The crown slips off. The carousel starts turning for everyone. Adler: we're social beings, driven to belong.",8000)}},
+  solids(){return[...solidsOf([[0,1500]]),...(this.got.every(Boolean)?[]:[{x:1160,y:FLOOR-240,w:26,h:240}])]},
+  items(){if(save.run.adlerian)return[];if(!this.got.every(Boolean)){if(P.carry){let b=null,bd=1e9;for(let i=0;i<4;i++){if(!this.got[i]){const d=Math.abs(P.x+11-this.rx(i));if(d<bd){bd=d;b=i}}}return b==null?[]:[{x:this.rx(b),y:FLOOR-130,act:()=>{const c=P.carry;P.carry=null;c.held=false;if(c.k===b){c.placed=true;this.got[b]=1;this.bloom=Math.max(this.bloom,.07*this.got.filter(Boolean).length);think(RIDEWHY[b],6500)}else{homeOf(c);missed();think(`That's the ride for the ${RIDES[b].split(' · ')[0].toLowerCase()} child. Listen to the ticket again.`,6000)}}}]}return pickables(this.tk,c=>holdItem(c))}return[sessItem(1300,this.sess)]},
+  drop(){dropHome()},
+  far(t){ctx.strokeStyle='rgba(255,200,240,.35)';ctx.lineWidth=4;ctx.beginPath();ctx.arc(1400*.35+300,210,150,0,7);ctx.stroke();for(let i=0;i<12;i++){const a=i/12*Math.PI*2+t*.004;line(1400*.35+300,210,1400*.35+300+Math.cos(a)*150,210+Math.sin(a)*150)}},
+  mid(t){paperBg(1500,'#d4c4d2','#6e5a70','rgba(240,170,220,.3)',t);
+    for(let i=0;i<14;i++){ctx.fillStyle=['#ff8fab','#ffd166','#8fd3ff','#9be7b0'][i%4];ctx.beginPath();ctx.moveTo(60+i*100,50);ctx.lineTo(90+i*100,50);ctx.lineTo(75+i*100,80);ctx.fill()}
+    tb(260,140,330,'ADLERIAN: BIRTH ORDER, LIFESTYLE, SOCIAL INTEREST, ENCOURAGEMENT',10,'#c9a24a');
+    for(let i=0;i<4;i++){const x=this.rx(i),g=this.got[i];rr(x-50,FLOOR-140,100,140,8,['#b8605a','#6a8aa8','#d8b866','#8a7ab8'][i]);tp(x,FLOOR-158,RIDES[i],8,'#6e4a70');
+      if(g){const k=i;if(k===0){person(x,FLOOR,{body:'#7a5aa0',s:.7});ctx.fillStyle='#ffd166';ctx.beginPath();ctx.moveTo(x-8,FLOOR-48);ctx.lineTo(x-8,FLOOR-56);ctx.lineTo(x-3,FLOOR-51);ctx.lineTo(x,FLOOR-58);ctx.lineTo(x+3,FLOOR-51);ctx.lineTo(x+8,FLOOR-56);ctx.lineTo(x+8,FLOOR-48);ctx.fill()}if(k===1){ctx.strokeStyle='#fff';line(x-50,FLOOR-90,x+50,FLOOR-90);person(x+Math.sin(t*.05)*20,FLOOR-90,{body:'#6a9ac8',s:.6,out:true,hair:'#e0c05a',long:true})}if(k===2){rr(x-24,FLOOR-30,48,24,10,'#e8c26a');person(x,FLOOR-30,{s:.45,body:'#fff'})}if(k===3)person(x,FLOOR,{body:'#5a6a7a',s:.7,hair:'#3a2a2a'})}}
+    const near=nearTag(this.tk,c=>!c.held&&!c.placed);this.tk.forEach(c=>{if(c.held||c.placed)return;rr(c.x-14,FLOOR-18,28,18,3,'#ffd166');if(c===near&&!P.carry)drawTag(c.x,FLOOR-24,c.label)});
+    if(!this.got.every(Boolean))rr(1160,FLOOR-240,26,240,6,'#6e5a70');
+    person(1300,FLOOR,{body:'#4a3a6a',hair:'#5a3a2a'});tp(1300,FLOOR-90,'LEO',9,'#c9a24a');
+    planks([[0,1500]],'#8a7088','rgba(60,30,60,.3)')},
+  exitOpen:()=>!!save.run.adlerian },
+
+/* ---------- the clockwork family: family systems ---------- */
+{ name:'clockwork',toy:1,gospel:1,w:1400,c0:'#cbbd9e',c1:'#7a6a4c',spawn:60,card:'The family runs like clockwork. That is the problem.',
+  hints:["A glowing triangle pulls the child into her parents' fight. Pull the DIRECT lever so the parents connect to each other, then cut the child's string.","Then set the family boundary: not rigid, not diffuse. CLEAR.","Session: ask them to talk directly, map the genogram, then help the parents take back their job."],
+  init(){this.th=trig([[60,"A family of clockwork puppets, strung together by glowing threads. The child is in the middle of everything."]]);const d=!!save.run.family;this.direct=d;this.cut=d;this.bd=d?1:0;this.bloom=d?1:0},
+  sess:{who:'THE FAMILY',rounds:[
+   {say:"(MOM, to the child) Tell your father I'm not speaking to him.",opts:[
+    {k:'Detriangulate',t:'Could you say that to him directly? Right here, right now.',ok:true,resp:'(MOM, to DAD) ...I\'m hurt that you missed her recital.',why:'Triangulation: two people in conflict pull in a third to lower their tension. Helping them speak directly detriangulates (Bowen). Asking them to act it out in session is an enactment (Minuchin).'},
+    {k:'Advice',t:'You two should try couples counseling.',why:'Sends the problem elsewhere instead of working with the pattern here.'},
+    {k:'Judge',t:'That\'s not fair to your husband.',why:'Taking sides pulls the counselor into the triangle.'},
+    {k:'Closed question',t:'Are you two fighting?',why:'Obviously yes. Work with the pattern.'}]},
+   {say:"(DAD) My parents were exactly like this. So were theirs.",opts:[
+    {k:'Genogram',t:'Let\'s map three generations of your family and see what patterns repeat.',ok:true,resp:'(DAD) Huh. Every generation has a kid in the middle.',why:'A genogram maps at least three generations. Bowen called the repeating patterns multigenerational transmission.'},
+    {k:'Reassure',t:'You can still break the cycle.',why:'True, but first they need to see the cycle.'},
+    {k:'Interpret',t:'You\'re repeating your childhood trauma.',why:'Too individual. Family systems look at the whole pattern, not one person.'},
+    {k:'Advice',t:'Read a parenting book.',why:'Misses the systemic pattern.'}]},
+   {say:"(CHILD) It's my job to keep them from fighting.",opts:[
+    {k:'Join',t:'That\'s a huge job for a kid. Mom, Dad, can you take that job back?',ok:true,resp:'(MOM and DAD, together) ...Yes. That\'s our job.',why:'Structural family therapy (Minuchin): restore a clear boundary around the parental subsystem so the child isn\'t a parent. The child was the "identified patient," but the problem is the system.'},
+    {k:'Reassure',t:'It\'s not your fault they fight.',why:'Kind, but the structure stays the same.'},
+    {k:'Advice',t:'Just go to your room when they fight.',why:'Leaves the triangle in place.'},
+    {k:'Closed question',t:'Do they fight every night?',why:'Information, not change.'}]}],
+   done(){save.run.family=1;persist();unlock('family');think("The gears slow into an easy rhythm. Nobody is in the middle anymore. In a system, change one part and the whole thing shifts.",8000)}},
+  solids(){return[...solidsOf([[0,1400]]),...(this.cut&&this.bd===1?[]:[{x:1080,y:FLOOR-240,w:26,h:240}])]},
+  items(){if(save.run.family)return[];if(!(this.cut&&this.bd===1)){return[{x:360,y:FLOOR-120,act:()=>{if(this.direct){think('The parents are already connected.',2500);return}this.direct=true;this.bloom=Math.max(this.bloom,.15);think("A new golden thread runs straight between Mom and Dad. They have to face each other now.",5000)}},{x:470,y:FLOOR-120,act:()=>{if(!this.direct){missed();think("If I cut her string now, the parents' tension has nowhere to go and she'll get pulled right back in. Connect them directly first.",7000);return}this.cut=true;this.bloom=Math.max(this.bloom,.25);think("Snip. She drops out of the triangle and lands on her own feet.",4000)}},{x:600,y:FLOOR-120,act:()=>{this.bd=(this.bd+1)%3;const n=['RIGID: they barely know each other. Disengaged.','CLEAR: close, but each person is still their own person.','DIFFUSE: no privacy, no separate selves. Enmeshed.'][this.bd];think(n,5000);if(this.bd===1)this.bloom=Math.max(this.bloom,.33)}}]}return[sessItem(1230,this.sess)]},
+  far(t){for(let i=0;i<9;i++){ctx.save();ctx.translate(i*170+60,200+(i%2)*80);ctx.rotate(t*.005*(i%2?1:-1));ctx.strokeStyle='rgba(140,110,50,.3)';ctx.lineWidth=8;ctx.beginPath();ctx.arc(0,0,50,0,7);ctx.stroke();for(let k=0;k<8;k++){const a=k*Math.PI/4;line(Math.cos(a)*50,Math.sin(a)*50,Math.cos(a)*62,Math.sin(a)*62)}ctx.restore()}},
+  mid(t){paperBg(1400,'#d8caa8','#7a6a4c','rgba(240,200,120,.3)',t);
+    tb(260,140,340,'FAMILY SYSTEMS: TRIANGLES, BOUNDARIES, GENERATIONS. THE PROBLEM LIVES IN THE PATTERN, NOT ONE PERSON.',9,'#8a9f7a');
+    const M=[760,FLOOR-170],D=[960,FLOOR-170],C=[860,FLOOR-60];ctx.save();ctx.globalCompositeOperation='lighter';ctx.strokeStyle='rgba(255,220,120,.85)';ctx.lineWidth=3;if(!this.cut){line(M[0],M[1],C[0],C[1]);line(D[0],D[1],C[0],C[1])}if(this.direct)line(M[0],M[1],D[0],D[1]);ctx.restore();
+    [[M,'MOM','#b8605a'],[D,'DAD','#5a7aa8'],[C,'CHILD','#d8b866']].forEach(([p,n,c])=>{person(p[0],p[1]+50,{body:c,skin:'#d8b878',hair:'#8a6a3a',s:n==='CHILD'?.7:1,up:n==='CHILD'&&!this.cut});ctx.strokeStyle='rgba(120,90,40,.5)';ctx.lineWidth=1;line(p[0],0,p[0],p[1]-12);tp(p[0],p[1]-20,n,8,'#7a6a4c')});
+    rect(700,FLOOR-10,320,10,'#8a7a5c');if(this.bd===0){rect(855,FLOOR-230,10,220,'#6a5a3c')}else if(this.bd===1){for(let y=FLOOR-230;y<FLOOR-10;y+=30)rect(857,y,6,18,'#8a7a5c')}
+    [[360,'DIRECT',this.direct],[470,'CUT',this.cut],[600,'BOUNDARY: '+['RIGID','CLEAR','DIFFUSE'][this.bd],this.bd===1]].forEach(([x,n,on])=>{rr(x-14,FLOOR-80,28,80,5,'#6a5a3c');ctx.fillStyle=on?'#9be7b0':'#e8c26a';ctx.beginPath();ctx.arc(x,FLOOR-92,11,0,7);ctx.fill();tp(x,FLOOR-118,n,8,'#7a6a4c')});
+    if(!(this.cut&&this.bd===1))rr(1080,FLOOR-240,26,240,6,'#6a5a3c');
+    planks([[0,1400]],'#9a8a6a','rgba(60,40,10,.3)')},
+  exitOpen:()=>!!save.run.family }
+];
+
+/* ================= gospel 4: the last session ================= */
+const EXC=[{x:300,t:'Tuesday. A walk with my neighbor. I laughed.'},{x:430,t:'Sunday night. I slept eight hours.'},{x:560,t:'Last week. I cooked a real dinner.'}];
+const TALK=[{t:'"I want to be there for my grandkids."',c:1},{t:'"It helps me sleep."',c:0},{t:'"I hate how I feel in the mornings."',c:1},{t:'"Everyone drinks a little."',c:0},{t:'"My daughter deserves better."',c:1},{t:'"I\'ve cut back before."',c:1}];
+const ROOMS13=[
+/* ---------- the endless dawn: solution-focused ---------- */
+{ name:'dawn',toy:1,gospel:1,w:1300,c0:'#d8c8c8',c1:'#8a7a80',spawn:60,card:'The sun has been about to rise for a year.',
+  hints:["Three doorways glow faintly: times the problem wasn't there. Tap each to find the exceptions. Then talk to Noor.","Solution-focused counseling looks for what's already working, not what caused the problem.","Session: an exception question, a scaling question, then the miracle question."],
+  init(){this.th=trig([[60,"A world stuck at dawn. The sun is right there on the horizon, and it won't come up. Noor sits on a step, waiting."]]);this.ex=save.run.sfbt?[1,1,1]:[0,0,0];this.bloom=save.run.sfbt?1:0},
+  sess:{who:'NOOR',rounds:[
+   {say:"Everything's been bad for months. All of it.",opts:[
+    {k:'Exception',t:'Was there a day, even an hour, when it was a little less bad?',ok:true,resp:'Tuesday. I walked with my neighbor. It was... okay.',why:'Exception questions find times the problem was smaller. Whatever worked then can be done again.'},
+    {k:'Question',t:'What do you think caused all this?',why:'Searching for causes is problem talk. Solution-focused counseling builds solutions instead.'},
+    {k:'Reflect',t:'It\'s felt hopeless for a long time.',why:'Fine for rapport, but SFBT moves quickly toward exceptions and solutions.'},
+    {k:'Advice',t:'Try to get outside more.',why:'The solution should come from her own exceptions.'}]},
+   {say:"Tuesday was okay. I guess.",opts:[
+    {k:'Scale',t:'On a scale from 1 to 10, where are you today? What would one point higher look like?',ok:true,resp:'A 3. A 4 would be... walking twice a week.',why:'Scaling questions make progress concrete and small steps visible.'},
+    {k:'Interpret',t:'You only feel okay with company.',why:'SFBT stays with the client\'s own words.'},
+    {k:'Closed question',t:'Was the rest of the week bad?',why:'Pulls back toward the problem.'},
+    {k:'Advice',t:'Walk every day, then.',why:'Let her name the next step.'}]},
+   {say:"A 3, I think. Maybe.",opts:[
+    {k:'Miracle',t:'Suppose tonight a miracle happens and the problem is gone. Tomorrow morning, what\'s the first thing you notice?',ok:true,resp:'I\'d open the curtains. I\'d call my sister back.',why:'The miracle question (de Shazer and Berg) helps clients picture a future without the problem, which reveals goals.'},
+    {k:'Reassure',t:'A 3 is a great start!',why:'Compliments are part of SFBT, but she needs a picture of where she\'s headed.'},
+    {k:'Judge',t:'Only a 3?',why:'Discouraging.'},
+    {k:'Question',t:'Why not a 1?',why:'Close (that\'s a coping question), but the miracle question gives her a goal.'}]}],
+   done(){save.run.sfbt=1;persist();unlock('sfbt');think("The sun rises. Not all at once, one notch at a time. Solution-focused: find what works, do more of it.",8000)}},
+  solids(){return[...solidsOf([[0,1300]]),...(this.ex.every(Boolean)?[]:[{x:780,y:FLOOR-240,w:26,h:240}])]},
+  items(){if(save.run.sfbt)return[];if(!this.ex.every(Boolean))return EXC.map((e,i)=>this.ex[i]?null:{x:e.x,y:FLOOR-130,act:()=>{this.ex[i]=1;this.bloom=Math.max(this.bloom,.1*this.ex.filter(Boolean).length);think('An exception: '+e.t,4500)}}).filter(Boolean);return[sessItem(1000,this.sess)]},
+  far(t){ctx.fillStyle='rgba(255,200,150,.35)';ctx.beginPath();ctx.arc(1300*.35+300,FLOOR-20,120,Math.PI,0);ctx.fill()},
+  mid(t){paperBg(1300,'#efd8d0','#9a7a80','rgba(255,190,160,.35)',t);
+    const sun=save.run.sfbt?1:this.ex.filter(Boolean).length/3*.3;ctx.fillStyle='rgba(255,200,120,.8)';ctx.beginPath();ctx.arc(1100,FLOOR-40-sun*200,60,0,7);ctx.fill();
+    tb(240,140,320,'SOLUTION-FOCUSED (DE SHAZER, BERG): EXCEPTIONS, SCALING, THE MIRACLE QUESTION. FIND WHAT WORKS.',9,'#e0b84a');
+    EXC.forEach((e,i)=>{rr(e.x-30,FLOOR-110,60,110,30,this.ex[i]?'#ffe8b8':'#b8a8a8');if(!this.ex[i])glowDot(e.x,FLOOR-60,30,'rgba(255,230,170,.4)')});
+    for(let i=1;i<=10;i++){rr(860+i*18,FLOOR-8-i*6,14,i*6,2,i<=3?'#e0b84a':'rgba(255,255,255,.4)');}sign(950,FLOOR-80,'1 ── 10',9,'#7a5a4a');
+    if(!this.ex.every(Boolean))rr(780,FLOOR-240,26,240,6,'#8a7a80');
+    person(1000,FLOOR,{sit:true,body:'#a8607a',hair:'#2a1a1a',long:true,chair:'#7a6a70'});tp(1000,FLOOR-110,'NOOR',9,'#c9a24a');
+    planks([[0,1300]],'#a89098','rgba(70,40,50,.3)')},
+  exitOpen:()=>!!save.run.sfbt },
+
+/* ---------- the story archive: narrative ---------- */
+{ name:'archive',toy:1,gospel:1,w:1450,c0:'#c4c0cc',c1:'#6a667a',spawn:60,card:'A man whose whole biography is one sentence long.',
+  hints:["Ivo's label says IVO = DEPRESSED. Tap it to rewrite the label, then find the three glowing pages on the shelves: times the problem didn't win.","The pages are up high. Jump on the book stacks.","Session: externalize the problem, find a unique outcome, then help him re-author his story."],
+  init(){this.th=trig([[60,"An archive of stories, every shelf full. A man sits under a single cloud that follows him everywhere."]]);this.lab=!!save.run.narrative;this.pg=save.run.narrative?[1,1,1]:[0,0,0];this.bloom=save.run.narrative?1:0},
+  pages:[{x:520,y:FLOOR-60},{x:700,y:FLOOR-120},{x:880,y:FLOOR-60}],
+  sess:{who:'IVO',rounds:[
+   {say:"I'm a depressed person. That's just who I am.",opts:[
+    {k:'Externalize',t:'When does the Gloom show up, and what does it tell you about yourself?',ok:true,resp:'It shows up at night. It says I\'m a burden.',why:'Externalizing: "the person is not the problem; the problem is the problem." Naming it separately gives him room to fight it.'},
+    {k:'Reflect',t:'You\'ve felt depressed for a long time.',why:'Accurate, but it keeps depression as his identity.'},
+    {k:'Reassure',t:'You\'re so much more than that!',why:'True, but he has to discover that in his own story.'},
+    {k:'Advice',t:'Have you thought about medication?',why:'May matter later, but it doesn\'t touch the story he lives in.'}]},
+   {say:"The Gloom says I'm a burden to everyone.",opts:[
+    {k:'Unique outcome',t:'Has there been a time the Gloom told you that and you didn\'t believe it?',ok:true,resp:'Last month I helped my friend move. The Gloom was quiet all day.',why:'Unique outcomes are moments that don\'t fit the problem-saturated story. They\'re the seeds of a new one.'},
+    {k:'Dispute',t:'Where\'s the evidence you\'re a burden?',why:'That\'s CBT\'s evidence test, not narrative.'},
+    {k:'Reassure',t:'You\'re not a burden.',why:'The Gloom will just argue back. Find his own counter-story.'},
+    {k:'Judge',t:'That\'s a harsh thing to say.',why:'He\'s not saying it. The Gloom is.'}]},
+   {say:"Helping him move... I felt useful. Like myself.",opts:[
+    {k:'Reflect',t:'What does that day say about who you are, when the Gloom isn\'t the one writing?',ok:true,resp:'That I show up for people. That I\'m... someone who shows up.',why:'Re-authoring: building a richer, preferred story out of unique outcomes (White and Epston).'},
+    {k:'Advice',t:'You should help people more often.',why:'Skips the meaning he\'s making.'},
+    {k:'Closed question',t:'So you feel better now?',why:'One question shuts the new story down.'},
+    {k:'Interpret',t:'Helping is how you avoid your feelings.',why:'An expert interpretation. Narrative counselors take a not-knowing stance.'}]}],
+   done(){save.run.narrative=1;persist();unlock('narrative');think("His book is thicker now. The Gloom still visits, but it doesn't get to write every page.",7500)}},
+  solids(){return[...solidsOf([[0,1450]]),{x:470,y:FLOOR-60,w:100,h:60},{x:640,y:FLOOR-120,w:120,h:120},{x:830,y:FLOOR-60,w:100,h:60},...(this.lab&&this.pg.every(Boolean)?[]:[{x:1050,y:FLOOR-240,w:26,h:240}])]},
+  items(){if(save.run.narrative)return[];const it=[];if(!this.lab)it.push({x:1230,y:FLOOR-120,act:()=>{this.lab=true;this.bloom=Math.max(this.bloom,.12);think('I cross out IVO = DEPRESSED and write: IVO, WHO THE GLOOM VISITS. Same man, but now the problem is outside him.',7000)}});
+    this.pages.forEach((p,i)=>{if(!this.pg[i])it.push({x:p.x,y:p.y-60,fy:p.y-0,act:()=>{this.pg[i]=1;this.bloom=Math.max(this.bloom,.12+.07*this.pg.filter(Boolean).length);think(['A page: the day he helped a friend move.','A page: the night he laughed at an old movie.','A page: the morning he made his own coffee and drank it outside.'][i],4500)}})});
+    if(this.lab&&this.pg.every(Boolean))it.push(sessItem(1230,this.sess));return it},
+  far(t){for(let i=0;i<10;i++){rect(i*150+20,40,120,320,'rgba(90,80,110,.18)');for(let k=0;k<6;k++)rect(i*150+24,60+k*50,112,4,'rgba(90,80,110,.25)')}},
+  mid(t){paperBg(1450,'#d0ccd8','#6a667a','rgba(170,160,220,.3)',t);
+    tb(250,140,320,'NARRATIVE (WHITE, EPSTON): EXTERNALIZE THE PROBLEM, FIND UNIQUE OUTCOMES, RE-AUTHOR THE STORY.',9,'#5fa0a0');
+    [[470,60,100],[640,120,120],[830,60,100]].forEach(([x,h,w])=>{for(let y=FLOOR-h;y<FLOOR;y+=12)rr(x+(y%24?4:0),y,w-6,11,2,['#8a6ab0','#5fa0a0','#b8605a','#d8b866'][(y>>4)%4])});
+    this.pages.forEach((p,i)=>{if(!this.pg[i]){const y=p.y-60+Math.sin(t*.05+i)*4;rr(p.x-10,y,20,26,2,'#fffaf0');glowDot(p.x,y+12,26,'rgba(255,240,180,.6)')}});
+    if(!(this.lab&&this.pg.every(Boolean)))rr(1050,FLOOR-240,26,240,6,'#6a667a');
+    const gx=1230;ctx.fillStyle=save.run.narrative?'rgba(80,80,100,.25)':'rgba(40,36,50,.75)';ctx.beginPath();ctx.arc(gx-20,FLOOR-140+Math.sin(t*.03)*4,26,0,7);ctx.arc(gx+10,FLOOR-150,30,0,7);ctx.arc(gx+36,FLOOR-138,22,0,7);ctx.fill();if(!save.run.narrative)tp(gx+70,FLOOR-170,'THE GLOOM',8,'#4a4660');
+    person(gx,FLOOR,{sit:true,body:'#5a5a7a',hair:'#3a2a20',chair:'#6a667a'});tp(gx,FLOOR-80,this.lab?'IVO, WHO THE GLOOM VISITS':'IVO = DEPRESSED',8,'#5fa0a0');
+    planks([[0,1450]],'#8a8698','rgba(40,30,60,.3)')},
+  exitOpen:()=>!!save.run.narrative },
+
+/* ---------- the lighthouse: motivational interviewing ---------- */
+{ name:'lighthouse',toy:1,gospel:1,w:1400,c0:'#b8c4cc',c1:'#5a6a74',spawn:60,card:'The light only turns when he says why he wants it to.',
+  hints:["Words drift up from the keeper like sea spray. Tap only the CHANGE TALK, the reasons he gives for changing. Three of them light the lamp.","Change talk is about wanting, needing or being able to change. Sustain talk defends the drinking.","Session: roll with it, reflect what matters to him, then affirm his strengths."],
+  init(){this.th=trig([[60,"A lighthouse at the edge of the mind. The lamp is dark. The keeper, Marlow, keeps a bottle by his chair."],[700,"Marlow: \"A woman with a lantern climbed up here once. She said she was looking for her client. She said you'd come.\""]]);this.lit=save.run.mi?3:0;this.tt=0;this.bloom=save.run.mi?1:0},
+  bub(){return TALK.map((b,i)=>({...b,i,x:380+((this.tt*.6+i*120)%540),y:FLOOR-120-Math.sin(this.tt*.02+i)*30}))},
+  sess:{who:'MARLOW',rounds:[
+   {say:"I drink a little to sleep. It's not a problem.",opts:[
+    {k:'Roll with it',t:'It helps you sleep, and right now it doesn\'t feel like a problem to you.',ok:true,resp:'...Well. Not a BIG problem.',why:'Rolling with resistance (now called "dancing with discord"): reflect instead of arguing. Arguing makes people defend the behavior.'},
+    {k:'Confront',t:'You\'re in denial.',resp:'Then we\'re done here.',why:'Confrontation increases resistance. MI avoids the "righting reflex."'},
+    {k:'Advice',t:'You need to stop drinking.',why:'Telling him what to do triggers sustain talk.'},
+    {k:'Closed question',t:'How many drinks a night?',why:'Assessment matters, but now it reads as an interrogation.'}]},
+   {say:"Though... my daughter won't let me babysit anymore.",opts:[
+    {k:'Change talk',t:'Being trusted with your grandkids really matters to you.',ok:true,resp:'It matters more than anything.',why:'Reflecting change talk and developing discrepancy: the gap between his values and his drinking. He says why he wants to change, not you.'},
+    {k:'Judge',t:'Can you blame her?',why:'Shame shuts change talk down.'},
+    {k:'Reassure',t:'She\'ll come around.',why:'Removes the discrepancy that could motivate him.'},
+    {k:'Advice',t:'Prove her wrong by quitting.',why:'Your argument, not his.'}]},
+   {say:"I don't know if I can quit.",opts:[
+    {k:'Affirm',t:'You quit smoking ten years ago. You know how to do hard things.',ok:true,resp:'I did, didn\'t I. Cold turkey.',why:'Affirmations support self-efficacy, his belief that he can change. OARS: open questions, affirmations, reflections, summaries.'},
+    {k:'Reassure',t:'Of course you can!',why:'Empty reassurance. An affirmation names a real strength.'},
+    {k:'Advice',t:'Go to a meeting tonight.',why:'Might come later, once he\'s preparing. First, confidence.'},
+    {k:'Confront',t:'Then you\'ll lose your family.',why:'Fear tactics backfire.'}]}],
+   done(){save.run.mi=1;persist();unlock('mi');think("The lamp turns. The beam sweeps the water. He moved from 'not a problem' toward 'maybe I can.' Stages of change: precontemplation, contemplation, preparation, action, maintenance.",9000)}},
+  update(){this.tt++},
+  solids(){return[...solidsOf([[0,1400]]),...(this.lit>=3?[]:[{x:980,y:FLOOR-240,w:26,h:240}])]},
+  items(){if(save.run.mi)return[];if(this.lit<3)return this.bub().map(b=>({x:b.x,y:b.y,act:()=>{if(b.c){this.lit++;this.bloom=Math.max(this.bloom,.1*this.lit);think('Change talk: '+b.t+(this.lit>=3?' The lamp flickers on.':''),4500)}else{missed();think('That\'s sustain talk: '+b.t+' It defends the drinking. Catch the reasons for change.',6000)}}}));return[sessItem(1180,this.sess)]},
+  far(t){ctx.fillStyle='rgba(80,110,130,.35)';for(let i=0;i<10;i++){ctx.beginPath();ctx.ellipse(i*160+40,380+Math.sin(t*.02+i)*6,90,14,0,0,7);ctx.fill()}},
+  mid(t){paperBg(1400,'#c8d2d8','#5a6a74','rgba(150,190,220,.3)',t);
+    tb(240,140,330,'MOTIVATIONAL INTERVIEWING (MILLER, ROLLNICK): OARS, CHANGE TALK, ROLL WITH RESISTANCE, DEVELOP DISCREPANCY.',9,'#e8907a');
+    if(this.lit<3)this.bub().forEach(b=>{rr(b.x-60,b.y-14,120,26,13,'rgba(255,255,255,.75)');const fs=Math.round(8*TS());ctx.font=`700 ${fs}px Karla, sans-serif`;ctx.textAlign='center';ctx.fillStyle='#3a4a54';ctx.fillText(b.t.length>24?b.t.slice(0,23)+'…"':b.t,b.x,b.y+3)});
+    rr(1260,FLOOR-330,70,330,8,'#e8e0d4');for(let y=FLOOR-320;y<FLOOR;y+=40)rect(1260,y,70,16,'#b8605a');rr(1250,FLOOR-370,90,40,6,'#5a6a74');if(this.lit>=3||save.run.mi){glowDot(1295,FLOOR-350,80,'rgba(255,230,150,.8)');ctx.save();ctx.globalCompositeOperation='lighter';ctx.fillStyle='rgba(255,240,180,.15)';ctx.beginPath();const a=t*.02;ctx.moveTo(1295,FLOOR-350);ctx.lineTo(1295-600*Math.cos(a),FLOOR-350-80);ctx.lineTo(1295-600*Math.cos(a),FLOOR-350+40);ctx.fill();ctx.restore()}
+    for(let i=0;i<3;i++)lamp(1110+i*24,FLOOR-30,this.lit>i);
+    if(this.lit<3)rr(980,FLOOR-240,26,240,6,'#5a6a74');
+    person(1180,FLOOR,{sit:true,body:'#3a4a5a',hair:'#b8b8b8',chair:'#5a6a74'});rr(1150,FLOOR-30,10,22,3,'#4a6a3a');tp(1180,FLOOR-110,'MARLOW',9,'#e8907a');
+    planks([[0,1400]],'#7a8a94','rgba(20,40,50,.3)')},
+  exitOpen:()=>!!save.run.mi },
+
+/* ---------- the mirror room: the twist ---------- */
+{ name:'mirrorroom',toy:1,gospel:1,w:1200,c0:'#cfd0d6',c1:'#7a7c88',spawn:60,card:'Every client you met was waiting for you here.',
+  hints:["Walk to the mirror and tap it. The last session is with the person in it.","Use what you've learned: reflect, help her find a new story, summarize, and choose.","Reflect, then narrative, then summarize, then choose to come back."],
+  init(){this.th=trig([[60,"A room of mirrors. In every one: Clara, Vera, Bram, Mr. Abernathy, Leo, Noor, Ivo, Marlow. And then, in the biggest one, me."],[500,"Dr. Vane's voice, through the headphones: \"Remy. It's time. Talk to her.\""]]);this.bloom=save.run.helping?1:0},
+  sess:{who:'REMY (THE REFLECTION)',rounds:[
+   {say:"I'm the counselor. I'm fine. My job is helping other people.",opts:[
+    {k:'Reflect',t:'You\'ve spent so long helping everyone else that there\'s been no room left for you.',ok:true,resp:'...There was never room. Not after Mom.',why:'A reflection of feeling, the very first skill, is still the most powerful.'},
+    {k:'Advice',t:'You need to take care of yourself.',why:'She has heard that a hundred times.'},
+    {k:'Reassure',t:'You\'re a great counselor.',why:'True, and beside the point.'},
+    {k:'Judge',t:'You\'ve been lying to yourself.',why:'Harsh truth without empathy shatters the mirror.'}]},
+   {say:"If I'm not the counselor, I don't know who I am.",opts:[
+    {k:'Unique outcome',t:'When were you just Remy? Not helping anyone, just yourself?',ok:true,resp:'Painting. Before the accident. I used to paint.',why:'Narrative: a unique outcome opens a story bigger than "the helper."'},
+    {k:'Interpret',t:'Helping is your defense against grief.',why:'Maybe true, but she\'ll defend against the interpretation too.'},
+    {k:'Closed question',t:'Do you want to stop counseling?',why:'Too big, too fast.'},
+    {k:'Advice',t:'Find a hobby.',why:'Advice skips her own story.'}]},
+   {say:"The factory, the singer, the basement... it was all me, wasn't it?",opts:[
+    {k:'Summarize',t:'Your racing thoughts, your grief for your mother, the memory you locked away, the family you held together. All parts of you.',ok:true,resp:'All of them. And they all talked to me.',why:'A summary ties many threads into one picture, so she can see the whole.'},
+    {k:'Reassure',t:'It doesn\'t matter now.',why:'It matters a lot. Integration is the point.'},
+    {k:'Closed question',t:'Do you remember the accident?',why:'Pushes into the trauma instead of holding the whole.'},
+    {k:'Advice',t:'Try to forget all that.',why:'Avoidance kept her in the rig for 41 days.'}]},
+   {say:"(DR. VANE, through the headphones) Remy, are you ready to come back?",opts:[
+    {k:'Plan',t:'I\'m ready. Same time next week?',ok:true,resp:'(DR. VANE) Same time next week. Welcome back.',why:'Ownership and a next step. Counseling ends, or continues, by the client\'s choice.'},
+    {k:'Closed question',t:'Do I have to?',why:'She does get to choose. So choose.'},
+    {k:'Advice',t:'Keep me in here. It\'s safer.',why:'Safer, and smaller.'},
+    {k:'Reassure',t:'I\'m fine now, I don\'t need sessions.',why:'Flight into health: sudden "I\'m cured" after a breakthrough.'}]}],
+   done(){save.run.helping=1;persist();unlock('helping');setTimeout(()=>startEnd(),1500)}},
+  solids(){return solidsOf([[0,1200]])},
+  items(){return save.run.helping?[]:[sessItem(800,this.sess)]},
+  far(t){for(let i=0;i<8;i++)rr(i*170+20,80,110,240,50,'rgba(255,255,255,.2)')},
+  mid(t){paperBg(1200,'#dcdde2','#7a7c88','rgba(200,200,230,.35)',t);
+    ['CLARA','VERA','BRAM','ABERNATHY','LEO','NOOR','IVO','MARLOW'].forEach((n,i)=>{const x=110+i*80+(i>3?520:0),y=170;if(i>3&&x>1180)return;rr(x-28,y-60,56,110,26,'#e8eaf0');ctx.fillStyle='#c8ccd8';ctx.beginPath();ctx.ellipse(x,y-5,22,48,0,0,7);ctx.fill();person(x,y+38,{s:.55,body:['#bfe0ea','#e8e0d8','#8a8e94','#6a6a6a','#4a3a6a','#a8607a','#5a5a7a','#3a4a5a'][i],a:.7});tp(x,y+62,n,7,'#7a7c88')});
+    rr(740,FLOOR-280,120,280,60,'#e8eaf0');ctx.fillStyle='#cfd8e6';ctx.beginPath();ctx.ellipse(800,FLOOR-140,52,128,0,0,7);ctx.fill();ctx.save();ctx.beginPath();ctx.ellipse(800,FLOOR-140,52,128,0,0,7);ctx.clip();drawRemy(790,FLOOR-66,-1,T,false,false);ctx.restore();
+    planks([[0,1200]],'#9a9caa','rgba(40,40,60,.3)')},
+  exitOpen:()=>false }
+];
+const RECALL10=[
+ {q:"\"You sound overwhelmed\" is a ___.",o:['reflection of feeling','paraphrase','closed question'],a:0,w:"Reflection = feeling. Paraphrase = content."},
+ {q:"In SOLER, the L stands for ___.",o:['lean toward the client','listen','look away'],a:0,w:"Squarely, Open posture, Lean in, Eye contact, Relaxed (Egan)."},
+ {q:"Rogers' three core conditions: empathy, unconditional positive regard and ___.",o:['congruence','interpretation','confrontation'],a:0,w:"Congruence = genuineness."},
+ {q:"Love that depends on meeting others' expectations is a condition of ___.",o:['worth','value','approval'],a:0,w:"Conditions of worth create incongruence between real and ideal self."},
+ {q:"Talking to an imagined person in a chair is a ___ technique.",o:['Gestalt','Adlerian','REBT'],a:0,w:"Empty chair and two-chair work (Perls) target unfinished business."},
+ {q:"Gestalt prefers \"what\" and \"how\" questions over ___ questions.",o:['why','open','scaling'],a:0,w:"\"Why\" invites intellectualizing instead of awareness."},
+ {q:"Yalom's four givens: death, freedom, isolation and ___.",o:['meaninglessness','anxiety','guilt'],a:0,w:"Existential therapy faces them honestly."},
+ {q:"Logotherapy, the search for meaning, comes from ___.",o:['Frankl','May','Rogers'],a:0,w:"Viktor Frankl, \"Man's Search for Meaning.\""}
+];
+const RECALL11=[
+ {q:"\"One mistake means I'm a total failure\" is ___ thinking.",o:['all-or-nothing','catastrophizing','mind reading'],a:0,w:"Black-and-white thinking."},
+ {q:"Beck's deepest level of belief is the ___.",o:['core belief (schema)','automatic thought','intermediate belief'],a:0,w:"Automatic thoughts → intermediate beliefs → core beliefs."},
+ {q:"In Ellis's model, B stands for ___.",o:['belief','behavior','barrier'],a:0,w:"A (event) + B (belief) → C (consequence), then D (dispute), E (effective new belief)."},
+ {q:"\"I can't stand it\" is what Ellis called low ___ tolerance.",o:['frustration','stress','anxiety'],a:0,w:"Plus demandingness, awfulizing and global self-rating."},
+ {q:"Relaxation paired with a fear hierarchy is ___.",o:['systematic desensitization','flooding','token economy'],a:0,w:"Wolpe, based on reciprocal inhibition."},
+ {q:"Avoidance keeps fear alive because escape is ___ reinforced.",o:['negatively','positively','not'],a:0,w:"Removing the fear rewards the escape."},
+ {q:"In WDEP, E stands for ___.",o:['evaluation','emotion','empathy'],a:0,w:"Wants, Doing, Evaluation, Plan (Wubbolding)."},
+ {q:"Glasser's five needs: survival, love and belonging, power, freedom and ___.",o:['fun','safety','esteem'],a:0,w:"Choice theory."}
+];
+const RECALL12=[
+ {q:"Kicking the dog after a fight with your boss is ___.",o:['displacement','projection','sublimation'],a:0,w:"Shifting feelings to a safer target."},
+ {q:"Acting the opposite of what you feel is ___.",o:['reaction formation','denial','regression'],a:0,w:"Like being sickly sweet to someone you dislike."},
+ {q:"A client treating the counselor like a parent shows ___.",o:['transference','countertransference','resistance'],a:0,w:"Client → counselor = transference. Counselor → client = countertransference."},
+ {q:"Freud's \"fundamental rule\" is ___.",o:['free association','dream analysis','interpretation'],a:0,w:"Say whatever comes to mind."},
+ {q:"Adler's word for caring about others and community is ___.",o:['social interest','lifestyle','private logic'],a:0,w:"Gemeinschaftsgefühl: the sign of mental health."},
+ {q:"\"Acting as if\" is a technique from ___ therapy.",o:['Adlerian','Gestalt','narrative'],a:0,w:"Try on the new behavior before believing it."},
+ {q:"Two people pulling in a third to ease tension is a ___.",o:['triangle','genogram','boundary'],a:0,w:"Bowen's triangles."},
+ {q:"Diffuse boundaries create an ___ family.",o:['enmeshed','disengaged','differentiated'],a:0,w:"Minuchin: diffuse = enmeshed; rigid = disengaged."}
+];
+const RECALL13=[
+ {q:"\"Suppose a miracle happened tonight...\" comes from ___ therapy.",o:['solution-focused','narrative','reality'],a:0,w:"de Shazer and Berg."},
+ {q:"\"When was the problem a little smaller?\" is an ___ question.",o:['exception','scaling','coping'],a:0,w:"Exceptions show what already works."},
+ {q:"\"The person is not the problem; the problem is the problem\" is ___.",o:['externalizing','reframing','disputing'],a:0,w:"Narrative therapy (White and Epston)."},
+ {q:"Moments that don't fit the problem story are ___ outcomes.",o:['unique','exceptional','alternative'],a:0,w:"They seed a re-authored story."},
+ {q:"OARS: open questions, affirmations, reflections and ___.",o:['summaries','support','silence'],a:0,w:"Motivational interviewing's core skills."},
+ {q:"\"I want to be there for my kids\" is ___ talk.",o:['change','sustain','resistance'],a:0,w:"Change talk argues for change, in the client's own words."},
+ {q:"Not yet considering change is the ___ stage.",o:['precontemplation','contemplation','preparation'],a:0,w:"Then contemplation, preparation, action, maintenance."},
+ {q:"A sudden \"I'm cured!\" to avoid deeper work is a flight into ___.",o:['health','fantasy','denial'],a:0,w:"Explore it gently before ending."}
+];
+function gospelEnd(t,lines,scene){const k=Math.min(1,endT/240);ctx.fillStyle=grad(0,H,'#d8d8dc','#7a7c88');ctx.fillRect(0,0,W,H);for(let i=0;i<6;i++)wash(120+i*150,140+(i%2)*60,160,90,'rgba(255,255,255,.3)');
+  rect(0,FLOOR,W,H-FLOOR,'#8a8c98');scene(k,t);
+  ctx.fillStyle='rgba(30,20,30,.12)';ctx.fillRect(0,0,W,H);vignette(.5);grain(.05);
+  lines.forEach(([at,s,y,c],i)=>{if(endT>at){ctx.globalAlpha=Math.min(1,(endT-at)/70);tb(W/2,y,560,s,14,c||'#7a7c88');ctx.globalAlpha=1}})}
+function drawG1(t){gospelEnd(t,[[150,'Dr. Vane\'s chair is empty. Her lantern is sitting on my chair.',150],[280,'A note in her handwriting: "Session 41. Client still believes she is the counselor."',230,'#b8323f']],(k,t)=>{person(380,FLOOR,{sit:true,body:'#6a5a7a',a:1-k,chair:'#7a7f88'});rr(560,FLOOR-70,60,10,4,'#7a7f88');glowDot(590,FLOOR-80,40,'rgba(255,220,140,.6)');drawRemy(680,FLOOR-58,-1,0,false,false)})}
+function drawG2(t){gospelEnd(t,[[150,'The worlds are bleeding together. Factory smoke drifts through the opera house.',150],[280,'Through the headphones, a voice I know: "Remy. Can you hear me? You need to stop running."',230,'#b8323f']],(k,t)=>{for(let i=0;i<5;i++){ctx.fillStyle=`rgba(90,90,96,${.3*k})`;ctx.beginPath();ctx.arc(200+i*140,200-k*40,60,0,7);ctx.fill()}drawRemy(W/2-11,FLOOR-58,1,T,false,false)})}
+function drawG3(t){gospelEnd(t,[[150,'The file from the safe. CLIENT: REMY. COUNSELOR: DR. ADA VANE.',150],[280,'"Presenting problem: after her mother\'s death, Remy stopped speaking as herself."',230,'#b8323f']],(k,t)=>{rr(W/2-120,200,240,170,6,'#efe8dc');for(let i=0;i<6;i++)rect(W/2-100,230+i*22,200*(i%3?1:.6),4,'#b8b0a4');drawRemy(W/2-200,FLOOR-58,1,0,false,false)})}
+function drawG4(t){gospelEnd(t,[[120,'I open my eyes. I\'m in the client\'s chair. Dr. Vane is across from me, with a notepad.',140],[260,'"Session 41," she writes. "Today, she spoke as herself."',210],[380,'NEXT WING: CULTURE · THE MIRROR DISTRICT',300,'#3a2a40']],(k,t)=>{person(W/2+120,FLOOR,{sit:true,body:'#6a5a7a',hair:'#3a2a30',long:true,chair:'#7a7f88',out:true});rr(W/2-150,FLOOR-70,60,10,4,'#7a7f88');drawRemy(W/2-130,FLOOR-58,1,0,false,false);ctx.fillStyle=`rgba(255,230,170,${.25*k})`;ctx.fillRect(0,0,W,H)})}
 /* ================= chapters & state ================= */
 const CHAPTERS=[
  {id:'ch1',n:1,t:'Intake',s:'Scales, norms, mean and skew, standard scores, SEM',rooms:ROOMS1,recall:RECALL1,end:'fall',next:'Chapter 2, The Calibration Floor, is next.'},
@@ -2889,9 +3635,13 @@ const CHAPTERS=[
  {id:'ch4',n:4,t:'The Trial Floors',s:'Hypotheses, sampling, designs, threats to validity',rooms:ROOMS4,recall:RECALL4,end:'lift',next:'Chapter 5, The Mean Engine, is next.'},
  {id:'ch5',n:5,t:'The Mean Engine',s:'Statistics, Type I and II errors, power, choosing the right test',rooms:ROOMS5,recall:RECALL5,end:'engine',next:'Chapter 6, The Tail, is next.'},
  {id:'ch6',n:6,t:'The Tail',s:'Qualitative research, mixed methods, evaluation, research ethics',rooms:ROOMS6,recall:RECALL6,end:'tail',next:'That\'s the end of Outlier. The Development wing, The Dollhouse, is open on the map.'},
- {id:'d1',wing:1,n:1,t:'The Nursery',s:'Piaget (sensorimotor to conservation), Erikson 1–3, Freud, temperament, attachment, Vygotsky',rooms:ROOMS7,recall:RECALL7,end:'crib',test:true,next:'The Schoolhouse is next.'},
- {id:'d2',wing:1,n:2,t:'The Schoolhouse',s:'Bandura, concrete and formal operations, Baumrind, Kohlberg and Gilligan, Elkind, Marcia',rooms:ROOMS8,recall:RECALL8,end:'wren',test:true,next:'The Upper Floors are next.'},
- {id:'d3',wing:1,n:3,t:'The Upper Floors',s:'Bronfenbrenner, Erikson 6–8, aging and intelligence, grief',rooms:ROOMS9,recall:RECALL9,end:'roof',test:true,next:'That\'s the end of the Dollhouse. The Ethics wing is next.'}
+ {id:'d1',wing:1,n:1,t:'The Nursery',s:'Piaget (sensorimotor to conservation), Erikson 1–3, Freud, temperament, attachment, Vygotsky',rooms:ROOMS7,recall:RECALL7,end:'crib',next:'The Schoolhouse is next.'},
+ {id:'d2',wing:1,n:2,t:'The Schoolhouse',s:'Bandura, concrete and formal operations, Baumrind, Kohlberg and Gilligan, Elkind, Marcia',rooms:ROOMS8,recall:RECALL8,end:'wren',next:'The Upper Floors are next.'},
+ {id:'d3',wing:1,n:3,t:'The Upper Floors',s:'Bronfenbrenner, Erikson 6–8, aging and intelligence, grief',rooms:ROOMS9,recall:RECALL9,end:'roof',next:'That\'s the end of the Dollhouse. The Gospel Rooms (Counseling) are open on the map.'},
+ {id:'g1',wing:2,n:1,t:'Intake',s:'Microskills, person-centered, Gestalt, existential',rooms:ROOMS10,recall:RECALL10,end:'g1',test:true,next:'The Machine is next.'},
+ {id:'g2',wing:2,n:2,t:'The Machine',s:'CBT, REBT, behavioral, reality therapy',rooms:ROOMS11,recall:RECALL11,end:'g2',test:true,next:'The Basement is next.'},
+ {id:'g3',wing:2,n:3,t:'The Basement',s:'Psychoanalytic and defenses, Adlerian, family systems',rooms:ROOMS12,recall:RECALL12,end:'g3',test:true,next:'The Last Session is next.'},
+ {id:'g4',wing:2,n:4,t:'The Last Session',s:'Solution-focused, narrative, motivational interviewing, the helping relationship',rooms:ROOMS13,recall:RECALL13,end:'g4',test:true,next:'That\'s the end of the Gospel Rooms. Culture is next.'}
 ];
 if(save.active===undefined){save.active=save.room>0&&!save.done.ch1;save.ch=0}
 let chI=save.ch||0,ROOMS=CHAPTERS[chI].rooms||ROOMS1;
@@ -2899,12 +3649,12 @@ let mode='hub',ri=0,room=ROOMS1[2],cam=0,T=0,hot=null,caughtT=0,endT=0,roomT=0,h
 const P={x:110,y:FLOOR-58,w:22,h:58,vx:0,vy:0,on:false,face:1,step:0,carry:null};
 const fade={a:0,dir:0,cb:null};
 function fadeTo(cb){if(fade.dir)return;fade.dir=1;fade.cb=cb}
-function loadRoom(i){trail=[];ri=i;room=ROOMS[i];P.carry=null;room.init();{const ct=room.card||DCARDS[room.name];if(ct&&!save.run['c_'+room.name]){save.run['c_'+room.name]=1;setTimeout(()=>card(ct),700)}}$('pad').classList.toggle('onlight',!!room.toy);$('skipPill').hidden=true;applySettings();P.x=room.spawn;P.y=FLOOR-58;P.vx=P.vy=0;save.ch=chI;save.room=i;persist();cam=Math.max(0,Math.min(room.w-W,P.x+11-W*.45));roomT=0;hintLvl=0;$('bHint').classList.remove('pulse')}
+function loadRoom(i){closeSession&&closeSession();lastF=null;trail=[];ri=i;room=ROOMS[i];P.carry=null;room.init();{const ct=room.card||DCARDS[room.name];if(ct&&!save.run['c_'+room.name]){save.run['c_'+room.name]=1;setTimeout(()=>card(ct),700)}}$('pad').classList.toggle('onlight',!!room.toy);$('skipPill').hidden=true;applySettings();P.x=room.spawn;P.y=FLOOR-58;P.vx=P.vy=0;save.ch=chI;save.room=i;persist();cam=Math.max(0,Math.min(room.w-W,P.x+11-W*.45));roomT=0;hintLvl=0;$('bHint').classList.remove('pulse')}
 function respawn(x){P.x=x;P.y=FLOOR-58;P.vx=P.vy=0;if(P.carry){P.carry.held=false;P.carry.x=x+40;P.carry.fy=FLOOR;P.carry=null}}
 function caught(){if(mode!=='play')return;mode='caught';caughtT=55}
 const overlap=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
 function missed(w){room.tm=(room.tm||0)+(w||1);room.misses=(room.misses||0)+(w||1);if(room.misses>=5){room.misses=0;hint(true)}}
-const SKIPFILES={intake:['z'],sorting:['noir'],normline:['norm'],balance:['center'],bell:['curve'],error:['sem'],relbay:['relTypes'],length:['relFactors'],vault:['valTypes'],screen:['sensSpec'],items:['items'],fair:['bias'],archive:['intake'],helmet:['wechsler'],inkblot:['projective'],truefalse:['mmpi'],mindwin:['mse'],dsm:['dsm'],net:['risk'],recruit:['hyp'],sampling:['sampling'],wheel:['assign'],blind:['blind'],sabotage:['threatsInt'],watched:['threatsExt'],jfile:['designs'],sea:['descinf'],corr:['corr'],court:['pvals'],power:['power'],chooser:['tests'],core:['regress'],tail:['qual'],listen:['traditions'],bridge:['trust'],streams:['mixed'],kitchen:['progeval'],consent:['irb'],nursery:['piagetSM','freud'],firstfloors:['erik1'],fit:['temper'],nanny:[],strange:['attach'],mountains:['preop'],pour:['conserve'],scaffold:['zpd'],bobo:['learning'],seriation:['concrete'],parenting:['baumrind'],moral:['kohlberg'],pendulum:['formal'],audience:['elkind'],wigs:['marcia'],nest:['bronf'],pairs:['erik6'],garden:['erik7'],library:['aging'],tide:['grief'],attic:['erik8']};
+const SKIPFILES={intake:['z'],sorting:['noir'],normline:['norm'],balance:['center'],bell:['curve'],error:['sem'],relbay:['relTypes'],length:['relFactors'],vault:['valTypes'],screen:['sensSpec'],items:['items'],fair:['bias'],archive:['intake'],helmet:['wechsler'],inkblot:['projective'],truefalse:['mmpi'],mindwin:['mse'],dsm:['dsm'],net:['risk'],recruit:['hyp'],sampling:['sampling'],wheel:['assign'],blind:['blind'],sabotage:['threatsInt'],watched:['threatsExt'],jfile:['designs'],sea:['descinf'],corr:['corr'],court:['pvals'],power:['power'],chooser:['tests'],core:['regress'],tail:['qual'],listen:['traditions'],bridge:['trust'],streams:['mixed'],kitchen:['progeval'],consent:['irb'],nursery:['piagetSM','freud'],firstfloors:['erik1'],fit:['temper'],nanny:[],strange:['attach'],mountains:['preop'],pour:['conserve'],scaffold:['zpd'],bobo:['learning'],seriation:['concrete'],parenting:['baumrind'],moral:['kohlberg'],pendulum:['formal'],audience:['elkind'],wigs:['marcia'],nest:['bronf'],pairs:['erik6'],garden:['erik7'],library:['aging'],tide:['grief'],attic:['erik8'],clinic:['microskills'],glass:['personcentered'],opera:['gestalt'],desert:['existential'],factory:['cbt'],abc:['rebt'],ladder:['behavioral'],station:['reality'],basement:['psychoanalytic'],carnival:['adlerian'],clockwork:['family'],dawn:['sfbt'],archive:['narrative'],lighthouse:['mi'],mirrorroom:['helping']};
 function hint(auto){if(mode!=='play'&&mode!=='caught')return;const hs=room.hints||[];if(!hs.length)return;
   if(!auto&&(room.hintsSeen||0)>=hs.length){$('skip').hidden=false;paused=true;return}
   think(hs[Math.min(hintLvl,hs.length-1)],9000,true);if(!auto)room.hintsSeen=(room.hintsSeen||0)+1;hintLvl=Math.min(hintLvl+1,hs.length-1);$('bHint').classList.remove('pulse');
@@ -2949,7 +3699,7 @@ function drawRoom(t){
   if(!room.toy){ctx.fillStyle='rgba(110,125,128,.12)';ctx.fillRect(0,0,W,H)}
   ctx.save();ctx.translate(-cam,0);room.mid&&room.mid(t);
   if(room.n&&room.n.on&&!(room.n.delay>0))drawOrderly(room.n,t);
-  if(room.possess){drawJune(room.jx-11,FLOOR-58,1,0,false,false);drawHelmet(room.jx+1,FLOOR-62);drawSpec(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.toy){if(P.on){ctx.fillStyle='rgba(30,12,24,.28)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawBallerina(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else drawJune(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on);
+  if(room.possess){drawJune(room.jx-11,FLOOR-58,1,0,false,false);drawHelmet(room.jx+1,FLOOR-62);drawSpec(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.gospel){if(P.on){ctx.fillStyle='rgba(30,12,24,.25)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawRemy(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.toy){if(P.on){ctx.fillStyle='rgba(30,12,24,.28)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawBallerina(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else drawJune(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on);
   if(trail.length>10&&((chI===3&&save.run.jFree&&room.name!=='blind')||(chI===4&&!(room.name==='core'&&P.x>950))||(chI===5&&(save.jSaved||save.run.jFound)))){const q=trail[0];drawJ41(q.x-38*q.f,q.y,q.f,q.s,q.m,q.a,.7)}
   if(P.carry){if(P.carry.label)drawTag(P.x+11,P.y-12,P.carry.label,'rgba(255,232,180,.97)')}
   room.front&&room.front(t);
@@ -2958,7 +3708,7 @@ function drawRoom(t){
   if(!room.toy)fog(.2);
   ctx.save();ctx.globalCompositeOperation='lighter';for(let i=0;i<34;i++){const x=((i*263.7-cam*.6+t*(.08+i%5*.03))%(W+40)+W+40)%(W+40)-20,y=((i*131.3+t*(.05+i%3*.02)+Math.sin(t*.01+i)*10)%(FLOOR-20)+FLOOR)%(FLOOR-20);ctx.fillStyle=`rgba(255,250,235,${.05+.06*Math.sin(t*.03+i)})`;ctx.fillRect(x,y,2,2)}ctx.restore();
   room.overlay&&room.overlay(t);
-  if(room.toy){ctx.fillStyle='rgba(60,30,40,.12)';ctx.fillRect(0,0,W,H);vignette(.5);grain(.055)}else{vignette();grain(.045)}
+  if(room.gospel){const b=room.bloom||0,f='saturate('+(.08+1.1*b).toFixed(2)+') contrast(1.05)';if(lastF!==f){cv.style.filter=f;lastF=f}if(b>0){ctx.save();ctx.globalCompositeOperation='soft-light';const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,'#ff8fc0');g.addColorStop(.35,'#ffd27a');g.addColorStop(.65,'#7fe0d0');g.addColorStop(1,'#a38cff');ctx.globalAlpha=.75*b;ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.globalCompositeOperation='source-over';ctx.globalAlpha=.22*b;[[.15,.25,'#ff9ec7'],[.5,.15,'#ffd98a'],[.82,.3,'#8fe3d0'],[.35,.6,'#b9a6ff']].forEach(([x,y,c])=>wash(W*x,H*y,170,110,c));ctx.restore();if(b>.6)for(let i=0;i<4;i++)bubble(120+i*230+Math.sin(T*.01+i)*30,90+(i%2)*70,14+i*5,T)}if(room.dim>0){ctx.fillStyle=`rgba(20,10,30,${room.dim/150})`;ctx.fillRect(0,0,W,H);room.dim--}ctx.fillStyle='rgba(60,40,50,.08)';ctx.fillRect(0,0,W,H);vignette(.45);grain(.05)}else if(room.toy){if(lastF){lastF=null;applySettings()}ctx.fillStyle='rgba(60,30,40,.12)';ctx.fillRect(0,0,W,H);vignette(.5);grain(.055)}else if(lastF){lastF=null;applySettings()}else{vignette();grain(.045)}
 }
 
 /* ---------- chapter endings ---------- */
@@ -3010,7 +3760,7 @@ function drawLiftEnd(t){
   if(endT>240){ctx.globalAlpha=Math.min(1,(endT-240)/80);sign(W/2,90,'"which one is the real June?"',18,'#ffb3cb');ctx.globalAlpha=1}
   if(endT>330){ctx.globalAlpha=Math.min(1,(endT-330)/60);sign(W/2,490,'NEXT STOP: THE MEAN ENGINE',13,'rgba(140,240,235,.85)');ctx.globalAlpha=1}
 }
-function drawEnd(t){(CHAPTERS[chI].end==='mirror'?drawMirror:CHAPTERS[chI].end==='helmet'?drawHelmetEnd:CHAPTERS[chI].end==='lift'?drawLiftEnd:CHAPTERS[chI].end==='engine'?drawEngineEnd:CHAPTERS[chI].end==='tail'?drawTailEnd:CHAPTERS[chI].end==='crib'?drawCribEnd:CHAPTERS[chI].end==='wren'?drawWrenEnd:CHAPTERS[chI].end==='roof'?drawRoofEnd:drawFall)(t);if(mode==='end'&&++endT===430)openNotebook()}
+function drawEnd(t){(CHAPTERS[chI].end==='mirror'?drawMirror:CHAPTERS[chI].end==='helmet'?drawHelmetEnd:CHAPTERS[chI].end==='lift'?drawLiftEnd:CHAPTERS[chI].end==='engine'?drawEngineEnd:CHAPTERS[chI].end==='tail'?drawTailEnd:CHAPTERS[chI].end==='crib'?drawCribEnd:CHAPTERS[chI].end==='wren'?drawWrenEnd:CHAPTERS[chI].end==='roof'?drawRoofEnd:CHAPTERS[chI].end==='g1'?drawG1:CHAPTERS[chI].end==='g2'?drawG2:CHAPTERS[chI].end==='g3'?drawG3:CHAPTERS[chI].end==='g4'?drawG4:drawFall)(t);if(mode==='end'&&++endT===430)openNotebook()}
 
 /* ---------- notebook recall ---------- */
 let rq=0,rscore=0,rorder=[];
@@ -3033,7 +3783,7 @@ function renderNB(){
 /* ---------- hub ---------- */
 function showHub(){
   mode='hub';paused=false;$('skipPill').hidden=true;$('hub').hidden=false;$('hud').hidden=true;$('pad').hidden=true;$('thought').classList.remove('on');$('notebook').hidden=true;
-  const WINGS=['Wing one: Assessment and Research · Outlier','Wing two: Development · The Dollhouse'];
+  const WINGS=['Wing one: Assessment and Research · Outlier','Wing two: Development · The Dollhouse','Wing three: Counseling · The Gospel Rooms'];
   $('wings').innerHTML=WINGS.map((wn,w)=>`<section class="wing"><h3>${wn}</h3><div class="chs">`+CHAPTERS.map((c,i)=>{if((c.wing||0)!==w)return'';const live=!!c.rooms,inProg=live&&save.active&&save.ch===i;
     const st=(!live?'Coming soon':inProg?'Continue':save.done[c.id]?`Done · memory ${save.best[c.id]||0}/${c.recall.length}`:'Play')+(live&&c.test?' · Test':'');
     return`<button class="ch" ${live?'':'disabled'} data-i="${i}"><span class="n">${c.n}</span><span class="t"><b>${c.t}</b><span>${c.s}</span></span><span class="s">${st}</span></button>`}).join('')+'</div></section>').join('');
@@ -3046,8 +3796,9 @@ function startChapter(c,roomI,freshRun){
   loadRoom(roomI||0);mode='play';
 }
 $('bMap').onclick=()=>fadeTo(()=>showHub());
+$('sLeave').onclick=()=>closeSession();
 $('skipPill').onclick=()=>{};$('bSkip').onclick=()=>{if(mode==='play'||mode==='caught'){$('skip').hidden=false;paused=true}};
-$('hDev').onclick=()=>{const w=document.querySelectorAll('#wings .wing')[1];w&&w.scrollIntoView({behavior:'smooth'})};
+$('hGos').onclick=()=>{const w=document.querySelectorAll('#wings .wing')[2];w&&w.scrollIntoView({behavior:'smooth'})};$('hDev').onclick=()=>{const w=document.querySelectorAll('#wings .wing')[1];w&&w.scrollIntoView({behavior:'smooth'})};
 
 function frame(){
   T++;ctx.setTransform(R,0,0,R,0,0);
