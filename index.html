@@ -119,9 +119,9 @@ h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;margin:0
 <div id="hub" class="ov">
   <h1>Out<b>l</b>ier</h1>
   <p class="sub">The Institute is waiting for you to be average.</p>
-  <div class="hubrow"><button class="btn" id="hFiles">Case files</button><button class="btn" id="hSet">Settings</button><button class="btn" id="hDev">The Dollhouse ↓</button><button class="btn main" id="hGos">The Gospel Rooms ↓</button></div>
+  <div class="hubrow"><button class="btn" id="hFiles">Case files</button><button class="btn" id="hSet">Settings</button><button class="btn" id="hDev">The Dollhouse ↓</button><button class="btn" id="hGos">The Gospel Rooms ↓</button><button class="btn main" id="hMir">The Mirror District ↓</button></div>
   <div id="wings"></div>
-  <p class="later">Chapters marked Test are new: play them and tell Claude what you think. Four more wings open later: Culture, Ethics, Career and Group.</p>
+  <p class="later">Chapters marked Test are new: play them and tell Claude what you think. Three more wings open later: Ethics, Career and Group.</p>
   <p class="later">Play sideways. Move, jump, and tap the hand to use things. Stuck? Tap the light bulb for a hint.<span class="keys"> Keyboard: arrows or A/D, Space to jump, E to use, H for a hint, J for case files.</span></p>
 </div>
 
@@ -720,7 +720,87 @@ const FILES=[
   why:'Techniques work through the relationship, not around it.',
   ex:'Termination is planned from the start: review progress, consolidate gains, plan for setbacks, and say goodbye. <b>Flight into health</b> = a sudden "I\'m cured" to avoid deeper work. Counselors watch their own <b>countertransference</b> and use supervision.',
   trap:'Under the ACA Code, counselors don\'t abandon clients; they terminate when clients are no longer benefiting, and refer when needed. Self-care protects against burnout and impairment.',
-  say:'Three sessions after a big breakthrough, a client says she\'s totally better and wants to stop. What might be happening, and how would you respond?'}
+  say:'Three sessions after a big breakthrough, a client says she\'s totally better and wants to stop. What might be happening, and how would you respond?'},
+ {id:'emicetic',ch:14,t:'Emic, etic and cultural encapsulation',w:'The Cartographers\' Guild',
+  what:'<b>Emic</b>: understanding a culture from the inside, in its own terms. <b>Etic</b>: an outsider\'s view using categories assumed to be universal. <b>Cultural encapsulation</b> (Wrenn, 1962): counselors mistaking their own cultural assumptions for universal truth.',
+  why:'Counseling theories mostly came from Western, individualistic, middle-class contexts. Applied blindly, they can mislabel healthy differences as pathology.',
+  ex:'<b>Ethnocentrism</b>: judging other cultures by your own. <b>Cultural relativism</b>: understanding behavior within its own culture. <b>Universal vs culture-specific</b> approaches: what applies everywhere, and what doesn\'t.',
+  trap:'"Treating everyone the same" (color-blindness) is not neutrality. It usually means applying the dominant culture\'s norms.',
+  say:'A counselor calls a client "enmeshed" because she lives with three generations of family. What concept explains the mistake?'},
+ {id:'worldview',ch:14,t:'Sue\'s worldview model',w:'The four towers',
+  what:'<b>Derald Wing Sue</b>: worldview = <b>locus of control</b> (internal: I shape my life; external: others or forces do) × <b>locus of responsibility</b> (internal: I\'m to blame; external: the system is).',
+  why:'A counselor\'s worldview can clash with a client\'s. Assuming IC-IR ("just work harder") can blame clients for real barriers.',
+  ex:'<b>IC-IR</b>: dominant U.S. individualism. <b>IC-ER</b>: "I can act, and the barriers are real"; often linked to pride and activism. <b>EC-IR</b>: powerless and self-blaming; marginality, internalized oppression. <b>EC-ER</b>: "the system controls and is to blame"; can bring learned helplessness or a realistic read of oppression.',
+  trap:'There is no single "correct" worldview. The counselor\'s job is to understand the client\'s, not convert it.',
+  say:'A client says, "I\'d get promoted if they\'d stop passing over people like me, and I\'m going to fight it." Which worldview?'},
+ {id:'hofstede',ch:14,t:'Hofstede\'s dimensions and communication styles',w:'The dial bridge',
+  what:'<b>Hofstede</b>: cultures differ on <b>power distance</b>, <b>individualism vs collectivism</b>, <b>uncertainty avoidance</b>, <b>masculinity vs femininity</b>, <b>long-term vs short-term orientation</b> and <b>indulgence vs restraint</b>.',
+  why:'These dimensions help counselors anticipate differences in authority, family roles, decision-making and comfort with ambiguity.',
+  ex:'<b>Hall</b>: <b>high-context</b> cultures communicate through relationship, setting and nonverbals; <b>low-context</b> cultures say it explicitly in words. Also proxemics (personal space), time orientation and eye-contact norms.',
+  trap:'These describe <i>cultures</i>, not individuals. Assuming one client fits the national average is stereotyping.',
+  say:'A client waits for the counselor to tell her what to do and never disagrees. Which dimension might be at play?'},
+ {id:'humility',ch:14,t:'Cultural humility',w:'The vacant street',
+  what:'<b>Cultural humility</b>: a lifelong commitment to self-reflection, openness, and fixing power imbalances. It treats the client as the expert on their own culture. <b>Cultural competence</b>: awareness, knowledge and skills (Sue, Arredondo and McDavis, 1992).',
+  why:'No one can master every culture. Humility keeps counselors curious instead of assuming.',
+  ex:'Admit what you don\'t know, ask how the client sees their own world, acknowledge reasonable <b>cultural mistrust</b>, and share power in the relationship.',
+  trap:'Positive stereotypes ("your culture values family") still replace the actual person. Learning about a group is not the same as knowing this client.',
+  say:'A client says, "Why would I trust someone like you?" What would a culturally humble response include?'},
+ {id:'cross',ch:15,t:'Cross\'s model of racial identity',w:'The spiral of mirrors',
+  what:'<b>William Cross</b>\'s model of Black racial identity (Nigrescence): <b>pre-encounter</b>, <b>encounter</b>, <b>immersion-emersion</b>, <b>internalization</b>, <b>internalization-commitment</b>.',
+  why:'Clients at different stages may want different things from a counselor, including a counselor of the same race.',
+  ex:'Pre-encounter: race seen as unimportant, or dominant-culture values adopted. Encounter: an event shatters that view. Immersion-emersion: deep involvement in Black culture, sometimes anger at White culture. Internalization: secure, inclusive identity. Commitment: sustained action.',
+  trap:'Stages aren\'t strictly linear; people can recycle. The revised model describes multiple identity attitudes, not one fixed stage.',
+  say:'After being racially profiled, a college student joins the Black Student Union and drops most of his White friends. Which stage?'},
+ {id:'identitymodels',ch:15,t:'R/CID, Helms and other identity models',w:'The reflecting pool',
+  what:'<b>Racial/Cultural Identity Development (Atkinson, Morten and Sue)</b>: <b>conformity</b>, <b>dissonance</b>, <b>resistance and immersion</b>, <b>introspection</b>, <b>integrative awareness</b>.',
+  more:'<div class="fp"><b>Helms\'s White racial identity model.</b> <b>Contact</b> (naive, "I don\'t see color"), <b>disintegration</b> (guilt, confusion), <b>reintegration</b> (blaming people of color), <b>pseudo-independence</b> (intellectual acceptance), <b>immersion/emersion</b> (honest self-exploration), <b>autonomy</b> (nonracist identity). <b>Cass</b>\'s gay and lesbian identity model: confusion, comparison, tolerance, acceptance, pride, synthesis. <b>Poston</b>\'s biracial model: personal identity, choice of group, enmeshment/denial, appreciation, integration.</div>',
+  why:'A counselor\'s own identity stage interacts with the client\'s, and mismatches can stall the work.',
+  ex:'A counselor in Helms\'s contact stage may miss the role of race entirely; a client in resistance and immersion may distrust a majority-group counselor.',
+  trap:'Know the stage order for each model; exam questions often give a quote and ask the stage.',
+  say:'A White counselor says, "I feel so guilty after that training, I don\'t know what to think." Which Helms stage?'},
+ {id:'acculturation',ch:15,t:'Acculturation',w:'The harbor bridges',
+  what:'<b>Berry</b>\'s acculturation strategies cross two questions: keep your heritage culture? take part in the new one? <b>Integration</b> (yes, yes), <b>assimilation</b> (no, yes), <b>separation</b> (yes, no), <b>marginalization</b> (no, no).',
+  why:'Acculturation affects stress, family relationships and mental health.',
+  ex:'<b>Acculturative stress</b> is usually highest in marginalization and lowest in integration. <b>Enculturation</b> = learning your own heritage culture. Bicultural people may switch between cultures.',
+  trap:'Acculturation happens at different speeds within one family. Children usually acculturate faster than parents, creating conflict.',
+  say:'An immigrant teen refuses to speak her parents\' language and only eats American food. Which strategy?'},
+ {id:'familycult',ch:15,t:'Culture, family and counseling',w:'The kitchen table',
+  what:'In many <b>collectivist</b> cultures, decisions belong to the family, and interdependence is healthy, not "enmeshed."',
+  why:'Individualistic goals like "separate from your parents" can clash with a client\'s values and damage trust.',
+  ex:'Explore who should be involved in decisions, honor family as a strength, and look for bicultural, both/and solutions (art therapy instead of art OR medicine).',
+  trap:'Pathologizing normal cultural values (calling closeness "enmeshment") is a form of cultural encapsulation.',
+  say:'A client says her uncle must approve her marriage. What would you explore before reacting?'},
+ {id:'privilege',ch:16,t:'Privilege and intersectionality',w:'The beams',
+  what:'<b>Privilege</b>: unearned advantages tied to group membership, often invisible to those who hold them (McIntosh\'s "invisible knapsack"). <b>Intersectionality</b> (Crenshaw): overlapping identities, such as race, gender, class and sexual orientation, create unique experiences of oppression and privilege.',
+  why:'A person can hold privilege and oppression at the same time. Looking through one lens misses the whole person.',
+  ex:'A Black woman may face discrimination that neither race-only nor gender-only analysis captures. The ADDRESSING model (Hays) lists Age, Disability, Religion, Ethnicity, Social class, Sexual orientation, Indigenous heritage, National origin and Gender.',
+  trap:'Privilege doesn\'t mean a life without hardship. It means hardship that isn\'t caused by that identity.',
+  say:'Name two identities you hold with privilege and one without. How might they intersect in a session?'},
+ {id:'micro',ch:16,t:'Microaggressions',w:'The panel gallery',
+  what:'<b>Microaggressions</b> (Sue): brief, everyday slights that send hostile or demeaning messages to people based on group membership.',
+  why:'Each one may seem small, but they accumulate, harming mental health and the counseling relationship.',
+  ex:'<b>Microassault</b>: explicit and deliberate (slurs). <b>Microinsult</b>: subtle rudeness ("You\'re so articulate"). <b>Microinvalidation</b>: negating experiences ("I don\'t see color," "Where are you really from?").',
+  trap:'Most microaggressions are unintentional. Counselors commit them too, so repair matters: acknowledge, don\'t defend.',
+  say:'A counselor tells a Latina client, "You\'re not like other Latinas." Which type of microaggression?'},
+ {id:'broaching',ch:16,t:'Broaching',w:'The listening office',
+  what:'<b>Broaching</b> (Day-Vines): the counselor\'s consistent, explicit invitation to discuss how race, ethnicity and culture affect the client\'s concerns.',
+  why:'Clients often won\'t raise culture unless the counselor makes room. Avoiding it can feel like invalidation.',
+  ex:'Broaching styles: <b>avoidant</b>, <b>isolating</b> (once, superficially), <b>continuing/incongruent</b>, <b>integrated/congruent</b>, <b>infusing</b> (part of the counselor\'s whole life and advocacy).',
+  trap:'Broaching invites; it doesn\'t assume race is the issue. Check whether the client wants to go there.',
+  say:'Write a broaching statement for a Muslim client who mentions coworkers "acting weird" since a news event.'},
+ {id:'distress',ch:16,t:'Cultural concepts of distress',w:'The clinic of names',
+  what:'DSM-5-TR <b>cultural concepts of distress</b>: ways cultures experience, describe and explain suffering. They include syndromes, idioms of distress and explanations.',
+  why:'Western diagnostic categories can miss or mislabel these experiences.',
+  ex:'<b>Ataque de nervios</b> (Latin American), <b>susto</b> (Latin American), <b>taijin kyofusho</b> (Japanese), <b>kufungisisa</b> (Zimbabwe), <b>khyâl cap</b> (Cambodian), <b>dhat syndrome</b> (South Asian), <b>nervios</b>, <b>maladi moun</b> (Haitian), <b>shenjing shuairuo</b> (Chinese).',
+  trap:'The <b>Cultural Formulation Interview (CFI)</b> asks about the cultural definition of the problem, perceived causes, stressors and supports, cultural identity, and help-seeking.',
+  say:'A client says her illness began when an envious neighbor looked at her. What would you ask using the CFI?'},
+ {id:'msjcc',ch:16,t:'MSJCC and advocacy',w:'The Guild tower',
+  what:'<b>Multicultural and Social Justice Counseling Competencies</b> (Ratts, Singh, Nassar-McMillan, Butler and McCullough, 2015). Four developmental domains: <b>counselor self-awareness</b>, <b>client worldview</b>, <b>counseling relationship</b>, <b>counseling and advocacy interventions</b>.',
+  more:'<div class="fp"><b>Quadrants.</b> Privileged counselor/marginalized client, privileged/privileged, marginalized/privileged, marginalized/marginalized. Each domain includes attitudes and beliefs, knowledge, skills and action (AKSA).</div>',
+  why:'Multicultural counseling isn\'t complete without addressing the systems that harm clients.',
+  ex:'<b>ACA Advocacy Competencies</b> (Lewis et al.): client/student, school/community, and public arena levels, each acting <b>with</b> or <b>on behalf of</b> clients.',
+  trap:'MSJCC start with the counselor\'s own self-awareness, not with learning about clients.',
+  say:'Your client is repeatedly denied housing. Give one advocacy action at each level.'}
 ];
 function unlock(id){
   if(!id||save.files.includes(id))return;save.files.push(id);persist();
@@ -734,7 +814,7 @@ function fileHTML(f){return`<section class="file"><h3>${f.t}</h3><p class="where
   <div class="fp key"><b>Exam trap.</b> ${f.trap}</div>
   <details class="say"><summary>Say it back</summary><p>${f.say}</p><p class="hintline">Answer it out loud or in your head before you look anything up. Explaining it in your own words is what makes it stick.</p></details></section>`}
 function renderJournal(){
-  const groups=[[1,'Chapter 1: Intake'],[2,'Chapter 2: The Calibration Floor'],[3,'Chapter 3: The Specimen Archive'],[4,'Chapter 4: The Trial Floors'],[5,'Chapter 5: The Mean Engine'],[6,'Chapter 6: The Tail'],[7,'Dollhouse 1: The Nursery'],[8,'Dollhouse 2: The Schoolhouse'],[9,'Dollhouse 3: The Upper Floors'],[10,'Gospel Rooms 1: Intake'],[11,'Gospel Rooms 2: The Machine'],[12,'Gospel Rooms 3: The Basement'],[13,'Gospel Rooms 4: The Last Session']];
+  const groups=[[1,'Chapter 1: Intake'],[2,'Chapter 2: The Calibration Floor'],[3,'Chapter 3: The Specimen Archive'],[4,'Chapter 4: The Trial Floors'],[5,'Chapter 5: The Mean Engine'],[6,'Chapter 6: The Tail'],[7,'Dollhouse 1: The Nursery'],[8,'Dollhouse 2: The Schoolhouse'],[9,'Dollhouse 3: The Upper Floors'],[10,'Gospel Rooms 1: Intake'],[11,'Gospel Rooms 2: The Machine'],[12,'Gospel Rooms 3: The Basement'],[13,'Gospel Rooms 4: The Last Session'],[14,'Mirror District 1: The Rotating Quarter'],[15,'Mirror District 2: The Mirrored Streets'],[16,'Mirror District 3: The Glass Ministry']];
   $('jlist').innerHTML=groups.map(([c,name])=>`<h3 class="jch">${name}</h3>`+FILES.filter(f=>f.ch===c).map(f=>save.files.includes(f.id)?fileHTML(f):`<section class="file locked"><h3>Locked file</h3><p class="where">Keep exploring the Institute.</p></section>`).join('')+(c===3?podLog():'')).join('');
 }
 function podLog(){const got=save.pods||[];return`<section class="file"><h3>Specimen log: ${got.length} of 12</h3><p class="where">Collected from the glass pods in Chapter 3</p><ul>${PODS.map((p,i)=>got.includes(i)?`<li><b>${p.n}</b>: ${p.f}</li>`:`<li class="lockedli">Not logged yet</li>`).join('')}</ul><p class="fp"><b>Also on the shelves:</b> WPPSI (young children), WJ and WRAT and KTEA (achievement), ACT and GRE (aptitude), MCMI-IV, 16PF and CPI (personality), BAI, PHQ-9 and GAD-7, AUDIT and CAGE and SASSI (substance use), MoCA and MMSE (cognitive screening), C-SSRS (suicide risk).</p></section>`}
@@ -3627,6 +3707,356 @@ function drawG1(t){gospelEnd(t,[[150,'Dr. Vane\'s chair is empty. Her lantern is
 function drawG2(t){gospelEnd(t,[[150,'The worlds are bleeding together. Factory smoke drifts through the opera house.',150],[280,'Through the headphones, a voice I know: "Remy. Can you hear me? You need to stop running."',230,'#b8323f']],(k,t)=>{for(let i=0;i<5;i++){ctx.fillStyle=`rgba(90,90,96,${.3*k})`;ctx.beginPath();ctx.arc(200+i*140,200-k*40,60,0,7);ctx.fill()}drawRemy(W/2-11,FLOOR-58,1,T,false,false)})}
 function drawG3(t){gospelEnd(t,[[150,'The file from the safe. CLIENT: REMY. COUNSELOR: DR. ADA VANE.',150],[280,'"Presenting problem: after her mother\'s death, Remy stopped speaking as herself."',230,'#b8323f']],(k,t)=>{rr(W/2-120,200,240,170,6,'#efe8dc');for(let i=0;i<6;i++)rect(W/2-100,230+i*22,200*(i%3?1:.6),4,'#b8b0a4');drawRemy(W/2-200,FLOOR-58,1,0,false,false)})}
 function drawG4(t){gospelEnd(t,[[120,'I open my eyes. I\'m in the client\'s chair. Dr. Vane is across from me, with a notepad.',140],[260,'"Session 41," she writes. "Today, she spoke as herself."',210],[380,'NEXT WING: CULTURE · THE MIRROR DISTRICT',300,'#3a2a40']],(k,t)=>{person(W/2+120,FLOOR,{sit:true,body:'#6a5a7a',hair:'#3a2a30',long:true,chair:'#7a7f88',out:true});rr(W/2-150,FLOOR-70,60,10,4,'#7a7f88');drawRemy(W/2-130,FLOOR-58,1,0,false,false);ctx.fillStyle=`rgba(255,230,170,${.25*k})`;ctx.fillRect(0,0,W,H)})}
+/* ================= the mirror district: kit ================= */
+function drawMira(x,y,face,t,moving,air){const cx=x+11,by=y+58;ctx.save();ctx.translate(cx,by);ctx.scale(face*1.06,1.06);ctx.shadowColor='rgba(30,20,40,.5)';ctx.shadowBlur=4;
+  const sw=moving?Math.sin(t*.28)*9:0;ctx.lineCap='round';ctx.strokeStyle='#2a2430';ctx.lineWidth=4.5;
+  if(air){line(-1,-20,6,-8);line(6,-8,3,-1);line(1,-20,-5,-10);line(-5,-10,-2,-3)}else{line(-1,-20,sw,-2);line(1,-20,-sw,-2)}
+  const cg=ctx.createLinearGradient(-10,0,10,0);cg.addColorStop(0,'#24484c');cg.addColorStop(1,'#3a7177');ctx.fillStyle=cg;ctx.beginPath();ctx.moveTo(-7,-46);ctx.lineTo(7,-46);ctx.lineTo(12+(moving?-sw*.3:0),-16);ctx.lineTo(-12+(moving?-sw*.3:0),-16);ctx.closePath();ctx.fill();
+  rr(-15,-38,9,12,2,'#8a5a3a');rect(-16,-44,3,20,'#e8d8b8');
+  const fl=Math.sin(t*.12)*3;ctx.fillStyle='#c0392b';ctx.beginPath();ctx.moveTo(-6,-47);ctx.lineTo(6,-47);ctx.lineTo(5,-42);ctx.lineTo(-5,-42);ctx.fill();ctx.beginPath();ctx.moveTo(-5,-45);ctx.quadraticCurveTo(-14,-44+fl,-20,-40+fl);ctx.lineTo(-18,-37+fl);ctx.quadraticCurveTo(-12,-41,-4,-42);ctx.fill();
+  ctx.strokeStyle='#3a7177';ctx.lineWidth=3.5;line(3,-43,5-sw*.4,-28);line(-3,-43,-5+sw*.4,-29);
+  const cmp=save.run&&save.run.cracked;ctx.fillStyle=cmp?'#8a7a5a':'#d8b45a';ctx.beginPath();ctx.arc(2,-35,3,0,7);ctx.fill();if(!cmp)glowDot(cx*0+2,-35,9,'rgba(255,220,130,.7)');
+  ctx.fillStyle='#e8c7a8';ctx.beginPath();ctx.arc(1,-53,7.5,0,7);ctx.fill();
+  ctx.fillStyle='#15121a';ctx.beginPath();ctx.moveTo(-8,-50);ctx.quadraticCurveTo(-10,-63,1,-62);ctx.quadraticCurveTo(10,-62,9,-52);ctx.lineTo(7,-56);ctx.quadraticCurveTo(0,-58,-5,-54);ctx.lineTo(-6,-46);ctx.closePath();ctx.fill();
+  ctx.strokeStyle='#d8b45a';ctx.lineWidth=1;ctx.beginPath();ctx.arc(4,-53,2.4,0,7);ctx.stroke();ctx.restore()}
+const MVC={sky1:'#f7d6c4',sky2:'#e7a9a6',sea:'#7fb3b5',a:'#f3e9d2',b:'#e8b4a0',c:'#c98a8a',t:'#6fb3b8',v:'#8a7ab8',d:'#5a4a6a'};
+function mvBlock(x,y,w,h,top,side){rect(x,y,w,h,side||MVC.b);rect(x,y,w,8,top||MVC.a);rect(x+w-8,y+8,8,h-8,'rgba(60,30,50,.15)')}
+function mvTower(x,w,h,col,cap){mvBlock(x,FLOOR-h,w,h,MVC.a,col||MVC.b);for(let y=FLOOR-h+24;y<FLOOR-20;y+=34)rr(x+w/2-6,y,12,18,6,'rgba(60,40,70,.35)');if(cap==='dome'){ctx.fillStyle=MVC.a;ctx.beginPath();ctx.arc(x+w/2,FLOOR-h,w/2,Math.PI,0);ctx.fill()}else if(cap==='spire'){ctx.fillStyle=MVC.c;ctx.beginPath();ctx.moveTo(x,FLOOR-h);ctx.lineTo(x+w/2,FLOOR-h-w);ctx.lineTo(x+w,FLOOR-h);ctx.fill()}}
+function mvSky(w,t){ctx.fillStyle=grad(0,FLOOR,MVC.sky1,MVC.sky2);ctx.fillRect(0,0,w,FLOOR);ctx.fillStyle='rgba(255,240,220,.65)';ctx.beginPath();ctx.arc(w*.5,150,60,0,7);ctx.fill();for(let i=0;i<w/260;i++){ctx.fillStyle='rgba(255,255,255,.35)';ctx.beginPath();ctx.ellipse(i*260+((t*.15)%260),90+(i%3)*30,70,12,0,0,7);ctx.fill()}}
+function mvWater(segs,t){ctx.fillStyle=grad(FLOOR,H,'#8fc0c0','#4f7f86');ctx.fillRect(0,FLOOR,99999,H-FLOOR);ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=1.5;for(let i=0;i<40;i++){const x=(i*97+t*.4)%3000,y=FLOOR+12+(i*13)%70;line(x,y,x+30,y)}
+  segs.forEach(([a,b])=>{mvBlock(a,FLOOR,b-a,24,MVC.a,MVC.c);ctx.fillStyle='rgba(243,233,210,.25)';ctx.fillRect(a,FLOOR+30,b-a,18)})}
+function mvGate(x,open,col){if(open)return;mvBlock(x,FLOOR-240,26,240,MVC.a,col||MVC.v);sign(x+13,FLOOR-120,'◇',14,'rgba(255,255,255,.7)')}
+function resident(x,fy,o){o=o||{};ctx.save();ctx.translate(x,fy);ctx.scale(o.s||1,o.s||1);ctx.globalAlpha=o.a==null?1:o.a;const c=o.c||MVC.v;
+  ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(-9,-40);ctx.lineTo(9,-40);ctx.lineTo(13,0);ctx.lineTo(-13,0);ctx.closePath();ctx.fill();ctx.fillStyle='rgba(0,0,0,.15)';ctx.beginPath();ctx.moveTo(2,-40);ctx.lineTo(9,-40);ctx.lineTo(13,0);ctx.lineTo(4,0);ctx.fill();
+  ctx.fillStyle=o.hat||'#f3e9d2';ctx.beginPath();if(o.cone){ctx.moveTo(-8,-40);ctx.lineTo(0,-66);ctx.lineTo(8,-40)}else{ctx.arc(0,-48,8,0,7)}ctx.fill();if(!o.cone){ctx.fillStyle='#2a2430';ctx.beginPath();ctx.arc(3,-48,1.2,0,7);ctx.fill()}ctx.restore()}
+function erasedFx(x,w,k,t){if(k<=0)return;ctx.save();ctx.globalAlpha=k*.85;for(let i=0;i<30;i++){const px=x+((i*37)%w),py=FLOOR-20-((i*53+t)%260);ctx.fillStyle='rgba(255,255,255,.8)';ctx.fillRect(px,py,3,3)}ctx.restore()}
+/* ================= mirror 1: the rotating quarter ================= */
+const WVR=[{label:'"I CONTROL MY LIFE. MY PROBLEMS ARE MY OWN DOING."',c:0,r:0},{label:'"I CAN SHAPE MY LIFE, BUT THE SYSTEM BUILT THESE WALLS."',c:0,r:1},{label:'"OTHERS RUN MY LIFE, AND IT\'S MY OWN FAULT ANYWAY."',c:1,r:0},{label:'"THE SYSTEM CONTROLS MY LIFE, AND THE SYSTEM IS TO BLAME."',c:1,r:1}];
+const WVN={'0,0':'IC-IR','0,1':'IC-ER','1,0':'EC-IR','1,1':'EC-ER'};
+const WVWHY={'0,0':'Internal control, internal responsibility: the classic Western "pull yourself up" view. Counselors often share it without noticing.','0,1':'Internal control, external responsibility: "I can act, and the barriers are real." Often linked to pride, activism and a strong racial identity.','1,0':'External control, internal responsibility: feeling powerless yet blaming yourself. Sue linked this to marginality and internalized oppression.','1,1':'External control, external responsibility: the system controls my life and is to blame. Can bring helplessness, or a realistic read of oppression.'};
+const HOF=[{q:'"HERE, NO ONE QUESTIONS THE ELDERS\' DECISIONS."',n:'POWER DISTANCE',a:1},{q:'"WE HAVE A RULE FOR EVERYTHING. SURPRISES ARE DANGEROUS."',n:'UNCERTAINTY AVOIDANCE',a:1},{q:'"WHAT MATTERS IS THE FAMILY, NOT ANY ONE OF US."',n:'INDIVIDUALISM',a:0},{q:'"WE PLANT TREES FOR OUR GREAT-GRANDCHILDREN."',n:'LONG-TERM ORIENTATION',a:1}];
+const ROOMS14=[
+/* ---------- the guild: emic and etic ---------- */
+{ name:'guild',toy:1,mv:1,w:1400,c0:MVC.sky1,c1:MVC.sky2,spawn:60,fallX:420,card:'Every map is drawn from somewhere. Most mapmakers forget where they were standing.',
+  hints:["The official map shows this street as empty. Look through the telescope and switch lenses.","The ETIC lens sees what outsiders expect. The EMIC lens sees what the people who live here see. Switch to EMIC.","With the EMIC lens on, their bridge appears. Cross it."],
+  init(){this.th=trig([[60,"The Cartographers' Guild. The Guild Master hands me a brass compass. \"True north,\" he says. \"Never draw without it.\""],[520,"On the official map, the street across the water is labeled VACANT. But I can hear music over there."]]);this.lens=save.run.emicetic?1:0;this.seen=!!save.run.emicetic},
+  solids(){const s=solidsOf([[0,560],[900,1400]]);if(this.lens)s.push({x:560,y:FLOOR,w:340,h:20});return s},
+  items(){return[{x:470,y:FLOOR-120,act:()=>{this.lens=1-this.lens;if(this.lens&&!this.seen){this.seen=true;save.run.emicetic=1;persist();think("Through the EMIC lens: lanterns, a bridge, a whole neighborhood, the way the people who live there see it. The ETIC lens only showed what the Guild's categories expected. The street was never vacant.",9500);unlock('emicetic')}else think(this.lens?'EMIC: the insider\'s view.':'ETIC: the outsider\'s view. The bridge vanishes.',3000)}}]},
+  far(t){mvSky(1400*.35+W,t);for(let i=0;i<8;i++)mvTower(i*190+40,50,120+(i%3)*60,i%2?MVC.b:MVC.c,i%3?'spire':'dome')},
+  mid(t){mvWater([[0,560],[900,1400]],t);
+    mvTower(80,160,230,MVC.c,'dome');rr(120,FLOOR-150,80,110,6,'#fff3e0');sign(160,FLOOR-95,'GUILD',12,MVC.d);
+    rr(250,FLOOR-110,170,70,6,'#efe3c8');ctx.fillStyle=this.lens?'#d8b45a':'#c9b89a';ctx.fillRect(262,FLOOR-100,146,50);sign(335,FLOOR-72,'OFFICIAL MAP',9,MVC.d);sign(335,FLOOR-58,'ACROSS THE WATER: VACANT',8,'#b8323f');
+    rect(462,FLOOR-90,6,90,MVC.d);ctx.save();ctx.translate(470,FLOOR-98);ctx.rotate(-.4);rr(-6,-6,40,12,4,'#d8b45a');ctx.restore();tp(470,FLOOR-130,'LENS: '+(this.lens?'EMIC':'ETIC'),9,this.lens?MVC.t:MVC.c);
+    if(this.lens){mvBlock(560,FLOOR,340,20,MVC.a,MVC.t);for(let i=0;i<6;i++)glowDot(580+i*60,FLOOR-30,18,'rgba(255,220,130,.55)')}
+    const op=this.lens?1:.12;ctx.save();ctx.globalAlpha=op;mvTower(960,90,180,MVC.t,'dome');mvTower(1080,70,140,MVC.v,'spire');mvTower(1190,100,200,MVC.c,'dome');for(let i=0;i<4;i++)resident(1000+i*90,FLOOR,{c:[MVC.v,MVC.t,MVC.c,MVC.d][i],cone:i%2});ctx.restore();
+    tb(330,120,330,'EMIC: A CULTURE AS ITS OWN MEMBERS SEE IT. ETIC: AN OUTSIDER\'S "UNIVERSAL" CATEGORIES.',10,MVC.t);
+    resident(200,FLOOR,{c:'#7a7a86',hat:'#9a9aa6',s:1.2});tp(200,FLOOR-95,'GUILD MASTER',8,MVC.d)},
+  exitOpen:()=>!!save.run.emicetic },
+
+/* ---------- the four towers: Sue's worldview ---------- */
+{ name:'towers',toy:1,mv:1,w:1450,c0:MVC.sky1,c1:MVC.sky2,spawn:60,card:'Four towers. Four answers to the same two questions.',
+  hints:["Each resident's lantern goes to one tower. Left or right: who controls my life, me (internal) or others (external)? Up on the balcony or down at the door: who is responsible for my problems, me or the system?","Left = internal control. Right = external control. Balcony (up) = I'm responsible. Door (down) = the system is responsible.","'I control my life, my fault' → left balcony. 'I can shape my life, the system built walls' → left door. 'Others run my life, my fault' → right balcony. 'System controls, system to blame' → right door."],
+  init(){this.th=trig([[60,"Four residents with lanterns, and four towers that won't stop turning. A carving: WHO CONTROLS YOUR LIFE? WHO IS RESPONSIBLE?"]]);const xs=[140,210,280,350],ord=shuffle([0,1,2,3]);this.ln=ord.map((k,i)=>Object.assign({},WVR[k],{x:xs[i],fy:FLOOR,k}));this.ok=save.run.worldview?[1,1,1,1]:[0,0,0,0];if(save.run.worldview)this.ln.forEach(l=>l.placed=true);this.rot=0},
+  slots:[{x:700,fy:FLOOR-110,c:0,r:0},{x:790,fy:FLOOR,c:0,r:1},{x:1000,fy:FLOOR-110,c:1,r:0},{x:1090,fy:FLOOR,c:1,r:1}],
+  solids(){const s=[...solidsOf([[0,1450]]),{x:640,y:FLOOR-55,w:40,h:55},{x:670,y:FLOOR-110,w:70,h:12},{x:940,y:FLOOR-55,w:40,h:55},{x:970,y:FLOOR-110,w:70,h:12}];if(!this.ok.every(Boolean))s.push({x:1250,y:FLOOR-240,w:26,h:240});return s},
+  items(){if(this.ok.every(Boolean))return[];if(P.carry)return this.slots.map((sl,i)=>this.ok[i]?null:{x:sl.x,y:sl.fy-100,fy:sl.fy,act:()=>{const c=P.carry;P.carry=null;c.held=false;if(c.c===sl.c&&c.r===sl.r){c.placed=true;this.ok[i]=1;think(WVN[sl.c+','+sl.r]+'. '+WVWHY[sl.c+','+sl.r],8000);if(this.ok.every(Boolean)){save.run.worldview=1;persist();setTimeout(()=>think("All four lit. Sue's worldview model: locus of control × locus of responsibility. A counselor who assumes everyone is IC-IR may blame clients for barriers that are real.",9500),8100);unlock('worldview')}}else{homeOf(c);missed();think(`Listen again: ${c.label} Who has control: ${c.c?'others (right)':'the speaker (left)'}? Who's responsible: ${c.r?'the system (door, down)':'the speaker (balcony, up)'}?`,9000)}}}).filter(Boolean);return pickables(this.ln,c=>holdItem(c))},
+  drop(){dropHome()},
+  update(){if(this.ok.every(Boolean))this.rot=Math.min(1,this.rot+.01)},
+  far(t){mvSky(1450*.35+W,t);for(let i=0;i<7;i++)mvTower(i*210+20,60,100+(i%3)*50,MVC.b,'spire')},
+  mid(t){mvWater([[0,1450]],t);
+    tb(260,120,340,'SUE\'S WORLDVIEW MODEL: LOCUS OF CONTROL (INTERNAL OR EXTERNAL) × LOCUS OF RESPONSIBILITY (INTERNAL OR EXTERNAL)',9,MVC.v);
+    [[620,'INTERNAL CONTROL',MVC.t],[920,'EXTERNAL CONTROL',MVC.c]].forEach(([x,n,c],j)=>{mvTower(x,200,230,c,j?'spire':'dome');tp(x+100,FLOOR-262,n,9,MVC.d);rect(x+50,FLOOR-110,70,12,MVC.a);sign(x+85,FLOOR-120,'I\'M RESPONSIBLE ↑',7,MVC.d);sign(x+170,FLOOR-56,'THE SYSTEM IS ↓',7,MVC.d);rr(x+150,FLOOR-70,40,70,20,'rgba(60,40,70,.45)')});
+    this.slots.forEach((sl,i)=>{if(this.ok[i]){glowDot(sl.x,sl.fy-30,30,'rgba(255,220,130,.7)');ctx.fillStyle='#ffd27a';ctx.beginPath();ctx.arc(sl.x,sl.fy-30,7,0,7);ctx.fill();tp(sl.x,sl.fy-58,WVN[sl.c+','+sl.r],8,MVC.v)}else{ctx.strokeStyle='rgba(90,70,110,.4)';ctx.setLineDash([4,4]);ctx.beginPath();ctx.arc(sl.x,sl.fy-30,9,0,7);ctx.stroke();ctx.setLineDash([])}});
+    const near=nearTag(this.ln,c=>!c.held&&!c.placed);this.ln.forEach(c=>{if(c.held||c.placed)return;resident(c.x,FLOOR,{c:[MVC.v,MVC.t,MVC.c,MVC.d][c.k],cone:c.k%2,s:.8});glowDot(c.x+8,FLOOR-30,14,'rgba(255,220,130,.6)');if(c===near&&!P.carry)drawTag(c.x,FLOOR-70,c.label)});
+    if(!this.ok.every(Boolean))mvGate(1250,false);else{ctx.save();ctx.translate(1263,FLOOR-120);ctx.rotate((1-this.rot)*Math.PI/2);mvBlock(-13,-120,26,240,MVC.a,MVC.v);ctx.restore()}},
+  exitOpen(){return this.ok.every(Boolean)} },
+
+/* ---------- the dial bridge: Hofstede ---------- */
+{ name:'hofstede',toy:1,mv:1,w:1450,c0:MVC.sky1,c1:MVC.sky2,spawn:60,fallX:480,card:'The bridge only rises for those who listen to how the city lives.',
+  hints:["Each resident says one thing about how their culture lives. Set the dial under them to HIGH or LOW. Correct dials raise their stepping stone.","Power distance: accepting unequal power. Uncertainty avoidance: discomfort with ambiguity. Individualism: me vs we. Long-term orientation: planning far ahead.","Elders → high power distance. Rules for everything → high uncertainty avoidance. Family first → low individualism. Trees for great-grandchildren → high long-term orientation."],
+  init(){this.th=trig([[60,"Four residents stand over the water, each on a sunken stepping stone. Each one tells me something about how they live."]]);this.d=save.run.hofstede?HOF.map(h=>h.a):[-1,-1,-1,-1]},
+  sx:i=>560+i*130,
+  solids(){const s=solidsOf([[0,540],[1080,1450]]);HOF.forEach((h,i)=>{if(this.d[i]===h.a)s.push({x:this.sx(i),y:FLOOR,w:90,h:14})});return s},
+  items(){if(save.run.hofstede)return[];return HOF.map((h,i)=>({x:this.sx(i)-30,y:FLOOR-150,act:()=>{this.d[i]=this.d[i]===1?0:1;if(this.d[i]===h.a){think(h.n+': '+(h.a?'HIGH':'LOW')+'. The stone rises.',3500);if(HOF.every((q,j)=>this.d[j]===q.a)){save.run.hofstede=1;persist();setTimeout(()=>think("Hofstede's dimensions: power distance, individualism vs collectivism, uncertainty avoidance, masculinity vs femininity, long-term orientation, indulgence. Cultures, not individuals. Never assume one person fits the average.",9500),3600);unlock('hofstede')}}else{missed(.5);think(h.n+': '+(this.d[i]?'HIGH':'LOW')+'... the stone stays under. Listen to what they said.',4500)}}}))},
+  far(t){mvSky(1450*.35+W,t);for(let i=0;i<7;i++)mvTower(i*210+60,50,90+(i%3)*40,MVC.c,'dome')},
+  mid(t){mvWater([[0,540],[1080,1450]],t);
+    tb(260,120,360,'HOFSTEDE: POWER DISTANCE, INDIVIDUALISM, UNCERTAINTY AVOIDANCE, MASCULINITY, LONG-TERM ORIENTATION, INDULGENCE',9,MVC.t);
+    tb(1250,150,300,'HALL: HIGH-CONTEXT CULTURES SAY IT THROUGH RELATIONSHIP AND SETTING. LOW-CONTEXT CULTURES SAY IT IN WORDS.',9,MVC.v);
+    HOF.forEach((h,i)=>{const x=this.sx(i),up=this.d[i]===h.a;mvBlock(x,up?FLOOR:FLOOR+20,90,14,MVC.a,up?MVC.t:'rgba(120,160,170,.6)');resident(x+45,FLOOR-(up?0:-20),{c:[MVC.v,MVC.c,MVC.d,MVC.t][i],cone:i%2,s:.8});tb(x+45,FLOOR-230-(i%2)*70,150,h.q,8,MVC.c);
+      rr(x-44,FLOOR-140,28,24,5,MVC.d);tp(x-30,FLOOR-160,h.n,7,MVC.d);sign(x-30,FLOOR-123,this.d[i]<0?'?':this.d[i]?'HIGH':'LOW',9,'#fff')})},
+  exitOpen:()=>!!save.run.hofstede },
+
+/* ---------- the vacant street: cultural humility ---------- */
+{ name:'vacant',toy:1,mv:1,w:1300,c0:MVC.sky1,c1:MVC.sky2,spawn:60,card:'The street was vacant only on paper.',
+  hints:["Talk to Teresa, at the end of the street. The Guild marked her home as empty.","Lead with humility and curiosity. Let her be the expert on her own culture.","Session: admit what you don't know, ask how she sees it, then ask how she wants to be drawn."],
+  init(){this.th=trig([[60,"I drew this street myself, last week. On my map, it's blank. Standing here, it's full of people."],[600,"As I walk, my compass needle swings toward me, not north."]]);this.fade=0},
+  sess:{who:'TERESA',rounds:[
+   {say:"Your Guild wrote VACANT over my home. Forty years I've lived here.",opts:[
+    {k:'Genuine',t:'I drew that map. I didn\'t see your street, and I\'m sorry. I don\'t know it yet.',ok:true,resp:'At least you say it. Most of them don\'t.',why:'Cultural humility: owning your blind spots and your power, instead of claiming expertise you don\'t have.'},
+    {k:'Reassure',t:'I\'m sure it was just a mistake.',why:'Minimizes harm she has lived with for years.'},
+    {k:'Judge',t:'Maybe you should have registered with the Guild.',why:'Blames her for a system that excluded her.'},
+    {k:'Advice',t:'You could file a complaint.',why:'Jumps past what she needs: to be seen first.'}]},
+   {say:"You want to fix your map? Then what do you want from me?",opts:[
+    {k:'Open question',t:'Would you show me how you see this place? What matters here, to you?',ok:true,resp:'The bakery. The church steps. My sister\'s window. Those are the map.',why:'Learning a client\'s worldview from the client, not from a textbook, is the heart of culturally responsive work.'},
+    {k:'Closed question',t:'How many people live on this street?',why:'Counts people without learning anything about them.'},
+    {k:'Interpret',t:'People like you usually value family most.',why:'A stereotype, even a positive one, replaces the actual person.'},
+    {k:'Advice',t:'Just tell me the official landmarks.',why:'"Official" is the Guild\'s lens again.'}]},
+   {say:"Why should I trust a Guild girl with my street?",opts:[
+    {k:'Reflect',t:'You\'ve had good reasons not to trust people like me. You decide what goes on the map.',ok:true,resp:'...Then draw the bakery first.',why:'Acknowledging cultural mistrust as reasonable, and sharing power, builds the relationship.'},
+    {k:'Reassure',t:'You can trust me, I\'m one of the good ones.',why:'Asking for trust instead of earning it.'},
+    {k:'Judge',t:'That\'s not fair to me.',why:'Centers your feelings over her experience.'},
+    {k:'Closed question',t:'Have I done anything wrong?',why:'Asks her to take care of you.'}]}],
+   done(){save.run.humility=1;persist();unlock('humility');setTimeout(()=>startEnd(),1500)}},
+  solids(){return solidsOf([[0,1300]])},
+  items(){return save.run.humility?[]:[sessItem(1050,this.sess)]},
+  update(){this.fade=Math.min(1,this.fade+.002)},
+  far(t){mvSky(1300*.35+W,t)},
+  mid(t){mvWater([[0,1300]],t);
+    [[200,MVC.c,'dome'],[340,MVC.t,'spire'],[480,MVC.v,'dome'],[640,MVC.b,'spire'],[800,MVC.c,'dome']].forEach(([x,c,cap],i)=>{ctx.save();ctx.globalAlpha=save.run.humility?1:.35+.4*Math.sin(T*.02+i)**2;mvTower(x,90,140+(i%2)*50,c,cap);ctx.restore()});
+    erasedFx(150,800,save.run.humility?0:.6,T);
+    tb(300,110,320,'CULTURAL HUMILITY: LIFELONG SELF-REFLECTION, OPENNESS, AND SHARING POWER. THE CLIENT IS THE EXPERT ON THEIR CULTURE.',9,MVC.t);
+    resident(1050,FLOOR,{c:MVC.d,hat:'#e8e0d8',s:1.05});tp(1050,FLOOR-90,'TERESA',9,MVC.d)},
+  exitOpen:()=>false }
+];
+
+/* ================= mirror 2: the mirrored streets ================= */
+const CROSS=[{label:'"RACE DOESN\'T MATTER. I\'M JUST AN INDIVIDUAL."',k:0},{label:'"AFTER WHAT HAPPENED, I CAN\'T IGNORE IT ANYMORE."',k:1},{label:'"I ONLY WANT TO BE AROUND MY OWN PEOPLE NOW."',k:2},{label:'"I\'M SECURE IN WHO I AM, AND OPEN TO OTHERS."',k:3},{label:'"I\'LL SPEND MY LIFE FIGHTING FOR JUSTICE."',k:4}];
+const CROSSN=['PRE-ENCOUNTER','ENCOUNTER','IMMERSION-EMERSION','INTERNALIZATION','INTERNALIZATION-COMMITMENT'];
+const RCID=[{q:'"I want to look and live like the majority."',a:0},{q:'"Wait... the majority isn\'t always right about us."',a:1},{q:'"Everything about the majority is the enemy."',a:2},{q:'"Rejecting everything was too rigid. Who am I, really?"',a:3},{q:'"I\'m proud of my culture and can value others too."',a:4}];
+const RCIDN=['CONFORMITY','DISSONANCE','RESISTANCE & IMMERSION','INTROSPECTION','INTEGRATIVE AWARENESS'];
+const BERRY=[{who:'AMIR',q:'"I keep my language at home and I\'m on the city council."',k:'1,1'},{who:'LENA',q:'"I changed my name and never speak my parents\' language."',k:'0,1'},{who:'OSEI',q:'"We live only among our own people and keep our old ways."',k:'1,0'},{who:'MEI',q:'"I lost my old culture, and the new one never let me in."',k:'0,0'}];
+const BERRYN={'1,1':'INTEGRATION','0,1':'ASSIMILATION','1,0':'SEPARATION','0,0':'MARGINALIZATION'};
+const ROOMS15=[
+/* ---------- the spiral of mirrors: Cross ---------- */
+{ name:'spiral',toy:1,mv:1,w:1400,c0:'#f2d4d8',c1:'#c79bb0',spawn:60,card:'Each mirror shows the same man, a few years apart.',
+  hints:["Five mirrors, five moments of Devon's racial identity. Carry each quote to the mirror steps in order, from first to last.","Cross's model: pre-encounter (race doesn't matter) → encounter (a jolt) → immersion-emersion (only my group) → internalization (secure) → internalization-commitment (lifelong action).","The steps rise as you go. Order: individual, can't ignore it, my own people, secure, fighting for justice."],
+  init(){this.th=trig([[60,"A staircase of mirrors. In each one, the same man, Devon, at a different age."]]);const xs=[140,200,260,320,380],ord=shuffle([0,1,2,3,4]);this.cd=ord.map((k,i)=>Object.assign({},CROSS[k],{x:xs[i],fy:FLOOR}));this.n=save.run.cross?5:0;if(this.n>=5)this.cd.forEach(c=>c.placed=true)},
+  px:i=>620+i*60,
+  solids(){const s=solidsOf([[0,1400]]);for(let i=0;i<this.n;i++)s.push({x:this.px(i),y:FLOOR-(i+1)*40,w:60,h:(i+1)*40});s.push({x:930,y:FLOOR-250,w:26,h:250});return s},
+  items(){if(this.n>=5)return[];if(P.carry)return[{x:this.px(this.n)+30,y:FLOOR-150,act:()=>{const c=P.carry;P.carry=null;c.held=false;if(c.k===this.n){c.placed=true;this.n++;think(CROSSN[c.k]+'. '+['He tries to fit the dominant culture and downplays race.','Something happens that makes race impossible to ignore.','He dives into his own culture, often with anger at the dominant group.','A secure identity: proud, and open to other groups.','Turning that identity into lasting action.'][c.k],6500);if(this.n>=5){save.run.cross=1;persist();unlock('cross')}}else{homeOf(c);missed();think(`That quote is ${CROSSN[c.k].toLowerCase()}. The next mirror is ${CROSSN[this.n].toLowerCase()}.`,6000)}}}];return pickables(this.cd,c=>holdItem(c))},
+  drop(){dropHome()},
+  update(){if(P.x>960&&save.run.cross&&!this.said){this.said=1;think("Cross's model of Black racial identity (Nigrescence). Stages aren't fixed boxes; people can recycle through them.",7000)}},
+  far(t){mvSky(1400*.35+W,t)},
+  mid(t){mvWater([[0,1400]],t);
+    tb(280,120,340,'CROSS (NIGRESCENCE): PRE-ENCOUNTER → ENCOUNTER → IMMERSION-EMERSION → INTERNALIZATION → INTERNALIZATION-COMMITMENT',9,MVC.c);
+    for(let i=0;i<5;i++){const x=this.px(i),h=(i+1)*40,f=i<this.n;mvBlock(x,FLOOR-h,60,h,MVC.a,f?[MVC.c,MVC.b,MVC.v,MVC.t,'#d8b45a'][i]:'rgba(200,170,190,.4)');rr(x+10,FLOOR-h-70,40,62,20,'#fbf2ee');ctx.fillStyle='#d6e6ec';ctx.beginPath();ctx.ellipse(x+30,FLOOR-h-39,14,25,0,0,7);ctx.fill();if(f){resident(x+30,FLOOR-h-14,{c:'#4a3a2a',hat:'#6b4a30',s:.45+.05*i});tp(x+30,FLOOR-h-82,CROSSN[i],7,MVC.d)}}
+    mvBlock(930,FLOOR-250,26,250,MVC.a,MVC.v);
+    const near=nearTag(this.cd,c=>!c.held&&!c.placed);this.cd.forEach(c=>{if(c.held||c.placed)return;rr(c.x-12,FLOOR-30,24,30,10,'#fbf2ee');if(c===near&&!P.carry)drawTag(c.x,FLOOR-36,c.label)})},
+  exitOpen(){return this.n>=5} },
+
+/* ---------- the reflecting pool: R/CID ---------- */
+{ name:'pool',toy:1,mv:1,w:1400,c0:'#f0dcc8',c1:'#c9a08a',spawn:60,card:'In the pool, each reflection says something the person never said out loud.',
+  hints:["Five reflections in the pool, five quotes. Tap under each reflection to cycle its stage name, then pull SEE when they all match.","Atkinson, Morten and Sue: conformity → dissonance → resistance and immersion → introspection → integrative awareness.","In order left to right, the quotes are already in stage order."],
+  init(){this.th=trig([[60,"A still pool. Five people look into it, and their reflections speak."]]);this.st=save.run.identitymodels?[0,1,2,3,4]:[-1,-1,-1,-1,-1];this.done=!!save.run.identitymodels},
+  solids(){const s=solidsOf([[0,1400]]);if(!this.done)s.push({x:1180,y:FLOOR-240,w:26,h:240});return s},
+  items(){if(this.done)return[];const it=RCID.map((r,i)=>({x:300+i*150,y:FLOOR-110,act:()=>{this.st[i]=(this.st[i]+1)%5}}));it.push({x:1080,y:FLOOR-120,act:()=>{const bad=RCID.findIndex((r,i)=>this.st[i]!==r.a);if(bad<0){this.done=true;save.run.identitymodels=1;persist();think("The reflections nod. Minority identity development (R/CID). Helms built a parallel model for White racial identity: contact, disintegration, reintegration, pseudo-independence, immersion/emersion, autonomy.",9500);unlock('identitymodels')}else{missed();think('Reflection '+(bad+1)+': '+RCID[bad].q+' '+(this.st[bad]<0?'No stage chosen yet.':'That isn\'t '+RCIDN[this.st[bad]].toLowerCase()+'.'),7000)}}});return it},
+  far(t){mvSky(1400*.35+W,t);for(let i=0;i<6;i++)mvTower(i*250+40,70,110+(i%2)*60,MVC.b,'dome')},
+  mid(t){mvWater([[0,1400]],t);
+    tb(300,100,360,'R/CID (ATKINSON, MORTEN, SUE): CONFORMITY, DISSONANCE, RESISTANCE & IMMERSION, INTROSPECTION, INTEGRATIVE AWARENESS',9,MVC.t);
+    ctx.fillStyle='rgba(120,180,190,.5)';ctx.beginPath();ctx.ellipse(600,FLOOR-30,420,26,0,0,7);ctx.fill();
+    RCID.forEach((r,i)=>{const x=300+i*150;resident(x,FLOOR-40,{c:[MVC.c,MVC.v,MVC.d,MVC.t,MVC.b][i],cone:i%2,s:.85});ctx.save();ctx.globalAlpha=.4;ctx.translate(x,FLOOR-20);ctx.scale(1,-1);resident(0,0,{c:[MVC.c,MVC.v,MVC.d,MVC.t,MVC.b][i],cone:i%2,s:.7});ctx.restore();tb(x,FLOOR-170-(i%2)*56,140,r.q,8,MVC.c);tp(x,FLOOR-8,this.st[i]<0?'?':RCIDN[this.st[i]],7,this.st[i]<0?'#a08a7a':MVC.t)});
+    if(!this.done){rr(1066,FLOOR-80,28,80,5,MVC.d);ctx.fillStyle='#ffd27a';ctx.beginPath();ctx.arc(1080,FLOOR-92,10,0,7);ctx.fill();tp(1080,FLOOR-116,'SEE',9,MVC.d)}mvGate(1180,this.done)},
+  exitOpen(){return this.done} },
+
+/* ---------- the harbor bridges: Berry's acculturation ---------- */
+{ name:'harbor',toy:1,mv:1,w:1400,c0:'#dfe6e4',c1:'#9fb8b8',spawn:60,fallX:420,card:'Every newcomer builds a different bridge between two shores.',
+  hints:["Four newcomers each need a bridge between their HERITAGE shore and the NEW shore. Set the two dials for the person on the board, then BUILD.","Two questions: Do they keep their heritage culture? Do they take part in the new one?","Keep + join = integration. Let go + join = assimilation. Keep + stay apart = separation. Neither = marginalization."],
+  init(){this.th=trig([[60,"A harbor between two shores: an old city and a new one. Newcomers wait on the pier."]]);this.k=save.run.acculturation?4:0;this.h=0;this.nw=0},
+  solids(){return solidsOf([[0,560],[860,1400]]).concat(this.k>=4?[{x:560,y:FLOOR,w:300,h:16}]:[])},
+  items(){if(this.k>=4)return[];return[{x:240,y:FLOOR-120,act:()=>{this.h=1-this.h}},{x:340,y:FLOOR-120,act:()=>{this.nw=1-this.nw}},{x:450,y:FLOOR-120,act:()=>{const b=BERRY[this.k],key=this.h+','+this.nw;if(key===b.k){think(b.who+': '+BERRYN[key].toLowerCase()+'. '+{INTEGRATION:'Keeping heritage and joining the new culture: usually the least acculturative stress.',ASSIMILATION:'Letting go of heritage to join the new culture.',SEPARATION:'Keeping heritage and staying apart from the new culture.',MARGINALIZATION:'Losing touch with both cultures: usually the most acculturative stress.'}[BERRYN[key]],7500);this.k++;if(this.k>=4){save.run.acculturation=1;persist();unlock('acculturation')}}else{missed();think(`That builds ${BERRYN[key].toLowerCase()}. Listen to ${b.who} again.`,5000)}}}]},
+  far(t){mvSky(1400*.35+W,t)},
+  mid(t){mvWater([[0,560],[860,1400]],t);
+    tb(260,110,340,'BERRY: DO YOU KEEP YOUR HERITAGE CULTURE? DO YOU TAKE PART IN THE NEW ONE? FOUR ANSWERS, FOUR STRATEGIES.',9,MVC.t);
+    mvTower(20,100,180,MVC.c,'dome');mvTower(1220,140,220,MVC.t,'spire');tp(70,FLOOR-200,'HERITAGE SHORE',8,MVC.d);tp(1290,FLOOR-240,'NEW SHORE',8,MVC.d);
+    if(this.k<4){const b=BERRY[this.k];tb(700,220,320,b.who+': '+b.q,10,MVC.v);resident(500,FLOOR,{c:MVC.v,cone:this.k%2})}else tb(700,220,300,'EVERYONE HAS CROSSED',11,MVC.t);
+    const h=this.h,nw=this.nw;ctx.globalAlpha=.85;if(h)mvBlock(560,FLOOR,120,14,MVC.a,MVC.c);if(nw)mvBlock(740,FLOOR,120,14,MVC.a,MVC.t);if(h&&nw)mvBlock(680,FLOOR,60,14,MVC.a,MVC.v);ctx.globalAlpha=1;if(this.k>=4)mvBlock(560,FLOOR,300,16,MVC.a,MVC.v);
+    [[240,'KEEP HERITAGE: '+(h?'YES':'NO')],[340,'JOIN NEW: '+(nw?'YES':'NO')],[450,'BUILD']].forEach(([x,n],i)=>{rr(x-14,FLOOR-80,28,80,5,MVC.d);ctx.fillStyle=i===2?'#ffd27a':((i?nw:h)?'#9be7b0':'#e8b4a0');ctx.beginPath();ctx.arc(x,FLOOR-92,10,0,7);ctx.fill();tp(x,FLOOR-118-(i%2)*20,n,8,MVC.d)});
+    for(let i=0;i<4;i++)lamp(600+i*30,FLOOR-130,this.k>i)},
+  exitOpen(){return this.k>=4} },
+
+/* ---------- the kitchen table: bicultural family ---------- */
+{ name:'table',toy:1,mv:1,w:1200,c0:'#f3dcc8',c1:'#d0a088',spawn:60,card:'Two languages at one table. Nobody is translating.',
+  hints:["Talk to Jun at the kitchen table.","Don't push an individualistic answer. Family may be central to Jun's choices.","Session: reflect both pulls, ask about family's role, then explore a both/and path."],
+  init(){this.th=trig([[60,"A kitchen where two shores meet. Jun, a first-generation college student, sits between two languages."],[500,"Every map on the wall shows this kitchen. Every one is signed: MIRA."]])},
+  sess:{who:'JUN',rounds:[
+   {say:"My parents want me to study medicine. I want to study art. I feel like a traitor either way.",opts:[
+    {k:'Reflect',t:'You\'re pulled between honoring your family and following your own path, and both matter to you.',ok:true,resp:'Yes. Both. That\'s exactly it.',why:'Reflect both sides of an intergenerational acculturation gap without picking one.'},
+    {k:'Advice',t:'It\'s your life. Follow your dreams.',why:'An individualistic answer. In many collectivist families, choices are shared, not solo.'},
+    {k:'Judge',t:'Your parents are being controlling.',why:'Pathologizes a cultural value instead of understanding it.'},
+    {k:'Reassure',t:'They\'ll get over it.',why:'Dismisses a real, painful conflict.'}]},
+   {say:"In my family, a decision like this isn't just mine.",opts:[
+    {k:'Open question',t:'Tell me how decisions get made in your family. Who would you want involved here?',ok:true,resp:'My grandmother. Everyone listens to her.',why:'Explore the client\'s cultural context for decision-making; family may be a source of strength, not just conflict.'},
+    {k:'Interpret',t:'You need to individuate from them.',why:'Assumes the Western goal of separation is healthy for everyone.'},
+    {k:'Closed question',t:'Do you want to move out?',why:'Imposes a solution she didn\'t raise.'},
+    {k:'Advice',t:'Set firm boundaries with them.',why:'Can be useful, but not before understanding the family system and values.'}]},
+   {say:"What if there's a way to honor both?",opts:[
+    {k:'Open question',t:'What might "both" look like? Medicine and art, family and self?',ok:true,resp:'Art therapy. Healing, but with paint. Grandma might actually like that.',why:'Bicultural or integrated solutions often fit better than either/or choices.'},
+    {k:'Advice',t:'Just pick one. You can\'t have both.',why:'Forces a false choice.'},
+    {k:'Reassure',t:'I\'m sure it\'ll work out.',why:'Shuts down her exploring just as it starts.'},
+    {k:'Judge',t:'That sounds like a compromise.',why:'Integration isn\'t a failure. It\'s often the healthiest acculturation strategy.'}]}],
+   done(){save.run.familycult=1;persist();unlock('familycult');setTimeout(()=>startEnd(),1500)}},
+  solids(){return solidsOf([[0,1200]])},
+  items(){return save.run.familycult?[]:[sessItem(800,this.sess)]},
+  far(t){mvSky(1200*.35+W,t)},
+  mid(t){mvWater([[0,1200]],t);mvTower(80,180,250,MVC.b,'dome');mvTower(920,200,260,MVC.t,'spire');
+    rr(700,FLOOR-50,220,12,4,'#a8743f');rect(710,FLOOR-38,8,38,'#a8743f');rect(902,FLOOR-38,8,38,'#a8743f');for(let i=0;i<3;i++){ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(740+i*70,FLOOR-54,14,4,0,0,7);ctx.fill()}
+    resident(800,FLOOR,{c:MVC.v,s:.95});tp(800,FLOOR-80,'JUN',9,MVC.v);resident(940,FLOOR,{c:MVC.d,hat:'#d8d0c8',s:1.05,a:.7});
+    tb(360,120,340,'ACCULTURATION GAPS: CHILDREN OFTEN ACCULTURATE FASTER THAN PARENTS. COLLECTIVIST FAMILIES MAY DECIDE TOGETHER.',9,MVC.c);
+    for(let i=0;i<5;i++){rr(360+i*60,FLOOR-210,46,34,3,'#efe3c8');sign(383+i*60,FLOOR-186,'MIRA',7,'#b8323f')}},
+  exitOpen:()=>false }
+];
+/* ================= mirror 3: the glass ministry ================= */
+const MICRO=[{said:'"You speak English so well!"',meant:'"YOU\'RE NOT A REAL AMERICAN."',k:0,type:'MICROINVALIDATION (alien in your own land)'},{said:'"You\'re so articulate."',meant:'"PEOPLE LIKE YOU AREN\'T USUALLY SMART."',k:1,type:'MICROINSULT (ascribing intelligence)'},{said:'"I don\'t see color."',meant:'"YOUR RACE AND EXPERIENCES DON\'T COUNT."',k:2,type:'MICROINVALIDATION (color blindness)'},{said:'(Clutches her purse when he steps into the elevator.)',meant:'"YOU\'RE PROBABLY DANGEROUS."',k:3,type:'MICROINSULT (assumed criminality)'},{said:'(A slur, spray-painted on purpose.)',meant:'"YOU DON\'T BELONG HERE."',k:4,type:'MICROASSAULT (explicit, intentional)'}];
+const CCD=[{t:'After a family funeral: screaming, crying, trembling, heat rising in the chest, feeling out of control.',a:0},{t:'Since a terrifying fall into the river, she believes her soul left her body. Can\'t sleep or eat.',a:1},{t:'Intense fear that his gaze or body odor offends other people, so he avoids them.',a:2},{t:'"Thinking too much" about troubles, with headaches and worry.',a:3}];
+const CCDN=['ATAQUE DE NERVIOS','SUSTO','TAIJIN KYOFUSHO','KUFUNGISISA'];
+const CCDW=['Ataque de nervios (Latin American): a sudden attack of distress, often after a stressful family event.','Susto (Latin American): "fright," illness attributed to a frightening event that makes the soul leave the body.','Taijin kyofusho (Japanese): fear that one\'s body or behavior offends others.','Kufungisisa (Shona, Zimbabwe): "thinking too much," linked to anxiety, depression and somatic complaints.'];
+const MSJ=['COUNSELOR SELF-AWARENESS','CLIENT WORLDVIEW','COUNSELING RELATIONSHIP','COUNSELING & ADVOCACY INTERVENTIONS'];
+const ROOMS16=[
+/* ---------- the beams: privilege and intersectionality ---------- */
+{ name:'beams',toy:1,mv:1,w:1400,c0:'#e8dcea',c1:'#a890b8',spawn:60,card:'One light shows her race. One shows her gender. Only where they cross can you see her.',
+  hints:["Two lighthouse beams: RACE and GENDER. Aim each one with its crank. The hidden bridge only appears where both beams overlap.","Turn each beam until both point at the same spot on the water, near the woman waiting on the far side.","Intersectionality (Crenshaw): some discrimination only shows up where identities overlap."],
+  init(){this.th=trig([[60,"Two lighthouses over the water. A woman waits on the far side. In one beam, I see a Black person. In the other, I see a woman. I can't see HER."]]);this.a=[0,4];this.ok=!!save.run.privilege},
+  tgt:2,
+  solids(){const s=solidsOf([[0,560],[920,1400]]);if(this.ok)s.push({x:560,y:FLOOR,w:360,h:16});return s},
+  items(){if(this.ok)return[];return[{x:300,y:FLOOR-120,act:()=>{this.a[0]=(this.a[0]+1)%5;this.chk()}},{x:440,y:FLOOR-120,act:()=>{this.a[1]=(this.a[1]+4)%5;this.chk()}}]},
+  chk(){if(this.a[0]===this.tgt&&this.a[1]===this.tgt){this.ok=true;save.run.privilege=1;persist();think("Where the beams cross, a bridge, and her. Crenshaw: a Black woman can face discrimination that neither a race lens nor a gender lens shows by itself. That's intersectionality.",9500);unlock('privilege')}else if(this.a[0]===this.tgt||this.a[1]===this.tgt)think('One beam lands on her side, but one lens alone shows only part of her.',3500)},
+  bx:i=>600+i*70,
+  far(t){mvSky(1400*.35+W,t)},
+  mid(t){mvWater([[0,560],[920,1400]],t);
+    tb(280,100,360,'PRIVILEGE: UNEARNED ADVANTAGE, OFTEN INVISIBLE TO THOSE WHO HAVE IT (MCINTOSH). INTERSECTIONALITY: IDENTITIES OVERLAP (CRENSHAW).',9,MVC.v);
+    [[140,'#c98a8a','RACE',0],[400,'#8a7ab8','GENDER',1]].forEach(([x,c,n,i])=>{mvTower(x-30,60,220,c,'dome');ctx.save();ctx.globalCompositeOperation='lighter';ctx.fillStyle=i?'rgba(150,130,255,.22)':'rgba(255,150,150,.22)';const bx=this.bx(this.a[i]);ctx.beginPath();ctx.moveTo(x,FLOOR-210);ctx.lineTo(bx-40,FLOOR+10);ctx.lineTo(bx+40,FLOOR+10);ctx.fill();ctx.restore();tp(x,FLOOR-240,n+' LENS',8,MVC.d)});
+    [[300,'AIM RACE'],[440,'AIM GENDER']].forEach(([x,n])=>{rr(x-14,FLOOR-80,28,80,5,MVC.d);ctx.fillStyle='#ffd27a';ctx.beginPath();ctx.arc(x,FLOOR-92,10,0,7);ctx.fill();tp(x,FLOOR-116,n,8,MVC.d)});
+    if(this.ok){mvBlock(560,FLOOR,360,16,MVC.a,'#b89ad0');glowDot(this.bx(2),FLOOR-20,60,'rgba(255,230,255,.6)')}
+    resident(1000,FLOOR,{c:'#5a3a5a',hat:'#3a2a2a',s:1.05,a:this.ok?1:.35});tp(1000,FLOOR-90,this.ok?'NIA':'?',9,MVC.v)},
+  exitOpen(){return this.ok} },
+
+/* ---------- the panel gallery: microaggressions ---------- */
+{ name:'gallery',toy:1,mv:1,w:1500,c0:'#efe4d4',c1:'#c0a88c',spawn:60,card:'Small words, heavy messages. The gallery shows what was really said.',
+  hints:["Each frame shows what someone said. Carry a glass panel from the floor and lay it over the frame whose hidden message it reveals.","Ask: what does that comment assume about the person?","'English so well' → not a real American. 'Articulate' → not usually smart. 'Don't see color' → your experience doesn't count. Purse → dangerous. Slur → you don't belong."],
+  init(){this.th=trig([[60,"A gallery of frames. Under each one, a glass panel. Laid on top, the panel shows what the words really carried."]]);const xs=[120,180,240,300,360],ord=shuffle([0,1,2,3,4]);this.pn=ord.map((k,i)=>({k,x:xs[i],fy:FLOOR,label:MICRO[k].meant}));this.ok=save.run.micro?[1,1,1,1,1]:[0,0,0,0,0];if(save.run.micro)this.pn.forEach(p=>p.placed=true)},
+  fx:i=>520+i*150,
+  solids(){const s=solidsOf([[0,1500]]);if(!this.ok.every(Boolean))s.push({x:1300,y:FLOOR-240,w:26,h:240});return s},
+  items(){if(this.ok.every(Boolean))return[];if(P.carry){let b=null,bd=1e9;for(let i=0;i<5;i++){if(!this.ok[i]){const d=Math.abs(P.x+11-this.fx(i));if(d<bd){bd=d;b=i}}}return b==null?[]:[{x:this.fx(b),y:FLOOR-130,act:()=>{const c=P.carry;P.carry=null;c.held=false;if(c.k===b){c.placed=true;this.ok[b]=1;think(MICRO[b].type+'. '+['Treats a citizen as a foreigner.','A "compliment" that assumes low expectations.','Denies that race shapes someone\'s life.','A nonverbal message of suspicion.','Deliberate, conscious, and openly hostile.'][b],7000);if(this.ok.every(Boolean)){save.run.micro=1;persist();setTimeout(()=>think("Sue's three types: microassaults (deliberate), microinsults (subtle rudeness), microinvalidations (erasing someone's experience). Most are unintentional, and they add up.",9500),7100);unlock('micro')}}else{homeOf(c);missed();think('That panel doesn\'t match what this person heard. What does "'+MICRO[b].said.replace(/"/g,'')+'" assume?',7000)}}}]}return pickables(this.pn,c=>holdItem(c))},
+  drop(){dropHome()},
+  far(t){mvSky(1500*.35+W,t)},
+  mid(t){mvWater([[0,1500]],t);rect(0,60,1500,FLOOR-60,'rgba(250,244,234,.7)');
+    tb(260,110,330,'MICROAGGRESSIONS (SUE): BRIEF, EVERYDAY SLIGHTS THAT SEND HOSTILE OR DEROGATORY MESSAGES ABOUT A GROUP',9,MVC.c);
+    MICRO.forEach((m,i)=>{const x=this.fx(i);rr(x-62,150,124,150,6,'#a8743f');rr(x-54,158,108,134,3,'#fbf6ee');tb(x,205,100,m.said,8,MVC.b);if(this.ok[i]){ctx.fillStyle='rgba(120,180,200,.35)';ctx.fillRect(x-54,158,108,134);tb(x,262,104,m.meant,8,'#b8323f');tp(x,315,m.type.split(' (')[0],7,MVC.d)}});
+    const near=nearTag(this.pn,c=>!c.held&&!c.placed);this.pn.forEach(c=>{if(c.held||c.placed)return;rr(c.x-16,FLOOR-30,32,30,3,'rgba(150,200,220,.6)');if(c===near&&!P.carry)drawTag(c.x,FLOOR-36,c.label)});
+    if(P.carry){rr(P.x-5,P.y-36,32,30,3,'rgba(150,200,220,.7)')}
+    mvGate(1300,this.ok.every(Boolean))},
+  exitOpen(){return this.ok.every(Boolean)} },
+
+/* ---------- the listening office: broaching ---------- */
+{ name:'broach',toy:1,mv:1,w:1200,c0:'#e4dcd0',c1:'#a8988a',spawn:60,card:'Some things go unsaid until someone makes room for them.',
+  hints:["Talk to Amara.","Broaching (Day-Vines): the counselor invites race and culture into the conversation, respectfully, instead of waiting or avoiding it.","Session: broach, validate, then ask how she wants to handle it."],
+  init(){this.th=trig([[60,"The Guild's listening office. Amara came to report something about her workplace. She hasn't said what yet."]])},
+  sess:{who:'AMARA',rounds:[
+   {say:"I'm the only Black woman on my team. Lately, meetings just... feel off.",opts:[
+    {k:'Open question',t:'I\'m wondering how being the only Black woman there might be shaping what you\'re going through. Is that okay to talk about?',ok:true,resp:'...Honestly, nobody\'s ever asked me that. Yes.',why:'Broaching: the counselor openly invites race and culture into the conversation, and checks if the client wants to go there.'},
+    {k:'Reassure',t:'Let\'s leave race out of it and focus on the work stress.',why:'Avoidant broaching. Color-blindness can feel like a microinvalidation.'},
+    {k:'Interpret',t:'It\'s probably racism.',why:'Jumps to a conclusion for her. Broaching invites; it doesn\'t decide.'},
+    {k:'Closed question',t:'Is your boss nice?',why:'Skips the thing she\'s hinting at.'}]},
+   {say:"They talk over me, then repeat my ideas like they're new.",opts:[
+    {k:'Reflect',t:'That sounds exhausting and invalidating, being unheard and then erased.',ok:true,resp:'Erased. Yes. That\'s the word.',why:'Validating the experience of discrimination builds trust and counters the invalidation.'},
+    {k:'Judge',t:'Are you sure they meant it that way?',why:'Questioning her perception repeats the invalidation.'},
+    {k:'Advice',t:'Just speak up louder.',why:'Puts the whole burden on her.'},
+    {k:'Reassure',t:'That happens to everyone.',why:'Minimizes a pattern that may be racial and gendered.'}]},
+   {say:"I don't even know what I want to do about it.",opts:[
+    {k:'Open question',t:'What would feel right to you: working on it here, documenting it, finding allies, or something else?',ok:true,resp:'Allies, I think. And maybe HR, with notes.',why:'Empower the client to choose. Advocacy can be with her or on her behalf, depending on what she wants.'},
+    {k:'Advice',t:'You should quit and find a better job.',why:'Her choice, not yours.'},
+    {k:'Judge',t:'You need to report it right now.',why:'Pressure, not partnership.'},
+    {k:'Closed question',t:'Do you want to stay there?',why:'Too narrow for what she\'s weighing.'}]}],
+   done(){save.run.broaching=1;persist();unlock('broaching');think("She smiles for the first time. Day-Vines: broaching is the counselor's job, not the client's.",7000)}},
+  solids(){return solidsOf([[0,1200]])},
+  items(){return save.run.broaching?[]:[sessItem(800,this.sess)]},
+  far(t){mvSky(1200*.35+W,t)},
+  mid(t){mvWater([[0,1200]],t);mvTower(120,220,250,MVC.b,'dome');
+    tb(340,110,330,'BROACHING STYLES (DAY-VINES): AVOIDANT, ISOLATING, CONTINUING/INCONGRUENT, INTEGRATED/CONGRUENT, INFUSING',9,MVC.c);
+    rr(760,FLOOR-40,90,10,4,'#a8743f');resident(800,FLOOR,{c:'#6a3a4a',hat:'#2a1a1a',s:1.05});tp(800,FLOOR-90,'AMARA',9,MVC.c)},
+  exitOpen:()=>!!save.run.broaching },
+
+/* ---------- the clinic of names: cultural concepts of distress ---------- */
+{ name:'names',toy:1,mv:1,w:1300,c0:'#e0e4dc',c1:'#9aa898',spawn:60,card:'The same suffering wears different names in different places.',
+  hints:["Four patients describe their distress. Tap the plate under each to name the cultural concept, then pull FILE.","DSM-5-TR lists cultural concepts of distress: ways cultures experience and explain suffering.","Funeral, screaming, out of control → ataque de nervios. Soul left after fright → susto. Fear of offending others → taijin kyofusho. 'Thinking too much' → kufungisisa."],
+  init(){this.th=trig([[60,"A clinic where the doctors only had one book of names. Four patients wait. None of them fit the book."]]);this.st=save.run.distress?CCD.map(c=>c.a):[-1,-1,-1,-1];this.done=!!save.run.distress},
+  solids(){const s=solidsOf([[0,1300]]);if(!this.done)s.push({x:1150,y:FLOOR-240,w:26,h:240});return s},
+  items(){if(this.done)return[];const it=CCD.map((c,i)=>({x:330+i*170,y:FLOOR-110,act:()=>{this.st[i]=(this.st[i]+1)%4}}));it.push({x:1050,y:FLOOR-120,act:()=>{const bad=CCD.findIndex((c,i)=>this.st[i]!==c.a);if(bad<0){this.done=true;save.run.distress=1;persist();think("All four named in their own terms. DSM-5-TR's Cultural Formulation Interview asks how the client understands the problem, its causes, support and help-seeking, instead of forcing one culture's labels.",9500);unlock('distress')}else{missed();think('Patient '+(bad+1)+': '+(this.st[bad]<0?'not named yet.':CCDW[this.st[bad]]+' Does that match?'),7500)}}});return it},
+  far(t){mvSky(1300*.35+W,t)},
+  mid(t){mvWater([[0,1300]],t);
+    tb(260,100,340,'CULTURAL CONCEPTS OF DISTRESS (DSM-5-TR): SYNDROMES, IDIOMS AND EXPLANATIONS OF SUFFERING THAT VARY BY CULTURE',9,MVC.t);
+    CCD.forEach((c,i)=>{const x=330+i*170;resident(x,FLOOR-30,{c:[MVC.c,MVC.v,MVC.d,MVC.t][i],cone:i%2,s:.9});rr(x-30,FLOOR-30,60,30,4,'#c9b89a');tb(x,FLOOR-170-(i%2)*30,150,c.t,8,MVC.c);tp(x,FLOOR-12,this.st[i]<0?'?':CCDN[this.st[i]],7,this.st[i]<0?'#8a8070':MVC.t)});
+    if(!this.done){rr(1036,FLOOR-80,28,80,5,MVC.d);ctx.fillStyle='#ffd27a';ctx.beginPath();ctx.arc(1050,FLOOR-92,10,0,7);ctx.fill();tp(1050,FLOOR-116,'FILE',9,MVC.d)}mvGate(1150,this.done)},
+  exitOpen(){return this.done} },
+
+/* ---------- the guild's tower: MSJCC and the compass ---------- */
+{ name:'compass',toy:1,mv:1,w:1300,c0:'#f0d0c0',c1:'#b08090',spawn:60,card:'True north was only ever her north.',
+  hints:["The compass has four rings. Turn them so the domains run in order from the inside out: self-awareness, client worldview, relationship, then interventions and advocacy.","The MSJCC (Ratts and colleagues) start with the counselor looking at herself.","Then talk to the Guild Master."],
+  init(){this.th=trig([[60,"The top of the Guild tower. A giant brass compass, and the Guild Master, waiting. His face looks like mine."]]);this.r=save.run.msjcc?[0,1,2,3]:[2,3,0,1];this.ok=!!save.run.msjcc},
+  sess:{who:'THE GUILD MASTER',rounds:[
+   {say:"Our maps are neutral. The compass points to the truth.",opts:[
+    {k:'Confront',t:'The compass points to MY truth. Every street I erased was one I didn\'t know how to see.',ok:true,resp:'...Then whose map is right?',why:'Cultural encapsulation (Wrenn): mistaking your own culture\'s view for universal truth. Counselor self-awareness comes first in the MSJCC.'},
+    {k:'Reassure',t:'You\'re right. Maps are maps.',why:'Accepts the myth of neutrality.'},
+    {k:'Advice',t:'Just add the missing streets back.',why:'Fixes the symptom, not the lens that keeps erasing them.'},
+    {k:'Judge',t:'You\'re a bigot.',why:'Shaming won\'t change the system. Understanding the bias will.'}]},
+   {say:"Whose map is right, then?",opts:[
+    {k:'Open question',t:'What if we drew it with the people who live there, instead of about them?',ok:true,resp:'With them. The Guild has never done that.',why:'Acting WITH communities, not just on their behalf, is part of the ACA Advocacy Competencies.'},
+    {k:'Advice',t:'Mine, now that I\'ve learned.',why:'Swaps one expert for another.'},
+    {k:'Closed question',t:'Does it matter?',why:'It matters to everyone who was erased.'},
+    {k:'Reassure',t:'Nobody\'s map is right.',why:'True, but it stops short of doing anything.'}]},
+   {say:"And if the Guild refuses?",opts:[
+    {k:'Plan',t:'Then we go beyond the Guild: to the city council, the public, whoever can change the rules.',ok:true,resp:'(The compass cracks down the middle.)',why:'Advocacy happens at the client, school/community, and public arena levels. Sometimes the system itself is the client\'s problem.'},
+    {k:'Advice',t:'Then we keep quiet and work around it.',why:'Silence protects the system that caused the harm.'},
+    {k:'Judge',t:'Then the Guild is evil.',why:'Labels don\'t change policy.'},
+    {k:'Reassure',t:'They won\'t refuse.',why:'Hope isn\'t a plan.'}]}],
+   done(){save.run.cracked=1;save.run.compass=1;persist();setTimeout(()=>startEnd(),1500)}},
+  solids(){return solidsOf([[0,1300]])},
+  items(){if(save.run.compass)return[];if(!this.ok)return[0,1,2,3].map(i=>({x:440+i*90,y:FLOOR-110,act:()=>{this.r[i]=(this.r[i]+1)%4;if(this.r.every((v,j)=>v===j)){this.ok=true;save.run.msjcc=1;persist();think("Self-awareness, client worldview, the counseling relationship, then interventions and advocacy. The MSJCC also map the counselor's and client's privileged or marginalized identities, four quadrants.",9500);unlock('msjcc')}}}));return[sessItem(1050,this.sess)]},
+  far(t){mvSky(1300*.35+W,t)},
+  mid(t){mvWater([[0,1300]],t);
+    tb(260,100,340,'MSJCC (RATTS ET AL., 2015): MULTICULTURAL AND SOCIAL JUSTICE COUNSELING COMPETENCIES. ADVOCACY: CLIENT, COMMUNITY, PUBLIC ARENA.',9,MVC.v);
+    const cx=600,cy=230;for(let i=3;i>=0;i--){ctx.fillStyle=['#e8c26a','#d8a84a','#c98a3a','#a8743f'][i];ctx.beginPath();ctx.arc(cx,cy,30+i*28,0,7);ctx.fill()}ctx.strokeStyle='rgba(60,40,20,.5)';ctx.lineWidth=2;for(let i=0;i<4;i++){ctx.beginPath();ctx.arc(cx,cy,30+i*28,0,7);ctx.stroke()}
+    if(save.run.cracked){ctx.strokeStyle='#3a2a20';ctx.lineWidth=3;line(cx-10,cy-120,cx+6,cy-20);line(cx+6,cy-20,cx-4,cy+40);line(cx-4,cy+40,cx+10,cy+120)}
+    for(let i=0;i<4;i++){tp(cx,cy-16-i*28,MSJ[this.r[i]].split(' ')[0]+(MSJ[this.r[i]].split(' ')[1]?' '+MSJ[this.r[i]].split(' ')[1]:''),7,this.r[i]===i?MVC.t:'#b8323f')}
+    if(!this.ok)[0,1,2,3].forEach(i=>{const x=440+i*90;rr(x-14,FLOOR-80,28,80,5,MVC.d);ctx.fillStyle='#ffd27a';ctx.beginPath();ctx.arc(x,FLOOR-92,9,0,7);ctx.fill();tp(x,FLOOR-114-(i%2)*18,'RING '+(i+1),7,MVC.d)});
+    resident(1050,FLOOR,{c:'#7a7a86',hat:'#9a9aa6',s:1.2});tp(1050,FLOOR-95,'GUILD MASTER',8,MVC.d)},
+  exitOpen:()=>false }
+];
+function mvEnd(t,lines,scene){ctx.fillStyle=grad(0,FLOOR,MVC.sky1,MVC.sky2);ctx.fillRect(0,0,W,H);ctx.fillStyle=grad(FLOOR,H,'#8fc0c0','#4f7f86');ctx.fillRect(0,FLOOR,W,H-FLOOR);scene(Math.min(1,endT/240),t);vignette(.4);grain(.04);
+  lines.forEach(([at,s,y,c])=>{if(endT>at){ctx.globalAlpha=Math.min(1,(endT-at)/70);tb(W/2,y,560,s,14,c||MVC.v);ctx.globalAlpha=1}})}
+function drawM1(t){mvEnd(t,[[150,'Teresa\'s street fills back in as I draw it with her. Then, across the water, another neighborhood starts to fade.',140],[290,'My compass needle is pointing at me.',220,'#b8323f']],(k,t)=>{for(let i=0;i<6;i++){ctx.save();ctx.globalAlpha=i<3?1:1-k*.8;mvTower(120+i*130,80,140+(i%2)*60,[MVC.c,MVC.t,MVC.v][i%3],i%2?'spire':'dome');ctx.restore()}drawMira(W/2-11,FLOOR-58,1,0,false,false)})}
+function drawM2(t){mvEnd(t,[[150,'The Guild archive. Every erased neighborhood, on every map. Every map signed in my handwriting.',140],[290,'Someone has been drawing the city through my eyes.',220,'#b8323f']],(k,t)=>{for(let i=0;i<8;i++){rr(80+i*100,200+(i%2)*30,80,60,3,'#efe3c8');sign(120+i*100,240+(i%2)*30,'MIRA',8,'#b8323f')}drawMira(W/2-11,FLOOR-58,1,0,false,false)})}
+function drawM3(t){mvEnd(t,[[120,'The compass cracks. For the first time, north is wherever the people who live here say it is.',140],[260,'Every neighborhood comes back, drawn by the people who live in it.',210],[380,'NEXT WING: ETHICS · THE HEARING',300,MVC.d]],(k,t)=>{for(let i=0;i<7;i++)mvTower(60+i*125,90,120+((i*37)%120),[MVC.c,MVC.t,MVC.v,MVC.b][i%4],i%2?'spire':'dome');for(let i=0;i<5;i++)resident(200+i*120,FLOOR,{c:[MVC.v,MVC.t,MVC.c,MVC.d,MVC.b][i],cone:i%2,s:.9});drawMira(W/2-11,FLOOR-58,1,0,false,false)})}
+const RECALL14=[
+ {q:"Seeing a culture through its own members' eyes is the ___ perspective.",o:['emic','etic','universal'],a:0,w:"Emic = insider. Etic = outsider, \"universal\" categories."},
+ {q:"Mistaking your own culture's view for universal truth is cultural ___.",o:['encapsulation','humility','relativism'],a:0,w:"Wrenn (1962): the culturally encapsulated counselor."},
+ {q:"Sue's worldview model crosses locus of control with locus of ___.",o:['responsibility','identity','power'],a:0,w:"Four worldviews: IC-IR, IC-ER, EC-IR, EC-ER."},
+ {q:"\"I can shape my life, but the system built barriers\" is ___.",o:['IC-ER','IC-IR','EC-ER'],a:0,w:"Internal control, external responsibility."},
+ {q:"Accepting that power is distributed unequally is Hofstede's ___.",o:['power distance','uncertainty avoidance','collectivism'],a:0,w:"Plus individualism, uncertainty avoidance, masculinity, long-term orientation, indulgence."},
+ {q:"Cultures that communicate mostly through setting and relationship are ___-context.",o:['high','low','mixed'],a:0,w:"Hall: high-context vs low-context."},
+ {q:"Treating the client as the expert on their own culture reflects cultural ___.",o:['humility','competence','encapsulation'],a:0,w:"Humility: lifelong self-reflection and sharing power."},
+ {q:"Assuming a person fits their culture's average is ___.",o:['stereotyping','acculturation','broaching'],a:0,w:"Group dimensions describe cultures, not individuals."}
+];
+const RECALL15=[
+ {q:"In Cross's model, the jolt that makes race impossible to ignore is ___.",o:['encounter','pre-encounter','internalization'],a:0,w:"Pre-encounter → encounter → immersion-emersion → internalization → internalization-commitment."},
+ {q:"\"Everything about the majority is the enemy\" is R/CID's ___ stage.",o:['resistance and immersion','dissonance','conformity'],a:0,w:"Conformity, dissonance, resistance & immersion, introspection, integrative awareness."},
+ {q:"Helms's first stage of White racial identity is ___.",o:['contact','autonomy','reintegration'],a:0,w:"Contact, disintegration, reintegration, pseudo-independence, immersion/emersion, autonomy."},
+ {q:"Keeping your heritage while joining the new culture is ___.",o:['integration','assimilation','separation'],a:0,w:"Berry's four strategies."},
+ {q:"Losing touch with both cultures is ___, usually the most stressful.",o:['marginalization','separation','assimilation'],a:0,w:"Acculturative stress is highest here."},
+ {q:"Children often acculturate ___ than their parents.",o:['faster','slower','at the same rate'],a:0,w:"This creates intergenerational acculturation gaps."},
+ {q:"Pushing a client from a collectivist family to \"just decide for yourself\" imposes ___ values.",o:['individualistic','collectivistic','spiritual'],a:0,w:"Explore the family's role first."},
+ {q:"Cass's model describes ___ identity development.",o:['gay and lesbian','racial','career'],a:0,w:"Identity confusion, comparison, tolerance, acceptance, pride, synthesis."}
+];
+const RECALL16=[
+ {q:"Overlapping identities creating unique experiences of discrimination is ___.",o:['intersectionality','acculturation','privilege'],a:0,w:"Kimberlé Crenshaw."},
+ {q:"\"You speak English so well\" to a U.S.-born Asian American is a micro___.",o:['invalidation','assault','insult'],a:0,w:"\"Alien in your own land.\""},
+ {q:"A deliberate racial slur is a micro___.",o:['assault','insult','invalidation'],a:0,w:"Microassaults are explicit and intentional."},
+ {q:"Inviting race and culture into the session is ___.",o:['broaching','bracketing','joining'],a:0,w:"Day-Vines: it's the counselor's responsibility."},
+ {q:"\"Thinking too much\" with worry and headaches (Shona) is ___.",o:['kufungisisa','susto','taijin kyofusho'],a:0,w:"A DSM-5-TR cultural concept of distress."},
+ {q:"The DSM-5-TR tool for exploring a client's cultural view of the problem is the ___.",o:['Cultural Formulation Interview','MMPI-3','genogram'],a:0,w:"Covers the client's definition, causes, context, supports and help-seeking."},
+ {q:"The first MSJCC domain is counselor ___.",o:['self-awareness','advocacy','relationship'],a:0,w:"Self-awareness → client worldview → relationship → interventions and advocacy."},
+ {q:"The ACA Advocacy Competencies work at the client, community and ___ levels.",o:['public arena','federal','school board'],a:0,w:"Acting with, or on behalf of, clients."}
+];
 /* ================= chapters & state ================= */
 const CHAPTERS=[
  {id:'ch1',n:1,t:'Intake',s:'Scales, norms, mean and skew, standard scores, SEM',rooms:ROOMS1,recall:RECALL1,end:'fall',next:'Chapter 2, The Calibration Floor, is next.'},
@@ -3641,7 +4071,10 @@ const CHAPTERS=[
  {id:'g1',wing:2,n:1,t:'Intake',s:'Microskills, person-centered, Gestalt, existential',rooms:ROOMS10,recall:RECALL10,end:'g1',test:true,next:'The Machine is next.'},
  {id:'g2',wing:2,n:2,t:'The Machine',s:'CBT, REBT, behavioral, reality therapy',rooms:ROOMS11,recall:RECALL11,end:'g2',test:true,next:'The Basement is next.'},
  {id:'g3',wing:2,n:3,t:'The Basement',s:'Psychoanalytic and defenses, Adlerian, family systems',rooms:ROOMS12,recall:RECALL12,end:'g3',test:true,next:'The Last Session is next.'},
- {id:'g4',wing:2,n:4,t:'The Last Session',s:'Solution-focused, narrative, motivational interviewing, the helping relationship',rooms:ROOMS13,recall:RECALL13,end:'g4',test:true,next:'That\'s the end of the Gospel Rooms. Culture is next.'}
+ {id:'g4',wing:2,n:4,t:'The Last Session',s:'Solution-focused, narrative, motivational interviewing, the helping relationship',rooms:ROOMS13,recall:RECALL13,end:'g4',test:true,next:'That\'s the end of the Gospel Rooms. Culture is next.'},
+ {id:'m1',wing:3,n:1,t:'The Rotating Quarter',s:'Emic and etic, Sue\'s worldview, Hofstede, cultural humility',rooms:ROOMS14,recall:RECALL14,end:'m1',test:true,next:'The Mirrored Streets are next.'},
+ {id:'m2',wing:3,n:2,t:'The Mirrored Streets',s:'Cross, R/CID, Helms, acculturation, culture and family',rooms:ROOMS15,recall:RECALL15,end:'m2',test:true,next:'The Glass Ministry is next.'},
+ {id:'m3',wing:3,n:3,t:'The Glass Ministry',s:'Privilege, intersectionality, microaggressions, broaching, cultural concepts of distress, MSJCC',rooms:ROOMS16,recall:RECALL16,end:'m3',test:true,next:'That\'s the end of the Mirror District. Ethics is next.'}
 ];
 if(save.active===undefined){save.active=save.room>0&&!save.done.ch1;save.ch=0}
 let chI=save.ch||0,ROOMS=CHAPTERS[chI].rooms||ROOMS1;
@@ -3654,7 +4087,7 @@ function respawn(x){P.x=x;P.y=FLOOR-58;P.vx=P.vy=0;if(P.carry){P.carry.held=fals
 function caught(){if(mode!=='play')return;mode='caught';caughtT=55}
 const overlap=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
 function missed(w){room.tm=(room.tm||0)+(w||1);room.misses=(room.misses||0)+(w||1);if(room.misses>=5){room.misses=0;hint(true)}}
-const SKIPFILES={intake:['z'],sorting:['noir'],normline:['norm'],balance:['center'],bell:['curve'],error:['sem'],relbay:['relTypes'],length:['relFactors'],vault:['valTypes'],screen:['sensSpec'],items:['items'],fair:['bias'],archive:['intake'],helmet:['wechsler'],inkblot:['projective'],truefalse:['mmpi'],mindwin:['mse'],dsm:['dsm'],net:['risk'],recruit:['hyp'],sampling:['sampling'],wheel:['assign'],blind:['blind'],sabotage:['threatsInt'],watched:['threatsExt'],jfile:['designs'],sea:['descinf'],corr:['corr'],court:['pvals'],power:['power'],chooser:['tests'],core:['regress'],tail:['qual'],listen:['traditions'],bridge:['trust'],streams:['mixed'],kitchen:['progeval'],consent:['irb'],nursery:['piagetSM','freud'],firstfloors:['erik1'],fit:['temper'],nanny:[],strange:['attach'],mountains:['preop'],pour:['conserve'],scaffold:['zpd'],bobo:['learning'],seriation:['concrete'],parenting:['baumrind'],moral:['kohlberg'],pendulum:['formal'],audience:['elkind'],wigs:['marcia'],nest:['bronf'],pairs:['erik6'],garden:['erik7'],library:['aging'],tide:['grief'],attic:['erik8'],clinic:['microskills'],glass:['personcentered'],opera:['gestalt'],desert:['existential'],factory:['cbt'],abc:['rebt'],ladder:['behavioral'],station:['reality'],basement:['psychoanalytic'],carnival:['adlerian'],clockwork:['family'],dawn:['sfbt'],archive:['narrative'],lighthouse:['mi'],mirrorroom:['helping']};
+const SKIPFILES={intake:['z'],sorting:['noir'],normline:['norm'],balance:['center'],bell:['curve'],error:['sem'],relbay:['relTypes'],length:['relFactors'],vault:['valTypes'],screen:['sensSpec'],items:['items'],fair:['bias'],archive:['intake'],helmet:['wechsler'],inkblot:['projective'],truefalse:['mmpi'],mindwin:['mse'],dsm:['dsm'],net:['risk'],recruit:['hyp'],sampling:['sampling'],wheel:['assign'],blind:['blind'],sabotage:['threatsInt'],watched:['threatsExt'],jfile:['designs'],sea:['descinf'],corr:['corr'],court:['pvals'],power:['power'],chooser:['tests'],core:['regress'],tail:['qual'],listen:['traditions'],bridge:['trust'],streams:['mixed'],kitchen:['progeval'],consent:['irb'],nursery:['piagetSM','freud'],firstfloors:['erik1'],fit:['temper'],nanny:[],strange:['attach'],mountains:['preop'],pour:['conserve'],scaffold:['zpd'],bobo:['learning'],seriation:['concrete'],parenting:['baumrind'],moral:['kohlberg'],pendulum:['formal'],audience:['elkind'],wigs:['marcia'],nest:['bronf'],pairs:['erik6'],garden:['erik7'],library:['aging'],tide:['grief'],attic:['erik8'],clinic:['microskills'],glass:['personcentered'],opera:['gestalt'],desert:['existential'],factory:['cbt'],abc:['rebt'],ladder:['behavioral'],station:['reality'],basement:['psychoanalytic'],carnival:['adlerian'],clockwork:['family'],dawn:['sfbt'],archive:['narrative'],lighthouse:['mi'],mirrorroom:['helping'],guild:['emicetic'],towers:['worldview'],hofstede:['hofstede'],vacant:['humility'],spiral:['cross'],pool:['identitymodels'],harbor:['acculturation'],table:['familycult'],beams:['privilege'],gallery:['micro'],broach:['broaching'],names:['distress'],compass:['msjcc']};
 function hint(auto){if(mode!=='play'&&mode!=='caught')return;const hs=room.hints||[];if(!hs.length)return;
   if(!auto&&(room.hintsSeen||0)>=hs.length){$('skip').hidden=false;paused=true;return}
   think(hs[Math.min(hintLvl,hs.length-1)],9000,true);if(!auto)room.hintsSeen=(room.hintsSeen||0)+1;hintLvl=Math.min(hintLvl+1,hs.length-1);$('bHint').classList.remove('pulse');
@@ -3699,7 +4132,7 @@ function drawRoom(t){
   if(!room.toy){ctx.fillStyle='rgba(110,125,128,.12)';ctx.fillRect(0,0,W,H)}
   ctx.save();ctx.translate(-cam,0);room.mid&&room.mid(t);
   if(room.n&&room.n.on&&!(room.n.delay>0))drawOrderly(room.n,t);
-  if(room.possess){drawJune(room.jx-11,FLOOR-58,1,0,false,false);drawHelmet(room.jx+1,FLOOR-62);drawSpec(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.gospel){if(P.on){ctx.fillStyle='rgba(30,12,24,.25)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawRemy(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.toy){if(P.on){ctx.fillStyle='rgba(30,12,24,.28)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawBallerina(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else drawJune(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on);
+  if(room.possess){drawJune(room.jx-11,FLOOR-58,1,0,false,false);drawHelmet(room.jx+1,FLOOR-62);drawSpec(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.mv){if(P.on){ctx.fillStyle='rgba(30,20,40,.25)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawMira(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.gospel){if(P.on){ctx.fillStyle='rgba(30,12,24,.25)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawRemy(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.toy){if(P.on){ctx.fillStyle='rgba(30,12,24,.28)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawBallerina(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else drawJune(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on);
   if(trail.length>10&&((chI===3&&save.run.jFree&&room.name!=='blind')||(chI===4&&!(room.name==='core'&&P.x>950))||(chI===5&&(save.jSaved||save.run.jFound)))){const q=trail[0];drawJ41(q.x-38*q.f,q.y,q.f,q.s,q.m,q.a,.7)}
   if(P.carry){if(P.carry.label)drawTag(P.x+11,P.y-12,P.carry.label,'rgba(255,232,180,.97)')}
   room.front&&room.front(t);
@@ -3708,7 +4141,7 @@ function drawRoom(t){
   if(!room.toy)fog(.2);
   ctx.save();ctx.globalCompositeOperation='lighter';for(let i=0;i<34;i++){const x=((i*263.7-cam*.6+t*(.08+i%5*.03))%(W+40)+W+40)%(W+40)-20,y=((i*131.3+t*(.05+i%3*.02)+Math.sin(t*.01+i)*10)%(FLOOR-20)+FLOOR)%(FLOOR-20);ctx.fillStyle=`rgba(255,250,235,${.05+.06*Math.sin(t*.03+i)})`;ctx.fillRect(x,y,2,2)}ctx.restore();
   room.overlay&&room.overlay(t);
-  if(room.gospel){const b=room.bloom||0,f='saturate('+(.08+1.1*b).toFixed(2)+') contrast(1.05)';if(lastF!==f){cv.style.filter=f;lastF=f}if(b>0){ctx.save();ctx.globalCompositeOperation='soft-light';const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,'#ff8fc0');g.addColorStop(.35,'#ffd27a');g.addColorStop(.65,'#7fe0d0');g.addColorStop(1,'#a38cff');ctx.globalAlpha=.75*b;ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.globalCompositeOperation='source-over';ctx.globalAlpha=.22*b;[[.15,.25,'#ff9ec7'],[.5,.15,'#ffd98a'],[.82,.3,'#8fe3d0'],[.35,.6,'#b9a6ff']].forEach(([x,y,c])=>wash(W*x,H*y,170,110,c));ctx.restore();if(b>.6)for(let i=0;i<4;i++)bubble(120+i*230+Math.sin(T*.01+i)*30,90+(i%2)*70,14+i*5,T)}if(room.dim>0){ctx.fillStyle=`rgba(20,10,30,${room.dim/150})`;ctx.fillRect(0,0,W,H);room.dim--}ctx.fillStyle='rgba(60,40,50,.08)';ctx.fillRect(0,0,W,H);vignette(.45);grain(.05)}else if(room.toy){if(lastF){lastF=null;applySettings()}ctx.fillStyle='rgba(60,30,40,.12)';ctx.fillRect(0,0,W,H);vignette(.5);grain(.055)}else if(lastF){lastF=null;applySettings()}else{vignette();grain(.045)}
+  if(room.mv){const f='saturate(.95) contrast(1.03)';if(lastF!==f){cv.style.filter=f;lastF=f}ctx.fillStyle='rgba(90,50,70,.06)';ctx.fillRect(0,0,W,H);vignette(.38);grain(.035)}else if(room.gospel){const b=room.bloom||0,f='saturate('+(.08+1.1*b).toFixed(2)+') contrast(1.05)';if(lastF!==f){cv.style.filter=f;lastF=f}if(b>0){ctx.save();ctx.globalCompositeOperation='soft-light';const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,'#ff8fc0');g.addColorStop(.35,'#ffd27a');g.addColorStop(.65,'#7fe0d0');g.addColorStop(1,'#a38cff');ctx.globalAlpha=.75*b;ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.globalCompositeOperation='source-over';ctx.globalAlpha=.22*b;[[.15,.25,'#ff9ec7'],[.5,.15,'#ffd98a'],[.82,.3,'#8fe3d0'],[.35,.6,'#b9a6ff']].forEach(([x,y,c])=>wash(W*x,H*y,170,110,c));ctx.restore();if(b>.6)for(let i=0;i<4;i++)bubble(120+i*230+Math.sin(T*.01+i)*30,90+(i%2)*70,14+i*5,T)}if(room.dim>0){ctx.fillStyle=`rgba(20,10,30,${room.dim/150})`;ctx.fillRect(0,0,W,H);room.dim--}ctx.fillStyle='rgba(60,40,50,.08)';ctx.fillRect(0,0,W,H);vignette(.45);grain(.05)}else if(room.toy){if(lastF){lastF=null;applySettings()}ctx.fillStyle='rgba(60,30,40,.12)';ctx.fillRect(0,0,W,H);vignette(.5);grain(.055)}else if(lastF){lastF=null;applySettings()}else{vignette();grain(.045)}
 }
 
 /* ---------- chapter endings ---------- */
@@ -3760,7 +4193,7 @@ function drawLiftEnd(t){
   if(endT>240){ctx.globalAlpha=Math.min(1,(endT-240)/80);sign(W/2,90,'"which one is the real June?"',18,'#ffb3cb');ctx.globalAlpha=1}
   if(endT>330){ctx.globalAlpha=Math.min(1,(endT-330)/60);sign(W/2,490,'NEXT STOP: THE MEAN ENGINE',13,'rgba(140,240,235,.85)');ctx.globalAlpha=1}
 }
-function drawEnd(t){(CHAPTERS[chI].end==='mirror'?drawMirror:CHAPTERS[chI].end==='helmet'?drawHelmetEnd:CHAPTERS[chI].end==='lift'?drawLiftEnd:CHAPTERS[chI].end==='engine'?drawEngineEnd:CHAPTERS[chI].end==='tail'?drawTailEnd:CHAPTERS[chI].end==='crib'?drawCribEnd:CHAPTERS[chI].end==='wren'?drawWrenEnd:CHAPTERS[chI].end==='roof'?drawRoofEnd:CHAPTERS[chI].end==='g1'?drawG1:CHAPTERS[chI].end==='g2'?drawG2:CHAPTERS[chI].end==='g3'?drawG3:CHAPTERS[chI].end==='g4'?drawG4:drawFall)(t);if(mode==='end'&&++endT===430)openNotebook()}
+function drawEnd(t){(CHAPTERS[chI].end==='mirror'?drawMirror:CHAPTERS[chI].end==='helmet'?drawHelmetEnd:CHAPTERS[chI].end==='lift'?drawLiftEnd:CHAPTERS[chI].end==='engine'?drawEngineEnd:CHAPTERS[chI].end==='tail'?drawTailEnd:CHAPTERS[chI].end==='crib'?drawCribEnd:CHAPTERS[chI].end==='wren'?drawWrenEnd:CHAPTERS[chI].end==='roof'?drawRoofEnd:CHAPTERS[chI].end==='g1'?drawG1:CHAPTERS[chI].end==='g2'?drawG2:CHAPTERS[chI].end==='g3'?drawG3:CHAPTERS[chI].end==='g4'?drawG4:CHAPTERS[chI].end==='m1'?drawM1:CHAPTERS[chI].end==='m2'?drawM2:CHAPTERS[chI].end==='m3'?drawM3:drawFall)(t);if(mode==='end'&&++endT===430)openNotebook()}
 
 /* ---------- notebook recall ---------- */
 let rq=0,rscore=0,rorder=[];
@@ -3783,7 +4216,7 @@ function renderNB(){
 /* ---------- hub ---------- */
 function showHub(){
   mode='hub';paused=false;$('skipPill').hidden=true;$('hub').hidden=false;$('hud').hidden=true;$('pad').hidden=true;$('thought').classList.remove('on');$('notebook').hidden=true;
-  const WINGS=['Wing one: Assessment and Research · Outlier','Wing two: Development · The Dollhouse','Wing three: Counseling · The Gospel Rooms'];
+  const WINGS=['Wing one: Assessment and Research · Outlier','Wing two: Development · The Dollhouse','Wing three: Counseling · The Gospel Rooms','Wing four: Culture · The Mirror District'];
   $('wings').innerHTML=WINGS.map((wn,w)=>`<section class="wing"><h3>${wn}</h3><div class="chs">`+CHAPTERS.map((c,i)=>{if((c.wing||0)!==w)return'';const live=!!c.rooms,inProg=live&&save.active&&save.ch===i;
     const st=(!live?'Coming soon':inProg?'Continue':save.done[c.id]?`Done · memory ${save.best[c.id]||0}/${c.recall.length}`:'Play')+(live&&c.test?' · Test':'');
     return`<button class="ch" ${live?'':'disabled'} data-i="${i}"><span class="n">${c.n}</span><span class="t"><b>${c.t}</b><span>${c.s}</span></span><span class="s">${st}</span></button>`}).join('')+'</div></section>').join('');
@@ -3798,7 +4231,7 @@ function startChapter(c,roomI,freshRun){
 $('bMap').onclick=()=>fadeTo(()=>showHub());
 $('sLeave').onclick=()=>closeSession();
 $('skipPill').onclick=()=>{};$('bSkip').onclick=()=>{if(mode==='play'||mode==='caught'){$('skip').hidden=false;paused=true}};
-$('hGos').onclick=()=>{const w=document.querySelectorAll('#wings .wing')[2];w&&w.scrollIntoView({behavior:'smooth'})};$('hDev').onclick=()=>{const w=document.querySelectorAll('#wings .wing')[1];w&&w.scrollIntoView({behavior:'smooth'})};
+$('hMir').onclick=()=>{const w=document.querySelectorAll('#wings .wing')[3];w&&w.scrollIntoView({behavior:'smooth'})};$('hGos').onclick=()=>{const w=document.querySelectorAll('#wings .wing')[2];w&&w.scrollIntoView({behavior:'smooth'})};$('hDev').onclick=()=>{const w=document.querySelectorAll('#wings .wing')[1];w&&w.scrollIntoView({behavior:'smooth'})};
 
 function frame(){
   T++;ctx.setTransform(R,0,0,R,0,0);
