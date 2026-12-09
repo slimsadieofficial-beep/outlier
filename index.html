@@ -46,7 +46,7 @@ h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;margin:0
 .ib.pulse{animation:pulse 1.3s ease-in-out infinite}
 .ib.once{animation:pulse 1.2s ease-in-out 3}
 @keyframes pulse{50%{box-shadow:0 0 0 8px rgba(214,51,108,.45);border-color:var(--rasp)}}
-#thought{position:absolute;left:50%;bottom:21%;transform:translateX(-50%);width:min(80%,640px);text-align:center;font:italic 600 clamp(15px,calc(var(--u)*23px),23px)/1.3 'Cormorant Garamond',Georgia,serif;color:#f4efe6;text-shadow:0 1px 12px #000,0 0 3px #000;opacity:0;transition:opacity .6s;pointer-events:none;z-index:4}
+#thought{position:absolute;left:50%;top:max(62px,14%);transform:translateX(-50%);width:min(80%,640px);text-align:center;font:italic 600 clamp(15px,calc(var(--u)*23px),23px)/1.3 'Cormorant Garamond',Georgia,serif;color:#f4efe6;text-shadow:0 1px 8px #000;background:rgba(8,8,10,.72);padding:6px 16px;border-radius:12px;opacity:0;transition:opacity .6s;pointer-events:none;z-index:4}
 #thought.on{opacity:1}
 #thought.hint{font:600 clamp(13px,calc(var(--u)*17px),17px)/1.4 Karla,sans-serif;font-style:normal;background:rgba(14,13,18,.82);border:1px solid rgba(214,51,108,.6);border-radius:12px;padding:8px 14px;text-shadow:none}
 #toast{position:absolute;left:50%;top:max(10px,env(safe-area-inset-top));transform:translate(-50%,-260%);padding:8px 16px;border-radius:999px;background:var(--panel);border:1px solid rgba(214,51,108,.7);font-weight:600;white-space:nowrap;transition:transform .5s;z-index:6;pointer-events:none}
@@ -108,7 +108,7 @@ h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;margin:0
   <p class="sub">The Institute is waiting for you to be average.</p>
   <div class="hubrow"><button class="btn" id="hFiles">Case files</button><button class="btn" id="hSet">Settings</button></div>
   <section class="wing"><h3>Wing one: Assessment and Research</h3><div class="chs" id="chs"></div></section>
-  <p class="later">Six more wings open later: Ethics, Culture, Development, Career, Counseling and Group.</p>
+  <p class="later">Chapters marked Test are new: play them and tell Claude what you think. Six more wings open later: Ethics, Culture, Development, Career, Counseling and Group.</p>
   <p class="later">Play sideways. Move, jump, and tap the hand to use things. Stuck? Tap the light bulb for a hint.<span class="keys"> Keyboard: arrows or A/D, Space to jump, E to use, H for a hint, J for case files.</span></p>
 </div>
 
@@ -122,6 +122,9 @@ h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;margin:0
 .file p{margin:6px 0}.file ul{margin:6px 0;padding-left:20px}
 .file .key{border-left:3px solid var(--rasp);padding-left:10px}
 .file.locked{opacity:.45}
+.fp{margin:7px 0}.fp.key{border-left:3px solid var(--rasp);padding-left:10px}
+details.say{margin-top:8px;border:1px dashed rgba(214,51,108,.6);border-radius:10px;padding:6px 12px}details.say summary{cursor:pointer;font-weight:700;color:#ffb3cb;min-height:32px;display:flex;align-items:center}details.say p{margin:6px 0}.hintline{font-size:.85em;color:#b9b0bd}
+.jch{font-size:clamp(20px,calc(var(--u)*28px),28px);margin:14px 0 8px;color:#f6f0e6}
 .file table{border-collapse:collapse;width:100%;font-size:.92em;margin:6px 0}
 .file th,.file td{border-bottom:1px solid rgba(239,233,223,.15);padding:4px 6px;text-align:right;white-space:nowrap}
 .file th:first-child,.file td:first-child{text-align:left;white-space:normal}
@@ -147,7 +150,7 @@ h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;margin:0
 #rotate svg{width:70px;height:70px;fill:none;stroke:#efe9df;stroke-width:1.5;animation:tilt 2s ease-in-out infinite}
 @keyframes tilt{50%{transform:rotate(-90deg)}}
 </style>
-<div id="journal" class="ov" hidden>
+<div id="journal" class="ov" hidden style="z-index:11;background:#09080b">
   <div class="jtop"><h2>Case files</h2><button class="btn" id="bClose">Close</button></div>
   <div id="jlist"></div>
 </div>
@@ -250,63 +253,102 @@ applySettings();
 
 /* ================= case files ================= */
 const FILES=[
- {id:'z',t:'Raw scores and z-scores',w:'Intake bay terminal',h:`
-  <p>A <b>raw score</b> is just the count of points. It means nothing until you compare it with something. A <b>standard score</b> converts it to a common scale.</p>
-  <p class="key"><b>z = (raw score − mean) ÷ SD.</b> The z-score tells you how many standard deviations you are from the mean. Mean 0, SD 1.</p>
-  <p>June's band reads <b>+3.1</b>: more than three standard deviations above the mean. Only about 0.1% of people score that high, which is why the Institute calls her an outlier.</p>`},
- {id:'noir',t:'Scales of measurement (NOIR)',w:'The sorting line',h:`
-  <p>Each scale keeps everything the one before it had and adds one thing.</p>
-  <div class="tw"><table><tr><th>Scale</th><th>Adds</th><th>Examples</th></tr>
-  <tr><td><b>Nominal</b></td><td>names or categories</td><td>jersey number, diagnosis</td></tr>
-  <tr><td><b>Ordinal</b></td><td>rank order</td><td>class rank, finish place, Likert</td></tr>
-  <tr><td><b>Interval</b></td><td>equal steps</td><td>°F, IQ, calendar year</td></tr>
-  <tr><td><b>Ratio</b></td><td>a true zero</td><td>weight, reaction time, counts</td></tr></table></div>
-  <p class="key">Only ratio scales let you say "twice as much." 20 lb is twice 10 lb, but 80°F isn't twice as hot as 40°F.</p>`},
- {id:'norm',t:'Norm groups, norm- vs. criterion-referenced',w:'The norm line',h:`
-  <p>A <b>norm group</b> (standardization sample) is the crowd your score is compared with. It should be large, recent and representative of the people taking the test.</p>
-  <p><b>Norm-referenced:</b> you're ranked against the norm group (percentiles, standard scores). <b>Criterion-referenced:</b> you're measured against a set standard or cut score, no matter how anyone else did.</p>
-  <p class="key">Everyone can pass a criterion-referenced test. On a norm-referenced test, half the norm group is always below the median.</p>`},
- {id:'center',t:'Mean, median, mode, skew and spread',w:'The balance room',h:`
-  <p><b>Mean</b> = the average and the balance point. <b>Median</b> = the middle score. <b>Mode</b> = the most frequent score.</p>
-  <p class="key">Outliers drag the mean toward the tail. The median barely moves, so it's the best center for skewed data.</p>
-  <ul><li><b>Positive skew:</b> the tail points right (toward high scores). Mean > median > mode. Example: a very hard test.</li>
-  <li><b>Negative skew:</b> the tail points left. Mean < median < mode. Example: a very easy test.</li>
-  <li><b>Kurtosis</b> is how peaked the curve is: leptokurtic (tall and thin), mesokurtic (normal), platykurtic (flat).</li>
-  <li><b>Spread:</b> range = highest − lowest. Variance = average squared distance from the mean. SD = the square root of variance.</li></ul>`},
- {id:'curve',t:'The normal curve and standard scores',w:'The bell hall',h:`
-  <div class="tw"><table><tr><th>Spot</th><th>z</th><th>T</th><th>IQ</th><th>Percentile</th><th>Stanine</th></tr>
-  <tr><td>2 SD below</td><td>−2</td><td>30</td><td>70</td><td>2nd</td><td>1</td></tr>
-  <tr><td>1 SD below</td><td>−1</td><td>40</td><td>85</td><td>16th</td><td>3</td></tr>
-  <tr><td>Mean</td><td>0</td><td>50</td><td>100</td><td>50th</td><td>5</td></tr>
-  <tr><td>1 SD above</td><td>+1</td><td>60</td><td>115</td><td>84th</td><td>7</td></tr>
-  <tr><td>2 SD above</td><td>+2</td><td>70</td><td>130</td><td>98th</td><td>9</td></tr></table></div>
-  <ul><li>z: mean 0, SD 1 · T: mean 50, SD 10 · deviation IQ: mean 100, SD 15 · stanine: 1–9, mean 5, SD 2.</li>
-  <li>Also seen: Wechsler subtest scaled scores (mean 10, SD 3) and normal curve equivalents, NCE (mean 50, SD 21.06).</li>
-  <li class="key">About 68% of scores fall within ±1 SD, 95% within ±2 SD and 99.7% within ±3 SD. In a normal curve, mean = median = mode.</li>
-  <li>Percentiles are ordinal: they bunch in the middle, so equal percentile gaps aren't equal score gaps.</li></ul>`},
- {id:'sem',t:'Standard error of measurement (SEM)',w:'The error gate',h:`
-  <p>Every observed score = true score + error. The <b>SEM</b> estimates how far an observed score tends to fall from the true score.</p>
-  <p class="key"><b>SEM = SD × √(1 − reliability).</b> IQ example: SD 15, reliability .96 → SEM = 15 × √.04 = 3.</p>
-  <ul><li><b>68% band:</b> observed score ± 1 SEM (115 ± 3 → 112 to 118).</li>
-  <li><b>95% band:</b> ± 1.96 SEM, about ± 2 SEM (109 to 121).</li>
-  <li><b>99% band:</b> ± 2.58 SEM.</li>
-  <li>Higher reliability → smaller SEM → narrower band. Perfect reliability would mean an SEM of 0.</li>
-  <li>Don't confuse it with the <b>standard error of estimate</b>, which is the error in predicting a criterion from a test score (a validity idea).</li></ul>`}
+ {id:'z',ch:1,t:'Raw scores and z-scores',w:'Intake bay terminal',
+  what:'A <b>raw score</b> is just the points earned, and on its own it means nothing. A <b>standard score</b> puts it on a shared scale. The basic one is the <b>z-score</b>: z = (raw score − mean) ÷ SD, with a mean of 0 and an SD of 1.',
+  why:'Dividing by the SD turns "how many points from average" into "how many typical steps from average," so scores from different tests become comparable.',
+  ex:'A test has a mean of 80 and an SD of 5. A raw 90 is (90 − 80) ÷ 5 = +2.0, two SDs above the mean. June\'s +3.1 is rarer still: only about 0.1% of people score higher.',
+  trap:'A negative z just means below the mean. Converting to z-scores relabels the scores; it doesn\'t change the shape of the distribution.',
+  say:'Why can you compare a z of +1 on a math test with a z of +1 on a reading test, but not a raw 40 with a raw 40?'},
+ {id:'noir',ch:1,t:'Scales of measurement (NOIR)',w:'The sorting line',
+  what:'Four scales, each keeping everything below it and adding one property: <b>nominal</b> (names), <b>ordinal</b> (+ order), <b>interval</b> (+ equal steps), <b>ratio</b> (+ a true zero).',
+  why:'The properties decide which math is allowed. You can count categories, rank ordinal data, add and subtract interval data, and only with a true zero can you say "twice as much."',
+  ex:'0°F still has heat, so 80°F isn\'t twice as hot as 40°F (interval). 0 seconds means no time, so 4 seconds is twice 2 seconds (ratio).',
+  trap:'Jersey numbers are nominal even though they\'re numbers. Likert ratings are technically ordinal. IQ and most test scores are treated as interval, because an IQ of 0 doesn\'t mean zero ability.',
+  say:'Which scale is "number of counseling sessions attended," and what\'s your one-sentence proof?',
+  more:`<div class="tw"><table><tr><th>Scale</th><th>Adds</th><th>Examples</th></tr><tr><td><b>Nominal</b></td><td>names</td><td>jersey number, diagnosis</td></tr><tr><td><b>Ordinal</b></td><td>order</td><td>class rank, finish place, Likert</td></tr><tr><td><b>Interval</b></td><td>equal steps</td><td>°F, IQ, calendar year</td></tr><tr><td><b>Ratio</b></td><td>true zero</td><td>weight, reaction time, counts</td></tr></table></div>`},
+ {id:'norm',ch:1,t:'Norm groups, norm- vs. criterion-referenced',w:'The norm line',
+  what:'A <b>norm group</b> (standardization sample) is the comparison crowd. <b>Norm-referenced</b> tests rank you against it. <b>Criterion-referenced</b> tests compare you with a fixed standard.',
+  why:'A score needs a reference point: either "how did you do compared with people like you?" or "did you master this?"',
+  ex:'IQ tests and the SAT are norm-referenced (percentiles, standard scores). A driving test or a licensure exam with a passing score is criterion-referenced.',
+  trap:'Norms only work if the norm group is large, recent and representative of the person tested. Old or mismatched norms are an exam favorite. Everyone can pass a criterion test; on a norm test, half the norm group is always below the median.',
+  say:'A client scored at the 30th percentile on a test normed only on college students in 1995. Name two problems.'},
+ {id:'center',ch:1,t:'Mean, median, mode, skew and spread',w:'The balance room',
+  what:'<b>Mean</b> = the average, the balance point. <b>Median</b> = the middle score. <b>Mode</b> = the most frequent. <b>Range</b>, <b>variance</b> and <b>SD</b> describe spread (SD = the square root of variance).',
+  why:'The mean uses every score\'s distance, so one extreme score pulls it. The median only cares about position, so it barely moves.',
+  ex:'Scores 1, 2, 2, 2, 3, 3, 8: mean 3, median 2, mode 2. The 8 drags the mean up. That\'s a positive skew.',
+  trap:'The tail names the skew. Tail to the right = <b>positive</b>: mean > median > mode (a very hard test). Tail to the left = <b>negative</b>: mean < median < mode (a very easy test). Report the median for skewed data. Kurtosis is peakedness: leptokurtic (tall), mesokurtic (normal), platykurtic (flat).',
+  say:'A city has a few billionaires. Which is higher, the mean or the median income, and which should a report use?'},
+ {id:'curve',ch:1,t:'The normal curve and standard scores',w:'The bell hall',
+  what:'The normal curve is symmetrical, with mean = median = mode. Every standard score names a place on it in its own units: z (mean 0, SD 1), T (50, 10), deviation IQ (100, 15), stanine (1–9, mean 5, SD 2). Also: Wechsler scaled scores (10, 3) and NCEs (50, 21.06).',
+  why:'Because the curve\'s shape is fixed, the share of people between any two points is fixed too, so any score converts to any other scale.',
+  ex:'IQ 85 = (85 − 100) ÷ 15 = −1 SD = T 40 = 16th percentile = stanine 3.',
+  trap:'Percentiles aren\'t equal steps: 50th → 84th is one SD, and 84th → 98th is also one SD. About 68% of scores fall within ±1 SD, 95% within ±2 and 99.7% within ±3.',
+  say:'Convert a T-score of 70 into z, IQ and percentile, and say how you did it.',
+  more:`<div class="tw"><table><tr><th>Spot</th><th>z</th><th>T</th><th>IQ</th><th>%ile</th><th>Stanine</th></tr><tr><td>2 SD below</td><td>−2</td><td>30</td><td>70</td><td>2nd</td><td>1</td></tr><tr><td>1 SD below</td><td>−1</td><td>40</td><td>85</td><td>16th</td><td>3</td></tr><tr><td>Mean</td><td>0</td><td>50</td><td>100</td><td>50th</td><td>5</td></tr><tr><td>1 SD above</td><td>+1</td><td>60</td><td>115</td><td>84th</td><td>7</td></tr><tr><td>2 SD above</td><td>+2</td><td>70</td><td>130</td><td>98th</td><td>9</td></tr></table></div>`},
+ {id:'sem',ch:1,t:'Standard error of measurement (SEM)',w:'The error gate',
+  what:'Observed score = true score + error. The <b>SEM</b> estimates how far a person\'s observed scores would spread around their true score if they could test again and again.',
+  why:'SEM = SD × √(1 − reliability). If reliability were perfect, the error would be 0. The less reliable the test, the bigger the SEM.',
+  ex:'IQ SD 15, reliability .96 → SEM = 15 × √.04 = 3. An observed 115 gives a 68% band of 112–118 and a 95% band of about 109–121.',
+  trap:'SEM goes with reliability (error around one person\'s score). The <b>standard error of estimate</b> goes with validity (error predicting a criterion). Bands: ±1 SEM = 68%, ±1.96 = 95%, ±2.58 = 99%.',
+  say:'Two tests both give a 115. One has an SEM of 2 and one an SEM of 6. Which score do you trust more, and why?'},
+
+ {id:'relTypes',ch:2,t:'The kinds of reliability',w:'The reliability bay',
+  what:'Every reliability method asks how much of a score is consistent and how much is error. Each one catches a different <b>source</b> of error.',
+  why:'Error can come from time passing, from which questions happened to be chosen, from items that don\'t fit together, or from whoever did the scoring. Each method checks one of these.',
+  ex:'A personality inventory given in January and again in March: test-retest. Two judges rating the same dance audition: interrater.',
+  trap:'Split-half shortens the test, which lowers reliability, so it\'s corrected with <b>Spearman-Brown</b>. <b>KR-20</b> is for right/wrong items; <b>Cronbach\'s alpha</b> also handles rating scales. Test-retest is a poor fit for things that should change, like mood.',
+  say:'Which method fits a projective test that clinicians score by hand, and why?',
+  more:`<div class="tw"><table><tr><th>Method</th><th>Asks</th><th>Error source</th><th>Statistic</th></tr><tr><td>Test-retest</td><td>Stable over time?</td><td>time</td><td>r between sessions</td></tr><tr><td>Alternate forms</td><td>Are two versions equal?</td><td>item sampling</td><td>r between forms</td></tr><tr><td>Split-half</td><td>Do the halves agree?</td><td>item sampling</td><td>r + Spearman-Brown</td></tr><tr><td>Internal consistency</td><td>Do all items hang together?</td><td>item mismatch</td><td>alpha, KR-20</td></tr><tr><td>Interrater</td><td>Do scorers agree?</td><td>the scorer</td><td>kappa, % agreement</td></tr></table></div>`},
+ {id:'relFactors',ch:2,t:'What raises and lowers reliability',w:'The length and spread room',
+  what:'Reliability coefficients run from 0 to 1. Around <b>.80</b> is acceptable for most uses; <b>.90+</b> is expected for important decisions about one person.',
+  why:'Longer tests sample more behavior, so random errors cancel out (Spearman-Brown predicts by how much). A wider range of people makes real differences large compared with the error.',
+  ex:'Doubling a test with reliability .70 predicts .82; doubling again predicts .90. On an IQ scale the SEM drops from about 8.2 to 4.7.',
+  trap:'<b>Range restriction</b> (testing only a narrow group, like only honors students) lowers reliability and validity coefficients. Speeded tests inflate split-half estimates. Guessing lowers reliability.',
+  say:'A school tests only its gifted students and finds low reliability. What\'s one likely reason?'},
+ {id:'valTypes',ch:2,t:'Validity evidence',w:'The validity vault',
+  what:'<b>Validity</b> is whether a test measures what it claims, for the way it\'s being used. It\'s built from evidence: <b>content</b>, <b>criterion-related</b> (concurrent and predictive) and <b>construct</b> (convergent, discriminant, factor analysis, the multitrait-multimethod matrix).',
+  why:'A test can be perfectly consistent and still measure the wrong thing, so you need outside evidence that the scores mean what you say they mean.',
+  ex:'Experts confirm the items cover the whole domain: content. Scores match supervisor ratings now: concurrent. Scores forecast a later outcome: predictive. Correlates with similar tests: convergent. Doesn\'t correlate with unrelated traits: discriminant.',
+  trap:'<b>Face validity</b> (it looks right to test-takers) isn\'t technical evidence. Reliability is necessary but not sufficient. Validity coefficients are usually modest (about .30 to .60); square them for shared variance (r = .50 → 25%).',
+  say:'A new depression scale correlates .75 with the BDI-II and .05 with shoe size. Which two kinds of evidence is that?'},
+ {id:'sensSpec',ch:2,t:'Sensitivity, specificity and base rates',w:'The screening gate',
+  what:'<b>Sensitivity</b> = the share of people who have the condition that the test catches. <b>Specificity</b> = the share without it that the test correctly clears.',
+  why:'Moving the cutoff trades one for the other. A lower cutoff flags more people: sensitivity goes up and specificity goes down. A higher cutoff does the reverse.',
+  ex:'A suicide-risk screen favors sensitivity, because missing someone is the dangerous error. Confirming before a drastic step favors specificity, because a false alarm does harm.',
+  trap:'Sensitivity = TP ÷ (TP + FN). Specificity = TN ÷ (TN + FP). With a <b>rare</b> condition (a low base rate), even a good test flags mostly people who don\'t have it, so its positive predictive value is low.',
+  say:'Why can a very accurate screening test for a rare condition still flag mostly healthy people?'},
+ {id:'items',ch:2,t:'Item analysis',w:'The item foundry',
+  what:'<b>Item difficulty (p)</b> = the proportion of people who answer an item correctly. The <b>discrimination index (D)</b> = the proportion of high scorers who got it right minus the proportion of low scorers who did, from −1 to +1.',
+  why:'An item only helps if it separates people who know the material from people who don\'t. Items everyone gets right, or everyone misses, can\'t separate anyone.',
+  ex:'p = .95 is very easy and p = .12 very hard; items near .50 can discriminate best. D = .45 is a strong item. D = −.20 means low scorers beat high scorers.',
+  trap:'A <b>higher p means an easier item</b>, the opposite of what "difficulty" sounds like. A negative D means a flawed item (miskeyed or confusing). Item response theory (IRT) models each item\'s difficulty, discrimination and guessing.',
+  say:'An item has p = .60 and D = −.20. Keep it or toss it, and what would you check first?'},
+ {id:'bias',ch:2,t:'Test bias, fairness and the court cases',w:'The fairness hall',
+  what:'<b>Test bias</b> means scores mean different things for different groups because the test also measures something irrelevant. <b>Differential item functioning (DIF)</b> is when people of equal ability from different groups answer an item differently.',
+  why:'If an ability test also measures language, culture or physical access, group differences reflect that irrelevant part (construct-irrelevant variance), not the ability.',
+  ex:'The gate measured height, not ability. The box gave fair access without changing what was measured: an <b>accommodation</b>. A <b>modification</b> (like easier items) changes the construct itself.',
+  trap:'<b>Griggs v. Duke Power</b> (1971): job tests must relate to the job. <b>Diana v. State Board of Education</b> (1970): children must be tested in their primary language. <b>Larry P. v. Riles</b> (1979): California barred IQ tests for placing Black students in classes for the "educable mentally retarded," the term used then. <b>Debra P. v. Turlington</b> (1981): a graduation test must cover what was actually taught.',
+  say:'A newly arrived student takes an English word-problem math test. What might the score really be measuring?'}
 ];
 function unlock(id){
   if(!id||save.files.includes(id))return;save.files.push(id);persist();
   const f=FILES.find(x=>x.id===id);toast('Case file: '+f.t);
   const b=$('bFiles');b.classList.remove('once');void b.offsetWidth;b.classList.add('once');
 }
+function fileHTML(f){return`<section class="file"><h3>${f.t}</h3><p class="where">Found: ${f.w}</p>
+  <div class="fp"><b>What it is.</b> ${f.what}</div>${f.more||''}
+  <div class="fp"><b>Why it works.</b> ${f.why}</div>
+  <div class="fp"><b>Example.</b> ${f.ex}</div>
+  <div class="fp key"><b>Exam trap.</b> ${f.trap}</div>
+  <details class="say"><summary>Say it back</summary><p>${f.say}</p><p class="hintline">Answer it out loud or in your head before you look anything up. Explaining it in your own words is what makes it stick.</p></details></section>`}
 function renderJournal(){
-  $('jlist').innerHTML=FILES.map(f=>save.files.includes(f.id)
-    ?`<section class="file"><h3>${f.t}</h3><p class="where">Found: ${f.w}</p>${f.h}</section>`
-    :`<section class="file locked"><h3>Locked file</h3><p class="where">Keep exploring the Institute.</p></section>`).join('');
+  const groups=[[1,'Chapter 1: Intake'],[2,'Chapter 2: The Calibration Floor']];
+  $('jlist').innerHTML=groups.map(([c,name])=>`<h3 class="jch">${name}</h3>`+FILES.filter(f=>f.ch===c).map(f=>save.files.includes(f.id)?fileHTML(f):`<section class="file locked"><h3>Locked file</h3><p class="where">Keep exploring the Institute.</p></section>`).join('')).join('');
 }
 let paused=false;
 function toggleJournal(force){
   const j=$('journal'),open=force!==undefined?force:j.hidden;
-  if(open){renderJournal();j.hidden=false;paused=true}else{j.hidden=true;paused=!$('hub').hidden||!$('notebook').hidden}
+  if(open){renderJournal();j.hidden=false;paused=true}else{j.hidden=true;paused=!$('notebook').hidden}
 }
 $('bFiles').onclick=()=>toggleJournal();$('hFiles').onclick=()=>toggleJournal(true);$('bClose').onclick=()=>toggleJournal(false);
 
@@ -380,7 +422,7 @@ const CRATES=[
 ];
 const SCALE=['NOMINAL','ORDINAL','INTERVAL','RATIO'],SCALE_SUB=['names','+ order','+ equal steps','+ true zero'];
 
-const ROOMS=[
+const ROOMS1=[
 /* ---------- 0 intake ---------- */
 { name:'intake',w:1500,c0:'#a3b2b9',c1:'#4f5f66',spawn:120,
   hints:["Walk right. Jump over the cart with the up arrow.","The glowing screen can be read: stand next to it and tap the hand.","After the screen, keep heading right to leave the bay."],
@@ -587,13 +629,277 @@ const ROOMS=[
   exitOpen:()=>false }
 ];
 
-/* ================= state & loop ================= */
-let mode='hub',ri=0,room=ROOMS[0],cam=0,T=0,hot=null,caughtT=0,fallT=0,roomT=0,hintLvl=0;
-const P={x:110,y:FLOOR-58,w:22,h:58,vx:0,vy:0,on:false,face:1,step:0};
+/* ================= chapter 2 rooms: the calibration floor ================= */
+function drawTag(x,y,label,col){ctx.font='700 11px Karla, sans-serif';const w=ctx.measureText(label).width+16;rr(x-w/2,y-18,w,20,4,col||'rgba(250,246,236,.94)');ctx.textAlign='center';ctx.fillStyle='#1b1a18';ctx.fillText(label,x,y-4)}
+function graffiti(x,y,t,rot){ctx.save();ctx.translate(x,y);ctx.rotate(rot||-.04);ctx.font="italic 700 19px 'Cormorant Garamond', Georgia, serif";ctx.textAlign='center';ctx.fillStyle='rgba(214,51,108,.78)';ctx.fillText(t,0,0);ctx.restore()}
+function machine(x,name,filled,bad){rr(x-40,FLOOR-170,80,170,6,'#141b1f');rr(x-32,FLOOR-160,64,36,4,'#0c2428');
+  ctx.font='700 10px Karla, sans-serif';ctx.textAlign='center';ctx.fillStyle='rgba(140,240,235,.85)';name.split(' ').forEach((w,i,a)=>ctx.fillText(w,x,FLOOR-145+i*12-(a.length-1)*6));
+  rr(x-20,FLOOR-114,40,10,3,filled?'#2f7d55':bad?'#7a2346':'#05090a');if(filled)glowDot(x,FLOOR-109,30,'rgba(127,224,160,.35)');
+  rect(x-30,FLOOR-60,60,4,'rgba(140,240,235,.2)')}
+function pickables(list,extra){return list.filter(c=>!c.held&&!c.placed&&!c.gone).map(c=>({x:c.x,y:c.fy-40,fy:c.fy,act:()=>extra(c)}))}
+function holdItem(c){c.held=true;P.carry=c}
+function dropHere(list){const c=P.carry;if(!c)return;c.held=false;c.x=P.x+11+P.face*14;c.fy=P.on?P.y+P.h:FLOOR;P.carry=null}
+
+const REL=['TEST-RETEST','ALTERNATE FORMS','SPLIT-HALF','INTERNAL CONSISTENCY','INTERRATER'];
+const RELC=[
+ {label:'SAME TEST, TWO WEEKS APART',t:0,why:'The same test given twice over time is test-retest. It checks stability.'},
+ {label:'TWO EQUIVALENT VERSIONS',t:1,why:'Two equivalent versions of one test are alternate (parallel) forms. It checks equivalence.'},
+ {label:'ONE TEST CUT INTO TWO HALVES',t:2,why:'One test split in two and compared half to half is split-half. It gets corrected with Spearman-Brown.'},
+ {label:'DO ALL THE ITEMS AGREE?',t:3,why:"Whether every item hangs together is internal consistency: Cronbach's alpha or KR-20."},
+ {label:'TWO JUDGES SCORE ONE DANCE',t:4,why:'Two scorers agreeing with each other is interrater reliability, often measured with kappa.'}
+];
+const VAL=['CONTENT','CONCURRENT','PREDICTIVE','CONVERGENT','DISCRIMINANT'];
+const VALO=[
+ {label:'EXPERTS: ITEMS COVER ALL OF OBEDIENCE',t:0,why:'Experts checking that the items cover the whole domain is content validity.'},
+ {label:'MATCHES GUARD RATINGS, SAME WEEK',t:1,why:'Matching an outside measure at the same time is concurrent validity (a kind of criterion validity).'},
+ {label:'PREDICTS RULE-BREAKING A YEAR LATER',t:2,why:'Forecasting a future outcome is predictive validity (a kind of criterion validity).'},
+ {label:'CORRELATES WITH OTHER OBEDIENCE TESTS',t:3,why:'Correlating with measures of the same trait is convergent evidence for construct validity.'},
+ {label:"DOESN'T CORRELATE WITH HEIGHT",t:4,why:"Not correlating with something unrelated is discriminant evidence for construct validity."},
+ {label:'SUBJECTS SAY IT LOOKS LIKE A TEST OF OBEDIENCE',t:-1,why:''}
+];
+const SCREEN=[[5,1],[1,0],[6,1],[2,0],[7,1],[3,0],[4,0],[8,1],[1,0],[6,0],[9,1],[5,0],[2,0],[6,1],[4,0],[7,0],[8,1],[3,0],[5,0],[7,1]];
+const MISSIONS=['GENERAL SCREEN: SENSITIVITY 85%+ AND SPECIFICITY 80%+','SUICIDE-RISK SCREEN: MISS NO ONE, WITH THE FEWEST FALSE ALARMS','BEFORE A DRASTIC TREATMENT: ZERO FALSE ALARMS, CATCHING AS MANY AS POSSIBLE'];
+const BRICKS=[
+ {p:.95,d:.05,keep:false,why:'p = .95: almost everyone gets it right, so it can\'t tell anyone apart. Toss.'},
+ {p:.12,d:.03,keep:false,why:'p = .12: almost everyone misses it, and D = .03 shows it separates no one. Toss.'},
+ {p:.55,d:.45,keep:true,why:'p = .55, D = .45: medium difficulty, and it separates high and low scorers well. Keep.'},
+ {p:.48,d:.52,keep:true,why:'p = .48, D = .52: right in the sweet spot, and strongly discriminating. Keep.'},
+ {p:.60,d:-.20,keep:false,why:'D = −.20: low scorers get it right more often than high scorers. Something is wrong with this item. Toss.'},
+ {p:.41,d:.38,keep:true,why:'p = .41, D = .38: moderate difficulty, good discrimination. Keep.'}
+];
+const f2=v=>(v<0?'−':'')+Math.abs(v).toFixed(2).replace(/^0/,'');
+
+const ROOMS2=[
+/* ---------- 0 landing ---------- */
+{ name:'landing',w:1350,c0:'#6c7884',c1:'#262d34',spawn:110,
+  hints:["Walk right. Everything here is worth a look.","The door in the middle is only painted on the wall. Keep going right.","The real way out is at the far right."],
+  init(){this.th=trig([[0,"I fell a long way. Something under the grates is breathing, and glowing."],[660,"The door is painted on the wall. It only looks like a way out."],[930,"Someone wrote on the wall in lipstick. My shade."]]);if(!save.run.c2a){save.run.c2a=1;persist()}},
+  solids(){return solidsOf([[0,1350]])},
+  far(t){for(let x=0;x<1350*.35+W+300;x+=230)rect(x,40,22,380,'rgba(60,70,80,.6)');piston(380,0,90,t,.01,70)},
+  mid(t){
+    plate(330,150,230,34,'CALIBRATION FLOOR',15);plate(1080,150,360,34,'EVERY INSTRUMENT MUST BE RELIABLE AND VALID',12);
+    rr(640,FLOOR-170,90,170,4,'rgba(30,38,44,.85)');rr(652,FLOOR-158,66,150,3,'rgba(70,90,100,.5)');ctx.fillStyle='rgba(220,230,230,.5)';ctx.beginPath();ctx.arc(708,FLOOR-80,4,0,7);ctx.fill();plate(685,FLOOR-190,70,22,'EXIT',12);
+    ctx.strokeStyle='rgba(200,215,220,.25)';ctx.lineWidth=1;ctx.strokeRect(640,FLOOR-170,90,170);
+    graffiti(1010,250,"YOU'RE NOT THE FIRST. —J");
+    floor([[0,1350]],'#0c1013');
+    for(let x=180;x<1300;x+=40){rect(x,FLOOR,22,H-FLOOR,'rgba(0,0,0,.55)')}
+    for(let i=0;i<9;i++){const gx=260+i*110+Math.sin(t*.01+i)*20;glowDot(gx,FLOOR+44+Math.sin(t*.03+i)*6,10,'rgba(214,51,108,.35)')}
+  },
+  exitOpen:()=>true },
+
+/* ---------- 1 reliability bay (carry) ---------- */
+{ name:'relbay',w:1520,c0:'#7c8c96',c1:'#323d45',spawn:60,
+  hints:["Pick up a cartridge with the hand, carry it to a machine, and tap the hand to slot it in. Tap the hand away from a machine to set it down.","Each cartridge describes a way to check consistency. Each machine is named for one kind of reliability.","Twice over time → TEST-RETEST. Two versions → ALTERNATE FORMS. Two halves → SPLIT-HALF. Items agreeing → INTERNAL CONSISTENCY. Two judges → INTERRATER."],
+  init(){this.th=trig([[150,"Five machines, each missing its cartridge. Each cartridge describes one way to check whether a measure is consistent."]]);
+    this.mx=[400,580,760,940,1120];this.slot=[-1,-1,-1,-1,-1];this.bad=-1;this.badT=0;
+    const spots=[[150,FLOOR],[255,FLOOR-90],[640,FLOOR-50],[860,FLOOR],[1310,FLOOR-100]];const ord=shuffle([0,1,2,3,4]);
+    this.carts=ord.map((k,i)=>Object.assign({},RELC[k],{x:spots[i][0],fy:spots[i][1]}));
+    this.solved=!!save.run.relTypes;if(this.solved){this.slot=[0,1,2,3,4];this.carts.forEach(c=>c.placed=true)}this.door=this.solved?1:0},
+  solids(){const s=[...solidsOf([[0,1520]]),{x:200,y:FLOOR-90,w:110,h:14},{x:610,y:FLOOR-50,w:60,h:50},{x:1250,y:FLOOR-100,w:120,h:14}];if(this.door<.85)s.push({x:1420,y:FLOOR-230,w:28,h:230});return s},
+  items(){if(this.solved)return[];if(P.carry)return this.mx.map((x,i)=>this.slot[i]<0?{x,y:FLOOR-120,act:()=>this.insert(i)}:null).filter(Boolean);return pickables(this.carts,c=>holdItem(c))},
+  drop(){dropHere()},
+  insert(i){const c=P.carry;P.carry=null;c.held=false;
+    if(c.t===i){c.placed=true;this.slot[i]=c.t;if(this.slot.every(v=>v>=0)){this.solved=true;save.run.relTypes=1;persist();think("All five running. Same question every time: how much of a score is real, and how much is error? Each machine catches a different kind of error.",7000);unlock('relTypes')}else think('It clicks into place.',1800)}
+    else{c.x=this.mx[i]-34;c.fy=FLOOR;this.bad=i;this.badT=60;think(`That machine is ${REL[i].toLowerCase()}. ${c.why}`,7000)}},
+  update(){if(this.badT)this.badT--;if(this.solved)this.door=Math.min(1,this.door+.012)},
+  far(t){for(let x=0;x<1520*.35+W+300;x+=200)rect(x+10,60,30,330,'rgba(80,96,106,.45)')},
+  mid(t){
+    rect(200,FLOOR-90,110,14,'#1b2226');rect(610,FLOOR-50,60,50,'#1e2427');rect(1250,FLOOR-100,120,14,'#1b2226');rect(1300,FLOOR-86,6,86,SIL);rect(250,FLOOR-76,6,76,SIL);
+    this.mx.forEach((x,i)=>machine(x,REL[i],this.slot[i]>=0,this.badT&&this.bad===i));
+    graffiti(1230,190,'EACH ONE CATCHES A DIFFERENT KIND OF ERROR. —J');
+    this.carts.forEach(c=>{if(c.held)return;if(c.placed){rr(this.mx[c.t]-14,FLOOR-116,28,14,2,'#b8a67a');return}rr(c.x-16,c.fy-18,32,18,3,'#b8a67a');rect(c.x-12,c.fy-14,24,3,'#3a332a');if(Math.abs(P.x+11-c.x)<130)drawTag(c.x,c.fy-24,c.label);else glowDot(c.x,c.fy-10,16,'rgba(255,220,160,.3)')});
+    const dy=this.door*210;rect(1420,FLOOR-230-dy,28,230,'#1c2224');[0,1,2,3,4].forEach(k=>lamp(1434,FLOOR-250-k*16,this.slot[k]>=0));
+    floor([[0,1520]]);
+  },
+  exitOpen(){return this.door>=.85} },
+
+/* ---------- 2 length & spread ---------- */
+{ name:'length',w:1150,c0:'#7f8f98',c1:'#33404a',spawn:60,
+  hints:["Two levers: how long the test is, and how varied the group taking it is. Tap the hand at a lever to change it. The lift only works at r = .90 or higher.","Longer tests and more varied groups both raise reliability.","Set TEST LENGTH to 40 items and GROUP to WIDE, then stand on the lift."],
+  init(){this.th=trig([[150,"The lift won't trust a measure below .90. Two levers: how long the test is, and how different the people taking it are."]]);
+    this.len=save.run.relFactors?2:0;this.sp=save.run.relFactors?1:0;this.R=[[.60,.75,.86],[.70,.82,.90]];this.ly=FLOOR;this.done=!!save.run.relFactors},
+  r(){return this.R[this.sp][this.len]},
+  solids(){return[...solidsOf([[0,1150]]),{x:960,y:FLOOR-150,w:190,h:150},{x:880,y:this.ly,w:80,h:12}]},
+  items(){return[{x:380,y:FLOOR-130,act:()=>{this.len=(this.len+1)%3;this.check()}},{x:560,y:FLOOR-130,act:()=>{this.sp=1-this.sp;this.check()}}]},
+  check(){if(this.r()>=.9&&!this.done){this.done=true;save.run.relFactors=1;persist();think("Forty items, a wide range of people: r = .90. And the error band shrank from 9.5 to 4.7 points. More reliable means a smaller SEM.",7000);unlock('relFactors')}},
+  update(){const on=P.on&&P.x+11>880&&P.x+11<960&&Math.abs(P.y+P.h-this.ly)<3;const tgt=this.r()>=.9&&on?FLOOR-150:(this.r()>=.9&&this.ly<FLOOR-140?FLOOR-150:FLOOR);this.ly+=Math.max(-1.6,Math.min(1.6,tgt-this.ly))},
+  far(t){for(let x=0;x<1150*.35+W+300;x+=260)rect(x,80,90,280,'rgba(170,185,195,.2)')},
+  mid(t){
+    const r=this.r(),sem=15*Math.sqrt(1-r);
+    rr(640,70,250,150,8,'#10161a');rr(648,78,234,134,6,'#0c2428');const tc='rgba(140,240,235,.9)';
+    sign(765,108,'r = '+f2(r),26,r>=.9?'#7fe0a0':tc);sign(765,140,'SEM (IQ scale): '+sem.toFixed(1),15,tc);
+    ctx.strokeStyle='rgba(140,240,235,.4)';ctx.lineWidth=6;ctx.beginPath();ctx.arc(765,200,40,Math.PI,2*Math.PI);ctx.stroke();ctx.strokeStyle=r>=.9?'#7fe0a0':'#ffc85a';ctx.beginPath();ctx.arc(765,200,40,Math.PI,Math.PI+Math.PI*(r-.5)/.5);ctx.stroke();
+    [[380,'TEST LENGTH',['10 ITEMS','20 ITEMS','40 ITEMS'][this.len]],[560,'GROUP SPREAD',['NARROW','WIDE'][this.sp]]].forEach(([x,n,v])=>{rr(x-30,FLOOR-80,60,80,4,'#1a2022');plate(x,FLOOR-160,120,26,n,11);rr(x-48,FLOOR-132,96,26,4,'#0c2428');sign(x,FLOOR-114,v,13,tc)});
+    rect(880,this.ly,80,12,'#2a3236');ctx.strokeStyle='rgba(255,220,150,.5)';ctx.lineWidth=2;ctx.strokeRect(880,this.ly,80,12);if(this.ly<FLOOR)rect(918,this.ly+12,4,FLOOR-this.ly-12,SIL);
+    rect(960,FLOOR-150,190,150,'#1a2022');rect(960,FLOOR-150,190,3,'rgba(200,215,215,.25)');plate(1050,FLOOR-190,190,26,'CALIBRATION REQUIRES r ≥ .90',11);
+    graffiti(300,230,'MORE QUESTIONS. MORE KINDS OF PEOPLE. —J');
+    floor([[0,960]]);
+  },
+  exitOpen:()=>true },
+
+/* ---------- 3 validity vault (carry + face trap) ---------- */
+{ name:'vault',w:1650,c0:'#87909c',c1:'#383f49',spawn:60,
+  hints:["Carry each piece of evidence to the lock that names the kind of validity it shows. One piece isn't real evidence at all.","Content = covers the whole topic. Concurrent = matches something now. Predictive = forecasts the future. Convergent = agrees with similar tests. Discriminant = doesn't match unrelated things.","\"It looks like a test of obedience\" is face validity. It isn't technical evidence, so it fits no lock."],
+  init(){this.th=trig([[150,"The Obedience Scanner claims it can measure obedience. The vault wants proof, one kind of evidence per lock."]]);
+    this.lx=[1000,1090,1180,1270,1360];this.lock=[-1,-1,-1,-1,-1];this.bad=-1;this.badT=0;
+    const spots=[[150,FLOOR],[335,FLOOR-90],[520,FLOOR],[700,FLOOR-50],[800,FLOOR],[905,FLOOR-100]];const ord=shuffle([0,1,2,3,4,5]);
+    this.orbs=ord.map((k,i)=>Object.assign({},VALO[k],{x:spots[i][0],fy:spots[i][1]}));
+    this.solved=!!save.run.valTypes;if(this.solved){this.lock=[0,1,2,3,4];this.orbs.forEach(o=>o.t<0?o.gone=true:o.placed=true)}this.door=this.solved?1:0},
+  solids(){const s=[...solidsOf([[0,1650]]),{x:290,y:FLOOR-90,w:90,h:14},{x:670,y:FLOOR-50,w:60,h:50},{x:860,y:FLOOR-100,w:90,h:14}];if(this.door<.85)s.push({x:1440,y:FLOOR-240,w:40,h:240});return s},
+  items(){if(this.solved)return[];if(P.carry)return this.lx.map((x,i)=>this.lock[i]<0?{x,y:FLOOR-110,act:()=>this.insert(i)}:null).filter(Boolean);
+    return pickables(this.orbs,o=>{if(o.t<0){o.gone=true;think("This one only says the test LOOKS right to the people taking it. That's face validity, and it isn't real evidence. It crumbles in my hand.",7500);return}holdItem(o)})},
+  drop(){dropHere()},
+  insert(i){const o=P.carry;P.carry=null;o.held=false;
+    if(o.t===i){o.placed=true;this.lock[i]=i;if(this.lock.every(v=>v>=0)){this.solved=true;save.run.valTypes=1;persist();think("Five kinds of evidence, all pointing the same way. That's validity: evidence, not a feeling.",6500);unlock('valTypes')}else think('The lock turns.',1800)}
+    else{o.x=this.lx[i]-30;o.fy=FLOOR;this.bad=i;this.badT=60;think(`That lock is ${VAL[i].toLowerCase()}. ${o.why}`,7000)}},
+  update(){if(this.badT)this.badT--;if(this.solved)this.door=Math.min(1,this.door+.01)},
+  far(t){for(let x=0;x<1650*.35+W+300;x+=300){rect(x,70,140,250,'rgba(190,200,210,.18)')}},
+  mid(t){
+    plate(560,120,440,34,'OBEDIENCE SCANNER v4: PROVE IT MEASURES WHAT IT CLAIMS',12);
+    rect(290,FLOOR-90,90,14,'#1b2226');rect(332,FLOOR-76,6,76,SIL);rect(670,FLOOR-50,60,50,'#1e2427');rect(860,FLOOR-100,90,14,'#1b2226');rect(902,FLOOR-86,6,86,SIL);
+    this.lx.forEach((x,i)=>{rr(x-34,FLOOR-90,68,90,4,'#161d21');plate(x,FLOOR-112,84,22,VAL[i],9);ctx.fillStyle=this.lock[i]>=0?'#7fe0a0':this.badT&&this.bad===i?'#ff4d5e':'#05090a';ctx.beginPath();ctx.arc(x,FLOOR-58,12,0,7);ctx.fill();if(this.lock[i]>=0)glowDot(x,FLOOR-58,30,'rgba(127,224,160,.35)')});
+    const dy=this.door*230;rr(1440,FLOOR-240-dy,40,240,4,'#1c2326');ctx.strokeStyle='#3a464b';ctx.lineWidth=3;ctx.beginPath();ctx.arc(1460,FLOOR-120-dy,14,0,7);ctx.stroke();
+    this.orbs.forEach(o=>{if(o.held||o.placed||o.gone)return;glowDot(o.x,o.fy-12,22,'rgba(255,220,160,.35)');ctx.fillStyle='#f3e2b8';ctx.beginPath();ctx.arc(o.x,o.fy-12,8,0,7);ctx.fill();if(Math.abs(P.x+11-o.x)<110)drawTag(o.x,o.fy-26,o.label)});
+    floor([[0,1650]]);
+  },
+  exitOpen(){return this.door>=.85} },
+
+/* ---------- 4 screening gate (sensitivity / specificity) ---------- */
+{ name:'screen',w:1380,c0:'#8a93a0',c1:'#3a414c',spawn:60,
+  hints:["Turn the CUTOFF dial. Everyone whose score is at or above the cutoff gets flagged. Red glow = they really have the condition. Watch the numbers on the board.","Lower cutoff = catch more real cases (sensitivity up) but more false alarms (specificity down). Higher cutoff = the reverse.","Round 1: cutoff 6. Round 2: cutoff 5. Round 3: cutoff 8."],
+  init(){this.th=trig([[140,"The Institute screens everyone with one number. A cutoff decides who gets flagged. The case records show who really has the condition."]]);
+    this.t=3;this.round=save.run.sensSpec?3:0;this.subs=SCREEN.map(([s,c],i)=>({s,c,x:220+i*42}))},
+  stats(){let TP=0,FP=0,FN=0,TN=0;this.subs.forEach(o=>{const f=o.s>=this.t;if(o.c&&f)TP++;else if(o.c)FN++;else if(f)FP++;else TN++});return{TP,FP,FN,TN,sens:TP/(TP+FN),spec:TN/(TN+FP)}},
+  solids(){const s=solidsOf([[0,1380]]);if(this.round<3)s.push({x:1270,y:FLOOR-230,w:30,h:230});return s},
+  items(){return this.round>=3?[]:[{x:1150,y:FLOOR-130,act:()=>{this.t=this.t>=9?3:this.t+1;this.check()}}]},
+  check(){const s=this.stats(),r=this.round;let ok=false;
+    if(r===0)ok=s.sens>=.85&&s.spec>=.8;else if(r===1)ok=s.sens===1&&s.spec>.6;else if(r===2)ok=s.FP===0&&s.TP>=3;
+    if(!ok)return;this.round++;
+    if(this.round===1)think("Cutoff 6: caught 7 of 8, cleared 10 of 12. Sensitivity 88%, specificity 83%. A balance.",6500);
+    else if(this.round===2)think("Cutoff 5: nobody with the condition slips through, but four healthy people get flagged too. When missing someone is dangerous, sensitivity wins.",7500);
+    else{save.run.sensSpec=1;persist();think("Cutoff 8: zero false alarms, but five real cases are missed. When a false alarm causes harm, specificity wins. There's always a trade.",7500);unlock('sensSpec')}},
+  far(t){for(let x=0;x<1380*.35+W+300;x+=240)rect(x+20,40,18,360,'rgba(80,90,100,.5)')},
+  mid(t){
+    const s=this.stats(),tc='rgba(140,240,235,.92)';
+    ctx.save();ctx.translate(170,0);rr(250,40,760,170,8,'#10161a');rr(258,48,744,154,6,'#0c2428');
+    sign(630,72,this.round<3?MISSIONS[this.round]:'ALL SCREENS CALIBRATED',13,this.round<3?'#ffd166':'#7fe0a0');
+    sign(420,100,'',12);sign(480,104,'FLAGGED',12,tc);sign(580,104,'CLEARED',12,tc);sign(340,130,'HAS IT',12,tc);sign(340,160,"DOESN'T",12,tc);
+    sign(480,130,'TP '+s.TP,15,'#7fe0a0');sign(580,130,'FN '+s.FN,15,'#ff9fbf');sign(480,160,'FP '+s.FP,15,'#ff9fbf');sign(580,160,'TN '+s.TN,15,'#7fe0a0');
+    sign(820,118,'SENSITIVITY '+Math.round(s.sens*100)+'%',16,tc);sign(820,150,'SPECIFICITY '+Math.round(s.spec*100)+'%',16,tc);sign(820,184,'RED GLOW = CONFIRMED CASE',10,'rgba(255,160,190,.8)');ctx.restore();
+    this.subs.forEach(o=>{const f=o.s>=this.t;if(f)shaft(o.x-12,10,34,0,.12,'255,240,200');drawSubject(o.x,t,0,.9);if(o.c)glowDot(o.x,FLOOR-30,14,'rgba(255,60,110,.75)');sign(o.x,FLOOR-66,String(o.s),13,f?'#ffe9c2':'rgba(220,230,230,.6)')});
+    rr(1120,FLOOR-80,60,80,4,'#1a2022');ctx.fillStyle='#b8a67a';ctx.beginPath();ctx.arc(1150,FLOOR-130,26,0,7);ctx.fill();ctx.fillStyle='#262420';ctx.beginPath();ctx.arc(1150,FLOOR-130,20,0,7);ctx.fill();sign(1150,FLOOR-124,String(this.t),18,'#f3ead2');sign(1150,FLOOR-166,'CUTOFF',12);
+    [0,1,2].forEach(k=>lamp(1285,FLOOR-250-k*16,this.round>k));if(this.round<3)rect(1270,FLOOR-230,30,230,'#1c2224');
+    floor([[0,1380]]);
+  },
+  exitOpen(){return this.round>=3} },
+
+/* ---------- 5 item foundry ---------- */
+{ name:'items',w:1260,c0:'#8f8a84',c1:'#3e3a36',spawn:60,fallX:930,
+  hints:["Each brick is a test item. Tap the hand at a brick to mark it KEEP or TOSS, then pull the lever to build the bridge.","p = proportion who got it right (higher = easier). D = how well it separates high scorers from low scorers. Keep items of medium difficulty with clearly positive D.","Keep p .55/D .45, p .48/D .52 and p .41/D .38. Toss the rest."],
+  init(){this.th=trig([[140,"Bricks made of test items. p is how many people got it right. D is how well it separates the high scorers from the low ones."]]);
+    this.bx=[250,360,470,580,690,800];this.st=[0,0,0,0,0,0];this.solved=!!save.run.items;this.bridge=this.solved?1:0},
+  solids(){const s=solidsOf([[0,1030],[1170,1260]]);if(this.bridge>=1)s.push({x:1030,y:FLOOR,w:140,h:16});return s},
+  items(){if(this.solved)return[];return[...this.bx.map((x,i)=>({x,y:FLOOR-110,act:()=>{this.st[i]=this.st[i]===1?2:1}})),{x:930,y:FLOOR-120,act:()=>this.test()}]},
+  test(){const i=BRICKS.findIndex((b,k)=>this.st[k]===0||(this.st[k]===1)!==b.keep);
+    if(i<0){this.solved=true;save.run.items=1;persist();think("Only the items that actually separate people made it into the bridge. It holds.",6000);unlock('items');return}
+    think(this.st[i]===0?'One brick still has no decision.':BRICKS[i].why,7000)},
+  update(){if(this.solved)this.bridge=Math.min(1,this.bridge+.015)},
+  far(t){for(let x=0;x<1260*.35+W+300;x+=220){rect(x,60,60,300,'rgba(120,110,100,.25)')}piston(500,20,100,t,.014,50)},
+  mid(t){
+    plate(520,130,360,34,'ITEM FOUNDRY: ONLY USEFUL ITEMS BEAR WEIGHT',12);
+    this.bx.forEach((x,i)=>{const b=BRICKS[i],st=this.st[i];rr(x-30,FLOOR-56,60,56,4,'#1c2124');rr(x-26,FLOOR-84,52,28,4,st===1?'#2f7d55':st===2?'#7a2346':'#6b5a45');
+      drawTag(x,FLOOR-92,'p '+f2(b.p)+' · D '+f2(b.d));if(st)sign(x,FLOOR-64,st===1?'KEEP':'TOSS',11,'#f3ead2')});
+    rr(910,FLOOR-90,40,90,4,'#1a2022');ctx.save();ctx.translate(930,FLOOR-86);ctx.rotate(this.solved?.7:-.7);ctx.strokeStyle=SIL;ctx.lineWidth=6;line(0,0,0,-36);ctx.fillStyle='#d6336c';ctx.beginPath();ctx.arc(0,-38,5,0,7);ctx.fill();ctx.restore();sign(930,FLOOR-140,'TEST THE BRIDGE',11);
+    floor([[0,1030],[1170,1260]]);
+    if(this.bridge>0)for(let k=0;k<3;k++){const px=1030+k*47,py=FLOOR-(1-this.bridge)*120*(k+1);rr(px,py,46,16,3,'#2f7d55')}
+    ctx.fillStyle=grad(FLOOR,H,'rgba(0,0,0,.2)','rgba(0,0,0,.95)');ctx.fillRect(1030,FLOOR+16,140,H);
+  },
+  exitOpen:()=>true },
+
+/* ---------- 6 fairness hall (push box) ---------- */
+{ name:'fair',w:1300,c0:'#8b8f9c',c1:'#383c48',spawn:60,
+  hints:["The gate's button is too high to reach. Is there anything you could stand on?","Walk into the box to push it under the button, climb on top, and tap the hand.","The gate measures height, not ability. The box doesn't change what's being measured; it just gives fair access. That's an accommodation."],
+  init(){this.th=trig([[160,"Plaques for court cases about unfair tests. The Institute keeps them like trophies."],[700,"The 'ability' scanner's button is way up there. It only reads people tall enough to reach it. It's measuring height, not ability."]]);
+    this.boxes=[{x:430,y:FLOOR-60,w:60,h:60}];this.open=!!save.run.bias;this.g=this.open?1:0},
+  solids(){const s=solidsOf([[0,1300]]);if(this.g<.85)s.push({x:900,y:FLOOR-230,w:30,h:230});return s},
+  items(){return this.open?[]:[{x:840,y:FLOOR-190,fy:FLOOR-60,act:()=>{this.open=true;save.run.bias=1;persist();think("Standing on the box doesn't change what the scanner measures. It just gives fair access. That's an accommodation, not a shortcut.",7000);unlock('bias')}}]},
+  update(){if(this.open)this.g=Math.min(1,this.g+.012)},
+  far(t){for(let x=0;x<1300*.35+W+300;x+=260)rect(x,90,100,240,'rgba(180,185,200,.18)')},
+  mid(t){
+    [[160,'GRIGGS v. DUKE POWER · 1971'],[410,'DIANA v. STATE BOARD OF EDUCATION · 1970'],[660,'LARRY P. v. RILES · 1979']].forEach(([x,n])=>{rr(x-120,150,240,54,4,'#2a2a22');rr(x-114,156,228,42,3,'#b8a67a');sign(x,182,n,9,'#2a2416')});
+    graffiti(560,280,"IT'S MEASURING THE WRONG THING. —J");
+    rr(800,FLOOR-260,100,260,6,'#161c20');plate(850,FLOOR-280,140,24,'ABILITY SCANNER',11);
+    ctx.fillStyle=this.open?'#7fe0a0':'#d6336c';ctx.beginPath();ctx.arc(840,FLOOR-190,9,0,7);ctx.fill();glowDot(840,FLOOR-190,26,this.open?'rgba(127,224,160,.4)':'rgba(214,51,108,.35)');
+    ctx.setLineDash([6,6]);ctx.strokeStyle='rgba(255,220,150,.5)';ctx.lineWidth=2;line(780,FLOOR-190,800,FLOOR-190);ctx.setLineDash([]);
+    const b=this.boxes[0];rect(b.x,b.y,b.w,b.h,'#2a2620');ctx.strokeStyle='#4a4236';ctx.lineWidth=2;ctx.strokeRect(b.x+4,b.y+4,b.w-8,b.h-8);line(b.x+4,b.y+4,b.x+b.w-4,b.y+b.h-4);
+    const gy=this.g*220;rect(900,FLOOR-230-gy,30,230,'#1c2224');
+    floor([[0,1300]]);
+  },
+  exitOpen(){return this.g>=.85} },
+
+/* ---------- 7 the mirror (stealth) ---------- */
+{ name:'mirror',w:1800,c0:'#5d6672',c1:'#1f242b',spawn:60,
+  hints:["Stay behind a cabinet whenever the light sweeps past. Move when it has gone by.","Watch which way the light is moving, then run in behind it.","At the glass at the very end, tap the hand."],
+  init(){this.th=trig([[160,"Something up there is looking for me. Stay behind the cabinets when the light passes."],[1350,"There's someone behind the glass."],[1500,"She's wearing my wig. Her band says +3.1 too."]]);
+    this.cov=[{x:420,w:74},{x:700,w:74},{x:980,w:74},{x:1260,w:74}];this.reset()},
+  reset(){this.ph=0},
+  lx(){return 1500-(1500-260)*(.5-.5*Math.cos(this.ph))},
+  hidden(){const c=P.x+11;return this.cov.some(o=>c>o.x+6&&c<o.x+o.w-6)},
+  solids(){return[...solidsOf([[0,1800]]),{x:1582,y:0,w:20,h:FLOOR}]},
+  items(){return[{x:1560,y:FLOOR-120,act:()=>startEnd()}]},
+  update(){this.ph+=.0105;const lx=this.lx();if(!this.hidden()&&Math.abs(P.x+11-lx)<58&&P.x<1520)caught()},
+  far(t){for(let x=0;x<1800*.35+W+300;x+=180)rect(x,30,16,380,'rgba(50,58,66,.7)')},
+  mid(t){
+    rect(200,18,1360,8,SIL);const lx=this.lx();rr(lx-26,14,52,26,8,'#0c0f10');
+    ctx.fillStyle='#f4f0e6';ctx.beginPath();ctx.ellipse(lx,30,12,7,0,0,7);ctx.fill();ctx.fillStyle='#d6336c';ctx.beginPath();ctx.arc(lx,30,4,0,7);ctx.fill();
+    ctx.save();ctx.globalCompositeOperation='lighter';ctx.fillStyle=grad(30,FLOOR,'rgba(255,250,230,.4)','rgba(255,250,230,.08)');ctx.beginPath();ctx.moveTo(lx-10,36);ctx.lineTo(lx+10,36);ctx.lineTo(lx+64,FLOOR);ctx.lineTo(lx-64,FLOOR);ctx.fill();ctx.restore();
+    if(P.x>1250){const mx=2*1592-(P.x+22);drawJune(mx,P.y,-P.face,P.step,!!P.vx&&P.on,!P.on)}
+    ctx.fillStyle='rgba(150,190,200,.16)';ctx.fillRect(1592,0,208,FLOOR);ctx.strokeStyle='rgba(200,230,240,.35)';ctx.lineWidth=2;line(1592,0,1592,FLOOR);
+    floor([[0,1800]]);
+  },
+  front(t){this.cov.forEach(o=>{rr(o.x,FLOOR-160,o.w,160,4,'#0b0e10');rect(o.x+6,FLOOR-150,o.w-12,3,'#1b2226');rect(o.x+6,FLOOR-90,o.w-12,3,'#1b2226')})},
+  overlay(t){},
+  exitOpen:()=>false }
+];
+
+/* ================= recall ================= */
+const RECALL1=[
+ {q:"My band reads +3.1. That's a ___ score: how many standard deviations I am from the mean.",o:['z','T','percentile'],a:0,w:"z = (raw − mean) ÷ SD. Mean 0, SD 1."},
+ {q:"Temperature in °F has equal steps but no true zero, so it's on a(n) ___ scale.",o:['interval','ratio','ordinal'],a:0,w:"Equal steps without a true zero = interval. Add a true zero and you get ratio."},
+ {q:"Scored against the crowd = norm-referenced. Scored against a line on the wall = ___.",o:['criterion-referenced','ipsative','standardized'],a:0,w:"Criterion-referenced tests compare you with a set standard, not with other people."},
+ {q:"One subject far out at 8 dragged the ___ toward the tail, while the median stayed at 2.",o:['mean','mode','median'],a:0,w:"Outliers pull the mean toward the tail. In a positive skew: mean > median > mode."},
+ {q:"+1 SD = IQ 115 = 84th percentile = stanine 7 = a T-score of ___.",o:['60','65','70'],a:0,w:"T-scores have a mean of 50 and an SD of 10, so +1 SD = 60."},
+ {q:"About ___ of scores fall within ±2 SD of the mean.",o:['95%','68%','99.7%'],a:0,w:"68% within ±1 SD, 95% within ±2 SD, 99.7% within ±3 SD."},
+ {q:"Higher reliability means a ___ SEM and a narrower confidence band.",o:['smaller','larger','unchanged'],a:0,w:"SEM = SD × √(1 − reliability). As reliability rises, SEM shrinks."}
+];
+const RECALL2=[
+ {q:"Giving the same test twice, two weeks apart, checks ___ reliability.",o:['test-retest','alternate-forms','interrater'],a:0,w:"Same test, two times = test-retest. It checks stability over time."},
+ {q:"Split-half reliability underestimates the full test, so it's corrected with the ___ formula.",o:['Spearman-Brown','KR-20','Cronbach\'s alpha'],a:0,w:"Halving a test lowers reliability; Spearman-Brown estimates the full-length value."},
+ {q:"A longer test given to a more varied group usually ___ reliability.",o:['raises','lowers','doesn\'t change'],a:0,w:"More items let errors cancel out; a wider range makes real differences stand out. Range restriction lowers it."},
+ {q:"Scores that match guard ratings collected the same week are evidence of ___ validity.",o:['concurrent','predictive','content'],a:0,w:"Same time = concurrent. Future outcome = predictive. Both are criterion-related."},
+ {q:"\"It looks like an obedience test\" is ___ validity, which isn't real technical evidence.",o:['face','content','construct'],a:0,w:"Face validity is about appearance to test-takers, not evidence."},
+ {q:"A suicide-risk screen should favor ___, because missing someone is the costlier error.",o:['sensitivity','specificity','face validity'],a:0,w:"Sensitivity = catching true cases. Specificity = clearing people who don't have it."},
+ {q:"An item with p = .95 is ___.",o:['very easy','very hard','highly discriminating'],a:0,w:"p is the proportion who got it right, so a high p means an easy item."},
+ {q:"Griggs v. Duke Power ruled that employment tests must be ___.",o:['related to the job','given in English','norm-referenced'],a:0,w:"Tests that screen people out must measure what the job actually requires."}
+];
+
+/* ================= chapters & state ================= */
+const CHAPTERS=[
+ {id:'ch1',n:1,t:'Intake',s:'Scales, norms, mean and skew, standard scores, SEM',rooms:ROOMS1,recall:RECALL1,end:'fall',next:'Chapter 2, The Calibration Floor, is next.'},
+ {id:'ch2',n:2,t:'The Calibration Floor',s:'Reliability, validity, sensitivity, item analysis, test bias',rooms:ROOMS2,recall:RECALL2,end:'mirror',test:true,next:'Chapter 3, The Specimen Archive, is coming next.'},
+ {n:3,t:'The Specimen Archive',s:'The instruments, intake, the MSE, DSM-5-TR'},
+ {n:4,t:'The Trial Floors',s:'Hypotheses, sampling, designs, threats to validity'},
+ {n:5,t:'The Mean Engine',s:'Statistics and choosing the right test'},
+ {n:6,t:'The Tail',s:'Qualitative research, evaluation, ethics, the ending'}
+];
+if(save.active===undefined){save.active=save.room>0&&!save.done.ch1;save.ch=0}
+let chI=save.ch||0,ROOMS=CHAPTERS[chI].rooms||ROOMS1;
+let mode='hub',ri=0,room=ROOMS1[2],cam=0,T=0,hot=null,caughtT=0,endT=0,roomT=0,hintLvl=0;
+const P={x:110,y:FLOOR-58,w:22,h:58,vx:0,vy:0,on:false,face:1,step:0,carry:null};
 const fade={a:0,dir:0,cb:null};
 function fadeTo(cb){if(fade.dir)return;fade.dir=1;fade.cb=cb}
-function loadRoom(i){ri=i;room=ROOMS[i];room.init();P.x=room.spawn;P.y=FLOOR-58;P.vx=P.vy=0;save.room=i;persist();cam=Math.max(0,Math.min(room.w-W,P.x+11-W*.45));roomT=0;hintLvl=0;$('bHint').classList.remove('pulse')}
-function respawn(x){P.x=x;P.y=FLOOR-58;P.vx=P.vy=0}
+function loadRoom(i){ri=i;room=ROOMS[i];P.carry=null;room.init();P.x=room.spawn;P.y=FLOOR-58;P.vx=P.vy=0;save.ch=chI;save.room=i;persist();cam=Math.max(0,Math.min(room.w-W,P.x+11-W*.45));roomT=0;hintLvl=0;$('bHint').classList.remove('pulse')}
+function respawn(x){P.x=x;P.y=FLOOR-58;P.vx=P.vy=0;if(P.carry){P.carry.held=false;P.carry.x=x+40;P.carry.fy=FLOOR;P.carry=null}}
 function caught(){if(mode!=='play')return;mode='caught';caughtT=55}
 const overlap=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
 function hint(){if(mode!=='play'&&mode!=='caught')return;const hs=room.hints||[];if(!hs.length)return;think(hs[Math.min(hintLvl,hs.length-1)],9000,true);hintLvl=Math.min(hintLvl+1,hs.length-1);$('bHint').classList.remove('pulse')}
@@ -603,20 +909,22 @@ function updatePlay(){
   roomT++;if(roomT===60*45){$('bHint').classList.add('pulse');if(SET().autoHint&&hintLvl===0)hint()}
   room.update&&room.update(T);
   if(mode!=='play')return;
-  const solids=room.solids();
   const ax=key.right-key.left;P.vx=ax*3.1;if(ax){P.face=ax;if(!save.run.moved){save.run.moved=1}}
   if(jumpQ&&P.on){P.vy=-11.6;P.on=false}jumpQ=false;
   P.vy=Math.min(P.vy+.6,14);
   P.x+=P.vx;if(P.x<0)P.x=0;
-  for(const s of solids)if(overlap(P,s)){if(P.vx>0)P.x=s.x-P.w;else if(P.vx<0)P.x=s.x+s.w}
+  const boxes=room.boxes||[];
+  if(P.vx&&P.on)for(const b of boxes)if(overlap(P,b)){const ox=b.x;b.x+=P.vx;if(b.x<0||b.x+b.w>room.w||room.solids().some(s=>overlap(b,s)))b.x=ox}
+  const solids=[...room.solids(),...boxes];
+  const wasOn=P.on;for(const s of solids)if(overlap(P,s)){const up=P.y+P.h-s.y;if(wasOn&&up>0&&up<=10){P.y=s.y-P.h;continue}if(P.vx>0)P.x=s.x-P.w;else if(P.vx<0)P.x=s.x+s.w}
   P.y+=P.vy;P.on=false;
   for(const s of solids)if(overlap(P,s)){if(P.vy>0){P.y=s.y-P.h;P.on=true}else if(P.vy<0)P.y=s.y+s.h;P.vy=0}
   if(P.on&&P.vx)P.step++;
-  if(P.y>H+60){if(room.end&&P.x>room.end-20){startFall();return}respawn(room.fallX||room.spawn)}
+  if(P.y>H+60){if(room.end&&P.x>room.end-20){startEnd();return}respawn(room.fallX||room.spawn)}
   const its=room.items?room.items():[];hot=null;let best=46;
-  for(const it of its){const d=Math.abs(P.x+11-it.x);if(d<best){best=d;hot=it}}
+  for(const it of its){if(it.fy!=null&&Math.abs(P.y+P.h-it.fy)>30)continue;if(it.fy==null&&P.y+P.h<FLOOR-30&&it.floorOnly)continue;const d=Math.abs(P.x+11-it.x);if(d<best){best=d;hot=it}}
   $('bAct').classList.toggle('hot',!!hot);
-  if(actQ&&hot)hot.act();actQ=false;
+  if(actQ){if(hot)hot.act();else if(P.carry&&room.drop)room.drop()}actQ=false;
   (room.th||[]).forEach(o=>{if(!o.done&&P.x>=o.x){o.done=true;think(o.t,6000)}});
   if(P.x>room.w-40&&room.exitOpen()&&ri<ROOMS.length-1)fadeTo(()=>loadRoom(ri+1));
   const ct=Math.max(0,Math.min(room.w-W,P.x+11-W*.45));cam+=(ct-cam)*.12;
@@ -628,6 +936,8 @@ function drawRoom(t){
   ctx.save();ctx.translate(-cam,0);room.mid&&room.mid(t);
   if(room.n&&room.n.on&&!(room.n.delay>0))drawOrderly(room.n,t);
   drawJune(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on);
+  if(P.carry){if(P.carry.label)drawTag(P.x+11,P.y-12,P.carry.label,'rgba(255,232,180,.97)')}
+  room.front&&room.front(t);
   if(hot&&mode==='play'){const y=(hot.y||FLOOR-120)-12+Math.sin(t*.12)*4;ctx.fillStyle='rgba(255,240,245,.92)';ctx.beginPath();ctx.moveTo(hot.x,y-8);ctx.lineTo(hot.x+7,y);ctx.lineTo(hot.x,y+8);ctx.lineTo(hot.x-7,y);ctx.fill()}
   ctx.restore();
   fog(.2);
@@ -636,41 +946,46 @@ function drawRoom(t){
   vignette();grain(.09);
 }
 
-/* ---------- fall ending ---------- */
+/* ---------- chapter endings ---------- */
 const TAILNUMS=['+2.8','−3.2','+3.4','−2.6','+4.1','−3.9','+2.5','+3.1','−2.9','+3.7','−4.4','+2.7'];
-function startFall(){mode='fall';fallT=0;$('pad').hidden=true;$('bAct').classList.remove('hot');save.run={};save.room=0;persist()}
+function startEnd(){if(mode==='end')return;mode='end';endT=0;$('pad').hidden=true;$('bAct').classList.remove('hot');save.active=false;save.room=0;persist()}
 function drawFall(t){
   ctx.fillStyle=grad(0,H,'#0a0c0e','#020203');ctx.fillRect(0,0,W,H);
-  const k=Math.min(1,fallT/320),jy=60+k*300,rot=fallT*.03;
-  for(let i=0;i<60;i++){const x=(i*157)%W,y=(H-((i*97+fallT*6)%(H+40)));rect(x,y,1,18,'rgba(180,200,210,.12)')}
+  const k=Math.min(1,endT/320),jy=60+k*300,rot=endT*.03;
+  for(let i=0;i<60;i++){const x=(i*157)%W,y=(H-((i*97+endT*6)%(H+40)));rect(x,y,1,18,'rgba(180,200,210,.12)')}
   const by=H-40+(1-k)*200;
   ctx.fillStyle='#08090a';for(let i=0;i<26;i++){const x=40+i*36+Math.sin(t*.02+i)*10,y=by-40-Math.abs(Math.sin(i*1.7))*60+Math.sin(t*.03+i*2)*8;ctx.beginPath();ctx.arc(x,y,48+(i%4)*10,0,7);ctx.fill()}
   TAILNUMS.forEach((s,i)=>{const x=80+i*72+Math.sin(t*.02+i)*12,y=by-50-Math.abs(Math.sin(i*1.3))*50+Math.sin(t*.04+i)*6;glowDot(x,y,22,'rgba(214,51,108,.35)');sign(x,y+5,s,13,`rgba(255,200,220,${.5+.4*Math.sin(t*.05+i)})`)});
   ctx.save();ctx.translate(W/2,jy);ctx.rotate(rot);drawJune(-11,-40,1,0,false,true);ctx.restore();
   vignette(.8);grain(.12);
-  if(fallT>200){ctx.globalAlpha=Math.min(1,(fallT-200)/80);sign(W/2,120,'Down here, everyone is an outlier.',22,'#f4efe6');ctx.globalAlpha=1}
-  if(++fallT===420)openNotebook();
+  if(endT>200){ctx.globalAlpha=Math.min(1,(endT-200)/80);sign(W/2,120,'Down here, everyone is an outlier.',22,'#f4efe6');ctx.globalAlpha=1}
 }
+function drawMirror(t){
+  ctx.fillStyle=grad(0,H,'#0b0d10','#030405');ctx.fillRect(0,0,W,H);
+  const k=Math.min(1,endT/200),gx=W/2;
+  ctx.save();ctx.globalCompositeOperation='lighter';ctx.fillStyle=`rgba(150,200,215,${.08+.06*k})`;ctx.fillRect(gx-2,40,4,FLOOR-40);ctx.restore();
+  const step=Math.min(1,endT/160);const lx=gx-60-(1-step)*200;
+  rect(0,FLOOR,W,H-FLOOR,'#060708');
+  drawJune(lx-11,FLOOR-58,1,endT,step<1,false);
+  ctx.save();ctx.globalAlpha=.9;drawJune(2*gx-lx-11,FLOOR-58,-1,endT,step<1,false);ctx.restore();
+  if(step>=1){glowDot(gx,FLOOR-30,30+6*Math.sin(t*.08),'rgba(214,51,108,.45)')}
+  for(let i=0;i<14;i++){const y=60+i*26;ctx.fillStyle=`rgba(150,200,215,${.03+.03*Math.sin(t*.02+i)})`;ctx.fillRect(gx+20+i*30,y,24,18);ctx.fillRect(gx-44-i*30,y,24,18)}
+  vignette(.85);grain(.12);
+  if(endT>190){ctx.globalAlpha=Math.min(1,(endT-190)/80);sign(W/2,120,"There's more than one of me.",22,'#f4efe6');ctx.globalAlpha=1}
+  if(endT>290){ctx.globalAlpha=Math.min(1,(endT-290)/60);sign(W/2,160,'SUBJECT 7-41 · REPLICATION IN PROGRESS',13,'rgba(140,240,235,.8)');ctx.globalAlpha=1}
+}
+function drawEnd(t){(CHAPTERS[chI].end==='mirror'?drawMirror:drawFall)(t);if(mode==='end'&&++endT===430)openNotebook()}
 
 /* ---------- notebook recall ---------- */
-const RECALL=[
- {q:"My band reads +3.1. That's a ___ score: how many standard deviations I am from the mean.",o:['z','T','percentile'],a:0,w:"z = (raw − mean) ÷ SD. Mean 0, SD 1."},
- {q:"Temperature in °F has equal steps but no true zero, so it's on a(n) ___ scale.",o:['interval','ratio','ordinal'],a:0,w:"Equal steps without a true zero = interval. Add a true zero and you get ratio."},
- {q:"Scored against the crowd = norm-referenced. Scored against a line on the wall = ___.",o:['criterion-referenced','ipsative','standardized'],a:0,w:"Criterion-referenced tests compare you with a set standard, not with other people."},
- {q:"One subject far out at 8 dragged the ___ toward the tail, while the median stayed at 2.",o:['mean','mode','median'],a:0,w:"Outliers pull the mean toward the tail. In a positive skew: mean > median > mode."},
- {q:"+1 SD = IQ 115 = 84th percentile = stanine 7 = a T-score of ___.",o:['60','65','70'],a:0,w:"T-scores have a mean of 50 and an SD of 10, so +1 SD = 60."},
- {q:"About ___ of scores fall within ±2 SD of the mean.",o:['95%','68%','99.7%'],a:0,w:"68% within ±1 SD, 95% within ±2 SD, 99.7% within ±3 SD."},
- {q:"Higher reliability means a ___ SEM and a narrower confidence band.",o:['smaller','larger','unchanged'],a:0,w:"SEM = SD × √(1 − reliability). As reliability rises, SEM shrinks."}
-];
 let rq=0,rscore=0,rorder=[];
 function openNotebook(){mode='notebook';rq=0;rscore=0;$('notebook').hidden=false;paused=true;renderNB()}
 function renderNB(){
-  const nb=$('nb');
-  if(rq>=RECALL.length){save.done.ch1=1;save.best.ch1=Math.max(save.best.ch1||0,rscore);persist();
-    nb.innerHTML=`<h2>Chapter 1 complete</h2><p class="q">June kept ${rscore} of ${RECALL.length} memories.</p><p class="why">Everything you missed is in the case files. Chapter 2, The Calibration Floor, is next.</p><div class="opts"><button class="btn main" id="nbMap">Institute map</button><button class="btn" id="nbFiles">Read the case files</button></div>`;
+  const nb=$('nb'),C=CHAPTERS[chI],RC=C.recall;
+  if(rq>=RC.length){save.done[C.id]=1;save.best[C.id]=Math.max(save.best[C.id]||0,rscore);persist();
+    nb.innerHTML=`<h2>Chapter ${C.n} complete</h2><p class="q">June kept ${rscore} of ${RC.length} memories.</p><p class="why">Everything you missed is explained in the case files, with a "say it back" question for each. ${C.next}</p><div class="opts"><button class="btn main" id="nbMap">Institute map</button><button class="btn" id="nbFiles">Read the case files</button></div>`;
     $('nbMap').onclick=()=>{$('notebook').hidden=true;showHub()};$('nbFiles').onclick=()=>toggleJournal(true);return}
-  const it=RECALL[rq];rorder=shuffle([0,1,2]);
-  nb.innerHTML=`<p class="prog">June's notebook, page ${rq+1} of ${RECALL.length}: piece the memory back together before the wipe takes it.</p><p class="q">${it.q.replace('___','<u></u>')}</p><div class="opts">${rorder.map(i=>`<button class="btn" data-i="${i}">${it.o[i]}</button>`).join('')}</div><div id="nbw"></div>`;
+  const it=RC[rq];rorder=shuffle([0,1,2]);
+  nb.innerHTML=`<p class="prog">June's notebook, page ${rq+1} of ${RC.length}: piece the memory back together before the wipe takes it.</p><p class="q">${it.q.replace('___','<u></u>')}</p><div class="opts">${rorder.map(i=>`<button class="btn" data-i="${i}">${it.o[i]}</button>`).join('')}</div><div id="nbw"></div>`;
   nb.querySelectorAll('.opts .btn').forEach(b=>b.onclick=()=>{
     const i=+b.dataset.i,ok=i===it.a;if(ok)rscore++;
     nb.querySelectorAll('.opts .btn').forEach(x=>{x.disabled=true;if(+x.dataset.i===it.a)x.classList.add('ok');else if(x===b)x.classList.add('no')});
@@ -680,25 +995,18 @@ function renderNB(){
 }
 
 /* ---------- hub ---------- */
-const CHAPTERS=[
- {n:1,t:'Intake',s:'Scales, norms, mean and skew, standard scores, SEM'},
- {n:2,t:'The Calibration Floor',s:'Reliability, validity, sensitivity, test bias'},
- {n:3,t:'The Specimen Archive',s:'The instruments, intake, the MSE, DSM-5-TR'},
- {n:4,t:'The Trial Floors',s:'Hypotheses, sampling, designs, threats to validity'},
- {n:5,t:'The Mean Engine',s:'Statistics and choosing the right test'},
- {n:6,t:'The Tail',s:'Qualitative research, evaluation, ethics, the ending'}
-];
 function showHub(){
-  mode='hub';paused=false;$('hub').hidden=false;$('hud').hidden=true;$('pad').hidden=true;$('thought').classList.remove('on');
-  const inProg=save.room>0&&!save.done.ch1;
-  $('chs').innerHTML=CHAPTERS.map(c=>{const live=c.n===1;const st=live?(save.done.ch1?`Done · memory ${save.best.ch1||0}/7`:inProg?'Continue':'Play'):'Coming soon';
-    return`<button class="ch" ${live?'':'disabled'} data-n="${c.n}"><span class="n">${c.n}</span><span class="t"><b>${c.t}</b><span>${c.s}</span></span><span class="s">${st}</span></button>`}).join('');
-  $('chs').querySelectorAll('.ch:not(:disabled)').forEach(b=>b.onclick=()=>fadeTo(()=>startChapter(inProg?save.room:0,!inProg)));
+  mode='hub';paused=false;$('hub').hidden=false;$('hud').hidden=true;$('pad').hidden=true;$('thought').classList.remove('on');$('notebook').hidden=true;
+  $('chs').innerHTML=CHAPTERS.map((c,i)=>{const live=!!c.rooms,inProg=live&&save.active&&save.ch===i;
+    const st=(!live?'Coming soon':inProg?'Continue':save.done[c.id]?`Done · memory ${save.best[c.id]||0}/${c.recall.length}`:'Play')+(live&&c.test?' · Test':'');
+    return`<button class="ch" ${live?'':'disabled'} data-i="${i}"><span class="n">${c.n}</span><span class="t"><b>${c.t}</b><span>${c.s}</span></span><span class="s">${st}</span></button>`}).join('');
+  $('chs').querySelectorAll('.ch:not(:disabled)').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,inProg=save.active&&save.ch===i;fadeTo(()=>startChapter(i,inProg?save.room:0,!inProg))});
 }
-function startChapter(i,freshRun){
-  if(freshRun){save.run={};persist()}
-  $('hub').hidden=true;$('hud').hidden=false;$('pad').hidden=false;
-  loadRoom(i);mode='play';
+function startChapter(c,roomI,freshRun){
+  chI=c;ROOMS=CHAPTERS[c].rooms;
+  if(freshRun)save.run={};save.active=true;save.ch=c;persist();
+  $('hub').hidden=true;$('hud').hidden=false;$('pad').hidden=false;$('notebook').hidden=true;
+  loadRoom(roomI||0);mode='play';
 }
 $('bMap').onclick=()=>fadeTo(()=>showHub());
 
@@ -708,20 +1016,21 @@ function frame(){
     if(mode==='play'&&!fade.dir)updatePlay();
     if(mode==='caught'){caughtT--;if(caughtT<=0){respawn(room.spawn);room.reset&&room.reset();mode='play'}}
   }
-  if(mode==='hub'){room=ROOMS[2];if(!room.th)room.init();room.update&&room.ph&&(room.cx+=1.05);cam=(Math.sin(T*.0015)*.5+.5)*(room.w-W);
+  if(mode==='hub'){room=ROOMS1[2];if(!room.th)room.init();room.cx+=1.05;cam=(Math.sin(T*.0015)*.5+.5)*(room.w-W);
     ctx.fillStyle=grad(0,H,room.c0,room.c1);ctx.fillRect(0,0,W,H);ctx.save();ctx.translate(-cam*.35,0);room.far(T);ctx.restore();ctx.save();ctx.translate(-cam,0);room.mid(T);ctx.restore();fog(.2);vignette();grain(.09)}
   else if(mode==='play'||mode==='caught'){drawRoom(T);
     if(mode==='caught'){const n=caughtT/55;if(SET().calm){ctx.fillStyle=`rgba(0,0,0,${.85-.5*n})`;ctx.fillRect(0,0,W,H)}else{ctx.save();ctx.globalAlpha=.75*n+.25;ctx.fillStyle=grainPat||'#888';ctx.translate(-Math.random()*180,-Math.random()*180);ctx.fillRect(0,0,W+180,H+180);ctx.restore();ctx.fillStyle=`rgba(0,0,0,${.4*(1-n)})`;ctx.fillRect(0,0,W,H)}}}
-  else if(mode==='fall'||mode==='notebook')drawFall(T);
+  else if(mode==='end'||mode==='notebook')drawEnd(T);
   if(fade.dir){fade.a+=fade.dir*.045;if(fade.dir>0&&fade.a>=1){fade.a=1;const cb=fade.cb;fade.cb=null;fade.dir=-1;cb&&cb()}else if(fade.dir<0&&fade.a<=0){fade.a=0;fade.dir=0}}
   if(fade.a>0){ctx.fillStyle=`rgba(0,0,0,${fade.a})`;ctx.fillRect(0,0,W,H)}
   requestAnimationFrame(frame);
 }
 showHub();
-window.__o={loadRoom,startChapter,P,startFall,get mode(){return mode},get room(){return room}};
+window.__o={loadRoom,startChapter,startEnd,P,get mode(){return mode},get room(){return room},get ch(){return chI}};
 requestAnimationFrame(frame);
 try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }
 </script>
+
 </body>
 </html>
