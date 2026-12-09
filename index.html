@@ -372,7 +372,122 @@ const FILES=[
   why:'Asking directly doesn\'t plant the idea; it opens the door. A <b>past attempt</b> is the strongest single predictor.',
   ex:'Risk: prior attempt, hopelessness, access to lethal means, substance use, recent loss, isolation. Protective: support, reasons for living, engagement in treatment, faith, responsibility to others.',
   trap:'A <b>safety plan</b> (warning signs, coping steps, people and places, professional contacts, reducing access to means; the Stanley-Brown model) is recommended. <b>No-suicide contracts</b> aren\'t. Screeners include the Columbia (C-SSRS) and PHQ-9 item 9. Danger to others brings in duty to warn/protect (Tarasoff).',
-  say:'Name three things you would ask directly and two protective factors you would look for.'}
+  say:'Name three things you would ask directly and two protective factors you would look for.'},
+ {id:'hyp',ch:4,t:'Hypotheses and variables',w:'The recruitment hall',
+  what:'The <b>null hypothesis (H0)</b> says there is no effect or relationship; the <b>alternative (H1)</b> says there is. The <b>independent variable (IV)</b> is what the researcher changes; the <b>dependent variable (DV)</b> is what gets measured. An <b>operational definition</b> says exactly how a variable is measured in this study.',
+  why:'You can\'t prove a hypothesis true. Statistics ask how likely your results would be if the null were true, and if that\'s unlikely enough, you reject the null.',
+  ex:'H0: standardization has no effect on z-scores. H1: it reduces them. IV: the dose. DV: the z-score. A <b>directional</b> hypothesis predicts which way (it reduces); a <b>nondirectional</b> one just predicts a difference.',
+  trap:'Researchers "reject" or "fail to reject" the null; they never "accept" or "prove" it. A <b>confounding</b> variable changes along with the IV and muddies the result. A <b>moderator</b> changes how strong a relationship is; a <b>mediator</b> explains how it happens.',
+  say:'In a study of whether mindfulness lowers anxiety, name the IV, the DV and the null hypothesis.'},
+ {id:'sampling',ch:4,t:'Sampling',w:'The sampling tank',
+  what:'<b>Probability</b> sampling: simple random (everyone has an equal chance), systematic (every kth person), stratified (random picks within subgroups, in proportion), cluster (randomly choose whole groups and take everyone). <b>Nonprobability</b>: convenience, purposive (hand-picked for a reason), snowball (participants recruit others), quota.',
+  why:'Probability samples let you generalize to the population. Nonprobability samples are easier, but may not represent it.',
+  ex:'Everyone in three randomly chosen schools = cluster. Reaching a hidden population through referrals = snowball. Choosing only outliers on purpose = purposive.',
+  trap:'<b>Random sampling</b> (who\'s in the study) supports external validity. <b>Random assignment</b> (which group) supports internal validity. Stratified samples from every subgroup; cluster takes all of a few groups. Bigger samples reduce sampling error and raise power.',
+  say:'You want a sample with the same racial and gender makeup as your county. Which method?'},
+ {id:'assign',ch:4,t:'Random assignment and control groups',w:'The assignment wheel',
+  what:'<b>Random assignment</b> uses chance to place participants into groups, such as treatment and control. It\'s what makes a design a true experiment.',
+  why:'When chance decides, the groups start out equal on average in everything, measured or not, so differences afterward can be credited to the treatment.',
+  ex:'The wheel decided who went to treatment or control; nobody chose. The <b>control group</b> gets no treatment (or a placebo) for comparison. Matching and counterbalancing are other ways to control differences.',
+  trap:'Random selection is not random assignment. Without random assignment, a design is quasi-experimental and its causal claims are weaker.',
+  say:'Why can\'t a study comparing two existing classrooms claim cause and effect as strongly as one using random assignment?'},
+ {id:'blind',ch:4,t:'Blinding, placebos, IV and DV',w:'The double-blind ward',
+  what:'<b>Single-blind</b>: participants don\'t know their group. <b>Double-blind</b>: neither participants nor the staff who measure them know. A <b>placebo</b> is an inactive treatment that looks real.',
+  why:'Expectations change behavior and ratings. Blinding keeps expectations from creating effects (the placebo effect, experimenter bias).',
+  ex:'The orderlies wore visors and the trays were coded A and B, so nobody on the floor knew which was real until the code key. Turning the dose (the IV) changed J\'s z-score (the DV).',
+  trap:'The <b>experimenter effect</b> (Rosenthal, the Pygmalion effect) is when researchers\' expectations shape results; double-blinding controls it. The <b>placebo effect</b> is improvement that comes from believing you\'re being treated.',
+  say:'Why does it matter that the people rating improvement don\'t know who got the real treatment?'},
+ {id:'threatsInt',ch:4,t:'Threats to internal validity',w:'The sabotage corridor',
+  what:'<b>Internal validity</b> = confidence that the IV, and not something else, caused the change in the DV. Each threat is a rival explanation (Campbell and Stanley).',
+  why:'If something besides the treatment could explain the results, you can\'t say the treatment caused them.',
+  ex:'<b>History</b>: an outside event during the study. <b>Maturation</b>: people change on their own. <b>Testing</b>: the pretest affects the posttest. <b>Instrumentation</b>: the measure changes. <b>Attrition</b>: uneven dropout. <b>Diffusion</b>: the control group gets the treatment. <b>John Henry effect</b>: the control group tries harder (compensatory rivalry).',
+  trap:'Also know <b>statistical regression</b> (extreme scorers drift toward the mean on retest), <b>selection</b> (groups differed from the start; random assignment fixes it) and <b>resentful demoralization</b> (the control group gives up).',
+  say:'A study runs during a major news event that shakes everyone\'s mood. Which threat?'},
+ {id:'threatsExt',ch:4,t:'External validity',w:'The watched lab',
+  what:'<b>External validity</b> = whether results generalize to other people (<b>population validity</b>), settings (<b>ecological validity</b>) and times.',
+  why:'A result can be true in one lab with one kind of person and still fail elsewhere.',
+  ex:'<b>Hawthorne effect</b>: people act differently because they know they\'re observed. <b>Novelty effect</b>: something works because it\'s new. Also: experimenter effects, multiple-treatment interference and pretest sensitization.',
+  trap:'Internal validity is about cause; external validity is about generalizing. Tightly controlled lab studies often gain internal validity but lose external validity.',
+  say:'A therapy works beautifully in a quiet university lab with grad-student volunteers. Give two reasons it might not work in a community clinic.'},
+ {id:'designs',ch:4,t:'Research designs',w:'J-41\'s file',
+  what:'<b>True experiments</b>: random assignment, a manipulated IV, a control group (pretest-posttest control group, posttest-only, Solomon four-group, factorial). <b>Quasi-experiments</b>: no random assignment (nonequivalent groups, time series). <b>Single-subject</b>: one person measured repeatedly (AB, ABAB reversal, multiple baseline). <b>Nonexperimental</b>: correlational, causal-comparative (ex post facto), survey.',
+  why:'The design decides how strongly you can claim cause and effect.',
+  ex:'Solomon four-group adds groups with and without a pretest to check whether the pretest itself changes results. Factorial tests two or more IVs and their interaction. Multiple baseline starts treatment at staggered times across people, settings or behaviors.',
+  trap:'Causal-comparative compares groups that already differ, with nothing manipulated, so no causal claim. <b>Longitudinal</b> follows the same people over time; <b>cross-sectional</b> compares different age groups at once (watch for cohort effects); cohort-sequential combines them.',
+  say:'Treatment is removed and then brought back to see if behavior follows. Which design, and why does it strengthen the case for cause?'},
+ {id:'descinf',ch:5,t:'Descriptive vs inferential statistics',w:'The sampling tank',
+  what:'<b>Descriptive statistics</b> summarize the data you have: central tendency (mean, median, mode), variability (range, variance, SD) and frequency distributions. <b>Inferential statistics</b> use a sample to draw conclusions about a whole population, with a known chance of being wrong.',
+  why:'You can almost never measure everyone. Inference lets a small sample speak for a population, and it tells you how much to trust that.',
+  ex:'A sample <b>statistic</b> (x̄, s) estimates a population <b>parameter</b> (μ, σ). The <b>standard error of the mean</b> = SD ÷ √n. A sample mean of 52 with a 95% <b>confidence interval</b> of 48 to 56 means the true mean is probably in that range.',
+  trap:'<b>Sampling error</b> is the natural gap between a sample and its population, not a mistake. <b>Parametric</b> tests (t, ANOVA, Pearson r) assume interval or ratio data, a roughly normal distribution and similar variances. When those assumptions fail, use <b>nonparametric</b> tests.',
+  say:'You survey 50 clients and report their average anxiety score. Then you claim all clinic clients probably score about the same. Which part is descriptive and which is inferential?'},
+ {id:'corr',ch:5,t:'Correlation',w:'The correlation lifts',
+  what:'A <b>correlation coefficient (r)</b> runs from −1 to +1. The <b>sign</b> gives direction: positive means both rise together, negative means one rises as the other falls. The <b>size</b> gives strength: 0 means no linear relationship and ±1 is perfect.',
+  why:'It shows whether two things move together, and how tightly. It does not show why.',
+  ex:'<b>r² (coefficient of determination)</b> = shared variance, so r = .50 means 25% shared. <b>Pearson r</b> is for two interval or ratio variables; <b>Spearman rho</b> for ranks (ordinal); <b>point-biserial</b> when one variable has only two categories. A <b>scatterplot</b> shows the pattern.',
+  trap:'<b>Correlation is not causation</b>: a third variable (like summer heat) can drive both. r = −.80 is <i>stronger</i> than r = +.30. A restricted range lowers r, and a curved relationship can show r near 0 even when the link is strong.',
+  say:'Which is stronger, r = −.72 or r = +.45? And what percent of variance do the variables share when r = .60?'},
+ {id:'pvals',ch:5,t:'Hypothesis testing and Type I/II errors',w:'The Engine\'s court',
+  what:'The researcher sets <b>alpha (α)</b> in advance, usually .05 or .01. The <b>p-value</b> is the chance of getting results this extreme if the null hypothesis were true. If p &lt; α, <b>reject H0</b>: the result is "statistically significant."',
+  why:'It\'s a rule for deciding when a result is too unlikely to be chance, accepting a small, known risk of being fooled.',
+  ex:'<b>Type I error</b> = rejecting a null that is actually true: a false positive, a false alarm. Its probability is α. <b>Type II error</b> = failing to reject a null that is actually false: a false negative, a missed effect. Its probability is β.',
+  trap:'Lowering α from .05 to .01 makes Type I errors less likely but Type II errors <i>more</i> likely. You "fail to reject" the null; you never "accept" or "prove" it. Statistical significance is not the same as clinical or practical significance.',
+  say:'A study concludes a therapy works, but in truth it does nothing. What kind of error is that, and which Greek letter sets its probability?'},
+ {id:'power',ch:5,t:'Power and effect size',w:'The power plant',
+  what:'<b>Power</b> = 1 − β: the chance a study detects an effect that really exists. Researchers usually aim for .80. <b>Effect size</b> = how big the effect is, separate from whether it is significant.',
+  why:'An underpowered study can miss a real effect (a Type II error). Effect size tells you whether a significant result actually matters.',
+  ex:'Power rises with a <b>larger sample</b>, a <b>larger effect</b>, a <b>higher alpha</b> (.05 rather than .01), a one-tailed test and less variability. <b>Cohen\'s d</b> measures the difference in SD units: .2 small, .5 medium, .8 large. Eta squared (η²) is the effect size for ANOVA.',
+  trap:'A huge sample can make a tiny, meaningless difference significant. The p-value tells you <i>whether</i> there is probably an effect; the effect size tells you <i>how much</i>.',
+  say:'Your pilot study of 12 clients finds no significant effect. Before concluding the treatment fails, what should you think about, and how could you fix it?'},
+ {id:'tests',ch:5,t:'Choosing the statistical test',w:'The Engine\'s pipes',
+  what:'<b>Chi-square</b>: counts in categories (nominal data). <b>Pearson r</b>: a relationship between two scores. <b>Independent t-test</b>: two separate groups. <b>Paired (dependent) t-test</b>: the same people twice, or matched pairs. <b>One-way ANOVA</b>: three or more groups, one IV.',
+  why:'Each test fits a specific kind of question and data. The wrong test gives wrong answers.',
+  ex:'<b>Factorial ANOVA</b>: two or more IVs, showing main effects and interactions. <b>ANCOVA</b>: ANOVA that statistically controls a covariate. <b>MANOVA</b>: two or more DVs. <b>Multiple regression</b>: predicts one outcome from several predictors. Nonparametric twins: <b>Mann-Whitney U</b> (independent t), <b>Wilcoxon signed-rank</b> (paired t), <b>Kruskal-Wallis</b> (one-way ANOVA), <b>Spearman</b> (Pearson).',
+  trap:'Running many t-tests instead of one ANOVA inflates the Type I error rate. A significant ANOVA (the F-ratio) only says <i>some</i> groups differ; <b>post hoc tests</b> (Tukey, Scheffé) show which ones.',
+  say:'You compare depression scores across four treatment groups. Which test, and what do you run if it\'s significant?'},
+ {id:'regress',ch:5,t:'Regression to the mean, and regression',w:'The Engine\'s core',
+  what:'<b>Regression to the mean</b>: extreme scores tend to move closer to average when measured again, because extreme scores include more chance error. <b>Regression</b> as a statistic predicts one variable from another.',
+  why:'Picking people <i>because</i> they scored extremely guarantees some will look "better" or "worse" next time, with or without treatment.',
+  ex:'Clients chosen for their very high depression scores improve at retest even with no treatment: <b>statistical regression</b>, a threat to internal validity. <b>Simple linear regression</b>: Y = a + bX. <b>Multiple regression</b> uses several predictors. The <b>standard error of estimate</b> shows how far predictions typically miss.',
+  trap:'If a study selects for extreme scores and has no control group, improvement could be regression to the mean, not the treatment. A control group of equally extreme people fixes it.',
+  say:'The lowest-scoring students get a tutoring program and improve on the next test. Why isn\'t that proof the tutoring worked?'},
+ {id:'qual',ch:6,t:'Qualitative research',w:'The Tail',
+  what:'<b>Qualitative research</b> studies meaning and experience through words, observation and documents in natural settings. It is <b>inductive</b>: themes come out of the data. The <b>researcher is the instrument</b>.',
+  why:'Some questions ask what something is like or how it happens. Numbers can\'t answer those.',
+  ex:'Samples are small and <b>purposeful (purposive)</b>: chosen for the information they hold. Types include snowball, criterion, maximum variation and typical case. Data are coded into themes, and collection continues until <b>saturation</b>, when new data stop producing new themes.',
+  trap:'Quantitative research is deductive and tests hypotheses; qualitative research is inductive and generates them. Qualitative work isn\'t "less rigorous"; it uses its own standards (trustworthiness). <b>Emic</b> = the insider\'s view; <b>etic</b> = the outsider\'s.',
+  say:'You interview 14 grieving parents and the last three add no new themes. What is that called, and why is it a reason to stop?'},
+ {id:'traditions',ch:6,t:'Qualitative traditions',w:'The listening tents',
+  what:'<b>Phenomenology</b>: the essence of a lived experience; researchers <b>bracket</b> their own assumptions. <b>Grounded theory</b>: builds a theory from the data (Glaser and Strauss), using constant comparison and open, axial and selective coding. <b>Ethnography</b>: a group\'s culture, through long fieldwork and participant observation.',
+  more:'<div class="fp"><b>Two more.</b> <b>Case study</b>: in-depth study of one bounded system, such as a person, program or event, from many sources. <b>Narrative</b>: individual stories and life histories. Counseling research also uses <b>consensual qualitative research (CQR)</b>, where a team reaches agreement on themes, and <b>participatory action research</b>, where participants help run the study.</div>',
+  why:'Each tradition fits a different kind of question: what it\'s like, how it works, how a group lives, what happened here, or one person\'s story.',
+  ex:'"What is it like to be a first-generation college student?" → phenomenology. "How do counselors develop resilience?" with a model as the goal → grounded theory.',
+  trap:'Grounded theory ends with a <i>theory</i>; phenomenology ends with an <i>essence</i>. Ethnography is about <i>culture</i>; a case study is about one <i>bounded</i> case.',
+  say:'A researcher spends two years living in a recovery community to understand its rituals and norms. Which tradition?'},
+ {id:'trust',ch:6,t:'Trustworthiness',w:'The trust bridge',
+  what:'Lincoln and Guba\'s criteria for qualitative rigor: <b>credibility</b> (≈ internal validity), <b>transferability</b> (≈ external validity), <b>dependability</b> (≈ reliability) and <b>confirmability</b> (≈ objectivity).',
+  why:'Qualitative research can\'t lean on statistics, so it builds trust through careful, checkable practices.',
+  ex:'Credibility: <b>member checking</b>, <b>triangulation</b> (several data sources, methods, investigators or theories), <b>prolonged engagement</b>, <b>peer debriefing</b>, negative case analysis. Transferability: <b>thick description</b>. Dependability: an <b>audit trail</b> or external audit. Confirmability: a <b>reflexive journal</b> and bracketing.',
+  trap:'Transferability is judged by the <i>reader</i>, using the researcher\'s thick description; the researcher doesn\'t claim generalizability. Triangulation means using several sources, not just collecting more of the same.',
+  say:'You check your themes with the participants and also compare interviews with documents and observations. Name both strategies and the criterion they serve.'},
+ {id:'mixed',ch:6,t:'Mixed methods',w:'The streams',
+  what:'<b>Mixed methods</b> combine quantitative and qualitative data in one study. Main designs: <b>convergent parallel</b>, <b>explanatory sequential</b>, <b>exploratory sequential</b> and <b>embedded</b>.',
+  why:'Numbers show how much and how many; words show why and how. Together they cover each other\'s blind spots.',
+  ex:'Convergent: both at once, then compared (QUAN + QUAL). Explanatory: numbers first, then interviews to explain them (QUAN → qual). Exploratory: interviews first, then a survey or instrument built from them (QUAL → quan). Embedded: one kind nested inside a study led by the other.',
+  trap:'In the notation, <b>capitals</b> mark the priority method, the <b>arrow</b> means sequence and <b>+</b> means at the same time. Explanatory = explain the numbers; exploratory = explore first.',
+  say:'A team surveys 400 counselors about burnout, then interviews the 10 with the highest scores to understand why. Which design?'},
+ {id:'progeval',ch:6,t:'Program evaluation',w:'The soup kitchen',
+  what:'<b>Program evaluation</b> judges a specific program so people can make decisions about it. <b>Needs assessment</b>: before, is there a need? <b>Formative</b>: during, to improve it. <b>Summative</b>: at the end, to judge outcomes and decide whether to continue.',
+  why:'Counselors must show programs work (accountability), and evaluation guides funding and improvement.',
+  ex:'<b>Process (implementation) evaluation</b> checks whether a program is delivered as planned. <b>Cost-benefit analysis</b> puts outcomes in dollars; <b>cost-effectiveness analysis</b> compares the cost per unit of outcome, such as per client improved. <b>Stakeholders</b> are everyone with an interest in the program.',
+  trap:'Research aims to <i>generalize</i>; evaluation aims to judge <i>this</i> program. Formative = in progress, to improve. Summative = final, to judge.',
+  say:'A school counselor surveys students halfway through a new anti-bullying program to fix what isn\'t working. Formative or summative?'},
+ {id:'irb',ch:6,t:'Research ethics and the IRB',w:'The consent archive',
+  what:'The <b>Belmont Report</b> (1979), written after abuses like the Tuskegee syphilis study, set three principles: <b>respect for persons</b>, <b>beneficence</b> and <b>justice</b>. An <b>Institutional Review Board (IRB)</b> must approve research with human participants before it begins.',
+  why:'People who take part in research need protection from harm, coercion and exploitation. Consent has to be real.',
+  ex:'<b>Informed consent</b> covers purpose, procedures, duration, risks, benefits, limits of confidentiality, and that participation is <b>voluntary</b> with the <b>right to withdraw at any time without penalty</b>. Minors need a parent or guardian\'s <b>permission</b> plus their own <b>assent</b>. IRB review can be exempt, expedited or full board.',
+  trap:'<b>Deception</b> is allowed only when justified and when no alternative exists, never about things that would change someone\'s willingness to take part, and always followed by <b>debriefing</b>. <b>Anonymity</b> = even the researcher can\'t link data to a person; <b>confidentiality</b> = the researcher can, but protects it. See ACA Code Section G.',
+  say:'A 16-year-old wants to join your study. What two kinds of agreement do you need, and from whom?'}
 ];
 function unlock(id){
   if(!id||save.files.includes(id))return;save.files.push(id);persist();
@@ -386,7 +501,7 @@ function fileHTML(f){return`<section class="file"><h3>${f.t}</h3><p class="where
   <div class="fp key"><b>Exam trap.</b> ${f.trap}</div>
   <details class="say"><summary>Say it back</summary><p>${f.say}</p><p class="hintline">Answer it out loud or in your head before you look anything up. Explaining it in your own words is what makes it stick.</p></details></section>`}
 function renderJournal(){
-  const groups=[[1,'Chapter 1: Intake'],[2,'Chapter 2: The Calibration Floor'],[3,'Chapter 3: The Specimen Archive']];
+  const groups=[[1,'Chapter 1: Intake'],[2,'Chapter 2: The Calibration Floor'],[3,'Chapter 3: The Specimen Archive'],[4,'Chapter 4: The Trial Floors'],[5,'Chapter 5: The Mean Engine'],[6,'Chapter 6: The Tail']];
   $('jlist').innerHTML=groups.map(([c,name])=>`<h3 class="jch">${name}</h3>`+FILES.filter(f=>f.ch===c).map(f=>save.files.includes(f.id)?fileHTML(f):`<section class="file locked"><h3>Locked file</h3><p class="where">Keep exploring the Institute.</p></section>`).join('')+(c===3?podLog():'')).join('');
 }
 function podLog(){const got=save.pods||[];return`<section class="file"><h3>Specimen log: ${got.length} of 12</h3><p class="where">Collected from the glass pods in Chapter 3</p><ul>${PODS.map((p,i)=>got.includes(i)?`<li><b>${p.n}</b>: ${p.f}</li>`:`<li class="lockedli">Not logged yet</li>`).join('')}</ul><p class="fp"><b>Also on the shelves:</b> WPPSI (young children), WJ and WRAT and KTEA (achievement), ACT and GRE (aptitude), MCMI-IV, 16PF and CPI (personality), BAI, PHQ-9 and GAD-7, AUDIT and CAGE and SASSI (substance use), MoCA and MMSE (cognitive screening), C-SSRS (suicide risk).</p></section>`}
@@ -959,7 +1074,7 @@ const ROOMS3=[
   solids(){return solidsOf([[0,1700]])},
   items(){return[...this.px.map((x,i)=>podItem(x,i)),{x:1480,y:FLOOR-150,act:()=>{think("An intake desk. Blank forms ask for the presenting problem, history, family, medical, substance use, risk, strengths and goals. Everyone starts here.",7000);unlock('intake')}}]},
   far(t){for(let i=0;i<30;i++){const x=i*70;rr(x,90,40,110,16,'rgba(150,190,200,.12)');rr(x+10,230,40,110,16,'rgba(150,190,200,.08)')}},
-  mid(t){plate(330,120,260,34,'SPECIMEN ARCHIVE · WING B',15);this.px.forEach((x,i)=>pod(x,i,t));graffiti(760,240,'THEY KEEP THE TESTS. THEY THROW OUT THE PEOPLE. —J');
+  mid(t){plate(330,110,260,34,'SPECIMEN ARCHIVE · WING B',15);board(330,165,300,'TAP THE HAND AT A POD TO LOG ITS SPECIMEN',9);this.px.forEach((x,i)=>pod(x,i,t));graffiti(760,240,'THEY KEEP THE TESTS. THEY THROW OUT THE PEOPLE. —J');
     rr(1430,FLOOR-90,120,90,4,'#1c2326');rr(1442,FLOOR-112,40,26,2,'#e8e0cc');rr(1490,FLOOR-110,40,24,2,'#d8cfba');plate(1490,FLOOR-140,140,26,'INTAKE',12);floor([[0,1700]])},
   exitOpen:()=>true },
 
@@ -1047,6 +1162,7 @@ const ROOMS3=[
     else if(z===1){[[1150,230],[1250,230],[1150,300],[1250,300]].forEach(([x,y])=>{ctx.beginPath();ctx.ellipse(x,y,48,32,0,0,7);ctx.fill()});rect(1195,200,10,130,'rgba(8,9,12,.92)')}
     else if(z===2){rect(1000,FLOOR-75,90,12,'rgba(8,9,12,.95)');rect(1110,FLOOR-145,90,12,'rgba(8,9,12,.95)');rect(1220,FLOOR-215,100,12,'rgba(8,9,12,.95)');glowDot(1160,FLOOR-140,90,'rgba(214,51,108,.12)')}
     else{ctx.globalAlpha=.5;ctx.beginPath();ctx.ellipse(1250,260,160,60,0,0,7);ctx.fill();ctx.globalAlpha=1}
+    board(820,90,300,'PUSH THE LAMP ALONG ITS TRACK. WATCH WHAT THE SHADOW BECOMES.',10);
     rr(380,140,100,80,4,'#2b2a24');rr(386,146,88,68,3,'#5d5a50');ctx.fillStyle='#232220';ctx.fillRect(400,160,14,48);ctx.globalAlpha=.6;ctx.fillRect(440,170,16,38);ctx.globalAlpha=1;plate(430,238,90,22,'TAT · 3GF',9);
     pod(170,9,t);
     rect(1320,FLOOR-215,240,215,'#14171b');rect(1320,FLOOR-215,240,3,'rgba(200,215,215,.2)');
@@ -1076,7 +1192,7 @@ const ROOMS3=[
       if(this.gone!==i*2){rect(x0+shake(i*2),FLOOR,240,12,'#2b3337');sign(x0+120,FLOOR+30,'FALSE',13,'#ff9fbf')}
       if(this.gone!==i*2+1){rect(x0+20+shake(i*2+1),FLOOR-120,200,12,'#2b3337');sign(x0+120,FLOOR-130,'TRUE',13,'#7fe0a0')}
       lamp(x0+120,150,this.seg>i)});
-    plate(300,140,340,30,'MMPI-3 · 335 ITEMS · TRUE OR FALSE',11);
+    board(300,100,340,'MMPI-3 · 335 ITEMS · TRUE OR FALSE',11);board(300,175,340,'ANSWER HONESTLY: WALK THE LOW BRIDGE FOR FALSE, JUMP UP TO THE HIGH BRIDGE FOR TRUE',9);
     floor([[0,600],[840,1000],[1240,1400],[1640,1720]]);
     [[600,240],[1000,240],[1400,240]].forEach(([x,w])=>{ctx.fillStyle=grad(FLOOR+12,H,'rgba(0,0,0,.3)','rgba(0,0,0,.95)');ctx.fillRect(x,FLOOR+12,w,H)});
   },
@@ -1109,7 +1225,7 @@ const ROOMS3=[
     ctx.fillStyle='rgba(140,200,255,.9)';ctx.beginPath();ctx.arc(-9,-110+(t%60)/4,2.5,0,7);ctx.fill();ctx.restore();
     if((t>>6)%2)drawTag(dx+70,dy-110,'"I\'M FINE. TOTALLY FINE."','rgba(255,240,246,.95)');
     pod(120,10,t);pod(240,11,t);
-    rr(845,FLOOR-130,170,130,4,'#1c2326');plate(930,FLOOR-160,170,26,'MSE CABINET',11);
+    rr(845,FLOOR-130,170,130,4,'#1c2326');plate(930,FLOOR-160,170,26,'MSE CABINET',11);board(930,FLOOR-215,260,'PICK UP EACH OBSERVATION SLIP AND FILE IT IN THE RIGHT DRAWER',9);
     this.dx.forEach((x,i)=>{rr(x-17,FLOOR-110,34,90,3,this.dr[i]>=0?'#2f7d55':'#283034');ctx.save();ctx.translate(x+4,FLOOR-24);ctx.rotate(-Math.PI/2);sign(0,0,DRAWERS[i],8,'#f3ead2','left');ctx.restore()});
     this.slips.forEach(c=>{if(c.held||c.placed)return;rr(c.x-12,c.fy-14,24,14,2,'#e8e0cc');if(Math.abs(P.x+11-c.x)<120)drawTag(c.x,c.fy-20,c.label);else glowDot(c.x,c.fy-8,14,'rgba(255,240,200,.35)')});
     if(!this.filed)rect(1060,FLOOR-240,24,240,'#1c2224');
@@ -1139,6 +1255,7 @@ const ROOMS3=[
     [340,470,600].forEach((x,i)=>{const y=this.pageY(i);rr(x,y,80,10,2,'#efe6d0');rect(x+8,y+3,60,1,'#b9ad92');rect(x+8,y+6,48,1,'#b9ad92')});
     sign(1100,96,'CASE '+(Math.min(this.round,1)+1),12,'rgba(140,240,235,.9)');
     ctx.save();board(1100,140,440,this.round===0?'Depressive symptoms, two weeks short of full criteria. The clinician records why.':this.round===1?'3 a.m. in the ER. Not enough information yet. No reason recorded.':'Both cases filed.',10,'#f3ead2');ctx.restore();
+    board(1110,FLOOR-235,320,'READ THE CASE, THEN TAP THE HAND AT THE RIGHT DOOR',9);
     [[1020,'OTHER SPECIFIED'],[1200,'UNSPECIFIED']].forEach(([x,n])=>{rr(x-45,FLOOR-170,90,170,6,'#1d2225');plate(x,FLOOR-190,150,24,n,10)});
     [0,1].forEach(k=>lamp(1375,FLOOR-250-k*16,this.round>k));if(this.round<2)rect(1360,FLOOR-230,30,230,'#1c2224');
     floor([[0,300],[720,1500]]);ctx.fillStyle=grad(FLOOR,H,'rgba(0,0,0,.2)','rgba(0,0,0,.95)');ctx.fillRect(300,FLOOR,420,H);
@@ -1159,6 +1276,7 @@ const ROOMS3=[
   mid(t){
     this.L.forEach((q,i)=>{const x=150+i*100;rect(x-3,FLOOR-120,6,120,SIL);rr(x-14,FLOOR-150,28,30,6,'#2a2420');if(this.lit[i]){ctx.fillStyle='#ffd88a';ctx.beginPath();ctx.arc(x,FLOOR-135,8,0,7);ctx.fill();glowDot(x,FLOOR-135,50,'rgba(255,210,140,.45)')}
       if(Math.abs(P.x+11-x)<60)drawTag(x,FLOOR-162,q[0])});
+    board(350,90,380,'LIGHT EVERY LANTERN TO WEAVE THE NET, THEN CHOOSE A LEVER ON THE FAR SIDE',10);
     const n=this.lit.filter(Boolean).length;ctx.strokeStyle='rgba(255,230,190,.75)';ctx.lineWidth=2;for(let k=0;k<n;k++){ctx.beginPath();ctx.moveTo(620,FLOOR-2-k*3);ctx.quadraticCurveTo(760,FLOOR+20-k*3,900,FLOOR-2-k*3);ctx.stroke()}
     if(n===5){for(let x=630;x<900;x+=18){line(x,FLOOR-14,x+9,FLOOR+10)}}
     [[1100,'SAFETY PLAN'],[1230,'NO-SUICIDE CONTRACT']].forEach(([x,nm])=>{rr(x-15,FLOOR-90,30,90,4,'#1a2022');plate(x,FLOOR-110,nm.length*8+20,22,nm,9);ctx.save();ctx.translate(x,FLOOR-86);ctx.rotate(this.done&&x===1100?.7:-.7);ctx.strokeStyle=SIL;ctx.lineWidth=6;line(0,0,0,-30);ctx.fillStyle='#d6336c';ctx.beginPath();ctx.arc(0,-32,5,0,7);ctx.fill();ctx.restore()});
@@ -1179,6 +1297,229 @@ const ROOMS3=[
   exitOpen:()=>false }
 ];
 
+/* ================= chapter 4 rooms: the trial floors ================= */
+function drawJ41(x,y,face,t,moving,air,alpha){ctx.save();ctx.globalAlpha=alpha==null?1:alpha;drawJune(x,y,face,t,moving,air);ctx.restore();sign(x+11,y-8,'J-41',9,'rgba(255,179,203,.85)')}
+function visorOrderly(n,t){drawOrderly(Object.assign({},n,{chase:true}),t);rect(n.x-10,FLOOR-106,20,6,'#050506')}
+const SMODES=['SIMPLE RANDOM','STRATIFIED','CLUSTER','CONVENIENCE','PURPOSIVE'];
+const SMEMO=[
+ {m:'MEMO: EVERY PERSON IN THE TANK MUST HAVE THE SAME CHANCE OF BEING PICKED.',a:0},
+ {m:'MEMO: MATCH THE TANK. TAKE FROM EACH COLOR GROUP IN THE SAME PROPORTIONS.',a:1},
+ {m:'MEMO: TOO MANY TO REACH ONE BY ONE. PICK WHOLE ROOMS AT RANDOM AND TAKE EVERYONE IN THEM.',a:2},
+ {m:'MEMO: WE ONLY WANT OUTLIERS. HAND-PICK THEM.',a:4}
+];
+const SEXPL=['Simple random: everyone had the same chance.','Stratified: random picks inside each color group, in proportion, so the sample matches the tank.','Cluster: a whole room picked at random, and everyone in it taken.','Convenience: just whoever was closest to the door. Easy, but they may not represent anyone else.','Purposive: hand-picked for a reason. Here, the reason is outliers.'];
+const DESIGNS=['TRUE EXPERIMENT','QUASI-EXPERIMENTAL','SINGLE-SUBJECT AB','ABAB REVERSAL','SOLOMON FOUR-GROUP','CAUSAL-COMPARATIVE'];
+const PAGES=[
+ {t:'Subjects randomly assigned to treatment or control, measured before and after.',a:0,j:"\"So that's why they flipped a coin over us.\""},
+ {t:'Two wards that already existed. No random assignment. One ward got the treatment.',a:1,j:"\"Ward 9 never got a choice. Neither did we.\""},
+ {t:'J-41 alone, measured every day. A week with no treatment, then the treatment.',a:2,j:"\"A week of nothing, then the drip. I counted the days.\""},
+ {t:'J-41 alone: treatment, then removed, then given again.',a:3,j:"\"They took it away just to watch me come back. Then did it again.\""},
+ {t:'Four randomly assigned groups: two get a pretest, two don\'t; two get treatment, two don\'t.',a:4,j:"\"Four rooms. Half of us took a test first. I never knew why.\""},
+ {t:'Compared outliers who already existed with average subjects. Nothing was manipulated.',a:5,j:"\"They didn't make us outliers. They just found us.\""}
+];
+const DEXPL=['Random assignment, a manipulated treatment and a control group: a true experiment.','Existing groups with no random assignment: quasi-experimental.','One person: a baseline (A), then treatment (B). That\'s an AB single-subject design.','Treatment, removed, then given again: ABAB, the reversal design.','Pretest and no-pretest groups crossed with treatment and control: the Solomon four-group design.','Comparing groups that already differ, with nothing manipulated: causal-comparative (ex post facto).'];
+
+let trail=[];
+const ROOMS4=[
+/* ---------- 0 recruitment ---------- */
+{ name:'recruit',w:1500,c0:'#8f99a1',c1:'#3c454c',spawn:60,
+  hints:["Read the posters, and tap the hand at the clipboard on the stand.","The null hypothesis says the treatment does nothing. Researchers test whether they can reject it.","Keep heading right, toward where they took J-41."],
+  init(){this.th=trig([[0,"The Trial Floors. Everything here is a study, and everyone here is a subject."],[820,"That's her. The other me. J-41. They're walking her deeper into the trial."]]);this.jx=900},
+  solids(){return solidsOf([[0,1500]])},
+  items(){return[{x:520,y:FLOOR-140,act:()=>{think("A researcher's clipboard: \"H0: standardization has no effect. H1: it reduces deviation. Goal: reject H0.\" The independent variable is the dose. The dependent variable is the subject's z-score.",9000);unlock('hyp')}}]},
+  update(){if(P.x>780)this.jx=Math.min(1500,this.jx+1.1)},
+  far(t){for(let x=0;x<1500*.35+W+300;x+=260)rect(x,70,110,250,'rgba(190,200,210,.18)')},
+  mid(t){
+    board(260,110,300,'PARTICIPANTS WANTED · OUTLIERS PREFERRED',12);graffiti(300,200,'THEY WANT TO PROVE WE CAN BE FIXED. —J');
+    board(520,130,330,'H0 (NULL): STANDARDIZATION HAS NO EFFECT',11);board(520,190,330,'H1 (ALTERNATIVE): STANDARDIZATION REDUCES DEVIATION',11);
+    rect(518,FLOOR-110,4,110,SIL);rr(500,FLOOR-140,40,30,3,'#e8e0cc');
+    board(760,250,230,'IV: STANDARDIZATION DOSE',10);board(760,300,230,'DV: THE SUBJECT\'S z-SCORE',10);
+    rr(880,110,420,240,6,'#11171b');rr(888,118,404,224,4,'rgba(170,200,210,.12)');
+    if(this.jx<1290){ctx.save();ctx.beginPath();ctx.rect(888,118,404,224);ctx.clip();ctx.translate(0,-110);drawJune(this.jx,FLOOR-58,1,this.jx,true,false);drawOrderly({x:this.jx+60,dir:1,chase:true},t);ctx.restore()}
+    floor([[0,1500]]);
+  },
+  exitOpen:()=>true },
+
+/* ---------- 1 the sampling tank ---------- */
+{ name:'sampling',w:1280,c0:'#8a97a2',c1:'#37424b',spawn:60,
+  hints:["Read the memo on the board. Turn the MODE lever until it matches, then press RUN.","Same chance for everyone = SIMPLE RANDOM. Same proportions from each group = STRATIFIED. Whole rooms = CLUSTER. Hand-picked for a reason = PURPOSIVE.","Memo 1: SIMPLE RANDOM. Memo 2: STRATIFIED. Memo 3: CLUSTER. Memo 4: PURPOSIVE."],
+  init(){this.th=trig([[120,"A tank full of people waiting to be sampled. I need to get chosen, so I can get to J."]]);
+    this.mode=3;this.round=0;this.sel=[];this.selT=0;this.grab=0;
+    this.dots=[];let k=0;for(let r=0;r<6;r++)for(let c=0;c<9;c++){const x=225+c*52+(r%2)*14,y=200+r*36,col=(k*7)%20<12?0:(k*7)%20<17?1:2;this.dots.push({x,y,col,room:c<3?0:c<6?1:2});k++}},
+  solids(){return solidsOf([[0,1280]])},
+  items(){if(this.round>=4||this.grab)return[];return[{x:820,y:FLOOR-130,act:()=>{this.mode=(this.mode+1)%5;missed(.2)}},{x:900,y:FLOOR-130,act:()=>this.run()}]},
+  run(){const d=this.dots;let s=[];
+    if(this.mode===0)s=shuffle(d.map((_,i)=>i)).slice(0,9);
+    else if(this.mode===1){[0,1,2].forEach(c=>{const g=d.map((o,i)=>o.col===c?i:-1).filter(i=>i>=0);s.push(...shuffle(g).slice(0,Math.round(g.length/6)))})}
+    else if(this.mode===2){const r=Math.random()*3|0;s=d.map((o,i)=>o.room===r?i:-1).filter(i=>i>=0)}
+    else if(this.mode===3)s=d.map((o,i)=>[i,o.x]).sort((a,b)=>b[1]-a[1]).slice(0,9).map(a=>a[0]);
+    else s=d.map((o,i)=>o.col===2?i:-1).filter(i=>i>=0);
+    this.sel=s;this.selT=150;
+    const want=SMEMO[this.round].a;
+    if(this.mode===want){this.round++;if(this.round===4){think("Purposive: hand-picked for a reason, and the reason is outliers. The claw is turning toward me.",6000);unlock('sampling');this.grab=1}else think(SEXPL[this.mode]+' That matches the memo. Next memo.',6500)}
+    else{missed();think(SEXPL[this.mode]+' But that\'s not what the memo asked for.',7000)}},
+  update(){if(this.selT)this.selT--;
+    if(this.grab){this.grab++;if(this.grab>120){P.vx=0;P.y-=3;P.vy=0;if(this.grab>200&&!fade.dir)fadeTo(()=>loadRoom(ri+1))}}},
+  far(t){for(let x=0;x<1280*.35+W+300;x+=220)rect(x+20,40,18,380,'rgba(90,100,110,.5)')},
+  mid(t){
+    rr(200,170,500,230,10,'rgba(150,200,210,.12)');ctx.strokeStyle='rgba(190,230,235,.5)';ctx.lineWidth=2;ctx.strokeRect(200,170,500,230);[366,533].forEach(x=>line(x,170,x,400));
+    sign(283,190,'ROOM 1',10);sign(450,190,'ROOM 2',10);sign(616,190,'ROOM 3',10);sign(712,390,'DOOR →',10,'rgba(220,235,235,.7)','left');
+    const C=['#8e9aa0','#5da9ff','#d6336c'];this.dots.forEach((o,i)=>{const on=this.selT&&this.sel.includes(i);ctx.fillStyle=C[o.col];ctx.beginPath();ctx.arc(o.x,o.y+Math.sin(t*.03+i)*2,on?9:7,0,7);ctx.fill();if(on)glowDot(o.x,o.y,22,'rgba(255,240,200,.6)')});
+    board(450,130,480,'THE POPULATION: GRAY 60% · BLUE 25% · PINK 15%',10);
+    board(1100,150,300,this.round<4?SMEMO[this.round].m:'SAMPLE COMPLETE. COLLECT SUBJECT 7.',11);
+    rr(790,FLOOR-80,60,80,4,'#1a2022');rr(760,FLOOR-140,120,28,4,'#0c2428');sign(820,FLOOR-120,SMODES[this.mode],10,'rgba(140,240,235,.95)');plate(820,FLOOR-160,80,22,'MODE',10);
+    rr(880,FLOOR-80,40,80,4,'#1a2022');ctx.fillStyle='#d6336c';ctx.beginPath();ctx.arc(900,FLOOR-130,13,0,7);ctx.fill();plate(900,FLOOR-160,60,22,'RUN',10);
+    [0,1,2,3].forEach(k=>lamp(1000+k*22,FLOOR-40,this.round>k));
+    const cx=this.grab?Math.min(P.x+11,450+this.grab*4):450;ctx.strokeStyle=SIL;ctx.lineWidth=4;const cy=this.grab>120?P.y-6:120;line(cx,0,cx,cy);ctx.fillStyle=SIL;ctx.fillRect(cx-16,cy,32,8);line(cx-14,cy+8,cx-20,cy+22);line(cx+14,cy+8,cx+20,cy+22);
+    floor([[0,1280]]);
+  },
+  exitOpen:()=>false },
+
+/* ---------- 2 the assignment wheel (moving platforms) ---------- */
+{ name:'wheel',w:1320,c0:'#9a8f9e',c1:'#3d3542',spawn:120,
+  hints:["Jump onto a gondola as it passes the bottom, and ride the wheel.","Chance decides where the wheel carries everyone. Your job: jump off onto the right-hand ledge, TREATMENT, where J is.","Ride up the right side and jump right when your gondola is level with the TREATMENT ledge."],
+  init(){this.th=trig([[100,"The Assignment Wheel. Chance decides who gets treatment and who's the control. J is in treatment. I'll have to cheat chance."]]);this.a=0;this.cx=660;this.cy=255;this.R=170;this.onCtl=0;this.done=!!save.run.assign},
+  movers(){return[0,1,2,3].map(k=>{const a=this.a+k*Math.PI/2;return{id:k,x:this.cx+this.R*Math.cos(a)-35,y:this.cy+this.R*Math.sin(a),w:70,h:10}})},
+  solids(){return[...solidsOf([[0,1320]]),{x:250,y:150,w:180,h:12},{x:880,y:150,w:440,h:12},...this.movers()]},
+  update(){this.a+=.0065;
+    const feet=P.y+P.h,c=P.x+11;
+    if(P.on&&Math.abs(feet-150)<2&&c>250&&c<430){if(++this.onCtl===30)think("Control group: no treatment, so J isn't here. Chance put me here. I'll ride again.",5500);if(this.onCtl>120){P.x=150;P.y=FLOOR-58;this.onCtl=0}}else this.onCtl=0;
+    if(!this.done&&P.on&&Math.abs(feet-150)<2&&c>880){this.done=true;save.run.assign=1;persist();think("Treatment group. Everyone else got here by chance. That's random assignment: it makes the groups equal on average, so any difference afterward comes from the treatment.",8000);unlock('assign')}},
+  far(t){for(let x=0;x<1320*.35+W+300;x+=200)rect(x,60,18,360,'rgba(110,90,110,.45)')},
+  mid(t){
+    board(660,40,520,'RANDOM ASSIGNMENT: CHANCE DECIDES EACH PERSON\'S GROUP',11);
+    ctx.strokeStyle='#1b1820';ctx.lineWidth=6;ctx.beginPath();ctx.arc(this.cx,this.cy,this.R,0,7);ctx.stroke();ctx.lineWidth=3;
+    this.movers().forEach(m=>{line(this.cx,this.cy,m.x+35,m.y);rr(m.x,m.y,70,10,3,'#e8d9a8');rr(m.x+20,m.y+10,30,18,4,'#3a2f3f')});
+    ctx.fillStyle='#1b1820';ctx.beginPath();ctx.arc(this.cx,this.cy,16,0,7);ctx.fill();line(this.cx,this.cy,this.cx-90,FLOOR);line(this.cx,this.cy,this.cx+90,FLOOR);
+    rect(250,150,180,12,'#2b2630');board(340,115,170,'CONTROL',11);rect(880,150,440,12,'#2b2630');board(1000,115,190,'TREATMENT',11);rect(880,162,440,FLOOR-162,'rgba(20,16,24,.5)');
+    board(1110,230,330,'RANDOM SELECTION = WHO GETS INTO THE STUDY. RANDOM ASSIGNMENT = WHICH GROUP.',9);
+    graffiti(250,330,"IT'S RANDOM FOR THEM. NOT FOR US. —J");
+    floor([[0,1320]]);
+  },
+  exitOpen(){return this.done} },
+
+/* ---------- 3 the double-blind ward ---------- */
+{ name:'blind',w:1700,c0:'#7d8a8f',c1:'#2f383c',spawn:60,
+  hints:["The orderlies wear blackout visors: they can't see, but if they bump into you, you're caught. Duck behind a curtain (tap the hand) as one walks by, then come out after he passes.","Get the code key from the desk, swap J's tray at the pill cart, turn the DOSE dial to 0, then free J.","Order: key (desk) → cart → dose dial → J's chair."],
+  init(){this.th=trig([[100,"J's chair is at the far end. The orderlies wear blackout visors, so nobody here knows who gets the real pill. Double-blind."],[1230,"The code key would tell me which tray is real."]]);
+    this.reset();this.key=!!save.run.blind;this.swap=!!save.run.blind;this.dose=save.run.blind?0:2;this.free=!!save.run.blind;this.z=save.run.blind?3.1:1.2},
+  reset(){this.n={x:900,dir:-1,sp:1,min:560,max:1160,pause:0,on:true,visor:true};this.hiding=null},
+  solids(){return solidsOf([[0,1700]])},
+  items(){const it=[];[700,1000].forEach(x=>it.push({x,y:FLOOR-150,act:()=>{this.hiding=this.hiding===x?null:x;if(this.hiding){P.x=x-11;P.vx=0}}}));
+    if(this.hiding)return it.filter(i=>i.x===this.hiding);
+    if(!this.key)it.push({x:1260,y:FLOOR-120,act:()=>{this.key=true;think("The code key: TRAY A = TREATMENT. TRAY B = PLACEBO. Only the statistician was supposed to have this.",6500)}});
+    if(this.key&&!this.swap)it.push({x:1360,y:FLOOR-110,act:()=>{this.swap=true;think("J's cup now comes from tray B: the placebo. It looks exactly the same. That's the point of a placebo.",6500)}});
+    if(this.swap&&this.dose>0)it.push({x:1460,y:FLOOR-130,act:()=>{this.dose--;think(this.dose?"I turn the dose down. The independent variable changes...":"Dose: zero. The researchers change the IV; the DV is what they measure. Watch her number.",6000)}});
+    if(this.dose===0&&!this.free)it.push({x:1570,y:FLOOR-120,act:()=>{this.free=true;save.run.blind=1;save.run.jFree=1;persist();think("J-41: \"You came back for me? They told me I was the only one.\"",6500);unlock('blind')}});
+    return it},
+  update(){const n=this.n;if(n.pause>0)n.pause--;else n.x+=n.dir*n.sp;if(n.x>n.max){n.x=n.max;n.dir=-1;n.pause=60}if(n.x<n.min){n.x=n.min;n.dir=1;n.pause=60}
+    if(this.hiding){P.vx=0}else if(Math.abs(P.x+11-n.x)<22)caught();
+    const tz=[3.1,1.6,.4][this.dose];this.z+=(tz-this.z)*.02},
+  far(t){for(let x=0;x<1700*.35+W+300;x+=230)rect(x,80,90,260,'rgba(180,195,200,.16)')},
+  mid(t){
+    [400,800,1200].forEach(x=>{rr(x-20,FLOOR-110,40,110,4,'#1e2427')});
+    [700,1000].forEach(x=>{rect(x-36,FLOOR-190,72,6,SIL);for(let k=0;k<6;k++)rect(x-34+k*12,FLOOR-184,10,184,`rgba(${k%2?150:130},${k%2?170:150},${k%2?175:155},.55)`);plate(x,FLOOR-205,90,22,'CURTAIN',9)});
+    rr(1230,FLOOR-80,70,80,4,'#1e2427');if(!this.key){ctx.fillStyle='#ffd166';ctx.beginPath();ctx.arc(1260,FLOOR-92,6,0,7);ctx.fill();glowDot(1260,FLOOR-92,24,'rgba(255,210,100,.45)')}plate(1265,FLOOR-110,90,22,'DESK',9);
+    rr(1330,FLOOR-60,70,60,4,'#2a3236');rr(1336,FLOOR-74,26,14,3,'#e8e0cc');rr(1368,FLOOR-74,26,14,3,'#e8e0cc');sign(1349,FLOOR-80,'A',10,'#1b1a18');sign(1381,FLOOR-80,'B',10,'#1b1a18');plate(1365,FLOOR-98,110,22,this.key?'A=REAL · B=PLACEBO':'TRAYS A / B',9);
+    rr(1440,FLOOR-80,40,80,4,'#1a2022');ctx.fillStyle='#b8a67a';ctx.beginPath();ctx.arc(1460,FLOOR-130,22,0,7);ctx.fill();ctx.fillStyle='#262420';ctx.beginPath();ctx.arc(1460,FLOOR-130,17,0,7);ctx.fill();sign(1460,FLOOR-125,String(this.dose),15,'#f3ead2');plate(1460,FLOOR-168,110,22,'IV: DOSE',9);
+    rr(1540,FLOOR-70,70,70,6,'#262e33');rect(1600,FLOOR-140,8,140,'#262e33');
+    if(!this.free){drawJune(1560,FLOOR-110,-1,0,false,false);rect(1550,FLOOR-80,40,4,'#8a9599')}
+    rr(1500,120,170,70,6,'#0c2428');sign(1585,142,'DV: J-41\'s z-SCORE',10,'rgba(140,240,235,.9)');sign(1585,175,'+'+this.z.toFixed(1),22,this.z>2.5?'#ffb3cb':'#f3ead2');
+    board(300,110,360,'DOUBLE-BLIND: NEITHER THE SUBJECTS NOR THE STAFF KNOW WHO GETS THE REAL TREATMENT',10);
+    if(this.n.on)visorOrderly(this.n,t);
+    floor([[0,1700]]);
+  },
+  front(t){if(this.hiding){const x=this.hiding;for(let k=0;k<6;k++)rect(x-34+k*12,FLOOR-184,10,184,`rgba(${k%2?150:130},${k%2?170:150},${k%2?175:155},.85)`)}},
+  exitOpen(){return this.free} },
+
+/* ---------- 4 sabotage: threats to internal validity ---------- */
+{ name:'sabotage',w:2100,c0:'#86909a',c1:'#343c44',spawn:60,
+  hints:["Each station does one thing to the experiment. Tap the hand at all seven to drive the INTERNAL VALIDITY meter to zero.","Every action is a named threat to internal validity: something other than the treatment that could explain the results.","Walk right and use every station: breaker, clock, test booth, measuring tape, side door, divider wall, megaphone."],
+  init(){this.th=trig([[60,"J-41: \"If their results stop meaning anything, they have to shut this floor down.\" Then let's ruin their experiment."]]);
+    this.st=[['PULL THE MAIN BREAKER','HISTORY','An outside event in the middle of the study. Now nobody knows if the treatment or the blackout changed people.'],
+      ['FAST-FORWARD THE CLOCK','MATURATION','People change on their own over time: they get older, tired, or better. That change gets mistaken for a treatment effect.'],
+      ['SHOW THEM THE TEST EARLY','TESTING','Taking the pretest changes how people do on the posttest. They improved because they practiced, not because of the treatment.'],
+      ['SWAP IN A STRETCHY TAPE','INSTRUMENTATION','The measuring tool changed partway through, so the scores changed even if the people didn\'t.'],
+      ['OPEN THE SIDE DOOR','ATTRITION','Subjects wander off, more from one group than the other. The groups that remain aren\'t comparable anymore.'],
+      ['LOWER THE DIVIDER WALL','DIFFUSION','The control group can see and copy the treatment, so the groups aren\'t different anymore.'],
+      ['TAUNT THE CONTROL GROUP','JOHN HENRY EFFECT','The control group works extra hard to beat the treatment group (compensatory rivalry), hiding the real difference.']];
+    this.done=this.st.map(()=>!!save.run.threatsInt);this.flash=0;this.label='';this.lt=0},
+  solids(){const s=solidsOf([[0,2100]]);if(!this.done.every(Boolean))s.push({x:2000,y:FLOOR-230,w:30,h:230});return s},
+  items(){return this.st.map((q,i)=>this.done[i]?null:{x:220+i*250,y:FLOOR-130,act:()=>{this.done[i]=true;this.label='THREAT: '+q[1];this.lt=200;if(i===0)this.flash=60;think(q[2],8000);if(this.done.every(Boolean)){think("Internal validity: zero. Nobody can say the treatment caused anything now. The floor is shutting down.",7000);save.run.threatsInt=1;persist();unlock('threatsInt')}}}).filter(Boolean)},
+  update(){if(this.flash)this.flash--;if(this.lt)this.lt--},
+  far(t){for(let x=0;x<2100*.35+W+300;x+=260)rect(x,60,40,330,'rgba(90,100,110,.45)')},
+  mid(t){
+    this.st.forEach((q,i)=>{const x=220+i*250,d=this.done[i];
+      rr(x-90,90,180,110,6,'#11171b');rr(x-84,96,168,98,4,'rgba(170,200,210,.12)');
+      for(let k=0;k<4;k++){let sx=x-60+k*40,sc=.55;if(d&&i===4&&k>1)sx+=60+((t*.5)%60);if(d&&i===5)sx=x-30+((k*25+t*.4)%60);ctx.save();ctx.beginPath();ctx.rect(x-84,96,168,98);ctx.clip();ctx.translate(0,-250);if(d&&i===1){ctx.translate(sx,FLOOR);ctx.rotate(.25);ctx.translate(-sx,-FLOOR)}if(d&&i===6){ctx.translate(0,-Math.abs(Math.sin(t*.2+k))*8)}drawSubject(sx,t,d&&i===6?t*.3:0,sc);ctx.restore()}
+      if(i===5&&!d)rect(x-3,96,6,98,'#3a444a');
+      rr(x-20,FLOOR-80,40,80,4,'#1a2022');ctx.fillStyle=d?'#7fe0a0':'#d6336c';ctx.beginPath();ctx.arc(x,FLOOR-130,12,0,7);ctx.fill();
+      board(x,230,200,q[0],9,d?'rgba(127,224,160,.95)':undefined);if(d)sign(x,268,q[1],12,'#ffb3cb')});
+    const v=Math.round(100*(1-this.done.filter(Boolean).length/7));
+    if(!this.done.every(Boolean))rect(2000,FLOOR-230,30,230,'#1c2224');
+    floor([[0,2100]]);
+    this.vv=v;
+  },
+  overlay(t){const v=this.vv==null?100:this.vv;rr(20,20,260,46,8,'rgba(10,12,14,.8)');sign(32,38,'INTERNAL VALIDITY',11,'rgba(140,240,235,.9)','left');rect(32,46,236*v/100,10,v>50?'#7fe0a0':v>15?'#ffd166':'#ff4d5e');sign(268,38,v+'%',11,'#f3ead2','right');
+    if(this.lt){ctx.globalAlpha=Math.min(1,this.lt/40);sign(W/2,H*.55,this.label,26,'#ffb3cb');ctx.globalAlpha=1}
+    if(this.flash&&!SET().calm){ctx.fillStyle=`rgba(0,0,0,${this.flash/70})`;ctx.fillRect(0,0,W,H)}},
+  exitOpen(){return this.done.every(Boolean)} },
+
+/* ---------- 5 the watched lab: external validity ---------- */
+{ name:'watched',w:1560,c0:'#8f9aa3',c1:'#38414a',spawn:60,
+  hints:["Stay behind a pillar whenever a camera's light sweeps over you. Watch how the subjects straighten up when a camera looks at them.","Move when the camera beams have passed. At the far end, tap the hand at the window.","The window at the end isn't real. Peel it."],
+  init(){this.th=trig([[80,"Cameras. When one looks at them, the subjects sit up straight and smile. They act different because they know they're watched."],[1300,"The window shows a city. But the city doesn't move."]]);this.ph=0;this.peeled=!!save.run.threatsExt;this.cov=[{x:330,w:60},{x:620,w:60},{x:910,w:60},{x:1190,w:60}]},
+  reset(){this.ph=0},
+  cams(){return[[480,.011,0],[780,.009,1.5],[1060,.013,3]].map(([x,sp,o])=>({x,lx:x+Math.sin(this.ph*sp*100+o)*170}))},
+  hidden(){const c=P.x+11;return this.cov.some(o=>c>o.x+6&&c<o.x+o.w-6)},
+  solids(){return solidsOf([[0,1560]])},
+  items(){return this.peeled?[]:[{x:1420,y:FLOOR-150,act:()=>{this.peeled=true;save.run.threatsExt=1;persist();think("Painted on. Behind it, just concrete. Their \"real world\" is a picture. Results from a fake setting with only Institute subjects can't speak for everyone, everywhere.",8500);unlock('threatsExt')}}]},
+  update(){this.ph+=.01;if(!this.hidden()&&P.x<1340)this.cams().forEach(c=>{if(Math.abs(P.x+11-c.lx)<40)caught()})},
+  far(t){for(let x=0;x<1560*.35+W+300;x+=240)rect(x,70,100,260,'rgba(190,200,210,.16)')},
+  mid(t){
+    const cams=this.cams();
+    [[360,0],[650,1],[940,2],[1230,0]].forEach(([x],k)=>{const watched=cams.some(c=>Math.abs(c.lx-x)<60);ctx.save();if(!watched){ctx.translate(x,FLOOR);ctx.rotate(.18);ctx.translate(-x,-FLOOR)}drawSubject(x-40,t,0,.85);ctx.restore();if(watched)sign(x-40,FLOOR-80,'◡',14,'#f3ead2')});
+    cams.forEach(c=>{rr(c.x-16,10,32,20,6,'#0c0f10');ctx.fillStyle='#d6336c';ctx.beginPath();ctx.arc(c.x,24,4,0,7);ctx.fill();ctx.save();ctx.globalCompositeOperation='lighter';ctx.fillStyle=grad(30,FLOOR,'rgba(255,245,230,.32)','rgba(255,245,230,.06)');ctx.beginPath();ctx.moveTo(c.x-6,30);ctx.lineTo(c.x+6,30);ctx.lineTo(c.lx+40,FLOOR);ctx.lineTo(c.lx-40,FLOOR);ctx.fill();ctx.restore()});
+    board(500,110,360,'HAWTHORNE EFFECT: PEOPLE ACT DIFFERENTLY WHEN THEY KNOW THEY\'RE BEING WATCHED',10);
+    board(1000,110,340,'SAMPLE: INSTITUTE SUBJECTS ONLY → CONCLUSION: ALL HUMANS',10);graffiti(1000,165,"WE'RE NOT EVERYONE. —J");
+    rr(1340,90,180,FLOOR-120,6,'#1a1f24');
+    if(!this.peeled){ctx.fillStyle=grad(100,FLOOR-40,'#f2b36b','#8e5a7a');ctx.fillRect(1350,100,160,FLOOR-140);for(let i=0;i<7;i++)rect(1356+i*22,FLOOR-80-(i*37%90),16,80+(i*37%90),'rgba(40,30,50,.8)');ctx.fillStyle='#fff1c4';ctx.beginPath();ctx.arc(1460,150,16,0,7);ctx.fill()}
+    else{rect(1350,100,160,FLOOR-140,'#3a3f44');for(let y=110;y<FLOOR-40;y+=24)rect(1350,y,160,2,'#2a2e32');sign(1430,240,'NO OUTSIDE',12,'rgba(220,230,230,.6)')}
+    floor([[0,1560]]);
+  },
+  front(t){this.cov.forEach(o=>{rr(o.x,FLOOR-170,o.w,170,4,'#0b0e10')})},
+  exitOpen(){return this.peeled} },
+
+/* ---------- 6 J's file: research designs ---------- */
+{ name:'jfile',w:1150,c0:'#8c8679',c1:'#3a362f',spawn:60,
+  hints:["Read the page on the board. Turn the DESIGN dial to the design it describes, then press STAMP.","Random assignment = true experiment. Existing groups = quasi. One person with a baseline = AB. Removed and given again = ABAB. Pretest and no-pretest groups = Solomon. Nothing manipulated, groups already differ = causal-comparative.","Page order: TRUE EXPERIMENT, QUASI-EXPERIMENTAL, SINGLE-SUBJECT AB, ABAB REVERSAL, SOLOMON FOUR-GROUP, CAUSAL-COMPARATIVE."],
+  init(){this.th=trig([[80,"J's file. If every page is stamped with the right design, the discharge goes through. Then she's out."]]);this.pg=save.run.designs?6:0;this.d=0},
+  solids(){const s=solidsOf([[0,1150]]);if(this.pg<6)s.push({x:1040,y:FLOOR-230,w:30,h:230});return s},
+  items(){return this.pg>=6?[]:[{x:700,y:FLOOR-130,act:()=>{this.d=(this.d+1)%6;missed(.15)}},{x:800,y:FLOOR-130,act:()=>this.stamp()}]},
+  stamp(){const p=PAGES[this.pg];if(this.d===p.a){think(DEXPL[p.a]+' J-41: '+p.j,8000);this.pg++;if(this.pg>=6){save.run.designs=1;persist();unlock('designs');setTimeout(()=>think("Discharge approved. J-41 is free to go. So am I, I think.",5000),8200)}}
+    else{missed();think('Rejected. That stamp says '+DESIGNS[this.d].toLowerCase()+', but the page describes something else. '+DEXPL[this.d],8000)}},
+  far(t){for(let x=0;x<1150*.35+W+300;x+=140)rect(x,80,90,260,'rgba(170,160,140,.16)')},
+  mid(t){
+    rr(220,90,440,200,6,'#efe6d0');rect(230,100,420,2,'#c9bc9e');sign(440,124,'SUBJECT J-41 · PAGE '+(Math.min(this.pg,5)+1)+' OF 6',11,'#3a3026');
+    if(this.pg<6){ctx.save();ctx.font=`700 ${Math.round(12*TS())}px Karla, sans-serif`;const L=wrapLines(PAGES[this.pg].t,380);ctx.fillStyle='#2a241c';ctx.textAlign='center';L.forEach((l,i)=>ctx.fillText(l,440,165+i*24));ctx.restore()}else sign(440,190,'ALL PAGES STAMPED',16,'#2f7d55');
+    for(let k=0;k<this.pg;k++){ctx.save();ctx.translate(560+(k%3)*30,250-(k>2?20:0));ctx.rotate(-.2);ctx.strokeStyle='rgba(122,35,70,.7)';ctx.lineWidth=2;ctx.strokeRect(-20,-10,40,20);ctx.restore()}
+    rr(670,FLOOR-80,60,80,4,'#1a2022');rr(610,FLOOR-145,180,30,4,'#0c2428');sign(700,FLOOR-124,DESIGNS[this.d],10,'rgba(140,240,235,.95)');plate(700,FLOOR-165,90,22,'DESIGN',10);
+    rr(780,FLOOR-80,40,80,4,'#1a2022');rr(785,FLOOR-140,30,24,4,'#7a2346');plate(800,FLOOR-165,70,22,'STAMP',10);
+    [0,1,2,3,4,5].forEach(k=>lamp(900+k*20,FLOOR-40,this.pg>k));if(this.pg<6)rect(1040,FLOOR-230,30,230,'#1c2224');
+    floor([[0,1150]]);
+  },
+  exitOpen(){return this.pg>=6} },
+
+/* ---------- 7 the lift (ending) ---------- */
+{ name:'lift',w:1000,c0:'#5e6670',c1:'#1d2126',spawn:60,
+  hints:["Walk into the lift and tap the hand.","It's at the far right.","Tap the hand inside the lift."],
+  init(){this.th=trig([[100,"A service lift, going down. J-41 stops at the doors."]])},
+  solids(){return solidsOf([[0,1000]])},
+  items(){return[{x:820,y:FLOOR-140,act:()=>startEnd()}]},
+  far(t){for(let x=0;x<1000*.35+W+300;x+=200)rect(x,60,20,360,'rgba(70,80,90,.5)')},
+  mid(t){rr(740,FLOOR-230,160,230,6,'#151a1e');rect(750,FLOOR-220,140,220,'#20272c');for(let y=FLOOR-215;y<FLOOR;y+=18)rect(752,y,136,2,'#2b3439');plate(820,FLOOR-250,180,24,'SERVICE LIFT ↓',11);floor([[0,1000]])},
+  exitOpen:()=>false }
+];
 /* ================= recall ================= */
 const RECALL1=[
  {q:"My band reads +3.1. That's a ___ score: how many standard deviations I am from the mean.",o:['z','T','percentile'],a:0,w:"z = (raw − mean) ÷ SD. Mean 0, SD 1."},
@@ -1210,14 +1551,416 @@ const RECALL3=[
  {q:"The clinician records why full criteria aren't met. That's an ___ diagnosis.",o:['other specified','unspecified','provisional'],a:0,w:"Other specified = the reason is stated. Unspecified = no reason given."},
  {q:"Instead of a no-suicide contract, best practice is a ___.",o:['safety plan','signed promise','referral only'],a:0,w:"Safety plans (warning signs, coping, contacts, reducing means) are recommended; no-suicide contracts are not."}
 ];
+const RECALL4=[
+ {q:"The null hypothesis says the treatment has ___.",o:['no effect','a large effect','a small effect'],a:0,w:"H0 = no effect or relationship. Researchers try to reject it."},
+ {q:"The variable the researcher changes is the ___ variable.",o:['independent','dependent','confounding'],a:0,w:"The IV is manipulated; the DV is measured."},
+ {q:"Random picks inside each group, in proportion, is ___ sampling.",o:['stratified','cluster','convenience'],a:0,w:"Stratified samples every subgroup; cluster takes all of a few randomly chosen groups."},
+ {q:"Random ___ decides which group each participant ends up in.",o:['assignment','selection','sampling'],a:0,w:"Assignment = which group (internal validity). Selection = who's in the study (external validity)."},
+ {q:"If neither the subjects nor the staff know who got the real treatment, the study is ___.",o:['double-blind','single-blind','open-label'],a:0,w:"Double-blind controls both placebo effects and experimenter bias."},
+ {q:"Participants change on their own over time. That threat is ___.",o:['maturation','history','testing'],a:0,w:"Maturation = natural change. History = an outside event. Testing = the pretest affects the posttest."},
+ {q:"The control group works extra hard to beat the treatment group: the ___ effect.",o:['John Henry','Hawthorne','placebo'],a:0,w:"John Henry = compensatory rivalry. Hawthorne = acting differently because you're observed."},
+ {q:"Treatment, removed, then given again is an ___ design.",o:['ABAB (reversal)','AB','multiple baseline'],a:0,w:"ABAB shows behavior following the treatment on and off, which strengthens the causal case."}
+];
+/* ================= chapter 5 rooms: the mean engine ================= */
+const PHI=z=>{const t=1/(1+.2316419*Math.abs(z)),d=.3989423*Math.exp(-z*z/2),p=d*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return z>0?1-p:p};
+const COURT=[
+ {p:'.003',sig:true,truth:true,out:'CORRECT',msg:'Truth: the treatment really works. A real effect, found. Correct.'},
+ {p:'.41',sig:false,truth:false,out:'CORRECT',msg:'Truth: it does nothing. Nothing there, nothing claimed. Correct.'},
+ {p:'.02',sig:true,truth:false,out:'TYPE I ERROR',msg:'Truth: it does NOTHING. You followed the rule, but chance fooled the test: a false alarm. That\'s a Type I error, and its chance is alpha (.05).'},
+ {p:'.30',sig:false,truth:true,out:'TYPE II ERROR',msg:'Truth: it REALLY works. The study missed it, usually because the sample was too small to have enough power. That\'s a Type II error (beta).'}
+];
+const PACKETS=[
+ {t:'Do CBT clients and medication clients differ on anxiety? Two separate groups.',a:'INDEPENDENT t-TEST'},
+ {t:'Did the same clients\' anxiety change from before to after CBT?',a:'PAIRED t-TEST'},
+ {t:'Do three therapy types differ on anxiety scores?',a:'ONE-WAY ANOVA'},
+ {t:'Is gender related to whether people choose therapy (yes/no counts)?',a:'CHI-SQUARE'},
+ {t:'Are hours of sleep related to mood scores?',a:'PEARSON r'}
+];
+const TREE={n0:{q:'IS THE DATA COUNTS OF PEOPLE IN CATEGORIES (FREQUENCIES)?',o:[['YES','L:CHI-SQUARE'],['NO','n1']]},
+ n1:{q:'ARE YOU LOOKING FOR A RELATIONSHIP BETWEEN TWO SCORES?',o:[['YES','L:PEARSON r'],['NO','n2']]},
+ n2:{q:'HOW MANY GROUPS ARE YOU COMPARING?',o:[['TWO','n3'],['THREE OR MORE','n4']]},
+ n3:{q:'ARE THE SAME PEOPLE MEASURED TWICE?',o:[['YES','L:PAIRED t-TEST'],['NO','L:INDEPENDENT t-TEST']]},
+ n4:{q:'IS THERE MORE THAN ONE INDEPENDENT VARIABLE?',o:[['YES','L:FACTORIAL ANOVA'],['NO','L:ONE-WAY ANOVA']]}};
+
+const ROOMS5=[
+/* ---------- 0 the sea: descriptive vs inferential ---------- */
+{ name:'sea',w:1300,c0:'#6f7f8c',c1:'#232c34',spawn:60,
+  hints:["Tap the hand at the sampling cup under the tank to scoop a sample.","A sample lets you estimate something about the whole tank: that's inferential statistics.","After scooping, head right."],
+  init(){this.th=trig([[60,"J-41: \"The Mean Engine is below us. It decides who's significant and who gets averaged away.\""],[900,"J-41: \"Every number in this place came from someone like us.\""]]);this.scoop=!!save.run.descinf},
+  solids(){return solidsOf([[0,1300]])},
+  items(){return this.scoop?[]:[{x:640,y:FLOOR-120,act:()=>{this.scoop=true;save.run.descinf=1;persist();think("Twenty drops from a tank of millions. Describing my twenty drops (their mean, their SD) is descriptive statistics. Using them to estimate the whole tank, with a margin of error, is inferential.",9000);unlock('descinf')}}]},
+  far(t){for(let x=0;x<1300*.35+W+300;x+=200)rect(x,40,14,330,'rgba(60,75,85,.55)')},
+  mid(t){
+    rr(380,150,520,FLOOR-170,8,'#1a2228');ctx.fillStyle=grad(160,FLOOR-30,'rgba(90,150,180,.35)','rgba(30,70,100,.75)');ctx.fillRect(392,162,496,FLOOR-202);
+    for(let i=0;i<140;i++){const x=396+(i*53)%488,y=170+((i*37+t*.3*(1+i%3))%(FLOOR-215));ctx.fillStyle=`rgba(200,235,245,${.2+.2*Math.sin(t*.05+i)})`;ctx.fillRect(x,y,2,2)}
+    sign(640,190,'POPULATION: N = 4,000,000',12,'rgba(200,240,245,.9)');
+    rect(632,FLOOR-40,16,40,SIL);rr(612,FLOOR-70,56,30,4,this.scoop?'#4fb3c9':'#2a3238');
+    rr(960,180,220,110,6,'#0c2428');sign(1070,212,this.scoop?'SAMPLE n = 20':'NO SAMPLE YET',12,'rgba(140,240,235,.9)');sign(1070,248,this.scoop?'x̄ = 52 · SD = 9':'x̄ = ?',15,'#f3ead2');sign(1070,276,this.scoop?'μ IS PROBABLY 48 TO 56':'',10,'#ffd166');
+    board(190,110,300,'DESCRIPTIVE STATISTICS: DESCRIBE THE DATA YOU HAVE (MEAN, MEDIAN, SD, RANGE)',10);
+    board(1070,90,300,'INFERENTIAL STATISTICS: USE A SAMPLE TO DRAW CONCLUSIONS ABOUT A POPULATION',10);
+    floor([[0,1300]]);
+  },
+  exitOpen(){return this.scoop} },
+
+/* ---------- 1 correlation lifts ---------- */
+{ name:'corr',w:1750,c0:'#7a8895',c1:'#2e3740',spawn:60,
+  hints:["Each section has a lever and two platforms, X and Y. The lever moves X. Watch what Y does, then climb over the wall.","Section 1: Y follows X (positive). Section 2: Y does the opposite (negative). Section 3: Y never moves (zero), so climb using X itself.","Section 1: lever to HIGH. Section 2: lever to LOW. Section 3: lever to HIGH, then hop from Y onto X."],
+  init(){this.th=trig([[60,"Lifts tied together by invisible threads. Move one and see what the other does."]]);this.x0=[150,600,1050];this.kind=[1,-1,0];this.L=[1,1,1];this.passed=[false,false,false]},
+  plats(i){const x0=this.x0[i],L=this.L[i],k=this.kind[i];const xh=FLOOR-40-L*40;let yh=k===1?xh:k===-1?FLOOR-40-(2-L)*40:FLOOR-40;
+    if(k===0)return{X:{x:x0+200,y:xh,w:60,h:10},Y:{x:x0+110,y:yh,w:60,h:10}};return{X:{x:x0+80,y:xh,w:60,h:10},Y:{x:x0+190,y:yh,w:60,h:10}}},
+  solids(){const s=solidsOf([[0,1750]]);this.x0.forEach((x0,i)=>{const p=this.plats(i);s.push(p.X,p.Y,{x:x0+40,y:FLOOR-50,w:30,h:50},{x:x0+290,y:FLOOR-200,w:30,h:200})});return s},
+  items(){return this.x0.map((x0,i)=>({x:x0+15,y:FLOOR-120,act:()=>{this.L[i]=(this.L[i]+1)%3;missed(.15)}}))},
+  update(){this.x0.forEach((x0,i)=>{if(!this.passed[i]&&P.x>x0+330){this.passed[i]=true;
+    think(['When X went up, Y went up: a positive correlation, r near +1.','X went down and Y went up: a negative correlation. The sign tells direction; the size tells strength.','Y never moved, whatever X did. r is about 0: no relationship. I had to use X itself.'][i],7000);if(i===2)unlock('corr')}})},
+  far(t){for(let x=0;x<1750*.35+W+300;x+=250)rect(x,60,60,300,'rgba(150,170,185,.16)')},
+  mid(t){
+    this.x0.forEach((x0,i)=>{const p=this.plats(i),k=this.kind[i];
+      rr(x0+60,90,200,120,6,'#0c2428');ctx.fillStyle='#ffd166';for(let j=0;j<14;j++){const u=j/13,px=x0+75+u*170;let py;if(k===1)py=195-u*90+Math.sin(j*3.1)*8;else if(k===-1)py=105+u*90+Math.sin(j*2.3)*8;else py=150+Math.sin(j*5.7)*40;ctx.beginPath();ctx.arc(px,py,3,0,7);ctx.fill()}
+      sign(x0+160,82,['r = +.85','r = −.85','r = .00'][i],13,'rgba(140,240,235,.95)');
+      rr(x0,FLOOR-80,30,80,4,'#1a2022');sign(x0+15,FLOOR-90,['LOW','MID','HIGH'][this.L[i]],10,'#ffd166');plate(x0+15,FLOOR-140,70,22,'LEVER',9);
+      rect(x0+40,FLOOR-50,30,50,'#1e2427');
+      [['X',p.X],['Y',p.Y]].forEach(([n,q])=>{rr(q.x,q.y,q.w,10,3,n==='X'?'#5da9ff':'#ffb3cb');sign(q.x+q.w/2,q.y+26,n,12,n==='X'?'#5da9ff':'#ffb3cb')});
+      rect(x0+290,FLOOR-200,30,200,'#1c2224')});
+    board(1590,130,280,'ICE CREAM SALES AND DROWNINGS: r = .85',10);graffiti(1590,190,"BOTH GO UP IN SUMMER. —J");
+    board(1590,250,280,"CORRELATION ISN'T CAUSATION. r = .50 → r² = .25: THEY SHARE 25% OF THEIR VARIANCE",10);
+    floor([[0,1750]]);
+  },
+  exitOpen:()=>true },
+
+/* ---------- 2 the courtroom: p values, Type I and II ---------- */
+{ name:'court',w:1250,c0:'#8b7f86',c1:'#352e33',spawn:60,
+  hints:["Read the rule: REJECT H0 if p is less than .05. Look at the p-value, then pull REJECT or DON'T REJECT.","After each verdict, the truth is revealed. Sometimes following the rule is still wrong. That's what Type I and Type II errors are.","Case 1 reject, case 2 don't, case 3 reject, case 4 don't."],
+  init(){this.th=trig([[60,"The Engine's court. The null hypothesis is the defendant: presumed innocent, meaning no effect, until the evidence says otherwise."]]);this.c=save.run.pvals?4:0;this.rev=0},
+  solids(){const s=solidsOf([[0,1250]]);if(this.c<4)s.push({x:1140,y:FLOOR-230,w:30,h:230});return s},
+  items(){if(this.c>=4||this.rev)return[];return[{x:520,y:FLOOR-120,act:()=>this.v(true)},{x:760,y:FLOOR-120,act:()=>this.v(false)}]},
+  v(rej){const k=COURT[this.c];if(rej!==k.sig){missed();think(`Check the rule: p = ${k.p}. Is that ${k.sig?'below':'above'} .05?`,5000);return}
+    this.rev=1;think(k.msg,9000);setTimeout(()=>{this.rev=0;this.c++;if(this.c>=4){save.run.pvals=1;persist();think("Type I: a false alarm (its chance is alpha). Type II: a real effect missed (its chance is beta). Power, 1 minus beta, is the chance of catching a real effect.",9000);unlock('pvals')}},4500)},
+  far(t){for(let x=0;x<1250*.35+W+300;x+=230)rect(x,70,110,260,'rgba(200,180,190,.14)')},
+  mid(t){
+    const k=COURT[Math.min(this.c,3)];
+    rr(380,130,520,150,8,'#1d1a1c');rr(390,140,500,130,6,'#2c2629');
+    board(640,165,460,'RULE: REJECT H0 (CONVICT) IF p < .05 · H0 = "THE TREATMENT DOES NOTHING"',10);
+    if(this.c<4){sign(640,218,'CASE '+(this.c+1)+' · EVIDENCE: p = '+k.p,18,'#f3ead2');if(this.rev){sign(640,254,'VERDICT: '+(k.sig?'REJECT':'DON\'T REJECT')+' → '+k.out,14,k.out==='CORRECT'?'#7fe0a0':'#ff9fbf')}}else sign(640,225,'COURT ADJOURNED',18,'#7fe0a0');
+    ctx.fillStyle='#14181a';ctx.beginPath();ctx.ellipse(640,FLOOR-120,26,32,0,0,7);ctx.fill();if(this.rev){ctx.fillStyle=k.truth?'#7fe0a0':'#ff9fbf';ctx.beginPath();ctx.arc(640,FLOOR-125,10,0,7);ctx.fill()}plate(640,FLOOR-162,170,22,this.rev?(k.truth?'TRUTH: IT WORKS':'TRUTH: NO EFFECT'):'TRUTH: HIDDEN',9);
+    [[520,'REJECT H0'],[760,'DON\'T REJECT']].forEach(([x,n])=>{rr(x-18,FLOOR-90,36,90,4,'#1a2022');plate(x,FLOOR-110,130,22,n,10);ctx.save();ctx.translate(x,FLOOR-86);ctx.rotate(-.7);ctx.strokeStyle=SIL;ctx.lineWidth=6;line(0,0,0,-30);ctx.fillStyle='#d6336c';ctx.beginPath();ctx.arc(0,-32,5,0,7);ctx.fill();ctx.restore()});
+    board(200,300,300,'TYPE I (α): A FALSE ALARM. TYPE II (β): A MISSED EFFECT.',10);
+    [0,1,2,3].forEach(i=>lamp(1155,FLOOR-250-i*16,this.c>i));if(this.c<4)rect(1140,FLOOR-230,30,230,'#1c2224');
+    floor([[0,1250]]);
+  },
+  exitOpen(){return this.c>=4} },
+
+/* ---------- 3 the power plant ---------- */
+{ name:'power',w:1200,c0:'#7f8a7a',c1:'#2f352c',spawn:60,
+  hints:["Three levers: sample size, effect size and alpha. Find a setting that pushes POWER to 80% or more.","Bigger samples, bigger effects and a looser alpha (.05 instead of .01) all raise power.","Try n = 200 with a medium effect, or n = 50 with a large effect."],
+  init(){this.th=trig([[60,"The Engine's power plant. If the study's power is too low, it's blind to real effects. The door needs 80%."]]);this.n=0;this.d=0;this.a=0;this.done=!!save.run.power},
+  pw(){const n=[10,50,200][this.n],d=[.2,.5,.8][this.d],z=[2.576,1.96][this.a];return PHI(d*Math.sqrt(n/2)-z)},
+  solids(){const s=solidsOf([[0,1200]]);if(!this.done)s.push({x:1090,y:FLOOR-230,w:30,h:230});return s},
+  items(){const ck=()=>{missed(.15);if(!this.done&&this.pw()>=.8){this.done=true;save.run.power=1;persist();think("Power "+Math.round(this.pw()*100)+"%. A study this strong would catch a real effect most of the time. Bigger samples and bigger effects raise power; a stricter alpha lowers it.",8500);unlock('power')}};
+    return[{x:300,y:FLOOR-120,act:()=>{this.n=(this.n+1)%3;ck()}},{x:500,y:FLOOR-120,act:()=>{this.d=(this.d+1)%3;ck()}},{x:700,y:FLOOR-120,act:()=>{this.a=1-this.a;ck()}}]},
+  far(t){for(let x=0;x<1200*.35+W+300;x+=200)rect(x,50,30,340,'rgba(90,100,80,.5)')},
+  mid(t){
+    const p=this.pw();rr(820,70,220,180,8,'#0c1a10');sign(930,100,'POWER',14,'rgba(170,255,190,.9)');sign(930,150,Math.round(p*100)+'%',36,p>=.8?'#7fe0a0':'#ffd166');rect(840,180,180,10,'#1b2a1e');rect(840,180,180*p,10,p>=.8?'#7fe0a0':'#ffd166');sign(930,220,'GOAL: 80%',11,'rgba(170,255,190,.7)');
+    [[300,'SAMPLE SIZE','n = '+[10,50,200][this.n]+' PER GROUP'],[500,'EFFECT SIZE (d)',['SMALL .2','MEDIUM .5','LARGE .8'][this.d]],[700,'ALPHA',['.01','.05'][this.a]]].forEach(([x,n,v])=>{rr(x-18,FLOOR-90,36,90,4,'#1a2022');plate(x,FLOOR-180,140,22,n,9);rr(x-70,FLOOR-150,140,26,4,'#0c2428');sign(x,FLOOR-132,v,10,'#ffd166')});
+    board(470,210,380,'POWER = 1 − β: THE CHANCE OF DETECTING AN EFFECT THAT\'S REALLY THERE',10);
+    if(!this.done)rect(1090,FLOOR-230,30,230,'#1c2224');
+    floor([[0,1200]]);
+  },
+  exitOpen(){return this.done} },
+
+/* ---------- 4 the test chooser (decision doors) ---------- */
+{ name:'chooser',w:1200,c0:'#7d8796',c1:'#2c3340',spawn:60,
+  hints:["Read the study on the board. Each pair of doors asks one question. Walk to the right door and tap the hand until you reach a test.","Counts in categories → chi-square. Relationship between two scores → Pearson r. Two groups → t-test (paired if the same people twice). Three or more groups → ANOVA.","Study 1 independent t, 2 paired t, 3 one-way ANOVA, 4 chi-square, 5 Pearson r."],
+  init(){this.th=trig([[60,"J's data is stuck in the Engine's pipes. Every study needs the right test, and every pipe junction asks one question."]]);this.k=save.run.tests?5:0;this.node='n0';this.path=[];this.flash=0},
+  solids(){const s=solidsOf([[0,1200]]);if(this.k<5)s.push({x:1090,y:FLOOR-230,w:30,h:230});return s},
+  items(){if(this.k>=5)return[];const N=TREE[this.node];return N.o.map((o,j)=>({x:j?760:420,y:FLOOR-150,act:()=>this.go(o)}))},
+  go(o){this.path.push(o[0]);this.flash=20;const nx=o[1];if(!nx.startsWith('L:')){this.node=nx;return}
+    const leaf=nx.slice(2),want=PACKETS[this.k].a;
+    if(leaf===want){think(`${leaf}. Right chamber. `+['Two separate groups, one score each: independent t.','Same people, two times: paired (dependent) t.','Three or more groups, one IV: one-way ANOVA (F).','Counts in categories: chi-square, a nonparametric test.','A relationship between two continuous scores: Pearson r.'][this.k],7500);this.k++;if(this.k>=5){save.run.tests=1;persist();unlock('tests')}}
+    else{missed();think(`That pipe ends at ${leaf}, but this study needs ${want}. Your answers: ${this.path.join(' → ')}. Look at the study again from the first question.`,9000)}
+    this.node='n0';this.path=[]},
+  update(){if(this.flash)this.flash--},
+  far(t){for(let i=0;i<10;i++)rect(0,80+i*34,2000,8,'rgba(80,90,105,.4)')},
+  mid(t){
+    if(this.k<5)board(590,165,560,'STUDY '+(this.k+1)+' OF 5: '+PACKETS[this.k].t,11);else board(590,165,460,'ALL STUDIES ROUTED',12,'#7fe0a0');
+    if(this.k<5){const N=TREE[this.node];board(590,228,460,N.q,11,'#ffd166');N.o.forEach((o,j)=>{const x=j?760:420;rr(x-50,FLOOR-170,100,170,6,'#1d2329');plate(x,FLOOR-190,150,24,o[0],11)})}
+    ctx.strokeStyle='#2c3440';ctx.lineWidth=14;line(0,FLOOR-210,1090,FLOOR-210);
+    board(220,300,300,'ORDINAL OR NOT NORMAL? USE THE NONPARAMETRIC TWIN: MANN-WHITNEY U, WILCOXON, KRUSKAL-WALLIS, SPEARMAN',9);
+    [0,1,2,3,4].forEach(i=>lamp(1105,FLOOR-250-i*16,this.k>i));if(this.k<5)rect(1090,FLOOR-230,30,230,'#1c2224');
+    if(this.flash){ctx.fillStyle=`rgba(255,255,255,${this.flash/80})`;ctx.fillRect(0,0,1200,H)}
+    floor([[0,1200]]);
+  },
+  exitOpen(){return this.k>=5} },
+
+/* ---------- 5 the core: regression to the mean + the choice ---------- */
+{ name:'core',w:1420,c0:'#5d5068',c1:'#1c1622',spawn:60,fallX:180,
+  hints:["The platforms start extreme and drift back toward the middle. Wait for one to come near your height, then jump.","That drift is regression to the mean: extreme scores tend to move toward average on the next measurement.","At the console, there are two levers. Choose."],
+  init(){this.th=trig([[60,"The core. Everything here is pulled toward the middle. Even the floor."],[1050,"J-41 is sliding toward the Engine. Her number is dropping. Two levers. I can only reach one."]]);this.ph=0;this.choice=null},
+  movers(){return[360,500,640,780].map((x,i)=>{const c=(this.ph*1.2+i*90)*Math.PI/180,amp=(i%2?-1:1)*70*Math.pow((1+Math.cos(c))/2,3);return{id:i,x,y:FLOOR-80+amp,w:80,h:10}})},
+  solids(){return[...solidsOf([[0,300],[900,1420]]),...this.movers()]},
+  items(){if(this.choice)return[];return[{x:1150,y:FLOOR-120,act:()=>this.pick('save')},{x:1300,y:FLOOR-120,act:()=>this.pick('stop')}]},
+  pick(c){this.choice=c;save.jSaved=c==='save';save.engineStopped=c==='stop';persist();unlock('regress');
+    think(c==='save'?"I grab J's hand instead of the lever. She's still +3.1. The Engine keeps humming.":"I pull the lever. The Engine dies, and so does the pull, but J is already gone into the Tail.",6500);setTimeout(()=>startEnd(),4200)},
+  update(){this.ph+=1},
+  far(t){for(let i=0;i<8;i++){ctx.strokeStyle=`rgba(214,51,108,${.06+.03*Math.sin(t*.02+i)})`;ctx.lineWidth=2;ctx.beginPath();ctx.arc(700,250,60+i*40,0,7);ctx.stroke()}},
+  mid(t){
+    board(600,90,420,'REGRESSION TO THE MEAN: EXTREME SCORES DRIFT TOWARD AVERAGE WHEN MEASURED AGAIN',10);
+    ctx.setLineDash([8,8]);ctx.strokeStyle='rgba(255,220,150,.5)';ctx.lineWidth=2;line(300,FLOOR-80,900,FLOOR-80);ctx.setLineDash([]);sign(310,FLOOR-88,'MEAN',10,'rgba(255,220,150,.7)','left');
+    this.movers().forEach(m=>{rr(m.x,m.y,80,10,3,'#e8d9a8');glowDot(m.x+40,m.y+5,24,'rgba(255,220,150,.25)')});
+    ctx.fillStyle='#120d16';ctx.beginPath();ctx.arc(1240,180,70,0,7);ctx.fill();glowDot(1240,180,90+10*Math.sin(t*.05),'rgba(214,51,108,.35)');
+    [[1150,'SAVE J'],[1300,'SHUT DOWN THE ENGINE']].forEach(([x,n])=>{rr(x-16,FLOOR-90,32,90,4,'#1a2022');plate(x,FLOOR-110,n.length*8+24,22,n,9);ctx.save();ctx.translate(x,FLOOR-86);ctx.rotate(this.choice&&((this.choice==='save')===(x===1150))?.7:-.7);ctx.strokeStyle=SIL;ctx.lineWidth=6;line(0,0,0,-30);ctx.fillStyle='#d6336c';ctx.beginPath();ctx.arc(0,-32,5,0,7);ctx.fill();ctx.restore()});
+    if(P.x>1000&&!this.choice){const jx=1240+Math.sin(t*.03)*10;drawJ41(jx-11,FLOOR-170,-1,t,false,true)}
+    floor([[0,300],[900,1420]]);ctx.fillStyle=grad(FLOOR,H,'rgba(0,0,0,.2)','rgba(0,0,0,.95)');ctx.fillRect(300,FLOOR,600,H);
+  },
+  exitOpen:()=>false }
+];
+
+/* ================= chapter 6 rooms: the tail ================= */
+function outlierFig(x,num,t,lit,sit){const y=FLOOR;ctx.fillStyle='#15191b';if(sit){rr(x-14,y-34,28,34,8,'#15191b');ctx.beginPath();ctx.arc(x,y-44,10,0,7);ctx.fill()}else{rr(x-10,y-50,20,50,7,'#15191b');ctx.beginPath();ctx.arc(x,y-60,10,0,7);ctx.fill()}
+  glowDot(x,y-(sit?78:94),lit?26:16,lit?'rgba(255,200,120,.45)':'rgba(214,51,108,.3)');sign(x,y-(sit?72:88),num,11,lit?'#ffd166':'rgba(255,190,215,.85)')}
+const VOICES=[
+ {x:260,n:'+4.1',s:'"They measured me every day. Then one day the numbers said I didn\'t belong, and I woke up here."',th:'BEING MEASURED'},
+ {x:430,n:'−3.9',s:'"I was too far from everyone. Too sad, they said. Too much. Here nobody counts me."',th:'NOT BELONGING'},
+ {x:600,n:'+2.7',s:'"The worst part was being alone with the number. Like it was all I was."',th:'LONELINESS'},
+ {x:770,n:'−4.4',s:'"Always being measured. And never belonging anywhere. Alone with it."',th:'(SAME THEMES)'},
+ {x:940,n:'+3.4',s:'"Measured, sent away, alone. That\'s everyone\'s story down here."',th:'(SAME THEMES)'}
+];
+const TRAD=['NARRATIVE','ETHNOGRAPHY','PHENOMENOLOGY','CASE STUDY','GROUNDED THEORY'];
+const WIT=[
+ {t:'"She interviewed twelve of us who had all been erased. She wanted the essence of what being erased feels like."',a:'PHENOMENOLOGY',w:'The essence of a lived experience, shared by people who went through it: phenomenology.'},
+ {t:'"He came with no theory at all. He kept interviewing and comparing until a theory of how outliers survive came out of our own words."',a:'GROUNDED THEORY',w:'A theory built from the data, through constant comparison: grounded theory.'},
+ {t:'"She lived among us for a year. She joined our rituals and wrote about our culture from the inside."',a:'ETHNOGRAPHY',w:'Long immersion in a group to understand its culture, through participant observation: ethnography.'},
+ {t:'"They studied one place in depth: this Tail, and only this Tail. Every document, every interview, every map they could get."',a:'CASE STUDY',w:'One bounded system (a person, a program, a place) studied in depth from many sources: a case study.'},
+ {t:'"He asked one old outlier to tell his life story, start to finish, and studied how he told it."',a:'NARRATIVE',w:'Individual stories and life histories, studied as stories: narrative research.'}
+];
+const PLANKS=[
+ {label:'MEMBER CHECKING',k:0,why:'Member checking means asking participants whether the findings ring true. That builds credibility.'},
+ {label:'THICK DESCRIPTION',k:1,why:'Thick description gives rich detail so readers can judge whether findings fit their own setting. That\'s transferability.'},
+ {label:'AUDIT TRAIL',k:2,why:'An audit trail records every decision so someone else could follow the path. That\'s dependability.'},
+ {label:'REFLEXIVE JOURNAL',k:3,why:'A reflexive journal tracks the researcher\'s own biases, so findings come from the data, not the researcher. That\'s confirmability.'},
+ {label:'RANDOM ASSIGNMENT',k:-1,why:'Random assignment is a quantitative tool. Qualitative studies don\'t randomize; they earn trust in other ways.'},
+ {label:'BIGGER SAMPLE',k:-1,why:'Qualitative samples are small and purposeful on purpose. Sample size isn\'t how qualitative research earns trust.'}
+];
+const CRIT=[['CREDIBILITY','≈ INTERNAL VALIDITY'],['TRANSFERABILITY','≈ EXTERNAL VALIDITY'],['DEPENDABILITY','≈ RELIABILITY'],['CONFIRMABILITY','≈ OBJECTIVITY']];
+const STREAMS=[
+ {t:'Survey 300 outliers first. Then interview a few to explain the surprising numbers.',seq:['QUAN','QUAL'],n:'EXPLANATORY SEQUENTIAL',w:'Numbers first, then words to explain them: explanatory sequential (QUAN → qual).'},
+ {t:'Interview outliers first to learn what matters to them. Then build a survey from their words and give it to many.',seq:['QUAL','QUAN'],n:'EXPLORATORY SEQUENTIAL',w:'Words first, then a survey built from them: exploratory sequential (QUAL → quan). Often used to develop an instrument.'},
+ {t:'Survey and interview at the same time, then compare where the two agree and disagree.',seq:['BOTH'],n:'CONVERGENT PARALLEL',w:'Both at once, then merged: convergent parallel (QUAN + QUAL).'}
+];
+const TICKETS=[
+ {t:'Is anyone in the Tail actually hungry? Should we open a kitchen at all?',a:0,w:'Before a program starts, asking whether there is a need is a needs assessment.'},
+ {t:'The cook tastes the soup while it\'s cooking and adds salt.',a:1,w:'Checking during the program in order to improve it is formative evaluation.'},
+ {t:'After one year: did the kitchen reduce hunger enough to keep funding it?',a:2,w:'Judging the outcome at the end, to decide whether to keep it, is summative evaluation.'},
+ {t:'Halfway through the season: what should we change about how we serve?',a:1,w:'Mid-program feedback used to improve it: formative.'},
+ {t:'Before building anything, ask the outliers what they lack most.',a:0,w:'Finding the gap between what is and what should be: a needs assessment.'},
+ {t:'At the end, compare the kitchen\'s total cost with its benefits in dollars.',a:2,w:'An end-of-program judgment in dollars is summative, and specifically a cost-benefit analysis.'}
+];
+const HATCH=['NEEDS ASSESSMENT','FORMATIVE','SUMMATIVE'];
+const CLAUSES=[
+ {t:'Participation is mandatory. The subject may not leave the study.',bad:true,w:'Participation must be voluntary, with the right to withdraw at any time without penalty.'},
+ {t:'The purpose, procedures and risks of the study were explained to the subject.',bad:false,w:'This one is fine. Explaining purpose, procedures and risks is part of informed consent.'},
+ {t:'The subject\'s results will be published with her full name and photo.',bad:true,w:'That breaks confidentiality. Data must be protected and identities kept private.'},
+ {t:'The subject was 15 at enrollment. No parent was asked, and neither was she.',bad:true,w:'Minors need a parent or guardian\'s permission AND the child\'s own assent.'},
+ {t:'The subject was told the study was about sleep. No debriefing will follow.',bad:true,w:'Deception is allowed only when justified, and participants must be debriefed afterward.'},
+ {t:'The study was reviewed by a review board before it began.',bad:false,w:'This one is fine on its face. Research with people must be reviewed by an IRB before it starts.'}
+];
+
+const ROOMS6=[
+/* ---------- 0 the tail: qualitative interviews + saturation ---------- */
+{ name:'tail',w:1200,c0:'#8a7a6e',c1:'#2a2220',spawn:60,
+  hints:["Walk up to each outlier and tap the hand to hear their story.","Keep listening. Watch the THEMES board. When new stories stop adding new themes, you've reached saturation.","Talk to all five outliers, then head right."],
+  init(){this.th=trig(save.jSaved?[[60,"The Tail. Where the Engine throws everyone it can't average. J-41: \"Nobody here has been measured in years. They just talk.\""]]:[[60,"The Tail. Where the Engine throws everyone it can't average. J-41 is somewhere down here."],[300,"No machines. No scores. Just people telling stories. Maybe one of them has seen her."]]);this.heard=save.run.qual?[0,1,2,3,4]:[]},
+  solids(){return solidsOf([[0,1200]])},
+  items(){return VOICES.map((v,i)=>({x:v.x,y:FLOOR-120,act:()=>{if(!this.heard.includes(i))this.heard.push(i);think(v.n+': '+v.s,7500);
+    if(this.heard.length===5&&!save.run.qual){save.run.qual=1;persist();setTimeout(()=>think("The last two stories added nothing new. Same three themes. That's saturation: you stop collecting when new data stops giving new themes. Words, not numbers. That's qualitative research.",9500),7600);unlock('qual')}}}))},
+  far(t){for(let i=0;i<14;i++){ctx.fillStyle=`rgba(40,30,28,${.3+.1*(i%3)})`;ctx.beginPath();ctx.arc(i*120,360,90+(i%4)*20,0,7);ctx.fill()}},
+  mid(t){
+    VOICES.forEach((v,i)=>outlierFig(v.x,v.n,t,this.heard.includes(i),i%2===0));
+    const th=[...new Set(this.heard.map(i=>VOICES[i].th).filter(x=>!x.startsWith('(')))];
+    rr(1030,100,160,170,6,'#1d1714');sign(1110,128,'THEMES',13,'#ffd166');th.forEach((x,i)=>sign(1110,160+i*28,x,10,'#f3ead2'));if(this.heard.length===5)sign(1110,255,'SATURATED',10,'#7fe0a0');
+    board(560,90,420,'QUALITATIVE RESEARCH: WORDS AND MEANING, IN A NATURAL SETTING. THE RESEARCHER IS THE INSTRUMENT.',10);
+    ctx.fillStyle='rgba(255,170,90,.6)';ctx.beginPath();ctx.ellipse(600,FLOOR-6,30,8,0,0,7);ctx.fill();glowDot(600,FLOOR-20,60+6*Math.sin(t*.1),'rgba(255,150,60,.3)');
+    floor([[0,1200]],'#1a1412');
+  },
+  exitOpen(){return !!save.run.qual} },
+
+/* ---------- 1 the listening tents: five traditions ---------- */
+{ name:'listen',w:1200,c0:'#8b7f6c',c1:'#2d2720',spawn:60,
+  hints:["Read the witness's statement on the board. Walk to the tent with the matching research tradition and tap the hand.","Essence of an experience → phenomenology. Theory from the data → grounded theory. A culture, from the inside → ethnography. One bounded thing in depth → case study. A life story → narrative.","Order: phenomenology, grounded theory, ethnography, case study, narrative."],
+  init(){this.th=trig([[60,"Researchers came down here once. Five of them, each in their own way. The outliers still remember how."]]);this.k=save.run.traditions?5:0;this.xs=[250,420,590,760,930]},
+  solids(){const s=solidsOf([[0,1200]]);if(this.k<5)s.push({x:1090,y:FLOOR-230,w:30,h:230});return s},
+  items(){if(this.k>=5)return[];return this.xs.map((x,i)=>({x,y:FLOOR-130,act:()=>{const w=WIT[this.k];if(TRAD[i]===w.a){think(w.w,7000);this.k++;if(this.k>=5){save.run.traditions=1;persist();unlock('traditions')}}else{missed();think(`That's the ${TRAD[i].toLowerCase()} tent. Read the statement again: what did the researcher want to understand?`,6000)}}}))},
+  far(t){for(let i=0;i<12;i++){ctx.fillStyle='rgba(50,40,32,.4)';ctx.beginPath();ctx.moveTo(i*110,380);ctx.lineTo(i*110+60,250+(i%3)*30);ctx.lineTo(i*110+120,380);ctx.fill()}},
+  mid(t){
+    if(this.k<5)board(590,195,600,'WITNESS '+(this.k+1)+' OF 5: '+WIT[this.k].t,11);else board(590,195,400,'ALL FIVE TRADITIONS NAMED',12,'#7fe0a0');
+    this.xs.forEach((x,i)=>{ctx.fillStyle='#2a221c';ctx.beginPath();ctx.moveTo(x-60,FLOOR);ctx.lineTo(x,FLOOR-140);ctx.lineTo(x+60,FLOOR);ctx.fill();ctx.fillStyle='#120e0b';ctx.beginPath();ctx.moveTo(x-18,FLOOR);ctx.lineTo(x,FLOOR-60);ctx.lineTo(x+18,FLOOR);ctx.fill();glowDot(x,FLOOR-20,22,'rgba(255,170,90,.25)');plate(x,FLOOR-160,120,22,TRAD[i],9)});
+    [0,1,2,3,4].forEach(i=>lamp(1105,FLOOR-250-i*16,this.k>i));if(this.k<5)rect(1090,FLOOR-230,30,230,'#1c1714');
+    floor([[0,1200]],'#1a1412');
+  },
+  exitOpen(){return this.k>=5} },
+
+/* ---------- 2 the trust bridge (carry) ---------- */
+{ name:'bridge',w:1300,c0:'#7d7468',c1:'#25201c',spawn:60,fallX:300,
+  hints:["Pick up a plank, carry it to the edge of the gap and tap the hand to lay it in the next slot. Tap away from the gap to set a plank down.","Each slot is one way qualitative research earns trust. Two planks are quantitative tools and will break.","Credibility: member checking. Transferability: thick description. Dependability: audit trail. Confirmability: reflexive journal."],
+  init(){this.th=trig([[60,"A broken bridge. Each gap needs a plank, and each plank is a way to make a study trustworthy without any numbers."]]);
+    this.slot=[false,false,false,false];const spots=[100,150,200,250,300,350];const ord=shuffle([0,1,2,3,4,5]);this.pl=ord.map((k,i)=>Object.assign({},PLANKS[k],{x:spots[i],fy:FLOOR}));
+    if(save.run.trust){this.slot=[true,true,true,true];this.pl.forEach(p=>{if(p.k>=0)p.placed=true;else p.gone=true})}},
+  nxt(){return this.slot.indexOf(false)},
+  solids(){const s=solidsOf([[0,400],[840,1300]]);this.slot.forEach((f,i)=>{if(f)s.push({x:400+i*110,y:FLOOR,w:110,h:140})});return s},
+  items(){const n=this.nxt();if(P.carry){return n>=0?[{x:400+n*110+10,y:FLOOR-120,act:()=>this.lay(n)}]:[]}return pickables(this.pl,c=>holdItem(c))},
+  drop(){dropHere()},
+  lay(i){const c=P.carry;P.carry=null;c.held=false;
+    if(c.k===i){c.placed=true;this.slot[i]=true;think(c.why,6500);if(this.nxt()<0){save.run.trust=1;persist();setTimeout(()=>think("Credibility, transferability, dependability, confirmability. Qualitative research's own version of validity and reliability. Lincoln and Guba called it trustworthiness.",8000),6600);unlock('trust')}}
+    else{c.x=340;c.fy=FLOOR;missed();think(c.k<0?c.why:`Wrong gap. This one needs ${CRIT[i][0].toLowerCase()}. ${c.why}`,7500)}},
+  far(t){for(let x=0;x<1300*.35+W+300;x+=180)rect(x,90,8,300,'rgba(60,50,40,.4)')},
+  mid(t){
+    board(620,80,520,'TRUSTWORTHINESS: HOW QUALITATIVE RESEARCH EARNS TRUST (LINCOLN & GUBA)',11);
+    CRIT.forEach(([a,b],i)=>{const x=455+i*110;board(x,FLOOR-170,106,a,9,this.slot[i]?'#7fe0a0':'#ffd166');b.replace('≈ ','≈ ').split(' ').reduce((a,w)=>{if(a.length&&a[a.length-1].length+w.length<11)a[a.length-1]+=' '+w;else a.push(w);return a},[]).forEach((l,j)=>sign(x,FLOOR-132+j*11,l,8,'rgba(236,240,238,.75)'));
+      if(this.slot[i]){rr(400+i*110,FLOOR,110,12,2,'#8a6f4a');rect(400+i*110,FLOOR+12,110,3,'rgba(0,0,0,.4)')}else{ctx.strokeStyle='rgba(255,220,150,.25)';ctx.setLineDash([6,6]);ctx.strokeRect(402+i*110,FLOOR,106,10);ctx.setLineDash([])}});
+    let near=null,nd=130;this.pl.forEach(c=>{if(c.held||c.placed||c.gone)return;const d=Math.abs(P.x+11-c.x);if(d<nd){nd=d;near=c}});
+    this.pl.forEach(c=>{if(c.held||c.placed||c.gone)return;rr(c.x-24,c.fy-10,48,10,2,c.k<0?'#7a6a5a':'#8a6f4a');if(c===near&&!P.carry)drawTag(c.x,c.fy-16,c.label);else glowDot(c.x,c.fy-6,14,'rgba(255,220,160,.25)')});
+    floor([[0,400],[840,1300]],'#1a1412');ctx.fillStyle=grad(FLOOR,H,'rgba(0,0,0,.3)','rgba(0,0,0,.95)');ctx.fillRect(400,FLOOR+16,440,H);
+  },
+  exitOpen:()=>true },
+
+/* ---------- 3 the streams: mixed methods ---------- */
+{ name:'streams',w:1150,c0:'#76848a',c1:'#222a2e',spawn:60,
+  hints:["Read the study. Open the gates in the order the study collects its data: numbers (QUAN), words (QUAL), or both at once.","Numbers first then words → QUAN then QUAL. Words first then numbers → QUAL then QUAN. Same time → BOTH.","Study 1: QUAN, then QUAL. Study 2: QUAL, then QUAN. Study 3: BOTH."],
+  init(){this.th=trig([[60,"Two streams feed the lake: one of numbers, one of words. Some studies need both."]]);this.k=save.run.mixed?3:0;this.seq=[];this.flow={QUAN:0,QUAL:0}},
+  solids(){const s=solidsOf([[0,1150]]);if(this.k<3)s.push({x:1040,y:FLOOR-230,w:30,h:230});return s},
+  items(){if(this.k>=3)return[];return[['QUAN',330],['QUAL',540],['BOTH',750]].map(([g,x])=>({x,y:FLOOR-120,act:()=>this.pull(g)}))},
+  pull(g){const S=STREAMS[this.k],want=S.seq[this.seq.length];
+    if(g!==want){missed();this.seq=[];this.flow={QUAN:0,QUAL:0};think(`Not yet. Read it again: which comes first in this study, the numbers or the words, or both at the same time?`,6000);return}
+    this.seq.push(g);if(g==='BOTH')this.flow={QUAN:120,QUAL:120};else this.flow[g]=120;
+    if(this.seq.length===S.seq.length){think(S.w,7500);this.k++;this.seq=[];if(this.k>=3){save.run.mixed=1;persist();unlock('mixed')}}},
+  update(){for(const k in this.flow)if(this.flow[k])this.flow[k]--},
+  far(t){for(let x=0;x<1150*.35+W+300;x+=160)rect(x,120,40,260,'rgba(70,85,90,.3)')},
+  mid(t){
+    if(this.k<3)board(560,180,560,'STUDY '+(this.k+1)+' OF 3: '+STREAMS[this.k].t,11);else board(560,180,400,'THE LAKE IS FULL',12,'#7fe0a0');
+    [['QUAN',330,'#5da9ff','NUMBERS'],['QUAL',540,'#ffb3cb','WORDS']].forEach(([g,x,c,n])=>{rect(x-10,250,20,FLOOR-310,'#1a2226');if(this.flow[g]){ctx.fillStyle=c;for(let i=0;i<5;i++){const y=258+((t*4+i*30)%(FLOOR-320));ctx.fillRect(x-4,y,8,14)}}sign(x,244,n,10,c)});
+    ctx.fillStyle='rgba(120,140,200,.35)';ctx.beginPath();ctx.ellipse(440,FLOOR-40,170,14,0,0,7);ctx.fill();
+    [[330,'QUAN GATE'],[540,'QUAL GATE'],[750,'BOTH AT ONCE']].forEach(([x,n])=>{rr(x-16,FLOOR-90,32,90,4,'#1a2022');plate(x,FLOOR-110,110,22,n,9)});
+    sign(560,FLOOR-160,this.seq.length?'SO FAR: '+this.seq.join(' → '):'',11,'#ffd166');
+    board(900,250,220,'CAPITALS = PRIORITY. ARROW = ORDER. QUAN → qual MEANS NUMBERS FIRST, AND THEY MATTER MORE.',9);
+    [0,1,2].forEach(i=>lamp(1055,FLOOR-250-i*16,this.k>i));if(this.k<3)rect(1040,FLOOR-230,30,230,'#1c2224');
+    floor([[0,1150]],'#121618');
+  },
+  exitOpen(){return this.k>=3} },
+
+/* ---------- 4 the soup kitchen: program evaluation ---------- */
+{ name:'kitchen',w:1150,c0:'#8f7d68',c1:'#2e251c',spawn:60,
+  hints:["Read the ticket on the board, then drop it in the right hatch: NEEDS ASSESSMENT, FORMATIVE or SUMMATIVE.","Before the program: needs assessment. During, to improve it: formative. After, to judge it: summative.","Tickets in order: needs, formative, summative, formative, needs, summative."],
+  init(){this.th=trig([[60,"The outliers run a soup kitchen. Someone wants to know if it works. That's program evaluation."]]);this.k=save.run.progeval?6:0},
+  solids(){const s=solidsOf([[0,1150]]);if(this.k<6)s.push({x:1040,y:FLOOR-230,w:30,h:230});return s},
+  items(){if(this.k>=6)return[];return[330,560,790].map((x,i)=>({x,y:FLOOR-130,act:()=>{const tk=TICKETS[this.k];if(tk.a===i){think(tk.w,6500);this.k++;if(this.k>=6){save.run.progeval=1;persist();setTimeout(()=>think("When the cook tastes the soup, that's formative. When the guests taste it, that's summative.",7000),6600);unlock('progeval')}}else{missed();think(`That's the ${HATCH[i].toLowerCase()} hatch. Is this ticket before the program, during it, or judging it at the end?`,6000)}}}))},
+  far(t){for(let i=0;i<10;i++)rect(i*140,140,90,180,'rgba(70,55,40,.3)')},
+  mid(t){
+    if(this.k<6)board(560,200,540,'TICKET '+(this.k+1)+' OF 6: '+TICKETS[this.k].t,11);else board(560,200,400,'EVERY TICKET FILED',12,'#7fe0a0');
+    [[330,'BEFORE'],[560,'DURING'],[790,'AFTER']].forEach(([x,w],i)=>{rr(x-55,FLOOR-130,110,90,6,'#1d1611');rr(x-40,FLOOR-115,80,40,4,'#0c0806');plate(x,FLOOR-150,130,22,HATCH[i],9);sign(x,FLOOR-20,w,10,'#ffd166')});
+    ctx.fillStyle='#2a2018';ctx.beginPath();ctx.ellipse(160,FLOOR-30,50,30,0,0,Math.PI);ctx.fill();for(let i=0;i<3;i++){ctx.strokeStyle=`rgba(255,240,220,${.15+.1*Math.sin(t*.05+i)})`;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(140+i*20,FLOOR-40);ctx.quadraticCurveTo(130+i*20+Math.sin(t*.04+i)*10,FLOOR-80,145+i*20,FLOOR-120);ctx.stroke()}
+    outlierFig(210,'+2.8',t,false,false);
+    board(945,262,180,'COST-BENEFIT: OUTCOMES IN DOLLARS. COST-EFFECTIVENESS: COST PER UNIT OF OUTCOME.',9);
+    [0,1,2,3,4,5].forEach(i=>lamp(1055,FLOOR-250-i*16,this.k>i));if(this.k<6)rect(1040,FLOOR-230,30,230,'#1c1714');
+    floor([[0,1150]],'#1a1412');
+  },
+  exitOpen(){return this.k>=6} },
+
+/* ---------- 5 the consent archive: research ethics ---------- */
+{ name:'consent',w:1520,c0:'#7a7d86',c1:'#24262c',spawn:60,
+  hints:["This is the Institute's consent form for Subject 7-41. Tap the stamp under each clause that breaks research ethics.","Look for: no right to leave, no confidentiality, no parent permission or child assent, deception without debriefing. Two clauses are fine.","Stamp clauses 1, 3, 4 and 5."],
+  init(){this.th=trig([[60,"An archive at the bottom of the Tail. Thousands of consent forms. One has my number on it."],[1150,"There's something on the high shelf."]]);this.f=save.run.irb?CLAUSES.map(c=>c.bad):CLAUSES.map(()=>false);this.done=!!save.run.irb;this.xs=[180,340,500,660,820,980]},
+  solids(){const s=[...solidsOf([[0,1520]]),{x:1160,y:FLOOR-50,w:50,h:50},{x:1240,y:FLOOR-110,w:100,h:12}];if(!this.done)s.push({x:1410,y:FLOOR-230,w:30,h:230});return s},
+  items(){const it=this.done?[]:this.xs.map((x,i)=>({x,y:FLOOR-110,act:()=>this.stamp(i)}));if(!save.run.unsigned)it.push({x:1290,y:FLOOR-170,fy:FLOOR-110,act:()=>{save.run.unsigned=1;persist();think("My original consent form. Subject 7-41. The signature line is blank. I never agreed to any of this.",8000)}});return it},
+  stamp(i){const c=CLAUSES[i];if(!c.bad){missed();think(c.w,7000);return}
+    this.f[i]=!this.f[i];if(this.f[i])think(c.w,6500);
+    if(CLAUSES.every((c,j)=>c.bad===this.f[j])){this.done=true;save.run.irb=1;persist();setTimeout(()=>think("Four violations. Every one of them is why review boards exist. Respect for persons, beneficence, justice: the Belmont Report, written after Tuskegee.",8500),6600);unlock('irb')}},
+  far(t){for(let x=0;x<1520*.35+W+300;x+=70)rect(x,60,50,320,'rgba(80,84,92,.25)')},
+  mid(t){
+    rr(100,90,960,240,6,'#e9e2d0');rr(110,100,940,220,4,'#f4efe2');sign(580,126,'INSTITUTE FOR NORMATIVE RESEARCH · CONSENT TO PARTICIPATE · SUBJECT 7-41',11,'#3a3228');
+    const fs=Math.round(10*TS());ctx.font=`700 ${fs}px Karla, sans-serif`;
+    this.xs.forEach((x,i)=>{const L=wrapLines((i+1)+'. '+CLAUSES[i].t,140);ctx.textAlign='center';ctx.fillStyle='#2a241c';L.forEach((l,j)=>ctx.fillText(l,x,160+j*fs*1.3));
+      if(this.f[i]){ctx.save();ctx.translate(x,280);ctx.rotate(-.15);ctx.strokeStyle='#c0263f';ctx.lineWidth=3;ctx.strokeRect(-52,-16,104,30);sign(0,6,'VIOLATION',13,'#c0263f');ctx.restore()}
+      rr(x-14,FLOOR-80,28,80,4,'#1a2022');rr(x-20,FLOOR-92,40,14,3,'#7a2346')});
+    rect(1160,FLOOR-50,50,50,'#1e2124');rect(1240,FLOOR-110,100,12,'#2a2e33');rect(1286,FLOOR-98,6,98,SIL);
+    if(!save.run.unsigned){rr(1270,FLOOR-128,40,18,2,'#e9e2d0');glowDot(1290,FLOOR-120,20,'rgba(255,240,200,.3)')}
+    if(!this.done)rect(1410,FLOOR-230,30,230,'#1c1e22');
+    floor([[0,1520]],'#121417');
+  },
+  exitOpen(){return this.done} },
+
+/* ---------- 6 the edge: withdraw ---------- */
+{ name:'edge',w:1400,c0:'#a59a8e',c1:'#3a3230',spawn:60,
+  hints:["Keep walking right. Every participant has one right the Institute tried to take away.","Find the door at the end of the Tail and tap the hand."],
+  init(){const a=[[60,"The end of the curve. Past this point, there's no distribution at all."],[420,"RESPECT FOR PERSONS. They never asked us."],[640,"BENEFICENCE. They never cared whether it hurt."],[860,"JUSTICE. They only ever took from people like us."],[1050,"The Institute wasn't studying outliers. It was building a mean with nobody like us in it."]];
+    if(!save.jSaved&&!save.run.jFound)a.splice(1,0,[300,"Someone's sitting at the edge. Pink number. +3.1."]);this.th=trig(a)},
+  solids(){return solidsOf([[0,1400]])},
+  items(){if(this.going)return[];return[{x:1250,y:FLOOR-120,act:()=>{this.going=1;save.done.secret=save.run.unsigned?1:save.done.secret;persist();think(save.run.unsigned?"\"I never signed. I withdraw anyway.\"":"\"I withdraw from this study.\"",4000);setTimeout(()=>startEnd(),2500)}}]},
+  update(){if(!save.jSaved&&!save.run.jFound&&P.x>300){save.run.jFound=1;persist();think("J-41: \"You came down here for me? Nobody's ever come down here for anybody.\"",7000)}},
+  far(t){ctx.fillStyle='rgba(255,240,220,.08)';for(let i=0;i<6;i++){ctx.beginPath();ctx.arc(1400*.35+W,250,200+i*80,0,7);ctx.fill()}},
+  mid(t){
+    if(!save.jSaved&&!save.run.jFound)drawJ41(330,FLOOR-58,-1,0,false,false);
+    [[480,'RESPECT FOR PERSONS'],[700,'BENEFICENCE'],[920,'JUSTICE']].forEach(([x,n])=>{const lit=P.x>x-80;rr(x-20,FLOOR-220,40,220,4,lit?'#d9cdb5':'#3a3430');if(lit)glowDot(x,FLOOR-120,60,'rgba(255,240,200,.2)');plate(x,FLOOR-240,150,22,n,9)});
+    rr(1210,FLOOR-180,90,180,4,'#f4efe2');glowDot(1255,FLOOR-90,100+8*Math.sin(t*.05),'rgba(255,245,220,.4)');plate(1255,FLOOR-200,190,24,'WITHDRAW FROM STUDY',10);
+    sign(1255,FLOOR-140,'WITHOUT PENALTY',9,'#5a4a3a');
+    floor([[0,1400]],'#1a1614');
+  },
+  exitOpen:()=>false }
+];
+
+/* ---------- chapter 5 + 6 endings ---------- */
+function drawEngineEnd(t){
+  const saved=!!save.jSaved;ctx.fillStyle=grad(0,H,'#0b0a0d','#020203');ctx.fillRect(0,0,W,H);
+  const k=Math.min(1,endT/300);
+  for(let i=0;i<80;i++){const x=(i*127)%W,y=(H-((i*89+endT*5)%(H+40)));rect(x,y,1,14,'rgba(214,51,108,.12)')}
+  const ey=120-k*60;ctx.fillStyle='#120d16';ctx.beginPath();ctx.arc(W/2,ey,80,0,7);ctx.fill();
+  if(saved)glowDot(W/2,ey,120+10*Math.sin(t*.06),'rgba(214,51,108,.4)');else glowDot(W/2,ey,60*(1-k),'rgba(214,51,108,.4)');
+  const jy=200+k*180;
+  glowDot(W/2-30,jy-20,50,'rgba(255,220,235,.18)');if(saved)glowDot(W/2+30,jy-14,50,'rgba(255,220,235,.18)');ctx.save();ctx.translate(W/2-30,jy);ctx.rotate(Math.sin(t*.03)*.3);drawJune(-11,-40,1,0,false,true);ctx.restore();
+  if(saved){ctx.save();ctx.translate(W/2+30,jy+6);ctx.rotate(-Math.sin(t*.03)*.3);drawJ41(-11,-40,-1,0,false,true);ctx.restore()}
+  else{const fy=380+k*120;glowDot(W/2+120,fy,22,'rgba(214,51,108,.5)');sign(W/2+120,fy+5,'+3.1',12,'#ffb3cb')}
+  vignette(.85);grain(.12);
+  if(endT>180){ctx.globalAlpha=Math.min(1,(endT-180)/80);sign(W/2,250,saved?"The Engine spat us out together.":"The Engine is dark. She's still falling.",21,'#f4efe6');ctx.globalAlpha=1}
+  if(endT>300){ctx.globalAlpha=Math.min(1,(endT-300)/60);sign(W/2,500,'NEXT: THE TAIL',13,'rgba(140,240,235,.85)');ctx.globalAlpha=1}
+}
+function drawTailEnd(t){
+  const k=Math.min(1,endT/300);ctx.fillStyle=grad(0,H,`rgb(${30+k*200},${28+k*190},${30+k*170})`,`rgb(${12+k*120},${10+k*100},${12+k*90})`);ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle=`rgba(255,255,255,${.25*(1-k)})`;ctx.lineWidth=3;ctx.beginPath();for(let x=0;x<=W;x+=8){const z=(x-W/2)/150,y=FLOOR-260*Math.exp(-z*z/2)*(1-k*.9);x?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke();
+  rect(0,FLOOR,W,H-FLOOR,`rgba(20,18,16,${1-k*.6})`);
+  const wx=W/2-140+k*180;drawJune(wx,FLOOR-58,1,endT,endT<300,false);drawJ41(wx+40,FLOOR-58,1,endT,endT<300,false);
+  glowDot(W-80,FLOOR-120,160,'rgba(255,250,235,.45)');
+  vignette(.6);grain(.08);
+  const L=[[150,'Participation is voluntary.'],[230,'You may withdraw at any time, without penalty.']];if(save.run.unsigned)L.push([310,'I never signed. None of it was ever consented.']);
+  L.forEach(([at,s],i)=>{if(endT>at){ctx.globalAlpha=Math.min(1,(endT-at)/70);sign(W/2,170+i*36,s,20,'#1a1614');ctx.globalAlpha=1}});
+  if(endT>380){ctx.globalAlpha=Math.min(1,(endT-380)/40);sign(W/2,500,'OUTLIER · WING ONE COMPLETE',14,'#3a2a30');ctx.globalAlpha=1}
+}
+
+const RECALL5=[
+ {q:"Reporting the mean and SD of the data you collected is ___ statistics.",o:['descriptive','inferential','nonparametric'],a:0,w:"Descriptive statistics summarize your data. Inferential statistics generalize from a sample to a population."},
+ {q:"Which correlation is stronger?",o:['r = −.80','r = +.30','They are equal'],a:0,w:"The sign shows direction; the size shows strength. −.80 is stronger than +.30."},
+ {q:"Rejecting a null hypothesis that is actually true is a ___.",o:['Type I error','Type II error','correct decision'],a:0,w:"Type I = a false alarm (probability α). Type II = missing a real effect (probability β)."},
+ {q:"Power equals 1 minus ___.",o:['beta','alpha','the p-value'],a:0,w:"Power = 1 − β, the chance of detecting a real effect. Larger samples and effects raise it."},
+ {q:"The same clients measured before and after treatment: use a ___.",o:['paired t-test','independent t-test','chi-square'],a:0,w:"Same people twice = paired (dependent) t. Two separate groups = independent t."},
+ {q:"Comparing three or more groups on one outcome: use a ___.",o:['one-way ANOVA','t-test','Pearson r'],a:0,w:"Three or more groups, one IV = one-way ANOVA. Post hoc tests show which groups differ."},
+ {q:"Counts of people in categories call for ___.",o:['chi-square','ANOVA','a paired t-test'],a:0,w:"Chi-square is the nonparametric test for frequencies in nominal categories."},
+ {q:"Very high scorers score closer to average when retested. That's ___.",o:['regression to the mean','the Hawthorne effect','a Type I error'],a:0,w:"Extreme scores contain more chance error, so retest scores drift toward the mean."}
+];
+const RECALL6=[
+ {q:"Studying the essence of a shared lived experience is ___.",o:['phenomenology','ethnography','grounded theory'],a:0,w:"Phenomenology = essence of an experience. Ethnography = culture. Grounded theory = a theory from the data."},
+ {q:"Building a new theory directly from interview data is ___.",o:['grounded theory','a case study','narrative research'],a:0,w:"Grounded theory uses constant comparison and coding until a theory emerges."},
+ {q:"Asking participants whether your findings ring true is ___.",o:['member checking','triangulation','an audit trail'],a:0,w:"Member checking builds credibility. Triangulation uses several sources. An audit trail supports dependability."},
+ {q:"Credibility is the qualitative version of ___.",o:['internal validity','external validity','reliability'],a:0,w:"Credibility ≈ internal validity, transferability ≈ external validity, dependability ≈ reliability, confirmability ≈ objectivity."},
+ {q:"Survey first, then interviews to explain the numbers: a ___ design.",o:['explanatory sequential','exploratory sequential','convergent parallel'],a:0,w:"Explanatory = explain the numbers (QUAN → qual). Exploratory = words first (QUAL → quan)."},
+ {q:"Evaluation done during a program in order to improve it is ___.",o:['formative','summative','a needs assessment'],a:0,w:"Formative = during, to improve. Summative = at the end, to judge. Needs assessment = before."},
+ {q:"A child participant needs a parent's permission plus the child's own ___.",o:['assent','debriefing','anonymity'],a:0,w:"Parental permission + the minor's assent."},
+ {q:"The Belmont Report's principles: respect for persons, beneficence and ___.",o:['justice','fidelity','confidentiality'],a:0,w:"Respect for persons, beneficence and justice, written after the Tuskegee study."}
+];
 /* ================= chapters & state ================= */
 const CHAPTERS=[
  {id:'ch1',n:1,t:'Intake',s:'Scales, norms, mean and skew, standard scores, SEM',rooms:ROOMS1,recall:RECALL1,end:'fall',next:'Chapter 2, The Calibration Floor, is next.'},
  {id:'ch2',n:2,t:'The Calibration Floor',s:'Reliability, validity, sensitivity, item analysis, test bias',rooms:ROOMS2,recall:RECALL2,end:'mirror',next:'Chapter 3, The Specimen Archive, is next.'},
- {id:'ch3',n:3,t:'The Specimen Archive',s:'The instruments, intake, the MSE, DSM-5-TR, risk',rooms:ROOMS3,recall:RECALL3,end:'helmet',test:true,next:'Chapter 4, The Trial Floors, is coming next.'},
- {n:4,t:'The Trial Floors',s:'Hypotheses, sampling, designs, threats to validity'},
- {n:5,t:'The Mean Engine',s:'Statistics and choosing the right test'},
- {n:6,t:'The Tail',s:'Qualitative research, evaluation, ethics, the ending'}
+ {id:'ch3',n:3,t:'The Specimen Archive',s:'The instruments, intake, the MSE, DSM-5-TR, risk',rooms:ROOMS3,recall:RECALL3,end:'helmet',next:'Chapter 4, The Trial Floors, is next.'},
+ {id:'ch4',n:4,t:'The Trial Floors',s:'Hypotheses, sampling, designs, threats to validity',rooms:ROOMS4,recall:RECALL4,end:'lift',test:true,next:'Chapter 5, The Mean Engine, is next.'},
+ {id:'ch5',n:5,t:'The Mean Engine',s:'Statistics, Type I and II errors, power, choosing the right test',rooms:ROOMS5,recall:RECALL5,end:'engine',test:true,next:'Chapter 6, The Tail, is next.'},
+ {id:'ch6',n:6,t:'The Tail',s:'Qualitative research, mixed methods, evaluation, research ethics',rooms:ROOMS6,recall:RECALL6,end:'tail',test:true,next:'That\'s the end of Outlier, the Assessment and Research wing. More wings are coming.'}
 ];
 if(save.active===undefined){save.active=save.room>0&&!save.done.ch1;save.ch=0}
 let chI=save.ch||0,ROOMS=CHAPTERS[chI].rooms||ROOMS1;
@@ -1225,12 +1968,12 @@ let mode='hub',ri=0,room=ROOMS1[2],cam=0,T=0,hot=null,caughtT=0,endT=0,roomT=0,h
 const P={x:110,y:FLOOR-58,w:22,h:58,vx:0,vy:0,on:false,face:1,step:0,carry:null};
 const fade={a:0,dir:0,cb:null};
 function fadeTo(cb){if(fade.dir)return;fade.dir=1;fade.cb=cb}
-function loadRoom(i){ri=i;room=ROOMS[i];P.carry=null;room.init();P.x=room.spawn;P.y=FLOOR-58;P.vx=P.vy=0;save.ch=chI;save.room=i;persist();cam=Math.max(0,Math.min(room.w-W,P.x+11-W*.45));roomT=0;hintLvl=0;$('bHint').classList.remove('pulse')}
+function loadRoom(i){trail=[];ri=i;room=ROOMS[i];P.carry=null;room.init();P.x=room.spawn;P.y=FLOOR-58;P.vx=P.vy=0;save.ch=chI;save.room=i;persist();cam=Math.max(0,Math.min(room.w-W,P.x+11-W*.45));roomT=0;hintLvl=0;$('bHint').classList.remove('pulse')}
 function respawn(x){P.x=x;P.y=FLOOR-58;P.vx=P.vy=0;if(P.carry){P.carry.held=false;P.carry.x=x+40;P.carry.fy=FLOOR;P.carry=null}}
 function caught(){if(mode!=='play')return;mode='caught';caughtT=55}
 const overlap=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
 function missed(w){room.misses=(room.misses||0)+(w||1);if(room.misses>=5){room.misses=0;hint(true)}}
-const SKIPFILES={intake:['z'],sorting:['noir'],normline:['norm'],balance:['center'],bell:['curve'],error:['sem'],relbay:['relTypes'],length:['relFactors'],vault:['valTypes'],screen:['sensSpec'],items:['items'],fair:['bias'],archive:['intake'],helmet:['wechsler'],inkblot:['projective'],truefalse:['mmpi'],mindwin:['mse'],dsm:['dsm'],net:['risk']};
+const SKIPFILES={intake:['z'],sorting:['noir'],normline:['norm'],balance:['center'],bell:['curve'],error:['sem'],relbay:['relTypes'],length:['relFactors'],vault:['valTypes'],screen:['sensSpec'],items:['items'],fair:['bias'],archive:['intake'],helmet:['wechsler'],inkblot:['projective'],truefalse:['mmpi'],mindwin:['mse'],dsm:['dsm'],net:['risk'],recruit:['hyp'],sampling:['sampling'],wheel:['assign'],blind:['blind'],sabotage:['threatsInt'],watched:['threatsExt'],jfile:['designs'],sea:['descinf'],corr:['corr'],court:['pvals'],power:['power'],chooser:['tests'],core:['regress'],tail:['qual'],listen:['traditions'],bridge:['trust'],streams:['mixed'],kitchen:['progeval'],consent:['irb']};
 function hint(auto){if(mode!=='play'&&mode!=='caught')return;const hs=room.hints||[];if(!hs.length)return;
   if(!auto&&(room.hintsSeen||0)>=hs.length){$('skip').hidden=false;paused=true;return}
   think(hs[Math.min(hintLvl,hs.length-1)],9000,true);if(!auto)room.hintsSeen=(room.hintsSeen||0)+1;hintLvl=Math.min(hintLvl+1,hs.length-1);$('bHint').classList.remove('pulse');
@@ -1243,9 +1986,11 @@ $('bHint').onclick=hint;
 
 function updatePlay(){
   roomT++;if(roomT===60*45){$('bHint').classList.add('pulse');if(SET().autoHint&&hintLvl===0)hint()}
+  let ride=null,rb=null;if(room.movers&&P.on){for(const m of room.movers()){if(Math.abs(P.y+P.h-m.y)<4&&P.x+P.w>m.x&&P.x<m.x+m.w){ride=m.id;rb=m;break}}}
   room.update&&room.update(T);
+  if(ride!=null){const m=room.movers().find(q=>q.id===ride);if(m){P.x+=m.x-rb.x;P.y+=m.y-rb.y}}
   if(mode!=='play')return;
-  const ax=key.right-key.left;P.vx=ax*3.1;if(ax){P.face=ax;if(!save.run.moved){save.run.moved=1}}
+  const ax=room.hiding?0:key.right-key.left;P.vx=ax*3.1;if(room.hiding)jumpQ=false;if(ax){P.face=ax;if(!save.run.moved){save.run.moved=1}}
   if(jumpQ&&P.on){P.vy=-11.6;P.on=false}jumpQ=false;
   P.vy=Math.min(P.vy+.6,14);
   P.x+=P.vx;if(P.x<0)P.x=0;if(P.x>room.w-22)P.x=room.w-22;
@@ -1263,6 +2008,7 @@ function updatePlay(){
   if(actQ){if(hot)hot.act();else if(P.carry&&room.drop)room.drop()}actQ=false;
   (room.th||[]).forEach(o=>{if(!o.done&&P.x>=o.x){o.done=true;think(o.t,6000)}});
   if(P.x>room.w-40&&room.exitOpen()&&ri<ROOMS.length-1)fadeTo(()=>loadRoom(ri+1));
+  trail.push({x:P.x,y:P.y,f:P.face,s:P.step,m:!!P.vx&&P.on,a:!P.on});if(trail.length>24)trail.shift();
   const ct=Math.max(0,Math.min(room.w-W,P.x+11-W*.45));cam+=(ct-cam)*.12;
 }
 function drawRoom(t){
@@ -1272,6 +2018,7 @@ function drawRoom(t){
   ctx.save();ctx.translate(-cam,0);room.mid&&room.mid(t);
   if(room.n&&room.n.on&&!(room.n.delay>0))drawOrderly(room.n,t);
   if(room.possess){drawJune(room.jx-11,FLOOR-58,1,0,false,false);drawHelmet(room.jx+1,FLOOR-62);drawSpec(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else drawJune(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on);
+  if(trail.length>10&&((chI===3&&save.run.jFree&&room.name!=='blind')||(chI===4&&!(room.name==='core'&&P.x>950))||(chI===5&&(save.jSaved||save.run.jFound)))){const q=trail[0];drawJ41(q.x-18*q.f,q.y,q.f,q.s,q.m,q.a,.92)}
   if(P.carry){if(P.carry.label)drawTag(P.x+11,P.y-12,P.carry.label,'rgba(255,232,180,.97)')}
   room.front&&room.front(t);
   if(hot&&mode==='play'){const y=(hot.y||FLOOR-120)-12+Math.sin(t*.12)*4;ctx.fillStyle='rgba(255,240,245,.92)';ctx.beginPath();ctx.moveTo(hot.x,y-8);ctx.lineTo(hot.x+7,y);ctx.lineTo(hot.x,y+8);ctx.lineTo(hot.x-7,y);ctx.fill()}
@@ -1284,7 +2031,7 @@ function drawRoom(t){
 
 /* ---------- chapter endings ---------- */
 const TAILNUMS=['+2.8','−3.2','+3.4','−2.6','+4.1','−3.9','+2.5','+3.1','−2.9','+3.7','−4.4','+2.7'];
-function startEnd(){if(mode==='end')return;mode='end';endT=0;$('pad').hidden=true;$('bAct').classList.remove('hot');save.active=false;save.room=0;persist()}
+function startEnd(){if(mode==='end')return;mode='end';$('thought').classList.remove('on');endT=0;$('pad').hidden=true;$('bAct').classList.remove('hot');save.active=false;save.room=0;persist()}
 function drawFall(t){
   ctx.fillStyle=grad(0,H,'#0a0c0e','#020203');ctx.fillRect(0,0,W,H);
   const k=Math.min(1,endT/320),jy=60+k*300,rot=endT*.03;
@@ -1320,7 +2067,18 @@ function drawHelmetEnd(t){
   if(endT>190){ctx.globalAlpha=Math.min(1,(endT-190)/80);sign(W/2,110,'Somewhere, someone is wearing a helmet.',20,'#f4efe6');ctx.globalAlpha=1}
   if(endT>290){ctx.globalAlpha=Math.min(1,(endT-290)/70);sign(W/2,150,'Every time they move, I move.',20,'#ffb3cb');ctx.globalAlpha=1}
 }
-function drawEnd(t){(CHAPTERS[chI].end==='mirror'?drawMirror:CHAPTERS[chI].end==='helmet'?drawHelmetEnd:drawFall)(t);if(mode==='end'&&++endT===430)openNotebook()}
+function drawLiftEnd(t){
+  ctx.fillStyle=grad(0,H,'#0c0e11','#030405');ctx.fillRect(0,0,W,H);
+  const off=(endT*3)%60;for(let y=-60+off;y<H;y+=60)rect(W/2-120,y,240,3,'rgba(120,140,150,.25)');
+  rr(W/2-110,120,220,330,6,'rgba(30,36,40,.9)');ctx.strokeStyle='#3a444a';ctx.lineWidth=3;ctx.strokeRect(W/2-110,120,220,330);
+  drawJune(W/2-50,392,1,0,false,false);drawJ41(W/2+20,392,-1,0,false,false);
+  const nums=['+3.1','+3.1','0.0','+3.1','−0.4'];sign(W/2,150,nums[(endT>>5)%5],16,'rgba(140,240,235,.8)');
+  vignette(.85);grain(.1);
+  if(endT>150){ctx.globalAlpha=Math.min(1,(endT-150)/80);sign(W/2,60,'J-41: "If they made forty of us,"',18,'#ffb3cb');ctx.globalAlpha=1}
+  if(endT>240){ctx.globalAlpha=Math.min(1,(endT-240)/80);sign(W/2,90,'"which one is the real June?"',18,'#ffb3cb');ctx.globalAlpha=1}
+  if(endT>330){ctx.globalAlpha=Math.min(1,(endT-330)/60);sign(W/2,490,'NEXT STOP: THE MEAN ENGINE',13,'rgba(140,240,235,.85)');ctx.globalAlpha=1}
+}
+function drawEnd(t){(CHAPTERS[chI].end==='mirror'?drawMirror:CHAPTERS[chI].end==='helmet'?drawHelmetEnd:CHAPTERS[chI].end==='lift'?drawLiftEnd:CHAPTERS[chI].end==='engine'?drawEngineEnd:CHAPTERS[chI].end==='tail'?drawTailEnd:drawFall)(t);if(mode==='end'&&++endT===430)openNotebook()}
 
 /* ---------- notebook recall ---------- */
 let rq=0,rscore=0,rorder=[];
@@ -1372,7 +2130,7 @@ function frame(){
   requestAnimationFrame(frame);
 }
 showHub();
-window.__o={loadRoom,startChapter,startEnd,P,get mode(){return mode},get room(){return room},get ch(){return chI}};
+window.__o={loadRoom,startChapter,startEnd,P,get save(){return save},get mode(){return mode},get room(){return room},get ch(){return chI}};
 requestAnimationFrame(frame);
 try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }
