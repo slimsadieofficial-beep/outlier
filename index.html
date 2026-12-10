@@ -1004,7 +1004,31 @@ const FILES=[
   why:'Structure shapes trust, cohesion and what the group can do.',
   ex:'Ethics (ASGW Best Practice Guidelines, ACA): screening, informed consent, members\' right to leave (encourage telling the group first), no coercion, and <b>confidentiality can\'t be guaranteed</b> because members aren\'t bound like counselors. Children\'s groups: smaller and shorter sessions.',
   trap:'Leaders promise their own confidentiality and ask members for theirs, but can\'t guarantee members will keep it.',
-  say:'What would you tell members about confidentiality in your first session?'}
+  say:'What would you tell members about confidentiality in your first session?'},
+ {id:'grproles',ch:26,t:'Member roles (Benne & Sheats)',w:'Group 2: role call',
+  what:'<b>Task roles</b> help the group get work done: initiator, information seeker/giver, opinion giver, elaborator, coordinator, summarizer, evaluator. <b>Maintenance (group-building) roles</b> keep relationships healthy: encourager, harmonizer, compromiser, gatekeeper, standard setter, observer.',
+  why:'Leaders notice who plays which roles and encourage helpful ones.',
+  ex:'<b>Individual (self-serving) roles</b> hurt the group: aggressor, blocker, recognition seeker, self-confessor, playboy, dominator, help seeker, special-interest pleader. Related "difficult members": monopolizer, silent member, help-rejecting complainer, scapegoat, rescuer.',
+  trap:'The gatekeeper keeps communication open and includes quiet members; it\'s a maintenance role, not a blocking one.',
+  say:'Name one task role, one maintenance role and one self-serving role.'},
+ {id:'grppd',ch:26,t:'Psychodrama in depth',w:'Group 2: the psychodrama stage',
+  what:'<b>Moreno\'s psychodrama</b>: members act out scenes from their lives. Roles: <b>protagonist</b>, <b>director</b> (leader), <b>auxiliary egos</b> (play significant others), the <b>double</b> (voices inner thoughts), and the <b>audience</b>.',
+  why:'Action makes insight and emotion concrete, and lets members practice new responses.',
+  ex:'Phases: <b>warm-up</b>, <b>action</b>, <b>sharing</b> (members share personal connections, not advice or analysis). Techniques: <b>role reversal</b>, mirroring, soliloquy, future projection, empty chair. Moreno also developed <b>sociometry</b> (mapping group relationships).',
+  trap:'The director is the group leader; the protagonist is the member whose story is enacted.',
+  say:'What happens in the sharing phase, and why does it matter?'},
+ {id:'grpprocess',ch:26,t:'Group process, here and now, and Bion',w:'Group 2: the stage elevators',
+  what:'<b>Content</b> is what the group talks about; <b>process</b> is how members interact. <b>Process comments</b> name what\'s happening in the room. Yalom: focus on the <b>here and now</b>; the group is a <b>social microcosm</b> where members\' patterns show up and can change.',
+  why:'Interpersonal learning happens when the group examines its own interactions.',
+  ex:'<b>Bion</b> (Tavistock): groups slip into <b>basic assumptions</b>: <b>dependency</b> (a leader will save us), <b>fight/flight</b> (attack or avoid), and <b>pairing</b> (two members will produce a savior). <b>Norms</b> are the group\'s unwritten rules; <b>cohesion</b> is the sense of belonging.',
+  trap:'Here-and-now focus doesn\'t ignore the past; it brings past patterns into the present group.',
+  say:'Your group keeps joking whenever someone gets emotional. What process comment could you make?'},
+ {id:'grpend',ch:26,t:'Ending a group',w:'Group 2: the ghost light',
+  what:'Final (adjourning) stage tasks: deal with <b>feelings about ending</b>, <b>review</b> what members learned, give and receive <b>final feedback</b>, finish <b>unfinished business</b>, and plan how to <b>carry learning</b> into life. Offer <b>follow-up</b> sessions or referrals.',
+  why:'Endings consolidate gains. Skipping them can leave members feeling abandoned or stuck.',
+  ex:'Leaders also handle early terminations (members leaving) and their own feelings about endings. Evaluate the group\'s outcomes.',
+  trap:'Don\'t introduce new major issues in the final session.',
+  say:'Plan the last session of an eight-week group.'}
 ];
 function unlock(id){
   if(!id||save.files.includes(id))return;save.files.push(id);persist();
@@ -1018,7 +1042,7 @@ function fileHTML(f){return`<section class="file"><h3>${f.t}</h3><p class="where
   <div class="fp key"><b>Exam trap.</b> ${f.trap}</div>
   <details class="say"><summary>Say it back</summary><p>${f.say}</p><p class="hintline">Answer it out loud or in your head before you look anything up. Explaining it in your own words is what makes it stick.</p></details></section>`}
 function renderJournal(){
-  const groups=[[1,'Chapter 1: Intake'],[2,'Chapter 2: The Calibration Floor'],[3,'Chapter 3: The Specimen Archive'],[4,'Chapter 4: The Trial Floors'],[5,'Chapter 5: The Mean Engine'],[6,'Chapter 6: The Tail'],[7,'Dollhouse 1: The Nursery'],[8,'Dollhouse 2: The Schoolhouse'],[9,'Dollhouse 3: The Upper Floors'],[10,'Gospel Rooms 1: Intake'],[11,'Gospel Rooms 2: The Machine'],[12,'Gospel Rooms 3: The Basement'],[13,'Gospel Rooms 4: The Last Session'],[14,'Mirror District 1: The Rotating Quarter'],[15,'Mirror District 2: The Mirrored Streets'],[16,'Mirror District 3: The Glass Ministry'],[17,'Ethics demo'],[18,'Career demo'],[19,'Group demo'],[20,'Ethics 1: Off the Record'],[21,'Ethics 2: The Lines'],[22,'Ethics 3: The Hearing'],[23,'Career 1: Graveyard Shift'],[24,'Career 2: Last Call'],[25,'Group 1: Rehearsal']];
+  const groups=[[1,'Chapter 1: Intake'],[2,'Chapter 2: The Calibration Floor'],[3,'Chapter 3: The Specimen Archive'],[4,'Chapter 4: The Trial Floors'],[5,'Chapter 5: The Mean Engine'],[6,'Chapter 6: The Tail'],[7,'Dollhouse 1: The Nursery'],[8,'Dollhouse 2: The Schoolhouse'],[9,'Dollhouse 3: The Upper Floors'],[10,'Gospel Rooms 1: Intake'],[11,'Gospel Rooms 2: The Machine'],[12,'Gospel Rooms 3: The Basement'],[13,'Gospel Rooms 4: The Last Session'],[14,'Mirror District 1: The Rotating Quarter'],[15,'Mirror District 2: The Mirrored Streets'],[16,'Mirror District 3: The Glass Ministry'],[17,'Ethics demo'],[18,'Career demo'],[19,'Group demo'],[20,'Ethics 1: Off the Record'],[21,'Ethics 2: The Lines'],[22,'Ethics 3: The Hearing'],[23,'Career 1: Graveyard Shift'],[24,'Career 2: Last Call'],[25,'Group 1: Rehearsal'],[26,'Group 2: Opening Night']];
   $('jlist').innerHTML=groups.map(([c,name])=>`<h3 class="jch">${name}</h3>`+FILES.filter(f=>f.ch===c).map(f=>save.files.includes(f.id)?fileHTML(f):`<section class="file locked"><h3>Locked file</h3><p class="where">Keep exploring the Institute.</p></section>`).join('')+(c===3?podLog():'')).join('');
 }
 function podLog(){const got=save.pods||[];return`<section class="file"><h3>Specimen log: ${got.length} of 12</h3><p class="where">Collected from the glass pods in Chapter 3</p><ul>${PODS.map((p,i)=>got.includes(i)?`<li><b>${p.n}</b>: ${p.f}</li>`:`<li class="lockedli">Not logged yet</li>`).join('')}</ul><p class="fp"><b>Also on the shelves:</b> WPPSI (young children), WJ and WRAT and KTEA (achievement), ACT and GRE (aptitude), MCMI-IV, 16PF and CPI (personality), BAI, PHQ-9 and GAD-7, AUDIT and CAGE and SASSI (substance use), MoCA and MMSE (cognitive screening), C-SSRS (suicide risk).</p></section>`}
@@ -5619,6 +5643,138 @@ function drawGC1(t){ctx.fillStyle=grad(0,H,'#3a2a1a','#0e0904');ctx.fillRect(0,0
   if(endT>130){ctx.globalAlpha=Math.min(1,(endT-130)/70);tb(W/2,90,560,'Seven members from 1985, waiting forty years for their stage manager. My clipboard is already on the eighth chair.',14,'#ffd166');ctx.globalAlpha=1}
   if(endT>280){ctx.globalAlpha=Math.min(1,(endT-280)/60);tb(W/2,470,520,'END OF CHAPTER 1. CHAPTER 2: OPENING NIGHT.',12,'#ffd166');ctx.globalAlpha=1}}
 
+/* ================= group full wing: chapter 2, opening night ================= */
+const BROLE=[{r:'INITIATOR',q:'"Let\'s try something new tonight: everyone picks a scene."',ok:1,ty:'task'},{r:'INFORMATION SEEKER',q:'"Can someone explain what the director actually wants?"',ok:1,ty:'task'},{r:'SUMMARIZER',q:'"So far we\'ve agreed on two things..."',ok:1,ty:'task'},{r:'ENCOURAGER',q:'"That was brave. Thank you for sharing it."',ok:1,ty:'maintenance'},{r:'HARMONIZER',q:'"You two might want the same thing, just differently."',ok:1,ty:'maintenance'},{r:'GATEKEEPER',q:'"We haven\'t heard from Raj yet. Raj?"',ok:1,ty:'maintenance'},{r:'BLOCKER',q:'"No. That won\'t work. Nothing works."',ok:0},{r:'DOMINATOR',q:'"Everybody do it my way. I\'ve done theater longer."',ok:0},{r:'RECOGNITION SEEKER',q:'"Did I mention I was in a commercial once? Twice, actually."',ok:0}];
+const PDROLE=[{k:'PROTAGONIST',l:'PROTAGONIST: THE ONE WHOSE STORY IT IS',x:1000},{k:'DOUBLE',l:'DOUBLE: SPEAKS HER INNER THOUGHTS',x:1070},{k:'AUXILIARY EGO',l:'AUXILIARY EGO: PLAYS SOMEONE IN HER LIFE',x:1200},{k:'DIRECTOR',l:'DIRECTOR: THE LEADER WHO GUIDES THE SCENE',x:850},{k:'AUDIENCE',l:'AUDIENCE: WITNESSES, THEN SHARES',x:640}];
+const FINT=[{t:'TALK ABOUT FEELINGS ABOUT ENDING',ok:1},{t:'REVIEW WHAT EACH PERSON LEARNED',ok:1},{t:'GIVE AND RECEIVE FINAL FEEDBACK',ok:1},{t:'FINISH UNFINISHED BUSINESS',ok:1},{t:'PLAN FOLLOW-UP AND NEXT STEPS',ok:1},{t:'PROMISE TO MEET EVERY WEEK FOREVER',ok:0,w:'Endings are part of the work. Avoiding them doesn\'t help members carry their learning forward.'},{t:'START A BRAND-NEW DEEP TOPIC',ok:0,w:'The final session isn\'t the time to open something new and leave it unfinished.'},{t:'SKIP THE GOODBYES',ok:0,w:'Goodbyes are where the learning gets consolidated.'}];
+const ROOMS26=[
+/* ---------- 1 role call: Benne & Sheats ---------- */
+{ name:'rolecall',ens:1,w:2300,c0:'#3a2a1a',c1:'#120c06',spawn:60,card:'Opening night. Nine actors want a part. Only some of them will help the show.',
+  hints:["Walk up to each actor and read what they say. Invite the ones playing helpful roles. Your group follows you.","Task roles help get work done (initiator, information seeker, summarizer). Maintenance roles keep the group healthy (encourager, harmonizer, gatekeeper).","Self-serving roles hurt the group: blocker, dominator, recognition seeker. Inviting one makes a good member walk off. You need six."],
+  init(){this.th=trig([[60,"The lobby on opening night. Nine actors in costume, each one already in character. The characters are group roles."],[2050,"The stage door. Above it, painted in old gold: EVERY GROUP NEEDS SOMEONE TO HOLD THE LIGHT."]]);const d=!!save.run.grproles;this.wd=shuffle(BROLE.slice()).map((w,i)=>Object.assign({},w,{hx:220+i*190,ph:i*1.2,gone:false}));this.crowdN=d?6:0;this.trail=[];this.lost=[]},
+  wx(w){return w.hx+Math.sin(T*.011+w.ph)*40},
+  solids(){const s=solidsOf([[0,2300]]);if(this.crowdN<6&&!save.run.grproles)s.push({x:2000,y:FLOOR-320,w:26,h:320});return s},
+  items(){if(save.run.grproles)return[];const it=[];this.wd.forEach(w=>{if(w.gone)return;it.push({x:this.wx(w),y:FLOOR-110,act:()=>{w.gone=true;if(w.ok){this.crowdN++;think(w.r+' ('+w.ty+' role) joins. ('+this.crowdN+' of 6)',4500);if(this.crowdN>=6){save.run.grproles=1;persist();unlock('grproles');setTimeout(()=>think("Six. A group with people who move the work forward and people who hold everyone together.",6000),4600)}}else{missed(.5);if(this.crowdN>0){this.crowdN--;const back=this.wd.find(q=>q.ok&&q.gone);if(back){back.gone=false;back.hx=this.wx(w)+150}}think(w.r+'. A self-serving role. '+(this.crowdN>=0?'One of my members rolls their eyes and walks back to the lobby.':''),6500)}}})});return it},
+  update(){crowdTrail(this)},
+  far(t){},
+  mid(t){warmBg(2300,t,'forming',{dim:.45});tb(300,120,340,'MEMBER ROLES (BENNE & SHEATS): TASK ROLES, MAINTENANCE ROLES, AND SELF-SERVING (INDIVIDUAL) ROLES THAT HURT THE GROUP.',10,'#ffd166');
+    const nw=this.wd.filter(w=>!w.gone).reduce((b,w)=>{const d=Math.abs(this.wx(w)-(P.x+11));return d<70&&(!b||d<b[0])?[d,w]:b},null);
+    this.wd.forEach((w,i)=>{if(w.gone)return;const x=this.wx(w);patron(x,FLOOR,{c:['#8a5a4a','#5a7a9a','#a07a4a','#6a8a5a','#8a6a9a','#4a6a6a','#9a5a6a','#7a7a5a','#6a5a8a'][i%9],s:.85});if(nw&&nw[1]===w)tb(x,FLOOR-150,240,w.q,10,'#ffd166');else{ctx.fillStyle='rgba(255,255,255,.75)';ctx.beginPath();ctx.arc(x+10,FLOOR-80,5,0,7);ctx.fill()}});
+    if(this.crowdN<6&&!save.run.grproles)rr(2000,FLOOR-320,26,320,4,'#5a3a2a');rr(2100,FLOOR-170,100,170,6,'#5a3a2a');
+    boards(2300);drawCrowd(this,this.crowdN)},
+  exitOpen(){return save.run.grproles} },
+
+/* ---------- 2 the psychodrama stage ---------- */
+{ name:'psychodrama',ens:1,w:1900,c0:'#2a1e14',c1:'#0e0904',spawn:60,card:'Lena wants to play the night her father left. The stage is waiting for its cast.',
+  hints:["Five role badges hang on the catwalks. Carry each one to its marked spot on the stage.","Protagonist: center. Double: right beside her. Auxiliary ego: playing her father. Director: the leader at the edge. Audience: the seats.","Then run the scene with Lena."],
+  init(){this.th=trig([[60,"A bare stage with five chalk marks on the floor. In the wings, a coat on a hook. Her father's, she says."]]);const d=!!save.run.grppd;const P0=[[260,FLOOR-85],[420,FLOOR-160],[600,FLOOR-240],[1400,FLOOR-85],[1560,FLOOR-160]];const ord=shuffle([0,1,2,3,4]);this.bd=ord.map((k,i)=>Object.assign({},PDROLE[k],{label:PDROLE[k].l,x:P0[i][0],fy:P0[i][1],hx:P0[i][0],hfy:P0[i][1],placed:d}))},
+  isles:[[210,FLOOR-85,100],[370,FLOOR-160,100],[550,FLOOR-240,100],[1350,FLOOR-85,100],[1510,FLOOR-160,100]],
+  cast(){return this.bd.every(b=>b.placed)},
+  sess:{who:'LENA',rounds:[
+   {say:"(On stage, to the 'father') You just left. You didn't even say goodbye.",opts:[
+    {k:'Role reversal',t:'Lena, switch places. Be your father. Answer her.',ok:true,resp:'(As her father) ...I thought if I said goodbye, I\'d never be able to leave.',why:'Role reversal: the protagonist plays the other person, which builds empathy and new understanding. A core psychodrama technique.'},
+    {k:'Interpret',t:'You\'re still angry at him.',why:'In psychodrama, the action does the work. Let her discover it.'},
+    {k:'Stop',t:'That\'s too intense; let\'s stop.',why:'Intensity is expected; the director keeps it safe and moves to sharing afterward.'},
+    {k:'Advice',t:'You should call him.',why:'Advice ends the scene.'}]},
+   {say:"(The scene ends. Lena is crying, the group silent.)",opts:[
+    {k:'Sharing',t:'Now the sharing phase: who connected with Lena\'s story? Share from your own life, not advice.',ok:true,resp:'(One by one, members share. Lena stops shaking.)',why:'Psychodrama has three phases: warm-up, action, and sharing. Sharing means personal connection, not analysis or advice.'},
+    {k:'Analyze',t:'Let\'s analyze what Lena did wrong.',why:'Analysis or criticism right after a scene can shame the protagonist.'},
+    {k:'Move on',t:'Okay, next scene!',why:'Skipping sharing leaves her exposed.'},
+    {k:'Advice',t:'Everyone give Lena advice.',why:'Sharing, not advising.'}]}],
+   done(){save.run.grppd=1;persist();unlock('grppd');think("The coat on the hook is gone. In its place, a stage manager's headset from 1985, still warm.",8000)}},
+  solids(){const s=solidsOf([[0,1900]]);this.isles.forEach(([x,y,w])=>s.push({x,y,w,h:10}));return s},
+  items(){if(save.run.grppd)return[];if(this.cast())return[sessItem(1000,this.sess)];if(P.carry){let b=null,bd=1e9;PDROLE.forEach(r=>{if(this.bd.find(q=>q.k===r.k).placed)return;const d=Math.abs(P.x+11-r.x);if(d<bd){bd=d;b=r}});if(!b||bd>60)return[];return[{x:b.x,y:FLOOR-120,act:()=>{const c=P.carry;P.carry=null;c.held=false;if(c.k===b.k){c.placed=true;think(c.label+'.'+(this.cast()?' The cast is set.':''),5000)}else{homeOf(c);missed();think('That chalk mark is for the '+b.k.toLowerCase()+'. '+b.l.split(': ')[1].toLowerCase()+'.',5500)}}}]}return pickables(this.bd,b=>holdItem(b))},
+  drop(){dropHome()},
+  far(t){},
+  mid(t){warmBg(1900,t,'storming',{dim:.6});tb(280,120,330,'PSYCHODRAMA (MORENO): PROTAGONIST, DIRECTOR, AUXILIARY EGOS, DOUBLE, AUDIENCE. WARM-UP, ACTION, SHARING.',10,'#ffd166');
+    this.isles.forEach(([x,y,w])=>beam(x,y,w));
+    PDROLE.forEach(r=>{const b=this.bd.find(q=>q.k===r.k);ctx.strokeStyle='rgba(255,240,200,.6)';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(r.x,FLOOR-2,30,6,0,0,7);ctx.stroke();tp(r.x,FLOOR+18,r.k,7,'#ffd166');if(b.placed){const c={PROTAGONIST:'#c06a8a',DOUBLE:'rgba(192,106,138,.5)','AUXILIARY EGO':'#5a6a7a',DIRECTOR:'#16161a',AUDIENCE:'#8a7a5a'}[r.k];if(r.k==='DIRECTOR')patron(r.x,FLOOR,{c,hair:'#c0432a',s:.85});else patron(r.x,FLOOR,{c,long:r.k!=='AUXILIARY EGO',s:.9})}});
+    rr(560,FLOOR-30,140,30,4,'#5a3a2a');for(let i=0;i<4;i++)rr(570+i*32,FLOOR-50,24,20,3,'#7a2a30');
+    const near=nearTag(this.bd,b=>!b.held&&!b.placed);this.bd.forEach(b=>{if(b.held||b.placed)return;rr(b.x-12,b.fy-30,24,24,12,'#e0b45a');glowDot(b.x,b.fy-18,22,'rgba(255,220,140,.4)');if(b===near&&!P.carry)drawTag(b.x,b.fy-38,b.label)});
+    ctx.save();ctx.globalCompositeOperation='lighter';ctx.fillStyle='rgba(255,240,200,.14)';ctx.beginPath();ctx.moveTo(990,0);ctx.lineTo(1010,0);ctx.lineTo(1080,FLOOR);ctx.lineTo(920,FLOOR);ctx.fill();ctx.restore();
+    boards(1900);if(P.carry)drawTag(P.x+11,P.y-12,P.carry.label,'rgba(255,236,190,.97)')},
+  exitOpen:()=>!!save.run.grppd },
+
+/* ---------- 3 the stage elevators: group process ---------- */
+{ name:'stagelift',ens:1,w:2100,c0:'#2a1e14',c1:'#0e0904',spawn:60,card:'Under the stage, the trapdoor elevators rise and fall like the group\'s mood.',
+  hints:["Ride the stage elevators across the pit under the stage. Spotlights sweep across; being caught in one knocks you back.","At the far side, the troupe is stuck. Say what you see in the group, not just in the story: that's a process comment.","Bion: dependency, fight/flight, pairing. Here and now beats there and then."],
+  init(){this.th=trig([[60,"Under the stage: trapdoor elevators going up and down in the dark, like breathing."],[1600,"The troupe sits frozen mid-rehearsal. Nobody is talking about the play. Everybody is talking about the weather."]]);this.ph=0;this.sp=[{x:700,d:1},{x:1200,d:-1}];this.hitT=0},
+  movers(){return[0,1,2,3,4].map(i=>({id:i,x:480+i*180,y:FLOOR-30-(Math.sin(this.ph*.016+i*.9)+1)*50,w:130,h:10}))},
+  sess:{who:'THE TROUPE',rounds:[
+   {say:"(For twenty minutes, the group has talked about the weather, parking, the snack table.)",opts:[
+    {k:'Process',t:'I notice we keep talking about everything except tomorrow\'s final performance. What\'s happening in here right now?',ok:true,resp:'(Silence. Then someone says: "Because it\'s the last one.")',why:'A process comment points to HOW the group is interacting, not just WHAT it\'s saying. Here-and-now focus is where group learning happens (Yalom).'},
+    {k:'Content',t:'Speaking of parking, the lot by the theater is cheaper.',why:'That joins the content and keeps avoiding.'},
+    {k:'Lecture',t:'Let me explain the stages of groups.',why:'Teaching isn\'t what they need right now.'},
+    {k:'Advice',t:'We should focus on our goals.',why:'Closer, but it doesn\'t name what\'s happening.'}]},
+   {say:"Everyone looks at you. \"Just tell us what to do. You're the leader. Save us.\"",opts:[
+    {k:'Bion',t:'It feels like the group wants me to rescue it. What would it mean to rely on each other instead?',ok:true,resp:'(Two members look at each other. One says, "We could run the warm-up ourselves.")',why:'Bion\'s basic assumption of dependency: the group acts as if a leader will save it. Others: fight/flight (attack or avoid) and pairing (hoping two members will produce a savior).'},
+    {k:'Rescue',t:'Okay. Here\'s exactly what you\'ll each do.',why:'Rescuing feeds dependency.'},
+    {k:'Leave',t:'You\'re on your own.',why:'Too abrupt; that\'s abandonment, not empowerment.'},
+    {k:'Pairing',t:'You two should lead now; you\'re the best.',why:'That\'s pairing: hoping a pair will save the group.'}]},
+   {say:"Raj whispers: \"Last time I was in a group, it was just like my family. I always disappeared.\"",opts:[
+    {k:'Here and now',t:'And here, tonight? Are you disappearing right now, with us?',ok:true,resp:'"...Yeah. But I\'m talking. So maybe not."',why:'Bring the "there and then" into the "here and now": the group is a social microcosm where old patterns can change.'},
+    {k:'There and then',t:'Tell us everything about your family.',why:'Stays in the past.'},
+    {k:'Reassure',t:'You\'re not disappearing.',why:'He gets to notice it himself.'},
+    {k:'Cut off',t:'Let\'s get back on track.',why:'This IS the track.'}]}],
+   done(){save.run.grpprocess=1;persist();unlock('grpprocess');think("The elevators stop breathing and settle level with the stage. For the first time, the troupe walks up onto it without me.",8000)}},
+  solids(){const s=solidsOf([[0,480],[1380,2100]]);return[...s,...this.movers()]},
+  items(){return save.run.grpprocess?[]:[sessItem(1800,this.sess)]},
+  update(){this.ph++;this.sp.forEach(s=>{s.x+=s.d*1.6;if(s.x<520)s.d=1;if(s.x>1400)s.d=-1});if(this.hitT>0)this.hitT--;else if(this.sp.some(s=>Math.abs(s.x-(P.x+11))<22)&&P.x>480&&P.x<1380){this.hitT=60;P.x=420;P.y=FLOOR-58;P.vy=0;missed(.2);think('The spotlight catches me, and I flinch back to the edge. Being seen is the hardest part.',4000)}
+    if(P.y+P.h>FLOOR+40&&P.x>480&&P.x<1380){P.x=420;P.y=FLOOR-58;P.vy=0}},
+  far(t){},
+  mid(t){warmBg(2100,t,'forming',{dim:.7});tb(280,120,330,'GROUP PROCESS: PROCESS VS. CONTENT, HERE AND NOW, AND BION\'S BASIC ASSUMPTIONS (DEPENDENCY, FIGHT/FLIGHT, PAIRING).',10,'#ffd166');
+    ctx.fillStyle=grad(FLOOR,H,'rgba(20,10,4,.85)','#000');ctx.fillRect(480,FLOOR-4,900,H);
+    this.movers().forEach(m=>{rr(m.x,m.y,130,10,2,'#8a6a4a');rect(m.x+60,m.y+10,10,FLOOR-m.y+40,'#3a2a1a')});
+    this.sp.forEach(s=>{ctx.save();ctx.globalCompositeOperation='lighter';ctx.fillStyle='rgba(255,240,200,.22)';ctx.beginPath();ctx.moveTo(s.x-10,0);ctx.lineTo(s.x+10,0);ctx.lineTo(s.x+40,FLOOR);ctx.lineTo(s.x-40,FLOOR);ctx.fill();ctx.restore()});
+    for(let i=0;i<6;i++)patron(1650+i*60,FLOOR,{sit:true,c:CROWDC[i],s:.8,a:save.run.grpprocess?1:.75});tp(1800,FLOOR-80,'THE TROUPE',8,'#ffd166');
+    boards(2100);ctx.fillStyle=grad(FLOOR,H,'rgba(20,10,4,.9)','#000');ctx.fillRect(480,FLOOR,900,H)},
+  exitOpen:()=>!!save.run.grpprocess },
+
+/* ---------- 4 the ghost light: termination ---------- */
+{ name:'ghostlight',ens:1,w:2000,c0:'#1e1610',c1:'#080604',spawn:60,card:'After the final bow, only the ghost light stays on.',
+  hints:["Glowing tasks float around the dark stage and catwalks. Collect the five that belong in a group's final stage. Three are fakes.","Real: feelings about ending, reviewing learning, final feedback, unfinished business, follow-up.","Then sit with the woman in the eighth chair."],
+  init(){this.th=trig([[60,"The theater after the last show. One bare bulb on a stand in the middle of the stage: the ghost light. It keeps the dark from being total."],[1500,"The seven from 1985 are fading, one by one, like they're finally allowed to leave."]]);const d=!!save.run.grpend;const P0=[[250,FLOOR],[400,FLOOR-85],[560,FLOOR-160],[760,FLOOR],[930,FLOOR-85],[1100,FLOOR-160],[1260,FLOOR],[1420,FLOOR-85]];const ord=shuffle([0,1,2,3,4,5,6,7]);this.tk=ord.map((k,i)=>Object.assign({},FINT[k],{x:P0[i][0],fy:P0[i][1],got:d&&FINT[k].ok}))},
+  isles:[[350,FLOOR-85,100],[510,FLOOR-160,100],[880,FLOOR-85,100],[1050,FLOOR-160,100],[1370,FLOOR-85,100]],
+  real(){return this.tk.filter(t=>t.ok&&t.got).length},
+  sess:{who:'THE WOMAN IN THE EIGHTH CHAIR',rounds:[
+   {say:"I was the stage manager in 1985. Our last show was cancelled. We never said goodbye. So we never left.",opts:[
+    {k:'Adjourning',t:'Then let\'s do it now: say what this group meant, what you each learned, and goodbye.',ok:true,resp:'(One by one, the seven stand, say something to each other, and walk into the house lights.)',why:'Adjourning (termination) tasks: process feelings about ending, review learning, give feedback, finish unfinished business, plan follow-up. Groups that skip endings can leave members stuck.'},
+    {k:'Avoid',t:'Let\'s just keep rehearsing.',why:'That\'s how they got stuck.'},
+    {k:'Rush',t:'Okay, bye everyone!',why:'Too fast. Endings need time.'},
+    {k:'New topic',t:'Actually, let\'s start a new play.',why:'Opening something new at the end avoids the ending.'}]},
+   {say:"And you? You've been their stage manager all along. You're me. Will you stay?",opts:[
+    {k:'Follow-up',t:'I\'ll go. But I\'ll carry what we learned, and we\'ll have a reunion, a follow-up, to see how everyone\'s doing.',ok:true,resp:'(She takes off her headset and hands it to you. It\'s light as paper.)',why:'Follow-up sessions after a group ends help members keep their gains and get support. Leaders also reflect on their own feelings about endings.'},
+    {k:'Stay',t:'I\'ll stay forever.',why:'Staying forever is the loop.'},
+    {k:'Deny',t:'I\'m not you.',why:'Avoids the truth of the ending.'},
+    {k:'Leave',t:'(Walk out without a word.)',why:'An ending without closure.'}]}],
+   done(){save.run.grpfinal=1;persist();think("The ghost light flickers once and goes out. When the work lights come on, the stage is empty except for eight folded chairs, stacked neatly, and one headset on top.",9500);setTimeout(()=>startEnd(),9000)}},
+  solids(){const s=solidsOf([[0,2000]]);this.isles.forEach(([x,y,w])=>s.push({x,y,w,h:10}));if(this.real()<5&&!save.run.grpend)s.push({x:1560,y:FLOOR-320,w:26,h:320});return s},
+  items(){const it=[];if(!save.run.grpend&&this.real()<5){this.tk.forEach(t=>{if(t.got||t.bad)return;it.push({x:t.x,y:t.fy-60,fy:t.fy,act:()=>{if(t.ok){t.got=true;const n=this.real();think(t.t+'. ('+n+' of 5)'+(n>=5?' The way to the eighth chair opens.':''),4500);if(n>=5){save.run.grpend=1;persist();unlock('grpend')}}else{t.bad=true;missed(.5);think(t.t+'? '+t.w,6000)}}})});return it}
+    if(!save.run.grpfinal)it.push(sessItem(1800,this.sess));return it},
+  far(t){},
+  mid(t){warmBg(2000,t,'curtain',{dim:.72});tb(280,120,330,'THE FINAL (ADJOURNING) STAGE: FEELINGS ABOUT ENDING, REVIEWING LEARNING, FEEDBACK, UNFINISHED BUSINESS, FOLLOW-UP.',10,'#ffd166');
+    this.isles.forEach(([x,y,w])=>beam(x,y,w));
+    let nl=null,nd=60;this.tk.forEach(t=>{if(t.got||t.bad)return;const y=t.fy-34+Math.sin(T*.05+t.x)*4;glowDot(t.x,y,26,'rgba(255,230,170,.55)');ctx.fillStyle='#fff3c8';ctx.beginPath();ctx.arc(t.x,y,7,0,7);ctx.fill();const d=Math.abs(P.x+11-t.x);if(d<nd&&Math.abs(P.y+P.h-t.fy)<40){nd=d;nl=[t,y]}});if(nl)tb(nl[0].x,nl[1]-40,210,nl[0].t,10,'#ffd166');
+    rect(1000,FLOOR-140,4,140,'#3a3a3a');ctx.fillStyle='rgba(255,240,200,.95)';ctx.beginPath();ctx.arc(1002,FLOOR-148,9,0,7);ctx.fill();glowDot(1002,FLOOR-148,120,'rgba(255,230,170,.3)');
+    const fade=save.run.grpfinal?0:1-this.real()*.12;for(let i=0;i<7;i++){ctx.save();ctx.globalAlpha=Math.max(.1,fade*.6);patron(1650+i*45-160,FLOOR,{sit:true,c:CROWDC[i],s:.8});ctx.restore()}
+    if(!save.run.grpfinal){ctx.save();ctx.globalAlpha=.6+.2*Math.sin(T*.05);drawJuno(1789,FLOOR-58,-1,T,false,false);ctx.restore();tp(1800,FLOOR-90,'THE EIGHTH CHAIR',8,'#ffd166')}
+    if(this.real()<5&&!save.run.grpend)rr(1560,FLOOR-320,26,320,4,'#3a2a1a');
+    boards(2000)},
+  exitOpen:()=>false }
+];
+const RECALL26=[
+ {q:"A member who keeps everyone included (\"We haven't heard from Raj\") is in a ___ role.",o:['maintenance','task','self-serving'],a:0,w:"Benne & Sheats: task, maintenance (group-building), and individual/self-serving roles."},
+ {q:"In psychodrama, the member who voices the protagonist's inner thoughts is the ___.",o:['double','auxiliary ego','director'],a:0,w:"Auxiliary egos play other people in the protagonist's life."},
+ {q:"Psychodrama's three phases are warm-up, action and ___.",o:['sharing','analysis','termination'],a:0,w:"Sharing is personal, not advice."},
+ {q:"Commenting on HOW the group is interacting is a ___ comment.",o:['process','content','closed'],a:0,w:"Process vs. content."},
+ {q:"Bion's basic assumptions are dependency, fight/flight and ___.",o:['pairing','universality','cohesion'],a:0,w:"Groups act as if a leader, an enemy, or a pair will save them."},
+ {q:"Which is NOT a final-stage task?",o:['Opening a new deep topic','Reviewing what was learned','Planning follow-up'],a:0,w:"Endings consolidate; they don't open new work."}
+];
+function drawGC2(t){ctx.fillStyle=grad(0,H,'#1e1610','#050302');ctx.fillRect(0,0,W,H);const k=Math.min(1,endT/200);
+  for(let i=0;i<8;i++){rr(W/2-60,FLOOR-20-i*8,120,6,2,'#6a5a4a')}rr(W/2-14,FLOOR-96,28,14,4,'#2a2a2e');drawJuno(W/2-260+Math.min(180,endT*.5),FLOOR-58,1,endT,endT<360,false);ctx.fillStyle=`rgba(255,240,200,${.4*(1-k)})`;ctx.beginPath();ctx.arc(W/2+200,FLOOR-140,10,0,7);ctx.fill();vignette(.5);grain(.06);
+  if(endT>130){ctx.globalAlpha=Math.min(1,(endT-130)/70);tb(W/2,100,560,'Eight chairs, folded and stacked. One headset. The play is finally over, and so is the group. That\'s how it\'s supposed to end.',14,'#ffd166');ctx.globalAlpha=1}
+  if(endT>280){ctx.globalAlpha=Math.min(1,(endT-280)/60);tb(W/2,470,520,'END OF THE GROUP WING.',12,'#ffd166');ctx.globalAlpha=1}}
+
 const CHAPTERS=[
  {id:'ch1',n:1,t:'Intake',s:'Scales, norms, mean and skew, standard scores, SEM',rooms:ROOMS1,recall:RECALL1,end:'fall',next:'Chapter 2, The Calibration Floor, is next.'},
  {id:'ch2',n:2,t:'The Calibration Floor',s:'Reliability, validity, sensitivity, item analysis, test bias',rooms:ROOMS2,recall:RECALL2,end:'mirror',next:'Chapter 3, The Specimen Archive, is next.'},
@@ -5644,7 +5800,8 @@ const CHAPTERS=[
  {id:'e3',wing:4,n:3,t:'The Hearing',s:'Reporting a colleague, decision-making models, Kitchener\'s principles, malpractice and the board',rooms:ROOMS22,recall:RECALL22,end:'ec3',next:'That\'s the end of the Ethics wing.'},
  {id:'c1',wing:5,n:1,t:'Graveyard Shift',s:'Krumboltz and happenstance, career assessments, CIP and CASVE, work adjustment, career construction',rooms:ROOMS23,recall:RECALL23,end:'nc1',next:'Chapter 2, Last Call, is next.'},
  {id:'c2',wing:5,n:2,t:'Last Call',s:'SCCT and self-efficacy, labor market information, work and discrimination, Ginzberg, Tiedeman & O\'Hara',rooms:ROOMS24,recall:RECALL24,end:'nc2',next:'That\'s the end of the Career wing.'},
- {id:'ens1',wing:6,n:1,t:'Rehearsal',s:'Types of groups, techniques, leadership and co-leading, the Johari window, structure and ethics',rooms:ROOMS25,recall:RECALL25,end:'gc1',next:'Chapter 2, Opening Night, is next.'}
+ {id:'ens1',wing:6,n:1,t:'Rehearsal',s:'Types of groups, techniques, leadership and co-leading, the Johari window, structure and ethics',rooms:ROOMS25,recall:RECALL25,end:'gc1',next:'Chapter 2, Opening Night, is next.'},
+ {id:'ens2',wing:6,n:2,t:'Opening Night',s:'Member roles, psychodrama, group process and Bion, ending a group',rooms:ROOMS26,recall:RECALL26,end:'gc2',next:'That\'s the end of the Group wing.'}
 ];
 if(save.active===undefined){save.active=save.room>0&&!save.done.ch1;save.ch=0}
 let chI=save.ch||0,ROOMS=CHAPTERS[chI].rooms||ROOMS1;
@@ -5657,7 +5814,7 @@ function respawn(x){P.x=x;P.y=FLOOR-58;P.vx=P.vy=0;if(P.carry){P.carry.held=fals
 function caught(){if(mode!=='play')return;mode='caught';caughtT=55}
 const overlap=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
 function missed(w){room.tm=(room.tm||0)+(w||1);room.misses=(room.misses||0)+(w||1);if(room.misses>=5){room.misses=0;hint(true)}}
-const SKIPFILES={intake:['z'],sorting:['noir'],normline:['norm'],balance:['center'],bell:['curve'],error:['sem'],relbay:['relTypes'],length:['relFactors'],vault:['valTypes'],screen:['sensSpec'],items:['items'],fair:['bias'],archive:['intake'],helmet:['wechsler'],inkblot:['projective'],truefalse:['mmpi'],mindwin:['mse'],dsm:['dsm'],net:['risk'],recruit:['hyp'],sampling:['sampling'],wheel:['assign'],blind:['blind'],sabotage:['threatsInt'],watched:['threatsExt'],jfile:['designs'],sea:['descinf'],corr:['corr'],court:['pvals'],power:['power'],chooser:['tests'],core:['regress'],tail:['qual'],listen:['traditions'],bridge:['trust'],streams:['mixed'],kitchen:['progeval'],consent:['irb'],nursery:['piagetSM','freud'],firstfloors:['erik1'],fit:['temper'],nanny:[],strange:['attach'],mountains:['preop'],pour:['conserve'],scaffold:['zpd'],bobo:['learning'],seriation:['concrete'],parenting:['baumrind'],moral:['kohlberg'],pendulum:['formal'],audience:['elkind'],wigs:['marcia'],nest:['bronf'],pairs:['erik6'],garden:['erik7'],library:['aging'],tide:['grief'],attic:['erik8'],clinic:['microskills'],glass:['personcentered'],opera:['gestalt'],desert:['existential'],factory:['cbt'],abc:['rebt'],ladder:['behavioral'],station:['reality'],basement:['psychoanalytic'],carnival:['adlerian'],clockwork:['family'],dawn:['sfbt'],archive:['narrative'],lighthouse:['mi'],mirrorroom:['helping'],guild:['emicetic'],towers:['worldview'],hofstede:['hofstede'],vacant:['humility'],spiral:['cross'],pool:['identitymodels'],harbor:['acculturation'],table:['familycult'],beams:['privilege'],gallery:['micro'],broach:['broaching'],names:['distress'],compass:['msjcc'],greenroom:['confidentiality'],afterparty:['dualrel'],valeoffice:[],riasec:['holland'],spices:['careertheories'],rainbow:['superls'],casting:['grpform'],storm:['grptrans'],curtain:['grpwork'],alley:['tarasoff'],records:['recordsreq'],tapes:['consentform'],presses:['press'],servers:['values'],gala:['competence'],videocall:['telehealth'],rooftop:['termination'],vvault:['colleague'],fogstairs:['decision'],statues:['principles'],hearing:['malpractice'],clawmachine:['sltcdm'],dishpit:['careerassess'],pyramid:['cip'],seesaw:['twa'],jukebox:['construction'],deliveryrun:['scct'],corkboard:['lmi'],loadingdock:['specialpops'],sunrise:['ginzberg'],costumeshop:['grptypes'],propsroom:['grptech'],lightbooth:['grplead'],johari:['johari'],understudy:['grpstruct']};
+const SKIPFILES={intake:['z'],sorting:['noir'],normline:['norm'],balance:['center'],bell:['curve'],error:['sem'],relbay:['relTypes'],length:['relFactors'],vault:['valTypes'],screen:['sensSpec'],items:['items'],fair:['bias'],archive:['intake'],helmet:['wechsler'],inkblot:['projective'],truefalse:['mmpi'],mindwin:['mse'],dsm:['dsm'],net:['risk'],recruit:['hyp'],sampling:['sampling'],wheel:['assign'],blind:['blind'],sabotage:['threatsInt'],watched:['threatsExt'],jfile:['designs'],sea:['descinf'],corr:['corr'],court:['pvals'],power:['power'],chooser:['tests'],core:['regress'],tail:['qual'],listen:['traditions'],bridge:['trust'],streams:['mixed'],kitchen:['progeval'],consent:['irb'],nursery:['piagetSM','freud'],firstfloors:['erik1'],fit:['temper'],nanny:[],strange:['attach'],mountains:['preop'],pour:['conserve'],scaffold:['zpd'],bobo:['learning'],seriation:['concrete'],parenting:['baumrind'],moral:['kohlberg'],pendulum:['formal'],audience:['elkind'],wigs:['marcia'],nest:['bronf'],pairs:['erik6'],garden:['erik7'],library:['aging'],tide:['grief'],attic:['erik8'],clinic:['microskills'],glass:['personcentered'],opera:['gestalt'],desert:['existential'],factory:['cbt'],abc:['rebt'],ladder:['behavioral'],station:['reality'],basement:['psychoanalytic'],carnival:['adlerian'],clockwork:['family'],dawn:['sfbt'],archive:['narrative'],lighthouse:['mi'],mirrorroom:['helping'],guild:['emicetic'],towers:['worldview'],hofstede:['hofstede'],vacant:['humility'],spiral:['cross'],pool:['identitymodels'],harbor:['acculturation'],table:['familycult'],beams:['privilege'],gallery:['micro'],broach:['broaching'],names:['distress'],compass:['msjcc'],greenroom:['confidentiality'],afterparty:['dualrel'],valeoffice:[],riasec:['holland'],spices:['careertheories'],rainbow:['superls'],casting:['grpform'],storm:['grptrans'],curtain:['grpwork'],alley:['tarasoff'],records:['recordsreq'],tapes:['consentform'],presses:['press'],servers:['values'],gala:['competence'],videocall:['telehealth'],rooftop:['termination'],vvault:['colleague'],fogstairs:['decision'],statues:['principles'],hearing:['malpractice'],clawmachine:['sltcdm'],dishpit:['careerassess'],pyramid:['cip'],seesaw:['twa'],jukebox:['construction'],deliveryrun:['scct'],corkboard:['lmi'],loadingdock:['specialpops'],sunrise:['ginzberg'],costumeshop:['grptypes'],propsroom:['grptech'],lightbooth:['grplead'],johari:['johari'],understudy:['grpstruct'],rolecall:['grproles'],psychodrama:['grppd'],stagelift:['grpprocess'],ghostlight:['grpend']};
 function hint(auto){if(mode!=='play'&&mode!=='caught')return;const hs=room.hints||[];if(!hs.length)return;
   if(!auto&&(room.hintsSeen||0)>=hs.length){$('skip').hidden=false;paused=true;return}
   think(hs[Math.min(hintLvl,hs.length-1)],9000,true);if(!auto)room.hintsSeen=(room.hintsSeen||0)+1;hintLvl=Math.min(hintLvl+1,hs.length-1);$('bHint').classList.remove('pulse');
@@ -5763,7 +5920,7 @@ function drawLiftEnd(t){
   if(endT>240){ctx.globalAlpha=Math.min(1,(endT-240)/80);sign(W/2,90,'"which one is the real June?"',18,'#ffb3cb');ctx.globalAlpha=1}
   if(endT>330){ctx.globalAlpha=Math.min(1,(endT-330)/60);sign(W/2,490,'NEXT STOP: THE MEAN ENGINE',13,'rgba(140,240,235,.85)');ctx.globalAlpha=1}
 }
-function drawEnd(t){(CHAPTERS[chI].end==='mirror'?drawMirror:CHAPTERS[chI].end==='helmet'?drawHelmetEnd:CHAPTERS[chI].end==='lift'?drawLiftEnd:CHAPTERS[chI].end==='engine'?drawEngineEnd:CHAPTERS[chI].end==='tail'?drawTailEnd:CHAPTERS[chI].end==='crib'?drawCribEnd:CHAPTERS[chI].end==='wren'?drawWrenEnd:CHAPTERS[chI].end==='roof'?drawRoofEnd:CHAPTERS[chI].end==='g1'?drawG1:CHAPTERS[chI].end==='g2'?drawG2:CHAPTERS[chI].end==='g3'?drawG3:CHAPTERS[chI].end==='g4'?drawG4:CHAPTERS[chI].end==='m1'?drawM1:CHAPTERS[chI].end==='m2'?drawM2:CHAPTERS[chI].end==='m3'?drawM3:CHAPTERS[chI].end==='e1'?drawE1:CHAPTERS[chI].end==='n1'?drawN1:CHAPTERS[chI].end==='en1'?drawEN1:CHAPTERS[chI].end==='ec1'?drawEC1:CHAPTERS[chI].end==='ec2'?drawEC2:CHAPTERS[chI].end==='ec3'?drawEC3:CHAPTERS[chI].end==='nc1'?drawNC1:CHAPTERS[chI].end==='nc2'?drawNC2:CHAPTERS[chI].end==='gc1'?drawGC1:drawFall)(t);if(mode==='end'&&++endT===430)openNotebook()}
+function drawEnd(t){(CHAPTERS[chI].end==='mirror'?drawMirror:CHAPTERS[chI].end==='helmet'?drawHelmetEnd:CHAPTERS[chI].end==='lift'?drawLiftEnd:CHAPTERS[chI].end==='engine'?drawEngineEnd:CHAPTERS[chI].end==='tail'?drawTailEnd:CHAPTERS[chI].end==='crib'?drawCribEnd:CHAPTERS[chI].end==='wren'?drawWrenEnd:CHAPTERS[chI].end==='roof'?drawRoofEnd:CHAPTERS[chI].end==='g1'?drawG1:CHAPTERS[chI].end==='g2'?drawG2:CHAPTERS[chI].end==='g3'?drawG3:CHAPTERS[chI].end==='g4'?drawG4:CHAPTERS[chI].end==='m1'?drawM1:CHAPTERS[chI].end==='m2'?drawM2:CHAPTERS[chI].end==='m3'?drawM3:CHAPTERS[chI].end==='e1'?drawE1:CHAPTERS[chI].end==='n1'?drawN1:CHAPTERS[chI].end==='en1'?drawEN1:CHAPTERS[chI].end==='ec1'?drawEC1:CHAPTERS[chI].end==='ec2'?drawEC2:CHAPTERS[chI].end==='ec3'?drawEC3:CHAPTERS[chI].end==='nc1'?drawNC1:CHAPTERS[chI].end==='nc2'?drawNC2:CHAPTERS[chI].end==='gc1'?drawGC1:CHAPTERS[chI].end==='gc2'?drawGC2:drawFall)(t);if(mode==='end'&&++endT===430)openNotebook()}
 
 /* ---------- notebook recall ---------- */
 let rq=0,rscore=0,rorder=[];
