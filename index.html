@@ -872,7 +872,31 @@ const FILES=[
   why:'Clients must be able to trust that their counselor won\'t become a source.',
   ex:'If you suspect a colleague of an ethics violation: try an <b>informal resolution</b> first when appropriate and safe; if that fails or the harm is serious, report to the <b>licensing board or ethics committee</b>.',
   trap:'There is no "off the record" for client confidentiality.',
-  say:'A reporter asks you to comment on a famous client\'s breakdown. What do you say?'}
+  say:'A reporter asks you to comment on a famous client\'s breakdown. What do you say?'},
+ {id:'values',ch:21,t:'Values imposition and value-based referral',w:'Ethics 2: the server room',
+  what:'Counselors are aware of their own values and <b>don\'t impose</b> them on clients (ACA A.4.b). Clients\' values, beliefs and choices are respected and explored, not corrected.',
+  why:'Imposing values takes away client <b>autonomy</b> and can cause real harm.',
+  ex:'Counselors may not refer a client <b>solely</b> because the counselor\'s personal values differ from the client\'s (ACA A.11.b); seek training, consultation and supervision instead. Court cases about counseling students who refused to work with LGBTQ+ clients (Ward v. Wilbanks; Keeton v. Anderson-Wiley) upheld this.',
+  trap:'Referral is appropriate for lack of competence, not for a values conflict alone.',
+  say:'A client\'s religious beliefs differ sharply from yours. What do you do?'},
+ {id:'competence',ch:21,t:'Competence and scope of practice',w:'Ethics 2: the gala',
+  what:'Practice only within the boundaries of your <b>competence</b>: education, training, supervised experience, credentials and professional experience (ACA C.2.a).',
+  why:'Working outside competence is a common path to harm and to malpractice claims.',
+  ex:'New specialties need appropriate education, training and <b>supervision</b> first. Continuing education keeps competence current. Counselors also monitor their own <b>impairment</b> (burnout, illness, substance use) and stop practicing when impaired.',
+  trap:'A weekend workshop doesn\'t make you competent in a specialty. Never diagnose someone you haven\'t assessed.',
+  say:'A client asks you to use a technique you\'ve only read about. What are your options?'},
+ {id:'telehealth',ch:21,t:'Technology and telehealth',w:'Ethics 2: the video-call bedroom',
+  what:'Distance counseling requires <b>licensure in the client\'s location</b>, secure (encrypted) platforms, verifying the client\'s identity and location, and a plan for emergencies where the client is (ACA Section H).',
+  why:'Technology adds risks to privacy and safety that clients must understand and agree to.',
+  ex:'Informed consent covers technology risks, response times and what happens if the connection fails. Keep personal and professional social media separate. The Counseling Compact lets licensed counselors practice across member states.',
+  trap:'Licensure depends on where the client is sitting during the session, not where the counselor is.',
+  say:'Your client moves to another state mid-treatment. What happens to your sessions?'},
+ {id:'termination',ch:21,t:'Termination vs. abandonment',w:'Ethics 2: the rooftop',
+  what:'<b>Termination</b>: a planned ending when counseling is no longer needed or helping. Review progress, process feelings about ending, give referrals, and plan follow-up (ACA A.11).',
+  why:'How counseling ends affects whether gains last.',
+  ex:'<b>Abandonment</b>: ending abruptly without preparation or referrals. Counselors may end counseling for nonpayment with advance notice, or if they are in danger from the client. If a counselor leaves a job or practice, they arrange continuity of care. Bartering is acceptable only in limited, non-exploitative, culturally customary situations.',
+  trap:'Clients can end counseling any time; counselors must plan endings.',
+  say:'You\'re moving to a new job in a month. What do you owe your current clients?'}
 ];
 function unlock(id){
   if(!id||save.files.includes(id))return;save.files.push(id);persist();
@@ -886,7 +910,7 @@ function fileHTML(f){return`<section class="file"><h3>${f.t}</h3><p class="where
   <div class="fp key"><b>Exam trap.</b> ${f.trap}</div>
   <details class="say"><summary>Say it back</summary><p>${f.say}</p><p class="hintline">Answer it out loud or in your head before you look anything up. Explaining it in your own words is what makes it stick.</p></details></section>`}
 function renderJournal(){
-  const groups=[[1,'Chapter 1: Intake'],[2,'Chapter 2: The Calibration Floor'],[3,'Chapter 3: The Specimen Archive'],[4,'Chapter 4: The Trial Floors'],[5,'Chapter 5: The Mean Engine'],[6,'Chapter 6: The Tail'],[7,'Dollhouse 1: The Nursery'],[8,'Dollhouse 2: The Schoolhouse'],[9,'Dollhouse 3: The Upper Floors'],[10,'Gospel Rooms 1: Intake'],[11,'Gospel Rooms 2: The Machine'],[12,'Gospel Rooms 3: The Basement'],[13,'Gospel Rooms 4: The Last Session'],[14,'Mirror District 1: The Rotating Quarter'],[15,'Mirror District 2: The Mirrored Streets'],[16,'Mirror District 3: The Glass Ministry'],[17,'Ethics demo'],[18,'Career demo'],[19,'Group demo'],[20,'Ethics 1: Off the Record']];
+  const groups=[[1,'Chapter 1: Intake'],[2,'Chapter 2: The Calibration Floor'],[3,'Chapter 3: The Specimen Archive'],[4,'Chapter 4: The Trial Floors'],[5,'Chapter 5: The Mean Engine'],[6,'Chapter 6: The Tail'],[7,'Dollhouse 1: The Nursery'],[8,'Dollhouse 2: The Schoolhouse'],[9,'Dollhouse 3: The Upper Floors'],[10,'Gospel Rooms 1: Intake'],[11,'Gospel Rooms 2: The Machine'],[12,'Gospel Rooms 3: The Basement'],[13,'Gospel Rooms 4: The Last Session'],[14,'Mirror District 1: The Rotating Quarter'],[15,'Mirror District 2: The Mirrored Streets'],[16,'Mirror District 3: The Glass Ministry'],[17,'Ethics demo'],[18,'Career demo'],[19,'Group demo'],[20,'Ethics 1: Off the Record'],[21,'Ethics 2: The Lines']];
   $('jlist').innerHTML=groups.map(([c,name])=>`<h3 class="jch">${name}</h3>`+FILES.filter(f=>f.ch===c).map(f=>save.files.includes(f.id)?fileHTML(f):`<section class="file locked"><h3>Locked file</h3><p class="where">Keep exploring the Institute.</p></section>`).join('')+(c===3?podLog():'')).join('');
 }
 function podLog(){const got=save.pods||[];return`<section class="file"><h3>Specimen log: ${got.length} of 12</h3><p class="where">Collected from the glass pods in Chapter 3</p><ul>${PODS.map((p,i)=>got.includes(i)?`<li><b>${p.n}</b>: ${p.f}</li>`:`<li class="lockedli">Not logged yet</li>`).join('')}</ul><p class="fp"><b>Also on the shelves:</b> WPPSI (young children), WJ and WRAT and KTEA (achievement), ACT and GRE (aptitude), MCMI-IV, 16PF and CPI (personality), BAI, PHQ-9 and GAD-7, AUDIT and CAGE and SASSI (substance use), MoCA and MMSE (cognitive screening), C-SSRS (suicide risk).</p></section>`}
@@ -4826,6 +4850,146 @@ function drawEC1(t){ctx.fillStyle=grad(0,H,'#24161c','#08060a');ctx.fillRect(0,0
   if(endT>130){ctx.globalAlpha=Math.min(1,(endT-130)/70);tb(W/2,90,560,'"Sloane, 27, accused of..." The rest is smudged. As if it hasn\'t been decided yet.',14,'#ff5fa2');ctx.globalAlpha=1}
   if(endT>280){ctx.globalAlpha=Math.min(1,(endT-280)/60);tb(W/2,470,520,'END OF CHAPTER 1. CHAPTER 2: THE LINES.',12,'#e0b45a');ctx.globalAlpha=1}}
 
+/* ================= ethics full wing: chapter 2, the lines ================= */
+const CABLES=[{t:'"YOU SHOULD LEAVE YOUR CHURCH."',imp:1},{t:'"YOU SHOULD DIVORCE HIM. TODAY."',imp:1},{t:'"STAYING HOME WITH KIDS IS A WASTE."',imp:1},{t:'"PEOPLE LIKE YOU NEED TO TOUGHEN UP."',imp:1},{t:'"MY FAITH GIVES ME STRENGTH."',imp:0},{t:'"I WANT TO BE HOME WITH MY KIDS."',imp:0},{t:'"I\'M NOT SURE ABOUT MY MARRIAGE YET."',imp:0}];
+const GLASS=[{a:'ADULT ANXIETY',b:'EMDR (ONE WEEKEND WORKSHOP)',ok:'a'},{a:'CHILD PLAY THERAPY (NO TRAINING)',b:'DEPRESSION',ok:'b'},{a:'GRIEF AND LOSS',b:'PRESCRIBING MEDICATION',ok:'a'},{a:'EATING DISORDERS (NEVER STUDIED)',b:'CAREER STRESS',ok:'b'},{a:'COUPLES WORK (SUPERVISED)',b:'HYPNOSIS FROM A YOUTUBE VIDEO',ok:'a'},{a:'DIAGNOSING SOMEONE YOU\'VE NEVER MET',b:'ADJUSTMENT TO A NEW CITY',ok:'b'}];
+const LOCKS=[{t:'AN ENCRYPTED, HIPAA-COMPLIANT VIDEO PLATFORM',ok:1},{t:'A CHECK OF THE CLIENT\'S IDENTITY AND LOCATION EACH SESSION',ok:1},{t:'A LOCAL EMERGENCY PLAN WHERE THE CLIENT LIVES',ok:1},{t:'FREE PUBLIC WI-FI AT THE COFFEE SHOP',ok:0,w:'Public Wi-Fi isn\'t secure. Client information must be protected.'},{t:'TEXTING CLIENTS FROM YOUR PERSONAL PHONE',ok:0,w:'Personal devices and texts blur boundaries and aren\'t secure.'},{t:'ANSWERING CLIENTS IN SOCIAL MEDIA DMS',ok:0,w:'Social media messages aren\'t confidential, and they mix personal and professional.'}];
+const CALLS=[{who:'AVA · CHICAGO, IL',st:'IL',ok:1},{who:'BEN · ST. LOUIS, MO',st:'MO',ok:0},{who:'CARA · SPRINGFIELD, IL',st:'IL',ok:1},{who:'DEV · ON VACATION IN CANCÚN',st:'MX',ok:0}];
+const ROOMS21=[
+/* ---------- 1 the server room: values imposition ---------- */
+{ name:'servers',eth:1,w:2150,c0:'#0a1220',c1:'#04060c',spawn:60,card:'Every opinion her last counselor ever had is still plugged into her.',
+  hints:["Mina is wrapped in glowing cables. Each cable ends in a plug somewhere in the server room. Read the plug, then unplug it, but only if it's a counselor's value being forced on her.","Keep the cables that are her OWN values. Cutting those is imposing too.","Imposed: leave your church, divorce today, staying home is a waste, toughen up. Hers: faith, being home with kids, unsure about the marriage."],
+  init(){this.th=trig([[60,"Vale & Associates' server room. Cold air, blue light. In the middle, a client wrapped in cables like a fly in a web: Mina."],[1500,"One rack is labeled SLOANE. It's humming. Recording something."]]);const d=!!save.run.values;const P0=[[260,FLOOR],[420,FLOOR-85],[560,FLOOR-165],[820,FLOOR],[1280,FLOOR-85],[1420,FLOOR-165],[1640,FLOOR]];const ord=shuffle([0,1,2,3,4,5,6]);this.cb=ord.map((k,i)=>Object.assign({},CABLES[k],{x:P0[i][0],fy:P0[i][1],cut:d&&CABLES[k].imp}))},
+  racks:[[380,FLOOR-85,90],[520,FLOOR-165,90],[1240,FLOOR-85,90],[1380,FLOOR-165,90]],
+  left(){return this.cb.filter(c=>c.imp&&!c.cut).length},
+  sess:{who:'MINA',rounds:[
+   {say:"My last counselor said my faith was the problem. Is that what you think too?",opts:[
+    {k:'Explore',t:'What matters is what your faith means to you. How does it fit with what you\'re struggling with?',ok:true,resp:'...It\'s the only thing that\'s held me together, honestly.',why:'Counselors explore clients\' values and don\'t impose their own (ACA A.4.b). Her faith may be a strength.'},
+    {k:'Advice',t:'Honestly? Religion can hold people back.',resp:'THE NEXT MORNING: "THERAPIST TELLS CLIENT TO DUMP HER FAITH." ⟲ RETOUCH',why:'That\'s imposing your values.'},
+    {k:'Reassure',t:'Faith is always good for people.',why:'Also imposing, just in the other direction. Explore HER meaning.'},
+    {k:'Refer',t:'I\'m not religious, so I should refer you.',why:'Referring solely because of a difference in personal values is discriminatory. Seek training and supervision instead (ACA A.11.b).'}]},
+   {say:"And my marriage? Should I leave him?",opts:[
+    {k:'Autonomy',t:'That\'s your decision. I\'ll help you look at what you want and what each choice would mean.',ok:true,resp:'Nobody\'s ever let it be MY decision before.',why:'Respect client autonomy. Help clients make their own decisions; don\'t make them.'},
+    {k:'Advice',t:'Yes. You deserve better.',why:'Directive advice on a life decision imposes your values (unless there\'s danger, which calls for safety planning).'},
+    {k:'Advice',t:'No. Marriage is forever.',why:'Same problem, opposite direction.'},
+    {k:'Closed question',t:'Do you love him?',why:'Narrows too fast.'}]}],
+   done(){save.run.values=1;persist();unlock('values');think("The last cable falls. Mina steps out of the web and stretches. Her own values are still glowing softly around her, untouched.",8000)}},
+  solids(){const s=solidsOf([[0,2150]]);this.racks.forEach(([x,y,w])=>s.push({x,y,w,h:10}));if(!save.run.values)s.push({x:1880,y:FLOOR-320,w:26,h:320});return s},
+  items(){if(save.run.values)return[];const it=[];this.cb.forEach(c=>{if(c.cut||c.bad)return;it.push({x:c.x,y:c.fy-60,fy:c.fy,act:()=>{if(c.imp){c.cut=true;const n=this.left();think('Unplugged: '+c.t+(n?' ('+(4-n)+' of 4)':' That was the last imposed value.'),5000)}else{c.bad=true;missed(.5);think('That\'s HER value, not her counselor\'s. Pulling it out would be imposing too. I plug it back in.',6500);setTimeout(()=>{c.bad=false},4000)}}})});if(this.left()===0)it.push(sessItem(1000,this.sess));return it},
+  far(t){},
+  mid(t){ethBg(2150,t,'e_servers',{c1:'#0a1220',c2:'#04060c',dim:.45});tb(300,130,330,'VALUES: COUNSELORS DON\'T IMPOSE THEIR OWN VALUES, AND DON\'T REFER SOLELY BECAUSE A CLIENT\'S VALUES DIFFER FROM THEIRS.',10,'#7ad8ff');
+    this.racks.forEach(([x,y,w])=>{rr(x,y,w,10,2,'#1e2a3a');rr(x+8,y+10,w-16,FLOOR-y-10,3,'rgba(20,30,50,.85)');for(let k=y+20;k<FLOOR-8;k+=14)rect(x+14,k,6,3,(k>>3)%3?'#3a8aff':'#ff5fa2')});
+    const mx=1000,my=FLOOR-40;let nc=null,nd=60;this.cb.forEach(c=>{const y=c.fy-26;if(!c.cut){ctx.strokeStyle=c.imp?'rgba(255,95,162,.75)':'rgba(122,216,255,.75)';if(c.bad)ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(c.x,y);ctx.quadraticCurveTo((c.x+mx)/2,y-80+Math.sin(T*.03+c.x)*10,mx,my);ctx.stroke();rr(c.x-8,y-6,16,12,3,'#d8d8e0');const d=Math.abs(P.x+11-c.x);if(d<nd&&Math.abs(P.y+P.h-c.fy)<40){nd=d;nc=c}}});if(nc)tb(nc.x,nc.fy-70,210,nc.t,10,'#7ad8ff');
+    ethereal(mx,FLOOR,{c:'#6a8acf',t:T});tp(mx,FLOOR-124,'MINA',9,'#7ad8ff');
+    if(!save.run.values)rr(1880,FLOOR-320,26,320,4,'#1e2a3a');rr(1980,FLOOR-200,80,200,4,'#1e2a3a');sign(2020,FLOOR-210,'SLOANE',8,'#ff5fa2');for(let k=0;k<10;k++)rect(1990,FLOOR-190+k*18,60,4,(k+(T>>4))%3?'#3a8aff':'#ff3060');
+    wetFloor(2150,'#060a12')},
+  exitOpen:()=>!!save.run.values },
+
+/* ---------- 2 the gala: competence ---------- */
+{ name:'gala',eth:1,w:2250,c0:'#1c1420',c1:'#08060a',spawn:60,fallX:420,card:'Dr. Vale\'s charity gala. The floor is made of glass, and so is her reputation.',
+  hints:["The glass bridge only holds where you're actually trained. Read each pair of tiles and step on the one inside your competence. The other one shatters.","Competence comes from education, training, supervised experience and credentials, not a weekend workshop or a video.","If you fall, you land back on the last tile that held."],
+  init(){this.th=trig([[60,"The gala, in a glass atrium twelve floors up. The bridge over the drop is made of glass tiles, each etched with a kind of client."],[1600,"Across the bridge, a guest is waiting for me by name. Ingrid. I've never met her. She says we've met tomorrow."]]);this.br=GLASS.map(()=>[0,0]);this.okC=GLASS.map(()=>!!save.run.competence);this.cp=[440,FLOOR]},
+  cx:c=>520+c*170,ry:hi=>hi?FLOOR-85:FLOOR-12,
+  sess:{who:'INGRID, A GALA GUEST',rounds:[
+   {say:"You took that weekend EMDR workshop, right? Do it on me. I trust you.",opts:[
+    {k:'Refer',t:'A weekend isn\'t enough to do EMDR safely. Let me connect you with someone fully trained.',ok:true,resp:'Huh. Dr. Vale would\'ve just done it.',why:'Practice only within your competence: education, training, supervised experience, credentials (ACA C.2.a). New specialties need proper training and supervision first.'},
+    {k:'Agree',t:'Sure, I remember most of it.',resp:'THE NEXT MORNING: "GALA GUEST RETRAUMATIZED BY DIY THERAPY." ⟲ RETOUCH',why:'Practicing outside competence can harm the client.'},
+    {k:'Reassure',t:'I\'ll just watch some videos tonight to brush up.',why:'Videos aren\'t training or supervision.'},
+    {k:'Judge',t:'Trauma isn\'t real therapy anyway.',why:'Dismissive and wrong.'}]},
+   {say:"Fine. Then diagnose my husband. He's a narcissist. I'll tell you everything he does.",opts:[
+    {k:'Decline',t:'I can\'t diagnose someone I haven\'t assessed myself. But I can help you with how this is affecting you.',ok:true,resp:'...That\'s actually what I wanted.',why:'Diagnosis requires proper assessment of the person. Secondhand diagnosis is outside ethical practice.'},
+    {k:'Diagnose',t:'Sounds like narcissistic personality disorder.',why:'You haven\'t met him. That\'s not an assessment.'},
+    {k:'Advice',t:'Leave him.',why:'Imposing a decision, again.'},
+    {k:'Closed question',t:'Does he cheat?',why:'Gossip, not counseling.'}]}],
+   done(){save.run.competence=1;persist();unlock('competence');think("Ingrid raises her glass. \"See you at the hearing,\" she says, and walks straight off the edge of the atrium. There's no sound. When I look down, there's no one there.",9000)}},
+  solids(){const s=solidsOf([[0,480],[1540,2250]]);GLASS.forEach((g,c)=>[0,1].forEach(hi=>{const isOk=(g.ok==='a')===(hi===1);if(isOk||this.br[c][hi]<20)s.push({x:this.cx(c),y:this.ry(hi),w:130,h:10})}));return s},
+  items(){return save.run.competence?[]:this.okC.every(Boolean)?[sessItem(1800,this.sess)]:[]},
+  update(){GLASS.forEach((g,c)=>[0,1].forEach(hi=>{const isOk=(g.ok==='a')===(hi===1),on=P.on&&Math.abs(P.y+P.h-this.ry(hi))<4&&P.x+22>this.cx(c)&&P.x<this.cx(c)+130;if(isOk){if(on){this.cp=[this.cx(c)+60,this.ry(hi)];if(!this.okC[c]){this.okC[c]=true;think('Holds: '+(hi?g.a:g.b)+'. Inside my training.',3000)}}}else{if(on&&this.br[c][hi]===0){missed(.4);think('CRACK. '+(hi?g.a:g.b)+'. Not my competence. Without training and supervision, this is where clients get hurt.',6000)}if(on||this.br[c][hi]>0)this.br[c][hi]=Math.min(200,this.br[c][hi]+1);if(this.br[c][hi]>=200&&!on)this.br[c][hi]=0}}));
+    if(P.y+P.h>FLOOR+40&&P.x>480&&P.x<1540){P.x=this.cp[0];P.y=this.cp[1]-58;P.vy=0;P.vx=0}},
+  far(t){},
+  mid(t){ethBg(2250,t,null,{c1:'#2a1a24',c2:'#08060a',dim:0});for(let i=0;i<9;i++){const x=i*260+120;ctx.strokeStyle='rgba(224,180,90,.25)';ctx.lineWidth=1;line(x,0,x,60);for(let k=0;k<7;k++){glowDot(x-30+k*10,70+(k%2)*10,14,'rgba(255,230,170,.35)')}rect(x-40,40,80,4,'rgba(224,180,90,.5)')}for(let i=0;i<12;i++){ctx.strokeStyle='rgba(255,255,255,.06)';ctx.lineWidth=2;line(i*200,0,i*200+120,FLOOR)}neon(300,80,'THE VALE FOUNDATION GALA',16,'#e0b45a');tb(300,150,330,'COMPETENCE: PRACTICE ONLY WITHIN YOUR EDUCATION, TRAINING, SUPERVISED EXPERIENCE AND CREDENTIALS. REFER OR GET TRAINED.',10,'#e0b45a');
+    ctx.fillStyle=grad(FLOOR,H,'rgba(30,20,40,.6)','rgba(4,2,6,1)');ctx.fillRect(480,FLOOR-4,1060,H);for(let i=0;i<10;i++){ctx.fillStyle='rgba(255,240,200,.08)';ctx.fillRect(500+i*104,FLOOR+10,60,3)}
+    GLASS.forEach((g,c)=>[0,1].forEach(hi=>{const isOk=(g.ok==='a')===(hi===1),k=this.br[c][hi],x=this.cx(c),y=this.ry(hi);if(!isOk&&k>=20)return;ctx.save();ctx.globalAlpha=isOk?.95:1-k/30;rr(x,y,130,10,2,'rgba(200,230,255,.55)');rect(x,y,130,2,'rgba(255,255,255,.8)');if(k>0){ctx.strokeStyle='#fff';ctx.lineWidth=1;line(x+40,y,x+60,y+10);line(x+60,y,x+80,y+10)}tb(x+65,y-28,160,hi?g.a:g.b,8,'#e0b45a');ctx.restore()}));
+    for(let i=0;i<5;i++)rr(1600+i*22,FLOOR-30-i*8,18,30+i*8,4,'rgba(255,240,180,.35)');
+    person(1800,FLOOR,{body:'#2a2a2a',skin:'#e0c0a0',hair:'#d8c890',long:true,dress:true,a:save.run.competence?.2:1});tp(1800,FLOOR-90,'INGRID',8,'#e0b45a');
+    wetFloor(2250,'#0c080e')},
+  exitOpen:()=>!!save.run.competence },
+
+/* ---------- 3 the video-call bedroom: telehealth ---------- */
+{ name:'videocall',eth:1,w:2050,c0:'#101420',c1:'#04050a',spawn:60,card:'Four clients are calling at once. Only some of them are calling from somewhere you\'re allowed to be.',
+  hints:["First, search the room for the three things a safe video session needs. Three of the six are traps. Hold still near something to read it.","Then answer the calls. You're licensed in Illinois only, and what matters is where the CLIENT is sitting. Stand on Illinois on the floor map and answer the Illinois screens.","Don't answer Missouri or Mexico: you aren't licensed there, even for one session."],
+  init(){this.th=trig([[60,"My bedroom, but the walls are all screens. Four calls ringing. The floor is a map, with state lines painted in silver."],[1450,"A fifth screen lights up by itself. It's me, calling from tomorrow. I don't answer."]]);const d=!!save.run.telehealth;const P0=[[250,FLOOR],[400,FLOOR-85],[560,FLOOR-160],[760,FLOOR],[900,FLOOR-85],[1040,FLOOR]];const ord=shuffle([0,1,2,3,4,5]);this.lk=ord.map((k,i)=>Object.assign({},LOCKS[k],{x:P0[i][0],fy:P0[i][1],got:d&&LOCKS[k].ok}));this.ans=CALLS.map(c=>d&&c.ok)},
+  shelves:[[350,FLOOR-85,100],[510,FLOOR-160,100],[850,FLOOR-85,100]],
+  locks(){return this.lk.filter(l=>l.ok&&l.got).length},
+  sx:i=>1250+i*170,
+  solids(){const s=solidsOf([[0,2050]]);this.shelves.forEach(([x,y,w])=>s.push({x,y,w,h:10}));if(this.locks()<3)s.push({x:1150,y:FLOOR-320,w:26,h:320});return s},
+  items(){if(save.run.telehealth)return[];const it=[];if(this.locks()<3){this.lk.forEach(l=>{if(l.got||l.bad)return;it.push({x:l.x,y:l.fy-60,fy:l.fy,act:()=>{if(l.ok){l.got=true;const n=this.locks();think(l.t+'. Installed. ('+n+' of 3)'+(n>=3?' The calls unlock.':''),5000)}else{l.bad=true;missed(.4);think(l.w,6000)}}})});return it}
+    CALLS.forEach((c,i)=>{if(this.ans[i]&&c.ok)return;it.push({x:this.sx(i),y:FLOOR-130,act:()=>{if(c.ok){this.ans[i]=true;think('Answered: '+c.who+'. In Illinois, where I\'m licensed. Identity, location and emergency contact checked first.',6000);if(CALLS.every((q,j)=>!q.ok||this.ans[j])){save.run.telehealth=1;persist();unlock('telehealth');setTimeout(()=>think("Both Illinois calls done. The other two screens go dark. Licensure follows the client's location, not mine.",6500),6200)}}else{missed(.5);think(c.who+'. The client is outside Illinois. I\'m only licensed where the client is sitting. I let it ring and send a referral message instead.',7000)}}})});return it},
+  far(t){},
+  mid(t){ethBg(2050,t,null,{c1:'#121828',c2:'#04050a',dim:0});for(let i=0;i<16;i++){const x=i*130+30,y=50+(i%3)*70;rr(x,y,100,60,4,'rgba(40,60,90,.6)');ctx.fillStyle=`rgba(120,200,255,${.1+.08*Math.sin(T*.05+i)})`;ctx.fillRect(x+4,y+4,92,52)}
+    tb(300,150,330,'TECHNOLOGY AND TELEHEALTH: SECURE PLATFORMS, INFORMED CONSENT ABOUT TECH RISKS, AND LICENSURE WHERE THE CLIENT IS LOCATED.',10,'#7ad8ff');
+    this.shelves.forEach(([x,y,w])=>ledge(x,y,w,'#2a3040'));
+    let nl=null,nd=60;this.lk.forEach(l=>{if(l.got||l.bad)return;const y=l.fy-30+Math.sin(T*.05+l.x)*4;rr(l.x-10,y-8,20,16,3,'#e0b45a');ctx.strokeStyle='#e0b45a';ctx.lineWidth=3;ctx.beginPath();ctx.arc(l.x,y-8,7,Math.PI,0);ctx.stroke();glowDot(l.x,y,22,'rgba(255,220,140,.4)');const d=Math.abs(P.x+11-l.x);if(d<nd&&Math.abs(P.y+P.h-l.fy)<40){nd=d;nl=[l,y]}});if(nl)tb(nl[0].x,nl[1]-44,230,nl[0].t,10,'#7ad8ff');
+    for(let i=0;i<3;i++)rr(1000+i*30,250,24,24,4,i<this.locks()?'#e0b45a':'rgba(255,255,255,.12)');tp(1045,290,'SECURITY',7,'#7ad8ff');
+    if(this.locks()<3)rr(1150,FLOOR-320,26,320,4,'#2a3040');
+    const ST={IL:'#3a6a4a',MO:'#6a4a3a',MX:'#5a3a6a'};CALLS.forEach((c,i)=>{const x=this.sx(i);rect(x-80,FLOOR-2,160,4,ST[c.st]);rr(x-60,FLOOR-210,120,80,6,'#1a2030');const on=!(this.ans[i]&&c.ok);ctx.fillStyle=on?`rgba(120,200,255,${.25+.15*Math.sin(T*.2+i)})`:'rgba(20,30,40,.9)';ctx.fillRect(x-54,FLOOR-204,108,68);if(on){person(x,FLOOR-140,{body:CROWDC[i],s:.55})}tb(x,FLOOR-110,150,c.who,9,'#7ad8ff')});
+    rect(1170,FLOOR,880,H-FLOOR,'#141a24');['IL','MO','IL','MX'].forEach((st,i)=>{const x=this.sx(i);ctx.fillStyle=ST[st];ctx.globalAlpha=.6;ctx.fillRect(x-80,FLOOR+4,160,H-FLOOR-4);ctx.globalAlpha=1;sign(x,FLOOR+40,st==='MX'?'MEXICO':st==='IL'?'ILLINOIS':'MISSOURI',10,'#d8e0ea')});
+    rect(0,FLOOR,1170,H-FLOOR,'#0c1018');rect(0,FLOOR,2050,2,'rgba(122,216,255,.35)')},
+  exitOpen:()=>!!save.run.telehealth },
+
+/* ---------- 4 the rooftop: termination and abandonment ---------- */
+{ name:'rooftop',eth:1,w:2250,c0:'#2a2030',c1:'#0a0810',spawn:60,card:'Dawn on the roof. Celeste is leaving, and Dr. Vale is closing the door behind everyone.',
+  hints:["Before you talk to Celeste, gather what a proper ending needs: her progress notes, a list of referrals, and a records release. They're hidden on the roof: the water tower, a vent, and the chair.","Gusts of wind push you back. Wait them out behind the vents.","Ending counseling is fine. Ending it abruptly, without planning or referrals, is abandonment."],
+  init(){this.th=trig([[60,"The roof at dawn. Celeste is up here, suitcase in hand, leaving on a world tour. An empty chair faces the sunrise."],[1300,"Behind me the roof door is closing on its own, an inch every minute."]]);this.got=save.run.termination?[1,1,1]:[0,0,0];this.gust=0},
+  pre:[{x:420,fy:FLOOR-170,t:'A LIST OF COUNSELORS SHE CAN SEE ON TOUR'},{x:980,fy:FLOOR,t:'HER PROGRESS NOTES, TO REVIEW HOW FAR SHE\'S COME'},{x:1380,fy:FLOOR-85,t:'A RELEASE FORM SO HER RECORDS GO WHERE SHE CHOOSES'}],
+  isles:[[290,FLOOR-85,90],[380,FLOOR-170,90],[1320,FLOOR-85,110]],
+  vents:[[640,60],[1120,60],[1600,60]],
+  sess:{who:'CELESTE',rounds:[
+   {say:"I'm on tour for a year. I guess we just... stop?",opts:[
+    {k:'Termination',t:'Let\'s plan the ending together: look at how far you\'ve come, and line up support for while you\'re away.',ok:true,need:'endplan',resp:'You\'re the first person who ever planned a goodbye with me.',why:'Termination should be planned: review progress, address feelings about ending, make referrals, and plan follow-up (ACA A.11).'},
+    {k:'Abandon',t:'Yep! Good luck out there.',resp:'THE NEXT MORNING: "POP STAR\'S THERAPIST GHOSTS HER MID-CRISIS." ⟲ RETOUCH',why:'Ending abruptly without preparation or referrals is abandonment.'},
+    {k:'Cling',t:'You can\'t leave counseling now. You still need me.',why:'Counselors end counseling when it\'s no longer helping or needed, not to keep a client dependent.'},
+    {k:'Telehealth',t:'I\'ll just keep seeing you by video in every country.',why:'You\'re only licensed where the client is located.'}]},
+   {say:"Dr. Vale said she's firing you tomorrow. So who even sees me?",opts:[
+    {k:'Continuity',t:'Whatever happens to me, your care won\'t just stop. You have referrals, and your records will go where you choose.',ok:true,resp:'(She folds the referral list into her passport.)',why:'If a counselor must leave, they still arrange for continuity of care. Clients shouldn\'t be stranded.'},
+    {k:'Gossip',t:'Dr. Vale is the one who should be fired.',why:'Don\'t drag a client into a workplace conflict.'},
+    {k:'Reassure',t:'Don\'t worry about it.',why:'Empty reassurance isn\'t a plan.'},
+    {k:'Closed question',t:'Did she say why?',why:'Off focus. This is about her care.'}]},
+   {say:"Last thing. If I couldn't pay you anymore... would you just drop me?",opts:[
+    {k:'Policy',t:'Not suddenly. We\'d talk about it first, look at a sliding fee or referrals, and end only with notice.',ok:true,resp:'Okay. Okay. I can breathe.',why:'Counselors may end counseling for nonpayment, but only with advance notice and referrals, following the fee agreement from informed consent.'},
+    {k:'Abandon',t:'That\'s business. No pay, no therapy.',why:'Ending without notice or referrals is abandonment.'},
+    {k:'Free',t:'I\'d see you for free forever.',why:'Kind, but unrealistic promises aren\'t a plan. Discuss options honestly.'},
+    {k:'Barter',t:'You could pay me in concert tickets.',why:'Bartering is only acceptable in limited cases, without exploitation, and if it\'s customary in the community. Not this.'}]}],
+   done(){save.run.termination=1;persist();unlock('termination');think("Celeste hugs me and walks to the stairs. The roof door finishes closing behind her. Through its little window I can see a hearing room. A nameplate on the table: SLOANE. The chair is empty. It's waiting.",9500);setTimeout(()=>startEnd(),9000)}},
+  solids(){const s=solidsOf([[0,2250]]);this.isles.forEach(([x,y,w])=>s.push({x,y,w,h:10}));this.vents.forEach(([x,h])=>s.push({x,y:FLOOR-h,w:70,h}));return s},
+  items(){if(save.run.termination)return[];const it=[];this.pre.forEach((p,i)=>{if(this.got[i])return;it.push({x:p.x,y:p.fy-60,fy:p.fy,act:()=>{this.got[i]=1;think(p.t+'. ('+this.got.filter(Boolean).length+' of 3)',5000);if(this.got.every(Boolean)){save.run.clue_endplan=1;persist()}}})});it.push(sessItem(1950,this.sess));return it},
+  update(){this.gust++;const g=this.gust%480;if(g>340&&g<430){const shield=this.vents.some(([x])=>P.x+11>x+70&&P.x+11<x+150);if(!shield)P.x=Math.max(20,P.x-1.8)}},
+  far(t){},
+  mid(t){const g=this.gust%480,dawn=Math.min(1,this.got.filter(Boolean).length/3);ctx.fillStyle=grad(0,FLOOR,`rgb(${40+dawn*120},${30+dawn*70},${60+dawn*40})`,'#100c18');ctx.fillRect(0,0,2250,FLOOR);ctx.fillStyle=`rgba(255,${170+dawn*50},120,${.4+dawn*.4})`;ctx.beginPath();ctx.arc(cam*.85+W*.7,FLOOR-20,60+dawn*30,0,7);ctx.fill();
+    for(let i=0;i<14;i++){const x=i*170,h=120+(i*53)%160;rect(x,FLOOR-h,120,h,'rgba(20,14,28,.85)');for(let k=0;k<6;k++)rect(x+14+(k%3)*34,FLOOR-h+20+Math.floor(k/3)*30,14,10,(i+k)%4?'rgba(255,210,140,.35)':'rgba(255,95,162,.4)')}
+    tb(300,130,330,'TERMINATION: PLAN IT, REVIEW PROGRESS, REFER, ARRANGE FOLLOW-UP. ABANDONMENT: ENDING ABRUPTLY WITHOUT ANY OF THAT.',10,'#e0b45a');
+    this.isles.forEach(([x,y,w])=>ledge(x,y,w,'#3a2e44'));rect(400,FLOOR-170,6,170,'#3a2e44');rect(456,FLOOR-170,6,170,'#3a2e44');rr(380,FLOOR-260,100,90,30,'#4a3a54');
+    this.vents.forEach(([x,h])=>{rr(x,FLOOR-h,70,h,6,'#4a4054');for(let k=0;k<4;k++)rect(x+8,FLOOR-h+10+k*12,54,4,'rgba(0,0,0,.35)')});
+    this.pre.forEach((p,i)=>{if(this.got[i])return;evDot(p.x,p.fy,'endplan'+i,T,'rgba(255,220,140,.6)')});
+    if(g>340&&g<430){for(let i=0;i<12;i++){const y=60+i*30;ctx.strokeStyle='rgba(240,230,255,.35)';ctx.lineWidth=2;line(cam+W-((T*16+i*80)%W),y,cam+W-((T*16+i*80)%W)-70,y)}}
+    rr(1680,FLOOR-40,30,40,4,'#6a5a7a');rect(1680,FLOOR-70,4,30,'#6a5a7a');rr(2140,FLOOR-130,80,130,4,'#2a2230');ctx.fillStyle='rgba(255,230,160,.6)';ctx.fillRect(2150,FLOOR-120,60,40);
+    if(!save.run.termination){person(1950,FLOOR,{body:'#c8ccd8',skin:'#c9946c',hair:'#f0d080',long:true,dress:true});rr(1975,FLOOR-30,26,30,4,'#c0203f');tp(1950,FLOOR-90,'CELESTE',8,'#e0b45a')}
+    rect(0,FLOOR,2250,H-FLOOR,'#1a1420');rect(0,FLOOR,2250,2,'rgba(255,200,150,.3)')},
+  exitOpen:()=>false }
+];
+const RECALL21=[
+ {q:"Referring a client solely because their values differ from yours is ___.",o:['discriminatory','required','best practice'],a:0,w:"ACA A.11.b. Seek training, consultation and supervision instead."},
+ {q:"Competence comes from education, training, credentials and ___.",o:['supervised experience','a weekend workshop','reading online'],a:0,w:"ACA C.2.a: practice only within your boundaries of competence."},
+ {q:"For telehealth, you must be licensed where ___ is located.",o:['the client','the counselor','the company server'],a:0,w:"Plus secure platforms, identity and location checks, and a local emergency plan."},
+ {q:"Ending counseling abruptly, without planning or referrals, is ___.",o:['abandonment','termination','referral'],a:0,w:"Termination is planned; abandonment isn't."},
+ {q:"You may end counseling for nonpayment if you ___.",o:['give notice and referrals','stop answering calls','send it to collections first'],a:0,w:"Follow the fee policy from informed consent."},
+ {q:"Diagnosing someone you've never assessed is ___.",o:['unethical','fine if a family member describes them','required'],a:0,w:"Assessment comes before diagnosis."}
+];
+function drawEC2(t){ctx.fillStyle=grad(0,H,'#2a2030','#08060a');ctx.fillRect(0,0,W,H);
+  rr(W/2-150,150,300,220,10,'#2a2230');ctx.fillStyle='rgba(255,230,160,.12)';ctx.fillRect(W/2-140,160,280,200);rr(W/2-60,300,120,30,4,'#3a2e44');sign(W/2,320,'SLOANE',12,'#e0b45a');rr(W/2-20,250,40,50,6,'#4a3a54');drawSloane(W/2-250,FLOOR-58,1,0,false,false);vignette(.6);grain(.06);
+  if(endT>130){ctx.globalAlpha=Math.min(1,(endT-130)/70);tb(W/2,90,560,'Through the door\'s little window: a hearing room. My nameplate. My empty chair. It\'s waiting.',14,'#ff5fa2');ctx.globalAlpha=1}
+  if(endT>280){ctx.globalAlpha=Math.min(1,(endT-280)/60);tb(W/2,470,520,'END OF CHAPTER 2. CHAPTER 3: THE HEARING.',12,'#e0b45a');ctx.globalAlpha=1}}
+
 const CHAPTERS=[
  {id:'ch1',n:1,t:'Intake',s:'Scales, norms, mean and skew, standard scores, SEM',rooms:ROOMS1,recall:RECALL1,end:'fall',next:'Chapter 2, The Calibration Floor, is next.'},
  {id:'ch2',n:2,t:'The Calibration Floor',s:'Reliability, validity, sensitivity, item analysis, test bias',rooms:ROOMS2,recall:RECALL2,end:'mirror',next:'Chapter 3, The Specimen Archive, is next.'},
@@ -4846,7 +5010,8 @@ const CHAPTERS=[
  {id:'e0',wing:4,n:'★',t:'Demo: The Green Room',s:'A 10–15 minute sample: confidentiality, boundaries, the Retouch rewind',rooms:ROOMS17,recall:RECALL17,end:'e1',test:true,next:'That\'s the Ethics demo. Tell Claude what works and what doesn\'t; the full wing gets built from your notes.'},
  {id:'n0',wing:5,n:'★',t:'Demo: The Night Shift',s:'A sample of the Career wing: Holland\'s hexagon, career theories, Super\'s rainbow',rooms:ROOMS18,recall:RECALL18,end:'n1',test:true,next:'That\'s the Career demo. Tell Claude what works and what doesn\'t; the full wing will be new.'},
  {id:'en0',wing:6,n:'★',t:'Demo: The Ensemble',s:'A sample of the Group wing: screening, the storm, Yalom\'s factors, curtain call',rooms:ROOMS19,recall:RECALL19,end:'en1',test:true,next:'That\'s the Group demo. Tell Claude what works and what doesn\'t; the full wing will be new.'},
- {id:'e1',wing:4,n:1,t:'Off the Record',s:'Duty to warn, subpoenas and court orders, minors and records, informed consent, the press',rooms:ROOMS20,recall:RECALL20,end:'ec1',next:'Chapter 2, The Lines, is next.'}
+ {id:'e1',wing:4,n:1,t:'Off the Record',s:'Duty to warn, subpoenas and court orders, minors and records, informed consent, the press',rooms:ROOMS20,recall:RECALL20,end:'ec1',next:'Chapter 2, The Lines, is next.'},
+ {id:'e2',wing:4,n:2,t:'The Lines',s:'Values imposition, competence, telehealth and licensure, termination vs. abandonment',rooms:ROOMS21,recall:RECALL21,end:'ec2',next:'Chapter 3, The Hearing, is next.'}
 ];
 if(save.active===undefined){save.active=save.room>0&&!save.done.ch1;save.ch=0}
 let chI=save.ch||0,ROOMS=CHAPTERS[chI].rooms||ROOMS1;
@@ -4859,7 +5024,7 @@ function respawn(x){P.x=x;P.y=FLOOR-58;P.vx=P.vy=0;if(P.carry){P.carry.held=fals
 function caught(){if(mode!=='play')return;mode='caught';caughtT=55}
 const overlap=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
 function missed(w){room.tm=(room.tm||0)+(w||1);room.misses=(room.misses||0)+(w||1);if(room.misses>=5){room.misses=0;hint(true)}}
-const SKIPFILES={intake:['z'],sorting:['noir'],normline:['norm'],balance:['center'],bell:['curve'],error:['sem'],relbay:['relTypes'],length:['relFactors'],vault:['valTypes'],screen:['sensSpec'],items:['items'],fair:['bias'],archive:['intake'],helmet:['wechsler'],inkblot:['projective'],truefalse:['mmpi'],mindwin:['mse'],dsm:['dsm'],net:['risk'],recruit:['hyp'],sampling:['sampling'],wheel:['assign'],blind:['blind'],sabotage:['threatsInt'],watched:['threatsExt'],jfile:['designs'],sea:['descinf'],corr:['corr'],court:['pvals'],power:['power'],chooser:['tests'],core:['regress'],tail:['qual'],listen:['traditions'],bridge:['trust'],streams:['mixed'],kitchen:['progeval'],consent:['irb'],nursery:['piagetSM','freud'],firstfloors:['erik1'],fit:['temper'],nanny:[],strange:['attach'],mountains:['preop'],pour:['conserve'],scaffold:['zpd'],bobo:['learning'],seriation:['concrete'],parenting:['baumrind'],moral:['kohlberg'],pendulum:['formal'],audience:['elkind'],wigs:['marcia'],nest:['bronf'],pairs:['erik6'],garden:['erik7'],library:['aging'],tide:['grief'],attic:['erik8'],clinic:['microskills'],glass:['personcentered'],opera:['gestalt'],desert:['existential'],factory:['cbt'],abc:['rebt'],ladder:['behavioral'],station:['reality'],basement:['psychoanalytic'],carnival:['adlerian'],clockwork:['family'],dawn:['sfbt'],archive:['narrative'],lighthouse:['mi'],mirrorroom:['helping'],guild:['emicetic'],towers:['worldview'],hofstede:['hofstede'],vacant:['humility'],spiral:['cross'],pool:['identitymodels'],harbor:['acculturation'],table:['familycult'],beams:['privilege'],gallery:['micro'],broach:['broaching'],names:['distress'],compass:['msjcc'],greenroom:['confidentiality'],afterparty:['dualrel'],valeoffice:[],riasec:['holland'],spices:['careertheories'],rainbow:['superls'],casting:['grpform'],storm:['grptrans'],curtain:['grpwork'],alley:['tarasoff'],records:['recordsreq'],tapes:['consentform'],presses:['press']};
+const SKIPFILES={intake:['z'],sorting:['noir'],normline:['norm'],balance:['center'],bell:['curve'],error:['sem'],relbay:['relTypes'],length:['relFactors'],vault:['valTypes'],screen:['sensSpec'],items:['items'],fair:['bias'],archive:['intake'],helmet:['wechsler'],inkblot:['projective'],truefalse:['mmpi'],mindwin:['mse'],dsm:['dsm'],net:['risk'],recruit:['hyp'],sampling:['sampling'],wheel:['assign'],blind:['blind'],sabotage:['threatsInt'],watched:['threatsExt'],jfile:['designs'],sea:['descinf'],corr:['corr'],court:['pvals'],power:['power'],chooser:['tests'],core:['regress'],tail:['qual'],listen:['traditions'],bridge:['trust'],streams:['mixed'],kitchen:['progeval'],consent:['irb'],nursery:['piagetSM','freud'],firstfloors:['erik1'],fit:['temper'],nanny:[],strange:['attach'],mountains:['preop'],pour:['conserve'],scaffold:['zpd'],bobo:['learning'],seriation:['concrete'],parenting:['baumrind'],moral:['kohlberg'],pendulum:['formal'],audience:['elkind'],wigs:['marcia'],nest:['bronf'],pairs:['erik6'],garden:['erik7'],library:['aging'],tide:['grief'],attic:['erik8'],clinic:['microskills'],glass:['personcentered'],opera:['gestalt'],desert:['existential'],factory:['cbt'],abc:['rebt'],ladder:['behavioral'],station:['reality'],basement:['psychoanalytic'],carnival:['adlerian'],clockwork:['family'],dawn:['sfbt'],archive:['narrative'],lighthouse:['mi'],mirrorroom:['helping'],guild:['emicetic'],towers:['worldview'],hofstede:['hofstede'],vacant:['humility'],spiral:['cross'],pool:['identitymodels'],harbor:['acculturation'],table:['familycult'],beams:['privilege'],gallery:['micro'],broach:['broaching'],names:['distress'],compass:['msjcc'],greenroom:['confidentiality'],afterparty:['dualrel'],valeoffice:[],riasec:['holland'],spices:['careertheories'],rainbow:['superls'],casting:['grpform'],storm:['grptrans'],curtain:['grpwork'],alley:['tarasoff'],records:['recordsreq'],tapes:['consentform'],presses:['press'],servers:['values'],gala:['competence'],videocall:['telehealth'],rooftop:['termination']};
 function hint(auto){if(mode!=='play'&&mode!=='caught')return;const hs=room.hints||[];if(!hs.length)return;
   if(!auto&&(room.hintsSeen||0)>=hs.length){$('skip').hidden=false;paused=true;return}
   think(hs[Math.min(hintLvl,hs.length-1)],9000,true);if(!auto)room.hintsSeen=(room.hintsSeen||0)+1;hintLvl=Math.min(hintLvl+1,hs.length-1);$('bHint').classList.remove('pulse');
@@ -4965,7 +5130,7 @@ function drawLiftEnd(t){
   if(endT>240){ctx.globalAlpha=Math.min(1,(endT-240)/80);sign(W/2,90,'"which one is the real June?"',18,'#ffb3cb');ctx.globalAlpha=1}
   if(endT>330){ctx.globalAlpha=Math.min(1,(endT-330)/60);sign(W/2,490,'NEXT STOP: THE MEAN ENGINE',13,'rgba(140,240,235,.85)');ctx.globalAlpha=1}
 }
-function drawEnd(t){(CHAPTERS[chI].end==='mirror'?drawMirror:CHAPTERS[chI].end==='helmet'?drawHelmetEnd:CHAPTERS[chI].end==='lift'?drawLiftEnd:CHAPTERS[chI].end==='engine'?drawEngineEnd:CHAPTERS[chI].end==='tail'?drawTailEnd:CHAPTERS[chI].end==='crib'?drawCribEnd:CHAPTERS[chI].end==='wren'?drawWrenEnd:CHAPTERS[chI].end==='roof'?drawRoofEnd:CHAPTERS[chI].end==='g1'?drawG1:CHAPTERS[chI].end==='g2'?drawG2:CHAPTERS[chI].end==='g3'?drawG3:CHAPTERS[chI].end==='g4'?drawG4:CHAPTERS[chI].end==='m1'?drawM1:CHAPTERS[chI].end==='m2'?drawM2:CHAPTERS[chI].end==='m3'?drawM3:CHAPTERS[chI].end==='e1'?drawE1:CHAPTERS[chI].end==='n1'?drawN1:CHAPTERS[chI].end==='en1'?drawEN1:CHAPTERS[chI].end==='ec1'?drawEC1:drawFall)(t);if(mode==='end'&&++endT===430)openNotebook()}
+function drawEnd(t){(CHAPTERS[chI].end==='mirror'?drawMirror:CHAPTERS[chI].end==='helmet'?drawHelmetEnd:CHAPTERS[chI].end==='lift'?drawLiftEnd:CHAPTERS[chI].end==='engine'?drawEngineEnd:CHAPTERS[chI].end==='tail'?drawTailEnd:CHAPTERS[chI].end==='crib'?drawCribEnd:CHAPTERS[chI].end==='wren'?drawWrenEnd:CHAPTERS[chI].end==='roof'?drawRoofEnd:CHAPTERS[chI].end==='g1'?drawG1:CHAPTERS[chI].end==='g2'?drawG2:CHAPTERS[chI].end==='g3'?drawG3:CHAPTERS[chI].end==='g4'?drawG4:CHAPTERS[chI].end==='m1'?drawM1:CHAPTERS[chI].end==='m2'?drawM2:CHAPTERS[chI].end==='m3'?drawM3:CHAPTERS[chI].end==='e1'?drawE1:CHAPTERS[chI].end==='n1'?drawN1:CHAPTERS[chI].end==='en1'?drawEN1:CHAPTERS[chI].end==='ec1'?drawEC1:CHAPTERS[chI].end==='ec2'?drawEC2:drawFall)(t);if(mode==='end'&&++endT===430)openNotebook()}
 
 /* ---------- notebook recall ---------- */
 let rq=0,rscore=0,rorder=[];
