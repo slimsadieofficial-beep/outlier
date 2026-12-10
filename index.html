@@ -896,7 +896,31 @@ const FILES=[
   why:'How counseling ends affects whether gains last.',
   ex:'<b>Abandonment</b>: ending abruptly without preparation or referrals. Counselors may end counseling for nonpayment with advance notice, or if they are in danger from the client. If a counselor leaves a job or practice, they arrange continuity of care. Bartering is acceptable only in limited, non-exploitative, culturally customary situations.',
   trap:'Clients can end counseling any time; counselors must plan endings.',
-  say:'You\'re moving to a new job in a month. What do you owe your current clients?'}
+  say:'You\'re moving to a new job in a month. What do you owe your current clients?'},
+ {id:'colleague',ch:22,t:'When a colleague acts unethically',w:'Ethics 3: the vault',
+  what:'If you have reason to believe another counselor is violating ethical standards, first try an <b>informal resolution</b> with them, if appropriate and it doesn\'t breach confidentiality (ACA I.2.a). If that fails, or the violation substantially harms someone, take <b>further action</b>: report to the state licensing board, a credentialing body, or the ACA Ethics Committee (I.2.b).',
+  why:'Self-regulation protects the public and the profession.',
+  ex:'Serious violations include fraud (billing for sessions that never happened), exploiting clients or supervisees, recording without consent, and practicing while impaired. Retaliation threats don\'t remove the duty. Unwarranted complaints made to harm someone are themselves unethical.',
+  trap:'Going to the press or warning the colleague\'s clients directly is not the proper channel.',
+  say:'You learn a coworker is dating a current client. Walk through your steps.'},
+ {id:'decision',ch:22,t:'Ethical decision-making models',w:'Ethics 3: the fog stairs',
+  what:'<b>Forester-Miller & Davis</b> (1996): 1) identify the problem, 2) apply the ACA Code, 3) determine the nature and dimensions of the dilemma (moral principles, literature, consultation), 4) generate potential courses of action, 5) consider consequences and choose, 6) evaluate the choice, 7) implement it.',
+  why:'A structured process protects clients and shows the counselor acted reasonably.',
+  ex:'Step 6 tests (Stadler): <b>justice</b> (would I treat others the same way?), <b>publicity</b> (would I be comfortable seeing it reported in the press?), <b>universality</b> (would I recommend it to another counselor in the same situation?). Consult and document at every step.',
+  trap:'Consultation doesn\'t violate confidentiality when you share only what\'s needed and protect identity.',
+  say:'Name the seven steps in order.'},
+ {id:'principles',ch:22,t:'Kitchener\'s moral principles',w:'Ethics 3: the statue garden',
+  what:'<b>Autonomy</b> (respect clients\' right to choose), <b>nonmaleficence</b> (do no harm), <b>beneficence</b> (do good), <b>justice</b> (be fair; equal access), <b>fidelity</b> (keep promises; be trustworthy). <b>Veracity</b> (truthfulness) is often added.',
+  why:'When codes don\'t give a clear answer, these principles help weigh the options.',
+  ex:'Nonmaleficence is often considered the most critical: above all, avoid harm. Principles can conflict, like autonomy vs. beneficence when a client makes a risky choice.',
+  trap:'Beneficence (doing good) and nonmaleficence (avoiding harm) are easy to swap on the exam.',
+  say:'Give an example where autonomy and beneficence pull in different directions.'},
+ {id:'malpractice',ch:22,t:'Malpractice, licensure and the board',w:'Ethics 3: the hearing',
+  what:'<b>Malpractice</b> requires the <b>4 Ds</b>: a <b>duty</b> owed to the client, <b>dereliction</b> (breach of the standard of care), <b>direct causation</b>, and <b>damages</b>. All four must be proven.',
+  why:'Understanding the standard of care helps counselors protect clients and themselves.',
+  ex:'<b>Licensure</b> (state law; required to practice) vs. <b>certification</b> (voluntary credential, like the NCC from NBCC). Licensing boards protect the public and can discipline or revoke licenses. Counselors cooperate with ethics investigations (ACA I.3). Common claims: sexual misconduct, breaches of confidentiality, failure to prevent suicide, practicing outside competence. Liability insurance and good documentation matter.',
+  trap:'A bad outcome alone isn\'t malpractice; the counselor must have breached the standard of care and caused the damage.',
+  say:'A client says your counseling harmed her. What would she need to prove?'}
 ];
 function unlock(id){
   if(!id||save.files.includes(id))return;save.files.push(id);persist();
@@ -910,7 +934,7 @@ function fileHTML(f){return`<section class="file"><h3>${f.t}</h3><p class="where
   <div class="fp key"><b>Exam trap.</b> ${f.trap}</div>
   <details class="say"><summary>Say it back</summary><p>${f.say}</p><p class="hintline">Answer it out loud or in your head before you look anything up. Explaining it in your own words is what makes it stick.</p></details></section>`}
 function renderJournal(){
-  const groups=[[1,'Chapter 1: Intake'],[2,'Chapter 2: The Calibration Floor'],[3,'Chapter 3: The Specimen Archive'],[4,'Chapter 4: The Trial Floors'],[5,'Chapter 5: The Mean Engine'],[6,'Chapter 6: The Tail'],[7,'Dollhouse 1: The Nursery'],[8,'Dollhouse 2: The Schoolhouse'],[9,'Dollhouse 3: The Upper Floors'],[10,'Gospel Rooms 1: Intake'],[11,'Gospel Rooms 2: The Machine'],[12,'Gospel Rooms 3: The Basement'],[13,'Gospel Rooms 4: The Last Session'],[14,'Mirror District 1: The Rotating Quarter'],[15,'Mirror District 2: The Mirrored Streets'],[16,'Mirror District 3: The Glass Ministry'],[17,'Ethics demo'],[18,'Career demo'],[19,'Group demo'],[20,'Ethics 1: Off the Record'],[21,'Ethics 2: The Lines']];
+  const groups=[[1,'Chapter 1: Intake'],[2,'Chapter 2: The Calibration Floor'],[3,'Chapter 3: The Specimen Archive'],[4,'Chapter 4: The Trial Floors'],[5,'Chapter 5: The Mean Engine'],[6,'Chapter 6: The Tail'],[7,'Dollhouse 1: The Nursery'],[8,'Dollhouse 2: The Schoolhouse'],[9,'Dollhouse 3: The Upper Floors'],[10,'Gospel Rooms 1: Intake'],[11,'Gospel Rooms 2: The Machine'],[12,'Gospel Rooms 3: The Basement'],[13,'Gospel Rooms 4: The Last Session'],[14,'Mirror District 1: The Rotating Quarter'],[15,'Mirror District 2: The Mirrored Streets'],[16,'Mirror District 3: The Glass Ministry'],[17,'Ethics demo'],[18,'Career demo'],[19,'Group demo'],[20,'Ethics 1: Off the Record'],[21,'Ethics 2: The Lines'],[22,'Ethics 3: The Hearing']];
   $('jlist').innerHTML=groups.map(([c,name])=>`<h3 class="jch">${name}</h3>`+FILES.filter(f=>f.ch===c).map(f=>save.files.includes(f.id)?fileHTML(f):`<section class="file locked"><h3>Locked file</h3><p class="where">Keep exploring the Institute.</p></section>`).join('')+(c===3?podLog():'')).join('');
 }
 function podLog(){const got=save.pods||[];return`<section class="file"><h3>Specimen log: ${got.length} of 12</h3><p class="where">Collected from the glass pods in Chapter 3</p><ul>${PODS.map((p,i)=>got.includes(i)?`<li><b>${p.n}</b>: ${p.f}</li>`:`<li class="lockedli">Not logged yet</li>`).join('')}</ul><p class="fp"><b>Also on the shelves:</b> WPPSI (young children), WJ and WRAT and KTEA (achievement), ACT and GRE (aptitude), MCMI-IV, 16PF and CPI (personality), BAI, PHQ-9 and GAD-7, AUDIT and CAGE and SASSI (substance use), MoCA and MMSE (cognitive screening), C-SSRS (suicide risk).</p></section>`}
@@ -4990,6 +5014,128 @@ function drawEC2(t){ctx.fillStyle=grad(0,H,'#2a2030','#08060a');ctx.fillRect(0,0
   if(endT>130){ctx.globalAlpha=Math.min(1,(endT-130)/70);tb(W/2,90,560,'Through the door\'s little window: a hearing room. My nameplate. My empty chair. It\'s waiting.',14,'#ff5fa2');ctx.globalAlpha=1}
   if(endT>280){ctx.globalAlpha=Math.min(1,(endT-280)/60);tb(W/2,470,520,'END OF CHAPTER 2. CHAPTER 3: THE HEARING.',12,'#e0b45a');ctx.globalAlpha=1}}
 
+/* ================= ethics full wing: chapter 3, the hearing ================= */
+const FMSTEPS=[{a:'1. IDENTIFY THE PROBLEM',b:'DO WHAT FEELS RIGHT AND MOVE ON'},{a:'2. APPLY THE ACA CODE OF ETHICS',b:'SKIP THE CODE: USE COMMON SENSE'},{a:'3. DETERMINE THE NATURE OF THE DILEMMA (PRINCIPLES, LITERATURE, CONSULT)',b:'DECIDE ALONE TO PROTECT PRIVACY'},{a:'4. GENERATE POTENTIAL COURSES OF ACTION',b:'PICK THE OPTION NOBODY WILL NOTICE'},{a:'5. CONSIDER CONSEQUENCES, THEN CHOOSE',b:'CHECK WHAT YOUR BOSS WANTS'},{a:'6. EVALUATE: JUSTICE, PUBLICITY, UNIVERSALITY',b:'ACT FIRST, DOCUMENT LATER'},{a:'7. IMPLEMENT THE COURSE OF ACTION',b:'ASK THE CLIENT TO DECIDE FOR YOU'}];
+const PRIN=[{k:'AUTONOMY',s:'⚿',c:'#7ad8ff',sc:'A client wants to stop counseling against your advice. You respect her choice.'},{k:'NONMALEFICENCE',s:'⛨',c:'#ff8f8f',sc:'You stop using a technique that\'s making a client worse.'},{k:'BENEFICENCE',s:'♥',c:'#ff5fa2',sc:'You connect a client with a job program that could really help him.'},{k:'JUSTICE',s:'⚖',c:'#e0b45a',sc:'You offer a sliding scale so clients with less money can be seen too.'},{k:'FIDELITY',s:'◯',c:'#9be7b0',sc:'You keep every promise you make to a client, including showing up on time.'},{k:'VERACITY',s:'✦',c:'#c4b3ff',sc:'You tell a client honestly that you made a mistake on her bill.'}];
+const ROOMS22=[
+/* ---------- 1 the vault: reporting a colleague ---------- */
+{ name:'vvault',eth:1,w:2200,c0:'#14121a',c1:'#06050a',spawn:60,card:'Dr. Vale keeps her secrets behind lasers. I need three of them.',
+  hints:["Red laser beams pulse on and off. Cross each one while it's off. If one touches you, the Retouch rewinds you (you keep what you found).","Find three pieces of evidence: tapes recorded without consent, a ledger of billing for sessions that never happened, and a supervisee's letter.","Then talk to Dr. Vale. Try to resolve it with her first; if that fails, the board."],
+  init(){this.th=trig([[60,"Dr. Vale's vault, under the office. Laser beams, safes, and the hum of a recording deck."],[1500,"A cassette in the deck is still recording. When I lean close, I hear my own breathing, from a minute ago."]]);this.reset()},
+  reset(){},
+  beams:[[480,0],[700,40],[920,80],[1140,20],[1360,60],[1580,100]],
+  bon(i){const [x,ph]=this.beams[i];return((T+ph)%150)<85},
+  ev:[{x:600,fy:FLOOR-80,id:'ev_tapes',t:"A box of tapes: CELESTE, MINA, MARCUS, PIP. Not one signed consent form. She recorded them all."},{x:1030,fy:FLOOR,id:'ev_ledger',t:"A ledger. Insurance billed for 300 sessions that never happened. That's fraud."},{x:1470,fy:FLOOR-80,id:'ev_letter',t:"A letter from a former supervisee: \"Dr. Vale said my license depended on dating her.\" Exploiting a supervisee."}],
+  isles:[[550,FLOOR-80,100],[1420,FLOOR-80,100]],
+  sess:{who:'DR. VALE',rounds:[
+   {say:"Sloane. You're in my vault. I assume you've come to thank me for your job.",opts:[
+    {k:'Informal',t:'I\'ve found things that worry me: the tapes, the billing, the letter. I wanted to talk to you directly first.',ok:true,need:'ev_tapes',resp:'(She laughs.) Directly. How sweet. And what will you do when I say no?',why:'When a colleague may be violating ethics, try an informal resolution first, if it\'s appropriate and won\'t breach confidentiality (ACA I.2.a).'},
+    {k:'Threaten',t:'I\'m going to ruin you.',why:'Threats aren\'t a resolution, and they escalate.'},
+    {k:'Ignore',t:'Nothing. I saw nothing.',resp:'THE NEXT MORNING: "300 FAKE SESSIONS: STAFF KNEW, SAID NOTHING." ⟲ RETOUCH',why:'Counselors have a duty to act on another professional\'s serious violations.'},
+    {k:'Gossip',t:'I already told the Daily Whisper.',why:'The press is not a proper channel.'}]},
+   {say:"No. I won't change a thing. And if you report me, I'll report you.",opts:[
+    {k:'Report',t:'Then I\'m reporting this to the state licensing board, and I\'ll document everything.',ok:true,need:'ev_ledger',resp:'(For the first time, she looks afraid.)',why:'If informal resolution fails, or the violation is serious (fraud, exploitation, harm), report to the licensing board or ethics committee (ACA I.2.b).'},
+    {k:'Back down',t:'...Okay. I\'ll forget it.',why:'Retaliation threats don\'t remove the duty to report.'},
+    {k:'Blackmail',t:'Give me a raise and I\'ll stay quiet.',resp:'THE NEXT MORNING: "JUNIOR THERAPIST CHARGED IN BLACKMAIL PLOT." ⟲ RETOUCH',why:'Never.'},
+    {k:'Confront',t:'Tell your clients yourself, right now, or I will.',why:'Contacting her clients could violate their confidentiality. The board is the channel.'}]}],
+   done(){save.run.colleague=1;persist();unlock('colleague');think("Dr. Vale slips past me into the dark. The deck clicks off. On the tape label, in her handwriting: \"S. — REHEARSAL 47.\"",9000)}},
+  solids(){const s=solidsOf([[0,2200]]);this.isles.forEach(([x,y,w])=>s.push({x,y,w,h:10}));if(!save.run.colleague)s.push({x:1850,y:FLOOR-320,w:26,h:320});return s},
+  items(){if(save.run.colleague)return[];const it=[];this.ev.forEach(e=>{const c=clueItem(e.x,e.fy,e.id,e.t);if(c)it.push(c)});it.push(sessItem(1720,this.sess));return it},
+  update(){if(save.run.colleague)return;const c=P.x+11;this.beams.forEach(([x],i)=>{if(this.bon(i)&&Math.abs(c-x)<10)caught()})},
+  far(t){},
+  mid(t){ethBg(2200,t,null,{c1:'#16141e',c2:'#06050a',dim:0});for(let i=0;i<9;i++){rr(i*250+40,140,160,FLOOR-140,10,'rgba(40,40,52,.9)');ctx.fillStyle='rgba(90,90,110,.7)';ctx.beginPath();ctx.arc(i*250+120,260,36,0,7);ctx.fill();rect(i*250+117,230,6,60,'rgba(30,30,40,.9)')}
+    tb(280,110,320,'REPORTING A COLLEAGUE: INFORMAL RESOLUTION FIRST WHEN APPROPRIATE; IF IT FAILS OR THE HARM IS SERIOUS, THE LICENSING BOARD.',10,'#e0b45a');
+    this.isles.forEach(([x,y,w])=>ledge(x,y,w,'#2e2c3a'));this.ev.forEach(e=>evDot(e.x,e.fy,e.id,T));
+    this.beams.forEach(([x],i)=>{const on=this.bon(i);rr(x-8,FLOOR-330,16,14,3,'#3a3a44');rr(x-8,FLOOR-6,16,6,2,'#3a3a44');if(on){ctx.save();ctx.globalCompositeOperation='lighter';ctx.fillStyle='rgba(255,40,70,.75)';ctx.fillRect(x-2,FLOOR-316,4,310);ctx.fillStyle='rgba(255,40,70,.15)';ctx.fillRect(x-10,FLOOR-316,20,310);ctx.restore()}else{ctx.fillStyle='rgba(255,40,70,.12)';ctx.fillRect(x-1,FLOOR-316,2,310)}});
+    rr(1640,FLOOR-80,120,80,6,'#2a2a34');rr(1660,FLOOR-70,80,30,4,'#1a1a22');ctx.fillStyle='#ff3060';ctx.beginPath();ctx.arc(1745,FLOOR-55,4,0,7);ctx.fill();
+    if(!save.run.colleague){person(1720,FLOOR-80,{body:'#1a1a1a',skin:'#e0c0a0',hair:'#c8c8c8',long:true});tp(1720,FLOOR-180,'DR. VALE',8,'#ff5fa2')}
+    if(!save.run.colleague)rr(1850,FLOOR-320,26,320,4,'#2a2a34');
+    wetFloor(2200,'#0a0910')},
+  exitOpen:()=>!!save.run.colleague },
+
+/* ---------- 2 the fog stairs: ethical decision-making ---------- */
+{ name:'fogstairs',eth:1,w:2250,c0:'#1a1a24',c1:'#06060a',spawn:60,card:'Seven steps up into the fog. Every wrong door leads back down.',
+  hints:["Each step of the staircase has two doors. Go through the door showing the NEXT step of the ethical decision-making model. The wrong door sends you back to the bottom of that step.","Forester-Miller and Davis: identify the problem, apply the Code, determine the nature of the dilemma, generate options, consider consequences, evaluate, implement.","Tap a door to walk through it."],
+  init(){this.th=trig([[60,"A staircase climbing into fog, the steps glowing faintly. Each step has two doors and no walls."],[1200,"Halfway up, the fog parts. Below, I can see the whole building. Every window shows a different version of me, making a different choice."]]);const d=!!save.run.decision;this.lv=d?7:0;this.side=FMSTEPS.map(()=>Math.random()<.5?0:1)},
+  sx:i=>220+i*250,sh:i=>i*32,
+  solids(){const s=[];for(let i=0;i<=7;i++){const x=this.sx(i),h=this.sh(i);s.push({x,y:FLOOR-h,w:i===7?2250-x:250,h:h+40})}s.push({x:0,y:FLOOR,w:220,h:40});for(let i=0;i<7;i++){if(this.lv<=i)s.push({x:this.sx(i)+236,y:FLOOR-this.sh(i)-320,w:14,h:320})}return s},
+  items(){if(this.lv>=7)return[];const i=this.lv,x=this.sx(i),fy=FLOOR-this.sh(i);if(P.x+11<x||P.x+11>x+250)return[];const it=[];[0,1].forEach(d=>{const isA=this.side[i]===d,dx=x+70+d*110;it.push({x:dx,y:fy-120,fy,act:()=>{if(isA){this.lv++;think('The door opens onto the next step. '+FMSTEPS[i].a+(this.lv>=7?' The fog clears. A decision, made the careful way.':''),5000);if(this.lv>=7){save.run.decision=1;persist();unlock('decision')}}else{missed(.4);think('"'+FMSTEPS[i].b+'" The door opens onto fog, and the fog puts me back at the bottom of this step.',5500);P.x=x+10;P.y=fy-58}}})});return it},
+  far(t){},
+  mid(t){ethBg(2250,t,null,{c1:'#20202c',c2:'#06060a',dim:0});for(let i=0;i<20;i++){ctx.fillStyle='rgba(220,220,240,.06)';ctx.beginPath();ctx.ellipse(cam+((i*137+t*.4)%(W+200))-100,120+(i*41)%300,160,40,0,0,7);ctx.fill()}
+    tb(330,110,330,'ETHICAL DECISION-MAKING (FORESTER-MILLER & DAVIS): SEVEN STEPS, IN ORDER. WHEN IN DOUBT: CONSULT AND DOCUMENT.',10,'#e0b45a');
+    for(let i=0;i<=7;i++){const x=this.sx(i),h=this.sh(i);ctx.fillStyle=`rgba(${120+i*15},${140+i*10},200,.35)`;ctx.fillRect(x,FLOOR-h,i===7?2250-x:250,h+90);rect(x,FLOOR-h,i===7?2250-x:250,3,'rgba(220,230,255,.8)');if(i<7)sign(x+30,FLOOR-h+20,String(i+1),12,'rgba(230,236,255,.8)')}
+    for(let i=0;i<7;i++){const x=this.sx(i),fy=FLOOR-this.sh(i),done=this.lv>i;if(!done)rr(x+236,fy-320,14,320,3,'rgba(200,210,240,.25)');[0,1].forEach(d=>{const dx=x+70+d*110,isA=this.side[i]===d;rr(dx-24,fy-100,48,100,6,done?(isA?'rgba(224,180,90,.5)':'rgba(40,40,60,.3)'):'#2a2a3a');rr(dx-18,fy-94,36,90,4,done&&isA?'rgba(255,240,200,.5)':'rgba(10,10,20,.8)');if(this.lv===i)tb(dx,fy-138,110,isA?FMSTEPS[i].a:FMSTEPS[i].b,8,'#e0b45a')})}
+    if(this.lv>=7)glowDot(2150,FLOOR-this.sh(7)-60,80,'rgba(255,240,200,.4)')},
+  exitOpen(){return this.lv>=7} },
+
+/* ---------- 3 the statue garden: Kitchener's principles ---------- */
+{ name:'statues',eth:1,w:2150,c0:'#1a1e24',c1:'#06080a',spawn:60,card:'Six statues in the rain. Each one is a reason to do the right thing.',
+  hints:["Six scrolls are scattered in the garden. Each describes something a counselor does. Carry each scroll to the statue of the principle it shows.","Autonomy = the client's choice. Nonmaleficence = do no harm. Beneficence = do good. Justice = fairness. Fidelity = keep promises. Veracity = tell the truth.","A statue turns gold when it gets the right scroll."],
+  init(){this.th=trig([[60,"A garden of marble statues, faces worn smooth by rain. Each holds a symbol: a key, a shield, a heart, scales, a ring, a star."],[1300,"The statues' heads turn as I pass. When I look straight at them, they're still."]]);const d=!!save.run.principles;const P0=[[180,FLOOR],[330,FLOOR-85],[460,FLOOR-165],[620,FLOOR],[760,FLOOR-85],[880,FLOOR]];const ord=shuffle([0,1,2,3,4,5]);this.sc=ord.map((k,i)=>({k:PRIN[k].k,label:PRIN[k].sc,x:P0[i][0],fy:P0[i][1],hx:P0[i][0],hfy:P0[i][1],placed:d}));this.lit=PRIN.map(()=>d)},
+  isles:[[280,FLOOR-85,100],[410,FLOOR-165,100],[710,FLOOR-85,100]],
+  stx:i=>1050+i*160,
+  solids(){const s=solidsOf([[0,2150]]);this.isles.forEach(([x,y,w])=>s.push({x,y,w,h:10}));if(!this.lit.every(Boolean))s.push({x:2000,y:FLOOR-320,w:26,h:320});return s},
+  items(){if(this.lit.every(Boolean))return[];if(P.carry){let b=null,bd=1e9;PRIN.forEach((p,i)=>{if(this.lit[i])return;const d=Math.abs(P.x+11-this.stx(i));if(d<bd){bd=d;b=i}});if(b==null||bd>120)return[];return[{x:this.stx(b),y:FLOOR-130,act:()=>{const c=P.carry;P.carry=null;c.held=false;if(c.k===PRIN[b].k){c.placed=true;this.lit[b]=true;think(PRIN[b].k+'. The statue turns to gold.'+(this.lit.every(Boolean)?' All six. The rain stops in midair.':''),5000);if(this.lit.every(Boolean)){save.run.principles=1;persist();unlock('principles')}}else{homeOf(c);missed();think('The '+PRIN[b].k.toLowerCase()+' statue doesn\'t move. Which principle is the scroll really about?',6000)}}}]}return pickables(this.sc,c=>holdItem(c))},
+  drop(){dropHome()},
+  far(t){},
+  mid(t){ethBg(2150,t,null,{c1:'#1e242c',c2:'#06080a',dim:0,rain:!this.lit.every(Boolean)});
+    tb(300,120,330,'KITCHENER\'S MORAL PRINCIPLES: AUTONOMY, NONMALEFICENCE, BENEFICENCE, JUSTICE, FIDELITY (PLUS VERACITY).',10,'#e0b45a');
+    this.isles.forEach(([x,y,w])=>ledge(x,y,w,'#3a4048'));
+    const near=nearTag(this.sc,c=>!c.held&&!c.placed);this.sc.forEach(c=>{if(c.held||c.placed)return;const y=c.fy-26;rr(c.x-12,y-10,24,20,4,'#efe4cf');rect(c.x-14,y-10,4,20,'#c9a080');rect(c.x+10,y-10,4,20,'#c9a080');glowDot(c.x,y,22,'rgba(255,240,200,.35)');if(c===near&&!P.carry)drawTag(c.x,y-18,c.label)});
+    PRIN.forEach((p,i)=>{const x=this.stx(i),g=this.lit[i];rr(x-30,FLOOR-40,60,40,4,g?'#c9a24a':'#6a7078');ctx.fillStyle=g?'#e0b45a':'#9aa0a8';ctx.beginPath();ctx.moveTo(x-16,FLOOR-40);ctx.lineTo(x+16,FLOOR-40);ctx.lineTo(x+12,FLOOR-120);ctx.lineTo(x-12,FLOOR-120);ctx.closePath();ctx.fill();ctx.beginPath();ctx.arc(x,FLOOR-134,13,0,7);ctx.fill();sign(x,FLOOR-150,p.s,18,g?'#fff3c8':p.c);tp(x,FLOOR-190,p.k,8,g?'#e0b45a':'#aab0b8');if(g)glowDot(x,FLOOR-100,60,'rgba(255,220,130,.3)')});
+    if(!this.lit.every(Boolean))rr(2000,FLOOR-320,26,320,4,'#3a4048');
+    wetFloor(2150,'#0a0c10');if(P.carry)drawTag(P.x+11,P.y-12,P.carry.label,'rgba(255,236,190,.97)')},
+  exitOpen(){return this.lit.every(Boolean)} },
+
+/* ---------- 4 the hearing ---------- */
+{ name:'hearing',eth:1,w:1900,c0:'#d8d8dc',c1:'#8a8a94',spawn:60,card:'9:00 a.m. The hearing. Every client you met tonight is sitting on the board.',
+  hints:["Walk the marble hall to the witness chair and answer the board.","Duty to warn is a legal exception to confidentiality. Malpractice needs all four Ds. Reporting a colleague: informal first, then the board.","Tell the truth."],
+  init(){this.th=trig([[60,"A marble hall, white and silent. Cameras behind the glass walls, but no sound from them at all."],[900,"The board. Five members in a row. Celeste. Marcus. Mina. Ingrid. And a small chair for Pip."]])},
+  sess:{who:'THE BOARD',rounds:[
+   {say:"Count one. On the night of the 9th, you broke a client's confidentiality.",opts:[
+    {k:'Duty to warn',t:'He made a serious threat against a named person, with a weapon. That\'s a legal exception. I took reasonable steps and documented them.',ok:true,resp:'(Marcus, on the board, nods slowly.) She saved my life too, honestly.',why:'Duty to warn and protect is a recognized exception to confidentiality.'},
+    {k:'Apologize',t:'I\'m sorry. It\'ll never happen again.',why:'Don\'t apologize for doing what the law and the Code require.'},
+    {k:'Blame',t:'Dr. Vale told me to.',why:'Not true, and not a defense.'},
+    {k:'Refuse',t:'I don\'t have to answer that.',why:'Cooperating with the board is an ethical duty (ACA I.3).'}]},
+   {say:"Count two. Malpractice. A client claims your counseling harmed him.",opts:[
+    {k:'The 4 Ds',t:'Malpractice needs all four Ds: a duty, dereliction of that duty, direct causation, and damages. I owed a duty, but I met the standard of care.',ok:true,resp:'(The board members write something down. Mina smiles.)',why:'Malpractice = Duty, Dereliction (breach of the standard of care), Direct causation, Damages. All four must be proven.'},
+    {k:'Insurance',t:'My liability insurance will handle it.',why:'Insurance pays claims; it doesn\'t answer whether malpractice happened.'},
+    {k:'Deny',t:'Counselors can\'t be sued for malpractice.',why:'They can.'},
+    {k:'Closed question',t:'Which client?',why:'The board wants your understanding of the standard.'}]},
+   {say:"Count three. You knew about Dr. Vale for months and did nothing.",opts:[
+    {k:'Proper steps',t:'I tried to resolve it with her directly. When she refused, I reported it to you, with documentation.',ok:true,resp:'(Ingrid raises her glass of water. "See? Tomorrow."',why:'Informal resolution first when appropriate, then a formal report (ACA I.2).'},
+    {k:'Press',t:'I told the press instead.',why:'Not a proper channel.'},
+    {k:'Excuse',t:'It wasn\'t my business.',why:'Counselors must act on colleagues\' serious violations.'},
+    {k:'Fear',t:'I was scared of losing my job.',why:'Understandable, but retaliation fears don\'t remove the duty.'}]},
+   {say:"Last question. Who recorded the sessions?",opts:[
+    {k:'Veracity',t:'Dr. Vale did. I didn\'t know she was recording.',ok:true,resp:'(The chair\'s nameplate flips around. It never said SLOANE. It says VALE.)',why:'Veracity: tell the truth, even when it\'s hard.'},
+    {k:'Protect',t:'I can\'t remember.',why:'Not truthful.'},
+    {k:'Take blame',t:'I did.',why:'Not true. False confessions aren\'t noble; they\'re false.'},
+    {k:'Deflect',t:'Does it matter?',why:'It matters. Clients never consented.'}]}],
+   done(){save.run.malpractice=1;persist();unlock('malpractice');think("The hearing was never about me. I'm the witness. Every rewind tonight was a rehearsal of my testimony. The Retouch cracks in my hand, and doesn't open again.",9500);setTimeout(()=>startEnd(),9000)}},
+  solids(){return solidsOf([[0,1900]])},
+  items(){return save.run.malpractice?[]:[sessItem(1500,this.sess)]},
+  far(t){},
+  mid(t){ctx.fillStyle=grad(0,FLOOR,'#e8e8ec','#9a9aa4');ctx.fillRect(0,0,1900,FLOOR);for(let i=0;i<12;i++){rect(i*170+40,30,30,FLOOR-30,'rgba(255,255,255,.55)');rect(i*170+40,30,30,8,'rgba(180,180,190,.8)')}for(let i=0;i<8;i++){rr(i*240,80,200,120,4,'rgba(160,190,220,.25)');if((T+i*37)%160<6){ctx.fillStyle='rgba(255,255,255,.9)';ctx.fillRect(i*240+40,110,20,14)}person(i*240+60,190,{body:'rgba(40,40,50,.35)',a:.35,s:.7})}
+    tb(320,240,330,'MALPRACTICE: DUTY, DERELICTION, DIRECT CAUSATION, DAMAGES. LICENSING BOARDS PROTECT THE PUBLIC; COUNSELORS MUST COOPERATE.',10,'#7a6a8a');
+    rr(1300,FLOOR-90,520,20,4,'#4a4048');rr(1310,FLOOR-70,500,70,4,'#5a5058');const B=[['CELESTE','#c8ccd8'],['MARCUS','#4a5a6a'],['MINA','#6a8acf'],['INGRID','#2a2a2a'],['PIP','#6a9ac8']];B.forEach(([n,c],i)=>{const x=1360+i*100;person(x,FLOOR-90,{body:c,s:i===4?.6:.9});tp(x,FLOOR-170,n,7,'#5a5060')});
+    rr(1480,FLOOR-40,40,40,4,'#6a5a4a');rr(1460,FLOOR-58,130,18,3,save.run.malpractice?'#e0b45a':'#f4eee0');sign(1525,FLOOR-45,save.run.malpractice?'VALE':'SLOANE',9,'#3a2a3a');
+    rect(0,FLOOR,1900,H-FLOOR,'#c8c8cc');for(let x=0;x<1900;x+=60)rect(x,FLOOR,1,H-FLOOR,'rgba(0,0,0,.1)')},
+  exitOpen:()=>false }
+];
+const RECALL22=[
+ {q:"If you suspect a colleague of an ethics violation, you usually first try ___.",o:['an informal resolution','calling the press','telling their clients'],a:0,w:"If that fails, or the harm is serious, report to the board."},
+ {q:"The first step of Forester-Miller & Davis's model is to ___.",o:['identify the problem','implement a decision','call a lawyer'],a:0,w:"Then apply the Code, determine the nature of the dilemma, generate options, consider consequences, evaluate, implement."},
+ {q:"Keeping your promises to clients is the principle of ___.",o:['fidelity','veracity','justice'],a:0,w:"Veracity = truthfulness."},
+ {q:"\"Above all, do no harm\" is ___.",o:['nonmaleficence','beneficence','autonomy'],a:0,w:"Beneficence = actively doing good."},
+ {q:"Malpractice requires duty, dereliction, direct causation and ___.",o:['damages','documentation','diagnosis'],a:0,w:"All four Ds must be shown."},
+ {q:"The publicity test asks: would you be comfortable if your decision ___?",o:['were reported in the press','were kept secret','saved money'],a:0,w:"Along with the justice and universality tests (step 6)."}
+];
+function drawEC3(t){ctx.fillStyle=grad(0,H,'#e8e8ec','#7a7a84');ctx.fillRect(0,0,W,H);
+  rr(W/2-120,260,240,40,4,'#e0b45a');sign(W/2,286,'VALE',16,'#3a2a3a');drawSloane(W/2-260,FLOOR-58,1,0,false,false);const k=Math.min(1,endT/160);ctx.save();ctx.translate(W/2-210,FLOOR-40);ctx.fillStyle='#c0203f';ctx.beginPath();ctx.arc(0,0,10,0,7);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=1.5;line(-6,-6+k*2,6,6);line(-2,-8,3,8*k);ctx.restore();vignette(.35);
+  if(endT>130){ctx.globalAlpha=Math.min(1,(endT-130)/70);tb(W/2,100,580,'I was never on trial. I was the witness. Every rewind was a rehearsal. The Retouch cracks, and I let it.',14,'#7a2a4a');ctx.globalAlpha=1}
+  if(endT>280){ctx.globalAlpha=Math.min(1,(endT-280)/60);tb(W/2,470,520,'THE HEARING IS OVER. END OF THE ETHICS WING.',12,'#7a2a4a');ctx.globalAlpha=1}}
+
 const CHAPTERS=[
  {id:'ch1',n:1,t:'Intake',s:'Scales, norms, mean and skew, standard scores, SEM',rooms:ROOMS1,recall:RECALL1,end:'fall',next:'Chapter 2, The Calibration Floor, is next.'},
  {id:'ch2',n:2,t:'The Calibration Floor',s:'Reliability, validity, sensitivity, item analysis, test bias',rooms:ROOMS2,recall:RECALL2,end:'mirror',next:'Chapter 3, The Specimen Archive, is next.'},
@@ -5011,7 +5157,8 @@ const CHAPTERS=[
  {id:'n0',wing:5,n:'★',t:'Demo: The Night Shift',s:'A sample of the Career wing: Holland\'s hexagon, career theories, Super\'s rainbow',rooms:ROOMS18,recall:RECALL18,end:'n1',test:true,next:'That\'s the Career demo. Tell Claude what works and what doesn\'t; the full wing will be new.'},
  {id:'en0',wing:6,n:'★',t:'Demo: The Ensemble',s:'A sample of the Group wing: screening, the storm, Yalom\'s factors, curtain call',rooms:ROOMS19,recall:RECALL19,end:'en1',test:true,next:'That\'s the Group demo. Tell Claude what works and what doesn\'t; the full wing will be new.'},
  {id:'e1',wing:4,n:1,t:'Off the Record',s:'Duty to warn, subpoenas and court orders, minors and records, informed consent, the press',rooms:ROOMS20,recall:RECALL20,end:'ec1',next:'Chapter 2, The Lines, is next.'},
- {id:'e2',wing:4,n:2,t:'The Lines',s:'Values imposition, competence, telehealth and licensure, termination vs. abandonment',rooms:ROOMS21,recall:RECALL21,end:'ec2',next:'Chapter 3, The Hearing, is next.'}
+ {id:'e2',wing:4,n:2,t:'The Lines',s:'Values imposition, competence, telehealth and licensure, termination vs. abandonment',rooms:ROOMS21,recall:RECALL21,end:'ec2',next:'Chapter 3, The Hearing, is next.'},
+ {id:'e3',wing:4,n:3,t:'The Hearing',s:'Reporting a colleague, decision-making models, Kitchener\'s principles, malpractice and the board',rooms:ROOMS22,recall:RECALL22,end:'ec3',next:'That\'s the end of the Ethics wing.'}
 ];
 if(save.active===undefined){save.active=save.room>0&&!save.done.ch1;save.ch=0}
 let chI=save.ch||0,ROOMS=CHAPTERS[chI].rooms||ROOMS1;
@@ -5024,7 +5171,7 @@ function respawn(x){P.x=x;P.y=FLOOR-58;P.vx=P.vy=0;if(P.carry){P.carry.held=fals
 function caught(){if(mode!=='play')return;mode='caught';caughtT=55}
 const overlap=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
 function missed(w){room.tm=(room.tm||0)+(w||1);room.misses=(room.misses||0)+(w||1);if(room.misses>=5){room.misses=0;hint(true)}}
-const SKIPFILES={intake:['z'],sorting:['noir'],normline:['norm'],balance:['center'],bell:['curve'],error:['sem'],relbay:['relTypes'],length:['relFactors'],vault:['valTypes'],screen:['sensSpec'],items:['items'],fair:['bias'],archive:['intake'],helmet:['wechsler'],inkblot:['projective'],truefalse:['mmpi'],mindwin:['mse'],dsm:['dsm'],net:['risk'],recruit:['hyp'],sampling:['sampling'],wheel:['assign'],blind:['blind'],sabotage:['threatsInt'],watched:['threatsExt'],jfile:['designs'],sea:['descinf'],corr:['corr'],court:['pvals'],power:['power'],chooser:['tests'],core:['regress'],tail:['qual'],listen:['traditions'],bridge:['trust'],streams:['mixed'],kitchen:['progeval'],consent:['irb'],nursery:['piagetSM','freud'],firstfloors:['erik1'],fit:['temper'],nanny:[],strange:['attach'],mountains:['preop'],pour:['conserve'],scaffold:['zpd'],bobo:['learning'],seriation:['concrete'],parenting:['baumrind'],moral:['kohlberg'],pendulum:['formal'],audience:['elkind'],wigs:['marcia'],nest:['bronf'],pairs:['erik6'],garden:['erik7'],library:['aging'],tide:['grief'],attic:['erik8'],clinic:['microskills'],glass:['personcentered'],opera:['gestalt'],desert:['existential'],factory:['cbt'],abc:['rebt'],ladder:['behavioral'],station:['reality'],basement:['psychoanalytic'],carnival:['adlerian'],clockwork:['family'],dawn:['sfbt'],archive:['narrative'],lighthouse:['mi'],mirrorroom:['helping'],guild:['emicetic'],towers:['worldview'],hofstede:['hofstede'],vacant:['humility'],spiral:['cross'],pool:['identitymodels'],harbor:['acculturation'],table:['familycult'],beams:['privilege'],gallery:['micro'],broach:['broaching'],names:['distress'],compass:['msjcc'],greenroom:['confidentiality'],afterparty:['dualrel'],valeoffice:[],riasec:['holland'],spices:['careertheories'],rainbow:['superls'],casting:['grpform'],storm:['grptrans'],curtain:['grpwork'],alley:['tarasoff'],records:['recordsreq'],tapes:['consentform'],presses:['press'],servers:['values'],gala:['competence'],videocall:['telehealth'],rooftop:['termination']};
+const SKIPFILES={intake:['z'],sorting:['noir'],normline:['norm'],balance:['center'],bell:['curve'],error:['sem'],relbay:['relTypes'],length:['relFactors'],vault:['valTypes'],screen:['sensSpec'],items:['items'],fair:['bias'],archive:['intake'],helmet:['wechsler'],inkblot:['projective'],truefalse:['mmpi'],mindwin:['mse'],dsm:['dsm'],net:['risk'],recruit:['hyp'],sampling:['sampling'],wheel:['assign'],blind:['blind'],sabotage:['threatsInt'],watched:['threatsExt'],jfile:['designs'],sea:['descinf'],corr:['corr'],court:['pvals'],power:['power'],chooser:['tests'],core:['regress'],tail:['qual'],listen:['traditions'],bridge:['trust'],streams:['mixed'],kitchen:['progeval'],consent:['irb'],nursery:['piagetSM','freud'],firstfloors:['erik1'],fit:['temper'],nanny:[],strange:['attach'],mountains:['preop'],pour:['conserve'],scaffold:['zpd'],bobo:['learning'],seriation:['concrete'],parenting:['baumrind'],moral:['kohlberg'],pendulum:['formal'],audience:['elkind'],wigs:['marcia'],nest:['bronf'],pairs:['erik6'],garden:['erik7'],library:['aging'],tide:['grief'],attic:['erik8'],clinic:['microskills'],glass:['personcentered'],opera:['gestalt'],desert:['existential'],factory:['cbt'],abc:['rebt'],ladder:['behavioral'],station:['reality'],basement:['psychoanalytic'],carnival:['adlerian'],clockwork:['family'],dawn:['sfbt'],archive:['narrative'],lighthouse:['mi'],mirrorroom:['helping'],guild:['emicetic'],towers:['worldview'],hofstede:['hofstede'],vacant:['humility'],spiral:['cross'],pool:['identitymodels'],harbor:['acculturation'],table:['familycult'],beams:['privilege'],gallery:['micro'],broach:['broaching'],names:['distress'],compass:['msjcc'],greenroom:['confidentiality'],afterparty:['dualrel'],valeoffice:[],riasec:['holland'],spices:['careertheories'],rainbow:['superls'],casting:['grpform'],storm:['grptrans'],curtain:['grpwork'],alley:['tarasoff'],records:['recordsreq'],tapes:['consentform'],presses:['press'],servers:['values'],gala:['competence'],videocall:['telehealth'],rooftop:['termination'],vvault:['colleague'],fogstairs:['decision'],statues:['principles'],hearing:['malpractice']};
 function hint(auto){if(mode!=='play'&&mode!=='caught')return;const hs=room.hints||[];if(!hs.length)return;
   if(!auto&&(room.hintsSeen||0)>=hs.length){$('skip').hidden=false;paused=true;return}
   think(hs[Math.min(hintLvl,hs.length-1)],9000,true);if(!auto)room.hintsSeen=(room.hintsSeen||0)+1;hintLvl=Math.min(hintLvl+1,hs.length-1);$('bHint').classList.remove('pulse');
@@ -5130,7 +5277,7 @@ function drawLiftEnd(t){
   if(endT>240){ctx.globalAlpha=Math.min(1,(endT-240)/80);sign(W/2,90,'"which one is the real June?"',18,'#ffb3cb');ctx.globalAlpha=1}
   if(endT>330){ctx.globalAlpha=Math.min(1,(endT-330)/60);sign(W/2,490,'NEXT STOP: THE MEAN ENGINE',13,'rgba(140,240,235,.85)');ctx.globalAlpha=1}
 }
-function drawEnd(t){(CHAPTERS[chI].end==='mirror'?drawMirror:CHAPTERS[chI].end==='helmet'?drawHelmetEnd:CHAPTERS[chI].end==='lift'?drawLiftEnd:CHAPTERS[chI].end==='engine'?drawEngineEnd:CHAPTERS[chI].end==='tail'?drawTailEnd:CHAPTERS[chI].end==='crib'?drawCribEnd:CHAPTERS[chI].end==='wren'?drawWrenEnd:CHAPTERS[chI].end==='roof'?drawRoofEnd:CHAPTERS[chI].end==='g1'?drawG1:CHAPTERS[chI].end==='g2'?drawG2:CHAPTERS[chI].end==='g3'?drawG3:CHAPTERS[chI].end==='g4'?drawG4:CHAPTERS[chI].end==='m1'?drawM1:CHAPTERS[chI].end==='m2'?drawM2:CHAPTERS[chI].end==='m3'?drawM3:CHAPTERS[chI].end==='e1'?drawE1:CHAPTERS[chI].end==='n1'?drawN1:CHAPTERS[chI].end==='en1'?drawEN1:CHAPTERS[chI].end==='ec1'?drawEC1:CHAPTERS[chI].end==='ec2'?drawEC2:drawFall)(t);if(mode==='end'&&++endT===430)openNotebook()}
+function drawEnd(t){(CHAPTERS[chI].end==='mirror'?drawMirror:CHAPTERS[chI].end==='helmet'?drawHelmetEnd:CHAPTERS[chI].end==='lift'?drawLiftEnd:CHAPTERS[chI].end==='engine'?drawEngineEnd:CHAPTERS[chI].end==='tail'?drawTailEnd:CHAPTERS[chI].end==='crib'?drawCribEnd:CHAPTERS[chI].end==='wren'?drawWrenEnd:CHAPTERS[chI].end==='roof'?drawRoofEnd:CHAPTERS[chI].end==='g1'?drawG1:CHAPTERS[chI].end==='g2'?drawG2:CHAPTERS[chI].end==='g3'?drawG3:CHAPTERS[chI].end==='g4'?drawG4:CHAPTERS[chI].end==='m1'?drawM1:CHAPTERS[chI].end==='m2'?drawM2:CHAPTERS[chI].end==='m3'?drawM3:CHAPTERS[chI].end==='e1'?drawE1:CHAPTERS[chI].end==='n1'?drawN1:CHAPTERS[chI].end==='en1'?drawEN1:CHAPTERS[chI].end==='ec1'?drawEC1:CHAPTERS[chI].end==='ec2'?drawEC2:CHAPTERS[chI].end==='ec3'?drawEC3:drawFall)(t);if(mode==='end'&&++endT===430)openNotebook()}
 
 /* ---------- notebook recall ---------- */
 let rq=0,rscore=0,rorder=[];
