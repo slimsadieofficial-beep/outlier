@@ -119,7 +119,7 @@ h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;margin:0
 <div id="hub" class="ov">
   <h1>Out<b>l</b>ier</h1>
   <p class="sub">The Institute is waiting for you to be average.</p>
-  <div class="hubrow"><button class="btn" id="hFiles">Case files</button><button class="btn" id="hSet">Settings</button><button class="btn" id="hDev">The Dollhouse ↓</button><button class="btn" id="hGos">The Gospel Rooms ↓</button><button class="btn" id="hMir">The Mirror District ↓</button><button class="btn" id="hEth">The Hearing ↓</button><button class="btn" id="hCar">The Night Shift ↓</button><button class="btn main" id="hGrp">Group demo ↓</button></div>
+  <div class="hubrow"><button class="btn" id="hFiles">Case files</button><button class="btn" id="hSet">Settings</button><button class="btn" id="hDev">The Dollhouse ↓</button><button class="btn" id="hGos">The Gospel Rooms ↓</button><button class="btn" id="hMir">The Mirror District ↓</button><button class="btn" id="hEth">The Hearing ↓</button><button class="btn" id="hCar">The Night Shift ↓</button><button class="btn main" id="hGrp">The Ensemble ↓</button></div>
   <div id="wings"></div>
   <p class="later">Chapters marked Test are new: play them and tell Claude what you think. Three more wings open later: Ethics, Career and Group.</p>
   <p class="later">Play sideways. Move, jump, and tap the hand to use things. Stuck? Tap the light bulb for a hint.<span class="keys"> Keyboard: arrows or A/D, Space to jump, E to use, H for a hint, J for case files.</span></p>
@@ -974,7 +974,37 @@ const FILES=[
   why:'Developmental models help counselors meet clients where they are.',
   ex:'<b>Tiedeman & O\'Hara</b>: decision-making in two phases: <b>anticipation</b> (exploration, crystallization, choice, clarification) and <b>implementation</b> (induction, reformation, integration). <b>Super</b>: people <b>recycle</b> through stages at transitions, at any age.',
   trap:'Ginzberg\'s realistic period is in late adolescence/young adulthood, not childhood.',
-  say:'A 50-year-old changes careers. How would Super describe what\'s happening?'}
+  say:'A 50-year-old changes careers. How would Super describe what\'s happening?'},
+ {id:'grptypes',ch:25,t:'Types of groups (ASGW)',w:'Group 1: the costume shop',
+  what:'ASGW\'s four types: <b>task/work groups</b> (accomplish a goal: committees, planning teams), <b>psychoeducational groups</b> (teach skills and information; often structured, may be preventive), <b>counseling groups</b> (everyday problems, interpersonal growth), <b>psychotherapy groups</b> (serious, long-standing problems; deeper personality change).',
+  why:'The group\'s purpose decides its structure, size, screening and the leader\'s role.',
+  ex:'Self-help/support groups (like AA) are often led by members, not professionals. T-groups (training groups) came from Lewin\'s work at the National Training Laboratories.',
+  trap:'Psychoeducational groups focus on teaching; counseling groups focus on interpersonal process and growth.',
+  say:'Which type of group would you run for new parents learning about infant sleep?'},
+ {id:'grptech',ch:25,t:'Group techniques',w:'Group 1: the prop room',
+  what:'<b>Rounds/go-arounds</b>: each member takes a turn. <b>Dyads</b>: pairs share first. <b>Fishbowl</b>: an inner circle talks while an outer circle observes, then they switch or give feedback. <b>Role-play</b>: practice real situations. <b>Psychodrama</b> (Moreno): act out scenes from a member\'s life.',
+  why:'Techniques build participation, safety and practice, but should serve the group\'s goals, not replace process.',
+  ex:'Psychodrama roles: <b>protagonist</b> (whose story it is), <b>director</b> (the leader), <b>auxiliary egos</b> (members playing others), the <b>double</b> (voices the protagonist\'s inner thoughts), the <b>audience</b>. Techniques: role reversal, mirroring, empty chair.',
+  trap:'Moreno is also credited with coining "group psychotherapy" and with sociometry.',
+  say:'How would you use a fishbowl in a group that\'s avoiding conflict?'},
+ {id:'grplead',ch:25,t:'Leadership styles and co-leadership',w:'Group 1: the lighting booth',
+  what:'<b>Lewin, Lippitt & White</b>: <b>authoritarian</b> (leader directs; productive but can breed hostility or dependence), <b>democratic</b> (shared decisions; most satisfying to members), <b>laissez-faire</b> (minimal leadership; groups drift).',
+  why:'Good leaders adjust structure to the stage and needs of the group.',
+  ex:'<b>Co-leadership</b> benefits: shared load, modeling healthy relationships, different perspectives. Risks: competition, splitting, conflict. Co-leaders plan and debrief together. Leader skills: active listening, linking, blocking, cutting off, drawing out, modeling, summarizing.',
+  trap:'More structure early (and in crises); more shared leadership as the group matures.',
+  say:'Your co-leader keeps contradicting you in session. What do you do?'},
+ {id:'johari',ch:25,t:'The Johari window',w:'Group 1: the rehearsal mirrors',
+  what:'<b>Luft & Ingham</b>: four panes. <b>Open</b> (known to self and others), <b>blind</b> (known to others, not self), <b>hidden</b> (known to self, not others), <b>unknown</b> (known to no one).',
+  why:'Groups grow the open pane, which supports healthier relationships.',
+  ex:'<b>Feedback</b> from others shrinks the blind pane; <b>self-disclosure</b> shrinks the hidden pane. Feedback works best when specific, timely and about behavior.',
+  trap:'Feedback → blind. Self-disclosure → hidden.',
+  say:'Give an example of something that might be in someone\'s blind pane.'},
+ {id:'grpstruct',ch:25,t:'Group structure and ethics',w:'Group 1: the understudies\' attic',
+  what:'<b>Open</b> groups add members over time; <b>closed</b> groups keep the same members. <b>Homogeneous</b> groups share a concern (grief, divorce); <b>heterogeneous</b> groups mix people, which can mirror real life.',
+  why:'Structure shapes trust, cohesion and what the group can do.',
+  ex:'Ethics (ASGW Best Practice Guidelines, ACA): screening, informed consent, members\' right to leave (encourage telling the group first), no coercion, and <b>confidentiality can\'t be guaranteed</b> because members aren\'t bound like counselors. Children\'s groups: smaller and shorter sessions.',
+  trap:'Leaders promise their own confidentiality and ask members for theirs, but can\'t guarantee members will keep it.',
+  say:'What would you tell members about confidentiality in your first session?'}
 ];
 function unlock(id){
   if(!id||save.files.includes(id))return;save.files.push(id);persist();
@@ -988,7 +1018,7 @@ function fileHTML(f){return`<section class="file"><h3>${f.t}</h3><p class="where
   <div class="fp key"><b>Exam trap.</b> ${f.trap}</div>
   <details class="say"><summary>Say it back</summary><p>${f.say}</p><p class="hintline">Answer it out loud or in your head before you look anything up. Explaining it in your own words is what makes it stick.</p></details></section>`}
 function renderJournal(){
-  const groups=[[1,'Chapter 1: Intake'],[2,'Chapter 2: The Calibration Floor'],[3,'Chapter 3: The Specimen Archive'],[4,'Chapter 4: The Trial Floors'],[5,'Chapter 5: The Mean Engine'],[6,'Chapter 6: The Tail'],[7,'Dollhouse 1: The Nursery'],[8,'Dollhouse 2: The Schoolhouse'],[9,'Dollhouse 3: The Upper Floors'],[10,'Gospel Rooms 1: Intake'],[11,'Gospel Rooms 2: The Machine'],[12,'Gospel Rooms 3: The Basement'],[13,'Gospel Rooms 4: The Last Session'],[14,'Mirror District 1: The Rotating Quarter'],[15,'Mirror District 2: The Mirrored Streets'],[16,'Mirror District 3: The Glass Ministry'],[17,'Ethics demo'],[18,'Career demo'],[19,'Group demo'],[20,'Ethics 1: Off the Record'],[21,'Ethics 2: The Lines'],[22,'Ethics 3: The Hearing'],[23,'Career 1: Graveyard Shift'],[24,'Career 2: Last Call']];
+  const groups=[[1,'Chapter 1: Intake'],[2,'Chapter 2: The Calibration Floor'],[3,'Chapter 3: The Specimen Archive'],[4,'Chapter 4: The Trial Floors'],[5,'Chapter 5: The Mean Engine'],[6,'Chapter 6: The Tail'],[7,'Dollhouse 1: The Nursery'],[8,'Dollhouse 2: The Schoolhouse'],[9,'Dollhouse 3: The Upper Floors'],[10,'Gospel Rooms 1: Intake'],[11,'Gospel Rooms 2: The Machine'],[12,'Gospel Rooms 3: The Basement'],[13,'Gospel Rooms 4: The Last Session'],[14,'Mirror District 1: The Rotating Quarter'],[15,'Mirror District 2: The Mirrored Streets'],[16,'Mirror District 3: The Glass Ministry'],[17,'Ethics demo'],[18,'Career demo'],[19,'Group demo'],[20,'Ethics 1: Off the Record'],[21,'Ethics 2: The Lines'],[22,'Ethics 3: The Hearing'],[23,'Career 1: Graveyard Shift'],[24,'Career 2: Last Call'],[25,'Group 1: Rehearsal']];
   $('jlist').innerHTML=groups.map(([c,name])=>`<h3 class="jch">${name}</h3>`+FILES.filter(f=>f.ch===c).map(f=>save.files.includes(f.id)?fileHTML(f):`<section class="file locked"><h3>Locked file</h3><p class="where">Keep exploring the Institute.</p></section>`).join('')+(c===3?podLog():'')).join('');
 }
 function podLog(){const got=save.pods||[];return`<section class="file"><h3>Specimen log: ${got.length} of 12</h3><p class="where">Collected from the glass pods in Chapter 3</p><ul>${PODS.map((p,i)=>got.includes(i)?`<li><b>${p.n}</b>: ${p.f}</li>`:`<li class="lockedli">Not logged yet</li>`).join('')}</ul><p class="fp"><b>Also on the shelves:</b> WPPSI (young children), WJ and WRAT and KTEA (achievement), ACT and GRE (aptitude), MCMI-IV, 16PF and CPI (personality), BAI, PHQ-9 and GAD-7, AUDIT and CAGE and SASSI (substance use), MoCA and MMSE (cognitive screening), C-SSRS (suicide risk).</p></section>`}
@@ -5447,6 +5477,148 @@ function drawNC2(t){ctx.fillStyle=grad(0,H,'#f0a080','#3a2a3a');ctx.fillRect(0,0
   if(endT>130){ctx.globalAlpha=Math.min(1,(endT-130)/70);tb(W/2,100,560,'I walk out into the morning. Behind me, the neon sign flickers, and changes: THE DAY SHIFT.',14,'#7a2a30');ctx.globalAlpha=1}
   if(endT>280){ctx.globalAlpha=Math.min(1,(endT-280)/60);tb(W/2,470,520,'END OF THE CAREER WING.',12,'#7a2a30');ctx.globalAlpha=1}}
 
+/* ================= group full wing: chapter 1, rehearsal ================= */
+function warmBg(w,t,k,o){o=o||{};ctx.fillStyle=grad(0,H,'#3a2a1a','#120c06');ctx.fillRect(0,0,w,H);if(k)artCover(k,w);ctx.fillStyle=`rgba(30,18,8,${o.dim==null?.35:o.dim})`;ctx.fillRect(cam-10,0,W+20,H);ctx.save();ctx.globalCompositeOperation='lighter';for(let i=0;i<4;i++){ctx.fillStyle='rgba(255,190,110,.06)';ctx.beginPath();ctx.moveTo(i*600+200,0);ctx.lineTo(i*600+120,FLOOR);ctx.lineTo(i*600+360,FLOOR);ctx.closePath();ctx.fill()}ctx.restore()}
+function beam(x,y,w){rr(x,y,w,10,2,'#6a4a2a');for(let k=6;k<w;k+=18)rect(x+k,y+10,2,8,'rgba(40,24,10,.6)')}
+const GTYPE=[{k:'TASK',d:'TASK/WORK GROUP: GET A JOB DONE'},{k:'PSYCHOED',d:'PSYCHOEDUCATIONAL: TEACH SKILLS AND INFORMATION'},{k:'COUNSELING',d:'COUNSELING GROUP: EVERYDAY PROBLEMS, GROWTH'},{k:'THERAPY',d:'PSYCHOTHERAPY GROUP: SERIOUS, LONG-STANDING PROBLEMS'}];
+const GPEOP=[{q:'"Our hospital committee needs to plan the new wing by May."',a:'TASK'},{q:'"We\'re the PTA, deciding how to spend the fundraiser money."',a:'TASK'},{q:'"I\'m 14. The school says I have to learn about vaping risks."',a:'PSYCHOED'},{q:'"I want to learn parenting skills for my toddler\'s tantrums."',a:'PSYCHOED'},{q:'"Work stress and a rough breakup. I\'m okay, I just want to grow."',a:'COUNSELING'},{q:'"I\'d like to get better at speaking up with my friends."',a:'COUNSELING'},{q:'"I\'ve had severe depression for years, and an eating disorder."',a:'THERAPY'},{q:'"My personality issues keep wrecking every relationship I have."',a:'THERAPY'}];
+const PROPS=[{k:'ROUNDS',l:'A TALKING STICK (ROUNDS / GO-AROUND)'},{k:'DYADS',l:'TWO CHAIRS FACING EACH OTHER (DYADS)'},{k:'FISHBOWL',l:'A FISHBOWL (INNER AND OUTER CIRCLE)'},{k:'ROLEPLAY',l:'A FAKE DESK AND NAMEPLATE (ROLE-PLAY)'},{k:'PSYCHODRAMA',l:'A SPOTLIGHT AND A SCRIPT (PSYCHODRAMA)'},{k:'LECTURE',l:'A PODIUM FOR A LONG LECTURE'}];
+const PNEED=[{q:'"Let\'s have everyone say one word about how they feel tonight."',a:'ROUNDS'},{q:'"Turn to one person and share first, before the whole group."',a:'DYADS'},{q:'"Half the group talks in the middle while the others observe."',a:'FISHBOWL'},{q:'"I want to practice asking my boss for a raise."',a:'ROLEPLAY'},{q:'"Can the group act out the night my dad left, with people playing my family?"',a:'PSYCHODRAMA'}];
+const JOH=[{t:'"She knows she\'s funny. So do we."',a:0},{t:'"He interrupts everyone and has no idea he does it."',a:1},{t:'"She\'s terrified of tonight\'s audition, and hasn\'t told anyone."',a:2},{t:'"A talent nobody has discovered yet, including him."',a:3},{t:'"He knows he\'s a great listener, and everyone agrees."',a:0},{t:'"She sighs loudly whenever someone else talks. She can\'t hear it."',a:1}];
+const JNAME=['OPEN','BLIND','HIDDEN','UNKNOWN'];
+const ROOMS25=[
+/* ---------- 1 the costume shop: types of groups ---------- */
+{ name:'costumeshop',ens:1,w:2300,c0:'#3a2a1a',c1:'#120c06',spawn:60,card:'Eight strangers wander the costume shop. Each one needs a different kind of group.',
+  hints:["Invite one person at a time (hand button) and they'll follow you. Read what they need, then lead them to the costume rack for that type of group and tap the rack.","Spotlights sweep the floor. If your follower is caught in one, stage fright sends them back where they started.","Task: get a job done. Psychoeducational: learn skills or information. Counseling: everyday problems and growth. Psychotherapy: serious, long-standing problems."],
+  init(){this.th=trig([[60,"The costume shop under the stage. Racks of costumes for four different plays. The tags say what kind of group each play is for."],[1300,"A rack in the corner is labeled 1985. The costumes on it are still warm."]]);const d=!!save.run.grptypes;this.pp=GPEOP.map((p,i)=>Object.assign({},p,{hx:180+i*120+(i>3?40:0),ph:i*1.1,done:d}));this.f=null;this.trail=[];this.sp=[{x:700,d:1},{x:1300,d:-1}];this.rk=shuffle([0,1,2,3])},
+  rx:i=>1500+i*190,
+  wx(p){return p.hx+Math.sin(T*.012+p.ph)*30},
+  solids(){const s=solidsOf([[0,2300]]);if(!this.pp.every(p=>p.done))s.push({x:2240,y:FLOOR-320,w:26,h:320});return s},
+  items(){if(save.run.grptypes)return[];const it=[];if(this.f==null)this.pp.forEach((p,i)=>{if(p.done)return;it.push({x:this.wx(p),y:FLOOR-110,act:()=>{this.f=i;this.trail=[];think('Following me: '+p.q,4500)}})});else GTYPE.forEach((g,j)=>{const x=this.rx(this.rk[j]);it.push({x,y:FLOOR-130,act:()=>{const p=this.pp[this.f];if(p.a===g.k){p.done=true;this.f=null;const n=this.pp.filter(p=>p.done).length;think(g.d+'. A good fit. ('+n+' of 8)',4500);if(n>=8){save.run.grptypes=1;persist();unlock('grptypes')}}else{missed(.4);think('Not this rack. '+g.d+'. Read what they need again.',5500)}}})});return it},
+  update(){crowdTrail(this);this.sp.forEach(s=>{s.x+=s.d*1.4;if(s.x<500)s.d=1;if(s.x>1400)s.d=-1});if(this.f!=null){const fx=crowdX(this,0)+11;if(this.sp.some(s=>Math.abs(s.x-fx)<45)){const p=this.pp[this.f];this.f=null;missed(.2);think('Stage fright. Caught in the spotlight, they bolt back to where they were.',4500)}}},
+  far(t){},
+  mid(t){warmBg(2300,t,'masks');tb(300,120,340,'TYPES OF GROUPS (ASGW): TASK/WORK, PSYCHOEDUCATIONAL, COUNSELING, AND PSYCHOTHERAPY GROUPS. MATCH THE PERSON TO THE GROUP.',10,'#ffd166');
+    this.sp.forEach(s=>{ctx.save();ctx.globalCompositeOperation='lighter';ctx.fillStyle='rgba(255,240,200,.2)';ctx.beginPath();ctx.moveTo(s.x-10,0);ctx.lineTo(s.x+10,0);ctx.lineTo(s.x+50,FLOOR);ctx.lineTo(s.x-50,FLOOR);ctx.fill();ctx.restore()});
+    const nw=this.f==null?this.pp.filter(p=>!p.done).reduce((b,p)=>{const d=Math.abs(this.wx(p)-(P.x+11));return d<70&&(!b||d<b[0])?[d,p]:b},null):null;
+    this.pp.forEach((p,i)=>{if(p.done||i===this.f)return;const x=this.wx(p);patron(x,FLOOR,{c:CROWDC[i%8],s:.85});if(nw&&nw[1]===p)tb(x,FLOOR-150,230,p.q,10,'#ffd166')});
+    GTYPE.forEach((g,j)=>{const x=this.rx(this.rk[j]);rect(x-50,FLOOR-170,100,4,'#a07a4c');rect(x-48,FLOOR-170,4,170,'#a07a4c');rect(x+44,FLOOR-170,4,170,'#a07a4c');for(let k=0;k<6;k++)rr(x-42+k*15,FLOOR-160,12,70,3,['#8a3a3a','#3a5a8a','#6a8a4a','#8a6a3a','#5a3a6a','#3a7a7a'][(k+j)%6]);tb(x,FLOOR-200,170,g.d,8,'#ffd166');const n=this.pp.filter(p=>p.done&&p.a===g.k).length;for(let k=0;k<n;k++)patron(x-20+k*40,FLOOR,{c:'#a08a6a',s:.75})});
+    if(this.f!=null){const x=crowdX(this,0)+11,p=this.pp[this.f];patron(x,FLOOR,{c:CROWDC[this.f%8],s:.85});tb(P.x+11,P.y-50,220,p.q,9,'#ffd166')}
+    if(!this.pp.every(p=>p.done))rr(2240,FLOOR-320,26,320,4,'#5a3a2a');
+    boards(2300)},
+  exitOpen(){return this.pp.every(p=>p.done)} },
+
+/* ---------- 2 the prop room: group techniques ---------- */
+{ name:'propsroom',ens:1,w:2000,c0:'#3a2a1a',c1:'#120c06',spawn:60,card:'The props move on their own back here. Grab them while you can.',
+  hints:["The group leader in the doorway needs a technique. The props ride the moving shelves: hop on, grab the right prop, and bring it to her.","Rounds: everyone takes a turn. Dyads: pairs. Fishbowl: an inner circle with observers outside. Role-play: practice a real situation. Psychodrama: act out a scene from your life with others as the people in it.","The podium (lecture) is a trap: it's not a group technique."],
+  init(){this.th=trig([[60,"The prop room. Shelves on chains rise and fall on their own, like the room is breathing."]]);const d=!!save.run.grptech;this.q=d?5:0;this.ph=0;const ord=shuffle([0,1,2,3,4,5]);this.pr=ord.map((k,i)=>Object.assign({},PROPS[k],{label:PROPS[k].l,slot:i}))},
+  movers(){return[0,1,2,3,4,5].map(i=>{const a=Math.sin(this.ph*.012+i*1.1);return{id:i,x:300+i*210,y:FLOOR-50-(a+1)*75,w:100,h:10}})},
+  solids(){const s=solidsOf([[0,2000]]);if(this.q<5)s.push({x:1820,y:FLOOR-320,w:26,h:320});return[...s,...this.movers()]},
+  items(){if(this.q>=5)return[];const it=[];if(P.carry)return[{x:1700,y:FLOOR-120,act:()=>{const c=P.carry;P.carry=null;c.held=false;const N=PNEED[this.q];if(c.k===N.a){c.used=true;this.q++;think('Exactly. '+c.label+'.'+(this.q>=5?' The leader nods. The prop room goes still.':''),5000);if(this.q>=5){save.run.grptech=1;persist();unlock('grptech')}}else{missed(.4);think(c.k==='LECTURE'?'A long lecture isn\'t a group technique; it shuts down interaction.':c.label+' isn\'t what she asked for.',5500)}}}];
+    const M=this.movers();this.pr.forEach(p=>{if(p.held||p.used)return;const m=M[p.slot];it.push({x:m.x+50,y:m.y-60,fy:m.y,act:()=>{p.held=true;P.carry=p;p.hx=0}})});return it},
+  drop(){const c=P.carry;if(c){c.held=false;P.carry=null}},
+  update(){this.ph++},
+  far(t){},
+  mid(t){warmBg(2000,t,'forming',{dim:.5});tb(300,120,340,'GROUP TECHNIQUES: ROUNDS (GO-AROUNDS), DYADS, FISHBOWL, ROLE-PLAY, PSYCHODRAMA (MORENO).',10,'#ffd166');
+    const M=this.movers();M.forEach((m,i)=>{line(m.x+10,0,m.x+10,m.y);line(m.x+90,0,m.x+90,m.y);ctx.strokeStyle='#8a7a5a';rr(m.x,m.y,100,10,2,'#6a4a2a');const p=this.pr.find(p=>p.slot===i&&!p.held&&!p.used);if(p){rr(m.x+30,m.y-26,40,26,4,'#e0b45a');sign(m.x+50,m.y-9,p.k.slice(0,4),8,'#3a2a1a');if(Math.abs(P.x+11-(m.x+50))<50&&Math.abs(P.y+P.h-m.y)<40&&!P.carry)drawTag(m.x+50,m.y-34,p.label)}});
+    if(this.q<5){patron(1700,FLOOR,{c:'#8a3a3a',hair:'#2a1a10',long:true});tp(1700,FLOOR-90,'THE LEADER',8,'#ffd166');tb(1640,200,300,PNEED[this.q].q,11,'#ffd166')}
+    if(P.carry)rr(P.x-9,P.y-30,40,26,4,'#e0b45a');
+    if(this.q<5)rr(1820,FLOOR-320,26,320,4,'#5a3a2a');
+    boards(2000);if(P.carry)drawTag(P.x+11,P.y-12,P.carry.label,'rgba(255,236,190,.97)')},
+  exitOpen(){return this.q>=5} },
+
+/* ---------- 3 the lighting booth: leadership styles and co-leading ---------- */
+{ name:'lightbooth',ens:1,w:1900,c0:'#2a1e14',c1:'#0e0904',spawn:60,card:'The lighting booth hangs high above the stage. Someone is already up there, waiting for you.',
+  hints:["Climb the catwalks to the lighting booth.","Collect three dimmer knobs on the way: one for each of Lewin's leadership styles.","Then talk to your co-leader, Mara."],
+  init(){this.th=trig([[60,"Catwalks crisscross the dark above the stage. Far up, the lighting booth glows."],[1100,"From up here, the circle of chairs below looks like a clock face. Eight chairs. Eight hours."]])},
+  isles:[[300,FLOOR-80,100],[440,FLOOR-160,100],[600,FLOOR-240,120],[800,FLOOR-170,100],[960,FLOOR-250,120],[1160,FLOOR-180,100],[1330,FLOOR-260,300]],
+  ev:[{x:490,fy:FLOOR-160,id:'k_auth',t:'A red dimmer knob: AUTHORITARIAN. The leader decides everything. Fast, but members get dependent or resentful.'},{x:1020,fy:FLOOR-250,id:'k_demo',t:'A gold dimmer knob: DEMOCRATIC. The leader shares decisions with the group. Lewin found it the most satisfying for members.'},{x:850,fy:FLOOR,id:'k_lais',t:'A gray dimmer knob, dropped on the floor: LAISSEZ-FAIRE. Almost no leadership. Groups tend to drift.'}],
+  sess:{who:'MARA, CO-LEADER',rounds:[
+   {say:"Members keep coming to me to complain about you. They say I'm the 'nice' leader.",opts:[
+    {k:'Co-lead',t:'That sounds like splitting. Let\'s talk it through together before group, and stay on the same page in front of them.',ok:true,need:'k_demo',resp:'Same page. Okay. I was kind of enjoying being the favorite.',why:'Co-leaders meet before and after sessions, model healthy conflict, and avoid being split into a "good" and "bad" leader.'},
+    {k:'Compete',t:'Then I\'ll be nicer than you.',why:'Competing models exactly the wrong thing.'},
+    {k:'Avoid',t:'Ignore it. They\'ll get over it.',why:'Unaddressed splitting gets worse.'},
+    {k:'Authoritarian',t:'I\'ll just make all the decisions from now on.',why:'An authoritarian swing doesn\'t fix a co-leader problem.'}]},
+   {say:"Okay. Tonight's group is in crisis: someone just stormed out crying. How hands-on should we be?",opts:[
+    {k:'Flexible',t:'More structure right now, for safety, then back to sharing decisions with the group once things are calm.',ok:true,need:'k_auth',resp:'Lights up, then lights down. Got it.',why:'Leaders adjust: more direction in a crisis or early stage, more shared leadership as the group matures. Laissez-faire in a crisis is risky.'},
+    {k:'Laissez-faire',t:'Let the group figure it out.',why:'Too little leadership in a crisis can leave people unsafe.'},
+    {k:'Always strict',t:'We should always run things tightly.',why:'Members lose ownership. Groups grow when leadership is shared.'},
+    {k:'Ignore',t:'Keep going with the agenda.',why:'The crisis is the agenda now.'}]}],
+   done(){save.run.grplead=1;persist();unlock('grplead');think("Mara slides the main dimmer up. Below, the stage lights come on and show eight chairs. Mara looks at the eighth one. \"That's yours,\" she says. \"It's always been yours.\"",9000)}},
+  solids(){const s=solidsOf([[0,1900]]);this.isles.forEach(([x,y,w])=>s.push({x,y,w,h:10}));return s},
+  items(){if(save.run.grplead)return[];const it=[];this.ev.forEach(e=>{const c=clueItem(e.x,e.fy,e.id,e.t);if(c)it.push(c)});it.push({x:1560,y:FLOOR-320,fy:FLOOR-260,act:()=>openSession(this.sess)});return it},
+  far(t){},
+  mid(t){warmBg(1900,t,'storming',{dim:.55});tb(260,110,320,'LEADERSHIP (LEWIN): AUTHORITARIAN, DEMOCRATIC, LAISSEZ-FAIRE. CO-LEADERSHIP: PLAN AND DEBRIEF TOGETHER; DON\'T GET SPLIT.',10,'#ffd166');
+    this.isles.forEach(([x,y,w])=>beam(x,y,w));for(let i=0;i<8;i++){const a=i/8*Math.PI*2;rr(700+Math.cos(a)*90-8,FLOOR-14+Math.sin(a)*8,16,14,2,'rgba(160,120,80,.6)')}
+    this.ev.forEach(e=>{if(clueGot(e.id))return;const y=e.fy-24+Math.sin(T*.06+e.x)*3;ctx.fillStyle=e.id==='k_auth'?'#c0402a':e.id==='k_demo'?'#e0b45a':'#9a9a9a';ctx.beginPath();ctx.arc(e.x,y,8,0,7);ctx.fill();glowDot(e.x,y,22,'rgba(255,220,150,.4)')});
+    rr(1420,FLOOR-380,260,120,6,'rgba(40,28,16,.9)');for(let i=0;i<10;i++){rect(1440+i*22,FLOOR-350,6,50,'#2a2a2a');rr(1437+i*22,FLOOR-330+Math.sin(T*.02+i)*10,12,8,2,'#e0b45a')}patron(1600,FLOOR-260,{c:'#3a6a5a',hair:'#c0a070',long:true,s:.9});tp(1600,FLOOR-345,'MARA',8,'#ffd166');
+    boards(1900)},
+  exitOpen:()=>!!save.run.grplead },
+
+/* ---------- 4 the rehearsal mirrors: the Johari window ---------- */
+{ name:'johari',ens:1,w:2050,c0:'#3a2a1a',c1:'#120c06',spawn:60,card:'Four giant mirrors. Each one shows a different part of you.',
+  hints:["Six notes are pinned around the hall. Carry each one to the mirror pane it belongs in: OPEN (known to me and others), BLIND (others see it, I don't), HIDDEN (I know, others don't), UNKNOWN (no one knows yet).","Feedback shrinks the BLIND pane. Self-disclosure shrinks the HIDDEN pane. Both grow the OPEN pane.","Interrupting without knowing = blind. Secret fear = hidden. Undiscovered talent = unknown."],
+  init(){this.th=trig([[60,"The rehearsal hall. Four mirrors, each taller than a door. In the BLIND one, my reflection is doing something I'm not doing."]]);const d=!!save.run.johari;const P0=[[180,FLOOR],[300,FLOOR-85],[420,FLOOR],[450,FLOOR-160],[700,FLOOR],[820,FLOOR-85]];const ord=shuffle([0,1,2,3,4,5]);this.nt=ord.map((k,i)=>Object.assign({},JOH[k],{label:JOH[k].t,x:P0[i][0],fy:P0[i][1],hx:P0[i][0],hfy:P0[i][1],placed:d}));this.cnt=[0,0,0,0]},
+  isles:[[250,FLOOR-85,100],[400,FLOOR-160,100],[770,FLOOR-85,100]],
+  mx:i=>1050+i*220,
+  solids(){const s=solidsOf([[0,2050]]);this.isles.forEach(([x,y,w])=>s.push({x,y,w,h:10}));if(!save.run.johari)s.push({x:1960,y:FLOOR-320,w:26,h:320});return s},
+  items(){if(save.run.johari)return[];if(P.carry){let b=0,bd=1e9;for(let i=0;i<4;i++){const d=Math.abs(P.x+11-this.mx(i));if(d<bd){bd=d;b=i}}if(bd>110)return[];return[{x:this.mx(b),y:FLOOR-130,act:()=>{const c=P.carry;P.carry=null;c.held=false;if(c.a===b){c.placed=true;this.cnt[b]++;think(JNAME[b]+'. '+['Known to me and to others.','Others see it; I don\'t. Feedback is what shrinks this pane.','I know it; others don\'t. Self-disclosure shrinks this pane.','Nobody knows yet. Groups can uncover it.'][b],5500);if(this.nt.every(n=>n.placed)){save.run.johari=1;persist();unlock('johari');setTimeout(()=>think("All four mirrors show the same reflection now. Mine. Except in the BLIND mirror, where she's wearing a stage manager's headset from 1985.",8000),5600)}}else{homeOf(c);missed();think('Not '+JNAME[b]+'. Who knows this: me, the others, both, or no one?',5500)}}}]}return pickables(this.nt,n=>holdItem(n))},
+  drop(){dropHome()},
+  far(t){},
+  mid(t){warmBg(2050,t,'masks',{dim:.55});tb(280,120,330,'THE JOHARI WINDOW (LUFT & INGHAM): OPEN, BLIND, HIDDEN, UNKNOWN. FEEDBACK AND SELF-DISCLOSURE GROW THE OPEN PANE.',10,'#ffd166');
+    this.isles.forEach(([x,y,w])=>beam(x,y,w));
+    JNAME.forEach((n,i)=>{const x=this.mx(i);rr(x-80,FLOOR-280,160,280,8,'#a07a4c');rr(x-70,FLOOR-270,140,260,6,'rgba(200,220,235,.35)');ctx.save();ctx.globalAlpha=.4;drawJuno(x-11+(i===1?Math.sin(T*.05)*8:0),FLOOR-70,i===3?-1:1,T,i===1,false);ctx.restore();if(i===3){ctx.fillStyle='rgba(20,14,8,.55)';ctx.fillRect(x-70,FLOOR-270,140,260)}tp(x,FLOOR-298,n,10,'#ffd166');for(let k=0;k<this.cnt[i];k++)rr(x-60+k*30,FLOOR-250,24,18,2,'#f4eee0')});
+    const near=nearTag(this.nt,n=>!n.held&&!n.placed);this.nt.forEach(n=>{if(n.held||n.placed)return;rr(n.x-12,n.fy-30,24,20,2,'#f4eee0');rect(n.x-8,n.fy-24,16,1.5,'#888');glowDot(n.x,n.fy-20,20,'rgba(255,240,200,.35)');if(n===near&&!P.carry)drawTag(n.x,n.fy-38,n.label)});
+    if(!save.run.johari)rr(1960,FLOOR-320,26,320,4,'#5a3a2a');
+    boards(2050);if(P.carry)drawTag(P.x+11,P.y-12,P.carry.label,'rgba(255,236,190,.97)')},
+  exitOpen:()=>!!save.run.johari },
+
+/* ---------- 5 the understudies' attic: group structure and ethics ---------- */
+{ name:'understudy',ens:1,w:1900,c0:'#2a1e14',c1:'#0e0904',spawn:60,card:'Two doors in the attic. One is never locked. One is never opened.',
+  hints:["Explore the attic, then talk to the Director at the far end.","Open groups add new members over time; closed groups keep the same members from start to finish.","Members can leave a group, but should be encouraged to tell the group first. Confidentiality in groups can't be guaranteed."],
+  init(){this.th=trig([[60,"The understudies' attic. Dusty costumes, old scripts. A door marked OPEN swings on its own; people drift in and out of it. A door marked CLOSED has never been opened."],[1100,"A script on the floor. THE ENSEMBLE, 1985. Under STAGE MANAGER, someone has written my name in pencil."]])},
+  isles:[[600,FLOOR-85,100],[740,FLOOR-160,100]],
+  sess:{who:'THE DIRECTOR',rounds:[
+   {say:"Our grief group starts Monday. Should new people be able to join halfway through?",opts:[
+    {k:'Closed',t:'For a grief group with a set number of weeks, a closed group helps trust build. An open group works better for ongoing support.',ok:true,resp:'The door that never opens. I see.',why:'Closed groups keep the same members, which builds cohesion. Open groups add members over time; they suit ongoing support but can slow trust.'},
+    {k:'Open',t:'Always let anyone join anytime.',why:'Open groups have a place, but constant newcomers can disrupt trust in a short-term grief group.'},
+    {k:'Random',t:'Doesn\'t matter.',why:'Group structure affects cohesion and safety.'},
+    {k:'Homogeneous',t:'Only people with exactly the same loss.',why:'That\'s homogeneity, a separate decision. Some shared focus helps, but it doesn\'t answer the open/closed question.'}]},
+   {say:"A member says she wants to quit after tonight. Should I just let her vanish?",opts:[
+    {k:'Right to leave',t:'She has the right to leave, but we\'d encourage her to talk about it with the group first, so everyone gets closure.',ok:true,resp:'Closure. That\'s what this theater never had.',why:'Members have the right to leave a group (ASGW, ACA). Leaders discuss this in informed consent and encourage members to share their decision with the group.'},
+    {k:'Force',t:'She signed up. She has to stay.',why:'Coercing members to stay violates their autonomy.'},
+    {k:'Vanish',t:'Yes, no need to mention it.',why:'An unexplained exit can shake the group.'},
+    {k:'Shame',t:'Tell the group she gave up.',why:'Never shame a member.'}]},
+   {say:"And confidentiality? Can I promise them nothing leaves the room?",opts:[
+    {k:'Honest',t:'I can promise I\'ll keep it confidential, and ask them to. But I can\'t guarantee other members will.',ok:true,resp:'(The CLOSED door clicks, as if something unlocked inside.)',why:'In groups, the leader can\'t guarantee confidentiality because members aren\'t legally bound. Explain this in informed consent and screening.'},
+    {k:'Promise',t:'Yes, guarantee it completely.',why:'You can\'t guarantee what other members will do.'},
+    {k:'Skip',t:'Don\'t bring it up; it scares people.',why:'Clients have a right to know the limits.'},
+    {k:'Record',t:'Record the sessions to prove it.',why:'That adds risk, and needs consent.'}]}],
+   done(){save.run.grpstruct=1;persist();unlock('grpstruct');think("The CLOSED door swings open. Behind it: a stage, a circle of eight chairs, and seven people in 1985 clothes, waiting. One chair is empty. It has my clipboard on it.",9500);setTimeout(()=>startEnd(),9000)}},
+  solids(){const s=solidsOf([[0,1900]]);this.isles.forEach(([x,y,w])=>s.push({x,y,w,h:10}));return s},
+  items(){return save.run.grpstruct?[]:[sessItem(1650,this.sess)]},
+  far(t){},
+  mid(t){warmBg(1900,t,'forming',{dim:.6});tb(300,120,330,'GROUP STRUCTURE AND ETHICS: OPEN VS. CLOSED, HOMOGENEOUS VS. HETEROGENEOUS, THE RIGHT TO LEAVE, AND THE LIMITS OF CONFIDENTIALITY (ASGW).',10,'#ffd166');
+    this.isles.forEach(([x,y,w])=>beam(x,y,w));
+    const sw=Math.sin(T*.03)*.6;rr(1000,FLOOR-170,90,170,4,'#4a3020');ctx.save();ctx.translate(1000,FLOOR-170);ctx.transform(1-Math.abs(sw)*.6,0,0,1,0,0);rr(0,0,90,170,4,'#8a6a4a');ctx.restore();tp(1045,FLOOR-190,'OPEN',9,'#ffd166');if(T%300<150)patron(1045+((T%150)-75)*.6,FLOOR,{c:'#7a6a5a',s:.8,a:.5});
+    rr(1250,FLOOR-170,90,170,4,'#3a2414');for(let k=0;k<4;k++)rect(1250,FLOOR-150+k*40,90,4,'#6a4a2a');rr(1325,FLOOR-90,8,14,2,'#c9a24a');tp(1295,FLOOR-190,'CLOSED',9,'#ffd166');
+    rr(820,FLOOR-30,60,30,4,'#e8dcc0');
+    patron(1650,FLOOR,{c:'#2a2a2a',hair:'#c8c8c8'});tp(1650,FLOOR-90,'THE DIRECTOR',8,'#ffd166');
+    boards(1900)},
+  exitOpen:()=>false }
+];
+const RECALL25=[
+ {q:"A group that teaches skills or information (like a parenting class) is a ___ group.",o:['psychoeducational','task','psychotherapy'],a:0,w:"ASGW's four types: task, psychoeducational, counseling, psychotherapy."},
+ {q:"Everyone taking a quick turn to share is called a ___.",o:['round (go-around)','fishbowl','dyad'],a:0,w:"Dyads = pairs; fishbowl = inner circle with observers."},
+ {q:"Moreno created ___.",o:['psychodrama','the Johari window','T-groups'],a:0,w:"Protagonist, director, auxiliary egos, double, audience."},
+ {q:"Lewin found members were most satisfied under ___ leadership.",o:['democratic','authoritarian','laissez-faire'],a:0,w:"Authoritarian groups were productive but more hostile/dependent; laissez-faire drifted."},
+ {q:"In the Johari window, what others see but I don't is the ___ pane.",o:['blind','hidden','unknown'],a:0,w:"Feedback shrinks it; self-disclosure shrinks the hidden pane."},
+ {q:"A group that keeps the same members from start to finish is ___.",o:['closed','open','heterogeneous'],a:0,w:"Open groups add members over time."}
+];
+function drawGC1(t){ctx.fillStyle=grad(0,H,'#3a2a1a','#0e0904');ctx.fillRect(0,0,W,H);{const im=art('forming');if(im){const sc=H/im.height;ctx.globalAlpha=.6;ctx.drawImage(im,(W-im.width*sc)/2,0,im.width*sc,H);ctx.globalAlpha=1}}ctx.fillStyle='rgba(20,12,6,.45)';ctx.fillRect(0,0,W,H);
+  for(let i=0;i<8;i++){const a=i/8*Math.PI*2,x=W/2+Math.cos(a)*170,y=FLOOR-20+Math.sin(a)*24;if(i<7)person(x,y,{sit:true,body:CROWDC[i],a:.6,s:.85});else{rr(x-12,y-30,24,6,2,'#6a5a4a');rr(x-6,y-40,12,14,2,'#a07a4c')}}drawJuno(W/2-300,FLOOR-58,1,0,false,false);vignette(.55);grain(.06);
+  if(endT>130){ctx.globalAlpha=Math.min(1,(endT-130)/70);tb(W/2,90,560,'Seven members from 1985, waiting forty years for their stage manager. My clipboard is already on the eighth chair.',14,'#ffd166');ctx.globalAlpha=1}
+  if(endT>280){ctx.globalAlpha=Math.min(1,(endT-280)/60);tb(W/2,470,520,'END OF CHAPTER 1. CHAPTER 2: OPENING NIGHT.',12,'#ffd166');ctx.globalAlpha=1}}
+
 const CHAPTERS=[
  {id:'ch1',n:1,t:'Intake',s:'Scales, norms, mean and skew, standard scores, SEM',rooms:ROOMS1,recall:RECALL1,end:'fall',next:'Chapter 2, The Calibration Floor, is next.'},
  {id:'ch2',n:2,t:'The Calibration Floor',s:'Reliability, validity, sensitivity, item analysis, test bias',rooms:ROOMS2,recall:RECALL2,end:'mirror',next:'Chapter 3, The Specimen Archive, is next.'},
@@ -5471,7 +5643,8 @@ const CHAPTERS=[
  {id:'e2',wing:4,n:2,t:'The Lines',s:'Values imposition, competence, telehealth and licensure, termination vs. abandonment',rooms:ROOMS21,recall:RECALL21,end:'ec2',next:'Chapter 3, The Hearing, is next.'},
  {id:'e3',wing:4,n:3,t:'The Hearing',s:'Reporting a colleague, decision-making models, Kitchener\'s principles, malpractice and the board',rooms:ROOMS22,recall:RECALL22,end:'ec3',next:'That\'s the end of the Ethics wing.'},
  {id:'c1',wing:5,n:1,t:'Graveyard Shift',s:'Krumboltz and happenstance, career assessments, CIP and CASVE, work adjustment, career construction',rooms:ROOMS23,recall:RECALL23,end:'nc1',next:'Chapter 2, Last Call, is next.'},
- {id:'c2',wing:5,n:2,t:'Last Call',s:'SCCT and self-efficacy, labor market information, work and discrimination, Ginzberg, Tiedeman & O\'Hara',rooms:ROOMS24,recall:RECALL24,end:'nc2',next:'That\'s the end of the Career wing.'}
+ {id:'c2',wing:5,n:2,t:'Last Call',s:'SCCT and self-efficacy, labor market information, work and discrimination, Ginzberg, Tiedeman & O\'Hara',rooms:ROOMS24,recall:RECALL24,end:'nc2',next:'That\'s the end of the Career wing.'},
+ {id:'ens1',wing:6,n:1,t:'Rehearsal',s:'Types of groups, techniques, leadership and co-leading, the Johari window, structure and ethics',rooms:ROOMS25,recall:RECALL25,end:'gc1',next:'Chapter 2, Opening Night, is next.'}
 ];
 if(save.active===undefined){save.active=save.room>0&&!save.done.ch1;save.ch=0}
 let chI=save.ch||0,ROOMS=CHAPTERS[chI].rooms||ROOMS1;
@@ -5484,7 +5657,7 @@ function respawn(x){P.x=x;P.y=FLOOR-58;P.vx=P.vy=0;if(P.carry){P.carry.held=fals
 function caught(){if(mode!=='play')return;mode='caught';caughtT=55}
 const overlap=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
 function missed(w){room.tm=(room.tm||0)+(w||1);room.misses=(room.misses||0)+(w||1);if(room.misses>=5){room.misses=0;hint(true)}}
-const SKIPFILES={intake:['z'],sorting:['noir'],normline:['norm'],balance:['center'],bell:['curve'],error:['sem'],relbay:['relTypes'],length:['relFactors'],vault:['valTypes'],screen:['sensSpec'],items:['items'],fair:['bias'],archive:['intake'],helmet:['wechsler'],inkblot:['projective'],truefalse:['mmpi'],mindwin:['mse'],dsm:['dsm'],net:['risk'],recruit:['hyp'],sampling:['sampling'],wheel:['assign'],blind:['blind'],sabotage:['threatsInt'],watched:['threatsExt'],jfile:['designs'],sea:['descinf'],corr:['corr'],court:['pvals'],power:['power'],chooser:['tests'],core:['regress'],tail:['qual'],listen:['traditions'],bridge:['trust'],streams:['mixed'],kitchen:['progeval'],consent:['irb'],nursery:['piagetSM','freud'],firstfloors:['erik1'],fit:['temper'],nanny:[],strange:['attach'],mountains:['preop'],pour:['conserve'],scaffold:['zpd'],bobo:['learning'],seriation:['concrete'],parenting:['baumrind'],moral:['kohlberg'],pendulum:['formal'],audience:['elkind'],wigs:['marcia'],nest:['bronf'],pairs:['erik6'],garden:['erik7'],library:['aging'],tide:['grief'],attic:['erik8'],clinic:['microskills'],glass:['personcentered'],opera:['gestalt'],desert:['existential'],factory:['cbt'],abc:['rebt'],ladder:['behavioral'],station:['reality'],basement:['psychoanalytic'],carnival:['adlerian'],clockwork:['family'],dawn:['sfbt'],archive:['narrative'],lighthouse:['mi'],mirrorroom:['helping'],guild:['emicetic'],towers:['worldview'],hofstede:['hofstede'],vacant:['humility'],spiral:['cross'],pool:['identitymodels'],harbor:['acculturation'],table:['familycult'],beams:['privilege'],gallery:['micro'],broach:['broaching'],names:['distress'],compass:['msjcc'],greenroom:['confidentiality'],afterparty:['dualrel'],valeoffice:[],riasec:['holland'],spices:['careertheories'],rainbow:['superls'],casting:['grpform'],storm:['grptrans'],curtain:['grpwork'],alley:['tarasoff'],records:['recordsreq'],tapes:['consentform'],presses:['press'],servers:['values'],gala:['competence'],videocall:['telehealth'],rooftop:['termination'],vvault:['colleague'],fogstairs:['decision'],statues:['principles'],hearing:['malpractice'],clawmachine:['sltcdm'],dishpit:['careerassess'],pyramid:['cip'],seesaw:['twa'],jukebox:['construction'],deliveryrun:['scct'],corkboard:['lmi'],loadingdock:['specialpops'],sunrise:['ginzberg']};
+const SKIPFILES={intake:['z'],sorting:['noir'],normline:['norm'],balance:['center'],bell:['curve'],error:['sem'],relbay:['relTypes'],length:['relFactors'],vault:['valTypes'],screen:['sensSpec'],items:['items'],fair:['bias'],archive:['intake'],helmet:['wechsler'],inkblot:['projective'],truefalse:['mmpi'],mindwin:['mse'],dsm:['dsm'],net:['risk'],recruit:['hyp'],sampling:['sampling'],wheel:['assign'],blind:['blind'],sabotage:['threatsInt'],watched:['threatsExt'],jfile:['designs'],sea:['descinf'],corr:['corr'],court:['pvals'],power:['power'],chooser:['tests'],core:['regress'],tail:['qual'],listen:['traditions'],bridge:['trust'],streams:['mixed'],kitchen:['progeval'],consent:['irb'],nursery:['piagetSM','freud'],firstfloors:['erik1'],fit:['temper'],nanny:[],strange:['attach'],mountains:['preop'],pour:['conserve'],scaffold:['zpd'],bobo:['learning'],seriation:['concrete'],parenting:['baumrind'],moral:['kohlberg'],pendulum:['formal'],audience:['elkind'],wigs:['marcia'],nest:['bronf'],pairs:['erik6'],garden:['erik7'],library:['aging'],tide:['grief'],attic:['erik8'],clinic:['microskills'],glass:['personcentered'],opera:['gestalt'],desert:['existential'],factory:['cbt'],abc:['rebt'],ladder:['behavioral'],station:['reality'],basement:['psychoanalytic'],carnival:['adlerian'],clockwork:['family'],dawn:['sfbt'],archive:['narrative'],lighthouse:['mi'],mirrorroom:['helping'],guild:['emicetic'],towers:['worldview'],hofstede:['hofstede'],vacant:['humility'],spiral:['cross'],pool:['identitymodels'],harbor:['acculturation'],table:['familycult'],beams:['privilege'],gallery:['micro'],broach:['broaching'],names:['distress'],compass:['msjcc'],greenroom:['confidentiality'],afterparty:['dualrel'],valeoffice:[],riasec:['holland'],spices:['careertheories'],rainbow:['superls'],casting:['grpform'],storm:['grptrans'],curtain:['grpwork'],alley:['tarasoff'],records:['recordsreq'],tapes:['consentform'],presses:['press'],servers:['values'],gala:['competence'],videocall:['telehealth'],rooftop:['termination'],vvault:['colleague'],fogstairs:['decision'],statues:['principles'],hearing:['malpractice'],clawmachine:['sltcdm'],dishpit:['careerassess'],pyramid:['cip'],seesaw:['twa'],jukebox:['construction'],deliveryrun:['scct'],corkboard:['lmi'],loadingdock:['specialpops'],sunrise:['ginzberg'],costumeshop:['grptypes'],propsroom:['grptech'],lightbooth:['grplead'],johari:['johari'],understudy:['grpstruct']};
 function hint(auto){if(mode!=='play'&&mode!=='caught')return;const hs=room.hints||[];if(!hs.length)return;
   if(!auto&&(room.hintsSeen||0)>=hs.length){$('skip').hidden=false;paused=true;return}
   think(hs[Math.min(hintLvl,hs.length-1)],9000,true);if(!auto)room.hintsSeen=(room.hintsSeen||0)+1;hintLvl=Math.min(hintLvl+1,hs.length-1);$('bHint').classList.remove('pulse');
@@ -5590,7 +5763,7 @@ function drawLiftEnd(t){
   if(endT>240){ctx.globalAlpha=Math.min(1,(endT-240)/80);sign(W/2,90,'"which one is the real June?"',18,'#ffb3cb');ctx.globalAlpha=1}
   if(endT>330){ctx.globalAlpha=Math.min(1,(endT-330)/60);sign(W/2,490,'NEXT STOP: THE MEAN ENGINE',13,'rgba(140,240,235,.85)');ctx.globalAlpha=1}
 }
-function drawEnd(t){(CHAPTERS[chI].end==='mirror'?drawMirror:CHAPTERS[chI].end==='helmet'?drawHelmetEnd:CHAPTERS[chI].end==='lift'?drawLiftEnd:CHAPTERS[chI].end==='engine'?drawEngineEnd:CHAPTERS[chI].end==='tail'?drawTailEnd:CHAPTERS[chI].end==='crib'?drawCribEnd:CHAPTERS[chI].end==='wren'?drawWrenEnd:CHAPTERS[chI].end==='roof'?drawRoofEnd:CHAPTERS[chI].end==='g1'?drawG1:CHAPTERS[chI].end==='g2'?drawG2:CHAPTERS[chI].end==='g3'?drawG3:CHAPTERS[chI].end==='g4'?drawG4:CHAPTERS[chI].end==='m1'?drawM1:CHAPTERS[chI].end==='m2'?drawM2:CHAPTERS[chI].end==='m3'?drawM3:CHAPTERS[chI].end==='e1'?drawE1:CHAPTERS[chI].end==='n1'?drawN1:CHAPTERS[chI].end==='en1'?drawEN1:CHAPTERS[chI].end==='ec1'?drawEC1:CHAPTERS[chI].end==='ec2'?drawEC2:CHAPTERS[chI].end==='ec3'?drawEC3:CHAPTERS[chI].end==='nc1'?drawNC1:CHAPTERS[chI].end==='nc2'?drawNC2:drawFall)(t);if(mode==='end'&&++endT===430)openNotebook()}
+function drawEnd(t){(CHAPTERS[chI].end==='mirror'?drawMirror:CHAPTERS[chI].end==='helmet'?drawHelmetEnd:CHAPTERS[chI].end==='lift'?drawLiftEnd:CHAPTERS[chI].end==='engine'?drawEngineEnd:CHAPTERS[chI].end==='tail'?drawTailEnd:CHAPTERS[chI].end==='crib'?drawCribEnd:CHAPTERS[chI].end==='wren'?drawWrenEnd:CHAPTERS[chI].end==='roof'?drawRoofEnd:CHAPTERS[chI].end==='g1'?drawG1:CHAPTERS[chI].end==='g2'?drawG2:CHAPTERS[chI].end==='g3'?drawG3:CHAPTERS[chI].end==='g4'?drawG4:CHAPTERS[chI].end==='m1'?drawM1:CHAPTERS[chI].end==='m2'?drawM2:CHAPTERS[chI].end==='m3'?drawM3:CHAPTERS[chI].end==='e1'?drawE1:CHAPTERS[chI].end==='n1'?drawN1:CHAPTERS[chI].end==='en1'?drawEN1:CHAPTERS[chI].end==='ec1'?drawEC1:CHAPTERS[chI].end==='ec2'?drawEC2:CHAPTERS[chI].end==='ec3'?drawEC3:CHAPTERS[chI].end==='nc1'?drawNC1:CHAPTERS[chI].end==='nc2'?drawNC2:CHAPTERS[chI].end==='gc1'?drawGC1:drawFall)(t);if(mode==='end'&&++endT===430)openNotebook()}
 
 /* ---------- notebook recall ---------- */
 let rq=0,rscore=0,rorder=[];
@@ -5613,7 +5786,7 @@ function renderNB(){
 /* ---------- hub ---------- */
 function showHub(){
   mode='hub';paused=false;$('skipPill').hidden=true;$('hub').hidden=false;$('hud').hidden=true;$('pad').hidden=true;$('thought').classList.remove('on');$('notebook').hidden=true;
-  const WINGS=['Wing one: Assessment and Research · Outlier','Wing two: Development · The Dollhouse','Wing three: Counseling · The Gospel Rooms','Wing four: Culture · The Mirror District','Wing five: Ethics · The Hearing','Wing six: Career · The Night Shift','Wing seven: Group · The Ensemble (demo first)'];
+  const WINGS=['Wing one: Assessment and Research · Outlier','Wing two: Development · The Dollhouse','Wing three: Counseling · The Gospel Rooms','Wing four: Culture · The Mirror District','Wing five: Ethics · The Hearing','Wing six: Career · The Night Shift','Wing seven: Group · The Ensemble'];
   $('wings').innerHTML=WINGS.map((wn,w)=>`<section class="wing"><h3>${wn}</h3><div class="chs">`+CHAPTERS.map((c,i)=>{if((c.wing||0)!==w)return'';const live=!!c.rooms,inProg=live&&save.active&&save.ch===i;
     const st=(!live?'Coming soon':inProg?'Continue':save.done[c.id]?`Done · memory ${save.best[c.id]||0}/${c.recall.length}`:'Play')+(live&&c.test?' · Test':'');
     return`<button class="ch" ${live?'':'disabled'} data-i="${i}"><span class="n">${c.n}</span><span class="t"><b>${c.t}</b><span>${c.s}</span></span><span class="s">${st}</span></button>`}).join('')+'</div></section>').join('');
