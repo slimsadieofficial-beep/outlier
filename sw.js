@@ -4,7 +4,7 @@
 //   They live in their own cache, so updating the game doesn't re-download them.
 // - Videos answer "range" requests, which iPhones need to play video offline.
 // Nothing is ever sent anywhere.
-const CORE_CACHE = 'outlier-core-v49';
+const CORE_CACHE = 'outlier-core-v51';
 const MEDIA_CACHE = 'outlier-media-v1';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-512.png'];
 const FONTS = ['karla-latin-400-normal', 'karla-latin-600-normal', 'karla-latin-700-normal', 'karla-latin-800-normal',
@@ -28,7 +28,7 @@ self.addEventListener('activate', e => {
 
 function timeout(ms) { return new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms)); }
 
-const isMedia = p => /\/(art|vid|fonts)\/[^/]+$/.test(p);
+const isMedia = p => /\/(art|vid|fonts|snd)\/[^/]+$/.test(p);
 
 async function rangeResponse(req, res) {
   const range = req.headers.get('range');
@@ -55,7 +55,7 @@ self.addEventListener('fetch', e => {
     // Pictures, videos, fonts: saved copy first; otherwise download (full file) and save it.
     e.respondWith((async () => {
       const c = await caches.open(MEDIA_CACHE);
-      let hit = await c.match(url.pathname.replace(/^.*\/(art|vid|fonts)\//, '$1/'), { ignoreSearch: true }) || await c.match(req, { ignoreSearch: true });
+      let hit = await c.match(url.pathname.replace(/^.*\/(art|vid|fonts|snd)\//, '$1/'), { ignoreSearch: true }) || await c.match(req, { ignoreSearch: true });
       if (!hit) {
         try {
           const full = await fetch(url.href, { credentials: 'same-origin' });
