@@ -428,7 +428,7 @@ const SROWS=[
  {k:'autoHint',t:'Automatic hints',d:'If you are stuck for a while, the first hint appears on its own.',o:[[true,'On'],[false,'Off']]},
  {k:'sound',t:'Sound',d:'Effects, phone calls and background sound. Starts after your first tap (an iPhone rule).',o:[[true,'On'],[false,'Off']]},
  {k:'vol',t:'Volume',d:'Overall loudness.',o:[['l','Low'],['m','Medium'],['h','High']]},
- {k:'ambOn',t:'Background sound',d:'The quiet room tone (and wing music, once added).',o:[[true,'On'],[false,'Off']]},
+ {k:'ambOn',t:'Background sound and music',d:'Room sounds in each wing, plus the music on the home screen and at chapter endings.',o:[[true,'On'],[false,'Off']]},
  {k:'scare',t:'Jump scares',d:'Gentle is quieter; Off keeps everything else.',o:[['full','Full'],['gentle','Gentle'],['off','Off']]},
  {k:'calm',t:'Calm effects',d:'Turns off red flashes, static bursts and glitching.',o:[[false,'Off'],[true,'On']]}
 ];
@@ -8126,7 +8126,7 @@ function later(fn,ms){return setTimeout(()=>{if(document.hidden)later(fn,300);el
    Effects are synthesized live (no files). Optional recorded files go in snd/ and are listed in SND_FILES:
    voice-1a..voice-8c (caller tells), amb-wing1..amb-wing8, amb-exam, theme-home, theme-finale, broadcast-bed, sting-chapter-end.
    A listed file always wins over the synthesized version. */
-const SND_FILES=['amb-exam.mp3','amb-wing1.mp3','amb-wing2.mp3','amb-wing3.mp3','amb-wing4.mp3','amb-wing5.mp3','amb-wing6.mp3','amb-wing7.mp3','amb-wing8.mp3','broadcast-bed.mp3','fx-busy.mp3','fx-button.mp3','fx-deepdrone.mp3','fx-droneheart.mp3','fx-earring.mp3','fx-eerie.mp3','fx-ghostbreath.mp3','fx-glassbreak.mp3','fx-glasscrack.mp3','fx-hangup1.mp3','fx-hangup2.mp3','fx-hangup3.mp3','fx-heartbeat.mp3','fx-mutter.mp3','fx-note.mp3','fx-papers.mp3','fx-piano.mp3','fx-resonance.mp3','fx-ring.mp3','fx-rumble.mp3','fx-spill.mp3','fx-textin.mp3','fx-whispers.mp3','voice-1a.mp3','voice-1b.mp3','voice-1c.mp3','voice-2a.mp3','voice-2b.mp3','voice-2c.mp3','voice-3a.mp3','voice-3b.mp3','voice-3c.mp3','voice-4a.mp3','voice-4b.mp3','voice-4c.mp3','voice-5a.mp3','voice-5b.mp3','voice-5c.mp3','voice-6a.mp3','voice-6b.mp3','voice-6c.mp3','voice-6d.mp3','voice-6e.mp3','voice-8a.mp3','voice-8b.mp3','voice-8c.mp3'];
+const SND_FILES=['amb-exam.mp3','amb-wing1.mp3','amb-wing2.mp3','amb-wing3.mp3','amb-wing4.mp3','amb-wing5.mp3','amb-wing6.mp3','amb-wing7.mp3','amb-wing8.mp3','broadcast-bed.mp3','fx-busy.mp3','fx-button.mp3','fx-deepdrone.mp3','fx-droneheart.mp3','fx-earring.mp3','fx-eerie.mp3','fx-ghostbreath.mp3','fx-glassbreak.mp3','fx-glasscrack.mp3','fx-hangup1.mp3','fx-hangup2.mp3','fx-hangup3.mp3','fx-heartbeat.mp3','fx-mutter.mp3','fx-note.mp3','fx-papers.mp3','fx-piano.mp3','fx-resonance.mp3','fx-ring.mp3','fx-rumble.mp3','fx-spill.mp3','fx-textin.mp3','fx-whispers.mp3','theme-end.mp3','theme-finale.mp3','theme-home.mp3','voice-1a.mp3','voice-1b.mp3','voice-1c.mp3','voice-2a.mp3','voice-2b.mp3','voice-2c.mp3','voice-3a.mp3','voice-3b.mp3','voice-3c.mp3','voice-4a.mp3','voice-4b.mp3','voice-4c.mp3','voice-5a.mp3','voice-5b.mp3','voice-5c.mp3','voice-6a.mp3','voice-6b.mp3','voice-6c.mp3','voice-6d.mp3','voice-6e.mp3','voice-8a.mp3','voice-8b.mp3','voice-8c.mp3'];
 const FXFILES={stinger:['fx-eerie.mp3','fx-piano.mp3','fx-glasscrack.mp3','fx-glassbreak.mp3','fx-ghostbreath.mp3'],figure:['fx-mutter.mp3','fx-rumble.mp3','fx-droneheart.mp3'],mirror:['fx-resonance.mp3','fx-glasscrack.mp3'],lightsout:['fx-whispers.mp3'],heartbeat:['fx-heartbeat.mp3'],glitch:['fx-earring.mp3'],dial:['fx-button.mp3'],page:['fx-papers.mp3'],note:['fx-note.mp3'],spill:['fx-spill.mp3'],hangup:['fx-hangup1.mp3','fx-hangup2.mp3','fx-hangup3.mp3'],textin:['fx-textin.mp3'],buzz:['fx-textin.mp3']};
 const VOICEMAP={'Dr. Marlowe':1,'Dr. Gray':2,'Dr. Vane':3,'The Glass Ministry':4,'Dr. Vale':5,'The Man in the Coat':6,'Mara':7,'Dr. Rook':8};
 const AU={ctx:null,m:null,fx:null,amb:null,mus:null,call:null,rev:null,buf:{},amb0:null,ambKey:'',mus0:null,musKey:'',ringT:0,last:{}};
@@ -8204,8 +8204,8 @@ function loopTo(slot,f,bus,fade){if(!AU.ctx)return;if(AU[slot+'Key']===f)return;
   const hz=[60,0,0,0,0,60,50,0][W]||0;if(hz){const h=AU.ctx.createOscillator(),hg=AU.ctx.createGain();h.frequency.value=hz;hg.gain.value=.012;h.connect(hg);hg.connect(g);h.start();n.push(h)}AU[slot+'0']={g,n}}
 function sndScene(){try{if(!AU.ctx||AU.ctx.state!=='running')return;const c=CHAPTERS[chI]||{};let amb='',mus='';
   if(!$('bc').hidden)mus='broadcast-bed.mp3';
-  if(mode==='hub'){mus=mus||'theme-home.mp3'}else if(mode==='play'||mode==='caught'){amb=c.id==='fin'?'amb-exam.mp3':((c.wing||0)<8?'amb-wing'+((c.wing||0)+1)+'.mp3':'')}else if(mode==='end'){mus=c.id==='fin'?'theme-finale.mp3':mus}
-  loopTo('amb',SET().ambOn===false?'':amb,AU.amb);loopTo('mus',sndHas(mus)?mus:'',AU.mus)}catch(e){}}
+  if(mode==='hub'){mus=mus||'theme-home.mp3'}else if(mode==='play'||mode==='caught'){amb=c.id==='fin'?'amb-exam.mp3':((c.wing||0)<8?'amb-wing'+((c.wing||0)+1)+'.mp3':'')}else if(mode==='end'||mode==='notebook'){mus=c.id==='fin'?'theme-finale.mp3':'theme-end.mp3'}
+  loopTo('amb',SET().ambOn===false?'':amb,AU.amb);loopTo('mus',sndHas(mus)&&SET().ambOn!==false?mus:'',AU.mus)}catch(e){}}
 setInterval(sndScene,700);
 
 /* ===================== VISUAL CUES (silent play) ===================== */
