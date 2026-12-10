@@ -2617,6 +2617,7 @@ function swanIn(x,y,w,h,on){if(!on)return;ctx.save();ctx.beginPath();ctx.rect(x,
 function giantEye(x,y,s,t,open){if(open<=0)return;ctx.save();ctx.translate(x,y);ctx.scale(s,s*open);ctx.fillStyle='#f2ece4';ctx.beginPath();ctx.ellipse(0,0,40,20,0,0,7);ctx.fill();const lx=Math.max(-18,Math.min(18,(P.x+11-x)*.05));ctx.fillStyle='#6b5a7a';ctx.beginPath();ctx.arc(lx,0,13,0,7);ctx.fill();ctx.fillStyle='#120c10';ctx.beginPath();ctx.arc(lx,0,6,0,7);ctx.fill();ctx.restore()}
 function dropHome(){const c=P.carry;if(!c)return;c.held=false;c.x=c.hx;c.fy=c.hfy;P.carry=null}
 function homeOf(c){c.x=c.hx;c.fy=c.hfy}
+function dropHere(c){c.x=Math.max(40,Math.min(room.w-40,P.x+11+P.face*24));c.fy=P.on?Math.min(FLOOR,P.y+P.h):FLOOR}
 let cardT=0;function card(t){const el=$('card');el.textContent=t;el.classList.add('on');clearTimeout(cardT);cardT=setTimeout(()=>el.classList.remove('on'),5200)}
 /* ================= dollhouse redo: new rooms ================= */
 const FITB=[{n:'ROSE',d:'Eats and sleeps on schedule. Smiles at new faces.',t:'EASY'},{n:'IRIS',d:'Cries hard and often. Any change upsets her.',t:'DIFFICULT'},{n:'JUNIPER',d:'Quiet. Pulls back from new things. Warms up slowly.',t:'SLOW-TO-WARM-UP'}];
@@ -5819,6 +5820,7 @@ const RCLUE=[{k:'BIPOLAR I',label:'HIS SISTER: "NEVER ANY WILD, SLEEPLESS, RACIN
 const LADDERS=[{n:'SCALES OF MEASUREMENT',s:['NOMINAL','ORDINAL','INTERVAL','RATIO']},{n:'ERIKSON\'S STAGES',s:['TRUST','AUTONOMY','INITIATIVE','INDUSTRY','IDENTITY','INTIMACY','GENERATIVITY','INTEGRITY']},{n:'MASLOW\'S NEEDS',s:['PHYSIOLOGICAL','SAFETY','BELONGING','ESTEEM','SELF-ACTUALIZATION']},{n:'TUCKMAN\'S GROUP STAGES',s:['FORMING','STORMING','NORMING','PERFORMING','ADJOURNING']},{n:'SUPER\'S CAREER STAGES',s:['GROWTH','EXPLORATION','ESTABLISHMENT','MAINTENANCE','DISENGAGEMENT']},{n:'PIAGET\'S STAGES',s:['SENSORIMOTOR','PREOPERATIONAL','CONCRETE OPERATIONAL','FORMAL OPERATIONAL']}];
 const DECKS=[{b:['RELIABILITY','VALIDITY','NORMS'],i:[['TEST-RETEST',0],['CONTENT',1],['PERCENTILE RANK',2],['INTERNAL CONSISTENCY',0],['CONSTRUCT',1],['T-SCORE',2],['INTER-RATER',0],['CRITERION',1],['STANINE',2]]},{b:['PIAGET','ERIKSON','KOHLBERG'],i:[['OBJECT PERMANENCE',0],['TRUST VS. MISTRUST',1],['PRECONVENTIONAL',2],['CONSERVATION',0],['IDENTITY VS. ROLE CONFUSION',1],['POSTCONVENTIONAL',2],['EGOCENTRISM',0],['GENERATIVITY',1],['"GOOD BOY/GOOD GIRL"',2]]},{b:['CBT','PERSON-CENTERED','PSYCHOANALYTIC'],i:[['THOUGHT RECORDS',0],['UNCONDITIONAL POSITIVE REGARD',1],['FREE ASSOCIATION',2],['COGNITIVE DISTORTIONS',0],['CONGRUENCE',1],['TRANSFERENCE',2],['SOCRATIC QUESTIONING',0],['EMPATHIC UNDERSTANDING',1],['DREAM ANALYSIS',2]]},{b:['TASK ROLE','MAINTENANCE ROLE','SELF-SERVING ROLE'],i:[['INITIATOR',0],['ENCOURAGER',1],['BLOCKER',2],['SUMMARIZER',0],['GATEKEEPER',1],['DOMINATOR',2],['INFORMATION SEEKER',0],['HARMONIZER',1],['RECOGNITION SEEKER',2]]},{b:['TYPE I ERROR','TYPE II ERROR','POWER'],i:[['FALSE POSITIVE',0],['FALSE NEGATIVE',1],['1 − β',2],['ALPHA (α)',0],['BETA (β)',1],['DETECTING A REAL EFFECT',2],['REJECTING A TRUE NULL',0],['MISSING A REAL EFFECT',1],['BIGGER SAMPLE HELPS THIS',2]]}];
 function arcadeFreeze(){P.x=60;P.y=FLOOR-58;P.vy=0;P.vx=0}
+(function(){let sx=0,sy=0,st=0;cv.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;st=Date.now()});cv.addEventListener('pointerup',e=>{if(!room||room.name!=='sortarcade'||room.over)return;const r=cv.getBoundingClientRect(),dy=e.clientY-sy,dx=e.clientX-sx;if(dy>40&&Math.abs(dy)>Math.abs(dx)){room.slam();return}if(Math.abs(dx)<15&&Math.abs(dy)<15&&Date.now()-st<400){const gx=(e.clientX-r.left)*W/r.width;room.lane=gx<W/2-130?0:gx>W/2+130?2:1}})})();
 function keyEdge(R,k){const v=key[k];const was=R['_k'+k];R['_k'+k]=v;return v&&!was}
 const LIFE=[
  {age:0,st:['TRUST VS. MISTRUST','SENSORIMOTOR','ORAL'],say:"You're born. You cry in the night. What helps most?",opts:[{t:'Caregivers who come, warmly and consistently',ok:1,why:'Erikson: consistent, responsive care builds basic trust. Bowlby/Ainsworth: it\'s the base for secure attachment.',fx:[2,1,0,2]},{t:'Being left to cry so you learn independence',why:'Babies can\'t be "spoiled" by responsiveness. Inconsistent care risks mistrust and insecure attachment.'},{t:'A strict feeding schedule, no matter what',why:'Freud\'s oral stage and Erikson both point to needs being met, not rigid control.'}]},
@@ -5856,8 +5858,8 @@ const ROOMS27=[
   shelves:[[250,FLOOR-85,100],[490,FLOOR-85,100]],
   dx:i=>900+i*190,
   solids(){const s=solidsOf([[0,1800]]);this.shelves.forEach(([x,y,w])=>s.push({x,y,w,h:10}));if(!save.run.dsm_duration)s.push({x:1700,y:FLOOR-320,w:26,h:320});return s},
-  items(){if(save.run.dsm_duration)return[];if(P.carry){let b=0,bd=1e9;for(let i=0;i<4;i++){const d=Math.abs(P.x+11-this.dx(i));if(d<bd){bd=d;b=i}}if(bd>90)return[];return[{x:this.dx(b),y:FLOOR-130,act:()=>{const f=P.carry;P.carry=null;f.held=false;if(f.d===b){f.placed=true;think(f.why,6000);if(this.fl.every(q=>q.placed)){save.run.dsm_duration=1;persist();unlock('dsm_duration')}}else{homeOf(f);missed();think('The '+DOORS[b]+' door won\'t take it. '+f.why,6500)}}}]}return pickables(this.fl,f=>holdItem(f))},
-  drop(){dropHome()},
+  items(){if(save.run.dsm_duration)return[];if(P.carry){let b=0,bd=1e9;for(let i=0;i<4;i++){const d=Math.abs(P.x+11-this.dx(i));if(d<bd){bd=d;b=i}}if(bd>90)return[];return[{x:this.dx(b),y:FLOOR-130,act:()=>{const f=P.carry;P.carry=null;f.held=false;if(f.d===b){f.placed=true;think(f.why,6000);if(this.fl.every(q=>q.placed)){save.run.dsm_duration=1;persist();unlock('dsm_duration')}}else{dropHere(f);missed();think('The '+DOORS[b]+' door won\'t take it. '+f.why,6500)}}}]}return pickables(this.fl,f=>holdItem(f))},
+  drop(){const c=P.carry;if(c){P.carry=null;c.held=false;dropHere(c)}},
   far(t){},
   mid(t){caseBg(1800,t,'d_doors',{rain:false,dim:.4});tb(280,120,320,'DURATION CRITERIA: HOW LONG SYMPTOMS MUST LAST BEFORE A DIAGNOSIS FITS.',10,'#d8b44a');
     this.shelves.forEach(([x,y,w])=>{rr(x,y,w,10,2,'#3a4048')});
@@ -5876,9 +5878,9 @@ const ROOMS27=[
   out(k){return k!=='MDD'&&this.cl.find(c=>c.k===k).placed},
   solids(){const s=solidsOf([[0,1800]]);this.shelves.forEach(([x,y,w])=>s.push({x,y,w,h:10}));return s},
   items(){if(this.acc)return[];const it=[];if(!this.lab)it.push({x:130,y:FLOOR-120,act:()=>{this.lab=true;think("Lab report: thyroid normal. Blood tests clean. No alcohol, drugs or medications that cause depression. Medical and substance causes ruled out first: always.",8000)}});
-    if(P.carry){let b=null,bd=1e9;SUSP.forEach((s,i)=>{if(i===0||this.out(s.k))return;const d=Math.abs(P.x+11-this.sx(i));if(d<bd){bd=d;b=i}});if(b==null||bd>80)return[];return[{x:this.sx(b),y:FLOOR-130,act:()=>{const c=P.carry;P.carry=null;c.held=false;if(!this.lab){homeOf(c);think('Not yet. Before any of them, rule out medical conditions and substances. The lab tray, by the door.',6000);return}if(c.k===SUSP[b].k){c.placed=true;think(SUSP[b].k+' ruled out. The shape behind the glass fades.',4500)}else{homeOf(c);missed();think('That clue doesn\'t rule out '+SUSP[b].k+'.',4500)}}}]}
+    if(P.carry){let b=null,bd=1e9;SUSP.forEach((s,i)=>{if(i===0||this.out(s.k))return;const d=Math.abs(P.x+11-this.sx(i));if(d<bd){bd=d;b=i}});if(b==null||bd>80)return[];return[{x:this.sx(b),y:FLOOR-130,act:()=>{const c=P.carry;P.carry=null;c.held=false;if(!this.lab){dropHere(c);think('Not yet. Before any of them, rule out medical conditions and substances. The lab tray, by the door.',6000);return}if(c.k===SUSP[b].k){c.placed=true;think(SUSP[b].k+' ruled out. The shape behind the glass fades.',4500)}else{dropHere(c);missed();think('That clue doesn\'t rule out '+SUSP[b].k+'.',4500)}}}]}
     it.push(...pickables(this.cl,c=>holdItem(c)));if(this.cl.every(c=>c.placed)&&this.lab)it.push({x:this.sx(0),y:FLOOR-130,act:()=>{this.acc=true;save.run.dsm_ddx=1;persist();unlock('dsm_ddx');think("Major depressive disorder. The last shape lowers its sign... and under the hood, the face is mine. Clipped to the case file, a photo I don't remember taking: me, sitting where the quiet man sat.",9500);setTimeout(()=>startEnd(),9000)}});return it},
-  drop(){dropHome()},
+  drop(){const c=P.carry;if(c){P.carry=null;c.held=false;dropHere(c)}},
   far(t){},
   mid(t){caseBg(1800,t,'d_lineup',{rain:false,dim:.45});tb(300,120,330,'DIFFERENTIAL DIAGNOSIS: RULE OUT MEDICAL AND SUBSTANCE CAUSES FIRST, THEN LOOK-ALIKE DISORDERS, UNTIL ONE EXPLANATION FITS BEST.',10,'#9ab8d8');
     this.shelves.forEach(([x,y,w])=>{rr(x,y,w,10,2,'#3a4048')});
@@ -5917,9 +5919,10 @@ const ROOMS28=[
   hints:["Left and right steer the falling term between the three bins. The hand button drops it fast.","Three wrong bins and it's game over. It speeds up as you go.","Every 9 terms, the categories change."],
   init(){this.reset()},
   reset(){this.dk=0;this.q=shuffle(DECKS[0].i.slice());this.lane=1;this.y=60;this.sp=.9;this.sc=0;this.lives=3;this.over=false;this.msg='';this.mt=0;this.cd=0;this.n=0},
-  items(){return[{x:P.x+11,y:FLOOR-100,act:()=>{if(this.over){this.reset();return}this.fast=true}}]},
+  items(){return[{x:P.x+11,y:FLOOR-100,act:()=>{if(this.over){this.reset();return}this.slam()}}]},
+  slam(){if(!this.over)this.y=FLOOR-70},
   update(){arcadeFreeze();if(this.mt>0)this.mt--;if(this.over)return;if(this.cd>0)this.cd--;else{if(key.left){this.lane=Math.max(0,this.lane-1);this.cd=9}if(key.right){this.lane=Math.min(2,this.lane+1);this.cd=9}}
-    this.y+=this.fast?7:this.sp;if(this.y>=FLOOR-70){const D=DECKS[this.dk],it=this.q[0];if(it[1]===this.lane){this.sc+=10;this.msg='✓ '+it[0]+' → '+D.b[it[1]];}else{this.lives--;missed(.2);this.msg='✗ '+it[0]+' belongs in '+D.b[it[1]];if(this.lives<=0){this.over=true;save.run.sortBest=Math.max(save.run.sortBest||0,this.sc);persist()}}this.mt=160;this.q.shift();this.n++;this.sp=Math.min(3,this.sp+.06);if(!this.q.length){this.dk=(this.dk+1)%DECKS.length;this.q=shuffle(DECKS[this.dk].i.slice())}this.y=60;this.fast=false;this.lane=1}},
+    if(jumpQ){jumpQ=false;this.slam()}this.y+=this.sp;if(this.y>=FLOOR-70){const D=DECKS[this.dk],it=this.q[0];if(it[1]===this.lane){this.sc+=10;this.msg='✓ '+it[0]+' → '+D.b[it[1]];}else{this.lives--;missed(.2);this.msg='✗ '+it[0]+' belongs in '+D.b[it[1]];if(this.lives<=0){this.over=true;save.run.sortBest=Math.max(save.run.sortBest||0,this.sc);persist()}}this.mt=160;this.q.shift();this.n++;this.sp=Math.min(3,this.sp+.06);if(!this.q.length){this.dk=(this.dk+1)%DECKS.length;this.q=shuffle(DECKS[this.dk].i.slice())}this.y=60;this.fast=false;this.lane=1}},
   far(t){},
   mid(t){ctx.fillStyle=grad(0,H,'#101c2e','#04060a');ctx.fillRect(0,0,W,H);const D=DECKS[this.dk],bx=i=>W/2-260+i*260;neon(W/2,40,'SORT',18,'#7ad8ff');
     D.b.forEach((b,i)=>{rr(bx(i)-110,FLOOR-60,220,60,8,i===this.lane?'rgba(122,216,255,.35)':'rgba(255,255,255,.08)');tb(bx(i),FLOOR-30,200,b,11,'#7ad8ff')});
@@ -5991,7 +5994,7 @@ const CHAPTERS=[
  {id:'ens2',wing:6,n:2,t:'Opening Night',s:'Member roles, psychodrama, group process and Bion, ending a group',rooms:ROOMS26,recall:RECALL26,end:'gc2',next:'That\'s the end of the Group wing.'},
  {id:'dx0',wing:7,n:'★',t:'Demo: Case #1, The Quiet Man',s:'DSM detective: symptoms, duration criteria, differential diagnosis',rooms:ROOMS27,recall:RECALL27,end:'dx1',test:true,next:'That\'s the DSM demo. Tell Claude what works and what doesn\'t.'},
  {id:'arcm',wing:7,n:'▶',t:'Arcade: Merge',s:'Endless: merge stages up the ladder (scales, Erikson, Maslow, Tuckman, Super, Piaget)',rooms:[ROOMS28[0]],recall:[],end:'none',test:true,next:''},
- {id:'arcs',wing:7,n:'▶',t:'Arcade: Sort',s:'Endless: steer falling terms into the right bins, faster and faster',rooms:[ROOMS28[1]],recall:[],end:'none',test:true,next:''},
+ {id:'arcs',wing:7,n:'▶',t:'Arcade: Sort',s:'Endless: tap a bin to steer, swipe down (or jump) to slam it in',rooms:[ROOMS28[1]],recall:[],end:'none',test:true,next:''},
  {id:'life0',wing:7,n:'★',t:'Demo: One Life',s:'BitLife-style: age up year by year, from birth to 25',rooms:ROOMS29,recall:[],end:'none',test:true,next:''}
 ];
 if(save.active===undefined){save.active=save.room>0&&!save.done.ch1;save.ch=0}
