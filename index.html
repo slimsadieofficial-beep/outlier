@@ -6709,8 +6709,8 @@ function pzBase(C,o){const K=C.file;return Object.assign({name:C.name,w:C.w||140
 function pzLock(C){return pzBase(C,{
   init(){this.th=trig(C.th||[]);this.v=C.dials.map(()=>0);if(this.solved())this.v=C.dials.map(d=>d.a)},
   dx(i){return 260+i*Math.min(240,(this.w-560)/Math.max(1,C.dials.length-1))},sx(){return this.w-180},
-  items(){if(this.solved())return[];const it=C.dials.map((d,i)=>({x:this.dx(i),y:FLOOR-120,act:()=>{this.v[i]=(this.v[i]+1)%d.o.length}}));
-    it.push({x:this.sx(),y:FLOOR-120,act:()=>{const n=C.dials.filter((d,i)=>this.v[i]===d.a).length;if(n===C.dials.length){this.win(C.done)}else{missed(.6);think(n+' of '+C.dials.length+' tumblers caught. The handle won\'t turn.'+(n?'':' Not one.'),4500)}}});return it},
+  items(){if(this.solved())return[];const it=C.dials.map((d,i)=>({x:this.dx(i),y:FLOOR-120,act:()=>{sfx('dial');this.v[i]=(this.v[i]+1)%d.o.length}}));
+    it.push({x:this.sx(),y:FLOOR-120,act:()=>{const n=C.dials.filter((d,i)=>this.v[i]===d.a).length;if(n===C.dials.length){sfx('lock');this.win(C.done)}else{missed(.6);think(n+' of '+C.dials.length+' tumblers caught. The handle won\'t turn.'+(n?'':' Not one.'),4500)}}});return it},
   mid(t){this.bg(t);C.dials.forEach((d,i)=>{const x=this.dx(i);tb(x,FLOOR-250,200,NMX(d.q),9,'#e8e0d0');rr(x-34,FLOOR-160,68,68,34,'#2a2e36');ctx.save();ctx.strokeStyle=C.col||'#d8b47a';ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,FLOOR-126,28,0,7);ctx.stroke();ctx.restore();
       const a=-Math.PI/2+this.v[i]/d.o.length*Math.PI*2;rect(x-3,FLOOR-92,6,92,'#3a3e46');line(x,FLOOR-126,x+Math.cos(a)*22,FLOOR-126+Math.sin(a)*22);rr(x-56,FLOOR-88,112,26,6,'rgba(10,12,16,.85)');sign(x,FLOOR-69,d.o[this.v[i]],13,'#fff4dc')});
     const sx=this.sx();rr(sx-70,FLOOR-210,140,210,8,'#3a3428');rr(sx-60,FLOOR-200,120,190,6,'#4a4236');ctx.save();ctx.strokeStyle='#c9a24a';ctx.lineWidth=4;ctx.beginPath();ctx.arc(sx,FLOOR-110,26,0,7);ctx.stroke();ctx.restore();
@@ -7702,7 +7702,7 @@ function burnText(f){return [f.t,f.what,f.ex,f.why,f.trap].join(' ').replace(/<[
 function burnCheck(quiet){save.burn=save.burn||{};const txt=(save.files||[]).map(id=>{const f=FILES.find(x=>x.id===id);return f?burnText(f):''}).join(' ');let n=0;
   for(const b of BURN)if(!save.burn[b.id]&&b.k.test(txt)){save.burn[b.id]=Date.now();n++}if(n){persist();if(!quiet)setTimeout(()=>toast('📓 '+(n>1?n+' new Burn Book pages':'New Burn Book page')),900)}}
 function burnBonus(){save.burn=save.burn||{};const L=BURN.filter(b=>!save.burn[b.id]);if(!L.length)return;const b=L[Math.floor(Math.random()*L.length)];save.burn[b.id]=Date.now();persist();toast('📓 Someone wrote in the Burn Book: '+b.n)}
-function burnOpen(){save.burn=save.burn||{};burnCheck(true);const el=$('burn');el.hidden=false;const got=BURN.filter(b=>save.burn[b.id]).length;
+function burnOpen(){sfx('page');save.burn=save.burn||{};burnCheck(true);const el=$('burn');el.hidden=false;const got=BURN.filter(b=>save.burn[b.id]).length;
   $('bnList').innerHTML=`<p class="bnc">${got} of ${BURN.length} pages. New pages appear when your case files mention someone, or on big streaks.</p>`+BURN.map((b,i)=>save.burn[b.id]?`<div class="bnp${save.burn[b.id]>(save.burnSeen||0)?' new':''}" style="--r:${(i%5-2)*.6}deg;--i:${i}"><b>${b.n}</b><p>${b.g}</p></div>`:`<div class="bnp lk" style="--r:${(i%5-2)*.6}deg;--i:${i}"><b>████████</b><p>This page is torn out. Keep going.</p></div>`).join('');
   $('bnX').onclick=()=>{el.hidden=true};save.burnSeen=Date.now();persist();sfx('page')}
 
@@ -8126,8 +8126,8 @@ function later(fn,ms){return setTimeout(()=>{if(document.hidden)later(fn,300);el
    Effects are synthesized live (no files). Optional recorded files go in snd/ and are listed in SND_FILES:
    voice-1a..voice-8c (caller tells), amb-wing1..amb-wing8, amb-exam, theme-home, theme-finale, broadcast-bed, sting-chapter-end.
    A listed file always wins over the synthesized version. */
-const SND_FILES=['amb-exam.mp3','amb-wing1.mp3','amb-wing3.mp3','broadcast-bed.mp3','fx-eerie.mp3','fx-mutter.mp3','fx-resonance.mp3','fx-whispers.mp3','voice-1a.mp3','voice-1b.mp3','voice-1c.mp3','voice-2a.mp3','voice-2b.mp3','voice-2c.mp3','voice-3a.mp3','voice-3b.mp3','voice-3c.mp3','voice-8a.mp3','voice-8b.mp3','voice-8c.mp3'];
-const FXFILES={stinger:['fx-eerie.mp3'],figure:['fx-mutter.mp3'],mirror:['fx-resonance.mp3'],lightsout:['fx-whispers.mp3']};
+const SND_FILES=['amb-exam.mp3','amb-wing1.mp3','amb-wing2.mp3','amb-wing3.mp3','amb-wing4.mp3','amb-wing5.mp3','amb-wing6.mp3','amb-wing7.mp3','amb-wing8.mp3','broadcast-bed.mp3','fx-busy.mp3','fx-button.mp3','fx-deepdrone.mp3','fx-droneheart.mp3','fx-earring.mp3','fx-eerie.mp3','fx-ghostbreath.mp3','fx-glassbreak.mp3','fx-glasscrack.mp3','fx-hangup1.mp3','fx-hangup2.mp3','fx-hangup3.mp3','fx-heartbeat.mp3','fx-mutter.mp3','fx-note.mp3','fx-papers.mp3','fx-piano.mp3','fx-resonance.mp3','fx-ring.mp3','fx-rumble.mp3','fx-spill.mp3','fx-textin.mp3','fx-whispers.mp3','voice-1a.mp3','voice-1b.mp3','voice-1c.mp3','voice-2a.mp3','voice-2b.mp3','voice-2c.mp3','voice-3a.mp3','voice-3b.mp3','voice-3c.mp3','voice-4a.mp3','voice-4b.mp3','voice-4c.mp3','voice-5a.mp3','voice-5b.mp3','voice-5c.mp3','voice-6a.mp3','voice-6b.mp3','voice-6c.mp3','voice-6d.mp3','voice-6e.mp3','voice-8a.mp3','voice-8b.mp3','voice-8c.mp3'];
+const FXFILES={stinger:['fx-eerie.mp3','fx-piano.mp3','fx-glasscrack.mp3','fx-glassbreak.mp3','fx-ghostbreath.mp3'],figure:['fx-mutter.mp3','fx-rumble.mp3','fx-droneheart.mp3'],mirror:['fx-resonance.mp3','fx-glasscrack.mp3'],lightsout:['fx-whispers.mp3'],heartbeat:['fx-heartbeat.mp3'],glitch:['fx-earring.mp3'],dial:['fx-button.mp3'],page:['fx-papers.mp3'],note:['fx-note.mp3'],spill:['fx-spill.mp3'],hangup:['fx-hangup1.mp3','fx-hangup2.mp3','fx-hangup3.mp3'],textin:['fx-textin.mp3'],buzz:['fx-textin.mp3']};
 const VOICEMAP={'Dr. Marlowe':1,'Dr. Gray':2,'Dr. Vane':3,'The Glass Ministry':4,'Dr. Vale':5,'The Man in the Coat':6,'Mara':7,'Dr. Rook':8};
 const AU={ctx:null,m:null,fx:null,amb:null,mus:null,call:null,rev:null,buf:{},amb0:null,ambKey:'',mus0:null,musKey:'',ringT:0,last:{}};
 function sndOn(){const s=SET();return s.sound!==false}
@@ -8185,16 +8185,17 @@ const SYN={
 function sfx(n,o){try{if(!sndOn())return;const c=auInit();if(!c||c.state!=='running')return;const now=c.currentTime;if(AU.last[n]&&now-AU.last[n]<.05)return;AU.last[n]=now;
   if(n==='ring'){if(o&&o.loop)ringStart();return}if(n==='dark')n='lightsout';const FF=(FXFILES[n]||[]).filter(sndHas);const sc=SET().scare||'full';
   if(n==='stinger'){if(sc==='off')return;if(FF.length&&Math.random()<.5){sndPlay(FF[Math.floor(Math.random()*FF.length)],AU.fx,sc==='gentle'?.45:1);return}SYN.stinger(now,o&&o.n);return}
-  if(FF.length){const f0=FF[Math.floor(Math.random()*FF.length)];if(n==='mirror'){sndPlay(f0,AU.fx,.8);return}if(n==='figure'){if(sc!=='off')sndPlay(f0,AU.fx,sc==='gentle'?.4:.8)}if(n==='lightsout'){SYN.lightsout(now);setTimeout(()=>{if(sc!=='off')sndPlay(f0,AU.fx,.7)},700);return}}
+  if(FF.length){const f0=FF[Math.floor(Math.random()*FF.length)];if(n==='mirror'){sndPlay(f0,AU.fx,.8);return}if(n==='figure'){if(sc!=='off')sndPlay(f0,AU.fx,sc==='gentle'?.4:.8)}if(n==='lightsout'){SYN.lightsout(now);setTimeout(()=>{if(sc!=='off')sndPlay(f0,AU.fx,.7)},700);return}
+   if(n==='glitch'){if(Math.random()<.4)sndPlay(f0,AU.fx,.6)}else if(n==='hangup'){sndPlay(f0,AU.fx,.9);setTimeout(()=>sndPlay('fx-busy.mp3',AU.call,.5),700);return}else if(n==='figure'){if(Math.random()<.5)sndPlay('fx-deepdrone.mp3',AU.fx,.6)}else{sndPlay(f0,AU.fx,n==='heartbeat'?.9:.8);return}}
   const f=SYN[n];if(f)f(now,o&&o.n)}catch(e){}}
-function ringStart(){ringStop();const go=()=>{if(sndOn()&&AU.ctx&&AU.ctx.state==='running')SYN.ringburst(AU.ctx.currentTime)};go();AU.ringT=setInterval(go,2600)}
-function ringStop(){clearInterval(AU.ringT);AU.ringT=0}
+function ringStart(){ringStop();const go=()=>{if(!(sndOn()&&AU.ctx&&AU.ctx.state==='running'))return;if(!sndPlay('fx-ring.mp3',AU.fx,.85,src=>{if(AU.ringT)AU.ringSrc=src;else try{src.stop()}catch(e){}}))SYN.ringburst(AU.ctx.currentTime)};go();AU.ringT=setInterval(go,3400)}
+function ringStop(){clearInterval(AU.ringT);AU.ringT=0;try{AU.ringSrc&&AU.ringSrc.stop()}catch(e){}AU.ringSrc=null}
 function sfxStop(n){if(n==='ring')ringStop()}
 /* recorded files (when provided) */
 function sndHas(f){return SND_FILES.includes(f)}
 function sndBuf(f){if(AU.buf[f])return Promise.resolve(AU.buf[f]);return fetch('snd/'+f).then(r=>r.arrayBuffer()).then(a=>new Promise((res,rej)=>AU.ctx.decodeAudioData(a,res,rej))).then(b=>(AU.buf[f]=b))}
-function sndPlay(f,bus,vol){if(!sndOn()||!AU.ctx||!sndHas(f))return false;sndBuf(f).then(b=>{const s=AU.ctx.createBufferSource(),g=AU.ctx.createGain();g.gain.value=vol||1;s.buffer=b;s.connect(g);g.connect(bus||AU.fx);s.start()}).catch(()=>{});return true}
-function voiceTell(who){const n=VOICEMAP[who];if(!n)return;const L=['a','b','c'].map(x=>'voice-'+n+x+'.mp3').filter(sndHas);if(L.length)sndPlay(L[Math.floor(Math.random()*L.length)],AU.call,.9);else if(AU.ctx)SYN.breath(AU.ctx.currentTime)}
+function sndPlay(f,bus,vol,cb){if(!sndOn()||!AU.ctx||!sndHas(f))return false;sndBuf(f).then(b=>{const s=AU.ctx.createBufferSource(),g=AU.ctx.createGain();g.gain.value=vol||1;s.buffer=b;s.connect(g);g.connect(bus||AU.fx);s.start();cb&&cb(s)}).catch(()=>{});return true}
+function voiceTell(who){const n=VOICEMAP[who];if(!n)return;const L=SND_FILES.filter(f=>f.startsWith('voice-'+n));if(L.length)sndPlay(L[Math.floor(Math.random()*L.length)],AU.call,.9);else if(AU.ctx)SYN.breath(AU.ctx.currentTime)}
 function loopTo(slot,f,bus,fade){if(!AU.ctx)return;if(AU[slot+'Key']===f)return;AU[slot+'Key']=f;const cur=AU[slot+'0'];const t0=AU.ctx.currentTime;
   if(cur){try{cur.g.gain.setTargetAtTime(0,t0,fade||.8);cur.n.forEach(x=>x.stop(t0+4))}catch(e){}AU[slot+'0']=null}
   if(!f)return;
