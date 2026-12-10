@@ -104,6 +104,7 @@ h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;margin:0
 .wing{max-width:560px;margin-bottom:12px}
 .wing h3{font-size:clamp(19px,calc(var(--u)*26px),26px);color:#ffb3cb;margin-bottom:6px}
 .chs{display:flex;flex-direction:column;gap:6px}
+.svb{display:block;width:calc(100% - 40px);margin:-2px 0 6px 40px;padding:7px 12px;border-radius:10px;border:1px dashed rgba(255,120,140,.55);background:rgba(255,60,90,.08);color:#ffb3c1;font-size:14px;text-align:left}
 .ch{display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:12px;border:1px solid rgba(239,233,223,.2);background:rgba(255,255,255,.04);text-align:left;min-height:48px}
 .ch:not(:disabled):hover,.ch:focus-visible{border-color:var(--rasp);outline:none}
 .ch:disabled{opacity:.45;cursor:default}
@@ -6305,6 +6306,24 @@ CASES.push({id:'c0',rooms:['halesroom','zeroelevator','observation'],col:'#ffd16
  ch:{t:'Case #0: Session Zero',s:'The finale: a memory check across all 8 areas, the eight floors, clinical supervision',endArt:'cb_ring',caseTag:'CASE #0',endLine:"HALE, rearranged, spells HEAL. It was never a case. It was a practicum. And you passed.",next:"The Case Board is complete. You're ready."}});
 const ROOMS37=[dsmCatch(CASES[6]),dsmSort(CASES[6]),dsmLine(CASES[6])];
 
+/* ===================== SECOND VIEWING ===================== */
+let SV=false,svBusy=false;
+const SVLINES=["A pocket watch, stopped at 4:17. It's still warm.","A red thread, tied to nothing. Someone was here, connecting things.","A paper plane. Inside, in pencil: 'You've been here before. You'll be here again.'","A white mask, face down. The inside is labeled with your name.","The sign says the same thing it did last time. The handwriting doesn't.","A visitor badge: OBSERVER. The photo has been scratched out.","A cassette, labeled with today's date. It's already been recorded.","A consent form. Your signature is on it. You don't remember signing.","A chair that wasn't here before, facing the wall. Facing the glass.","A note in Dr. Rook's handwriting: 'Second viewing. Watch what they notice.'","Footprints in the dust that match your shoes, leading the other way.","A clock with no hands. The ticking is coming from you.","A coat button, the same as the ones on Hale's coat.","A key. It doesn't fit anything here. Yet."];
+function svHash(s){let h=7;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h}
+function svSpot(){const h=svHash(room.name);return{x:Math.min(room.w-120,140+h%Math.max(200,room.w-320)),k:h%4}}
+function svItem(){if(!SV||room.noplayer)return null;save.sv=save.sv||{found:{},gate:{}};if(save.sv.found[room.name])return null;const s=svSpot();return{x:s.x,y:FLOOR-40,act:()=>{save.sv.found[room.name]=1;persist();think("Something that wasn't here last time. "+SVLINES[svHash(room.name+'l')%SVLINES.length],8000)}}}
+function svDraw(t){if(!SV||room.noplayer||(save.sv&&save.sv.found[room.name]))return;const s=svSpot(),x=s.x,y=FLOOR-22+Math.sin(t*.05)*3;glowDot(x,y,24,'rgba(255,60,80,.4)');ctx.save();ctx.translate(x,y);ctx.strokeStyle='#ffd166';ctx.lineWidth=2;
+  if(s.k===0){ctx.beginPath();ctx.arc(0,0,9,0,7);ctx.stroke();ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,-6);ctx.moveTo(0,0);ctx.lineTo(4,2);ctx.stroke()}
+  else if(s.k===1){ctx.strokeStyle='#ff4a5a';ctx.beginPath();ctx.moveTo(-12,4);ctx.bezierCurveTo(-4,-10,4,14,12,-4);ctx.stroke()}
+  else if(s.k===2){ctx.fillStyle='#f4eee0';ctx.beginPath();ctx.moveTo(12,0);ctx.lineTo(-9,-6);ctx.lineTo(-4,0);ctx.lineTo(-9,5);ctx.closePath();ctx.fill()}
+  else{ctx.fillStyle='#f0e8dc';ctx.beginPath();ctx.ellipse(0,0,7,9,0,0,7);ctx.fill();ctx.fillStyle='#1a1e24';ctx.fillRect(-4,-3,3,2);ctx.fillRect(1,-3,3,2)}ctx.restore()}
+function svGate(go){save.sv=save.sv||{found:{},gate:{}};const ids=(SKIPFILES[room.name]||[]).map(id=>FILES.find(f=>f.id===id)).filter(Boolean);if(!SV||!ids.length||save.sv.gate[room.name]){go();return}
+  const f=ids[svHash(room.name)%ids.length],strip=x=>String(x||'').replace(/<[^>]+>/g,'');
+  const ok=g=>g!==f&&g.t&&g.what&&!ids.includes(g)&&g.t!==f.t&&!/demo/i.test(g.t+(g.w||''));let ds=shuffle(FILES.filter(g=>ok(g)&&g.ch===f.ch)).slice(0,2);if(ds.length<2)ds=ds.concat(shuffle(FILES.filter(g=>ok(g)&&g.ch!==f.ch&&Math.abs((g.ch||0)-(f.ch||0))<=1))).slice(0,2);if(ds.length<2||!(f.trap||f.ex)){go();return}
+  const say=f.trap?"A memory gate. The door won't open until you remember. Which idea does this trap belong to? "+strip(f.trap):"A memory gate. Which idea is this an example of? "+strip(f.ex);
+  const opts=shuffle([{k:'Recall',t:f.t,ok:1,resp:'The lock turns.',why:strip(f.why)},...ds.map(g=>({k:'Recall',t:g.t,why:"That's "+g.t+": "+strip(g.what).split('. ')[0]+'.'}))]);
+  openSession({who:'Second viewing',rounds:[{say,opts}],done:()=>{save.sv.gate[room.name]=1;persist();go()}})}
+
 const CHAPTERS=[
  {id:'ch1',n:1,t:'Intake',s:'Scales, norms, mean and skew, standard scores, SEM',rooms:ROOMS1,recall:RECALL1,end:'fall',next:'Chapter 2, The Calibration Floor, is next.'},
  {id:'ch2',n:2,t:'The Calibration Floor',s:'Reliability, validity, sensitivity, item analysis, test bias',rooms:ROOMS2,recall:RECALL2,end:'mirror',next:'Chapter 3, The Specimen Archive, is next.'},
@@ -6351,13 +6370,13 @@ let mode='hub',ri=0,room=ROOMS1[2],cam=0,T=0,hot=null,caughtT=0,endT=0,roomT=0,h
 const P={x:110,y:FLOOR-58,w:22,h:58,vx:0,vy:0,on:false,face:1,step:0,carry:null};
 const fade={a:0,dir:0,cb:null};
 function fadeTo(cb){if(fade.dir)return;fade.dir=1;fade.cb=cb}
-function loadRoom(i){closeSession&&closeSession();lastF=null;trail=[];ri=i;room=ROOMS[i];P.carry=null;room.init();{const ct=room.card||DCARDS[room.name];if(ct&&!save.run['c_'+room.name]){save.run['c_'+room.name]=1;setTimeout(()=>card(ct),700)}}$('pad').classList.toggle('onlight',!!room.toy);$('skipPill').hidden=true;applySettings();P.x=room.spawn;P.y=FLOOR-58;P.vx=P.vy=0;save.ch=chI;save.room=i;persist();cam=Math.max(0,Math.min(room.w-W,P.x+11-W*.45));roomT=0;hintLvl=0;$('bHint').classList.remove('pulse')}
+function loadRoom(i){closeSession&&closeSession();lastF=null;trail=[];ri=i;room=ROOMS[i];P.carry=null;room.init();{const ct=room.card||DCARDS[room.name];if(ct&&!save.run['c_'+room.name]){save.run['c_'+room.name]=1;setTimeout(()=>card(SV?'SECOND VIEWING. Something here has changed. '+ct:ct),700)}}$('pad').classList.toggle('onlight',!!room.toy);$('skipPill').hidden=true;applySettings();P.x=room.spawn;P.y=FLOOR-58;P.vx=P.vy=0;save.ch=chI;save.room=i;persist();cam=Math.max(0,Math.min(room.w-W,P.x+11-W*.45));roomT=0;hintLvl=0;$('bHint').classList.remove('pulse')}
 function respawn(x){P.x=x;P.y=FLOOR-58;P.vx=P.vy=0;if(P.carry){P.carry.held=false;P.carry.x=x+40;P.carry.fy=FLOOR;P.carry=null}}
 function caught(){if(mode!=='play')return;mode='caught';caughtT=55}
 const overlap=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
 function missed(w){room.tm=(room.tm||0)+(w||1);room.misses=(room.misses||0)+(w||1);if(room.misses>=5){room.misses=0;hint(true)}}
 const SKIPFILES={intake:['z'],sorting:['noir'],normline:['norm'],balance:['center'],bell:['curve'],error:['sem'],relbay:['relTypes'],length:['relFactors'],vault:['valTypes'],screen:['sensSpec'],items:['items'],fair:['bias'],archive:['intake'],helmet:['wechsler'],inkblot:['projective'],truefalse:['mmpi'],mindwin:['mse'],dsm:['dsm'],net:['risk'],recruit:['hyp'],sampling:['sampling'],wheel:['assign'],blind:['blind'],sabotage:['threatsInt'],watched:['threatsExt'],jfile:['designs'],sea:['descinf'],corr:['corr'],court:['pvals'],power:['power'],chooser:['tests'],core:['regress'],tail:['qual'],listen:['traditions'],bridge:['trust'],streams:['mixed'],kitchen:['progeval'],consent:['irb'],nursery:['piagetSM','freud'],firstfloors:['erik1'],fit:['temper'],nanny:[],strange:['attach'],mountains:['preop'],pour:['conserve'],scaffold:['zpd'],bobo:['learning'],seriation:['concrete'],parenting:['baumrind'],moral:['kohlberg'],pendulum:['formal'],audience:['elkind'],wigs:['marcia'],nest:['bronf'],pairs:['erik6'],garden:['erik7'],library:['aging'],tide:['grief'],attic:['erik8'],clinic:['microskills'],glass:['personcentered'],opera:['gestalt'],desert:['existential'],factory:['cbt'],abc:['rebt'],ladder:['behavioral'],station:['reality'],basement:['psychoanalytic'],carnival:['adlerian'],clockwork:['family'],dawn:['sfbt'],archive:['narrative'],lighthouse:['mi'],mirrorroom:['helping'],guild:['emicetic'],towers:['worldview'],hofstede:['hofstede'],vacant:['humility'],spiral:['cross'],pool:['identitymodels'],harbor:['acculturation'],table:['familycult'],beams:['privilege'],gallery:['micro'],broach:['broaching'],names:['distress'],compass:['msjcc'],greenroom:['confidentiality'],afterparty:['dualrel'],valeoffice:[],riasec:['holland'],spices:['careertheories'],rainbow:['superls'],casting:['grpform'],storm:['grptrans'],curtain:['grpwork'],alley:['tarasoff'],records:['recordsreq'],tapes:['consentform'],presses:['press'],servers:['values'],gala:['competence'],videocall:['telehealth'],rooftop:['termination'],vvault:['colleague'],fogstairs:['decision'],statues:['principles'],hearing:['malpractice'],clawmachine:['sltcdm'],dishpit:['careerassess'],pyramid:['cip'],seesaw:['twa'],jukebox:['construction'],deliveryrun:['scct'],corkboard:['lmi'],loadingdock:['specialpops'],sunrise:['ginzberg'],costumeshop:['grptypes'],propsroom:['grptech'],lightbooth:['grplead'],johari:['johari'],understudy:['grpstruct'],rolecall:['grproles'],psychodrama:['grppd'],stagelift:['grpprocess'],ghostlight:['grpend'],interviewroom:['dsm_symptoms'],durationhall:['dsm_duration'],lineup:['dsm_ddx'],radiovoices:['c2_sym'],tapedial:['c2_time'],radiolineup:['c2_ddx'],clockwitness:['c3_sym'],stoppedtime:['c3_time'],clocklineup:['c3_ddx'],lanternbar:['c4_sym'],dryout:['c4_time'],barlineup:['c4_ddx'],paperplanes:['c5_sym'],pageflood:['c5_time'],planelineup:['c5_ddx'],maskhall:['c6_sym'],mirrorgallery:['c6_time'],masklineup:['c6_ddx'],furnaceheart:['c7_sym'],prismdays:['c7_time'],heartlineup:['c7_ddx'],halesroom:['c0_sym'],zeroelevator:['c0_time'],observation:['c0_ddx']};
-function hint(auto){if(mode!=='play'&&mode!=='caught')return;const hs=room.hints||[];if(!hs.length)return;
+function hint(auto){if(mode!=='play'&&mode!=='caught')return;if(SV){if(!auto)think("No hints on a second viewing. You've been here before.",3500);return}const hs=room.hints||[];if(!hs.length)return;
   if(!auto&&(room.hintsSeen||0)>=hs.length){$('skip').hidden=false;paused=true;return}
   think(hs[Math.min(hintLvl,hs.length-1)],9000,true);if(!auto)room.hintsSeen=(room.hintsSeen||0)+1;hintLvl=Math.min(hintLvl+1,hs.length-1);$('bHint').classList.remove('pulse');
 }
@@ -6386,12 +6405,12 @@ function updatePlay(){
   for(const s of solids)if(overlap(P,s)){if(P.vy>0){P.y=s.y-P.h;P.on=true}else if(P.vy<0)P.y=s.y+s.h;P.vy=0}
   if(P.on&&P.vx)P.step++;
   if(P.y>H+60){if(room.end&&P.x>room.end-20){startEnd();return}respawn(room.fallX||room.spawn)}
-  const its=room.items?room.items():[];hot=null;let best=46;
+  const its=(room.items?room.items():[]).slice();{const sv=svItem();if(sv)its.push(sv)}hot=null;let best=46;
   for(const it of its){if(it.fy!=null&&Math.abs(P.y+P.h-it.fy)>30)continue;if(it.fy==null&&P.y+P.h<FLOOR-30&&it.floorOnly)continue;const d=Math.abs(P.x+11-it.x);if(d<best){best=d;hot=it}}
   $('bAct').classList.toggle('hot',!!hot);
   if(actQ){if(hot)hot.act();else if(P.carry&&room.drop)room.drop()}actQ=false;
   (room.th||[]).forEach(o=>{if(!o.done&&P.x>=o.x){o.done=true;think(o.t,6000)}});
-  if(P.x>room.w-40&&room.exitOpen()&&ri<ROOMS.length-1)fadeTo(()=>loadRoom(ri+1));
+  if(P.x>room.w-40&&room.exitOpen()&&ri<ROOMS.length-1&&!S&&!svBusy){if(SV&&!(save.sv&&save.sv.gate&&save.sv.gate[room.name])&&(SKIPFILES[room.name]||[]).length){svBusy=true;P.x=room.w-70;P.vx=0;svGate(()=>{svBusy=false;fadeTo(()=>loadRoom(ri+1))})}else fadeTo(()=>loadRoom(ri+1))}
   trail.push({x:P.x,y:P.y,f:P.face,s:P.step,m:!!P.vx&&P.on,a:!P.on});if(trail.length>24)trail.shift();
   const ct=Math.max(0,Math.min(room.w-W,P.x+11-W*.45));cam+=(ct-cam)*.12;
 }
@@ -6404,13 +6423,15 @@ function drawRoom(t){
   if(room.noplayer){}else if(room.dsm){if(P.on){ctx.fillStyle='rgba(0,0,0,.4)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawHale(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.possess){drawJune(room.jx-11,FLOOR-58,1,0,false,false);drawHelmet(room.jx+1,FLOOR-62);drawSpec(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.ens){if(P.on){ctx.fillStyle='rgba(0,0,0,.4)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawJuno(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.nite){if(P.on){ctx.fillStyle='rgba(0,0,0,.4)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawCole(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.eth){if(P.on){ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawSloane(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.mv){if(P.on){ctx.fillStyle='rgba(30,20,40,.25)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawMira(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.gospel){if(P.on){ctx.fillStyle='rgba(30,12,24,.25)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawRemy(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.toy){if(P.on){ctx.fillStyle='rgba(30,12,24,.28)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawBallerina(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else drawJune(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on);
   if(trail.length>10&&((chI===3&&save.run.jFree&&room.name!=='blind')||(chI===4&&!(room.name==='core'&&P.x>950))||(chI===5&&(save.jSaved||save.run.jFound)))){const q=trail[0];drawJ41(q.x-38*q.f,q.y,q.f,q.s,q.m,q.a,.7)}
   if(P.carry){if(P.carry.label)drawTag(P.x+11,P.y-12,P.carry.label,'rgba(255,232,180,.97)')}
-  room.front&&room.front(t);
+  room.front&&room.front(t);svDraw(t);
   if(hot&&mode==='play'){const y=(hot.y||FLOOR-120)-12+Math.sin(t*.12)*4;ctx.fillStyle=room.toy?'#b0306a':'rgba(255,240,245,.92)';ctx.beginPath();ctx.moveTo(hot.x,y-10);ctx.lineTo(hot.x+9,y);ctx.lineTo(hot.x,y+10);ctx.lineTo(hot.x-9,y);ctx.closePath();ctx.fill();if(room.toy){ctx.strokeStyle='#fff';ctx.lineWidth=2.5;ctx.stroke()}}
   ctx.restore();
   if(!room.toy)fog(.2);
   ctx.save();ctx.globalCompositeOperation='lighter';for(let i=0;i<34;i++){const x=((i*263.7-cam*.6+t*(.08+i%5*.03))%(W+40)+W+40)%(W+40)-20,y=((i*131.3+t*(.05+i%3*.02)+Math.sin(t*.01+i)*10)%(FLOOR-20)+FLOOR)%(FLOOR-20);ctx.fillStyle=`rgba(255,250,235,${.05+.06*Math.sin(t*.03+i)})`;ctx.fillRect(x,y,2,2)}ctx.restore();
   room.overlay&&room.overlay(t);
+  if(SV&&t%300<4){ctx.save();ctx.setTransform(1,0,0,1,0,0);const bh=cv.height/9|0,y0=(t*97)%(cv.height-bh)|0;ctx.drawImage(cv,0,y0,cv.width,bh,(t%2?14:-14),y0,cv.width,bh);ctx.restore()}
   if(room.nite||room.ens||room.dsm||room.noplayer){if(lastF!=='none'){cv.style.filter='none';lastF='none'}vignette(.5);grain(.05)}else if(room.eth){if(lastF!=='none'){cv.style.filter='none';lastF='none'}vignette(.55);grain(.05)}else if(room.mv){const f='saturate(.95) contrast(1.03)';if(lastF!==f){cv.style.filter=f;lastF=f}ctx.fillStyle='rgba(90,50,70,.06)';ctx.fillRect(0,0,W,H);vignette(.38);grain(.035)}else if(room.gospel){const b=room.bloom||0,f='saturate('+((room.art||room.feat?.34:.08)+(room.art||room.feat?.8:1.1)*b).toFixed(2)+') contrast(1.05)';if(lastF!==f){cv.style.filter=f;lastF=f}if(b>0){ctx.save();ctx.globalCompositeOperation='soft-light';const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,'#ff8fc0');g.addColorStop(.35,'#ffd27a');g.addColorStop(.65,'#7fe0d0');g.addColorStop(1,'#a38cff');ctx.globalAlpha=.75*b;ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.globalCompositeOperation='source-over';ctx.globalAlpha=.22*b;[[.15,.25,'#ff9ec7'],[.5,.15,'#ffd98a'],[.82,.3,'#8fe3d0'],[.35,.6,'#b9a6ff']].forEach(([x,y,c])=>wash(W*x,H*y,170,110,c));ctx.restore();if(b>.6)for(let i=0;i<4;i++)bubble(120+i*230+Math.sin(T*.01+i)*30,90+(i%2)*70,14+i*5,T)}if(room.dim>0){ctx.fillStyle=`rgba(20,10,30,${room.dim/150})`;ctx.fillRect(0,0,W,H);room.dim--}ctx.fillStyle='rgba(60,40,50,.08)';ctx.fillRect(0,0,W,H);vignette(.45);grain(.05)}else if(room.toy){if(lastF){lastF=null;applySettings()}ctx.fillStyle='rgba(60,30,40,.12)';ctx.fillRect(0,0,W,H);vignette(.5);grain(.055)}else if(lastF){lastF=null;applySettings()}else{vignette();grain(.045)}
+  if(SV&&!/hue-rotate/.test(cv.style.filter)){const f=cv.style.filter;cv.style.filter=(f&&f!=='none'?f+' ':'')+'hue-rotate(165deg) saturate(.8) contrast(1.06)'}
 }
 
 /* ---------- chapter endings ---------- */
@@ -6484,17 +6505,18 @@ function renderNB(){
 
 /* ---------- hub ---------- */
 function showHub(){
-  mode='hub';paused=false;$('skipPill').hidden=true;$('hub').hidden=false;$('hud').hidden=true;$('pad').hidden=true;$('thought').classList.remove('on');$('notebook').hidden=true;
+  mode='hub';paused=false;SV=false;svBusy=false;cv.style.filter='';$('skipPill').hidden=true;$('hub').hidden=false;$('hud').hidden=true;$('pad').hidden=true;$('thought').classList.remove('on');$('notebook').hidden=true;
   const WINGS=['Wing one: Assessment and Research · Outlier','Wing two: Development · The Dollhouse','Wing three: Counseling · The Gospel Rooms','Wing four: Culture · The Mirror District','Wing five: Ethics · The Hearing','Wing six: Career · The Night Shift','Wing seven: Group · The Ensemble','Wing eight: Diagnosis · The Case Files','Extras · Arcade and One Life'];
   $('wings').innerHTML=WINGS.map((wn,w)=>`<section class="wing"><h3>${wn}</h3><div class="chs">`+CHAPTERS.map((c,i)=>{if((c.wing||0)!==w)return'';const live=!!c.rooms,inProg=live&&save.active&&save.ch===i;
     const st=(!live?'Coming soon':inProg?'Continue':save.done[c.id]?`Done · memory ${save.best[c.id]||0}/${c.recall.length}`:'Play')+(live&&c.test?' · Test':'');
-    return`<button class="ch" ${live?'':'disabled'} data-i="${i}"><span class="n">${c.n}</span><span class="t"><b>${c.t}</b><span>${c.s}</span></span><span class="s">${st}</span></button>`}).join('')+'</div></section>').join('');
-  $('wings').querySelectorAll('.ch:not(:disabled)').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,inProg=save.active&&save.ch===i;fadeTo(()=>startChapter(i,inProg?save.room:0,!inProg))});
+    const svOk=live&&save.done[c.id]&&w<8&&c.id!=='board'&&c.recall;const nf=svOk?c.rooms.filter(r=>save.sv&&save.sv.found&&save.sv.found[r.name]).length:0;return`<button class="ch" ${live?'':'disabled'} data-i="${i}"><span class="n">${c.n}</span><span class="t"><b>${c.t}</b><span>${c.s}</span></span><span class="s">${st}</span></button>`+(svOk?`<button class="svb" data-i="${i}">◐ Second viewing · ${nf}/${c.rooms.length} found</button>`:'')}).join('')+'</div></section>').join('');
+  $('wings').querySelectorAll('.svb').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;SV=true;if(save.active&&save.ch===i)save.active=false;fadeTo(()=>startChapter(i,0,true))});$('wings').querySelectorAll('.ch:not(:disabled)').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,inProg=save.active&&save.ch===i;fadeTo(()=>startChapter(i,inProg?save.room:0,!inProg))});
 }
 function startChapter(c,roomI,freshRun){
   chI=c;ROOMS=CHAPTERS[c].rooms;
   if(freshRun)save.run={};save.active=true;save.ch=c;persist();
   $('hub').hidden=true;$('hud').hidden=false;$('pad').hidden=false;$('notebook').hidden=true;
+  cv.style.filter=SV?'hue-rotate(165deg) saturate(.8) contrast(1.06)':'';
   loadRoom(roomI||0);mode='play';
 }
 $('bMap').onclick=()=>fadeTo(()=>showHub());
