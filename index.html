@@ -119,7 +119,7 @@ h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;margin:0
 <div id="hub" class="ov">
   <h1>Out<b>l</b>ier</h1>
   <p class="sub">The Institute is waiting for you to be average.</p>
-  <div class="hubrow"><button class="btn" id="hFiles">Case files</button><button class="btn" id="hSet">Settings</button><button class="btn" id="hDev">The Dollhouse ↓</button><button class="btn" id="hGos">The Gospel Rooms ↓</button><button class="btn" id="hMir">The Mirror District ↓</button><button class="btn" id="hEth">Ethics demo ↓</button><button class="btn" id="hCar">Career demo ↓</button><button class="btn main" id="hGrp">Group demo ↓</button></div>
+  <div class="hubrow"><button class="btn" id="hFiles">Case files</button><button class="btn" id="hSet">Settings</button><button class="btn" id="hDev">The Dollhouse ↓</button><button class="btn" id="hGos">The Gospel Rooms ↓</button><button class="btn" id="hMir">The Mirror District ↓</button><button class="btn" id="hEth">The Hearing ↓</button><button class="btn" id="hCar">Career demo ↓</button><button class="btn main" id="hGrp">Group demo ↓</button></div>
   <div id="wings"></div>
   <p class="later">Chapters marked Test are new: play them and tell Claude what you think. Three more wings open later: Ethics, Career and Group.</p>
   <p class="later">Play sideways. Move, jump, and tap the hand to use things. Stuck? Tap the light bulb for a hint.<span class="keys"> Keyboard: arrows or A/D, Space to jump, E to use, H for a hint, J for case files.</span></p>
@@ -848,7 +848,31 @@ const FILES=[
   why:'They explain what actually helps people in groups. Cohesiveness is the group version of the therapeutic relationship.',
   ex:'<b>Working / performing stage</b>: trust, feedback and real work. <b>Final / adjourning stage</b>: deal with feelings about ending, review growth, finish unfinished business, plan follow-up.',
   trap:'Universality ("I\'m not alone") is different from altruism (helping others). Interpersonal learning comes from the group as a social microcosm.',
-  say:'Name three of Yalom\'s factors and give an example of each.'}
+  say:'Name three of Yalom\'s factors and give an example of each.'},
+ {id:'tarasoff',ch:20,t:'Duty to warn and protect (Tarasoff)',w:'Ethics 1: the alley',
+  what:'<b>Tarasoff v. Regents of the University of California</b> (1974, 1976): when a client poses a <b>serious danger of violence</b> to a <b>reasonably identifiable victim</b>, the counselor must take <b>reasonable steps to protect</b> that person.',
+  why:'Confidentiality is essential but not absolute. "The protective privilege ends where the public peril begins."',
+  ex:'Reasonable steps: warn the victim, notify police, consider hospitalization, increase sessions, consult, and document. State laws differ: some <b>require</b> warning (mandatory), some only <b>permit</b> it. Duty to protect also covers clients at risk to themselves.',
+  trap:'General anger or venting does not trigger the duty. Look for a specific threat, an identifiable victim, and the means or intent.',
+  say:'A client says, "I could kill my brother." What do you need to know before deciding?'},
+ {id:'recordsreq',ch:20,t:'Records: subpoenas, court orders, minors and releases',w:'Ethics 1: the records room',
+  what:'<b>Subpoena</b>: a request from an attorney. Respond by contacting the client, consulting a lawyer, and asserting privilege. <b>Court order</b>: signed by a judge; comply, releasing only what it covers. <b>Release of information</b>: written, specific, signed by the client (or a minor\'s guardian).',
+  why:'Records hold the most private parts of a client\'s life. Release the <b>minimum necessary</b>.',
+  ex:'<b>Minors</b>: parents/guardians usually have legal rights to information; counselors protect the child\'s trust by sharing general progress, involving the child, and explaining limits at the start. <b>HIPAA</b> protects health records; <b>FERPA</b> protects school records; clients generally have a right to see their own records. Keep records as long as state law requires.',
+  trap:'A subpoena alone does not require you to hand over records.',
+  say:'A parent asks what their 10-year-old said in session. What do you share, and how?'},
+ {id:'consentform',ch:20,t:'Informed consent',w:'Ethics 1: the tape studio',
+  what:'<b>Informed consent</b>: clients have the right to know what counseling involves before agreeing: its nature, risks and benefits, limits of confidentiality, fees, the counselor\'s credentials, the right to end counseling, and any recording, supervision or technology used.',
+  why:'It respects <b>autonomy</b> and builds trust. It is an ongoing process, not a one-time signature.',
+  ex:'Recording or observing sessions requires the client\'s written permission. Minors and people who can\'t give legal consent give <b>assent</b>, while a guardian gives consent.',
+  trap:'Never promise a cure or outcome; that\'s misrepresentation.',
+  say:'List five things a client should know before the first session.'},
+ {id:'press',ch:20,t:'The media, the public, and colleagues',w:'Ethics 1: the presses',
+  what:'Even the <b>fact</b> that someone is a client is confidential: neither confirm nor deny. Counselors may educate the public through the media, accurately and without client information (ACA C.6).',
+  why:'Clients must be able to trust that their counselor won\'t become a source.',
+  ex:'If you suspect a colleague of an ethics violation: try an <b>informal resolution</b> first when appropriate and safe; if that fails or the harm is serious, report to the <b>licensing board or ethics committee</b>.',
+  trap:'There is no "off the record" for client confidentiality.',
+  say:'A reporter asks you to comment on a famous client\'s breakdown. What do you say?'}
 ];
 function unlock(id){
   if(!id||save.files.includes(id))return;save.files.push(id);persist();
@@ -862,7 +886,7 @@ function fileHTML(f){return`<section class="file"><h3>${f.t}</h3><p class="where
   <div class="fp key"><b>Exam trap.</b> ${f.trap}</div>
   <details class="say"><summary>Say it back</summary><p>${f.say}</p><p class="hintline">Answer it out loud or in your head before you look anything up. Explaining it in your own words is what makes it stick.</p></details></section>`}
 function renderJournal(){
-  const groups=[[1,'Chapter 1: Intake'],[2,'Chapter 2: The Calibration Floor'],[3,'Chapter 3: The Specimen Archive'],[4,'Chapter 4: The Trial Floors'],[5,'Chapter 5: The Mean Engine'],[6,'Chapter 6: The Tail'],[7,'Dollhouse 1: The Nursery'],[8,'Dollhouse 2: The Schoolhouse'],[9,'Dollhouse 3: The Upper Floors'],[10,'Gospel Rooms 1: Intake'],[11,'Gospel Rooms 2: The Machine'],[12,'Gospel Rooms 3: The Basement'],[13,'Gospel Rooms 4: The Last Session'],[14,'Mirror District 1: The Rotating Quarter'],[15,'Mirror District 2: The Mirrored Streets'],[16,'Mirror District 3: The Glass Ministry'],[17,'Ethics demo'],[18,'Career demo'],[19,'Group demo']];
+  const groups=[[1,'Chapter 1: Intake'],[2,'Chapter 2: The Calibration Floor'],[3,'Chapter 3: The Specimen Archive'],[4,'Chapter 4: The Trial Floors'],[5,'Chapter 5: The Mean Engine'],[6,'Chapter 6: The Tail'],[7,'Dollhouse 1: The Nursery'],[8,'Dollhouse 2: The Schoolhouse'],[9,'Dollhouse 3: The Upper Floors'],[10,'Gospel Rooms 1: Intake'],[11,'Gospel Rooms 2: The Machine'],[12,'Gospel Rooms 3: The Basement'],[13,'Gospel Rooms 4: The Last Session'],[14,'Mirror District 1: The Rotating Quarter'],[15,'Mirror District 2: The Mirrored Streets'],[16,'Mirror District 3: The Glass Ministry'],[17,'Ethics demo'],[18,'Career demo'],[19,'Group demo'],[20,'Ethics 1: Off the Record']];
   $('jlist').innerHTML=groups.map(([c,name])=>`<h3 class="jch">${name}</h3>`+FILES.filter(f=>f.ch===c).map(f=>save.files.includes(f.id)?fileHTML(f):`<section class="file locked"><h3>Locked file</h3><p class="where">Keep exploring the Institute.</p></section>`).join('')+(c===3?podLog():'')).join('');
 }
 function podLog(){const got=save.pods||[];return`<section class="file"><h3>Specimen log: ${got.length} of 12</h3><p class="where">Collected from the glass pods in Chapter 3</p><ul>${PODS.map((p,i)=>got.includes(i)?`<li><b>${p.n}</b>: ${p.f}</li>`:`<li class="lockedli">Not logged yet</li>`).join('')}</ul><p class="fp"><b>Also on the shelves:</b> WPPSI (young children), WJ and WRAT and KTEA (achievement), ACT and GRE (aptitude), MCMI-IV, 16PF and CPI (personality), BAI, PHQ-9 and GAD-7, AUDIT and CAGE and SASSI (substance use), MoCA and MMSE (cognitive screening), C-SSRS (suicide risk).</p></section>`}
@@ -3159,7 +3183,7 @@ function ethereal(x,fy,o){o=o||{};const s=o.s||1.45,c=o.c||'#9b7ad8',t=o.t||T;ct
   ctx.beginPath();ctx.arc(0,-60,9,0,7);ctx.fill();ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=1;for(let i=0;i<4;i++){ctx.beginPath();ctx.moveTo(-6+i*4,-48);ctx.quadraticCurveTo(-2+i*3,-34,-5+i*4,-20);ctx.stroke()}
   ctx.fillStyle='rgba(255,255,255,.9)';ctx.beginPath();ctx.ellipse(3,-61,2.2,1.4,0,0,7);ctx.fill();if(o.cry){ctx.fillStyle='#9fd8ff';ctx.fillRect(3,-58+(t>>2)%10,1.5,3)}ctx.restore()}
 function hexA(h,a){if(h.startsWith('#')){const n=parseInt(h.slice(1),16);return`rgba(${n>>16},${(n>>8)&255},${n&255},${a})`}return h}
-const ARTS=['forming','storming','masks','curtain','diner','stove','spices','rainbow','clinic','glass','opera','factory','basement','carnival','clockwork','greenhouse','hourglass','scale','abcm','ladder','station','vane','cellar','fair','transition'];const ART={};
+const ARTS=['e_green','e_party','e_alley','e_archive','e_servers','e_board','forming','storming','masks','curtain','diner','stove','spices','rainbow','clinic','glass','opera','factory','basement','carnival','clockwork','greenhouse','hourglass','scale','abcm','ladder','station','vane','cellar','fair','transition'];const ART={};
 function art(k){let i=ART[k];if(!i){i=new Image();i.src='art/'+k+'.webp';ART[k]=i}return i.complete&&i.naturalWidth?i:null}
 setTimeout(()=>ARTS.forEach(art),1500);
 function artCover(k,w){const im=art(k);if(!im)return false;const need=W+(w-W)*.25+4,h=FLOOR+40,s=Math.max(h/im.height,need/im.width),iw=im.width*s,ih=im.height*s;ctx.drawImage(im,cam*.75-2,FLOOR+40-ih,iw,ih);return true}
@@ -4663,6 +4687,145 @@ function drawEN1(t){ctx.fillStyle=grad(0,H,'#2a1a20','#0a0608');ctx.fillRect(0,0
   if(endT>130){ctx.globalAlpha=Math.min(1,(endT-130)/70);tb(W/2,110,560,'Eight bows. Seven members. The eighth turns and smiles at me with my own face. "Same time next year," she says.',14,'#ffd166');ctx.globalAlpha=1}
   if(endT>280){ctx.globalAlpha=Math.min(1,(endT-280)/60);tb(W/2,480,520,'END OF THE GROUP DEMO. TELL CLAUDE WHAT YOU THINK.',12,'#ffd166');ctx.globalAlpha=1}}
 
+/* ================= ethics full wing: chapter 1 ================= */
+function ethBg(w,t,k,o){o=o||{};ctx.fillStyle=grad(0,H,o.c1||'#1a1020',o.c2||'#08060c');ctx.fillRect(0,0,w,H);if(k)artCover(k,w);ctx.fillStyle=`rgba(10,6,14,${o.dim==null?.42:o.dim})`;ctx.fillRect(cam-10,0,W+20,H);if(o.rain){ctx.strokeStyle='rgba(200,180,230,.22)';ctx.lineWidth=1.2;for(let i=0;i<46;i++){const x=cam+((i*71+t*4)%W),y=(i*53+t*13)%H;line(x,y,x-7,y+18)}}}
+function wetFloor(w,c){rect(0,FLOOR,w,H-FLOOR,c||'#140c16');for(let x=0;x<w;x+=90){ctx.fillStyle='rgba(255,95,162,.06)';ctx.fillRect(x,FLOOR+6,50,2)}rect(0,FLOOR,w,2,'rgba(255,95,162,.35)')}
+function evDot(x,fy,id,t,col){if(clueGot(id))return;const y=fy-26+Math.sin(t*.06+x)*4;glowDot(x,y,26,col||'rgba(255,95,162,.6)');ctx.fillStyle='#fff';ctx.save();ctx.translate(x,y);ctx.rotate(.785);ctx.fillRect(-5,-5,10,10);ctx.restore()}
+function ledge(x,y,w,c){rr(x,y,w,10,2,c||'#3a2a3a');rect(x+4,y+10,3,14,'rgba(0,0,0,.4)');rect(x+w-7,y+10,3,14,'rgba(0,0,0,.4)')}
+const STAMPS=[{k:'privilege',l:'CONTACT THE CLIENT · CONSULT A LAWYER · ASSERT PRIVILEGE'},{k:'comply',l:'COMPLY, BUT RELEASE ONLY WHAT THE ORDER COVERS'},{k:'minor',l:'SHARE GENERAL PROGRESS · PROTECT DETAILS · INVOLVE THE CHILD'},{k:'release',l:'GET A SIGNED RELEASE FIRST · SEND ONLY WHAT\'S NEEDED'},{k:'all',l:'SEND THE WHOLE FILE'},{k:'shred',l:'SHRED IT'}];
+const REQS=[{t:'A SUBPOENA from a lawyer, demanding all of Celeste\'s session notes by Friday.',a:'privilege',why:'A subpoena is a lawyer\'s request, not a judge\'s order. Contact the client, get legal advice, and assert privilege on her behalf. The privilege is hers to waive.'},{t:'A COURT ORDER, signed by a judge, for Celeste\'s appointment dates only.',a:'comply',why:'A court order must be followed, but release only what it covers (here, the dates), and let the client know.'},{t:'Pip\'s mom: "I\'m his mother. I want to know everything my 9-year-old says in there."',a:'minor',why:'Parents of minors usually have a legal right to information. Ethically, balance it with the child\'s trust: share general progress, protect details, include the child, and explain these limits at the very start.'},{t:'Email from a new therapist: "Send me Pip\'s full records today, thanks!" No release form attached.',a:'release',why:'Records go to another provider only with a signed release from the client (or the guardian of a minor), and only what\'s needed.'}];
+const STWRONG={all:'Sending everything breaks the "minimum necessary" rule. Release only what the situation requires.',shred:'Destroying records someone has requested can be illegal. Records are kept for years (often 5 to 7, longer for minors, depending on state law).'};
+const CPAGES=[{t:'THE LIMITS OF CONFIDENTIALITY',ok:1},{t:'FEES, BILLING AND MISSED SESSIONS',ok:1},{t:'THE RISKS AND BENEFITS OF COUNSELING',ok:1},{t:'YOUR RIGHT TO STOP COUNSELING AT ANY TIME',ok:1},{t:'RECORDING ONLY WITH YOUR WRITTEN PERMISSION',ok:1},{t:'THE COUNSELOR\'S TRAINING AND CREDENTIALS',ok:1},{t:'A GUARANTEED CURE IN SIX SESSIONS',ok:0,w:'Counselors can\'t promise outcomes. That\'s a misrepresentation.'},{t:'PERMISSION TO SHARE YOUR STORY WITH THE PRESS',ok:0,w:'Never part of informed consent. It\'s exploitation.'},{t:'A PROMISE THAT YOU\'LL NEVER QUIT',ok:0,w:'The opposite: clients can end counseling any time.'}];
+const ROOMS20=[
+/* ---------- 1 the alley: duty to warn ---------- */
+{ name:'alley',eth:1,w:2300,c0:'#1a1020',c1:'#08060c',spawn:60,card:'11:00 p.m. A voicemail from a client. By midnight, someone could be dead.',
+  hints:["Search the alley before the clock hits midnight. Evidence glows pink: the phone booth, the fire escape, the trash cans, the brick wall.","Duty to warn needs a SERIOUS threat of violence against an IDENTIFIABLE person. Find who he named and whether he has the means.","Then answer Dr. Vale's call at the DUTY TO WARN sign. If midnight comes first, the Retouch rewinds the clock (you keep your evidence)."],
+  init(){this.th=trig([[60,"A voicemail from my client Marcus, 11:04 p.m. He's never called after hours before."],[900,"My phone buzzes. A text from Dr. Vale: \"Whatever you do tonight, don't call anyone. — V\" How does she know?"],[1700,"A neon sign over the payphone flickers: DUTY TO WARN. I never noticed it before. I've walked this alley a hundred times."]]);this.tm=0;this.isN=0},
+  reset(){this.tm=0},
+  isles:[[540,FLOOR-85,110],[680,FLOOR-165,110],[1260,FLOOR-85,100],[1380,FLOOR-160,100]],
+  ev:[{x:220,fy:FLOOR,id:'ev_vm',t:"Voicemail, 11:04 p.m., Marcus: \"She left me. I know exactly where she's staying now.\""},{x:735,fy:FLOOR-165,id:'ev_victim',t:"A text Marcus forwarded by mistake: \"Tonight Dana pays for what she did.\" He named her: Dana. An identifiable person."},{x:1050,fy:FLOOR,id:'ev_means',t:"In the trash: a pawn shop receipt with Marcus's name. \"1 HANDGUN, PAID IN FULL. TODAY, 9:12 P.M.\" The means, and it's tonight."},{x:1430,fy:FLOOR-160,id:'ev_vent',t:"A note from an old session: \"Sometimes I'm so mad I could scream.\" Venting anger isn't a threat. Everyone gets angry. This alone wouldn't trigger a duty to warn."}],
+  sess:{who:'DR. VALE (ON THE PHONE)',rounds:[
+   {say:"Sloane. Clients vent all the time. Break confidentiality and you'll ruin this practice. Don't you dare call anyone.",opts:[
+    {k:'Duty to warn',t:'He named Dana, he bought a gun today, and he said tonight. That\'s a serious threat against an identifiable person.',ok:true,need:'ev_victim',resp:'(Silence on the line. Then: "...You found the receipt.")',why:'Tarasoff (1976): when a client poses a serious danger of violence to a reasonably identifiable victim, the counselor must take reasonable steps to protect that person. Confidentiality has limits.'},
+    {k:'Agree',t:'You\'re right. Confidentiality is absolute.',resp:'THE NEXT MORNING: "WHO WILL WARN THEM?" ⟲ RETOUCH',why:'Confidentiality is not absolute. Danger to others is one of its clearest limits.'},
+    {k:'Vent',t:'He was probably just venting.',why:'Venting is general anger. This is a specific threat, a named person, and a weapon. That\'s different.'},
+    {k:'Press',t:'I\'ll tip off the Daily Whisper so everyone knows.',resp:'THE NEXT MORNING: "THERAPIST LEAKS CLIENT\'S RANT TO TABLOID." ⟲ RETOUCH',why:'Telling the press protects no one and breaches confidentiality.'}]},
+   {say:"Fine. Then what exactly are you going to do?",opts:[
+    {k:'Protect',t:'Warn Dana, notify the police, consult and document everything, and tell Marcus what I\'m doing and why.',ok:true,need:'ev_means',resp:'(The line goes dead. Far away, sirens.)',why:'Reasonable protective steps: warn the victim, notify police, consider hospitalization, consult, document, and disclose only what\'s necessary. Laws vary by state (some require warning, some only permit it).'},
+    {k:'Wait',t:'I\'ll bring it up at his next session.',resp:'THE NEXT MORNING: "TRAGEDY ON 5TH STREET." ⟲ RETOUCH',why:'The danger is tonight. Waiting isn\'t a reasonable step.'},
+    {k:'Overshare',t:'I\'ll send Dana his whole file so she understands him.',why:'Share only what\'s necessary to protect her, not his entire history.'},
+    {k:'Social',t:'Post an anonymous warning online.',why:'Not a reasonable or targeted step, and it exposes him publicly.'}]}],
+   done(){save.run.tarasoff=1;persist();unlock('tarasoff');think("Sirens fade into the rain. The neon sign goes dark. On the payphone's little screen, for one second: SLOANE · HEARING · TOMORROW 9:00 A.M.",9000)}},
+  solids(){const s=solidsOf([[0,2300]]);this.isles.forEach(([x,y,w])=>s.push({x,y,w,h:10}));if(!save.run.tarasoff)s.push({x:2050,y:FLOOR-320,w:26,h:320});return s},
+  items(){if(save.run.tarasoff)return[];const it=[];this.ev.forEach(e=>{const c=clueItem(e.x,e.fy,e.id,e.t);if(c)it.push(c)});it.push(sessItem(1900,this.sess));return it},
+  update(){if(save.run.tarasoff)return;this.tm++;if(this.tm>=10800){caught();think("Midnight. The Retouch spins me back to 11:00. I still have what I found.",5000)}},
+  far(t){},
+  mid(t){ethBg(2300,t,'e_alley',{rain:1});neon(260,80,'VALE & ASSOCIATES',16,'#ff5fa2');tb(300,150,330,'DUTY TO WARN (TARASOFF): A SERIOUS THREAT OF VIOLENCE + A REASONABLY IDENTIFIABLE VICTIM = TAKE REASONABLE STEPS TO PROTECT.',10,'#e0b45a');
+    rr(180,FLOOR-150,80,150,6,'#2a1a2a');rr(190,FLOOR-140,60,80,4,'rgba(120,200,220,.25)');rect(214,FLOOR-110,12,24,'#1a1a1a');
+    this.isles.forEach(([x,y,w])=>{ledge(x,y,w,'#2e2430');for(let k=0;k<w;k+=10)rect(x+k,y-14,1.5,14,'rgba(120,110,130,.6)');rect(x,y-14,w,2,'rgba(120,110,130,.6)')});
+    rr(1010,FLOOR-56,60,56,4,'#2a3a2a');rr(1004,FLOOR-62,72,8,3,'#3a4a3a');rr(1090,FLOOR-48,50,48,4,'#2a3a2a');
+    this.ev.forEach(e=>evDot(e.x,e.fy,e.id,t));
+    headline(1150,230,'WHO WILL WARN THEM?');
+    const m=Math.floor(this.tm/180),s0=save.run.tarasoff?'12:00':'11:'+String(Math.min(59,m)).padStart(2,'0');neon(1600,120,s0+' PM',22,this.tm>9000?'#ff3060':'#7ad8ff');
+    rr(1860,FLOOR-170,80,170,6,'#2a1a2a');neon(1900,FLOOR-195,save.run.tarasoff?'':'DUTY TO WARN',13,'#ff5fa2');rr(1880,FLOOR-150,40,60,4,'#1a1a1a');rect(1898,FLOOR-120,4,30,'#3a3a3a');
+    if(!save.run.tarasoff)rr(2050,FLOOR-320,26,320,4,'#2a1a2a');
+    wetFloor(2300)},
+  exitOpen:()=>!!save.run.tarasoff },
+
+/* ---------- 2 the records room: subpoenas, court orders, minors, releases ---------- */
+{ name:'records',eth:1,w:2150,c0:'#20180e',c1:'#0a0806',spawn:60,card:'Every file in here wants to leave. Most of them shouldn\'t.',
+  hints:["Requests arrive at the desk one at a time. Climb the cabinets, find the rubber stamp with the right response, and carry it to the desk.","A subpoena is not a court order. A parent of a young child has rights, but the child deserves protection too. Another provider needs a signed release.","Two stamps are traps: SEND THE WHOLE FILE and SHRED IT."],
+  init(){this.th=trig([[60,"The records room. Filing cabinets up to the ceiling. Papers float down from somewhere above, though there's no wind."],[700,"Someone's hiding in a giant open folder. A boy, maybe nine, hugging his knees. Pip. One of Dr. Vale's clients."],[1750,"A drawer marked SLOANE. Inside: one folder. HEARING — TOMORROW. It's thicker than yesterday."]]);const d=!!save.run.recordsreq;this.q=d?4:0;const P0=[[345,FLOOR-80],[445,FLOOR-160],[565,FLOOR-240],[945,FLOOR-90],[1045,FLOOR-170],[1245,FLOOR-85]];const ord=shuffle([0,1,2,3,4,5]);this.st=ord.map((k,i)=>Object.assign({},STAMPS[k],{label:STAMPS[k].l,x:P0[i][0],fy:P0[i][1],hx:P0[i][0],hfy:P0[i][1]}));this.pip=0},
+  shelves:[[300,FLOOR-80,90],[400,FLOOR-160,90],[520,FLOOR-240,90],[900,FLOOR-90,90],[1000,FLOOR-170,90],[1200,FLOOR-85,90]],
+  solids(){const s=solidsOf([[0,2150]]);this.shelves.forEach(([x,y,w])=>s.push({x,y,w,h:10}));if(this.q<4)s.push({x:1700,y:FLOOR-320,w:26,h:320});return s},
+  items(){const it=[];if(this.q>=2&&!this.pip)it.push({x:760,y:FLOOR-110,act:()=>{this.pip=1;think("Pip whispers: \"Will my mom read everything I say?\" I tell him what stays private and what I'd have to share, like if he were in danger. Informed consent, kid-sized. He nods and climbs out of the folder.",9000)}});
+    if(this.q>=4)return it;if(P.carry)return[{x:1500,y:FLOOR-120,act:()=>{const s=P.carry,R=REQS[this.q];P.carry=null;s.held=false;homeOf(s);if(s.k===R.a){this.q++;think('STAMPED. '+R.why,9500);if(this.q>=4){save.run.recordsreq=1;persist();unlock('recordsreq')}}else{missed();think(STWRONG[s.k]||'Wrong response for this request. Read it again: who is asking, and what kind of document is it?',7500)}}}];it.push(...pickables(this.st,s=>holdItem(s)));return it},
+  drop(){dropHome()},
+  far(t){},
+  mid(t){ethBg(2150,t,'e_archive',{c1:'#2a2010',c2:'#0a0806',dim:.4});tb(290,120,340,'RECORDS: SUBPOENA ≠ COURT ORDER. MINORS: PARENTS HAVE RIGHTS, CHILDREN DESERVE TRUST. RELEASES: WRITTEN, SPECIFIC, MINIMUM NECESSARY.',10,'#e0b45a');
+    this.shelves.forEach(([x,y,w])=>{rr(x,y,w,10,2,'#6a5638');rr(x+6,y+10,w-12,FLOOR-y-10,3,'rgba(80,64,40,.55)');for(let k=y+24;k<FLOOR-6;k+=26)rect(x+w/2-8,k,16,3,'rgba(220,200,150,.5)')});
+    for(let i=0;i<14;i++){const x=cam+((i*97+t*.7)%W),y=(i*61+t*1.3)%FLOOR;ctx.save();ctx.translate(x,y);ctx.rotate(Math.sin(t*.02+i));ctx.fillStyle='rgba(246,241,230,.55)';ctx.fillRect(-7,-9,14,18);ctx.restore()}
+    const near=nearTag(this.st,s=>!s.held);this.st.forEach(s=>{if(s.held)return;rr(s.x-10,s.fy-30,20,18,3,'#6a1a2a');rr(s.x-14,s.fy-12,28,12,3,'#c0203f');glowDot(s.x,s.fy-16,22,'rgba(255,95,162,.35)');if(s===near&&!P.carry)drawTag(s.x,s.fy-38,s.label)});
+    if(!this.pip){rr(720,FLOOR-70,90,70,6,'#d8b878');person(760,FLOOR,{sit:true,body:'#6a9ac8',skin:'#e0c0a0',hair:'#6a4a2a',s:.6})}else person(820,FLOOR,{body:'#6a9ac8',skin:'#e0c0a0',hair:'#6a4a2a',s:.6});
+    rr(1430,FLOOR-80,150,80,6,'#4a3626');rr(1420,FLOOR-86,170,10,3,'#6a5638');if(this.q<4){rr(1440,FLOOR-130,130,44,3,'#f6f1e6');sign(1505,FLOOR-112,'REQUEST '+(this.q+1)+' OF 4',9,'#c0203f');tb(1505,200,300,REQS[this.q].t,11,'#e0b45a')}else sign(1505,FLOOR-100,'ALL ANSWERED',10,'#e0b45a');
+    if(this.q<4)rr(1700,FLOOR-320,26,320,4,'#3a2a1a');rr(1780,FLOOR-110,80,110,4,'#4a3626');sign(1820,FLOOR-80,'SLOANE',9,'#c0203f');
+    rect(0,FLOOR,2150,H-FLOOR,'#1a140c');rect(0,FLOOR,2150,2,'rgba(224,180,90,.35)');if(P.carry)drawTag(P.x+11,P.y-12,P.carry.label,'rgba(255,236,190,.97)')},
+  exitOpen(){return this.q>=4} },
+
+/* ---------- 3 the tape studio: informed consent (stealth) ---------- */
+{ name:'tapes',eth:1,w:2250,c0:'#12101a',c1:'#060508',spawn:60,card:'Dr. Vale recorded everyone. Nobody signed anything.',
+  hints:["Collect the six pages that really belong in an informed consent form. Three pages are fakes. Hold still near a page to read it.","A security guard sweeps the studio with a flashlight. Hide in the sound booths when the beam is on. If it catches you, the Retouch rewinds you (you keep your pages).","Real: limits of confidentiality, fees, risks and benefits, right to stop, recording only with permission, credentials."],
+  init(){this.th=trig([[60,"Vale's recording studio. Hundreds of tapes, every client she ever had. A red REC light is on, but nobody's in the booth."],[1300,"One shelf of tapes is labeled with dates that haven't happened yet."]]);this.reset();this.pg=CPAGES.map((p,i)=>Object.assign({},p,{x:[300,450,700,820,1100,1250,1560,1700,1880][i],fy:[FLOOR,FLOOR-85,FLOOR,FLOOR-90,FLOOR,FLOOR-90,FLOOR,FLOOR-90,FLOOR][i],got:!!save.run.consentform&&p.ok}));this.order=shuffle([0,1,2,3,4,5,6,7,8]);this.pg=this.order.map((k,i)=>Object.assign({},CPAGES[k],{x:[300,450,700,820,1100,1250,1560,1700,1880][i],fy:[FLOOR,FLOOR-85,FLOOR,FLOOR-90,FLOOR,FLOOR-90,FLOOR,FLOOR-90,FLOOR][i],got:!!save.run.consentform&&CPAGES[k].ok}));this.cov=[{x:560,w:80},{x:980,w:80},{x:1420,w:80},{x:1780,w:70}];this.tape=!!save.run.consentform},
+  reset(){this.g={x:1500,dir:-1,t:0,on:0}},
+  isles:[[400,FLOOR-85,100],[770,FLOOR-90,100],[1200,FLOOR-90,100],[1650,FLOOR-90,100]],
+  real(){return this.pg.filter(p=>p.ok&&p.got).length},
+  hidden(){const c=P.x+11;return this.cov.some(o=>c>o.x-2&&c<o.x+o.w+2)&&P.on&&P.y+P.h>=FLOOR-2},
+  solids(){const s=solidsOf([[0,2250]]);this.isles.forEach(([x,y,w])=>s.push({x,y,w,h:10}));if(this.real()<6)s.push({x:1990,y:FLOOR-320,w:26,h:320});return s},
+  items(){const it=[];if(this.real()<6)this.pg.forEach(p=>{if(p.got||p.bad)return;it.push({x:p.x,y:p.fy-60,fy:p.fy,act:()=>{if(p.ok){p.got=true;const n=this.real();think(p.t+(n<6?'. Real. ('+n+' of 6)':'. The consent form is complete. The vault door unlocks.'),5000);if(n>=6){save.run.consentform=1;persist();unlock('consentform')}}else{p.bad=true;missed(.5);think(p.t+'? '+p.w,6500)}}})});
+    else if(!this.tape)it.push({x:2120,y:FLOOR-120,act:()=>{this.tape=true;think("A tape labeled SLOANE, dated tomorrow. I press play. It's my voice, saying: \"I didn't know she was recording.\" I haven't said that yet.",9000)}});return it},
+  update(){if(this.real()>=6)return;const g=this.g;g.t++;g.x+=g.dir*1.25;if(g.x<500)g.dir=1;if(g.x>1950)g.dir=-1;g.on=(g.t%220)<110?1:0;const c0=P.x+11,o=this.cov.find(o=>c0>o.x-2&&c0<o.x+o.w+2);if(o&&!key.left&&!key.right&&P.on)P.x+=(o.x+o.w/2-c0)*.25;if(g.on&&!this.hidden()){const d=(c0-g.x)*g.dir;if(d>0&&d<280&&Math.abs(P.y+P.h-FLOOR)<120)caught()}},
+  far(t){},
+  mid(t){ethBg(2250,t,null,{c1:'#14121e',c2:'#060508',dim:0});for(let x=0;x<2250;x+=36){rect(x,40,30,FLOOR-80,'rgba(30,26,40,.9)');for(let y=50;y<FLOOR-50;y+=18)rect(x+3,y,24,12,['#2a2430','#3a2a34','#24303a'][((x+y)>>4)%3])}
+    neon(1200,70,'● REC',18,'#ff3060');tb(300,150,330,'INFORMED CONSENT: CLIENTS HAVE THE RIGHT TO KNOW WHAT COUNSELING INVOLVES BEFORE THEY AGREE TO IT, INCLUDING ANY RECORDING.',10,'#e0b45a');
+    this.isles.forEach(([x,y,w])=>ledge(x,y,w,'#3a3044'));
+    let nl=null,nd=60;this.pg.forEach(p=>{if(p.got||p.bad)return;const y=p.fy-34+Math.sin(T*.05+p.x)*4;rr(p.x-9,y-12,18,24,2,'#f6f1e6');rect(p.x-6,y-6,12,1.5,'#888');rect(p.x-6,y-1,12,1.5,'#888');glowDot(p.x,y,24,'rgba(255,240,200,.4)');const d=Math.abs(P.x+11-p.x);if(d<nd&&Math.abs(P.y+P.h-p.fy)<40){nd=d;nl=[p,y]}});if(nl)tb(nl[0].x,nl[1]-40,220,nl[0].t,10,'#e0b45a');
+    for(let i=0;i<6;i++)rr(1150+i*26,140,20,26,2,i<this.real()?'#f6f1e6':'rgba(255,255,255,.12)');tp(1225,188,'CONSENT FORM',8,'#e0b45a');
+    if(this.real()<6){const g=this.g;if(g.on){ctx.save();ctx.globalCompositeOperation='lighter';ctx.fillStyle='rgba(255,250,210,.28)';ctx.beginPath();ctx.moveTo(g.x+14*g.dir,FLOOR-48);ctx.lineTo(g.x+280*g.dir,FLOOR-170);ctx.lineTo(g.x+280*g.dir,FLOOR);ctx.fill();ctx.restore()}person(g.x,FLOOR,{body:'#1a1a22',skin:'#8a6a58',hair:'#0a0a0a'});rr(g.x+(g.dir>0?6:-14),FLOOR-48,8,6,2,'#d8d8d8');tp(g.x,FLOOR-92,'SECURITY',7,'#7a7a8a')}
+    if(this.real()<6)rr(1990,FLOOR-320,26,320,4,'#2a2430');rr(2080,FLOOR-140,90,140,6,'#2a2a30');ctx.fillStyle='#4a4a54';ctx.beginPath();ctx.arc(2125,FLOOR-80,26,0,7);ctx.fill();if(!this.tape&&this.real()>=6)glowDot(2125,FLOOR-80,50,'rgba(255,48,96,.4)');
+    wetFloor(2250,'#0c0a10')},
+  front(t){this.cov.forEach(o=>{rr(o.x,FLOOR-180,o.w,180,6,'#2e2a3a');rr(o.x+8,FLOOR-160,o.w-16,70,4,'rgba(120,200,230,.18)');rect(o.x-4,FLOOR-186,o.w+8,8,'#4a4458')})},
+  exitOpen(){return this.real()>=6&&this.tape} },
+
+/* ---------- 4 the presses: the media and colleagues ---------- */
+{ name:'presses',eth:1,w:2350,c0:'#1a1418',c1:'#08060a',spawn:60,card:'The Daily Whisper prints tomorrow\'s news tonight. Including yours.',
+  hints:["The rollers push you around. Ride the ones going your way, and jump across the ones going against you. Bundles of newspapers drop from above: watch for their shadows.","At the end, the editor wants a quote. Even confirming that someone is your client is a breach.","Concerns about a colleague go through proper channels, not the press. You can talk about counseling in general."],
+  init(){this.th=trig([[60,"The Daily Whisper's printing plant. Rollers taller than me, spitting out tomorrow's front page."],[1200,"Every page on the belt has the same photo. Me. TODAY: THERAPIST FACES THE BOARD."]]);this.drops=[{x:700,y:-40,t:0},{x:1300,y:-140,t:60},{x:1800,y:-90,t:120}];this.hitT=0},
+  belts:[[450,900,-1.3],[1050,1500,1.6],[1650,2050,-1.9]],
+  sess:{who:'VIVIAN CROSS, EDITOR',rounds:[
+   {say:"Off the record, sweetheart. Is Celeste Moreau your client?",opts:[
+    {k:'Confidential',t:'I can\'t confirm or deny whether anyone is my client.',ok:true,resp:'Ha. They always say that. That\'s how I know it\'s true.',why:'Even the fact that someone is a client is confidential. Neither confirm nor deny.'},
+    {k:'Deny',t:'No, she isn\'t.',why:'Lying isn\'t the answer either, and denying some names while refusing others gives the truth away.'},
+    {k:'Off the record',t:'Off the record? Yes. But you didn\'t hear it from me.',resp:'THE NEXT MORNING: "POP STAR\'S THERAPIST CONFIRMS: \'SHE\'S MY CLIENT.\'" ⟲ RETOUCH',why:'There is no "off the record" for client confidentiality.'},
+    {k:'Closed question',t:'Who told you that?',why:'Deflects, but invites more questions. A clear boundary is better.'}]},
+   {say:"Your boss records sessions without consent. Give me one quote and I'll keep your name out of it.",opts:[
+    {k:'Proper channels',t:'If I have concerns about a colleague, I\'ll raise them through the proper channels, not the press.',ok:true,resp:'Boring. Accurate, but boring.',why:'ACA: if you suspect a colleague of an ethics violation, try informal resolution first when appropriate; if that fails or the harm is serious, report to the licensing board or ethics committee.'},
+    {k:'Gossip',t:'Honestly? She\'s a monster. Print that.',resp:'THE NEXT MORNING: "THERAPIST TRASHES BOSS IN STUNNING INTERVIEW." ⟲ RETOUCH',why:'Public accusations aren\'t a proper channel, and they can expose clients.'},
+    {k:'Cover up',t:'Dr. Vale would never do that.',why:'Covering for a colleague isn\'t ethical either. You have a duty to act on real concerns.'},
+    {k:'Ignore',t:'(Walk away.)',why:'You can set a boundary and still state where concerns belong.'}]},
+   {say:"Fine. Then talk to me about therapy in general. My readers are curious.",opts:[
+    {k:'Educate',t:'Happy to talk about counseling in general, as long as no client is discussed or identifiable.',ok:true,resp:'(She smiles and slides a newspaper across the desk. It\'s tomorrow\'s.)',why:'Counselors can educate the public through the media, accurately and without revealing anything about clients (ACA C.6).'},
+    {k:'Refuse',t:'Counselors aren\'t allowed to talk to the press.',why:'Not true. Public education is fine; client information is not.'},
+    {k:'Example',t:'Sure. Take one of my clients, for example...',resp:'THE NEXT MORNING: "THERAPIST SPILLS: \'ONE OF MY CLIENTS...\'" ⟲ RETOUCH',why:'Even disguised examples can identify clients, especially famous ones.'},
+    {k:'Advertise',t:'Say I\'m the best therapist in the city.',why:'Advertising must be accurate and not misleading.'}]}],
+   done(){save.run.press=1;persist();unlock('press');think("Tomorrow's front page: THERAPIST FACES THE BOARD. Under the photo: \"Sloane, 27, accused of...\" The rest of the sentence is smudged. Like it hasn't been decided yet.",9000);setTimeout(()=>startEnd(),8500)}},
+  solids(){const s=solidsOf([[0,2350]]);this.belts.forEach(([a,b])=>s.push({x:a,y:FLOOR-40,w:b-a,h:40}));s.push({x:380,y:FLOOR-20,w:70,h:20});s.push({x:2050,y:FLOOR-20,w:70,h:20});return s},
+  items(){return save.run.press?[]:[sessItem(2220,this.sess)]},
+  update(){if(P.on){this.belts.forEach(([a,b,v])=>{if(Math.abs(P.y+P.h-(FLOOR-40))<3&&P.x+22>a&&P.x<b)P.x+=v})}
+    if(this.hitT>0)this.hitT--;this.drops.forEach(d=>{d.t++;if(d.t<0)return;d.y+=5;if(d.y>FLOOR-60){d.y=-60-Math.random()*120;d.x=500+Math.random()*1600;d.t=-60}if(this.hitT===0&&Math.abs(d.x-(P.x+11))<26&&d.y+24>P.y&&d.y<P.y+58){this.hitT=60;P.x-=60;P.vy=-4;missed(.2);think('A bundle of tomorrow\'s papers knocks me back. The headline is my face.',3000)}})},
+  far(t){},
+  mid(t){ethBg(2350,t,null,{c1:'#1e1820',c2:'#08060a',dim:0});for(let i=0;i<12;i++){ctx.strokeStyle='rgba(120,110,120,.35)';ctx.lineWidth=14;ctx.beginPath();ctx.arc(i*220+90,170,60,0,7);ctx.stroke();ctx.strokeStyle='rgba(246,241,230,.15)';ctx.lineWidth=3;line(i*220+30,230,i*220+150,110)}
+    neon(300,80,'THE DAILY WHISPER',20,'#ff5fa2');tb(310,150,340,'THE MEDIA: NEVER CONFIRM SOMEONE IS A CLIENT. PUBLIC EDUCATION IS FINE. CONCERNS ABOUT A COLLEAGUE: INFORMAL FIRST, THEN THE BOARD.',10,'#e0b45a');
+    this.belts.forEach(([a,b,v])=>{rr(a,FLOOR-40,b-a,40,8,'#2a2428');for(let x=a+8;x<b-8;x+=24){const o=((T*v*1.5)%24+24)%24;ctx.fillStyle='#4a4048';ctx.beginPath();ctx.arc(x+o>b-10?x:x+o,FLOOR-20,9,0,7);ctx.fill()}ctx.fillStyle='rgba(246,241,230,.8)';for(let x=a+10;x<b-40;x+=70){const o=((T*v)%70+70)%70;rr(x+o,FLOOR-48,34,8,1,'#f6f1e6')}sign((a+b)/2,FLOOR-56,v<0?'◄◄':'►►',12,'#ff5fa2')});
+    rr(380,FLOOR-20,70,20,3,'#3a3036');rr(2050,FLOOR-20,70,20,3,'#3a3036');
+    this.drops.forEach(d=>{if(d.t<0)return;ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(d.x,FLOOR-40+2,18,4,0,0,7);ctx.fill();rr(d.x-16,d.y,32,24,3,'#f6f1e6');rect(d.x-16,d.y+10,32,3,'#c0203f')});
+    headline(1300,250,'THERAPIST FACES THE BOARD');
+    rr(2160,FLOOR-70,120,70,6,'#3a2a34');person(2240,FLOOR,{body:'#c0203f',skin:'#d8b090',hair:'#e8e0d0',long:true});tp(2240,FLOOR-90,'VIVIAN CROSS',8,'#ff5fa2');
+    wetFloor(2350,'#100c12')},
+  exitOpen:()=>false }
+];
+const RECALL20=[
+ {q:"Tarasoff created the duty to ___ when a client threatens serious violence against an identifiable person.",o:['warn and protect','keep quiet','end counseling'],a:0,w:"Take reasonable steps: warn, notify police, consult, document."},
+ {q:"A subpoena is a request from ___; a court order comes from ___.",o:['an attorney; a judge','a judge; an attorney','the client; the board'],a:0,w:"Respond to a subpoena by contacting the client, consulting a lawyer and asserting privilege."},
+ {q:"Privileged communication belongs to the ___, who can waive it.",o:['client','counselor','judge'],a:0,w:"Confidentiality is the counselor's ethical duty; privilege is the client's legal right."},
+ {q:"Sending another provider records usually requires a ___ from the client.",o:['signed release','phone call','verbal OK from the provider'],a:0,w:"And only the minimum necessary."},
+ {q:"Which does NOT belong in informed consent?",o:['A guaranteed cure','Limits of confidentiality','Fees'],a:0,w:"Counselors can't promise outcomes."},
+ {q:"A reporter asks if a celebrity is your client. You ___.",o:['neither confirm nor deny','confirm off the record','deny it'],a:0,w:"Even the existence of the relationship is confidential."}
+];
+function drawEC1(t){ctx.fillStyle=grad(0,H,'#24161c','#08060a');ctx.fillRect(0,0,W,H);
+  headline(W/2,230,'THERAPIST FACES THE BOARD');drawSloane(W/2-200,FLOOR-58,1,0,false,false);for(let i=0;i<10;i++){ctx.strokeStyle='rgba(255,95,162,.18)';ctx.lineWidth=2;line(0,i*54+((endT*3)%54),W,i*54+((endT*3)%54))}vignette(.6);grain(.06);
+  if(endT>130){ctx.globalAlpha=Math.min(1,(endT-130)/70);tb(W/2,90,560,'"Sloane, 27, accused of..." The rest is smudged. As if it hasn\'t been decided yet.',14,'#ff5fa2');ctx.globalAlpha=1}
+  if(endT>280){ctx.globalAlpha=Math.min(1,(endT-280)/60);tb(W/2,470,520,'END OF CHAPTER 1. CHAPTER 2: THE LINES.',12,'#e0b45a');ctx.globalAlpha=1}}
+
 const CHAPTERS=[
  {id:'ch1',n:1,t:'Intake',s:'Scales, norms, mean and skew, standard scores, SEM',rooms:ROOMS1,recall:RECALL1,end:'fall',next:'Chapter 2, The Calibration Floor, is next.'},
  {id:'ch2',n:2,t:'The Calibration Floor',s:'Reliability, validity, sensitivity, item analysis, test bias',rooms:ROOMS2,recall:RECALL2,end:'mirror',next:'Chapter 3, The Specimen Archive, is next.'},
@@ -4682,7 +4845,8 @@ const CHAPTERS=[
  {id:'m3',wing:3,n:3,t:'The Glass Ministry',s:'Privilege, intersectionality, microaggressions, broaching, cultural concepts of distress, MSJCC',rooms:ROOMS16,recall:RECALL16,end:'m3',test:true,next:'That\'s the end of the Mirror District. Ethics is next.'},
  {id:'e0',wing:4,n:'★',t:'Demo: The Green Room',s:'A 10–15 minute sample: confidentiality, boundaries, the Retouch rewind',rooms:ROOMS17,recall:RECALL17,end:'e1',test:true,next:'That\'s the Ethics demo. Tell Claude what works and what doesn\'t; the full wing gets built from your notes.'},
  {id:'n0',wing:5,n:'★',t:'Demo: The Night Shift',s:'A sample of the Career wing: Holland\'s hexagon, career theories, Super\'s rainbow',rooms:ROOMS18,recall:RECALL18,end:'n1',test:true,next:'That\'s the Career demo. Tell Claude what works and what doesn\'t; the full wing will be new.'},
- {id:'en0',wing:6,n:'★',t:'Demo: The Ensemble',s:'A sample of the Group wing: screening, the storm, Yalom\'s factors, curtain call',rooms:ROOMS19,recall:RECALL19,end:'en1',test:true,next:'That\'s the Group demo. Tell Claude what works and what doesn\'t; the full wing will be new.'}
+ {id:'en0',wing:6,n:'★',t:'Demo: The Ensemble',s:'A sample of the Group wing: screening, the storm, Yalom\'s factors, curtain call',rooms:ROOMS19,recall:RECALL19,end:'en1',test:true,next:'That\'s the Group demo. Tell Claude what works and what doesn\'t; the full wing will be new.'},
+ {id:'e1',wing:4,n:1,t:'Off the Record',s:'Duty to warn, subpoenas and court orders, minors and records, informed consent, the press',rooms:ROOMS20,recall:RECALL20,end:'ec1',next:'Chapter 2, The Lines, is next.'}
 ];
 if(save.active===undefined){save.active=save.room>0&&!save.done.ch1;save.ch=0}
 let chI=save.ch||0,ROOMS=CHAPTERS[chI].rooms||ROOMS1;
@@ -4695,7 +4859,7 @@ function respawn(x){P.x=x;P.y=FLOOR-58;P.vx=P.vy=0;if(P.carry){P.carry.held=fals
 function caught(){if(mode!=='play')return;mode='caught';caughtT=55}
 const overlap=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
 function missed(w){room.tm=(room.tm||0)+(w||1);room.misses=(room.misses||0)+(w||1);if(room.misses>=5){room.misses=0;hint(true)}}
-const SKIPFILES={intake:['z'],sorting:['noir'],normline:['norm'],balance:['center'],bell:['curve'],error:['sem'],relbay:['relTypes'],length:['relFactors'],vault:['valTypes'],screen:['sensSpec'],items:['items'],fair:['bias'],archive:['intake'],helmet:['wechsler'],inkblot:['projective'],truefalse:['mmpi'],mindwin:['mse'],dsm:['dsm'],net:['risk'],recruit:['hyp'],sampling:['sampling'],wheel:['assign'],blind:['blind'],sabotage:['threatsInt'],watched:['threatsExt'],jfile:['designs'],sea:['descinf'],corr:['corr'],court:['pvals'],power:['power'],chooser:['tests'],core:['regress'],tail:['qual'],listen:['traditions'],bridge:['trust'],streams:['mixed'],kitchen:['progeval'],consent:['irb'],nursery:['piagetSM','freud'],firstfloors:['erik1'],fit:['temper'],nanny:[],strange:['attach'],mountains:['preop'],pour:['conserve'],scaffold:['zpd'],bobo:['learning'],seriation:['concrete'],parenting:['baumrind'],moral:['kohlberg'],pendulum:['formal'],audience:['elkind'],wigs:['marcia'],nest:['bronf'],pairs:['erik6'],garden:['erik7'],library:['aging'],tide:['grief'],attic:['erik8'],clinic:['microskills'],glass:['personcentered'],opera:['gestalt'],desert:['existential'],factory:['cbt'],abc:['rebt'],ladder:['behavioral'],station:['reality'],basement:['psychoanalytic'],carnival:['adlerian'],clockwork:['family'],dawn:['sfbt'],archive:['narrative'],lighthouse:['mi'],mirrorroom:['helping'],guild:['emicetic'],towers:['worldview'],hofstede:['hofstede'],vacant:['humility'],spiral:['cross'],pool:['identitymodels'],harbor:['acculturation'],table:['familycult'],beams:['privilege'],gallery:['micro'],broach:['broaching'],names:['distress'],compass:['msjcc'],greenroom:['confidentiality'],afterparty:['dualrel'],valeoffice:[],riasec:['holland'],spices:['careertheories'],rainbow:['superls'],casting:['grpform'],storm:['grptrans'],curtain:['grpwork']};
+const SKIPFILES={intake:['z'],sorting:['noir'],normline:['norm'],balance:['center'],bell:['curve'],error:['sem'],relbay:['relTypes'],length:['relFactors'],vault:['valTypes'],screen:['sensSpec'],items:['items'],fair:['bias'],archive:['intake'],helmet:['wechsler'],inkblot:['projective'],truefalse:['mmpi'],mindwin:['mse'],dsm:['dsm'],net:['risk'],recruit:['hyp'],sampling:['sampling'],wheel:['assign'],blind:['blind'],sabotage:['threatsInt'],watched:['threatsExt'],jfile:['designs'],sea:['descinf'],corr:['corr'],court:['pvals'],power:['power'],chooser:['tests'],core:['regress'],tail:['qual'],listen:['traditions'],bridge:['trust'],streams:['mixed'],kitchen:['progeval'],consent:['irb'],nursery:['piagetSM','freud'],firstfloors:['erik1'],fit:['temper'],nanny:[],strange:['attach'],mountains:['preop'],pour:['conserve'],scaffold:['zpd'],bobo:['learning'],seriation:['concrete'],parenting:['baumrind'],moral:['kohlberg'],pendulum:['formal'],audience:['elkind'],wigs:['marcia'],nest:['bronf'],pairs:['erik6'],garden:['erik7'],library:['aging'],tide:['grief'],attic:['erik8'],clinic:['microskills'],glass:['personcentered'],opera:['gestalt'],desert:['existential'],factory:['cbt'],abc:['rebt'],ladder:['behavioral'],station:['reality'],basement:['psychoanalytic'],carnival:['adlerian'],clockwork:['family'],dawn:['sfbt'],archive:['narrative'],lighthouse:['mi'],mirrorroom:['helping'],guild:['emicetic'],towers:['worldview'],hofstede:['hofstede'],vacant:['humility'],spiral:['cross'],pool:['identitymodels'],harbor:['acculturation'],table:['familycult'],beams:['privilege'],gallery:['micro'],broach:['broaching'],names:['distress'],compass:['msjcc'],greenroom:['confidentiality'],afterparty:['dualrel'],valeoffice:[],riasec:['holland'],spices:['careertheories'],rainbow:['superls'],casting:['grpform'],storm:['grptrans'],curtain:['grpwork'],alley:['tarasoff'],records:['recordsreq'],tapes:['consentform'],presses:['press']};
 function hint(auto){if(mode!=='play'&&mode!=='caught')return;const hs=room.hints||[];if(!hs.length)return;
   if(!auto&&(room.hintsSeen||0)>=hs.length){$('skip').hidden=false;paused=true;return}
   think(hs[Math.min(hintLvl,hs.length-1)],9000,true);if(!auto)room.hintsSeen=(room.hintsSeen||0)+1;hintLvl=Math.min(hintLvl+1,hs.length-1);$('bHint').classList.remove('pulse');
@@ -4801,7 +4965,7 @@ function drawLiftEnd(t){
   if(endT>240){ctx.globalAlpha=Math.min(1,(endT-240)/80);sign(W/2,90,'"which one is the real June?"',18,'#ffb3cb');ctx.globalAlpha=1}
   if(endT>330){ctx.globalAlpha=Math.min(1,(endT-330)/60);sign(W/2,490,'NEXT STOP: THE MEAN ENGINE',13,'rgba(140,240,235,.85)');ctx.globalAlpha=1}
 }
-function drawEnd(t){(CHAPTERS[chI].end==='mirror'?drawMirror:CHAPTERS[chI].end==='helmet'?drawHelmetEnd:CHAPTERS[chI].end==='lift'?drawLiftEnd:CHAPTERS[chI].end==='engine'?drawEngineEnd:CHAPTERS[chI].end==='tail'?drawTailEnd:CHAPTERS[chI].end==='crib'?drawCribEnd:CHAPTERS[chI].end==='wren'?drawWrenEnd:CHAPTERS[chI].end==='roof'?drawRoofEnd:CHAPTERS[chI].end==='g1'?drawG1:CHAPTERS[chI].end==='g2'?drawG2:CHAPTERS[chI].end==='g3'?drawG3:CHAPTERS[chI].end==='g4'?drawG4:CHAPTERS[chI].end==='m1'?drawM1:CHAPTERS[chI].end==='m2'?drawM2:CHAPTERS[chI].end==='m3'?drawM3:CHAPTERS[chI].end==='e1'?drawE1:CHAPTERS[chI].end==='n1'?drawN1:CHAPTERS[chI].end==='en1'?drawEN1:drawFall)(t);if(mode==='end'&&++endT===430)openNotebook()}
+function drawEnd(t){(CHAPTERS[chI].end==='mirror'?drawMirror:CHAPTERS[chI].end==='helmet'?drawHelmetEnd:CHAPTERS[chI].end==='lift'?drawLiftEnd:CHAPTERS[chI].end==='engine'?drawEngineEnd:CHAPTERS[chI].end==='tail'?drawTailEnd:CHAPTERS[chI].end==='crib'?drawCribEnd:CHAPTERS[chI].end==='wren'?drawWrenEnd:CHAPTERS[chI].end==='roof'?drawRoofEnd:CHAPTERS[chI].end==='g1'?drawG1:CHAPTERS[chI].end==='g2'?drawG2:CHAPTERS[chI].end==='g3'?drawG3:CHAPTERS[chI].end==='g4'?drawG4:CHAPTERS[chI].end==='m1'?drawM1:CHAPTERS[chI].end==='m2'?drawM2:CHAPTERS[chI].end==='m3'?drawM3:CHAPTERS[chI].end==='e1'?drawE1:CHAPTERS[chI].end==='n1'?drawN1:CHAPTERS[chI].end==='en1'?drawEN1:CHAPTERS[chI].end==='ec1'?drawEC1:drawFall)(t);if(mode==='end'&&++endT===430)openNotebook()}
 
 /* ---------- notebook recall ---------- */
 let rq=0,rscore=0,rorder=[];
@@ -4824,7 +4988,7 @@ function renderNB(){
 /* ---------- hub ---------- */
 function showHub(){
   mode='hub';paused=false;$('skipPill').hidden=true;$('hub').hidden=false;$('hud').hidden=true;$('pad').hidden=true;$('thought').classList.remove('on');$('notebook').hidden=true;
-  const WINGS=['Wing one: Assessment and Research · Outlier','Wing two: Development · The Dollhouse','Wing three: Counseling · The Gospel Rooms','Wing four: Culture · The Mirror District','Wing five: Ethics · The Hearing (demo first)','Wing six: Career · The Night Shift (demo first)','Wing seven: Group · The Ensemble (demo first)'];
+  const WINGS=['Wing one: Assessment and Research · Outlier','Wing two: Development · The Dollhouse','Wing three: Counseling · The Gospel Rooms','Wing four: Culture · The Mirror District','Wing five: Ethics · The Hearing','Wing six: Career · The Night Shift (demo first)','Wing seven: Group · The Ensemble (demo first)'];
   $('wings').innerHTML=WINGS.map((wn,w)=>`<section class="wing"><h3>${wn}</h3><div class="chs">`+CHAPTERS.map((c,i)=>{if((c.wing||0)!==w)return'';const live=!!c.rooms,inProg=live&&save.active&&save.ch===i;
     const st=(!live?'Coming soon':inProg?'Continue':save.done[c.id]?`Done · memory ${save.best[c.id]||0}/${c.recall.length}`:'Play')+(live&&c.test?' · Test':'');
     return`<button class="ch" ${live?'':'disabled'} data-i="${i}"><span class="n">${c.n}</span><span class="t"><b>${c.t}</b><span>${c.s}</span></span><span class="s">${st}</span></button>`}).join('')+'</div></section>').join('');
