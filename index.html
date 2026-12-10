@@ -119,7 +119,7 @@ h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;margin:0
 <div id="hub" class="ov">
   <h1>Out<b>l</b>ier</h1>
   <p class="sub">The Institute is waiting for you to be average.</p>
-  <div class="hubrow"><button class="btn" id="hFiles">Case files</button><button class="btn" id="hSet">Settings</button><button class="btn" id="hDev">The Dollhouse ↓</button><button class="btn" id="hGos">The Gospel Rooms ↓</button><button class="btn" id="hMir">The Mirror District ↓</button><button class="btn" id="hEth">The Hearing ↓</button><button class="btn" id="hCar">Career demo ↓</button><button class="btn main" id="hGrp">Group demo ↓</button></div>
+  <div class="hubrow"><button class="btn" id="hFiles">Case files</button><button class="btn" id="hSet">Settings</button><button class="btn" id="hDev">The Dollhouse ↓</button><button class="btn" id="hGos">The Gospel Rooms ↓</button><button class="btn" id="hMir">The Mirror District ↓</button><button class="btn" id="hEth">The Hearing ↓</button><button class="btn" id="hCar">The Night Shift ↓</button><button class="btn main" id="hGrp">Group demo ↓</button></div>
   <div id="wings"></div>
   <p class="later">Chapters marked Test are new: play them and tell Claude what you think. Three more wings open later: Ethics, Career and Group.</p>
   <p class="later">Play sideways. Move, jump, and tap the hand to use things. Stuck? Tap the light bulb for a hint.<span class="keys"> Keyboard: arrows or A/D, Space to jump, E to use, H for a hint, J for case files.</span></p>
@@ -920,7 +920,37 @@ const FILES=[
   why:'Understanding the standard of care helps counselors protect clients and themselves.',
   ex:'<b>Licensure</b> (state law; required to practice) vs. <b>certification</b> (voluntary credential, like the NCC from NBCC). Licensing boards protect the public and can discipline or revoke licenses. Counselors cooperate with ethics investigations (ACA I.3). Common claims: sexual misconduct, breaches of confidentiality, failure to prevent suicide, practicing outside competence. Liability insurance and good documentation matter.',
   trap:'A bad outcome alone isn\'t malpractice; the counselor must have breached the standard of care and caused the damage.',
-  say:'A client says your counseling harmed her. What would she need to prove?'}
+  say:'A client says your counseling harmed her. What would she need to prove?'},
+ {id:'sltcdm',ch:23,t:'Krumboltz: social learning and planned happenstance',w:'Career 1: the claw machine',
+  what:'<b>Krumboltz\'s social learning theory of career decision making</b>: four factors shape careers: <b>genetic endowment</b> and special abilities, <b>environmental conditions</b> and events, <b>learning experiences</b> (instrumental and associative), and <b>task approach skills</b>.',
+  why:'Careers are learned, so counselors can help clients learn new skills, beliefs and behaviors.',
+  ex:'<b>Planned happenstance</b> (Mitchell, Levin & Krumboltz): unplanned events are normal and useful. Five skills turn chance into opportunity: <b>curiosity, persistence, flexibility, optimism, risk-taking</b>. The <b>Career Beliefs Inventory</b> finds beliefs that block decisions.',
+  trap:'Krumboltz = learning; Holland = fit; Super = development over the life span.',
+  say:'Give an example of each happenstance skill.'},
+ {id:'careerassess',ch:23,t:'Career assessments',w:'Career 1: the dish pit',
+  what:'<b>Interests</b>: Strong Interest Inventory (compares your interests with people satisfied in occupations; gives General Occupational Themes using RIASEC), Self-Directed Search (self-administered, self-scored Holland code), Campbell Interest and Skill Survey. <b>Personality</b>: MBTI. <b>Values</b>: card sorts, Minnesota Importance Questionnaire. <b>Beliefs</b>: Career Beliefs Inventory.',
+  why:'Choose the tool that fits the client\'s question, and use results as a starting point for conversation.',
+  ex:'Interest inventories don\'t measure ability. Aptitude/ability tests (like the ASVAB) are different. Clinical tests (MMPI-3, BDI-II, WAIS) aren\'t career tools.',
+  trap:'The Strong compares you to people in occupations; the SDS gives your own Holland code.',
+  say:'A client wants to know which careers fit her interests. Which tools could you use?'},
+ {id:'cip',ch:23,t:'Cognitive Information Processing (CIP)',w:'Career 1: the stockroom pyramid',
+  what:'<b>CIP</b> (Peterson, Sampson, Reardon, Lenz): career problem-solving is a learnable skill. The <b>pyramid of information processing</b>: self-knowledge and occupational knowledge at the base, decision-making skills (CASVE) in the middle, executive processing (metacognitions) on top.',
+  why:'Negative thoughts at the top (like "I always choose wrong") can block the whole process.',
+  ex:'The <b>CASVE cycle</b>: <b>C</b>ommunication (noticing a gap), <b>A</b>nalysis (understanding self and options), <b>S</b>ynthesis (expanding, then narrowing options), <b>V</b>aluing (weighing and choosing), e<b>X</b>ecution (acting). The Career Thoughts Inventory measures dysfunctional career thoughts.',
+  trap:'Executive processing is the top of the pyramid, not the base.',
+  say:'Walk a client who just lost a job through the CASVE cycle.'},
+ {id:'twa',ch:23,t:'Theory of Work Adjustment (TWA)',w:'Career 1: the seesaw',
+  what:'<b>Dawis & Lofquist</b> (Minnesota Theory of Work Adjustment): a person-environment fit theory. <b>Satisfaction</b>: the work environment meets the worker\'s needs and values. <b>Satisfactoriness</b>: the worker meets the job\'s requirements. When both are present, the worker stays: <b>tenure</b>.',
+  why:'Job problems can come from either side: unmet needs or unmet requirements.',
+  ex:'Six work values: achievement, comfort, status, altruism, safety, autonomy. Tools: Minnesota Importance Questionnaire, Minnesota Satisfaction Questionnaire.',
+  trap:'Satisfaction = worker\'s side; satisfactoriness = employer\'s side.',
+  say:'A client loves her job, but her boss is unhappy with her. Which part of TWA is the problem?'},
+ {id:'construction',ch:23,t:'Career construction theory (Savickas)',w:'Career 1: the jukebox',
+  what:'<b>Savickas</b>: people construct their careers through the stories they tell. <b>Life themes</b> connect past, present and future. The <b>Career Construction Interview</b> asks about role models, favorite magazines/TV/websites, a favorite story, a favorite saying, and early recollections.',
+  why:'It turns a client\'s own story into direction, useful for career transitions and uncertainty.',
+  ex:'<b>Career adaptability</b> (the 4 Cs): <b>concern</b> (about the future), <b>control</b> (ownership), <b>curiosity</b> (exploring), <b>confidence</b> (self-efficacy). It grew out of Super\'s career maturity.',
+  trap:'Career construction is narrative and postmodern, not a matching test.',
+  say:'Ask yourself the five Career Construction Interview questions.'}
 ];
 function unlock(id){
   if(!id||save.files.includes(id))return;save.files.push(id);persist();
@@ -934,7 +964,7 @@ function fileHTML(f){return`<section class="file"><h3>${f.t}</h3><p class="where
   <div class="fp key"><b>Exam trap.</b> ${f.trap}</div>
   <details class="say"><summary>Say it back</summary><p>${f.say}</p><p class="hintline">Answer it out loud or in your head before you look anything up. Explaining it in your own words is what makes it stick.</p></details></section>`}
 function renderJournal(){
-  const groups=[[1,'Chapter 1: Intake'],[2,'Chapter 2: The Calibration Floor'],[3,'Chapter 3: The Specimen Archive'],[4,'Chapter 4: The Trial Floors'],[5,'Chapter 5: The Mean Engine'],[6,'Chapter 6: The Tail'],[7,'Dollhouse 1: The Nursery'],[8,'Dollhouse 2: The Schoolhouse'],[9,'Dollhouse 3: The Upper Floors'],[10,'Gospel Rooms 1: Intake'],[11,'Gospel Rooms 2: The Machine'],[12,'Gospel Rooms 3: The Basement'],[13,'Gospel Rooms 4: The Last Session'],[14,'Mirror District 1: The Rotating Quarter'],[15,'Mirror District 2: The Mirrored Streets'],[16,'Mirror District 3: The Glass Ministry'],[17,'Ethics demo'],[18,'Career demo'],[19,'Group demo'],[20,'Ethics 1: Off the Record'],[21,'Ethics 2: The Lines'],[22,'Ethics 3: The Hearing']];
+  const groups=[[1,'Chapter 1: Intake'],[2,'Chapter 2: The Calibration Floor'],[3,'Chapter 3: The Specimen Archive'],[4,'Chapter 4: The Trial Floors'],[5,'Chapter 5: The Mean Engine'],[6,'Chapter 6: The Tail'],[7,'Dollhouse 1: The Nursery'],[8,'Dollhouse 2: The Schoolhouse'],[9,'Dollhouse 3: The Upper Floors'],[10,'Gospel Rooms 1: Intake'],[11,'Gospel Rooms 2: The Machine'],[12,'Gospel Rooms 3: The Basement'],[13,'Gospel Rooms 4: The Last Session'],[14,'Mirror District 1: The Rotating Quarter'],[15,'Mirror District 2: The Mirrored Streets'],[16,'Mirror District 3: The Glass Ministry'],[17,'Ethics demo'],[18,'Career demo'],[19,'Group demo'],[20,'Ethics 1: Off the Record'],[21,'Ethics 2: The Lines'],[22,'Ethics 3: The Hearing'],[23,'Career 1: Graveyard Shift']];
   $('jlist').innerHTML=groups.map(([c,name])=>`<h3 class="jch">${name}</h3>`+FILES.filter(f=>f.ch===c).map(f=>save.files.includes(f.id)?fileHTML(f):`<section class="file locked"><h3>Locked file</h3><p class="where">Keep exploring the Institute.</p></section>`).join('')+(c===3?podLog():'')).join('');
 }
 function podLog(){const got=save.pods||[];return`<section class="file"><h3>Specimen log: ${got.length} of 12</h3><p class="where">Collected from the glass pods in Chapter 3</p><ul>${PODS.map((p,i)=>got.includes(i)?`<li><b>${p.n}</b>: ${p.f}</li>`:`<li class="lockedli">Not logged yet</li>`).join('')}</ul><p class="fp"><b>Also on the shelves:</b> WPPSI (young children), WJ and WRAT and KTEA (achievement), ACT and GRE (aptitude), MCMI-IV, 16PF and CPI (personality), BAI, PHQ-9 and GAD-7, AUDIT and CAGE and SASSI (substance use), MoCA and MMSE (cognitive screening), C-SSRS (suicide risk).</p></section>`}
@@ -5136,6 +5166,148 @@ function drawEC3(t){ctx.fillStyle=grad(0,H,'#e8e8ec','#7a7a84');ctx.fillRect(0,0
   if(endT>130){ctx.globalAlpha=Math.min(1,(endT-130)/70);tb(W/2,100,580,'I was never on trial. I was the witness. Every rewind was a rehearsal. The Retouch cracks, and I let it.',14,'#7a2a4a');ctx.globalAlpha=1}
   if(endT>280){ctx.globalAlpha=Math.min(1,(endT-280)/60);tb(W/2,470,520,'THE HEARING IS OVER. END OF THE ETHICS WING.',12,'#7a2a4a');ctx.globalAlpha=1}}
 
+/* ================= career full wing: chapter 1, graveyard shift ================= */
+const CLAWT=[{t:'Mia chatted with a stranger on the bus, asked what he did, and got an internship.',g:1,s:'CURIOSITY'},{t:'Leo applied to 40 bakeries. Number 41 said yes.',g:1,s:'PERSISTENCE'},{t:'Her dream job closed, so Ana tried the job next to it. She loves it.',g:1,s:'FLEXIBILITY'},{t:'Raj lost his job and thought, "Maybe this opens a door."',g:1,s:'OPTIMISM'},{t:'Kim auditioned for a role she wasn\'t "ready" for. She got it.',g:1,s:'RISK-TAKING'},{t:'A stranger offered Tom a job lead. He ignored it.',g:0},{t:'Sue got one "no" and never applied anywhere again.',g:0},{t:'Ben assumed the opening wasn\'t for "someone like him" and didn\'t ask.',g:0}];
+const DQ=[{q:'"Which jobs do people with interests like mine usually enjoy?"',a:'STRONG INTEREST INVENTORY'},{q:'"I want to find my Holland code at home and score it myself."',a:'SELF-DIRECTED SEARCH (SDS)'},{q:'"Am I an introvert or an extravert? Thinking or feeling?"',a:'MYERS-BRIGGS (MBTI)'},{q:'"What do I care about most in a job: money, helping, freedom?"',a:'VALUES CARD SORT'},{q:'"I keep thinking I\'m not smart enough for college. What beliefs are holding me back?"',a:'CAREER BELIEFS INVENTORY'}];
+const BUBL=['STRONG INTEREST INVENTORY','SELF-DIRECTED SEARCH (SDS)','MYERS-BRIGGS (MBTI)','VALUES CARD SORT','CAREER BELIEFS INVENTORY','MMPI-3','BECK DEPRESSION INVENTORY','WAIS (IQ TEST)'];
+const CIPCR=[{label:'SELF-KNOWLEDGE (WHO AM I?)',lv:0},{label:'OCCUPATIONAL KNOWLEDGE (WHAT\'S OUT THERE?)',lv:0},{label:'DECISION-MAKING SKILLS (CASVE)',lv:1},{label:'EXECUTIVE PROCESSING (THINKING ABOUT MY THINKING)',lv:2},{label:'LUCK',lv:-1},{label:'WHATEVER MY PARENTS WANT',lv:-1}];
+const CASVE=[{k:'C',n:'COMMUNICATION',d:'Notice the gap: "Something has to change."'},{k:'A',n:'ANALYSIS',d:'Learn about yourself and your options.'},{k:'S',n:'SYNTHESIS',d:'Expand the options, then narrow them down.'},{k:'V',n:'VALUING',d:'Weigh each option, choose one.'},{k:'E',n:'EXECUTION',d:'Make a plan and act on it.'}];
+const TWAW=[{label:'PAY THAT MEETS HER NEEDS',s:'L'},{label:'RECOGNITION FOR HER WORK',s:'L'},{label:'INDEPENDENCE ON THE JOB',s:'L'},{label:'SHE HAS THE WELDING SKILLS',s:'R'},{label:'SHE SHOWS UP ON TIME',s:'R'},{label:'SHE LEARNS NEW EQUIPMENT FAST',s:'R'}];
+const RECS=[{id:'rec_concern',x:260,fy:FLOOR-85,t:'A record: CONCERN. Thinking about your future, and caring what happens in it.'},{id:'rec_control',x:620,fy:FLOOR-165,t:'A record: CONTROL. Owning your career decisions instead of waiting for them.'},{id:'rec_curiosity',x:900,fy:FLOOR,t:'A record: CURIOSITY. Exploring yourself and the world of work.'},{id:'rec_confidence',x:1180,fy:FLOOR-85,t:'A record: CONFIDENCE. Believing you can do what it takes.'}];
+const ROOMS23=[
+/* ---------- 1 the claw machine: Krumboltz ---------- */
+{ name:'clawmachine',nite:1,w:1700,c0:'#1c1e24',c1:'#0b0c10',spawn:60,card:'3:06 a.m. The claw machine in the corner only takes tokens nobody has.',
+  hints:["Stand at the claw's control panel and tap the hand button to take control. Left and right move the claw; the hand button drops it.","Each ticket is a chance event. Grab the five where someone turned chance into opportunity (Krumboltz's happenstance skills). Three are people who let the chance slip.","Skills: curiosity, persistence, flexibility, optimism, risk-taking."],
+  init(){this.th=trig([[60,"The diner at 3 a.m. Booth 6 is already in his seat. Mr. Ash. He nods at me like we do this every night."],[700,"A claw machine full of glowing tickets. The sign says WIN A FUTURE. It takes no coins."]]);const d=!!save.run.sltcdm;const ord=shuffle(CLAWT.map((c,i)=>i));this.tk=ord.map((k,i)=>Object.assign({},CLAWT[k],{x:960+i*62,got:d&&CLAWT[k].g,bad:false}));this.cl={on:false,x:1100,y:0,st:'idle',hold:null};this.good=d?5:0},
+  panel:880,
+  solids(){const s=solidsOf([[0,1700]]);if(this.good<5)s.push({x:1560,y:FLOOR-320,w:26,h:320});return s},
+  items(){if(this.good>=5)return[];const c=this.cl;if(c.on)return[{x:P.x+11,y:FLOOR-120,act:()=>{if(c.st==='idle'){c.st='down'}}}];return[{x:this.panel,y:FLOOR-120,act:()=>{c.on=true;c.px=P.x;think("Left and right move the claw. The hand button drops it.",3500)}}]},
+  update(){const c=this.cl;if(!c.on)return;P.x=c.px;P.vx=0;if(c.st==='idle'){if(key.left)c.x=Math.max(960,c.x-2.4);if(key.right)c.x=Math.min(1420,c.x+2.4)}else if(c.st==='down'){c.y+=4;if(c.y>=150){c.st='up';const t=this.tk.find(t=>!t.got&&!t.bad&&Math.abs(t.x-c.x)<22);c.hold=t||null}}else if(c.st==='up'){c.y-=4;if(c.y<=0){c.y=0;c.st='idle';c.on=false;const t=c.hold;c.hold=null;if(t){if(t.g){t.got=true;this.good++;think('WIN: '+t.t+' That\'s '+t.s+'.'+(this.good>=5?' Five futures won. The machine goes dark.':''),7000);if(this.good>=5){save.run.sltcdm=1;persist();unlock('sltcdm')}}else{t.bad=true;missed(.5);think('The ticket crumbles: '+t.t+' Chance only becomes opportunity if you act on it.',7000)}}else think('The claw comes up empty.',2500)}}},
+  far(t){},
+  mid(t){nightBg(1700,t,'diner');neonSign(260,90,'THE NIGHT SHIFT',22,'#ff5f7a');tb(280,150,340,'KRUMBOLTZ: CAREERS COME FROM LEARNING EXPERIENCES. PLANNED HAPPENSTANCE: CURIOSITY, PERSISTENCE, FLEXIBILITY, OPTIMISM AND RISK-TAKING TURN CHANCE INTO OPPORTUNITY.',10,'#ffd166');
+    rr(this.panel-30,FLOOR-70,60,70,6,'#3a3a44');ctx.fillStyle='#ff5f7a';ctx.beginPath();ctx.arc(this.panel,FLOOR-60,8,0,7);ctx.fill();rect(this.panel-2,FLOOR-90,4,24,'#c8c8d0');
+    rr(930,FLOOR-330,520,330,10,'rgba(40,40,60,.75)');ctx.strokeStyle='#ffd166';ctx.lineWidth=3;ctx.strokeRect(930,FLOOR-330,520,330);neonSign(1190,FLOOR-345,'WIN A FUTURE',14,'#ffd166');rr(940,FLOOR-110,500,100,6,'rgba(20,20,30,.9)');
+    this.tk.forEach(t=>{if(t.got||t.bad)return;rr(t.x-20,FLOOR-40,40,26,3,'#ffd166');glowDot(t.x,FLOOR-27,24,'rgba(255,209,102,.4)')});
+    const c=this.cl,cy=FLOOR-320+c.y;rect(c.x-1,FLOOR-330,2,c.y+10,'#c8c8d0');rr(c.x-16,cy,32,10,3,'#c8c8d0');ctx.strokeStyle='#c8c8d0';ctx.lineWidth=3;line(c.x-14,cy+10,c.x-18,cy+26);line(c.x+14,cy+10,c.x+18,cy+26);if(c.hold)rr(c.x-18,cy+20,36,22,3,'#ffd166');
+    if(c.on&&c.st==='idle'){const t=this.tk.find(t=>!t.got&&!t.bad&&Math.abs(t.x-c.x)<22);if(t)tb(1190,180,320,'"'+t.t+'"',11,'#ffd166')}
+    rr(1500,FLOOR-70,140,70,6,'#7a2a30');patron(1570,FLOOR,{sit:true,c:'#6a6a70',hair:'#c8c8c8'});tp(1570,FLOOR-100,'BOOTH 6',8,'#7a2a30');
+    if(this.good<5)rr(1560,FLOOR-320,26,320,4,'rgba(60,60,70,.8)');
+    tile(1700)},
+  exitOpen(){return this.good>=5} },
+
+/* ---------- 2 the dish pit: career assessments ---------- */
+{ name:'dishpit',nite:1,w:1700,c0:'#1c1e24',c1:'#0b0c10',spawn:60,card:'The dishwater bubbles up with every test ever written.',
+  hints:["Customers' questions come in one at a time on the ticket. Bubbles rise from the sink, each holding a test. Pop the bubble with the test that answers the question.","Some bubbles aren't career tests at all (MMPI-3, Beck, WAIS). Climb the shelves to reach high bubbles.","Strong = compare interests to people in jobs. SDS = self-scored Holland code. MBTI = personality type. Values card sort = what matters. Career Beliefs Inventory = beliefs that block you."],
+  init(){this.th=trig([[60,"The dish pit. The sink is full to the ceiling with bubbles, and inside each one, a little test booklet turns its pages."]]);const d=!!save.run.careerassess;this.q=d?5:0;this.bb=BUBL.map((n,i)=>({n,lane:300+i*130,ph:i*47}))},
+  shelves:[[420,FLOOR-85,110],[700,FLOOR-160,110],[1000,FLOOR-85,110]],
+  by(b){return FLOOR-20-((T*.55+b.ph*3)%330)},
+  solids(){const s=solidsOf([[0,1700]]);this.shelves.forEach(([x,y,w])=>s.push({x,y,w,h:10}));if(this.q<5)s.push({x:1560,y:FLOOR-320,w:26,h:320});return s},
+  items(){if(this.q>=5)return[];const it=[];this.bb.forEach(b=>{const y=this.by(b);if(Math.abs(y-(P.y+20))<50)it.push({x:b.lane,y,act:()=>{const Q=DQ[this.q];if(b.n===Q.a){this.q++;b.ph+=37;think('POP. '+b.n+'. '+['It compares your interests with people who are happy in different occupations.','You take it and score it yourself, and it gives your Holland code.','A personality-type measure, not a test of ability or interests.','Sorting cards by what matters most: a values tool.','Krumboltz\'s tool for finding beliefs that block career decisions.'][this.q-1]+(this.q>=5?' The sink drains.':''),8000);if(this.q>=5){save.run.careerassess=1;persist();unlock('careerassess')}}else{b.ph+=37;missed(.4);think(b.n+(['MMPI-3','BECK DEPRESSION INVENTORY','WAIS (IQ TEST)'].includes(b.n)?' isn\'t a career test.':' doesn\'t answer this question.'),5000)}}})});return it},
+  far(t){},
+  mid(t){nightBg(1700,t,'stove');tb(300,130,340,'CAREER ASSESSMENT: INTERESTS (STRONG, SDS), PERSONALITY (MBTI), VALUES (CARD SORTS), BELIEFS (CAREER BELIEFS INVENTORY). PICK THE TOOL THAT FITS THE QUESTION.',10,'#4ad0d8');
+    this.shelves.forEach(([x,y,w])=>{rr(x,y,w,10,2,'#5a5048');rect(x+6,y+10,4,FLOOR-y-10,'rgba(90,80,72,.6)')});
+    rr(260,FLOOR-50,1100,50,6,'#4a4a52');rr(270,FLOOR-44,1080,20,4,'rgba(150,190,210,.5)');
+    this.bb.forEach(b=>{const y=this.by(b);bubble(b.lane,y,24,T);tb(b.lane,y-34,120,b.n,8,'#4ad0d8')});
+    if(this.q<5){rr(1350,80,260,130,4,'#f4eee0');sign(1480,100,'CUSTOMER '+(this.q+1)+' OF 5',11,'#b8323f');tb(1480,160,240,DQ[this.q].q,10,'#f4eee0')}
+    if(this.q<5)rr(1560,FLOOR-320,26,320,4,'rgba(60,60,70,.8)');
+    tile(1700)},
+  exitOpen(){return this.q>=5} },
+
+/* ---------- 3 the stockroom pyramid: CIP and CASVE ---------- */
+{ name:'pyramid',nite:1,w:2000,c0:'#1c1e24',c1:'#0b0c10',spawn:60,card:'The stockroom wall is too high. You\'ll have to build your way up.',
+  hints:["Build the pyramid of career decision-making out of crates, bottom to top, so you can climb over the wall. Base: self-knowledge and occupational knowledge. Middle: decision-making skills. Top: executive processing.","Two crates are junk: luck, and whatever your parents want.","Over the wall, the CASVE stations are out of order. Ring them in order: Communication, Analysis, Synthesis, Valuing, Execution."],
+  init(){this.th=trig([[60,"The stockroom. A wall of boxes taller than me. On my side, six crates, stenciled with words."],[1250,"Five service bells on five counters, scattered like someone moved them in the night."]]);const d=!!save.run.cip;const P0=[[180,FLOOR],[300,FLOOR],[420,FLOOR-85],[540,FLOOR],[640,FLOOR-85],[760,FLOOR]];const ord=shuffle([0,1,2,3,4,5]);this.cr=ord.map((k,i)=>Object.assign({},CIPCR[k],{x:P0[i][0],fy:P0[i][1],hx:P0[i][0],hfy:P0[i][1],placed:d&&CIPCR[k].lv>=0}));this.slot=d?[1,1,1,1]:[0,0,0,0];this.seq=d?5:0;this.bell=shuffle([0,1,2,3,4])},
+  shelves:[[380,FLOOR-85,90],[600,FLOOR-85,90]],
+  sl:[[900,FLOOR-50],[950,FLOOR-50],[925,FLOOR-100],[925,FLOOR-150]],
+  bx:i=>1250+i*130,
+  solids(){const s=solidsOf([[0,2000]]);this.shelves.forEach(([x,y,w])=>s.push({x,y,w,h:10}));this.sl.forEach(([x,y],i)=>{if(this.slot[i])s.push({x:x-24,y,w:48,h:50})});s.push({x:1010,y:FLOOR-235,w:80,h:235});if(this.seq<5)s.push({x:1900,y:FLOOR-320,w:26,h:320});return s},
+  nextSlot(){if(!this.slot[0]||!this.slot[1])return'base';if(!this.slot[2])return'mid';if(!this.slot[3])return'top';return null},
+  items(){const it=[];const ns=this.nextSlot();if(ns){if(P.carry)return[{x:925,y:FLOOR-120,act:()=>{const c=P.carry;P.carry=null;c.held=false;const want=ns==='base'?0:ns==='mid'?1:2;if(c.lv===want){c.placed=true;const i=ns==='base'?(this.slot[0]?1:0):ns==='mid'?2:3;this.slot[i]=1;think(c.label+'. '+(ns==='top'?'The pyramid is built: knowledge at the base, decisions in the middle, thinking about your thinking at the top.':'Stacked.'),6000)}else{homeOf(c);missed();think(c.lv<0?c.label+' isn\'t part of the pyramid. Good career decisions are built from knowledge and skills.':'That one goes '+(c.lv===0?'at the base':c.lv===1?'in the middle':'on top')+'. Build from the bottom up.',6500)}}}];it.push(...pickables(this.cr,c=>holdItem(c)));return it}
+    if(this.seq<5)CASVE.forEach((c,i)=>{it.push({x:this.bx(this.bell[i]),y:FLOOR-120,act:()=>{if(i===this.seq){this.seq++;think('DING. '+c.n+': '+c.d+(this.seq>=5?' The cycle is complete, and it can start over when needed.':''),5500);if(this.seq>=5){save.run.cip=1;persist();unlock('cip')}}else if(i<this.seq){think(c.n+' is already done.',2500)}else{this.seq=0;missed(.4);think('Out of order. The bells go silent, and I start the cycle over. It begins with noticing the gap.',5500)}}})});return it},
+  drop(){dropHome()},
+  far(t){},
+  mid(t){nightBg(2000,t,'spices',{});tb(300,130,340,'COGNITIVE INFORMATION PROCESSING (PETERSON, SAMPSON, REARDON): THE PYRAMID OF INFORMATION PROCESSING AND THE CASVE CYCLE.',10,'#ffd166');
+    this.shelves.forEach(([x,y,w])=>{rr(x,y,w,10,2,'#5a5048');rect(x+6,y+10,4,FLOOR-y-10,'rgba(90,80,72,.6)')});
+    this.sl.forEach(([x,y],i)=>{if(this.slot[i]){rr(x-24,y,48,50,3,'#a07a4c');rect(x-24,y+22,48,3,'rgba(0,0,0,.3)')}else{ctx.strokeStyle='rgba(255,209,102,.35)';ctx.setLineDash([4,4]);ctx.strokeRect(x-24,y,48,50);ctx.setLineDash([])}});
+    rr(1010,FLOOR-235,80,235,4,'#5a4a3a');for(let k=0;k<6;k++)rect(1010,FLOOR-235+k*40,80,2,'rgba(0,0,0,.35)');
+    const near=nearTag(this.cr,c=>!c.held&&!c.placed);this.cr.forEach(c=>{if(c.held||c.placed)return;rr(c.x-22,c.fy-40,44,40,3,c.lv<0?'#6a5a5a':'#a07a4c');rect(c.x-22,c.fy-22,44,3,'rgba(0,0,0,.3)');if(c===near&&!P.carry)drawTag(c.x,c.fy-46,c.label)});if(P.carry)rr(P.x-11,P.y-40,44,36,3,'#a07a4c');
+    CASVE.forEach((c,i)=>{const x=this.bx(this.bell[i]),done=i<this.seq;rr(x-34,FLOOR-60,68,60,4,'#3a3a44');ctx.fillStyle=done?'#ffd166':'#c8c8d0';ctx.beginPath();ctx.arc(x,FLOOR-66,12,Math.PI,0);ctx.fill();rect(x-14,FLOOR-66,28,3,done?'#ffd166':'#c8c8d0');sign(x,FLOOR-30,c.k,16,done?'#ffd166':'#e8e8ee');tp(x,FLOOR-90,c.n,7,'#ffd166')});
+    if(this.seq<5)rr(1900,FLOOR-320,26,320,4,'rgba(60,60,70,.8)');
+    tile(2000);if(P.carry)drawTag(P.x+11,P.y-12,P.carry.label,'rgba(255,236,190,.97)')},
+  exitOpen(){return this.seq>=5} },
+
+/* ---------- 4 the seesaw: Theory of Work Adjustment ---------- */
+{ name:'seesaw',nite:1,w:1900,c0:'#1c1e24',c1:'#0b0c10',spawn:60,fallX:520,card:'Dana the welder works the night shift too. Her job only holds if both sides hold.',
+  hints:["The plank over the pit only levels out when both pans balance. Left pan: what the JOB gives Dana (her satisfaction). Right pan: what DANA gives the job (satisfactoriness).","Carry each weight to the correct pan. Three on each side.","Needs met: pay, recognition, independence. Requirements met: skills, reliability, learning fast."],
+  init(){this.th=trig([[60,"Behind the diner, an iron seesaw over a pit. Two pans hang from it on chains. The pit is darker than it should be."]]);const d=!!save.run.twa;const P0=[[150,FLOOR],[260,FLOOR-85],[360,FLOOR],[450,FLOOR-160],[300,FLOOR-160],[200,FLOOR-85]];const ord=shuffle([0,1,2,3,4,5]);this.wt=ord.map((k,i)=>Object.assign({},TWAW[k],{x:P0[i][0],fy:P0[i][1],hx:P0[i][0],hfy:P0[i][1],placed:d}));this.L=d?3:0;this.Rn=d?3:0},
+  shelves:[[160,FLOOR-85,140],[260,FLOOR-160,90],[410,FLOOR-160,90]],
+  lvl(){return this.L===3&&this.Rn===3},
+  solids(){const s=solidsOf([[0,650],[1250,1900]]);this.shelves.forEach(([x,y,w])=>s.push({x,y,w,h:10}));if(this.lvl())s.push({x:650,y:FLOOR-6,w:600,h:12});return s},
+  items(){if(this.lvl())return[];if(P.carry)return[{x:560,y:FLOOR-120,act:()=>this.put('L')},{x:620,y:FLOOR-120,act:()=>this.put('R')}].filter(o=>Math.abs(P.x+11-o.x)<40);return pickables(this.wt,w=>holdItem(w))},
+  put(side){const w=P.carry;P.carry=null;w.held=false;if(w.s===side){w.placed=true;if(side==='L')this.L++;else this.Rn++;think(w.label+'. '+(side==='L'?'Satisfaction: the job meets her needs.':'Satisfactoriness: she meets the job\'s requirements.')+(this.lvl()?' Balanced. The plank levels out: that\'s tenure, a worker who stays.':''),6500);if(this.lvl()){save.run.twa=1;persist();unlock('twa')}}else{homeOf(w);missed();think(side==='L'?'That\'s something Dana gives the employer, not something the job gives her. Wrong pan.':'That\'s something the job gives Dana. It belongs on her side.',6500)}},
+  drop(){dropHome()},
+  far(t){},
+  mid(t){nightBg(1900,t,'diner');tb(300,130,340,'THEORY OF WORK ADJUSTMENT (DAWIS & LOFQUIST): SATISFACTION (THE JOB MEETS THE WORKER\'S NEEDS) + SATISFACTORINESS (THE WORKER MEETS THE JOB\'S REQUIREMENTS) = TENURE.',10,'#9be7b0');
+    this.shelves.forEach(([x,y,w])=>{rr(x,y,w,10,2,'#5a5048')});
+    const tilt=this.lvl()?0:(this.Rn-this.L)*.06+(this.L+this.Rn===0?.12:0);ctx.save();ctx.translate(950,FLOOR-6);ctx.rotate(tilt);rr(-300,-6,600,12,3,'#8a8a92');ctx.restore();ctx.fillStyle='#5a5a62';ctx.beginPath();ctx.moveTo(950,FLOOR);ctx.lineTo(930,FLOOR+40);ctx.lineTo(970,FLOOR+40);ctx.fill();
+    ctx.fillStyle=grad(FLOOR,H,'rgba(20,10,20,.8)','#000');ctx.fillRect(650,FLOOR,600,H);
+    [[560,'L',this.L,'SATISFACTION','#ffd166'],[620,'R',this.Rn,'SATISFACTORINESS','#4ad0d8']].forEach(([x,s,n,lab,c])=>{ctx.strokeStyle='#8a8a92';ctx.lineWidth=2;line(x,FLOOR-200,x-14,FLOOR-130);line(x,FLOOR-200,x+14,FLOOR-130);rr(x-22,FLOOR-130,44,8,3,c);for(let i=0;i<n;i++)rr(x-16,FLOOR-144-i*10,32,9,2,c);tp(x,FLOOR-215-(s==='R'?18:0),lab,7,c)});rect(540,FLOOR-210,100,4,'#8a8a92');rect(588,FLOOR-210,4,210,'#8a8a92');
+    const near=nearTag(this.wt,w=>!w.held&&!w.placed);this.wt.forEach(w=>{if(w.held||w.placed)return;rr(w.x-14,w.fy-22,28,22,4,'#7a7a82');sign(w.x,w.fy-7,'kg',8,'#e8e8ee');if(w===near&&!P.carry)drawTag(w.x,w.fy-28,w.label)});
+    patron(1500,FLOOR,{c:'#5a6a7a',hair:'#2a1a10',long:true});rr(1490,FLOOR-66,22,10,3,'#3a3a3a');tp(1500,FLOOR-90,'DANA, WELDER',8,'#9be7b0');
+    tile(1900);ctx.fillStyle=grad(FLOOR,H,'rgba(20,10,20,.9)','#000');ctx.fillRect(650,FLOOR,600,H);if(this.lvl())rr(650,FLOOR-6,600,12,3,'#8a8a92');if(P.carry)drawTag(P.x+11,P.y-12,P.carry.label,'rgba(255,236,190,.97)')},
+  exitOpen(){return this.lvl()} },
+
+/* ---------- 5 the jukebox: career construction ---------- */
+{ name:'jukebox',nite:1,w:1700,c0:'#1c1e24',c1:'#0b0c10',spawn:60,card:'Mr. Ash finally orders something. A song.',
+  hints:["Find the four records scattered around the diner. Each is one of Savickas's four Cs of career adaptability.","Then sit with Mr. Ash in Booth 6. The career construction interview asks about role models, favorite stories and early memories, because your life themes are already in there.","Concern, control, curiosity, confidence."],
+  init(){this.th=trig([[60,"4:12 a.m. The diner should be closed. The clock above the door has been at 3:59 all night, but my phone says 4:12."],[1000,"The jukebox only has one song. It's called \"1987.\""]])},
+  isles:[[210,FLOOR-85,100],[560,FLOOR-165,100],[460,FLOOR-85,90],[1130,FLOOR-85,100]],
+  sess:{who:'MR. ASH',rounds:[
+   {say:"I've worked here since 1987. Never chose it. It just kept being Tuesday.",opts:[
+    {k:'Career story',t:'Before any of that: who did you admire growing up? Who were your heroes?',ok:true,need:'rec_concern',resp:'...My uncle Ray. Ran a little radio station. Talked to the whole city at 3 a.m.',why:'The Career Construction Interview (Savickas) starts with role models. Who you admired shows the self you\'ve been building.'},
+    {k:'Advice',t:'It\'s never too late. Just quit tomorrow.',why:'Advice skips his story. Career construction helps him author it.'},
+    {k:'Assess',t:'Let\'s give you an interest inventory first.',why:'Assessment can help, but this approach starts with his life story.'},
+    {k:'Reflect',t:'Sounds like the job chose you.',why:'True, but it leaves him passive. Look for his themes.'}]},
+   {say:"Uncle Ray said nobody's really alone at 3 a.m. if someone's talking to them.",opts:[
+    {k:'Life theme',t:'You\'ve kept a diner open at 3 a.m. for decades. Maybe your theme was always keeping people company in the dark.',ok:true,need:'rec_curiosity',resp:'(He stares at his coffee.) Huh. I never put it like that.',why:'Life themes connect what we admired to what we\'ve done, and to what we could do next. That\'s career construction.'},
+    {k:'Closed question',t:'Did you ever work in radio?',why:'Narrows it to a fact.'},
+    {k:'Interpret',t:'You\'re stuck because of your uncle.',why:'Not supported, and not his meaning.'},
+    {k:'Advice',t:'Go buy a radio station.',why:'Too fast.'}]},
+   {say:"I'm 61. It's too late to plan anything.",opts:[
+    {k:'Control',t:'Thinking about your future is the first step, and you get to steer it, even at 61.',ok:true,need:'rec_control',resp:'Steer it. Yeah. Okay.',why:'Career adaptability includes concern (looking ahead) and control (owning decisions). Age doesn\'t remove either.'},
+    {k:'Reassure',t:'61 is the new 40!',why:'Cute, not useful.'},
+    {k:'Agree',t:'You\'re probably right.',why:'Ageism in a counselor\'s mouth.'},
+    {k:'Refer',t:'Retirement planning is a different office.',why:'He didn\'t ask to retire.'}]},
+   {say:"What if I'm no good at it?",opts:[
+    {k:'Confidence',t:'You\'ve talked a whole diner through the night for 37 years. You already do the thing.',ok:true,need:'rec_confidence',resp:'(He laughs, for the first time.) Thirty-seven years of practice.',why:'Confidence (self-efficacy) grows from seeing past success. One of the four Cs.'},
+    {k:'Reassure',t:'You\'ll be great, I promise.',why:'Promises aren\'t evidence.'},
+    {k:'Advice',t:'Take a class first.',why:'Maybe later. First, notice what he already does.'},
+    {k:'Closed question',t:'Have you ever tried?',why:'Misses his skills.'}]}],
+   done(){save.run.construction=1;persist();unlock('construction');think("Mr. Ash slides a photo across the table. THE NIGHT SHIFT STAFF, 1987. A young cook stands at the grill, dark hair, white shirt, apron. It's me.",9500);setTimeout(()=>startEnd(),9000)}},
+  solids(){const s=solidsOf([[0,1700]]);this.isles.forEach(([x,y,w])=>s.push({x,y,w,h:10}));return s},
+  items(){if(save.run.construction)return[];const it=[];RECS.forEach(r=>{const c=clueItem(r.x,r.fy,r.id,r.t);if(c)it.push(c)});it.push(sessItem(1540,this.sess));return it},
+  far(t){},
+  mid(t){nightBg(1700,t,'rainbow');tb(300,130,340,'CAREER CONSTRUCTION (SAVICKAS): LIFE THEMES, THE CAREER STORY INTERVIEW, AND CAREER ADAPTABILITY: CONCERN, CONTROL, CURIOSITY, CONFIDENCE.',10,'#ff8fab');
+    this.isles.forEach(([x,y,w])=>{rr(x,y,w,10,2,'#5a5048')});RECS.forEach(r=>{if(clueGot(r.id))return;const y=r.fy-26+Math.sin(T*.05+r.x)*3;ctx.fillStyle='#111';ctx.beginPath();ctx.arc(r.x,y,13,0,7);ctx.fill();ctx.fillStyle='#ff5f7a';ctx.beginPath();ctx.arc(r.x,y,4,0,7);ctx.fill();glowDot(r.x,y,24,'rgba(255,95,122,.35)')});
+    rr(820,FLOOR-130,90,130,30,'#7a2a30');ctx.fillStyle='rgba(255,209,102,.6)';ctx.fillRect(832,FLOOR-110,66,40);for(let i=0;i<5;i++)rect(836+i*13,FLOOR-60,8,40,['#ff5f7a','#ffb35a','#ffe066','#6ad08a','#6aa8ff'][i]);sign(865,FLOOR-140,'♪ 1987',9,'#ffd166');
+    neonSign(1400,100,'3:59',20,'#ff5f7a');rr(1470,FLOOR-70,150,70,6,'#7a2a30');patron(1560,FLOOR,{sit:true,c:'#6a6a70',hair:'#c8c8c8'});rr(1520,FLOOR-78,14,10,2,'#e8e2d8');tp(1560,FLOOR-100,'MR. ASH',8,'#ff8fab');
+    tile(1700)},
+  exitOpen:()=>false }
+];
+const RECALL23=[
+ {q:"Krumboltz's planned happenstance skills: curiosity, persistence, flexibility, optimism and ___.",o:['risk-taking','luck','patience'],a:0,w:"They turn chance events into opportunities."},
+ {q:"A self-scored test that gives a Holland code is the ___.",o:['Self-Directed Search','MMPI-3','WAIS'],a:0,w:"The Strong compares your interests to people in occupations."},
+ {q:"In CIP's CASVE cycle, C stands for ___.",o:['communication','choice','counseling'],a:0,w:"Communication, Analysis, Synthesis, Valuing, eXecution."},
+ {q:"The top of the CIP pyramid is ___.",o:['executive processing (metacognitions)','self-knowledge','occupational knowledge'],a:0,w:"Base: self- and occupational knowledge; middle: decision skills (CASVE)."},
+ {q:"In the Theory of Work Adjustment, the employer being satisfied with the worker is called ___.",o:['satisfactoriness','satisfaction','congruence'],a:0,w:"Satisfaction = the worker's needs are met. Both together predict tenure."},
+ {q:"Savickas's 4 Cs of career adaptability are concern, control, curiosity and ___.",o:['confidence','commitment','consistency'],a:0,w:"From career construction theory."}
+];
+function drawNC1(t){ctx.fillStyle=grad(0,H,'#1c1e24','#07080b');ctx.fillRect(0,0,W,H);
+  rr(W/2-150,150,300,200,4,'#e8dcc0');rr(W/2-140,160,280,150,2,'#6a5a4a');for(let i=0;i<5;i++)patron(W/2-110+i*55,300,{c:['#ecebe6','#7a5a40','#5a5a6a','#8a6a5a','#ecebe6'][i],s:.7,a:.85});sign(W/2,330,'THE NIGHT SHIFT STAFF · 1987',10,'#3a2a20');drawCole(W/2-121,300-60,1,0,false,false);
+  drawCole(W/2-300,FLOOR-58,1,0,false,false);vignette(.6);grain(.07);
+  if(endT>130){ctx.globalAlpha=Math.min(1,(endT-130)/70);tb(W/2,90,560,'The young cook in the 1987 photo has my face. Mr. Ash taps it. "You took my shift," he says. "I\'m still waiting for you to give it back."',13,'#ff5f7a');ctx.globalAlpha=1}
+  if(endT>280){ctx.globalAlpha=Math.min(1,(endT-280)/60);tb(W/2,470,520,'END OF CHAPTER 1. CHAPTER 2: LAST CALL.',12,'#4ad0d8');ctx.globalAlpha=1}}
+
 const CHAPTERS=[
  {id:'ch1',n:1,t:'Intake',s:'Scales, norms, mean and skew, standard scores, SEM',rooms:ROOMS1,recall:RECALL1,end:'fall',next:'Chapter 2, The Calibration Floor, is next.'},
  {id:'ch2',n:2,t:'The Calibration Floor',s:'Reliability, validity, sensitivity, item analysis, test bias',rooms:ROOMS2,recall:RECALL2,end:'mirror',next:'Chapter 3, The Specimen Archive, is next.'},
@@ -5158,7 +5330,8 @@ const CHAPTERS=[
  {id:'en0',wing:6,n:'★',t:'Demo: The Ensemble',s:'A sample of the Group wing: screening, the storm, Yalom\'s factors, curtain call',rooms:ROOMS19,recall:RECALL19,end:'en1',test:true,next:'That\'s the Group demo. Tell Claude what works and what doesn\'t; the full wing will be new.'},
  {id:'e1',wing:4,n:1,t:'Off the Record',s:'Duty to warn, subpoenas and court orders, minors and records, informed consent, the press',rooms:ROOMS20,recall:RECALL20,end:'ec1',next:'Chapter 2, The Lines, is next.'},
  {id:'e2',wing:4,n:2,t:'The Lines',s:'Values imposition, competence, telehealth and licensure, termination vs. abandonment',rooms:ROOMS21,recall:RECALL21,end:'ec2',next:'Chapter 3, The Hearing, is next.'},
- {id:'e3',wing:4,n:3,t:'The Hearing',s:'Reporting a colleague, decision-making models, Kitchener\'s principles, malpractice and the board',rooms:ROOMS22,recall:RECALL22,end:'ec3',next:'That\'s the end of the Ethics wing.'}
+ {id:'e3',wing:4,n:3,t:'The Hearing',s:'Reporting a colleague, decision-making models, Kitchener\'s principles, malpractice and the board',rooms:ROOMS22,recall:RECALL22,end:'ec3',next:'That\'s the end of the Ethics wing.'},
+ {id:'c1',wing:5,n:1,t:'Graveyard Shift',s:'Krumboltz and happenstance, career assessments, CIP and CASVE, work adjustment, career construction',rooms:ROOMS23,recall:RECALL23,end:'nc1',next:'Chapter 2, Last Call, is next.'}
 ];
 if(save.active===undefined){save.active=save.room>0&&!save.done.ch1;save.ch=0}
 let chI=save.ch||0,ROOMS=CHAPTERS[chI].rooms||ROOMS1;
@@ -5171,7 +5344,7 @@ function respawn(x){P.x=x;P.y=FLOOR-58;P.vx=P.vy=0;if(P.carry){P.carry.held=fals
 function caught(){if(mode!=='play')return;mode='caught';caughtT=55}
 const overlap=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
 function missed(w){room.tm=(room.tm||0)+(w||1);room.misses=(room.misses||0)+(w||1);if(room.misses>=5){room.misses=0;hint(true)}}
-const SKIPFILES={intake:['z'],sorting:['noir'],normline:['norm'],balance:['center'],bell:['curve'],error:['sem'],relbay:['relTypes'],length:['relFactors'],vault:['valTypes'],screen:['sensSpec'],items:['items'],fair:['bias'],archive:['intake'],helmet:['wechsler'],inkblot:['projective'],truefalse:['mmpi'],mindwin:['mse'],dsm:['dsm'],net:['risk'],recruit:['hyp'],sampling:['sampling'],wheel:['assign'],blind:['blind'],sabotage:['threatsInt'],watched:['threatsExt'],jfile:['designs'],sea:['descinf'],corr:['corr'],court:['pvals'],power:['power'],chooser:['tests'],core:['regress'],tail:['qual'],listen:['traditions'],bridge:['trust'],streams:['mixed'],kitchen:['progeval'],consent:['irb'],nursery:['piagetSM','freud'],firstfloors:['erik1'],fit:['temper'],nanny:[],strange:['attach'],mountains:['preop'],pour:['conserve'],scaffold:['zpd'],bobo:['learning'],seriation:['concrete'],parenting:['baumrind'],moral:['kohlberg'],pendulum:['formal'],audience:['elkind'],wigs:['marcia'],nest:['bronf'],pairs:['erik6'],garden:['erik7'],library:['aging'],tide:['grief'],attic:['erik8'],clinic:['microskills'],glass:['personcentered'],opera:['gestalt'],desert:['existential'],factory:['cbt'],abc:['rebt'],ladder:['behavioral'],station:['reality'],basement:['psychoanalytic'],carnival:['adlerian'],clockwork:['family'],dawn:['sfbt'],archive:['narrative'],lighthouse:['mi'],mirrorroom:['helping'],guild:['emicetic'],towers:['worldview'],hofstede:['hofstede'],vacant:['humility'],spiral:['cross'],pool:['identitymodels'],harbor:['acculturation'],table:['familycult'],beams:['privilege'],gallery:['micro'],broach:['broaching'],names:['distress'],compass:['msjcc'],greenroom:['confidentiality'],afterparty:['dualrel'],valeoffice:[],riasec:['holland'],spices:['careertheories'],rainbow:['superls'],casting:['grpform'],storm:['grptrans'],curtain:['grpwork'],alley:['tarasoff'],records:['recordsreq'],tapes:['consentform'],presses:['press'],servers:['values'],gala:['competence'],videocall:['telehealth'],rooftop:['termination'],vvault:['colleague'],fogstairs:['decision'],statues:['principles'],hearing:['malpractice']};
+const SKIPFILES={intake:['z'],sorting:['noir'],normline:['norm'],balance:['center'],bell:['curve'],error:['sem'],relbay:['relTypes'],length:['relFactors'],vault:['valTypes'],screen:['sensSpec'],items:['items'],fair:['bias'],archive:['intake'],helmet:['wechsler'],inkblot:['projective'],truefalse:['mmpi'],mindwin:['mse'],dsm:['dsm'],net:['risk'],recruit:['hyp'],sampling:['sampling'],wheel:['assign'],blind:['blind'],sabotage:['threatsInt'],watched:['threatsExt'],jfile:['designs'],sea:['descinf'],corr:['corr'],court:['pvals'],power:['power'],chooser:['tests'],core:['regress'],tail:['qual'],listen:['traditions'],bridge:['trust'],streams:['mixed'],kitchen:['progeval'],consent:['irb'],nursery:['piagetSM','freud'],firstfloors:['erik1'],fit:['temper'],nanny:[],strange:['attach'],mountains:['preop'],pour:['conserve'],scaffold:['zpd'],bobo:['learning'],seriation:['concrete'],parenting:['baumrind'],moral:['kohlberg'],pendulum:['formal'],audience:['elkind'],wigs:['marcia'],nest:['bronf'],pairs:['erik6'],garden:['erik7'],library:['aging'],tide:['grief'],attic:['erik8'],clinic:['microskills'],glass:['personcentered'],opera:['gestalt'],desert:['existential'],factory:['cbt'],abc:['rebt'],ladder:['behavioral'],station:['reality'],basement:['psychoanalytic'],carnival:['adlerian'],clockwork:['family'],dawn:['sfbt'],archive:['narrative'],lighthouse:['mi'],mirrorroom:['helping'],guild:['emicetic'],towers:['worldview'],hofstede:['hofstede'],vacant:['humility'],spiral:['cross'],pool:['identitymodels'],harbor:['acculturation'],table:['familycult'],beams:['privilege'],gallery:['micro'],broach:['broaching'],names:['distress'],compass:['msjcc'],greenroom:['confidentiality'],afterparty:['dualrel'],valeoffice:[],riasec:['holland'],spices:['careertheories'],rainbow:['superls'],casting:['grpform'],storm:['grptrans'],curtain:['grpwork'],alley:['tarasoff'],records:['recordsreq'],tapes:['consentform'],presses:['press'],servers:['values'],gala:['competence'],videocall:['telehealth'],rooftop:['termination'],vvault:['colleague'],fogstairs:['decision'],statues:['principles'],hearing:['malpractice'],clawmachine:['sltcdm'],dishpit:['careerassess'],pyramid:['cip'],seesaw:['twa'],jukebox:['construction']};
 function hint(auto){if(mode!=='play'&&mode!=='caught')return;const hs=room.hints||[];if(!hs.length)return;
   if(!auto&&(room.hintsSeen||0)>=hs.length){$('skip').hidden=false;paused=true;return}
   think(hs[Math.min(hintLvl,hs.length-1)],9000,true);if(!auto)room.hintsSeen=(room.hintsSeen||0)+1;hintLvl=Math.min(hintLvl+1,hs.length-1);$('bHint').classList.remove('pulse');
@@ -5277,7 +5450,7 @@ function drawLiftEnd(t){
   if(endT>240){ctx.globalAlpha=Math.min(1,(endT-240)/80);sign(W/2,90,'"which one is the real June?"',18,'#ffb3cb');ctx.globalAlpha=1}
   if(endT>330){ctx.globalAlpha=Math.min(1,(endT-330)/60);sign(W/2,490,'NEXT STOP: THE MEAN ENGINE',13,'rgba(140,240,235,.85)');ctx.globalAlpha=1}
 }
-function drawEnd(t){(CHAPTERS[chI].end==='mirror'?drawMirror:CHAPTERS[chI].end==='helmet'?drawHelmetEnd:CHAPTERS[chI].end==='lift'?drawLiftEnd:CHAPTERS[chI].end==='engine'?drawEngineEnd:CHAPTERS[chI].end==='tail'?drawTailEnd:CHAPTERS[chI].end==='crib'?drawCribEnd:CHAPTERS[chI].end==='wren'?drawWrenEnd:CHAPTERS[chI].end==='roof'?drawRoofEnd:CHAPTERS[chI].end==='g1'?drawG1:CHAPTERS[chI].end==='g2'?drawG2:CHAPTERS[chI].end==='g3'?drawG3:CHAPTERS[chI].end==='g4'?drawG4:CHAPTERS[chI].end==='m1'?drawM1:CHAPTERS[chI].end==='m2'?drawM2:CHAPTERS[chI].end==='m3'?drawM3:CHAPTERS[chI].end==='e1'?drawE1:CHAPTERS[chI].end==='n1'?drawN1:CHAPTERS[chI].end==='en1'?drawEN1:CHAPTERS[chI].end==='ec1'?drawEC1:CHAPTERS[chI].end==='ec2'?drawEC2:CHAPTERS[chI].end==='ec3'?drawEC3:drawFall)(t);if(mode==='end'&&++endT===430)openNotebook()}
+function drawEnd(t){(CHAPTERS[chI].end==='mirror'?drawMirror:CHAPTERS[chI].end==='helmet'?drawHelmetEnd:CHAPTERS[chI].end==='lift'?drawLiftEnd:CHAPTERS[chI].end==='engine'?drawEngineEnd:CHAPTERS[chI].end==='tail'?drawTailEnd:CHAPTERS[chI].end==='crib'?drawCribEnd:CHAPTERS[chI].end==='wren'?drawWrenEnd:CHAPTERS[chI].end==='roof'?drawRoofEnd:CHAPTERS[chI].end==='g1'?drawG1:CHAPTERS[chI].end==='g2'?drawG2:CHAPTERS[chI].end==='g3'?drawG3:CHAPTERS[chI].end==='g4'?drawG4:CHAPTERS[chI].end==='m1'?drawM1:CHAPTERS[chI].end==='m2'?drawM2:CHAPTERS[chI].end==='m3'?drawM3:CHAPTERS[chI].end==='e1'?drawE1:CHAPTERS[chI].end==='n1'?drawN1:CHAPTERS[chI].end==='en1'?drawEN1:CHAPTERS[chI].end==='ec1'?drawEC1:CHAPTERS[chI].end==='ec2'?drawEC2:CHAPTERS[chI].end==='ec3'?drawEC3:CHAPTERS[chI].end==='nc1'?drawNC1:drawFall)(t);if(mode==='end'&&++endT===430)openNotebook()}
 
 /* ---------- notebook recall ---------- */
 let rq=0,rscore=0,rorder=[];
@@ -5300,7 +5473,7 @@ function renderNB(){
 /* ---------- hub ---------- */
 function showHub(){
   mode='hub';paused=false;$('skipPill').hidden=true;$('hub').hidden=false;$('hud').hidden=true;$('pad').hidden=true;$('thought').classList.remove('on');$('notebook').hidden=true;
-  const WINGS=['Wing one: Assessment and Research · Outlier','Wing two: Development · The Dollhouse','Wing three: Counseling · The Gospel Rooms','Wing four: Culture · The Mirror District','Wing five: Ethics · The Hearing','Wing six: Career · The Night Shift (demo first)','Wing seven: Group · The Ensemble (demo first)'];
+  const WINGS=['Wing one: Assessment and Research · Outlier','Wing two: Development · The Dollhouse','Wing three: Counseling · The Gospel Rooms','Wing four: Culture · The Mirror District','Wing five: Ethics · The Hearing','Wing six: Career · The Night Shift','Wing seven: Group · The Ensemble (demo first)'];
   $('wings').innerHTML=WINGS.map((wn,w)=>`<section class="wing"><h3>${wn}</h3><div class="chs">`+CHAPTERS.map((c,i)=>{if((c.wing||0)!==w)return'';const live=!!c.rooms,inProg=live&&save.active&&save.ch===i;
     const st=(!live?'Coming soon':inProg?'Continue':save.done[c.id]?`Done · memory ${save.best[c.id]||0}/${c.recall.length}`:'Play')+(live&&c.test?' · Test':'');
     return`<button class="ch" ${live?'':'disabled'} data-i="${i}"><span class="n">${c.n}</span><span class="t"><b>${c.t}</b><span>${c.s}</span></span><span class="s">${st}</span></button>`}).join('')+'</div></section>').join('');
