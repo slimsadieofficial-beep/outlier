@@ -1,7 +1,7 @@
 // Offline support: keeps a copy of the game on the phone.
 // Online: always tries the newest version first (gives up after 4 seconds).
 // Offline: plays the saved copy. Nothing is ever sent anywhere.
-const CACHE = 'outlier-v18';
+const CACHE = 'outlier-v19';
 const ART = ['diner','stove','spices','rainbow','clinic','glass','opera','factory','basement','carnival','clockwork','greenhouse','hourglass','scale','abcm','ladder','station','vane','cellar','fair','transition'].map(k => 'art/' + k + '.webp');
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-512.png', ...ART];
 

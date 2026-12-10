@@ -3458,8 +3458,8 @@ const ROOMS11=[
 /* ---------- 4 the looping station: reality therapy ---------- */
 { feat:[['station',1350,{p:.2}]],name:'station',toy:1,gospel:1,w:2050,c0:'#c9c4bc',c1:'#857c70',spawn:60,card:'The train goes around and around. Jules keeps buying the same ticket.',
   hints:["Jules's train circles forever because it's carrying nothing she needs. Find the five need crates around the station and load them onto the train.","Glasser's five needs: survival, love and belonging, power, freedom, fun. Also find the photo album: it shows her quality world.","Then talk to Jules on the platform: Wants, Doing, Evaluation, Plan."],
-  init(){this.th=trig([[60,"A station where one train runs in a circle. Its cars are empty. Jules sits on the platform with a stack of identical tickets."],[900,"Crates scattered everywhere, each stamped with a symbol: a house, a heart, a crown, a bird, a balloon."]]);const pos=[[240,FLOOR],[520,FLOOR-160],[760,FLOOR-235],[1000,FLOOR-150],[640,FLOOR]];this.cr=NEEDS.map((n,i)=>Object.assign({},n,{label:n.s+'  '+n.n,x:pos[i][0],fy:pos[i][1],k:i}));this.ld=save.run.reality?5:0;if(this.ld>=5)this.cr.forEach(c=>c.placed=true);this.bloom=save.run.reality?1:0},
-  isles:[[320,FLOOR-80,100],[460,FLOOR-160,120],[700,FLOOR-235,120],[940,FLOOR-150,120],[1160,FLOOR-80,100]],
+  init(){this.th=trig([[60,"A station where one train runs in a circle. Its cars are empty. Jules sits on the platform with a stack of identical tickets."],[900,"Crates scattered everywhere, each stamped with a symbol: a house, a heart, a crown, a bird, a balloon."]]);const pos=[[240,FLOOR],[520,FLOOR-160],[710,FLOOR-235],[1000,FLOOR-150],[640,FLOOR]];this.cr=NEEDS.map((n,i)=>Object.assign({},n,{label:n.s+'  '+n.n,x:pos[i][0],fy:pos[i][1],k:i}));this.ld=save.run.reality?5:0;if(this.ld>=5)this.cr.forEach(c=>c.placed=true);this.bloom=save.run.reality?1:0},
+  isles:[[320,FLOOR-80,100],[460,FLOOR-160,120],[650,FLOOR-235,120],[940,FLOOR-150,120],[1160,FLOOR-80,100]],
   sess:{who:'JULES',rounds:[
    {say:"Everyone keeps telling me what to do with my life.",opts:[
     {k:'Wants',t:'Your album is full of one picture: a small apartment with a window box. What do YOU want?',ok:true,need:'quality',resp:'...My own place. Something that\'s mine.',why:'W: wants and the quality world, the pictures in our heads of what would meet our needs.'},
@@ -3766,16 +3766,16 @@ function carryTag(){if(P.carry&&P.carry.label)drawTag(P.x+11,P.y-12,P.carry.labe
 function sessNeed(s,round,clue){const o=s.rounds[round].opts.find(o=>o.ok);if(o)o.need=clue;return s}
 const LDEF={'DISPLACEMENT':'Displacement moves a feeling from a dangerous target onto a safer one.','DENIAL':'Denial refuses to accept that something painful is real.','PROJECTION':'Projection puts your own unacceptable feeling onto someone else.','SUBLIMATION':'Sublimation channels an urge into something useful, like art or sport.','REACTION FORMATION':'Reaction formation acts out the opposite of what you really feel.','REGRESSION':'Regression slips back to behavior from an earlier age.','REPRESSION':'Repression pushes a painful memory out of awareness, without trying.','RATIONALIZATION':'Rationalization invents a reasonable-sounding excuse.'};
 const BGATE=[{x:640,a:'DISPLACEMENT',t:'Furious at his boss, he comes home and kicks the dog.'},{x:1020,a:'PROJECTION',t:'Secretly attracted to a coworker, he accuses his wife of flirting.'},{x:1400,a:'REACTION FORMATION',t:'He hates his stepbrother, so he is sickly sweet to him.'},{x:1780,a:'REPRESSION',t:'He can\'t remember anything about the summer he was nine.'}];
-const BLAB=[['DISPLACEMENT',330,FLOOR-90],['DENIAL',480,FLOOR],['PROJECTION',800,FLOOR-100],['SUBLIMATION',910,FLOOR-190],['REACTION FORMATION',1205,FLOOR-170],['REGRESSION',1280,FLOOR],['REPRESSION',1640,FLOOR-235],['RATIONALIZATION',1520,FLOOR]];
+const BLAB=[['DISPLACEMENT',330,FLOOR-85],['DENIAL',480,FLOOR],['PROJECTION',800,FLOOR-85],['SUBLIMATION',910,FLOOR-170],['REACTION FORMATION',1205,FLOOR-170],['REGRESSION',1280,FLOOR],['REPRESSION',1640,FLOOR-235],['RATIONALIZATION',1520,FLOOR]];
 const RAFTS=[{c:'"I WANT TO HOLD MY GRANDKIDS AGAIN."',s:'"IT\'S THE ONLY THING THAT HELPS ME SLEEP."',hi:0},{c:'"I COULD CUT BACK TO WEEKENDS."',s:'"EVERYONE MY AGE HAS A FEW."',hi:1},{c:'"MY DAUGHTER WOULD TRUST ME AGAIN."',s:'"I\'M NOT AN ALCOHOLIC, YOU KNOW."',hi:1},{c:'"I HAVE TO. MY DOCTOR SCARED ME."',s:'"MAYBE AFTER THE HOLIDAYS."',hi:0},{c:'"I\'LL CALL THE CLINIC ON MONDAY."',s:'"IT\'S THE ONLY THING I ENJOY."',hi:1}];
 const RTYPE=['DESIRE','ABILITY','REASON','NEED','COMMITMENT'];
-const ORBS=[{x:300,fy:FLOOR,e:1,t:'"TUESDAY, MY NEIGHBOR MADE ME LAUGH."'},{x:520,fy:FLOOR-100,e:0,t:'"IT STARTED WHEN I LOST THE JOB. IT\'S ALL BECAUSE OF THAT."'},{x:700,fy:FLOOR-190,e:1,t:'"SUNDAY I SLEPT EIGHT HOURS."'},{x:960,fy:FLOOR,e:0,t:'"I\'VE ALWAYS BEEN THE ANXIOUS ONE IN MY FAMILY."'},{x:1150,fy:FLOOR-110,e:1,t:'"LAST WEEK I COOKED A REAL DINNER."'},{x:1300,fy:FLOOR-200,e:0,t:'"EVERY SINGLE DAY IS THE SAME. ALL BAD."'}];
+const ORBS=[{x:300,fy:FLOOR,e:1,t:'"TUESDAY, MY NEIGHBOR MADE ME LAUGH."'},{x:520,fy:FLOOR-85,e:0,t:'"IT STARTED WHEN I LOST THE JOB. IT\'S ALL BECAUSE OF THAT."'},{x:700,fy:FLOOR-170,e:1,t:'"SUNDAY I SLEPT EIGHT HOURS."'},{x:960,fy:FLOOR,e:0,t:'"I\'VE ALWAYS BEEN THE ANXIOUS ONE IN MY FAMILY."'},{x:1150,fy:FLOOR-85,e:1,t:'"LAST WEEK I COOKED A REAL DINNER."'},{x:1300,fy:FLOOR-170,e:0,t:'"EVERY SINGLE DAY IS THE SAME. ALL BAD."'}];
 const ROOMS12=[
 /* ---------- 1 the basement: psychoanalytic ---------- */
 { name:'basement',toy:1,gospel:1,art:'cellar',feat:[['basement',1700,{p:.15,a:.8}]],w:2100,c0:'#9ea4a6',c1:'#4f5558',spawn:60,card:'Everything he couldn\'t look at, he locked down here. It\'s getting crowded.',
   hints:["Each cage blocks the way down. Read what the creature inside DOES, then carry the matching defense-mechanism label to its cage. A named creature loses its power and the cage opens.","There are more labels than cages. Some are decoys. Kicking the dog = displacement. Accusing your wife of your own feelings = projection.","Sickly sweet to someone you hate = reaction formation. A whole summer forgotten = repression. Also look high up between the cages: an unsent letter."],
   init(){this.th=trig([[60,"A basement full of cages. Things with too many eyes press against the bars. The deeper I go, the darker it gets."],[700,"The unconscious doesn't open for force. It opens when you name what you see."],[1850,"An old man beside a chained safe. Scratched into the steel: R. My initial."]]);const d=!!save.run.psychoanalytic;this.op=BGATE.map(()=>d);this.lb=BLAB.map(([t,x,fy])=>({label:t,x,fy}));if(d)this.lb.forEach(l=>l.placed=true);this.bloom=d?1:0},
-  isles:[[280,FLOOR-90,100],[760,FLOOR-100,90],[870,FLOOR-190,90],[1080,FLOOR-85,90],[1160,FLOOR-170,90],[1270,FLOOR-250,90],[1460,FLOOR-80,90],[1530,FLOOR-160,90],[1600,FLOOR-235,90]],
+  isles:[[280,FLOOR-85,100],[760,FLOOR-85,90],[870,FLOOR-170,90],[1080,FLOOR-85,90],[1160,FLOOR-170,90],[1270,FLOOR-250,90],[1460,FLOOR-80,90],[1530,FLOOR-160,90],[1600,FLOOR-235,90]],
   sess:sessNeed(G12OLD[0].sess,1,'letterd'),
   solids(){const s=solidsOf([[0,2100]]);this.isles.forEach(([x,y,w])=>s.push({x,y,w,h:12}));BGATE.forEach((g,i)=>{if(!this.op[i])s.push({x:g.x,y:FLOOR-320,w:26,h:320})});return s},
   items(){if(save.run.psychoanalytic)return[];const it=[];const c=clueItem(1315,FLOOR-250,'letterd',"An unsent letter in shaky handwriting: \"Dear Hanna, I know I was never there. I'm sorry I never call.\" It's to his daughter.");if(c)it.push(c);
@@ -3799,8 +3799,8 @@ const ROOMS12=[
 /* ---------- 2 the carnival: Adlerian ---------- */
 { name:'carnival',toy:1,gospel:1,art:'fair',feat:[['carnival',2060,{p:.12,a:.85}]],w:2250,c0:'#c9b8c6',c1:'#6e5a70',spawn:60,fallX:1500,card:'Every child in the carnival is still waiting to be picked first.',
   hints:["Leo is stuck on the far side. You can't climb over others to reach him. Each child you help adds a plank to the bridge: that's social interest.","The middle child is stuck on the tightrope (climb the steps). Push the youngest's golden carriage to the TRY IT YOURSELF sandbox. Bring the only child a carousel ticket from up on the ledges.","The last gap has no bridge you can see. Adlerian 'acting as if': walk out as if it's there. Also find Leo's early-memory ticket near the tightrope."],
-  init(){this.th=trig([[60,"A carnival under the ground. A girl frozen on a tightrope, a baby in a golden carriage, a girl alone at the grown-ups' table. Far away, a boy in a paper crown."],[1460,"A tower of crowns: THE WAY TO THE TOP: BE THE BEST."],[1760,"The bridge ends in nothing. A sign: ACT AS IF IT'S THERE."]]);const d=!!save.run.adlerian;this.help=d?[1,1,1]:[0,0,0];this.boxes=d?[]:[{x:860,y:FLOOR-44,w:52,h:44}];this.crn=0;this.seen=!!save.run.ad_invis;this.tkt={x:1205,fy:FLOOR-200,label:'A CAROUSEL TICKET: "ADMIT ONE CHILD"'};if(d)this.tkt.placed=true;this.bloom=d?1:0},
-  isles:[[560,FLOOR-205,80],[1090,FLOOR-100,90],[1160,FLOOR-200,90]],
+  init(){this.th=trig([[60,"A carnival under the ground. A girl frozen on a tightrope, a baby in a golden carriage, a girl alone at the grown-ups' table. Far away, a boy in a paper crown."],[1460,"A tower of crowns: THE WAY TO THE TOP: BE THE BEST."],[1760,"The bridge ends in nothing. A sign: ACT AS IF IT'S THERE."]]);const d=!!save.run.adlerian;this.help=d?[1,1,1]:[0,0,0];this.boxes=d?[]:[{x:860,y:FLOOR-44,w:52,h:44}];this.crn=0;this.seen=!!save.run.ad_invis;this.tkt={x:1205,fy:FLOOR-170,label:'A CAROUSEL TICKET: "ADMIT ONE CHILD"'};if(d)this.tkt.placed=true;this.bloom=d?1:0},
+  isles:[[560,FLOOR-205,80],[1090,FLOOR-85,90],[1160,FLOOR-170,90]],
   crowns:[[1470,FLOOR-55],[1520,FLOOR-115],[1570,FLOOR-175]],
   sess:sessNeed(G12OLD[1].sess,0,'ticket'),
   planksN(){return this.help.filter(Boolean).length},
@@ -3873,18 +3873,18 @@ const ROOMS13=[
 { name:'dawn',toy:1,gospel:1,w:2050,c0:'#d8c8c8',c1:'#8a7a80',spawn:60,card:'The sun has been about to rise for a year.',
   hints:["Six memories float around Noor's world. Only some are EXCEPTIONS: times the problem was smaller. The rest are problem talk. Collect only the exceptions.","Each exception raises the scaling stairs (1 to 10). Problem talk pulls the sun back down.","Exceptions: the neighbor's joke, eight hours of sleep, a real dinner. Also find Noor's journal on the high ledge at the start."],
   init(){this.th=trig([[60,"A world stuck at dawn. The sun sits on the horizon and won't come up. Memories drift in the air like dust."],[1380,"A staircase numbered 1 to 10. Only the first step is solid."]]);const d=!!save.run.sfbt;this.got=ORBS.map(o=>d&&o.e);this.bad=0;this.bloom=d?1:0},
-  isles:[[90,FLOOR-95,90],[470,FLOOR-100,100],[650,FLOOR-190,100],[1100,FLOOR-110,100],[1250,FLOOR-200,100]],
+  isles:[[90,FLOOR-90,90],[470,FLOOR-85,100],[650,FLOOR-170,100],[1100,FLOOR-85,100],[1250,FLOOR-170,100]],
   ex(){return ORBS.filter((o,i)=>o.e&&this.got[i]).length},lv(){return save.run.sfbt?10:[1,3,5,10][this.ex()]},
   sess:sessNeed(G13OLD[0].sess,2,'journal'),
   solids(){const s=solidsOf([[0,2050]]);this.isles.forEach(([x,y,w])=>s.push({x,y,w,h:12}));const L=this.lv();for(let i=0;i<L;i++)s.push({x:1440+i*30,y:FLOOR-(i+1)*30,w:30,h:(i+1)*30});s.push({x:1740,y:FLOOR-310,w:26,h:310});return s},
-  items(){if(save.run.sfbt)return[];const it=[];const c=clueItem(135,FLOOR-95,'journal',"Noor's journal, one line, underlined twice: \"If I woke up and it was gone, I'd make coffee for two again.\"");if(c)it.push(c);
+  items(){if(save.run.sfbt)return[];const it=[];const c=clueItem(135,FLOOR-90,'journal',"Noor's journal, one line, underlined twice: \"If I woke up and it was gone, I'd make coffee for two again.\"");if(c)it.push(c);
     ORBS.forEach((o,i)=>{if(this.got[i])return;it.push({x:o.x,y:o.fy-60,fy:o.fy,act:()=>{if(o.e){this.got[i]=true;const n=this.ex();this.bloom=Math.max(this.bloom,.1*n);think('An exception: '+o.t.replace(/"/g,'')+(n<3?' The stairs rise.':' The stairs reach the top. That\'s a 10.'),6000)}else{this.got[i]=true;this.bad++;missed(.5);think('That\'s problem talk. Solution-focused counseling doesn\'t dig into causes; it looks for what\'s already working. The sun sinks a little.',7000)}}})});
     it.push(sessItem(1880,this.sess));return it},
   far(t){},
   mid(t){prism(2050,t,'#efd8d0','#9a7a80');const ex=save.run.sfbt?3:this.ex(),sy=FLOOR-30-ex*60+this.bad*12;
     ctx.fillStyle='rgba(255,200,120,.85)';ctx.beginPath();ctx.arc(cam*.8+W*.62,Math.min(FLOOR+20,sy),70,0,7);ctx.fill();glowDot(cam*.8+W*.62,Math.min(FLOOR+20,sy),180,'rgba(255,200,140,.45)');
     tb(260,150,340,'SOLUTION-FOCUSED (DE SHAZER, BERG): EXCEPTIONS, SCALING QUESTIONS, THE MIRACLE QUESTION. FIND WHAT ALREADY WORKS.',10,'#e0b84a');
-    this.isles.forEach(([x,y,w])=>isle(x,y,w,'#f0d8d0'));drawClue(135,FLOOR-95,'journal',t);
+    this.isles.forEach(([x,y,w])=>isle(x,y,w,'#f0d8d0'));drawClue(135,FLOOR-90,'journal',t);
     let nearO=null,nd=60;ORBS.forEach((o,i)=>{if(this.got[i])return;const y=o.fy-34+Math.sin(T*.05+i)*5;bubble(o.x,y,16,T);glowDot(o.x,y,26,'rgba(255,230,170,.55)');const d=Math.abs(P.x+11-o.x);if(d<nd&&Math.abs(P.y+P.h-o.fy)<40){nd=d;nearO=[o,y]}});if(nearO)tb(nearO[0].x,nearO[1]-50,210,nearO[0].t,10,'#e0b84a');
     const L=this.lv();for(let i=0;i<10;i++){const on=i<L;rr(1440+i*30,FLOOR-(i+1)*30,28,(i+1)*30,2,on?'#e8c070':'rgba(255,255,255,.22)');sign(1454+i*30,FLOOR-(i+1)*30+16,String(i+1),9,on?'#7a5a4a':'rgba(120,90,90,.5)')}
     rr(1740,FLOOR-310,26,310,6,'#9a7a80');
@@ -4483,8 +4483,8 @@ const ROOMS18=[
 /* ---------- 1 the hexagon stove: Holland ---------- */
 { name:'riasec',nite:1,w:1750,c0:'#1c1e24',c1:'#0b0c10',spawn:60,card:'The Night Shift is open one hour a night, 3 to 4 a.m. Nobody remembers hiring me.',
   hints:["Read the order ticket above the stove. Each customer is two Holland types. Find those two ingredient jars around the kitchen and carry them to the pan.","R = doers, I = thinkers, A = creators, S = helpers, E = persuaders, C = organizers. Some jars are up on the shelves.","Rosa: R + I. Dev: A + S. Marisol: E + C."],
-  init(){this.th=trig([[60,"THE NIGHT SHIFT. A diner that's only open from 3 to 4 a.m. I'm the cook. I don't remember being hired."],[600,"The order tickets aren't food. They're people. Their whole working lives, written in grease pencil."],[1450,"Booth 6. An old man in a gray suit. The waitress says he's been sitting there since 1987."]]);const d=!!save.run.holland;this.o=d?3:0;this.got=[];this.flare=0;const P0=[[220,FLOOR],[380,FLOOR-95],[520,FLOOR-180],[700,FLOOR],[860,FLOOR-110],[980,FLOOR-200]];this.jar=HOL.map((h,i)=>({k:h.k,label:h.k+' · '+h.n+': '+h.d,c:h.c,x:P0[i][0],fy:P0[i][1],hx:P0[i][0],hfy:P0[i][1]}))},
-  shelves:[[330,FLOOR-95,100],[470,FLOOR-180,100],[810,FLOOR-110,100],[930,FLOOR-200,100]],
+  init(){this.th=trig([[60,"THE NIGHT SHIFT. A diner that's only open from 3 to 4 a.m. I'm the cook. I don't remember being hired."],[600,"The order tickets aren't food. They're people. Their whole working lives, written in grease pencil."],[1450,"Booth 6. An old man in a gray suit. The waitress says he's been sitting there since 1987."]]);const d=!!save.run.holland;this.o=d?3:0;this.got=[];this.flare=0;const P0=[[220,FLOOR],[380,FLOOR-85],[520,FLOOR-165],[700,FLOOR],[860,FLOOR-85],[980,FLOOR-165]];this.jar=HOL.map((h,i)=>({k:h.k,label:h.k+' · '+h.n+': '+h.d,c:h.c,x:P0[i][0],fy:P0[i][1],hx:P0[i][0],hfy:P0[i][1]}))},
+  shelves:[[330,FLOOR-85,100],[470,FLOOR-165,100],[810,FLOOR-85,100],[930,FLOOR-165,100]],
   solids(){const s=solidsOf([[0,1750]]);this.shelves.forEach(([x,y,w])=>s.push({x,y,w,h:10}));if(this.o<3)s.push({x:1400,y:FLOOR-320,w:26,h:320});return s},
   items(){if(this.o>=3)return[];if(P.carry)return[{x:1220,y:FLOOR-120,act:()=>{const j=P.carry,O=ORD[this.o];P.carry=null;j.held=false;homeOf(j);if(O.c.includes(j.k)&&!this.got.includes(j.k)){this.got.push(j.k);think(j.k+' into the pan. '+(this.got.length<2?'One more.':''),2500);if(this.got.length>=2){think('ORDER UP: '+O.who+'. '+O.why+' On Holland\'s hexagon, '+O.c.join(' and ')+' sit side by side: a CONSISTENT code, easy to satisfy.',9000);this.o++;this.got=[];if(this.o>=3){save.run.holland=1;persist();unlock('holland');setTimeout(()=>think("Three plates out. The back door unlocks itself. Behind me, Booth 6 hasn't touched his coffee.",6000),9200)}}}else{this.flare=40;missed();think('The pan flares. '+j.k+' is '+HOL.find(h=>h.k===j.k).n.toLowerCase()+' ('+HOL.find(h=>h.k===j.k).d.toLowerCase()+'). Read the ticket again.',7000)}}}];return pickables(this.jar,j=>holdItem(j))},
   drop(){dropHome()},
@@ -4600,7 +4600,7 @@ function updatePlay(){
   if(mode!=='play')return;
   const ax=room.hiding?0:key.right-key.left;P.vx=ax*3.1;if(room.hiding)jumpQ=false;if(ax){P.face=ax;if(!save.run.moved){save.run.moved=1}}
   const JF=SET().jump||'m';if(jumpQ){jb={g:1,m:5,f:10}[JF];jumpQ=false}if(P.on)coy={g:3,m:5,f:7}[JF];else if(coy>0)coy--;
-  if(jb>0){jb--;if(P.on||coy>0){P.vy=-11.6;P.on=false;jb=0;coy=0}}
+  if(jb>0){jb--;if(P.on||coy>0){P.vy={g:-11.6,m:-11.8,f:-12.4}[JF];P.on=false;jb=0;coy=0}}
   P.vy=Math.min(P.vy+.6,14);
   P.x+=P.vx;if(P.x<0)P.x=0;if(P.x>room.w-22)P.x=room.w-22;
   const boxes=room.boxes||[];
@@ -4743,7 +4743,7 @@ function frame(){
   requestAnimationFrame(frame);
 }
 showHub();
-window.__o={loadRoom,startChapter,startEnd,P,get save(){return save},get mode(){return mode},get room(){return room},get ch(){return chI}};
+window.__o={loadRoom,startChapter,startEnd,P,get save(){return save},get mode(){return mode},get room(){return room},get ch(){return chI},get CH(){return CHAPTERS}};
 requestAnimationFrame(frame);
 try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }
