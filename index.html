@@ -7933,7 +7933,7 @@ function updatePlay(){
   $('bAct').classList.toggle('hot',!!hot);
   if(actQ){if(hot){ripple(hot.x,hot.fy!=null?hot.fy-30:(hot.y||FLOOR-60)+20);hot.act()}else if(P.carry&&room.drop)room.drop()}actQ=false;
   (room.th||[]).forEach(o=>{if(!o.done&&P.x>=o.x){o.done=true;think(o.t,6000)}});
-  if(P.x>room.w-40&&ri===ROOMS.length-1&&room.solved&&room.exitOpen()&&!S&&!svBusy){startEnd();return}
+  if(P.x>room.w-40&&ri===ROOMS.length-1&&!room.noplayer&&((CHAPTERS[chI]||{}).wing||0)<8&&(CHAPTERS[chI]||{}).id!=='board'&&room.exitOpen()&&!S&&!svBusy){startEnd();return}
   if(P.x>room.w-40&&room.exitOpen()&&ri<ROOMS.length-1&&!S&&!svBusy){if(SV&&!(save.sv&&save.sv.gate&&save.sv.gate[room.name])&&(SKIPFILES[room.name]||[]).length){svBusy=true;P.x=room.w-70;P.vx=0;svGate(()=>{svBusy=false;fadeTo(()=>loadRoom(ri+1))})}else fadeTo(()=>loadRoom(ri+1))}
   trail.push({x:P.x,y:P.y,f:P.face,s:P.step,m:!!P.vx&&P.on,a:!P.on});if(trail.length>24)trail.shift();
   const ct=Math.max(0,Math.min(room.w-W,P.x+11-W*.45));cam+=(ct-cam)*.12;
