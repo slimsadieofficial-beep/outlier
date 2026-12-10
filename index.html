@@ -81,6 +81,7 @@ h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;margin:0
 </div>
 <div id="thought"></div>
 <div id="card"></div>
+<div id="bc" hidden><div id="bcm"></div><div id="bctag"></div><p id="bcc"></p><div id="bcq"></div><button class="btn" id="bcSkip">Skip</button></div>
 <div id="sess" hidden><div id="sq"></div><div id="sf"></div><div id="sc"></div><button id="sLeave" class="btn">Step back</button></div>
 <div id="skip" hidden><p><b>Stuck?</b> You can skip this room. Its case file unlocks, so you still get the idea.</p><div class="row"><button class="btn main" id="skYes">Skip this room</button><button class="btn" id="skNo">Keep trying</button></div></div>
 <div id="toast"></div>
@@ -104,6 +105,22 @@ h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;margin:0
 .wing{max-width:560px;margin-bottom:12px}
 .wing h3{font-size:clamp(19px,calc(var(--u)*26px),26px);color:#ffb3cb;margin-bottom:6px}
 .chs{display:flex;flex-direction:column;gap:6px}
+#bc{position:absolute;inset:0;z-index:9;background:#000;overflow:hidden;cursor:pointer}
+#bc.mirror{background:radial-gradient(ellipse at 50% 40%,#2a3440,#06080c 70%)}
+#bcm img,#bcm video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#bcm img{animation:bckb 26s linear forwards}
+@keyframes bckb{from{transform:scale(1.06) translate(-1.5%,1%)}to{transform:scale(1.22) translate(2%,-2%)}}
+#bc::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 2px,transparent 2px 4px),radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.78));pointer-events:none;animation:bcfl .14s steps(2) infinite}
+@keyframes bcfl{50%{opacity:.86}}
+#bctag{position:absolute;left:max(14px,env(safe-area-inset-left));top:12px;z-index:3;font:700 12px/1 Karla,system-ui,sans-serif;letter-spacing:.18em;color:#ff8f8f;text-shadow:0 0 8px #000}
+#bcc{position:absolute;left:7%;right:7%;bottom:14%;z-index:3;margin:0;text-align:center;font:italic 600 clamp(19px,calc(var(--u)*27px),27px)/1.35 'Cormorant Garamond',Georgia,serif;color:#f6efe6;text-shadow:0 2px 12px #000,0 0 4px #000;opacity:0;transition:opacity .8s}
+#bcc.on{opacity:1}
+#bcq{position:absolute;left:7%;right:7%;bottom:8%;z-index:3;text-align:center}
+#bcq .bq{font:italic 600 clamp(18px,calc(var(--u)*24px),24px)/1.35 'Cormorant Garamond',Georgia,serif;color:#f6efe6;text-shadow:0 2px 10px #000;margin:0 0 10px}
+#bcq .ba{font:600 clamp(15px,calc(var(--u)*19px),19px)/1.4 Karla,system-ui,sans-serif;color:#9be7b0;text-shadow:0 1px 8px #000;margin:0 0 12px}
+#bcq .bh{font:14px/1.4 Karla,system-ui,sans-serif;color:#c8d0d8;margin:0 0 10px}
+#bcq .bcl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-height:60vh;overflow:auto}
+#bcSkip{position:absolute;right:max(14px,env(safe-area-inset-right));top:8px;z-index:4}
 .svb{display:block;width:calc(100% - 40px);margin:-2px 0 6px 40px;padding:7px 12px;border-radius:10px;border:1px dashed rgba(255,120,140,.55);background:rgba(255,60,90,.08);color:#ffb3c1;font-size:14px;text-align:left}
 .ch{display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:12px;border:1px solid rgba(239,233,223,.2);background:rgba(255,255,255,.04);text-align:left;min-height:48px}
 .ch:not(:disabled):hover,.ch:focus-visible{border-color:var(--rasp);outline:none}
@@ -120,7 +137,7 @@ h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;margin:0
 <div id="hub" class="ov">
   <h1>Out<b>l</b>ier</h1>
   <p class="sub">The Institute is waiting for you to be average.</p>
-  <div class="hubrow"><button class="btn" id="hFiles">Case files</button><button class="btn" id="hSet">Settings</button><button class="btn" id="hDev">The Dollhouse ↓</button><button class="btn" id="hGos">The Gospel Rooms ↓</button><button class="btn" id="hMir">The Mirror District ↓</button><button class="btn" id="hEth">The Hearing ↓</button><button class="btn" id="hCar">The Night Shift ↓</button><button class="btn" id="hGrp">The Ensemble ↓</button><button class="btn main" id="hCase">The Case Files ↓</button><button class="btn" id="hExt">Extras ↓</button></div>
+  <div class="hubrow"><button class="btn" id="hFiles">Case files</button><button class="btn" id="hBc">Broadcasts</button><button class="btn" id="hSet">Settings</button><button class="btn" id="hDev">The Dollhouse ↓</button><button class="btn" id="hGos">The Gospel Rooms ↓</button><button class="btn" id="hMir">The Mirror District ↓</button><button class="btn" id="hEth">The Hearing ↓</button><button class="btn" id="hCar">The Night Shift ↓</button><button class="btn" id="hGrp">The Ensemble ↓</button><button class="btn main" id="hCase">The Case Files ↓</button><button class="btn" id="hExt">Extras ↓</button></div>
   <div id="wings"></div>
   <p class="later">Chapters marked Test are new: play them and tell Claude what you think. All eight wings are open, plus The Case Files (diagnosis). Extras at the bottom are replayable.</p>
   <p class="later">Play sideways. Move, jump, and tap the hand to use things. Stuck? Tap the light bulb for a hint.<span class="keys"> Keyboard: arrows or A/D, Space to jump, E to use, H for a hint, J for case files.</span></p>
@@ -223,7 +240,7 @@ document.querySelectorAll('#pad button').forEach(b=>{
 
 /* ================= ui helpers ================= */
 let thoughtTimer=0;
-function think(t,ms,isHint){if(mode==='end'||mode==='notebook')return;const el=$('thought');el.textContent=t;el.classList.toggle('hint',!!isHint);el.classList.add('on');clearTimeout(thoughtTimer);thoughtTimer=setTimeout(()=>el.classList.remove('on'),ms||5600)}
+function think(t,ms,isHint){if(mode==='end'||mode==='notebook')return;const el=$('thought');let wv=0;try{wv=room&&mode==='play'?room.warp||0:0}catch(e){}if(!isHint&&wv>.35)thinkScramble(el,t,wv);else el.textContent=t;el.classList.toggle('hint',!!isHint);el.classList.add('on');clearTimeout(thoughtTimer);thoughtTimer=setTimeout(()=>el.classList.remove('on'),ms||5600)}
 let toastTimer=0;
 function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('on'),3200)}
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -1077,6 +1094,7 @@ const FILES=[
  {id:'c0_ddx',ch:37,t:'Clinical supervision',w:'Case #0: the observation room',what:"<b>Bernard's discrimination model</b>: the supervisor moves between <b>teacher, counselor and consultant</b> roles across three focus areas (intervention, conceptualization, personalization). <b>Developmental models</b> (e.g., Stoltenberg's IDM) track trainee growth. Clients must give <b>informed consent</b> to observation and recording and know their counselor is supervised.",why:"Supervisors are ethically and legally responsible for their supervisees' clients (vicarious liability).",ex:"Dr. Rook, behind the glass.",trap:"A supervisor shouldn't also be the supervisee's therapist: that's a dual relationship.",say:"Name Bernard's three roles and three focus areas."}
 ];
 function unlock(id){
+  try{if(room)room.warp=0}catch(e){}
   if(!id||save.files.includes(id))return;save.files.push(id);persist();
   const f=FILES.find(x=>x.id===id);toast('Case file: '+f.t);
   const b=$('bFiles');b.classList.remove('once');void b.offsetWidth;b.classList.add('once');
@@ -3367,7 +3385,7 @@ function renderSess(){const R=S.s.rounds[S.r];if(!R.ord)R.ord=shuffle(R.opts.map
   $('sc').innerHTML=R.ord.map(i=>{const o=R.opts[i],u=S.tried.includes(i);if(o.need&&!save.run['clue_'+o.need])return`<button class="scard locked" disabled><b><i style="background:#777"></i>Locked</b><span>Something in this world unlocks this answer. Step back and explore.</span></button>`;return`<button class="scard${u?' used':''}" data-i="${i}" ${u?'disabled':''}><b><i style="background:${KC[o.k]||'#a99'}"></i>${o.k}</b><span>“${o.t}”</span></button>`}).join('');
   $('sf').innerHTML='';$('sc').querySelectorAll('.scard').forEach(b=>b.onclick=()=>pickCard(+b.dataset.i))}
 function pickCard(i){const R=S.s.rounds[S.r],o=R.opts[i],last=S.r===S.s.rounds.length-1;
-  if(o.ok){room.bloom=Math.max(room.bloom||0,Math.min(1,.35+.65*(S.r+1)/S.s.rounds.length));$('sc').querySelectorAll('.scard').forEach(b=>{b.disabled=true;if(+b.dataset.i===i)b.classList.add('ok')});
+  if(o.ok){room.warp=(room.warp||0)*.35;room.bloom=Math.max(room.bloom||0,Math.min(1,.35+.65*(S.r+1)/S.s.rounds.length));$('sc').querySelectorAll('.scard').forEach(b=>{b.disabled=true;if(+b.dataset.i===i)b.classList.add('ok')});
     $('sf').innerHTML=`<p class="good">${o.resp?`<b>${S.s.who}:</b> “${o.resp}” `:''}</p><p class="why">${o.why}</p><button class="btn main" id="sNext">${last?'End session':'Continue'}</button>`;
     $('sNext').onclick=()=>{S.r++;S.tried=[];if(S.r>=S.s.rounds.length){const s=S.s;S=null;$('sess').hidden=true;$('pad').hidden=false;paused=false;s.done&&s.done()}else renderSess()}}
   else{S.tried.push(i);missed();room.dim=50;renderSess();const hd=o.resp&&o.resp.startsWith('THE NEXT MORNING');$('sf').innerHTML=`<p class="bad">${o.resp?(hd?`<b style="letter-spacing:.04em">${o.resp}</b>`:`<b>${S.s.who}:</b> “${o.resp}” `):''}</p><p class="why">${o.why}</p>`}}
@@ -3386,7 +3404,7 @@ function ethereal(x,fy,o){o=o||{};const s=o.s||1.45,c=o.c||'#9b7ad8',t=o.t||T;ct
   ctx.beginPath();ctx.arc(0,-60,9,0,7);ctx.fill();ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=1;for(let i=0;i<4;i++){ctx.beginPath();ctx.moveTo(-6+i*4,-48);ctx.quadraticCurveTo(-2+i*3,-34,-5+i*4,-20);ctx.stroke()}
   ctx.fillStyle='rgba(255,255,255,.9)';ctx.beginPath();ctx.ellipse(3,-61,2.2,1.4,0,0,7);ctx.fill();if(o.cry){ctx.fillStyle='#9fd8ff';ctx.fillRect(3,-58+(t>>2)%10,1.5,3)}ctx.restore()}
 function hexA(h,a){if(h.startsWith('#')){const n=parseInt(h.slice(1),16);return`rgba(${n>>16},${(n>>8)&255},${n&255},${a})`}return h}
-const ARTS=['cb_board','cb_apt','cb_key','cb_ring','d_radio','d_tapes','d_clocks','d_shatter','d_bar','d_cliff','d_planes','d_pages','d_masks','d_mirrors','d_heart','d_prism','d_lab','d_lineup','d_doors','d_interview','d_office','d_ruleout','e_green','e_party','e_alley','e_archive','e_servers','e_board','forming','storming','masks','curtain','diner','stove','spices','rainbow','clinic','glass','opera','factory','basement','carnival','clockwork','greenhouse','hourglass','scale','abcm','ladder','station','vane','cellar','fair','transition'];const ART={};
+const ARTS=['cb_obs','cb_theater','cb_overgrown','cb_doors','cb_hourglass','cb_reel','cb_empty','d_clockhall','d_lantern','d_classroom','d_maskhall','d_furnace','cb_board2','d_radiobooth','sv_upside','sv_sheets','sv_overgrown','sv_frozen','sv_negative','sv_red','sv_flooded','cb_cabinet','cb_hall','cb_dusty','d_antenna','d_train','d_kitchen','d_street','d_vanity','d_carnN','d_carnD','d_seesaw','d_ballroom','d_detox','d_lockers','d_swings','d_alley','cb_inst','cb_elev','cb_coats','cb_board','cb_apt','cb_key','cb_ring','d_radio','d_tapes','d_clocks','d_shatter','d_bar','d_cliff','d_planes','d_pages','d_masks','d_mirrors','d_heart','d_prism','d_lab','d_lineup','d_doors','d_interview','d_office','d_ruleout','e_green','e_party','e_alley','e_archive','e_servers','e_board','forming','storming','masks','curtain','diner','stove','spices','rainbow','clinic','glass','opera','factory','basement','carnival','clockwork','greenhouse','hourglass','scale','abcm','ladder','station','vane','cellar','fair','transition'];const ART={};
 function art(k){let i=ART[k];if(!i){i=new Image();i.src='art/'+k+'.webp';ART[k]=i}return i.complete&&i.naturalWidth?i:null}
 setTimeout(()=>ARTS.forEach(art),1500);
 function artCover(k,w){const im=art(k);if(!im)return false;const need=W+(w-W)*.25+4,h=FLOOR+40,s=Math.max(h/im.height,need/im.width),iw=im.width*s,ih=im.height*s;ctx.drawImage(im,cam*.75-2,FLOOR+40-ih,iw,ih);return true}
@@ -6028,7 +6046,7 @@ function dsmSort(C){const K=C.id+'_time',S=C.sort,SW=S.w||1200,TX=SW/2;return{ n
       else{missed();think('Not '+S.zones[b]+'. '+(c.hint||'Read the file again.'),5000)}}}]},
   drop(){const c=P.carry;if(c){P.carry=null;c.held=false}},
   far(t){},
-  mid(t){caseBg(SW,t,S.art,{rain:false,dim:.48});tb(300,104,360,S.title,10,C.col);
+  mid(t){caseBg(SW,t,S.art,{rain:false,dim:.48});if(S.art2){ctx.save();ctx.globalAlpha=(.5+.5*Math.sin(t*.008))*.55;artCover(S.art2,SW);ctx.restore()}tb(300,104,360,S.title,10,C.col);
     rect(TX-6,0,12,FLOOR-178,'#4a5058');rr(TX-34,FLOOR-186,68,34,6,'#5a6068');if(!this.done&&!P.carry)glowDot(TX,FLOOR-168,24,'rgba(160,220,255,.55)');tp(TX,FLOOR-140,this.done?'EMPTY':'FILE TUBE · '+this.n+'/'+S.cards.length,7,'#9ab8d8');
     S.zones.forEach((z,i)=>{const x=this.zx(i);rr(x-66,FLOOR-250,132,64,6,'rgba(20,24,30,.82)');ctx.strokeStyle=C.col;ctx.lineWidth=1.5;ctx.strokeRect(x-66,FLOOR-250,132,64);tb(x,FLOOR-218,122,z,9,C.col);rect(x-2,FLOOR-186,4,186,'rgba(255,255,255,.12)')});
     if(!this.done)rr(SW-50,FLOOR-320,26,320,4,'#2a3038');
@@ -6050,7 +6068,7 @@ function dsmLine(C){const K=C.id+'_ddx',L=C.line;return{ name:C.rooms[2],dsm:1,w
     const ai=this.ord.indexOf(L.ans);return[{x:this.sx(ai),y:FLOOR-130,act:()=>{openSession({who:L.who,rounds:L.final,done:()=>{this.acc=true;save.run[K]=1;persist();unlock(K);think(L.twist,10000);setTimeout(()=>startEnd(),9500)}})}}]},
   drop(){const c=P.carry;if(c){P.carry=null;c.held=false}},
   far(t){},
-  mid(t){caseBg(1400,t,C.art,{rain:false,dim:.66});tb(300,108,340,'DIFFERENTIAL: RULE OUT MEDICAL AND SUBSTANCE CAUSES FIRST, THEN THE LOOK-ALIKES. WHAT\'S LEFT IS YOUR DIAGNOSIS.',10,C.col);
+  mid(t){caseBg(1400,t,L.art||C.art,{rain:false,dim:.6});tb(300,108,340,'DIFFERENTIAL: RULE OUT MEDICAL AND SUBSTANCE CAUSES FIRST, THEN THE LOOK-ALIKES. WHAT\'S LEFT IS YOUR DIAGNOSIS.',10,C.col);
     rr(110,FLOOR-70,80,70,4,'#3a4048');if(!this.lab){rr(125,FLOOR-84,50,14,3,'#e8e8ee');glowDot(150,FLOOR-80,26,'rgba(160,220,255,.5)')}tp(150,FLOOR-95,this.lab?'CLUE TRAY':'RULE-OUT LAB',7,'#9ab8d8');
     const cols=['#7a6a8a','#5a6a7a','#6a5a5a','#5a7a6a','#7a7a5a','#6a6a7a'];
     this.ord.forEach((k,i)=>{const x=this.sx(i),o=!!this.out[k];ctx.save();ctx.globalAlpha=o?.13:.92;ctx.fillStyle=cols[i%6];ctx.beginPath();ctx.moveTo(x-17,FLOOR);ctx.lineTo(x-13,FLOOR-62);ctx.lineTo(x+13,FLOOR-62);ctx.lineTo(x+17,FLOOR);ctx.fill();ctx.beginPath();ctx.arc(x,FLOOR-73,11,0,7);ctx.fill();rr(x-52,FLOOR-50,104,18,2,'#d8c89a');sign(x,FLOOR-38,k,7,'#2a1a10');ctx.restore()});
@@ -6262,7 +6280,7 @@ const ROOMSB=[{ name:'caseboard',noplayer:1,w:960,c0:'#2a1e14',c1:'#120c08',spaw
   update(){arcadeFreeze();if(keyEdge(this,'left'))this.sel=(this.sel+7)%8;if(keyEdge(this,'right'))this.sel=(this.sel+1)%8},
   solids(){return solidsOf([[0,960]])},
   far(t){},
-  mid(t){ctx.fillStyle='#120c08';ctx.fillRect(0,0,W,H);const im=art('cb_board');if(im){const sc=Math.max(W/im.width,H/im.height);ctx.globalAlpha=.6;ctx.drawImage(im,(W-im.width*sc)/2,(H-im.height*sc)/2,im.width*sc,im.height*sc);ctx.globalAlpha=1}ctx.fillStyle='rgba(18,12,8,.45)';ctx.fillRect(0,0,W,H);
+  mid(t){ctx.fillStyle='#120c08';ctx.fillRect(0,0,W,H);const nb=PINS.filter(p=>save.board[p.k]).length,im=art(nb===0?'cb_empty':nb>=8?'cb_board2':'cb_board');if(im){const sc=Math.max(W/im.width,H/im.height);ctx.globalAlpha=.6;ctx.drawImage(im,(W-im.width*sc)/2,(H-im.height*sc)/2,im.width*sc,im.height*sc);ctx.globalAlpha=1}ctx.fillStyle='rgba(18,12,8,.45)';ctx.fillRect(0,0,W,H);
     const n=PINS.filter(p=>save.board[p.k]).length;
     PINS.forEach(p=>{if(save.board[p.k]){ctx.strokeStyle='#d02a3a';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(480,285);ctx.quadraticCurveTo((480+p.x)/2,(285+p.y)/2+30,p.x,p.y-26);ctx.stroke()}});
     rr(400,215,160,140,4,'#d8c89a');rect(410,225,140,4,'#b8a87a');sign(480,262,'CASE #0',13,'#2a1a10');sign(480,290,n>=8?'THE ROOM BEHIND THE GLASS':'SESSION ZERO',8,'#c0203f');sign(480,320,n+' / 8 STRINGS',9,'#5a4a3a');
@@ -6270,7 +6288,7 @@ const ROOMSB=[{ name:'caseboard',noplayer:1,w:960,c0:'#2a1e14',c1:'#120c08',spaw
       rr(-78,-40,156,80,3,op?'#f4eee0':'rgba(90,80,70,.85)');if(s){ctx.strokeStyle='#ffd166';ctx.lineWidth=3;ctx.strokeRect(-80,-42,160,84)}
       glowDot(0,-36,6,done?'#d02a3a':'#8a7a6a');
       if(op){sign(0,-18,p.w.toUpperCase(),8,'#2a1a10');tb(0,10,140,done?p.c.split('.')[0]+'.':'TAP TO TIE THE STRING',8,done?'#3a2a20':'#c0203f')}else{sign(0,-6,'?',22,'#d8c8b0');sign(0,22,'FINISH '+p.w.toUpperCase(),7,'#d8c8b0')}ctx.restore()});
-    neon(200,40,'THE CASE BOARD',16,'#ff8f8f');
+    neon(200,40,'THE CASE BOARD',16,'#ff8f8f');{const ev=(save.ev&&save.ev.n)||0;rr(170,500,540,30,6,'rgba(0,0,0,.55)');tb(440,515,520,'INTERCEPTED: '+FRAG.map((w,i)=>i<ev?w:'___').join(' '),7,ev>=FRAG.length?'#9be7b0':'#ffd166')}
     if(!save.boardTest&&PINS.some(p=>!this.open(p))){rr(740,500,200,30,6,'rgba(0,0,0,.5)');sign(840,515,'TEST: UNLOCK ALL PINS',8,'#9ab8d8')}},
   exitOpen:()=>false }];
 
@@ -6305,6 +6323,7 @@ CASES.push({id:'c0',rooms:['halesroom','zeroelevator','observation'],col:'#ffd16
   twist:"Rook opens the one-way glass. It was a door the whole time. On the other side, an empty chair, and a nameplate waiting to be filled in: ________, LICENSED PROFESSIONAL COUNSELOR."},
  ch:{t:'Case #0: Session Zero',s:'The finale: a memory check across all 8 areas, the eight floors, clinical supervision',endArt:'cb_ring',caseTag:'CASE #0',endLine:"HALE, rearranged, spells HEAL. It was never a case. It was a practicum. And you passed.",next:"The Case Board is complete. You're ready."}});
 const ROOMS37=[dsmCatch(CASES[6]),dsmSort(CASES[6]),dsmLine(CASES[6])];
+[['d_radiobooth','d_tapes',null,'d_antenna','d_street'],['d_clockhall','d_kitchen',null,'d_train','d_clocks'],['d_lantern','d_cliff',null,'d_detox','d_alley'],['d_classroom','d_pages',null,'d_lockers','d_swings'],['d_maskhall','d_vanity',null,'d_ballroom','d_masks'],['d_furnace','d_carnN','d_carnD','d_seesaw','d_heart'],['cb_apt','cb_key',null,'cb_obs','cb_doors']].forEach((a,i)=>{const C=CASES[i];C.art=a[0];C.sort.art=a[1];C.sort.art2=a[2];C.line.art=a[3];C.ch.endArt=a[4]});
 
 /* ===================== SECOND VIEWING ===================== */
 let SV=false,svBusy=false;
@@ -6323,6 +6342,96 @@ function svGate(go){save.sv=save.sv||{found:{},gate:{}};const ids=(SKIPFILES[roo
   const say=f.trap?"A memory gate. The door won't open until you remember. Which idea does this trap belong to? "+strip(f.trap):"A memory gate. Which idea is this an example of? "+strip(f.ex);
   const opts=shuffle([{k:'Recall',t:f.t,ok:1,resp:'The lock turns.',why:strip(f.why)},...ds.map(g=>({k:'Recall',t:g.t,why:"That's "+g.t+": "+strip(g.what).split('. ')[0]+'.'}))]);
   openSession({who:'Second viewing',rounds:[{say,opts}],done:()=>{save.sv.gate[room.name]=1;persist();go()}})}
+
+/* ===================== BROADCASTS (scenes between chapters) ===================== */
+const BCAST=[
+ {v:'b_phone',tag:'4:17 AM',cap:["A payphone rings on a street with no one on it.","You answer. Breathing. Then a voice that sounds like yours, recorded.","\"Session one. Begin.\""],q:["Mean of 50, standard deviation of 10. Whose score is calling?","T-scores."]},
+ {i:'cb_inst',tag:'THE INSTITUTE',cap:["Eight floors. Every window lit a different color.","Someone on the third floor is watching the street.","They wave. You didn't wave first."],q:["Eight floors, eight areas. Which one asks whether a test measures what it claims to?","Assessment: that's validity."]},
+ {v:'b_tv',tag:'CHANNEL 0',cap:["A TV left on in an empty living room.","Static. A face. Static again.","The face mouths four words. You read them twice: YOU'VE BEEN HERE BEFORE."],q:["Same people, same test, two weeks apart. What are you measuring?","Test-retest reliability."]},
+ {i:'cb_elev',tag:'FLOOR ?',cap:["An elevator with symbols instead of numbers.","One button is still warm, like someone just pressed it.","The doors open on fog."],q:["A floor you can't see, but everything rests on it. The null hypothesis says...","There's no effect and no difference."]},
+ {v:'b_machine',tag:'1 NEW MESSAGE',cap:["An answering machine, blinking in the dark.","Dr. Rook's voice: \"If you're hearing this, the observation has started.\"","\"Don't look at the glass.\""],q:["Rejecting a null hypothesis that was actually true is a...","Type I error (its chance is alpha)."]},
+ {i:'cb_coats',tag:'COAT CHECK',cap:["A hallway of identical coats, all wet from the same rain.","One hook is empty.","Under it, in chalk: HALE."],q:["Empathy, congruence, unconditional positive regard. Whose three conditions?","Carl Rogers (person-centered)."]},
+ {v:'b_lighthouse',tag:'LOGBOOK',cap:["A lighthouse room. A radio. A logbook in handwriting you almost recognize.","Last entry: \"The ship isn't lost.\"","\"It's being steered by someone who won't say where.\""],q:["A counselor's own unresolved feelings leak into the session. That's...","Countertransference."]},
+ {i:'cb_theater',tag:'OPENING NIGHT',cap:["An empty theater. A blank name card on every seat.","Except one. Front row, center.","It already has your handwriting on it."],q:["Group members realize \"I'm not the only one.\" Yalom calls it...","Universality."]},
+ {v:'b_projector',tag:'REEL 4',cap:["A projector runs in an empty cinema.","Clocks. A door. A staircase in the rain.","The last frame is an audience. Seat 4-17 is you."],q:["Forming, storming, norming, performing... what comes last?","Adjourning."]},
+ {i:'cb_hall',tag:'WARD B',cap:["A hospital hallway. The doors get smaller toward the end.","The last door is the size of a file folder.","It's labeled CASE #0."],q:["Five symptoms, two weeks, and one has to be low mood or loss of interest.","A major depressive episode."]},
+ {i:'cb_cabinet',tag:'RECORDS',cap:["A filing cabinet the height of a building.","One drawer slides out over the city like a bridge.","Every folder has the same tab: OBSERVED."],q:["Clients have to know they're being recorded and agree to it. That's...","Informed consent."]},
+ {v:'b_train',tag:'PLATFORM 4',cap:["3 a.m. A suitcase nobody claims.","The tag says RETURN TO SENDER.","The address is the Institute."],q:["Turning chance into opportunity with curiosity and persistence. Whose idea?","Krumboltz: planned happenstance."]},
+ {i:'cb_hourglass',tag:'TIME',cap:["Inside an hourglass. Sand falls like snow around a single chair.","The chair is warm.","Someone's always just left it."],q:["Integrity vs. despair. Which part of life?","Late adulthood (about 65 on)."]},
+ {i:'cb_reel',tag:'PLAYBACK',cap:["A spotlight. A chair. A tape reel turning by itself.","Playback: your voice.","Answering questions you haven't been asked yet."],q:["Seeing a culture through its own members' eyes is...","Emic."]},
+ {i:'cb_overgrown',tag:'INTAKE, YEARS LATER',cap:["The first intake office, decades later. Vines through the desk.","The clock stopped at 4:17.","Under the moss, a photo: you, in the counselor's chair."],q:["Tarasoff established...","The duty to warn and protect an identifiable victim."]},
+ {i:'cb_dusty',tag:'CASE 0',cap:["Hale's office. Cobwebs. A file on the floor marked 0.","The phone rings once.","Nobody's there. Just rain."],q:["Brief psychotic disorder lasts...","1 day to under 1 month, then back to normal."]},
+ {i:'cb_doors',tag:'DAWN',cap:["A rooftop of freestanding doors, each a different color.","Every door opens onto a room you've already solved.","One is still locked. It has no keyhole. It has a nameplate."],q:["Power equals...","1 − β: the chance of finding an effect that's really there."]}
+];
+const vidCache={};
+function bcPlay(k,done){const B=BCAST[k];if(!B){done&&done();return}paused=true;const el=$('bc'),m=$('bcm'),c=$('bcc'),q=$('bcq');el.hidden=false;$('pad').hidden=true;m.innerHTML='';q.innerHTML='';c.classList.remove('on');c.textContent='';$('bctag').textContent='BROADCAST '+String(k+1).padStart(2,'0')+' · '+B.tag;
+  if(B.v){const v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.loop=true;v.autoplay=true;m.appendChild(v);const src='vid/'+B.v+'.mp4';
+    const go=u=>{v.src=u;v.play().catch(()=>{})};if(vidCache[src])go(vidCache[src]);else fetch(src).then(r=>r.blob()).then(b=>{vidCache[src]=URL.createObjectURL(b);go(vidCache[src])}).catch(()=>go(src))}
+  else{const im=document.createElement('img');im.src='art/'+B.i+'.webp';im.alt='';m.appendChild(im)}
+  let i=-1,tm=0,fin=false;const close=()=>{if(fin)return;fin=true;clearTimeout(tm);el.hidden=true;m.innerHTML='';$('pad').hidden=false;paused=false;el.onclick=null;done&&done()};
+  const quiz=()=>{clearTimeout(tm);c.classList.remove('on');q.innerHTML=`<p class="bq">${B.q[0]}</p><button class="btn main" id="bcA">Say it in your head, then tap</button>`;$('bcA').onclick=e=>{e.stopPropagation();q.innerHTML=`<p class="bq">${B.q[0]}</p><p class="ba">${B.q[1]}</p><button class="btn main" id="bcGo">Continue</button>`;$('bcGo').onclick=ev=>{ev.stopPropagation();close()}}};
+  const next=()=>{i++;if(i>=B.cap.length){quiz();return}c.classList.remove('on');setTimeout(()=>{c.textContent=B.cap[i];c.classList.add('on')},350);clearTimeout(tm);tm=setTimeout(next,5600)};
+  el.onclick=()=>{if(i<B.cap.length)next()};$('bcSkip').onclick=e=>{e.stopPropagation();close()};tm=setTimeout(next,700)}
+function bcList(){const s=(save.bc&&save.bc.seen)||[];if(!s.length){toast('No broadcasts yet. They play when you start a new chapter.');return}const el=$('bc');el.hidden=false;$('bcm').innerHTML='';$('bcc').classList.remove('on');$('bcc').textContent='';$('bctag').textContent='BROADCASTS RECEIVED · '+s.length+' OF '+BCAST.length;
+  $('bcq').innerHTML='<div class="bcl">'+s.map(k=>`<button class="btn" data-k="${k}">${String(k+1).padStart(2,'0')} · ${BCAST[k].tag}</button>`).join('')+'</div>';el.onclick=null;
+  $('bcq').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{el.hidden=true;bcPlay(+b.dataset.k,()=>{$('pad').hidden=true})});$('bcSkip').onclick=()=>{el.hidden=true}}
+
+/* ===================== WARPING ROOMS ===================== */
+const SVIMGS=['sv_upside','sv_sheets','sv_overgrown','sv_frozen','sv_negative','sv_red','sv_flooded'];
+let halluc=null;
+function thinkScramble(el,t,w){const G='#%&?/\\▓░≈∆';let step=0;const run=()=>{const p=w*(1-step/9);el.textContent=t.replace(/[A-Za-z]/g,ch=>Math.random()<p?G[Math.floor(Math.random()*G.length)]:ch);if(step++<9)setTimeout(run,75);else el.textContent=t};run()}
+function warpFX(t){if(!room||room.noplayer)return;const w=room.warp||0;if(w<.04)return;ctx.save();ctx.setTransform(1,0,0,1,0,0);const cw=cv.width,ch=cv.height;
+  const n=1+Math.floor(w*5);for(let i=0;i<n;i++){const h=Math.max(4,ch*(.03+.05*Math.random())),y=Math.floor(((t*37+i*211)%997)/997*(ch-h)),dx=Math.sin(t*.13+i*1.7)*w*26*R;ctx.drawImage(cv,0,y,cw,h,dx,y,cw,h)}
+  ctx.globalAlpha=.16*w;ctx.globalCompositeOperation='lighter';ctx.drawImage(cv,w*7*R,0);ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;ctx.restore();
+  const g=ctx.createRadialGradient(W/2,H/2,H*.3,W/2,H/2,H*.85);g.addColorStop(0,'rgba(60,0,20,0)');g.addColorStop(1,`rgba(70,0,25,${.55*w})`);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  if(w>.6&&!halluc&&Math.random()<.006)halluc={k:SVIMGS[Math.floor(Math.random()*SVIMGS.length)],t:14};
+  if(halluc){const im=art(halluc.k);if(im){ctx.globalAlpha=.45*Math.min(1,halluc.t/6);ctx.drawImage(im,0,0,W,H);ctx.globalAlpha=1}if(--halluc.t<=0)halluc=null}}
+
+/* ===================== RANDOM EVENTS ===================== */
+const FRAG="THE MAN IN THE COAT IS WHO YOU BECOME IF YOU STOP. KEEP GOING, COUNSELOR. THE GLASS WAS ALWAYS A DOOR.".split(' ');
+function evWord(){save.ev=save.ev||{n:0};if(save.ev.n>=FRAG.length)return null;const w=FRAG[save.ev.n++];persist();if(save.ev.n>=FRAG.length)setTimeout(()=>think('The transmission is complete: "'+FRAG.join(' ')+'" (It\'s pinned to the Case Board now.)',11000),8200);return w}
+function evGive(pre){const w=evWord();think(w?pre+' "'+w+'" ('+save.ev.n+' of '+FRAG.length+' words. They\'re collecting on the Case Board.)':pre+' The same transmission again. You already have every word.',8000)}
+function evRound(){const strip=x=>String(x||'').replace(/<[^>]+>/g,'');const pool=FILES.filter(f=>save.files.includes(f.id)&&f.t&&(f.trap||f.ex)&&!/demo/i.test(f.t+(f.w||'')));if(!pool.length)return null;const f=wkPick(pool);
+  const ok=g=>g!==f&&g.t&&g.what&&g.t!==f.t&&!/demo/i.test(g.t+(g.w||''));let ds=shuffle(FILES.filter(g=>ok(g)&&g.ch===f.ch)).slice(0,2);if(ds.length<2)ds=ds.concat(shuffle(FILES.filter(g=>ok(g)&&g.ch!==f.ch&&Math.abs((g.ch||0)-(f.ch||0))<=2))).slice(0,2);if(ds.length<2)return null;
+  const useTrap=!!f.trap&&Math.random()<.6;return{evF:f.id,say:(useTrap?'Which idea is this warning about? ':'Which idea is this an example of? ')+strip(useTrap?f.trap:f.ex),opts:shuffle([{k:'Recall',t:f.t,ok:1,resp:'The line clears.',why:strip(f.why)},...ds.map(g=>({k:'Recall',t:g.t,why:"That's "+g.t+": "+strip(g.what).split('. ')[0]+'.'}))])}}
+function evInit(){room.warp=0;halluc=null;room._ev=null;if(SV===undefined)return;if(room.noplayer||room.name==='caseboard'||(CHAPTERS[chI]&&(CHAPTERS[chI].wing||0)>=8))return;if(save.run['ev_'+room.name]||Math.random()>(wkCount()?.38:.3))return;
+  const ks=['dark','static','coat'];if((save.files||[]).length>=3){ks.push('phone','note','mirror');if(wkCount())ks.push('phone','note','phone','note','mirror')}room._ev={k:ks[Math.floor(Math.random()*ks.length)],t:T+300+Math.floor(Math.random()*600),on:false,life:0}}
+function evTick(){const e=room&&room._ev;if(!e||e.done)return;if(!e.on){if(T<e.t)return;e.on=true;e.life=0;save.run['ev_'+room.name]=1;
+    if(e.k==='phone'){e.x=Math.max(80,Math.min(room.w-80,P.x+11+P.face*240));think('A phone starts ringing somewhere in the room.',4000)}
+    else if(e.k==='note'){e.x=Math.max(60,Math.min(room.w-60,P.x+11+P.face*90));e.sx=e.x+160;think('Something slides across the floor. A folded note.',4000)}
+    else if(e.k==='dark'){think('The lights cut out.',2500)}
+    else if(e.k==='static'){}
+    else if(e.k==='mirror'){e.x=Math.max(80,Math.min(room.w-80,P.x+11+P.face*200));think('A tall mirror that wasn\'t there before. Your reflection is already looking at you.',4500)}
+    else if(e.k==='coat'){e.x=Math.max(80,Math.min(room.w-80,cam+W-140));think('Someone is standing at the edge of the room. A long coat. A hat.',4500)}
+    return}
+  e.life++;
+  if(e.k==='dark'&&e.life>240){e.done=true;evGive('The lights come back. In the dark, a voice said one word:')}
+  if(e.k==='static'&&e.life>80){e.done=true;evGive('Through the static, one word comes through clearly:')}
+  if(e.k==='coat'){if(Math.abs(P.x+11-e.x)<70&&e.life>20){e.done=true;evGive("He's gone before you reach him. Scratched into the floor where he stood:")}else if(e.life>540){e.done=true;think("He's gone. You were too slow.",3500)}}
+  if(e.k==='mirror'&&e.life>1800){e.done=true;think('The mirror is just a wall again.',3000)}
+  if(e.k==='phone'&&e.life>1500){e.done=true;think('The ringing stops.',3000)}
+  if(e.k==='note'&&e.sx>e.x)e.sx=Math.max(e.x,e.sx-6)}
+function evItem(){const e=room&&room._ev;if(!e||!e.on||e.done||(e.k!=='phone'&&e.k!=='note'&&e.k!=='mirror'))return null;if(e.k==='mirror')return{x:e.x,y:FLOOR-90,act:()=>{const f=mirrorFile();e.done=true;if(!f){evGive('Your reflection smiles and mouths one word:');return}sayBack(f,had=>evGive(had?'Your reflection nods. Then it mouths one word:':'Your reflection looks disappointed. It mouths one word anyway:'))}};return{x:e.x,y:FLOOR-50,act:()=>{const r=evRound();e.done=true;if(!r){evGive(e.k==='phone'?'You pick up. A voice says one word:':'The note has one word on it:');return}
+  think(e.k==='phone'?'You pick up. A voice asks you something before it will say anything.':'The note is a question. Answer it, and the other side has a word for you.',4000);const sess={who:e.k==='phone'?'The phone':'The note',rounds:[r],evF:r.evF,done:()=>{if(!sess.evMiss){save.weak=save.weak||{};save.weak[r.evF]=Math.max(0,(save.weak[r.evF]||0)-1);persist()}evGive(e.k==='phone'?'The voice says one word, and hangs up:':'You unfold the rest of the note. One word:')}};openSession(sess)}}}
+function evDraw(t){const e=room&&room._ev;if(!e||!e.on||e.done)return;
+  if(e.k==='phone'){const sh=Math.sin(t*.9)*2;glowDot(e.x,FLOOR-14,30,'rgba(255,80,90,.35)');ctx.save();ctx.translate(e.x+sh,FLOOR-14);rr(-16,-8,32,16,5,'#1a1a1e');rr(-14,-16,28,9,4,'#26262c');ctx.restore();if(t%40<26)sign(e.x,FLOOR-44,'RING',9,'#ff8f8f')}
+  if(e.k==='note'){ctx.save();ctx.translate(e.sx,FLOOR-4);ctx.rotate(-.12);rr(-12,-6,24,10,1,'#f4eee0');rect(-8,-3,16,1.5,'#8a7a6a');ctx.restore()}
+  if(e.k==='mirror'){ctx.save();rr(e.x-26,FLOOR-124,52,124,24,'#b8963a');rr(e.x-21,FLOOR-119,42,114,20,'#20262e');ctx.globalAlpha=.5+.2*Math.sin(t*.05);ctx.fillStyle='#d8e4ee';ctx.beginPath();ctx.arc(e.x,FLOOR-84,8,0,7);ctx.fill();ctx.fillRect(e.x-8,FLOOR-74,16,44);ctx.restore();glowDot(e.x,FLOOR-70,40,'rgba(200,220,255,.18)')}
+  if(e.k==='coat'){const a=Math.min(1,e.life/40)*(e.life>480?Math.max(0,(540-e.life)/60):1);ctx.save();ctx.globalAlpha=.85*a;ctx.fillStyle='#0c0e12';ctx.beginPath();ctx.moveTo(e.x-20,FLOOR);ctx.lineTo(e.x-13,FLOOR-70);ctx.lineTo(e.x+13,FLOOR-70);ctx.lineTo(e.x+20,FLOOR);ctx.fill();ctx.beginPath();ctx.arc(e.x,FLOOR-80,10,0,7);ctx.fill();rect(e.x-17,FLOOR-88,34,4,'#0c0e12');rect(e.x-10,FLOOR-100,20,13,'#0c0e12');ctx.restore()}}
+function evOverlay(t){const e=room&&room._ev;if(!e||!e.on||e.done)return;
+  if(e.k==='dark'){const px=P.x+11-cam,py=P.y+28,g=ctx.createRadialGradient(px,py,40,px,py,170);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.97)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);if(e.life>90&&e.life<170)sign(W-120,70,'4:17',22,'rgba(255,90,90,.8)')}
+  if(e.k==='static'){ctx.save();for(let i=0;i<500;i++){const v=Math.random()*255|0;ctx.fillStyle=`rgba(${v},${v},${v},.55)`;ctx.fillRect(Math.random()*W,Math.random()*H,3+Math.random()*7,2)}ctx.restore()}}
+
+/* ===================== WEAK SPOTS + THE MIRROR ===================== */
+function wkMiss(){save.weak=save.weak||{};if(S&&S.s&&S.s.evF){save.weak[S.s.evF]=(save.weak[S.s.evF]||0)+1;S.s.evMiss=true;return}(SKIPFILES[room&&room.name]||[]).forEach(id=>{save.weak[id]=(save.weak[id]||0)+1})}
+function wkPick(pool){save.weak=save.weak||{};let tot=0;const ws=pool.map(f=>{const w=1+3*Math.min(3,save.weak[f.id]||0);tot+=w;return w});let r=Math.random()*tot;for(let i=0;i<pool.length;i++){r-=ws[i];if(r<=0)return pool[i]}return pool[pool.length-1]}
+function wkCount(){save.weak=save.weak||{};return Object.keys(save.weak).filter(id=>save.weak[id]>0&&(save.files||[]).includes(id)).length}
+function sayBack(f,done){paused=true;const el=$('bc');el.hidden=false;el.classList.add('mirror');$('pad').hidden=true;$('bcm').innerHTML='';$('bcc').classList.remove('on');$('bctag').textContent='THE MIRROR';el.onclick=null;
+  const end=(had)=>{save.weak=save.weak||{};if(had)save.weak[f.id]=Math.max(0,(save.weak[f.id]||0)-1);else save.weak[f.id]=(save.weak[f.id]||0)+1;persist();el.hidden=true;el.classList.remove('mirror');$('pad').hidden=false;paused=false;done&&done(had)};
+  $('bcq').innerHTML=`<p class="bq">Your reflection's lips move a half-second before yours. It asks: “${f.say}”</p><p class="bh">Say it out loud, in your own words. Then look.</p><button class="btn main" id="bcA">Look</button>`;
+  $('bcA').onclick=()=>{$('bcq').innerHTML=`<p class="bq">${f.t}</p><p class="ba">${f.what}</p><div class="bcl"><button class="btn main" id="bcY">I had it</button><button class="btn" id="bcN">Not quite</button></div>`;$('bcY').onclick=()=>end(true);$('bcN').onclick=()=>end(false)};
+  $('bcSkip').onclick=()=>end(false)}
+function mirrorFile(){const pool=FILES.filter(f=>save.files.includes(f.id)&&f.say&&f.what&&!/demo/i.test(f.t+(f.w||'')));return pool.length?wkPick(pool):null}
 
 const CHAPTERS=[
  {id:'ch1',n:1,t:'Intake',s:'Scales, norms, mean and skew, standard scores, SEM',rooms:ROOMS1,recall:RECALL1,end:'fall',next:'Chapter 2, The Calibration Floor, is next.'},
@@ -6370,11 +6479,11 @@ let mode='hub',ri=0,room=ROOMS1[2],cam=0,T=0,hot=null,caughtT=0,endT=0,roomT=0,h
 const P={x:110,y:FLOOR-58,w:22,h:58,vx:0,vy:0,on:false,face:1,step:0,carry:null};
 const fade={a:0,dir:0,cb:null};
 function fadeTo(cb){if(fade.dir)return;fade.dir=1;fade.cb=cb}
-function loadRoom(i){closeSession&&closeSession();lastF=null;trail=[];ri=i;room=ROOMS[i];P.carry=null;room.init();{const ct=room.card||DCARDS[room.name];if(ct&&!save.run['c_'+room.name]){save.run['c_'+room.name]=1;setTimeout(()=>card(SV?'SECOND VIEWING. Something here has changed. '+ct:ct),700)}}$('pad').classList.toggle('onlight',!!room.toy);$('skipPill').hidden=true;applySettings();P.x=room.spawn;P.y=FLOOR-58;P.vx=P.vy=0;save.ch=chI;save.room=i;persist();cam=Math.max(0,Math.min(room.w-W,P.x+11-W*.45));roomT=0;hintLvl=0;$('bHint').classList.remove('pulse')}
+function loadRoom(i){closeSession&&closeSession();lastF=null;trail=[];ri=i;room=ROOMS[i];P.carry=null;room.init();evInit();{const ct=room.card||DCARDS[room.name];if(ct&&!save.run['c_'+room.name]){save.run['c_'+room.name]=1;setTimeout(()=>card(SV?'SECOND VIEWING. Something here has changed. '+ct:ct),700)}}$('pad').classList.toggle('onlight',!!room.toy);$('skipPill').hidden=true;applySettings();P.x=room.spawn;P.y=FLOOR-58;P.vx=P.vy=0;save.ch=chI;save.room=i;persist();cam=Math.max(0,Math.min(room.w-W,P.x+11-W*.45));roomT=0;hintLvl=0;$('bHint').classList.remove('pulse')}
 function respawn(x){P.x=x;P.y=FLOOR-58;P.vx=P.vy=0;if(P.carry){P.carry.held=false;P.carry.x=x+40;P.carry.fy=FLOOR;P.carry=null}}
 function caught(){if(mode!=='play')return;mode='caught';caughtT=55}
 const overlap=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
-function missed(w){room.tm=(room.tm||0)+(w||1);room.misses=(room.misses||0)+(w||1);if(room.misses>=5){room.misses=0;hint(true)}}
+function missed(w){room.warp=Math.min(1,(room.warp||0)+.28*(w||1));try{wkMiss()}catch(e){}room.tm=(room.tm||0)+(w||1);room.misses=(room.misses||0)+(w||1);if(room.misses>=5){room.misses=0;hint(true)}}
 const SKIPFILES={intake:['z'],sorting:['noir'],normline:['norm'],balance:['center'],bell:['curve'],error:['sem'],relbay:['relTypes'],length:['relFactors'],vault:['valTypes'],screen:['sensSpec'],items:['items'],fair:['bias'],archive:['intake'],helmet:['wechsler'],inkblot:['projective'],truefalse:['mmpi'],mindwin:['mse'],dsm:['dsm'],net:['risk'],recruit:['hyp'],sampling:['sampling'],wheel:['assign'],blind:['blind'],sabotage:['threatsInt'],watched:['threatsExt'],jfile:['designs'],sea:['descinf'],corr:['corr'],court:['pvals'],power:['power'],chooser:['tests'],core:['regress'],tail:['qual'],listen:['traditions'],bridge:['trust'],streams:['mixed'],kitchen:['progeval'],consent:['irb'],nursery:['piagetSM','freud'],firstfloors:['erik1'],fit:['temper'],nanny:[],strange:['attach'],mountains:['preop'],pour:['conserve'],scaffold:['zpd'],bobo:['learning'],seriation:['concrete'],parenting:['baumrind'],moral:['kohlberg'],pendulum:['formal'],audience:['elkind'],wigs:['marcia'],nest:['bronf'],pairs:['erik6'],garden:['erik7'],library:['aging'],tide:['grief'],attic:['erik8'],clinic:['microskills'],glass:['personcentered'],opera:['gestalt'],desert:['existential'],factory:['cbt'],abc:['rebt'],ladder:['behavioral'],station:['reality'],basement:['psychoanalytic'],carnival:['adlerian'],clockwork:['family'],dawn:['sfbt'],archive:['narrative'],lighthouse:['mi'],mirrorroom:['helping'],guild:['emicetic'],towers:['worldview'],hofstede:['hofstede'],vacant:['humility'],spiral:['cross'],pool:['identitymodels'],harbor:['acculturation'],table:['familycult'],beams:['privilege'],gallery:['micro'],broach:['broaching'],names:['distress'],compass:['msjcc'],greenroom:['confidentiality'],afterparty:['dualrel'],valeoffice:[],riasec:['holland'],spices:['careertheories'],rainbow:['superls'],casting:['grpform'],storm:['grptrans'],curtain:['grpwork'],alley:['tarasoff'],records:['recordsreq'],tapes:['consentform'],presses:['press'],servers:['values'],gala:['competence'],videocall:['telehealth'],rooftop:['termination'],vvault:['colleague'],fogstairs:['decision'],statues:['principles'],hearing:['malpractice'],clawmachine:['sltcdm'],dishpit:['careerassess'],pyramid:['cip'],seesaw:['twa'],jukebox:['construction'],deliveryrun:['scct'],corkboard:['lmi'],loadingdock:['specialpops'],sunrise:['ginzberg'],costumeshop:['grptypes'],propsroom:['grptech'],lightbooth:['grplead'],johari:['johari'],understudy:['grpstruct'],rolecall:['grproles'],psychodrama:['grppd'],stagelift:['grpprocess'],ghostlight:['grpend'],interviewroom:['dsm_symptoms'],durationhall:['dsm_duration'],lineup:['dsm_ddx'],radiovoices:['c2_sym'],tapedial:['c2_time'],radiolineup:['c2_ddx'],clockwitness:['c3_sym'],stoppedtime:['c3_time'],clocklineup:['c3_ddx'],lanternbar:['c4_sym'],dryout:['c4_time'],barlineup:['c4_ddx'],paperplanes:['c5_sym'],pageflood:['c5_time'],planelineup:['c5_ddx'],maskhall:['c6_sym'],mirrorgallery:['c6_time'],masklineup:['c6_ddx'],furnaceheart:['c7_sym'],prismdays:['c7_time'],heartlineup:['c7_ddx'],halesroom:['c0_sym'],zeroelevator:['c0_time'],observation:['c0_ddx']};
 function hint(auto){if(mode!=='play'&&mode!=='caught')return;if(SV){if(!auto)think("No hints on a second viewing. You've been here before.",3500);return}const hs=room.hints||[];if(!hs.length)return;
   if(!auto&&(room.hintsSeen||0)>=hs.length){$('skip').hidden=false;paused=true;return}
@@ -6405,7 +6514,7 @@ function updatePlay(){
   for(const s of solids)if(overlap(P,s)){if(P.vy>0){P.y=s.y-P.h;P.on=true}else if(P.vy<0)P.y=s.y+s.h;P.vy=0}
   if(P.on&&P.vx)P.step++;
   if(P.y>H+60){if(room.end&&P.x>room.end-20){startEnd();return}respawn(room.fallX||room.spawn)}
-  const its=(room.items?room.items():[]).slice();{const sv=svItem();if(sv)its.push(sv)}hot=null;let best=46;
+  const its=(room.items?room.items():[]).slice();{const sv=svItem();if(sv)its.push(sv);const ev=evItem();if(ev)its.push(ev)}hot=null;let best=46;
   for(const it of its){if(it.fy!=null&&Math.abs(P.y+P.h-it.fy)>30)continue;if(it.fy==null&&P.y+P.h<FLOOR-30&&it.floorOnly)continue;const d=Math.abs(P.x+11-it.x);if(d<best){best=d;hot=it}}
   $('bAct').classList.toggle('hot',!!hot);
   if(actQ){if(hot)hot.act();else if(P.carry&&room.drop)room.drop()}actQ=false;
@@ -6423,12 +6532,12 @@ function drawRoom(t){
   if(room.noplayer){}else if(room.dsm){if(P.on){ctx.fillStyle='rgba(0,0,0,.4)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawHale(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.possess){drawJune(room.jx-11,FLOOR-58,1,0,false,false);drawHelmet(room.jx+1,FLOOR-62);drawSpec(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.ens){if(P.on){ctx.fillStyle='rgba(0,0,0,.4)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawJuno(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.nite){if(P.on){ctx.fillStyle='rgba(0,0,0,.4)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawCole(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.eth){if(P.on){ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawSloane(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.mv){if(P.on){ctx.fillStyle='rgba(30,20,40,.25)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawMira(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.gospel){if(P.on){ctx.fillStyle='rgba(30,12,24,.25)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawRemy(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.toy){if(P.on){ctx.fillStyle='rgba(30,12,24,.28)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawBallerina(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else drawJune(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on);
   if(trail.length>10&&((chI===3&&save.run.jFree&&room.name!=='blind')||(chI===4&&!(room.name==='core'&&P.x>950))||(chI===5&&(save.jSaved||save.run.jFound)))){const q=trail[0];drawJ41(q.x-38*q.f,q.y,q.f,q.s,q.m,q.a,.7)}
   if(P.carry){if(P.carry.label)drawTag(P.x+11,P.y-12,P.carry.label,'rgba(255,232,180,.97)')}
-  room.front&&room.front(t);svDraw(t);
+  room.front&&room.front(t);svDraw(t);evDraw(t);
   if(hot&&mode==='play'){const y=(hot.y||FLOOR-120)-12+Math.sin(t*.12)*4;ctx.fillStyle=room.toy?'#b0306a':'rgba(255,240,245,.92)';ctx.beginPath();ctx.moveTo(hot.x,y-10);ctx.lineTo(hot.x+9,y);ctx.lineTo(hot.x,y+10);ctx.lineTo(hot.x-9,y);ctx.closePath();ctx.fill();if(room.toy){ctx.strokeStyle='#fff';ctx.lineWidth=2.5;ctx.stroke()}}
   ctx.restore();
   if(!room.toy)fog(.2);
   ctx.save();ctx.globalCompositeOperation='lighter';for(let i=0;i<34;i++){const x=((i*263.7-cam*.6+t*(.08+i%5*.03))%(W+40)+W+40)%(W+40)-20,y=((i*131.3+t*(.05+i%3*.02)+Math.sin(t*.01+i)*10)%(FLOOR-20)+FLOOR)%(FLOOR-20);ctx.fillStyle=`rgba(255,250,235,${.05+.06*Math.sin(t*.03+i)})`;ctx.fillRect(x,y,2,2)}ctx.restore();
-  room.overlay&&room.overlay(t);
+  room.overlay&&room.overlay(t);evOverlay(t);warpFX(t);
   if(SV&&t%300<4){ctx.save();ctx.setTransform(1,0,0,1,0,0);const bh=cv.height/9|0,y0=(t*97)%(cv.height-bh)|0;ctx.drawImage(cv,0,y0,cv.width,bh,(t%2?14:-14),y0,cv.width,bh);ctx.restore()}
   if(room.nite||room.ens||room.dsm||room.noplayer){if(lastF!=='none'){cv.style.filter='none';lastF='none'}vignette(.5);grain(.05)}else if(room.eth){if(lastF!=='none'){cv.style.filter='none';lastF='none'}vignette(.55);grain(.05)}else if(room.mv){const f='saturate(.95) contrast(1.03)';if(lastF!==f){cv.style.filter=f;lastF=f}ctx.fillStyle='rgba(90,50,70,.06)';ctx.fillRect(0,0,W,H);vignette(.38);grain(.035)}else if(room.gospel){const b=room.bloom||0,f='saturate('+((room.art||room.feat?.34:.08)+(room.art||room.feat?.8:1.1)*b).toFixed(2)+') contrast(1.05)';if(lastF!==f){cv.style.filter=f;lastF=f}if(b>0){ctx.save();ctx.globalCompositeOperation='soft-light';const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,'#ff8fc0');g.addColorStop(.35,'#ffd27a');g.addColorStop(.65,'#7fe0d0');g.addColorStop(1,'#a38cff');ctx.globalAlpha=.75*b;ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.globalCompositeOperation='source-over';ctx.globalAlpha=.22*b;[[.15,.25,'#ff9ec7'],[.5,.15,'#ffd98a'],[.82,.3,'#8fe3d0'],[.35,.6,'#b9a6ff']].forEach(([x,y,c])=>wash(W*x,H*y,170,110,c));ctx.restore();if(b>.6)for(let i=0;i<4;i++)bubble(120+i*230+Math.sin(T*.01+i)*30,90+(i%2)*70,14+i*5,T)}if(room.dim>0){ctx.fillStyle=`rgba(20,10,30,${room.dim/150})`;ctx.fillRect(0,0,W,H);room.dim--}ctx.fillStyle='rgba(60,40,50,.08)';ctx.fillRect(0,0,W,H);vignette(.45);grain(.05)}else if(room.toy){if(lastF){lastF=null;applySettings()}ctx.fillStyle='rgba(60,30,40,.12)';ctx.fillRect(0,0,W,H);vignette(.5);grain(.055)}else if(lastF){lastF=null;applySettings()}else{vignette();grain(.045)}
   if(SV&&!/hue-rotate/.test(cv.style.filter)){const f=cv.style.filter;cv.style.filter=(f&&f!=='none'?f+' ':'')+'hue-rotate(165deg) saturate(.8) contrast(1.06)'}
@@ -6517,17 +6626,18 @@ function startChapter(c,roomI,freshRun){
   if(freshRun)save.run={};save.active=true;save.ch=c;persist();
   $('hub').hidden=true;$('hud').hidden=false;$('pad').hidden=false;$('notebook').hidden=true;
   cv.style.filter=SV?'hue-rotate(165deg) saturate(.8) contrast(1.06)':'';
-  loadRoom(roomI||0);mode='play';
+  const go=()=>{loadRoom(roomI||0);mode='play'};const C0=CHAPTERS[c];save.bc=save.bc||{n:0,seen:[]};
+  if(freshRun&&!SV&&(C0.wing||0)<8&&C0.id!=='board'&&!save.done[C0.id]&&save.bc.n<BCAST.length){const k=save.bc.n++;save.bc.seen.push(k);persist();bcPlay(k,go)}else go();
 }
 $('bMap').onclick=()=>fadeTo(()=>showHub());
 $('sLeave').onclick=()=>closeSession();
 $('skipPill').onclick=()=>{};$('bSkip').onclick=()=>{if(mode==='play'||mode==='caught'){$('skip').hidden=false;paused=true}};
-$('hExt').onclick=()=>{const w=document.querySelectorAll('#wings .wing')[8];w&&w.scrollIntoView({behavior:'smooth'})};$('hCase').onclick=()=>{const w=document.querySelectorAll('#wings .wing')[7];w&&w.scrollIntoView({behavior:'smooth'})};$('hGrp').onclick=()=>{const w=document.querySelectorAll('#wings .wing')[6];w&&w.scrollIntoView({behavior:'smooth'})};$('hCar').onclick=()=>{const w=document.querySelectorAll('#wings .wing')[5];w&&w.scrollIntoView({behavior:'smooth'})};$('hEth').onclick=()=>{const w=document.querySelectorAll('#wings .wing')[4];w&&w.scrollIntoView({behavior:'smooth'})};$('hMir').onclick=()=>{const w=document.querySelectorAll('#wings .wing')[3];w&&w.scrollIntoView({behavior:'smooth'})};$('hGos').onclick=()=>{const w=document.querySelectorAll('#wings .wing')[2];w&&w.scrollIntoView({behavior:'smooth'})};$('hDev').onclick=()=>{const w=document.querySelectorAll('#wings .wing')[1];w&&w.scrollIntoView({behavior:'smooth'})};
+$('hBc').onclick=()=>bcList();$('hExt').onclick=()=>{const w=document.querySelectorAll('#wings .wing')[8];w&&w.scrollIntoView({behavior:'smooth'})};$('hCase').onclick=()=>{const w=document.querySelectorAll('#wings .wing')[7];w&&w.scrollIntoView({behavior:'smooth'})};$('hGrp').onclick=()=>{const w=document.querySelectorAll('#wings .wing')[6];w&&w.scrollIntoView({behavior:'smooth'})};$('hCar').onclick=()=>{const w=document.querySelectorAll('#wings .wing')[5];w&&w.scrollIntoView({behavior:'smooth'})};$('hEth').onclick=()=>{const w=document.querySelectorAll('#wings .wing')[4];w&&w.scrollIntoView({behavior:'smooth'})};$('hMir').onclick=()=>{const w=document.querySelectorAll('#wings .wing')[3];w&&w.scrollIntoView({behavior:'smooth'})};$('hGos').onclick=()=>{const w=document.querySelectorAll('#wings .wing')[2];w&&w.scrollIntoView({behavior:'smooth'})};$('hDev').onclick=()=>{const w=document.querySelectorAll('#wings .wing')[1];w&&w.scrollIntoView({behavior:'smooth'})};
 
 function frame(){
   T++;ctx.setTransform(R,0,0,R,0,0);
   if(!paused){
-    if(mode==='play'&&!fade.dir)updatePlay();
+    if(mode==='play'&&!fade.dir){updatePlay();if(!S)evTick();if(room.warp)room.warp=Math.max(0,room.warp-.0006)}
     if(mode==='caught'){caughtT--;if(caughtT<=0){respawn(room.spawn);room.reset&&room.reset();mode='play'}}
   }
   if(mode==='hub'){room=ROOMS1[2];if(!room.th)room.init();room.cx+=1.05;cam=(Math.sin(T*.0015)*.5+.5)*(room.w-W);
@@ -6540,7 +6650,7 @@ function frame(){
   requestAnimationFrame(frame);
 }
 showHub();
-window.__o={loadRoom,startChapter,startEnd,P,get save(){return save},get mode(){return mode},get room(){return room},get ch(){return chI},get CH(){return CHAPTERS}};
+window.__o={bcPlay,loadRoom,startChapter,startEnd,P,get save(){return save},get mode(){return mode},get room(){return room},get ch(){return chI},get CH(){return CHAPTERS}};
 requestAnimationFrame(frame);
 try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }
