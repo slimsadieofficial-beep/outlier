@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Outlier</title>
-<meta name="claude:search" content="A wordless, atmospheric sci-fi side-scroller in the style of dark silhouette indie platformers, set inside a research institute that tries to make every person average. The player guides a dancer through puzzles built from counseling-exam assessment and research ideas: sorting scales of measurement, balancing a beam at the mean, matching standard scores on a bell curve and setting confidence bands, then escapes a chase. Includes case files, a hint button and a notebook recall at the end of each chapter.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -12,9 +11,18 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Outlier">
 <meta name="theme-color" content="#060708">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Karla:wght@400;600;700&display=swap" rel="stylesheet">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
 <style>
+@font-face{font-family:'Karla';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/karla-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Karla';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/karla-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Karla';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/karla-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Karla';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/karla-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/cormorant-garamond-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/cormorant-garamond-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:600;font-display:swap;src:url(fonts/cormorant-garamond-latin-600-italic.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:700;font-display:swap;src:url(fonts/cormorant-garamond-latin-700-italic.woff2) format('woff2')}
+
 /* VOICE: hushed, clinical, uncanny sci-fi
    IDEA: an institute that measures people and pulls them to the mean, shot as a silent silhouette film
    PICTURE: the game itself, full screen; fog, cold light, one raspberry wig
@@ -23,7 +31,7 @@
 :root{color-scheme:dark;--ink:#efe9df;--rasp:#d6336c;--panel:rgba(14,13,18,.9)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;background:#050607;overflow:hidden;overscroll-behavior:none;position:fixed;inset:0;width:100%;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
-#box{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);overflow:hidden;--u:1;font:clamp(13px,calc(var(--u)*17px),17px)/1.45 Karla,system-ui,sans-serif;color:var(--ink)}
+#box{position:absolute;left:0;top:0;overflow:hidden;--u:1;font:clamp(13px,calc(var(--u)*17px),17px)/1.45 Karla,system-ui,sans-serif;color:var(--ink)}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 button{font:inherit;color:inherit;cursor:pointer}
 [hidden]{display:none!important}
@@ -93,7 +101,7 @@ h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;margin:0
 <div id="call" hidden><div class="clbox"><div id="climg"></div><div class="clwave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p id="cltag"></p><h3 id="clwho"></h3><p id="clline"></p><div id="clo"></div><p id="clfb"></p></div></div>
 <div id="cold" hidden><div id="cdimg"></div><div class="cdbar t"></div><div class="cdbar b"></div><div class="cdtxt"><p id="cdprev"></p><p id="cdn"></p><h2 id="cdt"></h2><p id="cdl"></p><p id="cdgo">tap to begin</p></div></div>
 <div id="cine" hidden><div class="cnbar t"></div><div class="cnbar b"></div><div class="cntxt"><p id="cnroom"></p><p id="cntext"></p><p id="cngo">tap to continue</p></div></div>
-<div id="pm" hidden><div class="pmbox"><h2 id="pmt">Paused</h2><p class="pmg" id="pmg"></p><div class="pmgrid"><button class="btn main" id="pmRes">Resume</button><button class="btn" id="pmLog">Story so far</button><button class="btn" id="pmCard">This room's intro</button><button class="btn" id="pmHint">Hint</button><button class="btn" id="pmFiles">Case files</button><button class="btn" id="pmRestart">Restart this room</button><button class="btn" id="pmSkip">Skip this room</button></div><div id="pmlog"></div></div></div>
+<div id="pm" hidden><div class="pmbox"><h2 id="pmt">Paused</h2><p class="pmg" id="pmg"></p><div class="pmgrid"><button class="btn main" id="pmRes">Resume</button><button class="btn" id="pmLog">Story so far</button><button class="btn" id="pmCard">This room's intro</button><button class="btn" id="pmHint">Hint</button><button class="btn" id="pmFiles">Case files</button><button class="btn" id="pmRestart">Restart this room</button><button class="btn" id="pmSkip">Skip this room</button><button class="btn" id="pmSave">Back up my save</button></div><div id="pmlog"></div></div></div>
 <div id="card"></div>
 <div id="nameask" hidden><div class="nmbox"><p class="nmq">Before the Institute opens its doors: what's your name?</p><p class="nmh">It stays only on this phone. The story will use it.</p><input id="nmIn" maxlength="24" autocomplete="off" placeholder="Your first name"><div class="nmrow"><button class="btn main" id="nmGo">Enter</button><button class="btn" id="nmSkip">Leave it blank</button></div></div></div>
 <div id="zoom" hidden><div id="zim"></div><div class="zpanel"><p id="zcap"></p><p id="zq"></p><div id="zo"></div><p id="zfb"></p></div><button class="btn" id="zX">Step back</button></div>
@@ -103,6 +111,7 @@ h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;margin:0
 <div id="sess" hidden><div id="sq"></div><div id="sf"></div><div id="sc"></div><button id="sLeave" class="btn">Step back</button></div>
 <div id="skip" hidden><p><b>Stuck?</b> You can skip this room. Its case file unlocks, so you still get the idea.</p><div class="row"><button class="btn main" id="skYes">Skip this room</button><button class="btn" id="skNo">Keep trying</button></div></div>
 <div id="toast"></div>
+<div id="tint"></div><div id="edge"></div>
 <div id="pad" hidden>
   <div id="padL">
     <div id="stick" aria-label="Joystick: slide left or right to move" hidden><div id="knob"></div></div>
@@ -162,6 +171,70 @@ h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;margin:0
 .cntxt{position:absolute;left:9%;right:9%;top:50%;transform:translateY(-50%);text-align:center;text-shadow:0 2px 14px #000,0 0 3px #000}
 #cnroom{font:800 11px Karla,sans-serif;letter-spacing:.22em;color:#ff8f8f;margin:0 0 10px}#cntext{font:italic 600 clamp(19px,calc(var(--u)*27px),27px)/1.4 'Cormorant Garamond',Georgia,serif;color:#f6efe6;margin:0}
 #hubclock{margin:4px 0 10px;font:800 13px Karla,sans-serif;letter-spacing:.16em;color:#ff6f7f}#hubclock span{display:block;font:italic 600 18px/1.35 'Cormorant Garamond',serif;letter-spacing:0;color:#ffd166;margin-top:4px}
+#tint{position:absolute;inset:0;pointer-events:none;z-index:1;opacity:0;transition:opacity 1.2s,background 1.2s}
+#box[data-wing="0"] #tint{opacity:1;background:radial-gradient(ellipse at 50% 40%,rgba(120,200,255,.05),rgba(10,30,50,.28))}
+#box[data-wing="1"] #tint{opacity:1;background:radial-gradient(ellipse at 50% 40%,rgba(255,170,200,.06),rgba(60,20,40,.3))}
+#box[data-wing="2"] #tint{opacity:1;background:radial-gradient(ellipse at 50% 40%,rgba(255,200,120,.06),rgba(50,30,10,.3))}
+#box[data-wing="3"] #tint{opacity:1;background:radial-gradient(ellipse at 50% 40%,rgba(190,150,255,.06),rgba(30,15,60,.3))}
+#box[data-wing="4"] #tint{opacity:1;background:radial-gradient(ellipse at 50% 40%,rgba(170,255,190,.04),rgba(10,40,25,.32))}
+#box[data-wing="5"] #tint{opacity:1;background:radial-gradient(ellipse at 50% 40%,rgba(255,90,200,.06),rgba(20,10,60,.32))}
+#box[data-wing="6"] #tint{opacity:1;background:radial-gradient(ellipse at 50% 40%,rgba(255,110,90,.06),rgba(50,8,8,.32))}
+#box[data-wing="7"] #tint{opacity:1;background:radial-gradient(ellipse at 50% 40%,rgba(230,230,230,.03),rgba(0,0,0,.36))}
+#edge{position:absolute;inset:0;pointer-events:none;z-index:6;opacity:0}
+#edge.ring{opacity:1;animation:edgeR 1.1s ease-in-out infinite;box-shadow:inset 0 0 90px 18px rgba(255,50,70,.7)}
+#edge.vm{opacity:1;animation:edgeV 2.6s ease-in-out infinite;box-shadow:inset 0 0 50px 6px rgba(120,231,160,.4)}
+#edge.flash{animation:edgeF .6s ease-out;box-shadow:inset 0 0 120px 30px rgba(255,255,255,.6)}
+@keyframes edgeR{0%,100%{opacity:.25}50%{opacity:1}}@keyframes edgeV{0%,100%{opacity:.1}50%{opacity:.8}}@keyframes edgeF{0%{opacity:1}100%{opacity:0}}
+#c.shk{animation:shk .42s}@keyframes shk{10%{transform:translate(-6px,2px)}30%{transform:translate(5px,-3px)}50%{transform:translate(-4px,1px)}70%{transform:translate(3px,2px)}90%{transform:translate(-1px,-1px)}}
+#c.glx{animation:glx .5s steps(5)}@keyframes glx{0%{filter:none}20%{filter:hue-rotate(90deg) contrast(1.6);transform:translateX(4px)}40%{filter:invert(.15) saturate(2);transform:translateX(-6px) skewX(3deg)}60%{filter:contrast(2) brightness(.6)}80%{filter:hue-rotate(-60deg);transform:translateX(2px)}100%{filter:none;transform:none}}
+@media (prefers-reduced-motion:reduce){#c.shk,#c.glx{animation:none}#edge.ring,#edge.vm{animation:none;opacity:.6}}
+#pad{position:fixed!important}
+.ov,#brew,#trk{zoom:var(--z,1);width:calc(100% / var(--z,1));height:calc(100% / var(--z,1));right:auto;bottom:auto}
+.pmbox,.svbox,.clbox,#chat .ph,#sq,#sf,#sc,.rrbox,#sLeave{zoom:var(--z,1)}
+button:active{transform:scale(.95);transition:transform .06s}button{transition:transform .12s}
+#bc #bcm{position:absolute;inset:4% 5% 20% 5%;border-radius:22px/18px;overflow:hidden;border:10px solid #1b1a1f;box-shadow:0 0 0 2px #333,0 0 50px rgba(120,200,255,.18),inset 0 0 60px rgba(0,0,0,.8);background:#000}
+#bc #bcm::after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 2px,transparent 2px 4px),radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,0,0,.55));animation:crt 4s steps(40) infinite}
+@keyframes crt{0%,100%{opacity:.95}50%{opacity:.85}}
+.bnp{animation:pgin .5s backwards;animation-delay:calc(var(--i,0)*35ms)}@keyframes pgin{from{opacity:0;transform:translateY(14px) rotate(calc(var(--r) - 4deg))}}
+.bnp.new::after,.alit.new::after{content:'NEW';position:absolute;top:-8px;right:-6px;background:#ff3d8b;color:#fff;font:900 11px Karla,sans-serif;padding:2px 7px;border-radius:8px;transform:rotate(8deg);box-shadow:0 2px 8px rgba(255,61,139,.6)}
+.bnp,.alit{position:relative}.alit{animation:pgin .45s backwards;animation-delay:calc(var(--i,0)*25ms)}.bnp.new{box-shadow:0 0 0 3px #ff8fbf,0 3px 14px rgba(214,36,110,.5)}.alit.new{box-shadow:0 0 0 2px #ffd166,0 0 18px rgba(255,209,102,.5)}
+#juice{position:absolute;inset:0;pointer-events:none;z-index:16;overflow:hidden}
+#juice .jp{position:absolute;width:8px;height:8px;border-radius:50%;animation:jpf .75s ease-out forwards;box-shadow:0 0 8px currentColor}@keyframes jpf{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+#juice .jst{position:absolute;left:50%;top:22%;transform:translate(-50%,0);font:900 italic clamp(22px,calc(var(--u)*40px),40px) 'Cormorant Garamond',Georgia,serif;letter-spacing:.06em;text-shadow:0 0 18px currentColor,0 2px 0 #000;animation:jst 1.25s cubic-bezier(.2,1.6,.4,1) forwards;white-space:nowrap}
+#juice .jst.big{font-size:clamp(30px,calc(var(--u)*60px),60px)}#juice .jst.mini{top:auto;bottom:9%;font-size:22px}#juice .jst.brk{color:#ff5a6e!important;font-size:18px;top:30%}
+@keyframes jst{0%{transform:translate(-50%,20px) scale(.4) rotate(-6deg);opacity:0}25%{transform:translate(-50%,0) scale(1.15) rotate(2deg);opacity:1}70%{opacity:1}100%{transform:translate(-50%,-30px) scale(1);opacity:0}}
+#brew,#trk{position:absolute;inset:0;z-index:12;background:radial-gradient(ellipse at 50% 0%,#2a1a24,#08060a 70%);display:flex;flex-direction:column;padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));gap:6px;color:#f4eee0;font-family:Karla,sans-serif}
+#brew[hidden],#trk[hidden],#rare[hidden]{display:none}
+#brew.flick,#trk.flick{animation:brfl .45s steps(4)}@keyframes brfl{0%,100%{filter:none}25%{filter:brightness(.25) hue-rotate(-30deg)}50%{filter:brightness(1.6) saturate(2)}75%{filter:brightness(.4)}}
+.brtop{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}.brtop b{font:italic 700 22px 'Cormorant Garamond',Georgia,serif;color:#ff9ec4;letter-spacing:.04em}.brtop span{font:800 12px Karla,sans-serif;letter-spacing:.14em;color:#cfc7bb}
+#brTime,#tkTime{margin-left:auto;font:800 22px Karla,sans-serif!important;color:#f4eee0!important}#brTime.hot,#tkTime.hot{color:#ff5a6e!important;animation:clpulse .6s infinite}
+#brCups{flex:1;display:flex;gap:8px;min-height:0}
+.bcup{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:6px;transition:transform .15s}
+.bcup.wait{animation:bwait .3s}@keyframes bwait{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.bcup.spill{border-color:#ff5a6e;background:rgba(255,60,80,.12)}.bcup.done{border-color:#9be7b0;background:rgba(155,231,176,.14);transform:scale(1.03)}
+.btk{min-height:44px}.btk b{display:block;font:700 15px/1.15 Karla,sans-serif;color:#ffe3ee}.btk span{font:700 11px Karla,sans-serif;letter-spacing:.12em;color:#cfc7bb;text-transform:uppercase}
+.bpat{display:block;height:5px;border-radius:3px;background:rgba(255,255,255,.1);margin-top:3px;overflow:hidden}.bpat u{display:block;height:100%;width:100%;transition:width .2s linear}
+.bglass{flex:1;min-height:60px;position:relative;margin:0 14%;border:2px solid rgba(220,235,255,.5);border-top:none;border-radius:0 0 16px 16px;overflow:hidden;background:rgba(255,255,255,.03)}
+.bfill{position:absolute;inset:0;display:flex;flex-direction:column-reverse}.blay{height:0;transition-property:height;transition-timing-function:linear;display:flex;align-items:center;justify-content:center;overflow:hidden}.blay.on{height:var(--h)}
+.blay span{font:800 10px Karla,sans-serif;color:rgba(0,0,0,.55);text-align:center;padding:0 3px;line-height:1.05}
+.bcup.pouring .bglass{box-shadow:0 0 16px rgba(255,158,196,.45)}
+.bbot{display:flex;flex-direction:column;gap:4px;min-height:96px}.bbtl{display:flex;align-items:center;gap:6px;text-align:left;padding:6px 8px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.07);color:#f4eee0;font:700 13px/1.1 Karla,sans-serif;min-height:30px}
+.bbtl:active{transform:scale(.96);background:rgba(255,255,255,.18)}.bbtl i{flex:none;width:10px;height:18px;border-radius:3px}.bnext{margin:auto;font:italic 600 16px 'Cormorant Garamond',serif;color:#ff9ec4}
+#brMsg,#tkMsg{margin:0;min-height:18px;font:13px Karla,sans-serif;color:#ffb3c1;text-align:center}
+#brSum,#tkSum{position:absolute;inset:0;background:rgba(5,4,8,.93);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:20px}
+#brSum[hidden],#tkSum[hidden]{display:none}#brSum h3,#tkSum h3{font:italic 700 32px 'Cormorant Garamond',serif;margin:0;color:#ff9ec4}#brSum p,#tkSum p{margin:0;font-size:16px}.bfl{font:italic 600 18px 'Cormorant Garamond',serif!important;color:#e8e0d0;max-width:520px}
+#tkc{flex:1;width:100%;min-height:0;border-radius:12px;touch-action:none}
+#rare{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:15;width:min(86%,420px)}#rare.go .rrbox{animation:rrin .6s cubic-bezier(.2,1.5,.4,1)}@keyframes rrin{from{transform:scale(.3) rotate(-8deg);opacity:0}}
+.rrbox{background:radial-gradient(ellipse at 50% 0%,#3a2a10,#120c06);border:2px solid #ffd166;border-radius:18px;padding:14px 18px;text-align:center;color:#fff6d8;box-shadow:0 0 40px rgba(255,209,102,.5)}
+.rrbox b{font-size:46px;display:block}#rrK{font:800 11px Karla,sans-serif;letter-spacing:.2em;color:#ffd166;margin:2px 0}#rrN{font:italic 700 24px 'Cormorant Garamond',serif;margin:0}#rrD{font:15px/1.35 Karla,sans-serif;margin:6px 0}#rrC{font:12px Karla,sans-serif;color:#cfb98a;margin:0}
+#album,#burn{z-index:11}.alc,.bnc{color:#cfc7bb;font-size:14px}#alList h3{color:#ffd166;font:italic 700 20px 'Cormorant Garamond',serif;margin:10px 0 4px}
+.algrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px}.alit{display:flex;gap:10px;align-items:center;padding:8px;border-radius:12px;background:rgba(255,209,102,.07);border:1px solid rgba(255,209,102,.3)}.alit b{font-size:28px;width:36px;text-align:center}.alit span{font-size:13px;line-height:1.3;color:#e8e0d0}.alit span i{display:block;font-style:normal;font-weight:800;color:#fff6d8}.alit.lk{opacity:.4;border-style:dashed}
+#burn{background:linear-gradient(rgba(255,214,232,.9),rgba(255,194,220,.96)),url(art/n_burnbook.webp) center/cover!important;color:#3a1028}#burn .jtop h2{color:#d6246e;font:italic 900 30px 'Cormorant Garamond',serif}#burn .bnc{color:#7a2a50}
+#bnList{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;padding-bottom:20px}.bnp{background:#fff;border-radius:6px;padding:10px 12px;box-shadow:0 3px 10px rgba(120,20,70,.25);transform:rotate(var(--r))}.bnp b{display:block;font:900 22px 'Cormorant Garamond',serif;color:#d6246e;text-decoration:underline wavy #ff8fbf}.bnp p{margin:4px 0 0;font:15px/1.35 Karla,sans-serif;color:#3a1028}.bnp.lk{opacity:.5;background:#ffe9f2}
+#svx{position:absolute;inset:0;z-index:13;background:rgba(5,4,8,.94);display:flex;align-items:center;justify-content:center;overflow:auto}#svx[hidden]{display:none}
+.svbox{width:min(92%,560px);color:#f4eee0;max-height:96%;overflow:auto;padding:8px}.svbox h2{font:italic 700 26px 'Cormorant Garamond',Georgia,serif;margin:0 0 4px}.svd{font:14px/1.4 Karla,sans-serif;color:#cfc7bb;margin:6px 0}
+.svbox textarea{width:100%;height:64px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#f4eee0;font:12px/1.3 ui-monospace,monospace;padding:8px;box-sizing:border-box;user-select:text;-webkit-user-select:text}
+.svrow{display:flex;gap:8px;margin:6px 0}
 #call{position:absolute;inset:0;z-index:12;background:radial-gradient(ellipse at 50% 35%,#1a1420,#020203 75%);display:flex;align-items:center;justify-content:center}#call[hidden]{display:none}#call{animation:clin .5s steps(3)}@keyframes clin{0%{filter:brightness(3) contrast(2);opacity:.3}40%{filter:brightness(.4)}100%{filter:none;opacity:1}}
 .clbox{width:min(92%,560px);text-align:center;max-height:96%;overflow:auto}#climg{width:84px;height:84px;margin:0 auto;background-size:cover;background-repeat:no-repeat;background-position:center top;border-radius:50%;background-color:rgba(255,255,255,.05);box-shadow:0 0 0 2px rgba(255,111,127,.5);animation:clpulse 1.1s ease-in-out infinite}
 #call.vm #climg{box-shadow:0 0 0 2px rgba(155,231,176,.6);animation:none}@keyframes clpulse{50%{box-shadow:0 0 0 10px rgba(255,111,127,0)}}
@@ -208,7 +281,7 @@ h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;margin:0
   <h1>Out<b>l</b>ier</h1>
   <p class="sub">The Institute is waiting for you to be average.</p>
   <p id="hubclock"></p>
-  <div class="hubrow"><button class="btn" id="hFiles">Case files</button><button class="btn" id="hBc">Broadcasts</button><button class="btn" id="hMy">The Mystery</button><button class="btn" id="hSet">Settings</button><button class="btn" id="hDev">The Dollhouse ↓</button><button class="btn" id="hGos">The Gospel Rooms ↓</button><button class="btn" id="hMir">The Mirror District ↓</button><button class="btn" id="hEth">The Hearing ↓</button><button class="btn" id="hCar">The Night Shift ↓</button><button class="btn" id="hGrp">The Ensemble ↓</button><button class="btn main" id="hCase">The Case Files ↓</button><button class="btn" id="hExt">Extras ↓</button></div>
+  <div class="hubrow"><button class="btn" id="hFiles">Case files</button><button class="btn" id="hBc">Broadcasts</button><button class="btn" id="hMy">The Mystery</button><button class="btn" id="hAlb">✦ Collection</button><button class="btn" id="hBurn">📓 Burn Book</button><button class="btn" id="hSet">Settings</button><button class="btn" id="hDev">The Dollhouse ↓</button><button class="btn" id="hGos">The Gospel Rooms ↓</button><button class="btn" id="hMir">The Mirror District ↓</button><button class="btn" id="hEth">The Hearing ↓</button><button class="btn" id="hCar">The Night Shift ↓</button><button class="btn" id="hGrp">The Ensemble ↓</button><button class="btn main" id="hCase">The Case Files ↓</button><button class="btn" id="hExt">Extras ↓</button></div>
   <div id="wings"></div>
   <p class="later">Chapters marked Test are new: play them and tell Claude what you think. All eight wings are open, plus The Case Files (diagnosis). Extras at the bottom are replayable.</p>
   <p class="later">Play sideways. Move, jump, and tap the hand to use things. Stuck? Tap the light bulb for a hint.<span class="keys"> Keyboard: arrows or A/D, Space to jump, E to use, H for a hint, J for case files.</span></p>
@@ -257,6 +330,12 @@ details.say{margin-top:8px;border:1px dashed rgba(214,51,108,.6);border-radius:1
   <div id="jlist"></div>
 </div>
 <div id="notebook" class="ov" hidden><div class="nb" id="nb"></div></div>
+<div id="brew" hidden><div class="brtop"><b id="brT"></b><span id="brLv"></span><span id="brOrd"></span><span id="brTime">2:00</span></div><div id="brCups"></div><p id="brMsg"></p><div id="brSum" hidden></div></div>
+<div id="trk" hidden><div class="brtop"><b id="tkT"></b><span id="tkLv"></span><span id="tkOrd"></span><span id="tkTime">1:40</span></div><canvas id="tkc"></canvas><p id="tkMsg">Tap a switch to flip it. Send every train to the station it belongs to.</p><div id="tkSum" hidden></div></div>
+<div id="rare" hidden><div class="rrbox"><b id="rrI"></b><p id="rrK"></p><h3 id="rrN"></h3><p id="rrD"></p><p id="rrC"></p></div></div>
+<div id="album" class="ov" hidden><div class="jtop"><h2>✦ Collection</h2><button class="btn" id="alX">Done</button></div><div id="alList"></div></div>
+<div id="burn" class="ov" hidden><div class="jtop"><h2>📓 Burn Book</h2><button class="btn" id="bnX">Done</button></div><div id="bnList"></div></div>
+<div id="svx" hidden><div class="svbox"><h2>Your save</h2><p class="svd">Copy this code somewhere safe (Notes, a text to yourself). Paste it on any device to pick up where you left off.</p><textarea id="svCode" readonly spellcheck="false"></textarea><div class="svrow"><button class="btn main" id="svCopy">Copy code</button></div><p class="svd">Restore from a code:</p><textarea id="svIn" spellcheck="false" placeholder="Paste a save code here"></textarea><div class="svrow"><button class="btn" id="svLoad">Load this save</button><button class="btn" id="svClose">Done</button></div><p class="svd" id="svMsg"></p></div></div>
 <div id="settings" class="ov" hidden>
   <div class="jtop"><h2>Settings</h2><button class="btn" id="sSkip">Skip this room</button><button class="btn" id="sClose">Done</button></div>
   <div id="slist"></div>
@@ -276,7 +355,7 @@ const W=960,H=540,FLOOR=452;
 let R=1;
 function fit(){
   const vw=innerWidth,vh=innerHeight,w=Math.min(vw,vh*16/9),h=w*9/16;
-  box.style.width=w+'px';box.style.height=h+'px';box.style.setProperty('--u',w/960);
+  box.style.width=w+'px';box.style.height=h+'px';box.style.left=((vw-w)/2)+'px';box.style.top=((vh-h)/2)+'px';box.style.setProperty('--u',w/960);box.style.setProperty('--z',Math.max(1,Math.min(1.35,w/960)));
   R=Math.max(1,Math.min(2.2,(w/960)*(devicePixelRatio||1)));
   const cw=Math.round(W*R),chh=Math.round(H*R);if(cv.width!==cw)cv.width=cw;if(cv.height!==chh)cv.height=chh;
   const port=vh>vw&&matchMedia('(pointer:coarse)').matches;clearTimeout(rotT);if(!port)$('rotate').hidden=true;else rotT=setTimeout(()=>{if(innerHeight>innerWidth)$('rotate').hidden=false},900);
@@ -290,8 +369,10 @@ let grainPat=null;
 const SKEY='outlier-v1';
 const fresh=()=>({room:0,files:[],run:{},done:{},bright:false,best:{}});
 let save=fresh();
-try{const s=JSON.parse(localStorage.getItem(SKEY));if(s&&typeof s==='object')save=Object.assign(fresh(),s)}catch(e){}
-function persist(){try{localStorage.setItem(SKEY,JSON.stringify(save))}catch(e){}}
+function loadSave(){for(const k of [SKEY,SKEY+'_bak']){let raw=null;try{raw=localStorage.getItem(k);if(!raw)continue;const s=JSON.parse(raw);if(s&&typeof s==='object'&&!Array.isArray(s))return s}catch(e){try{if(raw)localStorage.setItem(SKEY+'_broken_'+Date.now(),raw)}catch(_){}}}return null}
+{const s=loadSave();if(s)save=Object.assign(fresh(),s)}
+let bakT=0;function persist(){let j;try{j=JSON.stringify(save)}catch(e){return}try{localStorage.setItem(SKEY,j)}catch(e){}if(Date.now()-bakT>20000){bakT=Date.now();try{localStorage.setItem(SKEY+'_bak',j)}catch(e){}}}
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persisted().then(p=>{if(!p)navigator.storage.persist().catch(()=>{})}).catch(()=>{})}catch(e){}
 
 /* ================= input ================= */
 const key={left:0,right:0,jump:0,act:0};let actQ=false,jumpQ=false,jb=0,coy=0;
@@ -339,7 +420,8 @@ function applySettings(){const s=SET(),pad=$('pad');
 let resetArm=false;
 function renderSettings(){
   $('slist').innerHTML=SROWS.map(r=>`<div class="srow"><div class="lab"><b>${r.t}</b><span>${r.d}</span></div><div class="seg">${r.o.map(([v,l])=>`<button data-k="${r.k}" data-v="${v}" class="${String(SET()[r.k])===String(v)?'on':''}">${l}</button>`).join('')}</div></div>`).join('')+
-   `<div class="srow"><div class="lab"><b>Your name</b><span>${NM()||'Not set'} · used in the story, kept only on this phone.</span></div><button class="btn" id="sName">Change</button></div><div class="srow"><div class="lab"><b>Reset progress</b><span>Erases your chapter progress and case files on this phone.</span></div><button class="btn" id="sReset">${resetArm?'Tap again to erase':'Reset'}</button></div>`;
+   `<div class="srow"><div class="lab"><b>Your name</b><span>${NM()||'Not set'} · used in the story, kept only on this phone.</span></div><button class="btn" id="sName">Change</button></div><div class="srow"><div class="lab"><b>Reset progress</b><span>Erases your chapter progress and case files on this phone.</span></div><button class="btn" id="sReset">${resetArm?'Tap again to erase':'Reset'}</button></div><div class="srow"><div class="lab"><b>Back up my save</b><span>A code you can keep or paste on another device. Each device keeps its own progress.</span></div><button class="btn" id="sSave">Save code</button></div><div class="srow"><div class="lab"><b>Offline download</b><span>${mediaLine()}</span></div><button class="btn" id="sMed">Check again</button></div>`;
+  $('sSave').onclick=()=>{$('settings').hidden=true;openSaveBox();$('svClose').onclick=()=>{$('svx').hidden=true;svArm=false;openSettings()}};$('sMed').onclick=()=>{MED.ok=null;mediaSync(true);renderSettings()};
   $('slist').querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{const k=b.dataset.k,v=b.dataset.v;SET()[k]=v==='true'?true:v==='false'?false:v;persist();applySettings();renderSettings()});
   $('sName').onclick=()=>{$('settings').hidden=true;askName(()=>{$('settings').hidden=false;renderSettings()})};
   $('sReset').onclick=()=>{if(!resetArm){resetArm=true;renderSettings();return}resetArm=false;const keep=save.set;save=fresh();save.set=keep;persist();renderSettings();toast('Progress erased');if(mode==='hub')showHub()};
@@ -1215,7 +1297,7 @@ const FILES=[
 function unlock(id){
   try{if(room)room.warp=0}catch(e){}
   if(!id||save.files.includes(id))return;save.files.push(id);persist();
-  const f=FILES.find(x=>x.id===id);toast('Case file: '+f.t);
+  const f=FILES.find(x=>x.id===id);toast('Case file: '+f.t);try{burnCheck()}catch(e){}
   const b=$('bFiles');b.classList.remove('once');void b.offsetWidth;b.classList.add('once');
 }
 function fileHTML(f){return`<section class="file"><h3>${f.t}</h3><p class="where">Found: ${f.w}</p>
@@ -3506,7 +3588,7 @@ function renderSess(){const R=S.s.rounds[S.r];if(!R.ord)R.ord=shuffle(R.opts.map
   $('sc').innerHTML=R.ord.map(i=>{const o=R.opts[i],u=S.tried.includes(i);if(o.need&&!save.run['clue_'+o.need])return`<button class="scard locked" disabled><b><i style="background:#777"></i>Locked</b><span>Something in this world unlocks this answer. Step back and explore.</span></button>`;return`<button class="scard${u?' used':''}" data-i="${i}" ${u?'disabled':''}><b><i style="background:${KC[o.k]||'#a99'}"></i>${o.k}</b><span>“${o.t}”</span></button>`}).join('');
   $('sf').innerHTML='';$('sc').querySelectorAll('.scard').forEach(b=>b.onclick=()=>pickCard(+b.dataset.i))}
 function pickCard(i){const R=S.s.rounds[S.r],o=R.opts[i],last=S.r===S.s.rounds.length-1;
-  if(o.ok){room.warp=(room.warp||0)*.35;room.bloom=Math.max(room.bloom||0,Math.min(1,.35+.65*(S.r+1)/S.s.rounds.length));$('sc').querySelectorAll('.scard').forEach(b=>{b.disabled=true;if(+b.dataset.i===i)b.classList.add('ok')});
+  if(o.ok){try{good(50,30)}catch(e){}room.warp=(room.warp||0)*.35;room.bloom=Math.max(room.bloom||0,Math.min(1,.35+.65*(S.r+1)/S.s.rounds.length));$('sc').querySelectorAll('.scard').forEach(b=>{b.disabled=true;if(+b.dataset.i===i)b.classList.add('ok')});
     $('sf').innerHTML=`<p class="good">${o.resp?`<b>${S.s.who}:</b> “${o.resp}” `:''}</p><p class="why">${o.why}</p><button class="btn main" id="sNext">${last?'End session':'Continue'}</button>`;
     $('sNext').onclick=()=>{S.r++;S.tried=[];if(S.r>=S.s.rounds.length){const s=S.s;S=null;$('sess').hidden=true;$('pad').hidden=false;paused=false;s.done&&s.done()}else renderSess()}}
   else{S.tried.push(i);missed();room.dim=50;renderSess();const hd=o.resp&&o.resp.startsWith('THE NEXT MORNING');$('sf').innerHTML=`<p class="bad">${o.resp?(hd?`<b style="letter-spacing:.04em">${o.resp}</b>`:`<b>${S.s.who}:</b> “${o.resp}” `):''}</p><p class="why">${o.why}</p>`}}
@@ -3525,7 +3607,7 @@ function ethereal(x,fy,o){o=o||{};const s=o.s||1.45,c=o.c||'#9b7ad8',t=o.t||T;ct
   ctx.beginPath();ctx.arc(0,-60,9,0,7);ctx.fill();ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=1;for(let i=0;i<4;i++){ctx.beginPath();ctx.moveTo(-6+i*4,-48);ctx.quadraticCurveTo(-2+i*3,-34,-5+i*4,-20);ctx.stroke()}
   ctx.fillStyle='rgba(255,255,255,.9)';ctx.beginPath();ctx.ellipse(3,-61,2.2,1.4,0,0,7);ctx.fill();if(o.cry){ctx.fillStyle='#9fd8ff';ctx.fillRect(3,-58+(t>>2)%10,1.5,3)}ctx.restore()}
 function hexA(h,a){if(h.startsWith('#')){const n=parseInt(h.slice(1),16);return`rgba(${n>>16},${(n>>8)&255},${n&255},${a})`}return h}
-const ARTS=['ar_city','cb_obs','cb_theater','cb_overgrown','cb_doors','cb_hourglass','cb_reel','cb_empty','d_clockhall','d_lantern','d_classroom','d_maskhall','d_furnace','cb_board2','d_radiobooth','sv_upside','sv_sheets','sv_overgrown','sv_frozen','sv_negative','sv_red','sv_flooded','cb_cabinet','cb_hall','cb_dusty','d_antenna','d_train','d_kitchen','d_street','d_vanity','d_carnN','d_carnD','d_seesaw','d_ballroom','d_detox','d_lockers','d_swings','d_alley','cb_inst','cb_elev','cb_coats','cb_board','cb_apt','cb_key','cb_ring','d_radio','d_tapes','d_clocks','d_shatter','d_bar','d_cliff','d_planes','d_pages','d_masks','d_mirrors','d_heart','d_prism','d_lab','d_lineup','d_doors','d_interview','d_office','d_ruleout','e_green','e_party','e_alley','e_archive','e_servers','e_board','forming','storming','masks','curtain','diner','stove','spices','rainbow','clinic','glass','opera','factory','basement','carnival','clockwork','greenhouse','hourglass','scale','abcm','ladder','station','vane','cellar','fair','transition'];const ART={};
+const ARTS=['n_abhall','n_clipboards','n_twinwait','n_domes','n_dressing','n_elevator','n_glassrooms','n_redthread','n_examhall','n_metronome','n_stairs','n_wigvanity','n_departures','n_guidance','n_bridge','n_market','n_gymcircle','n_bellhill','n_partycurtain','n_zodiac','n_faucets','n_certhall','n_burnbook','n_sociogram','n_examlight','n_waitroom','ar_city','cb_obs','cb_theater','cb_overgrown','cb_doors','cb_hourglass','cb_reel','cb_empty','d_clockhall','d_lantern','d_classroom','d_maskhall','d_furnace','cb_board2','d_radiobooth','sv_upside','sv_sheets','sv_overgrown','sv_frozen','sv_negative','sv_red','sv_flooded','cb_cabinet','cb_hall','cb_dusty','d_antenna','d_train','d_kitchen','d_street','d_vanity','d_carnN','d_carnD','d_seesaw','d_ballroom','d_detox','d_lockers','d_swings','d_alley','cb_inst','cb_elev','cb_coats','cb_board','cb_apt','cb_key','cb_ring','d_radio','d_tapes','d_clocks','d_shatter','d_bar','d_cliff','d_planes','d_pages','d_masks','d_mirrors','d_heart','d_prism','d_lab','d_lineup','d_doors','d_interview','d_office','d_ruleout','e_green','e_party','e_alley','e_archive','e_servers','e_board','forming','storming','masks','curtain','diner','stove','spices','rainbow','clinic','glass','opera','factory','basement','carnival','clockwork','greenhouse','hourglass','scale','abcm','ladder','station','vane','cellar','fair','transition'];const ART={};
 function art(k){let i=ART[k];if(!i){i=new Image();i.src='art/'+k+'.webp';ART[k]=i}i._t=T;return i.complete&&i.naturalWidth?i:null}
 function artTrim(){try{const ks=Object.keys(ART);if(ks.length<=14)return;ks.sort((a,b)=>(ART[a]._t||0)-(ART[b]._t||0));for(const k of ks.slice(0,ks.length-14)){if(T-(ART[k]._t||0)<300)continue;try{ART[k].src=''}catch(e){}delete ART[k]}}catch(e){}}
 /* art loads on demand now, to save phone memory */
@@ -6142,7 +6224,7 @@ function dsmCatch(C){const K=C.id+'_sym',M=C.mode;return{ name:C.rooms[0],dsm:1,
   solids(){const s=solidsOf([[0,1400]]);s.push({x:400,y:FLOOR-85,w:90,h:10},{x:760,y:FLOOR-85,w:90,h:10});if(this.real()<C.need)s.push({x:1290,y:FLOOR-320,w:26,h:320});return s},
   items(){if(this.real()>=C.need||!this.vis())return[];const it=[];this.sy.forEach(s=>{if(s.got||s.bad)return;const[x,y]=this.pos(s);if(Math.abs(y-(P.y+20))<62)it.push({x,y,act:()=>{if(s.ok){s.got=true;const n=this.real();if(n<C.need)think('Symptom: '+s.t+' ('+n+' of '+C.need+')',4500);else{think(C.doneTxt,8000);save.run[K]=1;persist();unlock(K)}}else{s.bad=true;missed(.3);think(s.t+'. '+s.w,6500)}}})});return it},
   far(t){},
-  mid(t){caseBg(1400,t,C.art,{rain:false,dim:.42});tb(290,112,340,C.title,10,C.col);
+  mid(t){caseBg(1400,t,ROOMART[C.name]||C.art,{rain:false,dim:.42});tb(290,112,340,C.title,10,C.col);
     rr(400,FLOOR-85,90,10,2,'#3a4048');rr(760,FLOOR-85,90,10,2,'#3a4048');
     patron(1180,FLOOR,{sit:true,c:C.pc||'#6a6a5a',hair:C.ph||'#3a2a1a'});tp(1180,FLOOR-100,C.who.toUpperCase(),8,C.col);
     if(this.vis()){let nl=null,nd=80;this.sy.forEach(s=>{if(s.got||s.bad)return;const[x,y]=this.pos(s);ctx.save();
@@ -6192,7 +6274,7 @@ function dsmLine(C){const K=C.id+'_ddx',L=C.line;return{ name:C.rooms[2],dsm:1,w
     const ai=this.ord.indexOf(L.ans);return[{x:this.sx(ai),y:FLOOR-130,act:()=>{openSession({who:L.who,rounds:L.final,done:()=>{this.acc=true;save.run[K]=1;persist();unlock(K);think(NMX(L.twist.replace('________',NM()||'________')),10000);setTimeout(()=>startEnd(),9500)}})}}]},
   drop(){const c=P.carry;if(c){P.carry=null;c.held=false}},
   far(t){},
-  mid(t){caseBg(1400,t,L.art||C.art,{rain:false,dim:.6});tb(300,108,340,'DIFFERENTIAL: RULE OUT MEDICAL AND SUBSTANCE CAUSES FIRST, THEN THE LOOK-ALIKES. WHAT\'S LEFT IS YOUR DIAGNOSIS.',10,C.col);
+  mid(t){caseBg(1400,t,L.art||ROOMART[C.name]||C.art,{rain:false,dim:.6});tb(300,108,340,'DIFFERENTIAL: RULE OUT MEDICAL AND SUBSTANCE CAUSES FIRST, THEN THE LOOK-ALIKES. WHAT\'S LEFT IS YOUR DIAGNOSIS.',10,C.col);
     rr(110,FLOOR-70,80,70,4,'#3a4048');if(!this.lab){rr(125,FLOOR-84,50,14,3,'#e8e8ee');glowDot(150,FLOOR-80,26,'rgba(160,220,255,.5)')}tp(150,FLOOR-95,this.lab?'CLUE TRAY':'RULE-OUT LAB',7,'#9ab8d8');
     const cols=['#7a6a8a','#5a6a7a','#6a5a5a','#5a7a6a','#7a7a5a','#6a6a7a'];
     this.ord.forEach((k,i)=>{const x=this.sx(i),o=!!this.out[k];ctx.save();ctx.globalAlpha=o?.13:.92;ctx.fillStyle=cols[i%6];ctx.beginPath();ctx.moveTo(x-17,FLOOR);ctx.lineTo(x-13,FLOOR-62);ctx.lineTo(x+13,FLOOR-62);ctx.lineTo(x+17,FLOOR);ctx.fill();ctx.beginPath();ctx.arc(x,FLOOR-73,11,0,7);ctx.fill();rr(x-52,FLOOR-50,104,18,2,'#d8c89a');sign(x,FLOOR-38,k,7,'#2a1a10');ctx.restore()});
@@ -6479,12 +6561,12 @@ const BCAST=[
  {i:'cb_theater',tag:'OPENING NIGHT',cap:["An empty theater. A blank name card on every seat.","Except one. Front row, center.","It already has your handwriting on it."],q:["Group members realize \"I'm not the only one.\" Yalom calls it...","Universality."]},
  {v:'b_projector',tag:'REEL 4',cap:["A projector runs in an empty cinema.","Clocks. A door. A staircase in the rain.","The last frame is an audience. Seat 4-17 is you."],q:["Forming, storming, norming, performing... what comes last?","Adjourning."]},
  {i:'cb_hall',tag:'WARD B',cap:["A hospital hallway. The doors get smaller toward the end.","The last door is the size of a file folder.","It's labeled CASE #0."],q:["Five symptoms, two weeks, and one has to be low mood or loss of interest.","A major depressive episode."]},
- {i:'cb_cabinet',tag:'RECORDS',cap:["A filing cabinet the height of a building.","One drawer slides out over the city like a bridge.","Every folder has the same tab: OBSERVED."],q:["Clients have to know they're being recorded and agree to it. That's...","Informed consent."]},
+ {v:'v_radio',i:'cb_cabinet',tag:'RECORDS',cap:["A filing cabinet the height of a building.","One drawer slides out over the city like a bridge.","Every folder has the same tab: OBSERVED."],q:["Clients have to know they're being recorded and agree to it. That's...","Informed consent."]},
  {v:'b_train',tag:'PLATFORM 4',cap:["3 a.m. A suitcase nobody claims.","The tag says RETURN TO SENDER.","The address is the Institute."],q:["Turning chance into opportunity with curiosity and persistence. Whose idea?","Krumboltz: planned happenstance."]},
- {i:'cb_hourglass',tag:'TIME',cap:["Inside an hourglass. Sand falls like snow around a single chair.","The chair is warm.","Someone's always just left it."],q:["Integrity vs. despair. Which part of life?","Late adulthood (about 65 on)."]},
- {i:'cb_reel',tag:'PLAYBACK',cap:["A spotlight. A chair. A tape reel turning by itself.","Playback: your voice.","Answering questions you haven't been asked yet."],q:["Seeing a culture through its own members' eyes is...","Emic."]},
+ {v:'v_platform',i:'cb_hourglass',tag:'TIME',cap:["Inside an hourglass. Sand falls like snow around a single chair.","The chair is warm.","Someone's always just left it."],q:["Integrity vs. despair. Which part of life?","Late adulthood (about 65 on)."]},
+ {v:'v_onair',i:'cb_reel',tag:'PLAYBACK',cap:["A spotlight. A chair. A tape reel turning by itself.","Playback: your voice.","Answering questions you haven't been asked yet."],q:["Seeing a culture through its own members' eyes is...","Emic."]},
  {i:'cb_overgrown',tag:'INTAKE, YEARS LATER',cap:["The first intake office, decades later. Vines through the desk.","The clock stopped at 4:17.","Under the moss, a photo: you, in the counselor's chair."],q:["Tarasoff established...","The duty to warn and protect an identifiable victim."]},
- {i:'cb_dusty',tag:'CASE 0',cap:["Hale's office. Cobwebs. A file on the floor marked 0.","The phone rings once.","Nobody's there. Just rain."],q:["Brief psychotic disorder lasts...","1 day to under 1 month, then back to normal."]},
+ {v:'v_polaroid',i:'cb_dusty',tag:'CASE 0',cap:["Hale's office. Cobwebs. A file on the floor marked 0.","The phone rings once.","Nobody's there. Just rain."],q:["Brief psychotic disorder lasts...","1 day to under 1 month, then back to normal."]},
  {i:'cb_doors',tag:'DAWN',cap:["A rooftop of freestanding doors, each a different color.","Every door opens onto a room you've already solved.","One is still locked. It has no keyhole. It has a nameplate."],q:["Power equals...","1 − β: the chance of finding an effect that's really there."]}
 ];
 const vidCache={};
@@ -6492,9 +6574,9 @@ function bcPlay(k,done){const B=BCAST[k];if(!B){done&&done();return}paused=true;
   if(B.v){const v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.loop=true;v.autoplay=true;m.appendChild(v);const src='vid/'+B.v+'.mp4';
     const go=u=>{v.src=u;v.play().catch(()=>{})};if(vidCache[src])go(vidCache[src]);else fetch(src).then(r=>r.blob()).then(b=>{vidCache[src]=URL.createObjectURL(b);go(vidCache[src])}).catch(()=>go(src))}
   else{const im=document.createElement('img');im.src='art/'+B.i+'.webp';im.alt='';m.appendChild(im)}
-  let i=-1,tm=0,fin=false;const close=()=>{if(fin)return;fin=true;clearTimeout(tm);el.hidden=true;m.innerHTML='';$('pad').hidden=false;paused=false;el.onclick=null;done&&done()};
+  let i=-1,tm=0,fin=false;const close=()=>{if(fin)return;fin=true;clearTimeout(tm);el.hidden=true;m.querySelectorAll('video').forEach(v=>{try{v.pause();v.removeAttribute('src');v.load()}catch(e){}});for(const k in vidCache){try{URL.revokeObjectURL(vidCache[k])}catch(e){}delete vidCache[k]}m.innerHTML='';$('pad').hidden=false;paused=false;el.onclick=null;done&&done()};
   const quiz=()=>{clearTimeout(tm);c.classList.remove('on');q.innerHTML=`<p class="bq">${B.q[0]}</p><button class="btn main" id="bcA">Say it in your head, then tap</button>`;$('bcA').onclick=e=>{e.stopPropagation();q.innerHTML=`<p class="bq">${B.q[0]}</p><p class="ba">${B.q[1]}</p><button class="btn main" id="bcGo">Continue</button>`;$('bcGo').onclick=ev=>{ev.stopPropagation();close()}}};
-  const next=()=>{i++;if(i>=B.cap.length){quiz();return}c.classList.remove('on');setTimeout(()=>{c.textContent=B.cap[i];c.classList.add('on')},350);clearTimeout(tm);tm=setTimeout(next,5600)};
+  const next=()=>{if(fin)return;i++;if(i>=B.cap.length){quiz();return}try{slog('Broadcast: '+B.cap[i])}catch(e){}c.classList.remove('on');setTimeout(()=>{c.textContent=B.cap[i];c.classList.add('on')},350);clearTimeout(tm);tm=later(next,5600)};
   el.onclick=()=>{if(i<B.cap.length)next()};$('bcSkip').onclick=e=>{e.stopPropagation();close()};tm=setTimeout(next,700)}
 function bcList(){const s=(save.bc&&save.bc.seen)||[];if(!s.length){toast('No broadcasts yet. They play when you start a new chapter.');return}const el=$('bc');el.hidden=false;$('bcm').innerHTML='';$('bcc').classList.remove('on');$('bcc').textContent='';$('bctag').textContent='BROADCASTS RECEIVED · '+s.length+' OF '+BCAST.length;
   $('bcq').innerHTML='<div class="bcl">'+s.map(k=>`<button class="btn" data-k="${k}">${String(k+1).padStart(2,'0')} · ${BCAST[k].tag}</button>`).join('')+'</div>';el.onclick=null;
@@ -6522,12 +6604,12 @@ function evInit(){room.warp=0;halluc=null;room._ev=null;if(SV===undefined)return
   const ks=['dark','static','coat'];if((save.files||[]).length>=3){ks.push('phone','note','mirror');if(wkCount())ks.push('phone','note','phone','note','mirror')}room._ev={k:ks[Math.floor(Math.random()*ks.length)],t:T+300+Math.floor(Math.random()*600),on:false,life:0}}
 function evFreeX(pref){const its=(room.items?room.items():[]);const cl=x=>Math.max(80,Math.min(room.w-120,x));for(const d of [0,70,-70,140,-140,210,-210,300,-300,400]){const x=cl(pref+d);if(its.every(it=>Math.abs(it.x-x)>85))return x}return cl(pref)}
 function evTick(){const e=room&&room._ev;if(!e||e.done)return;if(!e.on){if(T<e.t)return;e.on=true;e.life=0;save.run['ev_'+room.name]=1;
-    if(e.k==='phone'){e.x=evFreeX(P.x+11+P.face*240);think('A phone starts ringing somewhere in the room.',4000)}
+    if(e.k==='phone'){cue('stinger');e.x=evFreeX(P.x+11+P.face*240);think('A phone starts ringing somewhere in the room.',4000)}
     else if(e.k==='note'){e.x=evFreeX(P.x+11+P.face*90);e.sx=e.x+160;think('Something slides across the floor. A folded note.',4000)}
-    else if(e.k==='dark'){think('The lights cut out.',2500)}
-    else if(e.k==='static'){}
-    else if(e.k==='mirror'){e.x=evFreeX(P.x+11+P.face*200);think('A tall mirror that wasn\'t there before. Your reflection is already looking at you.',4500)}
-    else if(e.k==='coat'){e.x=Math.max(80,Math.min(room.w-80,cam+W-140));think('Someone is standing at the edge of the room. A long coat. A hat.',4500)}
+    else if(e.k==='dark'){cue('dark');think('The lights cut out.',2500)}
+    else if(e.k==='static'){cue('glitch')}
+    else if(e.k==='mirror'){cue('shake');e.x=evFreeX(P.x+11+P.face*200);think('A tall mirror that wasn\'t there before. Your reflection is already looking at you.',4500)}
+    else if(e.k==='coat'){cue('glitch');e.x=Math.max(80,Math.min(room.w-80,cam+W-140));think('Someone is standing at the edge of the room. A long coat. A hat.',4500)}
     return}
   e.life++;
   if(e.k==='dark'&&e.life>160){e.done=true;evGive('The lights come back. In the dark, a voice said one word:')}
@@ -6594,11 +6676,13 @@ function mystShow(){const k=mystKnown();const el=$('bc');el.hidden=false;el.clas
   const fin=()=>{el.hidden=true;el.classList.remove('recap')};$('bcGo').onclick=fin;$('bcSkip').onclick=fin}
 
 /* ===================== NEW GAME TYPES ===================== */
+/* Room backdrops: to swap a room's picture, add  roomName:'artKey'  here (file goes in art/artKey.webp and in ARTS). */
+const ROOMART={controlroom:'n_glassrooms',twinrooms:'n_twinwait',surveyhall:'n_clipboards',fourrooms:'n_elevator',samplingroom:'n_domes',mediatorloop:'n_metronome',shaperoom:'n_abhall',maslowstairs:'n_stairs',dollvanity:'n_wigvanity',windowstreet:'n_market',allportloop:'n_bridge',zodiacdome:'n_zodiac',parsonsdesk:'n_guidance',careerfile:'n_departures',nightline:'n_departures',greenroom:'n_dressing',galabar:'n_partycurtain'};
 function pzBase(C,o){const K=C.file;return Object.assign({name:C.name,w:C.w||1400,c0:'#1a1e24',c1:'#06080a',spawn:60,card:C.card,hints:C.hints,
-  solved(){return !!save.run['pz_'+C.name]},win(msg){save.run['pz_'+C.name]=1;persist();(C.files||[]).forEach(unlock);if(msg)think(NMX(msg),9000)},
+  solved(){return !!save.run['pz_'+C.name]},win(msg){if(!save.run['pz_'+C.name])try{stamp('SOLVED','#9be7b0',true);burst(50,35,'#9be7b0',20)}catch(e){}save.run['pz_'+C.name]=1;persist();(C.files||[]).forEach(unlock);if(msg)think(NMX(msg),9000)},
   baseSolids(){const s=solidsOf([[0,this.w]]);if(!this.solved())s.push({x:this.w-60,y:FLOOR-320,w:26,h:320});return s},
   solids(){return this.baseSolids()},far(t){},
-  bg(t){caseBg(this.w,t,C.art,{rain:!!C.rain,dim:C.dim==null?.5:C.dim});if(C.title)tb(300,96,360,NMX(C.title),10,C.col||'#9ad0e8')},
+  bg(t){caseBg(this.w,t,ROOMART[C.name]||C.art,{rain:!!C.rain,dim:C.dim==null?.5:C.dim});if(C.title)tb(300,96,360,NMX(C.title),10,C.col||'#9ad0e8')},
   floor(){if(!this.solved())rr(this.w-60,FLOOR-320,26,320,4,'#2a3038');rect(0,FLOOR,this.w,H-FLOOR,'#14181e');rect(0,FLOOR,this.w,2,'rgba(154,184,216,.3)')},
   exitOpen(){return this.solved()}},o)}
 
@@ -6661,12 +6745,12 @@ function pzText(C){return pzBase(C,{
   items(){if(this.solved())return[];return[{x:this.px(),y:FLOOR-100,act:()=>chatRun(C,()=>this.win(C.done))}]},
   mid(t){this.bg(t);const x=this.px();rr(x-60,FLOOR-70,120,70,4,'#3a2e24');if(!this.solved()){glowDot(x,FLOOR-80,34,'rgba(120,200,255,.45)');if(t%50<30)sign(x,FLOOR-104,'BZZ',9,'#9ad0e8')}rr(x-12,FLOOR-88,24,16,3,this.solved()?'#3a3e46':'#9ad0e8');this.floor()}})}
 function chatRun(C,done){paused=true;$('pad').hidden=true;const el=$('chat'),L=$('chl'),O=$('cho');el.hidden=false;const tok={dead:false};chatRun.tok&&(chatRun.tok.dead=true);chatRun.tok=tok;$('chClose').onclick=()=>{tok.dead=true;el.hidden=true;$('pad').hidden=false;paused=false;think('You put the phone down. Pick it up again to start over.',3500)};$('chw').textContent=NMX(C.from||'Unknown');{const pu=portraitFor(C.from||'Unknown'),d=$('chw').previousElementSibling;d.style.cssText=pu?'width:30px;height:30px;border-radius:50%;background:#1a1420 url('+pu+') center top/cover;flex:none':''}L.innerHTML='';O.innerHTML='';let i=0;
-  const add=(cls,t)=>{const d=document.createElement('div');d.className='cb '+cls;d.textContent=NMX(t);L.appendChild(d);L.scrollTop=L.scrollHeight};
-  const typing=(ms,f)=>{const d=document.createElement('div');d.className='cb them typing';d.textContent='…';L.appendChild(d);L.scrollTop=L.scrollHeight;setTimeout(()=>{d.remove();f()},ms)};
+  const add=(cls,t)=>{const d=document.createElement('div');d.className='cb '+cls;d.textContent=NMX(t);if(cls==='them')try{slog(NMX(C.from||'Unknown')+' (text): '+NMX(t))}catch(e){}L.appendChild(d);L.scrollTop=L.scrollHeight};
+  const typing=(ms,f)=>{const d=document.createElement('div');d.className='cb them typing';d.textContent='…';L.appendChild(d);L.scrollTop=L.scrollHeight;later(()=>{d.remove();if(!tok.dead)f()},ms)};
   const step=()=>{if(tok.dead)return;if(i>=C.script.length){O.innerHTML='<button class="btn main" id="chX">Put the phone down</button>';$('chX').onclick=()=>{el.hidden=true;$('pad').hidden=false;paused=false;done&&done()};return}
     const s=C.script[i];if(s.t){i++;typing(Math.min(1600,500+s.t.length*18),()=>{add('them',s.t);setTimeout(step,250)});return}
     if(s.ask){const ord=shuffle(s.ask.map((_,k)=>k));O.innerHTML=ord.map(k=>`<button class="btn chopt" data-k="${k}">${NMX(s.ask[k].t)}</button>`).join('');
-      O.querySelectorAll('.chopt').forEach(b=>b.onclick=()=>{const a=s.ask[+b.dataset.k];O.innerHTML='';add('me',a.t);if(a.ok){i++;typing(900,()=>{add('them',a.resp||'Good.');if(a.why)add('them sys',a.why);setTimeout(step,300)})}else{missed();typing(900,()=>{add('them',a.resp||'No.');add('them sys',a.why);setTimeout(step,300)})}})}};
+      O.querySelectorAll('.chopt').forEach(b=>b.onclick=()=>{const a=s.ask[+b.dataset.k];O.innerHTML='';add('me',a.t);if(a.ok){try{good(50,60)}catch(e){}i++;typing(900,()=>{add('them',a.resp||'Good.');if(a.why)add('them sys',a.why);setTimeout(step,300)})}else{missed();typing(900,()=>{add('them',a.resp||'No.');add('them sys',a.why);setTimeout(step,300)})}})}};
   step()}
 
 /* ===================== ASSESSMENT: TWO NEW CHAPTERS ===================== */
@@ -6851,7 +6935,7 @@ function gridRun(C,done){paused=true;$('pad').hidden=true;const el=$('grid');el.
     $('gdg').innerHTML=`<table><tr><th></th>${Co.map(c=>`<th>${c}</th>`).join('')}</tr>${R.map((r,i)=>`<tr><th>${r}</th>${Co.map((c,j)=>`<td data-i="${i}" data-j="${j}" class="g${g[i][j]}">${['','✗','✓'][g[i][j]]}</td>`).join('')}</tr>`).join('')}</table>`;
     $('gdg').querySelectorAll('td').forEach(td=>td.onclick=()=>{const i=+td.dataset.i,j=+td.dataset.j;g[i][j]=(g[i][j]+1)%3;draw()})};
   draw();$('gdmsg').textContent='Tap a box: ✗, then ✓, then blank. One ✓ per row.';
-  $('gdCheck').onclick=()=>{const ok=R.every((_,i)=>g[i].filter(v=>v===2).length===1&&g[i][C.ans[i]]===2);if(ok){$('gdmsg').textContent='✓ '+C.why;$('gdCheck').hidden=true;$('gdClose').textContent='Close the notebook';$('gdClose').onclick=()=>{el.hidden=true;$('gdCheck').hidden=false;$('gdClose').textContent='Step back';$('pad').hidden=false;paused=false;done&&done()}}
+  $('gdCheck').onclick=()=>{const ok=R.every((_,i)=>g[i].filter(v=>v===2).length===1&&g[i][C.ans[i]]===2);if(ok){try{good(50,40)}catch(e){};$('gdmsg').textContent='✓ '+C.why;$('gdCheck').hidden=true;$('gdClose').textContent='Close the notebook';$('gdClose').onclick=()=>{el.hidden=true;$('gdCheck').hidden=false;$('gdClose').textContent='Step back';$('pad').hidden=false;paused=false;done&&done()}}
     else{missed();const wrong=R.filter((_,i)=>g[i][C.ans[i]]!==2).length;$('gdmsg').textContent=wrong+' row'+(wrong>1?'s are':' is')+' wrong. Read the clues again.'}};
   $('gdClose').onclick=()=>{el.hidden=true;$('pad').hidden=false;paused=false}}
 
@@ -6952,7 +7036,7 @@ function pzZoom(C){return pzBase(C,{remy:1,
 function zoomRun(k,h,done){paused=true;$('pad').hidden=true;const el=$('zoom');el.hidden=false;const im=$('zim');im.style.backgroundImage=`url(art/${k}.webp)`;im.style.backgroundPosition=`${h.u*100}% ${h.v*100}%`;im.classList.remove('in');void im.offsetWidth;im.classList.add('in');
   $('zcap').textContent=NMX(h.cap);$('zq').textContent=NMX(h.say);$('zfb').textContent='';const O=$('zo');const ord=shuffle(h.opts.map((_,i)=>i));let tried={};
   const close=()=>{el.hidden=true;$('pad').hidden=false;paused=false};
-  const draw=()=>{O.innerHTML=ord.map(i=>`<button class="btn zopt${tried[i]?' used':''}" data-i="${i}" ${tried[i]?'disabled':''}>${h.opts[i].t}</button>`).join('');O.querySelectorAll('.zopt').forEach(b=>b.onclick=()=>{const o=h.opts[+b.dataset.i];if(o.ok){$('zfb').innerHTML='<b style="color:#9be7b0">✓</b> '+o.why;O.innerHTML='<button class="btn main" id="zGo">Step back from the painting</button>';$('zGo').onclick=()=>{close();done()}}else{tried[+b.dataset.i]=1;missed();$('zfb').innerHTML='<b style="color:#ff8f8f">✗</b> '+o.why;draw()}})};
+  const draw=()=>{O.innerHTML=ord.map(i=>`<button class="btn zopt${tried[i]?' used':''}" data-i="${i}" ${tried[i]?'disabled':''}>${h.opts[i].t}</button>`).join('');O.querySelectorAll('.zopt').forEach(b=>b.onclick=()=>{const o=h.opts[+b.dataset.i];if(o.ok){try{good(70,40)}catch(e){};$('zfb').innerHTML='<b style="color:#9be7b0">✓</b> '+o.why;O.innerHTML='<button class="btn main" id="zGo">Step back from the painting</button>';$('zGo').onclick=()=>{close();done()}}else{tried[+b.dataset.i]=1;missed();$('zfb').innerHTML='<b style="color:#ff8f8f">✗</b> '+o.why;draw()}})};
   draw();$('zX').onclick=close}
 
 /* ===================== COUNSELING: TWO NEW CHAPTERS ===================== */
@@ -7230,12 +7314,12 @@ const COLD={
  ch2:['scale',"Every instrument here was calibrated against one person. June is starting to suspect which one."],
  ch3:['cb_obs',"The Specimen Archive keeps every test ever given. Some of the jars are still warm."],
  as1:['cb_dusty',"After hours, a phone rings on the testing floor. It knows a name June has never heard. Yours."],
- as2:['cb_coats',"Dr. Marlowe has testified at every hearing for forty years. He never ages. He never blinks."],
+ as2:['n_examhall',"Dr. Marlowe has testified at every hearing for forty years. He never ages. He never blinks."],
  ch4:['cb_elev',"The Trial Floors run experiments no one signed up for. The elevator only goes down."],
  ch5:['clockwork',"The Mean Engine turns people into numbers. June is falling through it."],
  rs1:['cb_obs',"Dr. Voss runs a study with one participant. The participant is watching her through the glass."],
  rs2:['d_shatter',"The second study is the same as the first. Except this time, June is the one taking notes."],
- ch6:['cb_hourglass',"The Tail is where the outliers go. Nobody signed the consent forms. Not even the staff."],
+ ch6:['n_bellhill',"The Tail is where the outliers go. Nobody signed the consent forms. Not even the staff."],
  d1:['sv_sheets',"A dollhouse in an empty nursery. Every crib has the same name on it."],
  d2:['d_classroom',"The dolls go to school now. The teacher never turns around."],
  d3:['cb_overgrown',"The upper floors of the dollhouse. Someone outside is still moving the pieces."],
@@ -7250,15 +7334,15 @@ const COLD={
  m2:['d_mirrors',"In the Mirrored Streets, every reflection disagrees with the person casting it."],
  m3:['glass',"The Glass Ministry decides which cultures count. Mira has been summoned."],
  cu1:['d_street',"Every window on the street is awake at 4:17 a.m. Someone is counting them."],
- e1:['e_alley',"Sloane works the night desk at an ethics board that doesn't officially exist. Tonight a file is missing."],
+ e1:['n_certhall',"Sloane works the night desk at an ethics board that doesn't officially exist. Tonight a file is missing."],
  e2:['e_party',"The lines between counselor and client blur after midnight. Sloane is invited to the gala anyway."],
- e3:['e_board',"The hearing begins. The nameplate on the witness stand has been filed down."],
+ e3:['n_waitroom',"The hearing begins. The nameplate on the witness stand has been filed down."],
  c1:['diner',"Cole works the graveyard shift at a diner that only exists between midnight and dawn."],
  c2:['d_bar',"Last call. A man in a trench coat has been reflected in the diner window since 1987."],
  cr1:['cb_hourglass',"Above the diner, a planetarium. Cole's horoscope says he will meet himself on April 17th."],
- ens1:['forming',"Juno stage-manages a play for an audience of one. Rehearsals start tonight."],
- ens2:['curtain',"Opening night. The one audience member has a seat behind the glass."],
- dx0:['d_interview',"Detective Hale's first case. The man in the chair hasn't spoken since March. His thoughts have."],
+ ens1:['n_gymcircle',"Juno stage-manages a play for an audience of one. Rehearsals start tonight."],
+ ens2:['n_sociogram',"Opening night. The one audience member has a seat behind the glass."],
+ dx0:['n_redthread',"Detective Hale's first case. The man in the chair hasn't spoken since March. His thoughts have."],
  dx2:['d_radiobooth',"A radio host hears voices on the air. One of them is Hale's."],
  dx3:['d_clockhall',"A man's clocks all stopped at 4:17. So did Hale's watch."],
  dx4:['d_lantern',"A bartender pours one for herself every hour. Hale has a tab here. He doesn't drink."],
@@ -7296,7 +7380,7 @@ function portraitFor(who){who=String(who||'');if(PORTC[who]!==undefined)return P
 
 /* ===================== TYPEWRITER ===================== */
 let typeTok=0;
-function typeInto(el,text,cps,done){const tok=el._tk=(el._tk||0)+1;const g=typeTok;el.textContent='';let i=0;const step=()=>{if(tok!==el._tk||g!==typeTok)return;i=Math.min(text.length,i+Math.max(1,Math.round(cps/30)));el.textContent=text.slice(0,i);if(i<text.length)setTimeout(step,33);else done&&done()};step();return()=>{if(tok!==el._tk||g!==typeTok)return;el._tk++;el.textContent=text;done&&done()}}
+function typeInto(el,text,cps,done){const tok=el._tk=(el._tk||0)+1;const g=typeTok;el.textContent='';let i=0;const step=()=>{if(tok!==el._tk||g!==typeTok)return;if(document.hidden){setTimeout(step,300);return}i=Math.min(text.length,i+Math.max(1,Math.round(cps/30)));el.textContent=text.slice(0,i);if(i<text.length)setTimeout(step,33);else done&&done()};step();return()=>{if(tok!==el._tk||g!==typeTok)return;el._tk++;el.textContent=text;done&&done()}}
 
 /* ===================== PHONE CALLS ===================== */
 const CALLX={
@@ -7332,9 +7416,275 @@ function callRun(vm,done){const CL=callerFor(),r=evRound();paused=true;$('pad').
   const finish=(had)=>{const w=evWord();const msg=w?(had?'"Good. Here\'s something for you: ':'"Wrong. But here\'s something anyway: ')+w+'." ('+save.ev.n+' of '+FRAG.length+' words)':'"You already know everything I know." Click.';
     let skip=typeInto(L,NMX(msg),40,()=>{O.innerHTML='<button class="btn main" id="clEnd">Hang up</button>';$('clEnd').onclick=()=>{el.hidden=true;$('pad').hidden=false;paused=false;think(CALLEND[Math.floor(Math.random()*CALLEND.length)],5000);done&&done()}});L.onclick=()=>skip()};
   const ask=()=>{if(!r){finish(true);return}let skip=typeInto(L,NMX(r.say),45,()=>{const ord=r.opts.map((_,i)=>i);O.innerHTML=ord.map(i=>`<button class="btn clopt" data-i="${i}">${r.opts[i].t}</button>`).join('');let miss=false;
-      O.querySelectorAll('.clopt').forEach(b=>b.onclick=()=>{const o=r.opts[+b.dataset.i];if(o.ok){O.innerHTML='';F.textContent=o.why||'';save.weak=save.weak||{};if(!miss)save.weak[r.evF]=Math.max(0,(save.weak[r.evF]||0)-1);else save.weak[r.evF]=(save.weak[r.evF]||0)+1;persist();setTimeout(()=>finish(!miss),300)}else{miss=true;missed(.4);b.disabled=true;b.classList.add('used');F.textContent=o.why||''}})});L.onclick=()=>skip()};
+      O.querySelectorAll('.clopt').forEach(b=>b.onclick=()=>{const o=r.opts[+b.dataset.i];if(o.ok){try{good(50,55)}catch(e){}O.innerHTML='';F.textContent=o.why||'';save.weak=save.weak||{};if(!miss)save.weak[r.evF]=Math.max(0,(save.weak[r.evF]||0)-1);else save.weak[r.evF]=(save.weak[r.evF]||0)+1;persist();setTimeout(()=>finish(!miss),300)}else{miss=true;missed(.4);b.disabled=true;b.classList.add('used');F.textContent=o.why||''}})});L.onclick=()=>skip()};
   let k=0;const intro=()=>{if(k>=lines.length){ask();return}const sk=typeInto(L,NMX(lines[k++]),40,()=>setTimeout(intro,900));L.onclick=()=>sk()};
   setTimeout(intro,vm?300:900)}
+
+/* ===================== JUICE: streaks, stamps, bursts ===================== */
+let cmb=0,cmbBest=0;
+const JSTAMPS=['NICE','SHARP','CLEAN','FLAWLESS','UNSTOPPABLE','ICONIC','LEGENDARY'];
+function juiceEl(){let j=document.getElementById('juice');if(!j){j=document.createElement('div');j.id='juice';box.appendChild(j)}return j}
+function burst(x,y,col,n){const j=juiceEl();for(let i=0;i<(n||14);i++){const p=document.createElement('i');p.className='jp';const a=Math.random()*Math.PI*2,d=40+Math.random()*90;
+  p.style.cssText=`left:${x}%;top:${y}%;background:${col||'#ffd166'};--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d}px`;j.appendChild(p);setTimeout(()=>p.remove(),800)}}
+function stamp(t,col,big){const j=juiceEl();const s=document.createElement('b');const sh=(typeof BR!=='undefined'&&BR&&!BR.over)||(typeof TR!=='undefined'&&TR&&!TR.over);s.className='jst'+(big&&!sh?' big':'')+(sh?' mini':'');s.textContent=t;s.style.color=col||'#ffd166';j.appendChild(s);setTimeout(()=>s.remove(),1300)}
+function good(x,y){cmb++;cmbBest=Math.max(cmbBest,cmb);save.cmbBest=Math.max(save.cmbBest||0,cmb);
+  const X=x==null?50:x,Y=y==null?42:y;burst(X,Y,cmb>=5?'#ff8fd1':cmb>=3?'#7ad8ff':'#ffd166',cmb>=5?22:12);
+  if(cmb>=3){const t=JSTAMPS[Math.min(JSTAMPS.length-1,Math.floor((cmb-3)/2))];stamp((cmb>=5?'×'+cmb+' ':'')+t,cmb>=7?'#ff6fb5':cmb>=5?'#ff8fd1':'#7ad8ff',cmb>=5);if(cmb%5===0){try{room.bloom=1}catch(e){}}}
+  try{rareRoll&&rareRoll(cmb)}catch(e){}}
+function cmbBreak(){if(cmb>=3){const j=juiceEl();const s=document.createElement('b');s.className='jst brk';s.textContent='STREAK BROKEN · '+cmb;j.appendChild(s);setTimeout(()=>s.remove(),1200)}cmb=0}
+
+/* ===================== THE NIGHT POUR (Trouble Brewing style) =====================
+   Orders are models whose stages must be poured in order. Several cups at once.
+   To add a recipe: push {id, a:area, n:'Name', s:[stage1, stage2, ...]} to BREWS. */
+const BREWS=[
+ {id:'eriA',a:'Development',n:"Erikson, stages 1–4",s:['Trust vs. mistrust','Autonomy vs. shame','Initiative vs. guilt','Industry vs. inferiority']},
+ {id:'eriB',a:'Development',n:"Erikson, stages 5–8",s:['Identity vs. role confusion','Intimacy vs. isolation','Generativity vs. stagnation','Integrity vs. despair']},
+ {id:'piag',a:'Development',n:"Piaget's stages",s:['Sensorimotor','Preoperational','Concrete operational','Formal operational']},
+ {id:'freu',a:'Development',n:"Freud's psychosexual stages",s:['Oral','Anal','Phallic','Latency','Genital']},
+ {id:'kohl',a:'Development',n:"Kohlberg's levels",s:['Preconventional','Conventional','Postconventional']},
+ {id:'kubl',a:'Development',n:"Kübler-Ross grief",s:['Denial','Anger','Bargaining','Depression','Acceptance']},
+ {id:'mahl',a:'Development',n:"Mahler's subphases",s:['Differentiation','Practicing','Rapprochement','Object constancy']},
+ {id:'masl',a:'Development',n:"Maslow, bottom to top",s:['Physiological','Safety','Love and belonging','Esteem','Self-actualization']},
+ {id:'bron',a:'Development',n:"Bronfenbrenner, inner to outer",s:['Microsystem','Mesosystem','Exosystem','Macrosystem','Chronosystem']},
+ {id:'bowl',a:'Development',n:"Bowlby's attachment phases",s:['Preattachment','Attachment in the making','Clear-cut attachment','Reciprocal relationship']},
+ {id:'stoc',a:'Counseling',n:"Stages of change (Prochaska)",s:['Precontemplation','Contemplation','Preparation','Action','Maintenance']},
+ {id:'hill',a:'Counseling',n:"Hill's helping model",s:['Exploration','Insight','Action']},
+ {id:'abcd',a:'Counseling',n:"Ellis's ABCDE",s:['Activating event','Belief','Consequence','Dispute','Effective new belief']},
+ {id:'mi4',a:'Counseling',n:"MI's four processes",s:['Engaging','Focusing','Evoking','Planning']},
+ {id:'gas',a:'Counseling',n:"Selye's stress response",s:['Alarm','Resistance','Exhaustion']},
+ {id:'tuck',a:'Group',n:"Tuckman's group stages",s:['Forming','Storming','Norming','Performing','Adjourning']},
+ {id:'core',a:'Group',n:"Corey's group stages",s:['Initial','Transition','Working','Final']},
+ {id:'lewi',a:'Group',n:"Lewin's change model",s:['Unfreezing','Changing','Refreezing']},
+ {id:'supr',a:'Career',n:"Super's life stages",s:['Growth','Exploration','Establishment','Maintenance','Disengagement']},
+ {id:'ginz',a:'Career',n:"Ginzberg's periods",s:['Fantasy','Tentative','Realistic']},
+ {id:'gott',a:'Career',n:"Gottfredson's circumscription",s:['Size and power','Sex roles','Social valuation','Internal unique self']},
+ {id:'casv',a:'Career',n:"CASVE cycle (CIP)",s:['Communication','Analysis','Synthesis','Valuing','Execution']},
+ {id:'tied',a:'Career',n:"Tiedeman: anticipation",s:['Exploration','Crystallization','Choice','Clarification']},
+ {id:'cros',a:'Culture',n:"Cross's Nigrescence",s:['Pre-encounter','Encounter','Immersion-emersion','Internalization']},
+ {id:'cass',a:'Culture',n:"Cass's identity model",s:['Identity confusion','Identity comparison','Identity tolerance','Identity acceptance','Identity pride','Identity synthesis']},
+ {id:'rcid',a:'Culture',n:"R/CID (Atkinson, Morten & Sue)",s:['Conformity','Dissonance','Resistance and immersion','Introspection','Integrative awareness']},
+ {id:'helm',a:'Culture',n:"Helms's White identity",s:['Contact','Disintegration','Reintegration','Pseudo-independence','Immersion-emersion','Autonomy']},
+ {id:'dmis',a:'Culture',n:"Bennett's DMIS",s:['Denial','Defense','Minimization','Acceptance','Adaptation','Integration']},
+ {id:'edmA',a:'Ethics',n:"Ethical decision steps 1–4",s:['Identify the problem','Apply the ACA Code','Determine the dilemma\'s nature','Generate courses of action']},
+ {id:'edmB',a:'Ethics',n:"Ethical decision steps 5–7",s:['Weigh consequences and choose','Evaluate the chosen action','Implement it']},
+ {id:'safe',a:'Ethics',n:"Stanley-Brown safety plan",s:['Warning signs','Internal coping','Social distraction','People to ask for help','Professionals to call','Making the environment safe']},
+ {id:'noir',a:'Assessment',n:"Scales of measurement",s:['Nominal','Ordinal','Interval','Ratio']},
+ {id:'tcon',a:'Assessment',n:"Building a test",s:['Define the construct','Write the items','Pilot and item analysis','Norms, reliability, validity']},
+ {id:'rept',a:'Assessment',n:"Report order",s:['Reason for referral','Background','Behavioral observations','Test results','Summary and recommendations']},
+ {id:'scor',a:'Assessment',n:"Scores, smallest SD to largest",s:['z-score (SD 1)','Stanine (SD about 2)','T-score (SD 10)','Deviation IQ (SD 15)']},
+ {id:'resA',a:'Research',n:"Research process 1–4",s:['Identify the problem','Review the literature','State the hypothesis','Choose design and sample']},
+ {id:'resB',a:'Research',n:"Research process 5–7",s:['Collect data','Analyze data','Interpret and report']},
+ {id:'hyp',a:'Research',n:"Hypothesis test steps",s:['State H₀ and H₁','Set alpha','Compute the statistic','Compare p to alpha','Reject or retain H₀']},
+ {id:'peva',a:'Research',n:"Program evaluation",s:['Needs assessment','Process (formative)','Outcome (summative)']}];
+const AREAW={Assessment:1.6,Research:1.5,Culture:1.2,Development:1.2,Career:1.1,Counseling:1.1,Ethics:1,Group:1};
+const LAYC=['#6b3e26','#c98b4a','#f3e3c3','#ff9ec4','#8fd3ff','#b9a3ff','#ffd166'];
+function brewPick(excl){const B=save.brew=save.brew||{lv:1,miss:{},best:0,shifts:0};const pool=BREWS.filter(b=>!excl.includes(b.id));let tot=0;const ws=pool.map(b=>{const w=(AREAW[b.a]||1)*(1+2*Math.min(3,B.miss[b.id]||0));tot+=w;return w});let r=Math.random()*tot;for(let i=0;i<pool.length;i++){r-=ws[i];if(r<=0)return pool[i]}return pool[0]}
+const BREW_FLAVOR=["Someone at the counter is watching your hands.","The cup cracks. The crack is shaped like a word you almost know.","The lights stutter. For a second every customer is facing you.","A spill spreads across the counter in a perfect circle.","The machine hisses a name. Not the one on the ticket."];
+let BR=null;
+function brewRun(C,done){const B=save.brew=save.brew||{lv:1,miss:{},best:0,shifts:0};const lv=Math.max(1,Math.min(12,B.lv||1));
+  const st={lv,target:4+lv,served:0,miss:0,T:120,t0:performance.now(),cups:[],paused:false,over:false,done,C,queue:[],lastT:performance.now()};BR=st;
+  const nCups=lv<=2?2:lv<=7?3:4;st.pour=Math.max(.9,2.1-lv*.1);st.patience=Math.max(26,48-lv*1.8);
+  paused=true;$('pad').hidden=true;const el=$('brew');el.hidden=false;$('brT').textContent=(C.title||'THE NIGHT POUR');$('brLv').textContent='LEVEL '+lv;$('brSum').hidden=true;$('brCups').innerHTML='';
+  for(let i=0;i<nCups;i++){const d=document.createElement('div');d.className='bcup';d.innerHTML=`<div class="btk"><b></b><span></span><i class="bpat"><u></u></i></div><div class="bglass"><div class="bfill"></div><div class="bpour"></div></div><div class="bbot"></div>`;$('brCups').appendChild(d);st.cups.push({el:d,o:null,k:0,pouring:0,pt:0,born:0,readyAt:i*1.6})}
+  brewTick();}
+function brewNew(c){const used=BR.cups.filter(x=>x.o).map(x=>x.o.id);const o=brewPick(used);c.o=o;c.k=0;c.pouring=0;c.born=brewNow();c.el.classList.remove('spill','done');
+  c.el.querySelector('.btk b').textContent=o.n;c.el.querySelector('.btk span').textContent=o.s.length+' layers';c.el.querySelector('.bfill').innerHTML='';brewBottles(c)}
+function brewNow(){return (performance.now()-BR.t0)/1000}
+function brewBottles(c){const o=c.o,bt=c.el.querySelector('.bbot');if(!o||c.k>=o.s.length){bt.innerHTML='';return}
+  const right=o.s[c.k];const pool=o.s.filter((_,i)=>i!==c.k);const other=BREWS.filter(b=>b.id!==o.id&&b.a===o.a);const ext=other.length?other[Math.floor(Math.random()*other.length)].s:[];
+  let opts=[right,...shuffle(pool).slice(0,1),...shuffle(ext).slice(0,1)];if(opts.length<3)opts=opts.concat(shuffle(pool).slice(1,2));opts=shuffle([...new Set(opts)]).slice(0,3);if(!opts.includes(right))opts[0]=right;opts=shuffle(opts);
+  bt.innerHTML=opts.map(t=>`<button class="bbtl" data-t="${t.replace(/"/g,'&quot;')}"><i style="background:${LAYC[c.k%LAYC.length]}"></i>${t}</button>`).join('');
+  bt.querySelectorAll('.bbtl').forEach(b=>b.onclick=()=>brewTap(c,b.dataset.t,b))}
+function brewTap(c,t,b){if(BR.over||BR.paused||!c.o)return;if(c.pouring){c.el.classList.remove('wait');void c.el.offsetWidth;c.el.classList.add('wait');return}
+  const r=c.el.getBoundingClientRect(),bx=box.getBoundingClientRect(),X=(r.left+r.width/2-bx.left)/bx.width*100,Y=(r.top+r.height*.45-bx.top)/bx.height*100;
+  if(t===c.o.s[c.k]){c.pouring=1;c.pt=brewNow();const L=document.createElement('div');L.className='blay';L.style.background=LAYC[c.k%LAYC.length];L.style.setProperty('--h',(100/c.o.s.length)+'%');L.style.transitionDuration=BR.pour+'s';L.title=t;L.innerHTML='<span>'+t+'</span>';c.el.querySelector('.bfill').appendChild(L);requestAnimationFrame(()=>L.classList.add('on'));c.el.classList.add('pouring');c.el.querySelector('.bbot').innerHTML=`<p class="bnext">Pouring…</p>`;good(X,Y)}
+  else{brewSpill(c,X,Y,t)}}
+function brewSpill(c,X,Y,t){BR.miss++;const B=save.brew;B.miss[c.o.id]=(B.miss[c.o.id]||0)+1;persist();missed(.5);c.el.classList.add('spill');burst(X,Y,'#ff5a6e',16);
+  const f=$('brew');f.classList.remove('flick');void f.offsetWidth;f.classList.add('flick');$('brMsg').textContent=t?('"'+t+'" doesn\'t go there. Next was: '+c.o.s[c.k]+'.'):(c.o.n+': the customer left.');
+  if(BR.miss%2===0)think(BREW_FLAVOR[Math.floor(Math.random()*BREW_FLAVOR.length)],4500);
+  c.o=null;c.pouring=0;c.readyAt=brewNow()+1.4;setTimeout(()=>{if(!BR||BR.over||c.o)return;c.el.classList.remove('spill','pouring');c.el.querySelector('.bfill').innerHTML='';c.el.querySelector('.btk b').textContent='';c.el.querySelector('.btk span').textContent='';c.el.querySelector('.bbot').innerHTML=''},700)}
+function brewTick(){if(!BR)return;const st=BR;if(st.over)return;requestAnimationFrame(brewTick);if(document.hidden||st.paused){st.t0+=performance.now()-st.lastT;st.lastT=performance.now();return}st.lastT=performance.now();
+  const now=brewNow(),left=Math.max(0,st.T-now);$('brTime').textContent=Math.floor(left/60)+':'+String(Math.floor(left%60)).padStart(2,'0');$('brOrd').textContent='SERVED '+st.served+' / '+st.target;$('brTime').classList.toggle('hot',left<15);
+  for(const c of st.cups){if(!c.o){if(now>=c.readyAt)brewNew(c);continue}
+    if(c.pouring&&now-c.pt>=st.pour){c.pouring=0;c.k++;c.el.classList.remove('pouring');if(c.k>=c.o.s.length){st.served++;c.el.classList.add('done');const r=c.el.getBoundingClientRect(),bx=box.getBoundingClientRect();burst((r.left+r.width/2-bx.left)/bx.width*100,(r.top+r.height*.3-bx.top)/bx.height*100,'#9be7b0',20);stamp('ORDER UP','#9be7b0');const B=save.brew;if(B.miss[c.o.id])B.miss[c.o.id]=Math.max(0,B.miss[c.o.id]-1);c.o=null;c.readyAt=now+.9;setTimeout(()=>{c.el.classList.remove('done');if(!c.o){c.el.querySelector('.bfill').innerHTML='';c.el.querySelector('.btk b').textContent='';c.el.querySelector('.btk span').textContent='';c.el.querySelector('.bbot').innerHTML=''}},650)}else brewBottles(c)}
+    if(c.o){const p=Math.max(0,1-(now-c.born)/st.patience);const u=c.el.querySelector('.bpat u');u.style.width=(p*100)+'%';u.style.background=p<.25?'#ff5a6e':p<.5?'#ffd166':'#9be7b0';if(p<=0&&!c.pouring){const r=c.el.getBoundingClientRect(),bx=box.getBoundingClientRect();brewSpill(c,(r.left+r.width/2-bx.left)/bx.width*100,40,null)}}}
+  if(left<=0)brewEnd()}
+function brewEnd(){const st=BR;st.over=true;const B=save.brew;B.shifts=(B.shifts||0)+1;const hit=st.served>=st.target;const old=B.lv||1;
+  if(hit&&st.miss<=2)B.lv=Math.min(12,old+1);else if(st.served<Math.ceil(st.target*.5))B.lv=Math.max(1,old-1);B.best=Math.max(B.best||0,st.served);persist();
+  $('brSum').hidden=false;$('brSum').innerHTML=`<h3>${hit?'Shift complete':'The shift is over'}</h3><p>Served <b>${st.served}</b> of ${st.target} · spills ${st.miss} · best ever ${B.best}</p><p>${B.lv>old?'<b style="color:#9be7b0">Level up → '+B.lv+'</b>':B.lv<old?'Level '+B.lv+' next time':'Level '+B.lv+' next time'}</p><p class="bfl">${hit?(C_BREWOK(st.C)):(C_BREWNO(st.C))}</p><button class="btn main" id="brDone">Clock out</button>`;
+  $('brDone').onclick=()=>{$('brew').hidden=true;$('pad').hidden=false;paused=false;const d=st.done;BR=null;d&&d(st);setTimeout(rareFlush,600)}}
+function C_BREWOK(C){return NMX((C&&C.ok)||"The last customer leaves a tip: a folded receipt with tomorrow's date on it.")}
+function C_BREWNO(C){return NMX((C&&C.no)||"Nobody complains. They just keep looking at you. You can come back and pour again.")}
+function pzBrew(C){return pzBase(C,{
+  init(){this.th=trig(C.th||[]);this.shifts=0},px(){return C.px||640},
+  items(){return[{x:this.px(),y:FLOOR-120,act:()=>brewRun(C,st=>{this.shifts++;if(st.miss>3)room.warp=Math.min(1,(room.warp||0)+.4);if(!this.solved()){this.win(C.done)}else think(st.served>=st.target?'Another clean shift.':'The machine is still warm.',3000)})}]},
+  mid(t){this.bg(t);const x=this.px();
+    rr(x-180,FLOOR-96,360,96,6,'#2a1e1a');rect(x-180,FLOOR-96,360,8,'#5a3e30');
+    rr(x-70,FLOOR-196,140,100,10,'#3a3e46');rr(x-58,FLOOR-184,116,34,6,'#1a1c20');
+    const lit=!this.solved()||t%90<45;sign(x,FLOOR-162,'POUR',11,lit?'#ff9ec4':'#5a4a50');
+    for(let i=0;i<3;i++){rr(x-46+i*38,FLOOR-140,16,26,3,'#8a8f98');rect(x-41+i*38,FLOOR-114,6,10,'#c0c4cc')}
+    for(let i=0;i<4;i++){const s=Math.sin(t*.05+i)*6;ctx.fillStyle='rgba(255,255,255,.08)';ctx.beginPath();ctx.arc(x-20+i*14+s,FLOOR-212-((t*.6+i*20)%60),6+i,0,7);ctx.fill()}
+    if(!this.solved()){glowDot(x,FLOOR-150,70,'rgba(255,158,196,.22)');if(t%60<36)sign(x,FLOOR-230,'ORDERS WAITING',9,'#ff9ec4')}
+    this.floor()}})}
+
+/* ===================== THE SWITCHYARD (Train of Thought style) =====================
+   Trains carry items; flip switches so each reaches the station it belongs to.
+   Uses the Sort decks (DECKS, DECKS2) plus TRKX. To add a set: push {b:[3 stations], i:[[item, stationIndex], ...]} to TRKX. */
+const TRKX=[
+ {b:['CLUSTER A','CLUSTER B','CLUSTER C'],i:[['PARANOID',0],['SCHIZOID',0],['SCHIZOTYPAL',0],['ANTISOCIAL',1],['BORDERLINE',1],['HISTRIONIC',1],['NARCISSISTIC',1],['AVOIDANT',2],['DEPENDENT',2],['OBSESSIVE-COMPULSIVE PD',2]]},
+ {b:['Z-SCORE','T-SCORE','STANINE'],i:[['MEAN 0, SD 1',0],['MEAN 50, SD 10',1],['9 BANDS',2],['CAN BE NEGATIVE',0],['MMPI SCALES USE IT',1],['"STANDARD NINE"',2],['(X − MEAN) ÷ SD',0],['70 = 2 SD ABOVE',1],['5 IS AVERAGE',2]]},
+ {b:['NOMINAL','ORDINAL','INTERVAL'],i:[['JERSEY NUMBERS',0],['DIAGNOSIS CATEGORY',0],['CLASS RANK',1],['LIKERT AGREEMENT',1],['RACE FINISH ORDER',1],['TEMPERATURE °F',2],['IQ SCORES',2],['GENDER CODED 1/2',0],['NO TRUE ZERO, EQUAL GAPS',2]]},
+ {b:['DUTY TO WARN','ABUSE REPORT','CONSULT FIRST'],i:[['TARASOFF',0],['IDENTIFIABLE VICTIM',0],['SERIOUS, FORESEEABLE THREAT',0],['CHILD DISCLOSES HARM',1],['ELDER NEGLECT',1],['REASONABLE SUSPICION',1],['UNSURE IF IT\'S A DUAL ROLE',2],['GIFT FROM A CLIENT',2],['GRAY-AREA DILEMMA',2]]}];
+let TR=null;
+function trkDeck(){const all=[...DECKS,...DECKS2,...TRKX];const T=save.trk=save.trk||{lv:1,miss:{},best:0,shifts:0};let tot=0;const ws=all.map((d,i)=>{const w=1+2*Math.min(3,T.miss[d.b.join('|')]||0);tot+=w;return w});let r=Math.random()*tot;for(let i=0;i<all.length;i++){r-=ws[i];if(r<=0)return all[i]}return all[0]}
+const TRK_FLAVOR=["A train screams past the wrong platform. Nobody on it has a face.","The departures board flickers. Every destination reads the same name.","Somewhere down the line, a switch flips on its own.","The wrong station's lights go out one by one."];
+// track layout (logical 960x540): tunnel → J1 → (J2 → A | B) / C
+const TN={S:[40,300],J1:[290,300],J2:[450,175],A:[740,95],B:[740,250],C:[740,430]};
+const TPATH={S_J1:[TN.S,TN.J1],J1_J2:[TN.J1,[350,230],TN.J2],J1_C:[TN.J1,[370,400],[540,430],TN.C],J2_A:[TN.J2,[540,95],TN.A],J2_B:[TN.J2,[540,250],TN.B]};
+function plen(P){let L=0;for(let i=1;i<P.length;i++)L+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);return L}
+function pat(P,d){for(let i=1;i<P.length;i++){const l=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);if(d<=l){const k=d/l;return[P[i-1][0]+(P[i][0]-P[i-1][0])*k,P[i-1][1]+(P[i][1]-P[i-1][1])*k]}d-=l}return P[P.length-1]}
+function trkRun(C,done){const T=save.trk=save.trk||{lv:1,miss:{},best:0,shifts:0};const lv=Math.max(1,Math.min(12,T.lv||1));const deck=trkDeck();
+  const st={lv,deck,target:5+lv,ok:0,miss:0,T:100,t0:performance.now(),lastT:performance.now(),trains:[],sw:{J1:0,J2:0},next:1.2,gap:Math.max(2.1,5.2-lv*.28),v:70+lv*8,over:false,done,C,flash:[],bag:[]};TR=st;
+  paused=true;$('pad').hidden=true;const el=$('trk');el.hidden=false;$('tkSum').hidden=true;$('tkT').textContent=C.title||'THE SWITCHYARD';$('tkLv').textContent='LEVEL '+lv;
+  const cvs=$('tkc');const fitc=()=>{const r=cvs.getBoundingClientRect();const d=Math.min(2,devicePixelRatio||1);cvs.width=Math.round(r.width*d);cvs.height=Math.round(r.height*d)};fitc();st.fitc=fitc;
+  cvs.onpointerdown=e=>{const r=cvs.getBoundingClientRect(),V=trkView(cvs),px=(e.clientX-r.left)*cvs.width/r.width,py=(e.clientY-r.top)*cvs.height/r.height,x=(px-V.ox)/V.k,y=(py-V.oy)/V.k;for(const j of ['J1','J2']){const n=TN[j];if(Math.hypot(x-n[0],y-n[1])<70){st.sw[j]^=1;st.flash.push({x:n[0],y:n[1],t:0});return}}};
+  trkTick()}
+function trkItem(st){if(!st.bag.length)st.bag=shuffle(st.deck.i.slice());return st.bag.pop()}
+function trkTick(){if(!TR)return;const st=TR;if(st.over)return;requestAnimationFrame(trkTick);const nowP=performance.now();if(document.hidden){st.t0+=nowP-st.lastT;st.lastT=nowP;return}const dt=Math.min(.05,(nowP-st.lastT)/1000);st.lastT=nowP;
+  const now=(nowP-st.t0)/1000,left=Math.max(0,st.T-now);
+  st.next-=dt;if(st.next<=0&&left>4){st.next=st.gap*(.8+Math.random()*.4);const it=trkItem(st);st.trains.push({lab:it[0],dest:it[1],seg:'S_J1',d:0,col:['#ffd166','#7ad8ff','#ff9ec4','#b9a3ff','#9be7b0'][Math.floor(Math.random()*5)]})}
+  for(const tr of st.trains){tr.d+=st.v*dt;const P=TPATH[tr.seg];if(tr.d>=plen(P)){tr.d-=plen(P);
+      if(tr.seg==='S_J1')tr.seg=st.sw.J1?'J1_C':'J1_J2';else if(tr.seg==='J1_J2')tr.seg=st.sw.J2?'J2_B':'J2_A';
+      else{const got=tr.seg==='J2_A'?0:tr.seg==='J2_B'?1:2;tr.gone=1;const sx=TN['ABC'[got]];const X=sx[0]/960*100,Y=sx[1]/540*100;
+        if(got===tr.dest){st.ok++;good(X,Y)}else{st.miss++;const T=save.trk;const k=st.deck.b.join('|');T.miss[k]=(T.miss[k]||0)+1;persist();missed(.5);burst(X,Y,'#ff5a6e',18);
+          $('tkMsg').textContent=tr.lab+' belonged at '+st.deck.b[tr.dest]+'.';const f=$('trk');f.classList.remove('flick');void f.offsetWidth;f.classList.add('flick');if(st.miss%2===1)think(TRK_FLAVOR[Math.floor(Math.random()*TRK_FLAVOR.length)],4200)}}}}
+  st.trains=st.trains.filter(t=>!t.gone);
+  trkDraw(st,now);$('tkTime').textContent=Math.floor(left/60)+':'+String(Math.floor(left%60)).padStart(2,'0');$('tkOrd').textContent='ARRIVED '+st.ok+' / '+st.target;$('tkTime').classList.toggle('hot',left<12);
+  if(left<=0&&!st.trains.length)trkEnd()}
+function trkView(cvs){const k=Math.min(cvs.width/960,cvs.height/540);return{k,ox:(cvs.width-960*k)/2,oy:(cvs.height-540*k)/2}}
+function trkDraw(st,now){const cvs=$('tkc'),g=cvs.getContext('2d');g.setTransform(1,0,0,1,0,0);g.fillStyle='#07080c';g.fillRect(0,0,cvs.width,cvs.height);const V=trkView(cvs);g.setTransform(V.k,0,0,V.k,V.ox,V.oy);
+  for(let i=0;i<40;i++){g.fillStyle='rgba(120,160,255,'+(.03+.03*Math.sin(now*.7+i))+')';g.fillRect((i*137)%960,(i*71)%540,2,2)}
+  const live={J1_J2:!st.sw.J1,J1_C:!!st.sw.J1,J2_A:!st.sw.J2,J2_B:!!st.sw.J2,S_J1:1};
+  for(const k in TPATH){const P=TPATH[k];g.lineCap='round';g.lineJoin='round';g.strokeStyle=live[k]?'rgba(255,209,102,.55)':'rgba(255,255,255,.12)';g.lineWidth=live[k]?9:7;g.beginPath();g.moveTo(P[0][0],P[0][1]);for(const q of P.slice(1))g.lineTo(q[0],q[1]);g.stroke();
+    g.strokeStyle='rgba(0,0,0,.6)';g.lineWidth=2;g.setLineDash([3,9]);g.stroke();g.setLineDash([])}
+  // tunnel
+  g.fillStyle='#000';g.beginPath();g.arc(TN.S[0],TN.S[1],42,Math.PI*.5,Math.PI*1.5,true);g.fill();g.strokeStyle='rgba(255,111,127,.5)';g.lineWidth=3;g.stroke();
+  // stations
+  ['A','B','C'].forEach((k,i)=>{const n=TN[k];g.fillStyle='rgba(20,22,30,.95)';g.strokeStyle=['#ff9ec4','#7ad8ff','#9be7b0'][i];g.lineWidth=3;const w=205,h=66,cx0=n[0]+w/2;g.beginPath();g.roundRect(n[0],n[1]-h/2,w,h,12);g.fill();g.stroke();
+    g.fillStyle='#f4eee0';g.font="800 17px Karla,sans-serif";g.textAlign='center';g.textBaseline='middle';const L=st.deck.b[i];const words=L.split(' ');if(g.measureText(L).width>w-16&&words.length>1){const h2=Math.ceil(words.length/2);g.fillText(words.slice(0,h2).join(' '),cx0,n[1]-10);g.fillText(words.slice(h2).join(' '),cx0,n[1]+11)}else g.fillText(L,cx0,n[1])});
+  // switches
+  for(const j of ['J1','J2']){const n=TN[j];const on=st.sw[j];g.fillStyle='rgba(255,209,102,.16)';g.beginPath();g.arc(n[0],n[1],44,0,7);g.fill();g.fillStyle='#1a1420';g.strokeStyle='#ffd166';g.lineWidth=3;g.beginPath();g.arc(n[0],n[1],30,0,7);g.fill();g.stroke();
+    g.save();g.translate(n[0],n[1]);g.rotate(j==='J1'?(on?.55:-.75):(on?.15:-.7));g.fillStyle='#ffd166';g.beginPath();g.moveTo(20,0);g.lineTo(-8,-11);g.lineTo(-8,11);g.closePath();g.fill();g.restore()}
+  st.flash=st.flash.filter(f=>{f.t+=1;g.strokeStyle='rgba(255,209,102,'+(1-f.t/20)+')';g.lineWidth=3;g.beginPath();g.arc(f.x,f.y,30+f.t*2,0,7);g.stroke();return f.t<20});
+  // trains
+  for(const tr of st.trains){const p=pat(TPATH[tr.seg],tr.d);g.font="800 15px Karla,sans-serif";const w=Math.max(90,g.measureText(tr.lab).width+28),h=32;
+    g.fillStyle='rgba(0,0,0,.5)';g.beginPath();g.roundRect(p[0]-w/2+3,p[1]-h/2+4,w,h,10);g.fill();
+    g.fillStyle=tr.col;g.beginPath();g.roundRect(p[0]-w/2,p[1]-h/2,w,h,10);g.fill();g.fillStyle='#14101a';g.textAlign='center';g.textBaseline='middle';g.fillText(tr.lab,p[0],p[1]+1)}}
+function trkEnd(){const st=TR;st.over=true;const T=save.trk;T.shifts=(T.shifts||0)+1;const old=T.lv||1;const hit=st.ok>=st.target;
+  if(hit&&st.miss<=2)T.lv=Math.min(12,old+1);else if(st.ok<Math.ceil(st.target*.5))T.lv=Math.max(1,old-1);T.best=Math.max(T.best||0,st.ok);const k=st.deck.b.join('|');if(st.miss===0&&T.miss[k])T.miss[k]=Math.max(0,T.miss[k]-1);persist();
+  $('tkSum').hidden=false;$('tkSum').innerHTML=`<h3>${hit?'Every line clear':'Last train in'}</h3><p>Arrived <b>${st.ok}</b> of ${st.target} · wrong platforms ${st.miss} · best ever ${T.best}</p><p>${T.lv>old?'<b style="color:#9be7b0">Level up → '+T.lv+'</b>':'Level '+T.lv+' next time'}</p><p class="bfl">${NMX(hit?((st.C&&st.C.ok)||"The board goes dark. One line stays lit, pointing somewhere that isn't on the map."):((st.C&&st.C.no)||"The last train sits at the platform with its doors open. You can run the yard again."))}</p><button class="btn main" id="tkDone">Leave the yard</button>`;
+  $('tkDone').onclick=()=>{$('trk').hidden=true;$('pad').hidden=false;paused=false;const d=st.done;TR=null;d&&d(st);setTimeout(rareFlush,600)}}
+function pzTrack(C){return pzBase(C,{
+  init(){this.th=trig(C.th||[])},px(){return C.px||640},
+  items(){return[{x:this.px(),y:FLOOR-120,act:()=>trkRun(C,st=>{if(st.miss>3)room.warp=Math.min(1,(room.warp||0)+.4);if(!this.solved())this.win(C.done);else think(st.ok>=st.target?'The yard hums. Clean run.':'The signals are still blinking.',3000)})}]},
+  mid(t){this.bg(t);const x=this.px();
+    rr(x-150,FLOOR-150,300,150,8,'#1e2228');rr(x-138,FLOOR-140,276,86,6,'#0a0c10');
+    ctx.strokeStyle='rgba(255,209,102,.6)';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x-120,FLOOR-96);ctx.lineTo(x-40,FLOOR-96);ctx.lineTo(x,FLOOR-124);ctx.lineTo(x+110,FLOOR-124);ctx.moveTo(x-40,FLOOR-96);ctx.lineTo(x+110,FLOOR-74);ctx.moveTo(x,FLOOR-124);ctx.lineTo(x+110,FLOOR-104);ctx.stroke();
+    const bx=x-120+((t*1.5)%230);rr(bx,FLOOR-102,18,10,3,'#ff9ec4');
+    for(let i=0;i<5;i++)glowDot(x-110+i*55,FLOOR-34,8,(t+i*12)%60<30?'rgba(155,231,176,.7)':'rgba(255,90,110,.5)');
+    if(!this.solved()){glowDot(x,FLOOR-100,90,'rgba(255,209,102,.16)');if(t%60<36)sign(x,FLOOR-172,'SIGNALS',9,'#ffd166')}
+    this.floor()}})}
+
+/* ===================== RARE FINDS (collectibles album) =====================
+   To add one: push {id, k:kind, i:emoji, n:name, d:line} to RARES. */
+const ZOD=[['Aries','♈','fire','cardinal',1,'the self'],['Taurus','♉','earth','fixed',2,'money and values'],['Gemini','♊','air','mutable',3,'communication'],['Cancer','♋','water','cardinal',4,'home and roots'],['Leo','♌','fire','fixed',5,'pleasure and creativity'],['Virgo','♍','earth','mutable',6,'health and routine'],['Libra','♎','air','cardinal',7,'partnerships'],['Scorpio','♏','water','fixed',8,'transformation and secrets shared'],['Sagittarius','♐','fire','mutable',9,'travel and philosophy'],['Capricorn','♑','earth','cardinal',10,'career and reputation'],['Aquarius','♒','air','fixed',11,'friends and community'],['Pisces','♓','water','mutable',12,'the unconscious']];
+const RARES=[...ZOD.map(z=>({id:'z_'+z[0],k:'Zodiac charm',i:z[1],n:z[0]+' charm',d:`${z[3][0].toUpperCase()+z[3].slice(1)} ${z[2]}. Rules the ${z[4]}${['','st','nd','rd'][z[4]]||'th'} house: ${z[5]}.`})),
+ {id:'w_persona',k:'Wig',i:'💇‍♀️',n:'The Persona (platinum bob)',d:"Jung's word for the mask you show the world. Looks flawless. Hides everything."},
+ {id:'w_shadow',k:'Wig',i:'🖤',n:'The Shadow (raven lace front)',d:"Jung again: the parts of yourself you refuse to own. It fits a little too well."},
+ {id:'w_ideal',k:'Wig',i:'🎀',n:'The Ideal Self (pink lob)',d:"Rogers: the gap between ideal self and real self is incongruence. This wig is the gap."},
+ {id:'w_false',k:'Wig',i:'🦢',n:'The False Self (black swan bun)',d:"Winnicott: a compliant self built to please. Pinned so tight it gives you a headache."},
+ {id:'w_ego',k:'Wig',i:'👑',n:'The Ego Ideal (copper curls)',d:"Freud: the superego's picture of who you should be. Very high maintenance."},
+ {id:'w_mask',k:'Wig',i:'🎭',n:'The Mask (silver pixie)',d:"Moreno's psychodrama lets you wear another role to find your own."},
+ {id:'l_proj',k:'Lipstick',i:'💄',n:'Shade: Projection',d:'"It\'s not MY mood, it\'s yours." Putting your own feelings onto someone else.'},
+ {id:'l_reac',k:'Lipstick',i:'💋',n:'Shade: Reaction Formation',d:'Acting the opposite of what you feel. "I LOVE her. Love love love her."'},
+ {id:'l_subl',k:'Lipstick',i:'🌹',n:'Shade: Sublimation',d:"Turning an unacceptable urge into art. The most mature defense, says Freud."},
+ {id:'l_disp',k:'Lipstick',i:'🍒',n:'Shade: Displacement',d:"Mad at your boss, snapping at your roommate."},
+ {id:'l_rati',k:'Lipstick',i:'🍷',n:'Shade: Rationalization',d:'"I didn\'t want that part anyway." A tidy excuse for a messy feeling.'},
+ {id:'l_regr',k:'Lipstick',i:'🧸',n:'Shade: Regression',d:"Retreating to an earlier stage when stressed. Blanket fort energy."},
+ {id:'c_moon',k:'Conspiracy pin',i:'🌕',n:'Pin: The Moon Landing',d:"Confirmation bias: noticing only what proves what you already believe."},
+ {id:'c_birds',k:'Conspiracy pin',i:'🐦',n:"Pin: Birds Aren't Real",d:"A satire movement that shows how fast a belief can spread through a group: social contagion."},
+ {id:'c_area',k:'Conspiracy pin',i:'👽',n:'Pin: Area 51',d:"Illusory correlation: seeing a link between things that aren't related."},
+ {id:'c_mand',k:'Conspiracy pin',i:'🧠',n:'Pin: The Mandela Effect',d:"Memory is reconstructive (Loftus). Many people can share the same false memory."},
+ {id:'c_flat',k:'Conspiracy pin',i:'🌍',n:'Pin: Flat Earth',d:"Cognitive dissonance (Festinger): changing the facts is easier than changing the belief."},
+ {id:'c_matrix',k:'Conspiracy pin',i:'🕶️',n:'Pin: We Live in a Simulation',d:"Derealization: the world feels unreal or dreamlike. Here, it might just be the Institute."}];
+function rareGive(r,how){save.alb=save.alb||{};if(save.alb[r.id])return false;save.alb[r.id]=Date.now();persist();if(rareBusy()){rareQ.push(r);return true}rareShow(r);return true}
+function rareShow(r){const el=$('rare');el.hidden=false;$('rrI').textContent=r.i;$('rrK').textContent='✦ RARE FIND · '+r.k.toUpperCase();$('rrN').textContent=r.n;$('rrD').textContent=r.d;$('rrC').textContent=Object.keys(save.alb).length+' of '+RARES.length+' in your collection';
+  el.classList.remove('go');void el.offsetWidth;el.classList.add('go');burst(50,40,'#ffd166',26);clearTimeout(rareShow.t);rareShow.t=setTimeout(()=>el.hidden=true,4800);el.onclick=()=>el.hidden=true}
+function rareLeft(){save.alb=save.alb||{};return RARES.filter(r=>!save.alb[r.id])}
+function rareRoll(c){if(c<5||c%5)return;const L=rareLeft();if(L.length&&Math.random()<.3)rareGive(L[Math.floor(Math.random()*L.length)]);if(c%10===0)burnBonus()}
+const rareQ=[];function rareBusy(){return (BR&&!BR.over)||(TR&&!TR.over)}
+function rareFlush(){if(rareQ.length&&!rareBusy()){const r=rareQ.shift();rareShow(r);if(rareQ.length)setTimeout(rareFlush,5200)}}
+let rareSpot=null;
+function rareSpawn(){rareSpot=null;if(!room||room.noplayer||mode!=='play')return;const L=rareLeft();if(!L.length||Math.random()>.07)return;const x=evFreeX(room.spawn+260+Math.random()*Math.max(100,(room.w||1400)-500));rareSpot={x,r:L[Math.floor(Math.random()*L.length)]}}
+function rareItem(){if(!rareSpot)return null;return{x:rareSpot.x,y:FLOOR-40,act:()=>{const r=rareSpot.r;rareSpot=null;if(!rareGive(r,'room'))think('It crumbles to glitter when you touch it.',2500)}}}
+function rareDraw(t){if(!rareSpot)return;const x=rareSpot.x,y=FLOOR-18+Math.sin(t*.08)*4;glowDot(x,y,26+Math.sin(t*.15)*6,'rgba(255,209,102,.45)');ctx.fillStyle='#fff6d8';ctx.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4+t*.03,r=i%2?4:11;ctx.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r)}ctx.closePath();ctx.fill()}
+function albumOpen(){save.alb=save.alb||{};const el=$('album');el.hidden=false;const kinds=[...new Set(RARES.map(r=>r.k))];
+  $('alList').innerHTML=`<p class="alc">${Object.keys(save.alb).length} of ${RARES.length} found. Rare finds turn up on long streaks, and sometimes glinting on the floor.</p>`+kinds.map(k=>`<h3>${k}s</h3><div class="algrid">`+RARES.filter(r=>r.k===k).map((r,i)=>save.alb[r.id]?`<div class="alit${save.alb[r.id]>(save.albSeen||0)?' new':''}" style="--i:${i}"><b>${r.i}</b><span><i>${r.n}</i>${r.d}</span></div>`:`<div class="alit lk"><b>?</b><span><i>Not found yet</i></span></div>`).join('')+'</div>').join('');
+  $('alX').onclick=()=>{el.hidden=true};save.albSeen=Date.now();persist()}
+
+/* ===================== THE BURN BOOK =====================
+   Pages unlock when a case file mentions the name (k = regex), or on big streaks.
+   To add a page: push {id, n:name, k:/regex/i, g:'gossip'} to BURN. */
+const BURN=[
+ {id:'rogers',n:'Carl Rogers',k:/Rogers|person-centered/i,g:"Thinks EVERYONE deserves unconditional positive regard. Even Regina. His three core conditions: genuineness, empathy, UPR. So fetch."},
+ {id:'ellis',n:'Albert Ellis',k:/Ellis|REBT/i,g:"Literally yells at people's \"shoulds.\" Calls it musturbation. A-B-C: it's your BELIEF about it, not the thing that happened."},
+ {id:'beck',n:'Aaron Beck',k:/Beck|cognitive triad/i,g:"Keeps a thought record on everyone's brain. Cognitive triad: self, world, future. He made the BDI, obviously."},
+ {id:'freud',n:'Sigmund Freud',k:/Freud|psychoanaly/i,g:"Made EVERYTHING about your mom. Id, ego, superego. His defense mechanisms are basically his whole personality."},
+ {id:'jung',n:'Carl Jung',k:/Jung/i,g:"Freud's ex-best friend. Huge breakup. Archetypes, persona, shadow, collective unconscious. Also invented introvert/extravert."},
+ {id:'adler',n:'Alfred Adler',k:/Adler/i,g:"OBSESSED with birth order. Inferiority feelings, social interest, lifestyle. Total middle-child energy."},
+ {id:'erikson',n:'Erik Erikson',k:/Erikson/i,g:"Eight psychosocial crises, trust to integrity. Each one is a 'vs.' Very dramatic. We love that."},
+ {id:'piaget',n:'Jean Piaget',k:/Piaget|conservation|object permanence/i,g:"Studied his own kids like lab rats. Schemas, assimilation vs. accommodation, four stages."},
+ {id:'vygotsky',n:'Lev Vygotsky',k:/Vygotsky|ZPD|scaffold/i,g:"Died at 37 and STILL owns the zone of proximal development. Scaffolding is his signature look."},
+ {id:'bandura',n:'Albert Bandura',k:/Bandura|Bobo|self-efficacy/i,g:"Had kids watch an adult beat up a Bobo doll. They copied it. Observational learning, self-efficacy. Messy but iconic."},
+ {id:'skinner',n:'B. F. Skinner',k:/Skinner|operant|reinforce/i,g:"Pigeons, boxes, schedules of reinforcement. Variable ratio is why you can't stop playing this game."},
+ {id:'ainsworth',n:'Mary Ainsworth',k:/Ainsworth|Bowlby|attachment/i,g:"Left babies alone with a stranger for SCIENCE. The Strange Situation: secure, avoidant, ambivalent. Main added disorganized."},
+ {id:'maslow',n:'Abraham Maslow',k:/Maslow/i,g:"Pyramid scheme king. Physiological at the bottom, self-actualization at the top. Very few people make it up there, apparently."},
+ {id:'perls',n:'Fritz Perls',k:/Perls|Gestalt|empty chair/i,g:"Talks to empty chairs. Here and now, unfinished business, awareness. Would absolutely confront you at brunch."},
+ {id:'glasser',n:'William Glasser',k:/Glasser|reality therapy|choice theory|WDEP/i,g:"Says you CHOOSE your behavior. Reality therapy, choice theory. Wubbolding gave him WDEP. Ouch."},
+ {id:'bowen',n:'Murray Bowen',k:/Bowen|differentiation|genogram|triang/i,g:"Tracks family drama across GENERATIONS. Differentiation of self, triangles, genograms. The original gossip."},
+ {id:'minuchin',n:'Salvador Minuchin',k:/Minuchin|structural|enmesh/i,g:"Rearranges your family's seating chart. Boundaries, subsystems, enmeshed vs. disengaged."},
+ {id:'haley',n:'Jay Haley',k:/Haley|strategic|paradox/i,g:"Gives you a paradoxical directive and calls it therapy. Strategic family therapy: power and hierarchy."},
+ {id:'satir',n:'Virginia Satir',k:/Satir|placat/i,g:"The warm one. Communication stances: placater, blamer, super-reasonable, irrelevant. Everyone at the dinner table is one."},
+ {id:'holland',n:'John Holland',k:/Holland|RIASEC/i,g:"Puts everyone in a hexagon. RIASEC. Thinks you're happiest when you match your job. Congruence, sweetie."},
+ {id:'super',n:'Donald Super',k:/Super's|Super,|life-career|rainbow/i,g:"Has a life-career RAINBOW. Career is your self-concept in action. Growth to disengagement."},
+ {id:'krumboltz',n:'John Krumboltz',k:/Krumboltz|happenstance/i,g:"Turned happy accidents into a career theory: planned happenstance. Honestly relatable."},
+ {id:'parsons',n:'Frank Parsons',k:/Parsons/i,g:"Father of vocational guidance, 1908. Know yourself, know the work, match them. Trait-and-factor before it was cool."},
+ {id:'beers',n:'Clifford Beers',k:/Beers/i,g:"Wrote A Mind That Found Itself (1908) about his time in asylums. Started the mental hygiene movement. Survivor energy."},
+ {id:'yalom',n:'Irvin Yalom',k:/Yalom|therapeutic factor|universality/i,g:"Group therapy legend with 11 therapeutic factors. Universality: 'you're not the only one.' Instillation of hope."},
+ {id:'tuckman',n:'Bruce Tuckman',k:/Tuckman|storming|norming/i,g:"Forming, storming, norming, performing. Added adjourning in 1977 because the group needed closure."},
+ {id:'lewin',n:'Kurt Lewin',k:/Lewin|T-group/i,g:"Group dynamics, T-groups, field theory. B = f(P, E): behavior depends on the person AND the room."},
+ {id:'moreno',n:'J. L. Moreno',k:/Moreno|psychodrama|sociogram/i,g:"Psychodrama and sociograms. Coined 'group psychotherapy.' Main character energy, literally."},
+ {id:'kohlberg',n:'Lawrence Kohlberg',k:/Kohlberg|Heinz/i,g:"Judged everyone on the Heinz dilemma. Preconventional, conventional, postconventional. His sample was all boys."},
+ {id:'gilligan',n:'Carol Gilligan',k:/Gilligan|ethic of care/i,g:"Clapped back at Kohlberg: women's morality isn't 'lower,' it's an ethic of care. Iconic."},
+ {id:'kubler',n:'Elisabeth Kübler-Ross',k:/Kübler|Kubler/i,g:"Wrote five stages for people who were DYING. Not a checklist everyone goes through in order."},
+ {id:'cross',n:'William Cross',k:/Cross|Nigrescence/i,g:"Nigrescence: pre-encounter, encounter, immersion-emersion, internalization."},
+ {id:'cass',n:'Vivienne Cass',k:/Cass/i,g:"Six-stage gay and lesbian identity model, confusion to synthesis. Pride comes before synthesis."},
+ {id:'helms',n:'Janet Helms',k:/Helms/i,g:"White racial identity statuses: contact through autonomy. She calls them statuses, not stages."},
+ {id:'tarasoff',n:'Tarasoff (1976)',k:/Tarasoff|duty to warn|duty to protect/i,g:"California case. A client threatens an identifiable person, and confidentiality has a limit. Duty to protect."},
+ {id:'cronbach',n:'Lee Cronbach',k:/Cronbach|alpha|internal consistency/i,g:"Coefficient alpha. Internal consistency. Tells you whether the items are even friends with each other."},
+ {id:'binet',n:'Alfred Binet',k:/Binet/i,g:"First practical intelligence test, 1905, with Simon, to find Paris schoolkids who needed help. Mental age."},
+ {id:'wechsler',n:'David Wechsler',k:/Wechsler|WAIS|WISC|deviation IQ/i,g:"WAIS, WISC, WPPSI. Deviation IQ: mean 100, SD 15. Has a test for every age, basically."},
+ {id:'mmpi',n:'Hathaway & McKinley',k:/MMPI/i,g:"Made the MMPI in the 1940s by empirical keying: items chosen because they separated groups, not because they made sense."},
+ {id:'rosenthal',n:'Robert Rosenthal',k:/Rosenthal|Pygmalion|experimenter expectan/i,g:"Pygmalion effect: teachers expected some kids to bloom, and they did. Expectations are powerful."},
+ {id:'hawthorne',n:'The Hawthorne workers',k:/Hawthorne/i,g:"Worked harder just because someone was watching. Same, honestly."},
+ {id:'campbell',n:'Campbell & Stanley',k:/Campbell|internal validity|external validity/i,g:"Wrote the guest list of threats to validity: history, maturation, testing, instrumentation, regression, selection, mortality."}];
+function burnText(f){return [f.t,f.what,f.ex,f.why,f.trap].join(' ').replace(/<[^>]+>/g,'')}
+function burnCheck(quiet){save.burn=save.burn||{};const txt=(save.files||[]).map(id=>{const f=FILES.find(x=>x.id===id);return f?burnText(f):''}).join(' ');let n=0;
+  for(const b of BURN)if(!save.burn[b.id]&&b.k.test(txt)){save.burn[b.id]=Date.now();n++}if(n){persist();if(!quiet)setTimeout(()=>toast('📓 '+(n>1?n+' new Burn Book pages':'New Burn Book page')),900)}}
+function burnBonus(){save.burn=save.burn||{};const L=BURN.filter(b=>!save.burn[b.id]);if(!L.length)return;const b=L[Math.floor(Math.random()*L.length)];save.burn[b.id]=Date.now();persist();toast('📓 Someone wrote in the Burn Book: '+b.n)}
+function burnOpen(){save.burn=save.burn||{};burnCheck(true);const el=$('burn');el.hidden=false;const got=BURN.filter(b=>save.burn[b.id]).length;
+  $('bnList').innerHTML=`<p class="bnc">${got} of ${BURN.length} pages. New pages appear when your case files mention someone, or on big streaks.</p>`+BURN.map((b,i)=>save.burn[b.id]?`<div class="bnp${save.burn[b.id]>(save.burnSeen||0)?' new':''}" style="--r:${(i%5-2)*.6}deg;--i:${i}"><b>${b.n}</b><p>${b.g}</p></div>`:`<div class="bnp lk" style="--r:${(i%5-2)*.6}deg;--i:${i}"><b>████████</b><p>This page is torn out. Keep going.</p></div>`).join('');
+  $('bnX').onclick=()=>{el.hidden=true};save.burnSeen=Date.now();persist();sfx('page')}
 
 const CHAPTERS=[
  {id:'ch1',n:1,t:'Intake',s:'Scales, norms, mean and skew, standard scores, SEM',rooms:ROOMS1,recall:RECALL1,end:'fall',next:'Chapter 2, The Calibration Floor, is next.'},
@@ -7385,6 +7735,37 @@ const CHAPTERS=[
  {id:'cu1',wing:3,n:'✦',ord:15.1,t:'Every Window',s:'ADDRESSING, Allport and the contact hypothesis, Cass, stereotype threat, healthy cultural paranoia, disability models, value orientations, the CFI',rooms:ROOMS48,recall:RECALL48,end:'story',endArt:'d_street',endLines:[[60,'Every window on the street was awake. One more lit up for me.'],[200,'The case notes said: subject has begun to notice the observers.'],[340,'April 17th, circled. Someone wants me to remember it.']],next:'That\'s the end of the Mirror District. Ethics is next.'},
  {id:'cr1',wing:5,n:'✦',ord:23.1,t:'The Planetarium',s:"Holland's types on a zodiac wheel, Parsons, Roe, Gottfredson, the MBTI, Brown, Hansen, O*NET and the SOC, career development in schools",rooms:ROOMS49,recall:RECALL49,end:'story',endArt:'cb_hourglass',endLines:[[60,"The horoscope said: April 17th, you will meet yourself."],[200,'A pay stub from next year, made out to {NAME}.'],[340,'Every file in this building is signed by the same hand.']],next:'That\'s the end of the Career wing.'}
 ];
+/* ===================== ATTENTION ROOMS (added inside chapters, before each chapter's last room) ===================== */
+const ATTN={
+ c1:pzBrew({name:'nightpour',art:'diner',dim:.5,title:'THE NIGHT POUR',px:700,card:"Behind the counter, the coffee machine has four spouts and one rule: every order is poured in the order it happened. The tickets are already printing.",
+  hints:["Use the machine behind the counter.","Each ticket names a model. Pour its stages in order, one layer at a time. You can work on several cups at once while one is pouring.","Watch the bar under each ticket. When it runs out, the customer leaves."],th:[[80,"The diner is empty. The order printer isn't."]],
+  ok:"The last customer leaves a tip: a folded receipt dated 1987.",no:"Nobody complains. They just keep looking at you. The machine is still warm if you want another shift."}),
+ g2:pzBrew({name:'machinepour',art:'factory',dim:.55,title:"THE MACHINE'S TAP",px:640,card:"The Machine pours thoughts like drinks. Every order has to go in layer by layer, in the right order, or the whole batch curdles.",
+  hints:["Use the tap at the center of the floor.","Each cup is one model. Tap its stages in order. While one cup pours, start another.","Spills cost you, but the shift keeps going."],th:[[80,"A tap marked THOUGHTS. Below it, a row of empty cups with names on them."]],
+  ok:"The Machine prints a receipt: BATCH APPROVED. Under it, in pencil: 'You're getting faster, Remy.'",no:"The Machine hums, unimpressed. It will take another batch whenever you are ready."}),
+ e2:pzBrew({name:'galabar',art:'e_party',dim:.5,title:'THE OPEN BAR',px:700,card:"The gala's bartender walked out mid-shift. Someone hands Sloane an apron. The guests order by theory, and they notice every mistake.",
+  hints:["Use the bar.","Pour each model's stages in order. Keep several drinks going at once.","When a guest's bar runs out, they leave and remember your face."],th:[[80,"Glasses everywhere. Nobody behind the bar. Everyone watching the bar."]],
+  ok:"A guest raises a glass to you from across the room. You've never seen her before. She knows your name.",no:"The guests go back to their whispering. The bar stays open if you want to try again."}),
+ ens1:pzBrew({name:'greenroom',art:'curtain',dim:.6,title:'THE GREEN ROOM',px:640,card:"Before rehearsal, the cast wants their drinks exactly right. Juno pours. Out past the curtain, the audience of one is already sitting in the dark.",
+  hints:["Use the green-room counter.","Every cup is a model. Pour its stages in order, and juggle the cups while they pour.","Each order has a timer bar. Don't let it run out."],th:[[80,"The green room smells like coffee and stage dust. The cast is waiting."]],
+  ok:"The cast toasts you. Out in the dark, one person claps, slowly.",no:"The cast drinks what they've got and says nothing. The counter is still there."}),
+ rs1:pzTrack({name:'signaldesk',art:'cb_obs',dim:.55,title:'THE SIGNAL DESK',px:640,card:"Dr. Voss's study runs on rails. Every participant is a train. Every station is a condition. Someone has to throw the switches.",
+  hints:["Use the signal desk.","Tap a switch to flip it. Send every train to the station where it belongs.","Watch two or three trains at once. Flip early."],th:[[80,"A signal desk, still lit. The schedule on the wall has one participant's name on every line."]],
+  ok:"The board goes dark. One line stays lit. It leads to the observation room.",no:"A train waits at the wrong platform with its doors open. You can run the yard again."}),
+ m1:pzTrack({name:'nightline',art:'station',dim:.5,title:'THE NIGHT LINE',px:640,card:"The district rotates, and so do its trains. Mira gets the signal box tonight. Every car has to reach its neighborhood before the city turns again.",
+  hints:["Use the signal box.","Flip the switches so each train reaches the station it belongs to.","Trains get faster as you level up. Plan two trains ahead."],th:[[80,"The night line runs through every neighborhood. Tonight they're all in the wrong place."]],
+  ok:"The city turns. For once, every train is where it's supposed to be.",no:"The city turns anyway. Some trains are still lost. You can try again."}),
+ d2:pzTrack({name:'toytrain',art:'d_classroom',dim:.55,title:'THE TOY TRAIN',px:640,card:"A wind-up train circles the classroom floor, carrying the dolls' homework. It keeps delivering it to the wrong desks. The teacher still hasn't turned around.",
+  hints:["Use the switch box by the tracks.","Flip the switches so each car reaches the right desk.","If you miss one, keep going. The shift doesn't stop."],th:[[80,"Tiny tracks loop between the desks. The train never stops."]],
+  ok:"Every doll has her homework. Every doll is looking at you.",no:"Some homework landed on the wrong desk. The teacher's shoulders move like she is laughing."}),
+ dx3:pzTrack({name:'clockyard',art:'d_clockhall',dim:.55,title:'THE 4:17 LINE',px:640,card:"Every train in this yard is scheduled for 4:17. Hale has to route them anyway, one by one, before the clocks catch up.",
+  hints:["Use the signal lever.","Flip each switch so the train reaches the right station.","Level up by getting most trains right with few wrong platforms."],th:[[80,"A train yard inside a clock. The departures board has one time on it."]],
+  ok:"The clocks tick once, all together. Then they go back to 4:17.",no:"The yard is quiet. The trains wait. You can run it again."})};
+const ATTN_FLAGS=['remy','balle','mira','colef','dsm','eth','nite','ens','gospel','toy','mv'];
+for(const id of ['e0','n0','en0','arcm']){const c=CHAPTERS.find(x=>x.id===id);if(c)c.hide=1}
+{const en0=CHAPTERS.find(x=>x.id==='en0'),ens2=CHAPTERS.find(x=>x.id==='ens2');const cc=en0&&en0.rooms.find(r=>r.name==='curtain');if(cc&&ens2&&!ens2.rooms.includes(cc))ens2.rooms.splice(ens2.rooms.length-1,0,cc);const gf=FILES.find(f=>f.id==='grpwork');if(gf)gf.w='The Ensemble: curtain call'}
+for(const id in ATTN){const c=CHAPTERS.find(x=>x.id===id);if(!c||!c.rooms||c.rooms.some(r=>r.name===ATTN[id].name))continue;const R=ATTN[id],last=c.rooms[c.rooms.length-1];ATTN_FLAGS.forEach(f=>{if(last[f])R[f]=last[f]});c.rooms.splice(c.rooms.length-1,0,R)}
+
 if(save.active===undefined){save.active=save.room>0&&!save.done.ch1;save.ch=0}
 if(save.chId){const k=CHAPTERS.findIndex(c=>c.id===save.chId);if(k>=0)save.ch=k}
 let chI=save.ch||0,ROOMS=(CHAPTERS[chI]||CHAPTERS[0]).rooms||ROOMS1;
@@ -7392,11 +7773,11 @@ let mode='hub',ri=0,room=ROOMS1[2],cam=0,T=0,hot=null,caughtT=0,endT=0,roomT=0,h
 const P={x:110,y:FLOOR-58,w:22,h:58,vx:0,vy:0,on:false,face:1,step:0,carry:null};
 const fade={a:0,dir:0,cb:null};
 function fadeTo(cb){if(fade.dir)return;fade.dir=1;fade.cb=cb}
-function loadRoom(i){closeSession&&closeSession();artTrim();typeTok++;for(const id of ['chat','call','zoom','grid','cine','skip','pm']){const c=document.getElementById(id);if(c&&!c.hidden){c.hidden=true;if(chatRun.tok)chatRun.tok.dead=true}}paused=false;$('pad').hidden=false;lastF=null;trail=[];ri=i;room=ROOMS[i];P.carry=null;room.init();evInit();{const ct=room.card||DCARDS[room.name];if(ct&&!save.run['c_'+room.name]){save.run['c_'+room.name]=1;setTimeout(()=>SV?card('SECOND VIEWING. Something here has changed. '+ct):cine(ct),700)}}$('pad').classList.toggle('onlight',!!room.toy);$('skipPill').hidden=true;applySettings();P.x=room.spawn;P.y=FLOOR-58;P.vx=P.vy=0;save.ch=chI;save.room=i;persist();cam=Math.max(0,Math.min(room.w-W,P.x+11-W*.45));roomT=0;hintLvl=0;$('bHint').classList.remove('pulse')}
+function loadRoom(i){closeSession&&closeSession();artTrim();rareSpot=null;setTimeout(()=>{try{rareSpawn()}catch(e){}},50);typeTok++;for(const id of ['chat','call','zoom','grid','cine','skip','pm','brew','trk']){const c=document.getElementById(id);if(c&&!c.hidden){c.hidden=true;if(chatRun.tok)chatRun.tok.dead=true}}paused=false;$('pad').hidden=false;lastF=null;trail=[];ri=i;room=ROOMS[i];P.carry=null;room.init();evInit();{const ct=room.card||DCARDS[room.name];if(ct&&!save.run['c_'+room.name]){save.run['c_'+room.name]=1;setTimeout(()=>SV?card('SECOND VIEWING. Something here has changed. '+ct):cine(ct),700)}}$('pad').classList.toggle('onlight',!!room.toy);$('skipPill').hidden=true;applySettings();P.x=room.spawn;P.y=FLOOR-58;P.vx=P.vy=0;save.ch=chI;save.room=i;persist();cam=Math.max(0,Math.min(room.w-W,P.x+11-W*.45));roomT=0;hintLvl=0;$('bHint').classList.remove('pulse')}
 function respawn(x){P.x=x;P.y=FLOOR-58;P.vx=P.vy=0;if(P.carry){P.carry.held=false;P.carry.x=x+40;P.carry.fy=FLOOR;P.carry=null}}
 function caught(){if(mode!=='play')return;mode='caught';caughtT=55}
 const overlap=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
-function missed(w){room.warp=Math.min(1,(room.warp||0)+.28*(w||1));try{wkMiss()}catch(e){}room.tm=(room.tm||0)+(w||1);room.misses=(room.misses||0)+(w||1);if(room.misses>=5){room.misses=0;hint(true)}}
+function missed(w){try{cmbBreak();cue('bad')}catch(e){}room.warp=Math.min(1,(room.warp||0)+.28*(w||1));try{wkMiss()}catch(e){}room.tm=(room.tm||0)+(w||1);room.misses=(room.misses||0)+(w||1);if(room.misses>=5){room.misses=0;hint(true)}}
 const SKIPFILES={intake:['z'],sorting:['noir'],normline:['norm'],balance:['center'],bell:['curve'],error:['sem'],relbay:['relTypes'],length:['relFactors'],vault:['valTypes'],screen:['sensSpec'],items:['items'],fair:['bias'],archive:['intake'],helmet:['wechsler'],inkblot:['projective'],truefalse:['mmpi'],mindwin:['mse'],dsm:['dsm'],net:['risk'],recruit:['hyp'],sampling:['sampling'],wheel:['assign'],blind:['blind'],sabotage:['threatsInt'],watched:['threatsExt'],jfile:['designs'],sea:['descinf'],corr:['corr'],court:['pvals'],power:['power'],chooser:['tests'],core:['regress'],tail:['qual'],listen:['traditions'],bridge:['trust'],streams:['mixed'],kitchen:['progeval'],consent:['irb'],nursery:['piagetSM','freud'],firstfloors:['erik1'],fit:['temper'],nanny:[],strange:['attach'],mountains:['preop'],pour:['conserve'],scaffold:['zpd'],bobo:['learning'],seriation:['concrete'],parenting:['baumrind'],moral:['kohlberg'],pendulum:['formal'],audience:['elkind'],wigs:['marcia'],nest:['bronf'],pairs:['erik6'],garden:['erik7'],library:['aging'],tide:['grief'],attic:['erik8'],clinic:['microskills'],glass:['personcentered'],opera:['gestalt'],desert:['existential'],factory:['cbt'],abc:['rebt'],ladder:['behavioral'],station:['reality'],basement:['psychoanalytic'],carnival:['adlerian'],clockwork:['family'],dawn:['sfbt'],archive:['narrative'],lighthouse:['mi'],mirrorroom:['helping'],guild:['emicetic'],towers:['worldview'],hofstede:['hofstede'],vacant:['humility'],spiral:['cross'],pool:['identitymodels'],harbor:['acculturation'],table:['familycult'],beams:['privilege'],gallery:['micro'],broach:['broaching'],names:['distress'],compass:['msjcc'],greenroom:['confidentiality'],afterparty:['dualrel'],valeoffice:[],riasec:['holland'],spices:['careertheories'],rainbow:['superls'],casting:['grpform'],storm:['grptrans'],curtain:['grpwork'],alley:['tarasoff'],records:['recordsreq'],tapes:['consentform'],presses:['press'],servers:['values'],gala:['competence'],videocall:['telehealth'],rooftop:['termination'],vvault:['colleague'],fogstairs:['decision'],statues:['principles'],hearing:['malpractice'],clawmachine:['sltcdm'],dishpit:['careerassess'],pyramid:['cip'],seesaw:['twa'],jukebox:['construction'],deliveryrun:['scct'],corkboard:['lmi'],loadingdock:['specialpops'],sunrise:['ginzberg'],costumeshop:['grptypes'],propsroom:['grptech'],lightbooth:['grplead'],johari:['johari'],understudy:['grpstruct'],rolecall:['grproles'],psychodrama:['grppd'],stagelift:['grpprocess'],ghostlight:['grpend'],interviewroom:['dsm_symptoms'],durationhall:['dsm_duration'],lineup:['dsm_ddx'],mseboard:['mse2'],zodiacdome:['cr_holland'],parsonsdesk:['cr_early'],mbtiwire:['cr_mbti'],quiltloop:['cr_later'],careerfile:['cr_school'],windowstreet:['cu_addressing'],allportloop:['cu_allport'],cassdials:['cu_cass'],paranoialab:['cu_threat'],spiritphone:['cu_models'],dollvanity:['dv_erikson'],maslowstairs:['dv_maslow'],mahlerloop:['dv_mahler'],mindlab:['dv_mind'],aceschart:['dv_aces'],dinnerpaint:['cn_structural'],genogramwall:['cn_theorists'],stancesloop:['cn_satir'],changedials:['cn_mri'],cutoffphone:['cn_bowen'],crisisline:['cn_crisis'],changestages:['cn_ttm'],egowire:['cn_ta'],rookconsult:['cn_consult'],skillsloop:['cn_dbtact'],controlroom:['rs_single'],twinrooms:['rs_effects'],patchbay:['rs_stats'],fourrooms:['rs_effectsize'],surveyhall:['rs_sampling'],mediatorloop:['rs_modmed'],datacrime:['rs_interp'],samplingroom:['rs_designs2'],voshearing:['rs_ethics2'],shaperoom:['rs_shapes'],nightdesk:['as_instruments'],scoresafe:['as_conversions'],report9:['as_report'],experttest:['as_mmpi'],curvegarden:['as_ceiling'],raterloop:['as_rater'],historyhall:['as_history'],itembank:['as_ctt_irt'],courtwall:['as_law'],rawdata:['as_ethics'],radiovoices:['c2_sym'],tapedial:['c2_time'],radiolineup:['c2_ddx'],clockwitness:['c3_sym'],stoppedtime:['c3_time'],clocklineup:['c3_ddx'],lanternbar:['c4_sym'],dryout:['c4_time'],barlineup:['c4_ddx'],paperplanes:['c5_sym'],pageflood:['c5_time'],planelineup:['c5_ddx'],maskhall:['c6_sym'],mirrorgallery:['c6_time'],masklineup:['c6_ddx'],furnaceheart:['c7_sym'],prismdays:['c7_time'],heartlineup:['c7_ddx'],halesroom:['c0_sym'],zeroelevator:['c0_time'],observation:['c0_ddx']};
 function hint(auto){if(mode!=='play'&&mode!=='caught')return;if(SV){if(!auto)think("No hints on a second viewing. You've been here before.",3500);return}const hs=room.hints||[];if(!hs.length)return;
   if(!auto&&(room.hintsSeen||0)>=hs.length){$('skip').hidden=false;paused=true;return}
@@ -7435,10 +7816,10 @@ function updatePlay(){
   for(const s of solids)if(overlap(P,s)){if(P.vy>0){P.y=s.y-P.h;P.on=true}else if(P.vy<0)P.y=s.y+s.h;P.vy=0}
   if(P.on&&P.vx)P.step++;
   if(P.y>H+60){if(room.end&&P.x>room.end-20){startEnd();return}respawn(room.fallX||room.spawn)}
-  const its=(room.items?room.items():[]).slice();{const sv=svItem();if(sv)its.push(sv);const ev=evItem();if(ev)its.push(ev)}hot=null;let best=46;
+  const its=(room.items?room.items():[]).slice();{const sv=svItem();if(sv)its.push(sv);const ev=evItem();if(ev)its.push(ev);const ra=rareItem();if(ra)its.push(ra)}hot=null;let best=46;
   for(const it of its){if(it.fy!=null&&Math.abs(P.y+P.h-it.fy)>30)continue;if(it.fy==null&&P.y+P.h<FLOOR-30&&it.floorOnly)continue;const d=Math.abs(P.x+11-it.x);if(d<best){best=d;hot=it}}
   $('bAct').classList.toggle('hot',!!hot);
-  if(actQ){if(hot)hot.act();else if(P.carry&&room.drop)room.drop()}actQ=false;
+  if(actQ){if(hot){ripple(hot.x,hot.fy!=null?hot.fy-30:(hot.y||FLOOR-60)+20);hot.act()}else if(P.carry&&room.drop)room.drop()}actQ=false;
   (room.th||[]).forEach(o=>{if(!o.done&&P.x>=o.x){o.done=true;think(o.t,6000)}});
   if(P.x>room.w-40&&room.exitOpen()&&ri<ROOMS.length-1&&!S&&!svBusy){if(SV&&!(save.sv&&save.sv.gate&&save.sv.gate[room.name])&&(SKIPFILES[room.name]||[]).length){svBusy=true;P.x=room.w-70;P.vx=0;svGate(()=>{svBusy=false;fadeTo(()=>loadRoom(ri+1))})}else fadeTo(()=>loadRoom(ri+1))}
   trail.push({x:P.x,y:P.y,f:P.face,s:P.step,m:!!P.vx&&P.on,a:!P.on});if(trail.length>24)trail.shift();
@@ -7453,7 +7834,7 @@ function drawRoom(t){
   if(room.noplayer){}else if(room.colef){if(P.on){ctx.fillStyle='rgba(0,0,0,.4)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawCole(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.mira){if(P.on){ctx.fillStyle='rgba(30,20,40,.25)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawMira(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.balle){if(P.on){ctx.fillStyle='rgba(30,12,24,.28)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawBallerina(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.remy){if(P.on){ctx.fillStyle='rgba(30,12,24,.25)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawRemy(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.dsm){if(P.on){ctx.fillStyle='rgba(0,0,0,.4)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawHale(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.possess){drawJune(room.jx-11,FLOOR-58,1,0,false,false);drawHelmet(room.jx+1,FLOOR-62);drawSpec(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.ens){if(P.on){ctx.fillStyle='rgba(0,0,0,.4)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawJuno(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.nite){if(P.on){ctx.fillStyle='rgba(0,0,0,.4)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawCole(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.eth){if(P.on){ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawSloane(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.mv){if(P.on){ctx.fillStyle='rgba(30,20,40,.25)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawMira(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.gospel){if(P.on){ctx.fillStyle='rgba(30,12,24,.25)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawRemy(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.toy){if(P.on){ctx.fillStyle='rgba(30,12,24,.28)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawBallerina(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else drawJune(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on);
   if(trail.length>10&&((chI===3&&save.run.jFree&&room.name!=='blind')||(chI===4&&!(room.name==='core'&&P.x>950))||(chI===5&&(save.jSaved||save.run.jFound)))){const q=trail[0];drawJ41(q.x-38*q.f,q.y,q.f,q.s,q.m,q.a,.7)}
   if(P.carry){if(P.carry.label)drawTag(P.x+11,P.y-12,P.carry.label,'rgba(255,232,180,.97)')}
-  room.front&&room.front(t);svDraw(t);evDraw(t);
+  room.front&&room.front(t);svDraw(t);evDraw(t);rareDraw(t);ripDraw();
   if(hot&&mode==='play'){const y=(hot.y||FLOOR-120)-12+Math.sin(t*.12)*4;ctx.fillStyle=room.toy?'#b0306a':'rgba(255,240,245,.92)';ctx.beginPath();ctx.moveTo(hot.x,y-10);ctx.lineTo(hot.x+9,y);ctx.lineTo(hot.x,y+10);ctx.lineTo(hot.x-9,y);ctx.closePath();ctx.fill();if(room.toy){ctx.strokeStyle='#fff';ctx.lineWidth=2.5;ctx.stroke()}}
   ctx.restore();
   if(!room.toy)fog(.2);
@@ -7466,7 +7847,7 @@ function drawRoom(t){
 
 /* ---------- chapter endings ---------- */
 const TAILNUMS=['+2.8','−3.2','+3.4','−2.6','+4.1','−3.9','+2.5','+3.1','−2.9','+3.7','−4.4','+2.7'];
-function startEnd(){if(mode==='end')return;mode='end';$('skipPill').hidden=true;$('thought').classList.remove('on');endT=0;$('pad').hidden=true;$('bAct').classList.remove('hot');save.active=false;save.room=0;persist()}
+function startEnd(){if(mode==='end')return;try{bcPrewarm()}catch(e){}mode='end';$('skipPill').hidden=true;$('thought').classList.remove('on');endT=0;$('pad').hidden=true;$('bAct').classList.remove('hot');save.active=false;save.room=0;persist()}
 function drawFall(t){
   ctx.fillStyle=grad(0,H,'#0a0c0e','#020203');ctx.fillRect(0,0,W,H);
   const k=Math.min(1,endT/320),jy=60+k*300,rot=endT*.03;
@@ -7537,16 +7918,16 @@ function renderNB(){
 function showHub(){
   if(save.chId){const k=CHAPTERS.findIndex(c=>c.id===save.chId);if(k>=0)save.ch=k}
   try{const d=daysLeft(),q=mystOpen();$('hubclock').innerHTML=(d>0?d+' DAYS UNTIL APRIL 17':'APRIL 17. IT\'S TIME.')+(q?'<span>'+NMX(q)+'</span>':'')}catch(e){}
-  mode='hub';paused=false;SV=false;svBusy=false;cv.style.filter='';$('skipPill').hidden=true;$('hub').hidden=false;$('hud').hidden=true;$('pad').hidden=true;$('thought').classList.remove('on');$('notebook').hidden=true;
+  box.dataset.wing='';try{$('edge').className=''}catch(e){}mode='hub';paused=false;SV=false;svBusy=false;cv.style.filter='';$('skipPill').hidden=true;$('hub').hidden=false;$('hud').hidden=true;$('pad').hidden=true;$('thought').classList.remove('on');$('notebook').hidden=true;
   const WINGS=['Wing one: Assessment and Research · Outlier','Wing two: Development · The Dollhouse','Wing three: Counseling · The Gospel Rooms','Wing four: Culture · The Mirror District','Wing five: Ethics · The Hearing','Wing six: Career · The Night Shift','Wing seven: Group · The Ensemble','Wing eight: Diagnosis · The Case Files','Extras · Arcade and One Life'];
-  $('wings').innerHTML=WINGS.map((wn,w)=>`<section class="wing"><h3>${wn}</h3><div class="chs">`+CHAPTERS.map((c,i)=>i).sort((a,b)=>(CHAPTERS[a].ord??a)-(CHAPTERS[b].ord??b)).map(i=>{const c=CHAPTERS[i];if((c.wing||0)!==w)return'';const live=!!c.rooms,inProg=live&&save.active&&save.ch===i;
+  $('wings').innerHTML=WINGS.map((wn,w)=>`<section class="wing"><h3>${wn}</h3><div class="chs">`+CHAPTERS.map((c,i)=>i).sort((a,b)=>(CHAPTERS[a].ord??a)-(CHAPTERS[b].ord??b)).map(i=>{const c=CHAPTERS[i];if((c.wing||0)!==w||c.hide)return'';const live=!!c.rooms,inProg=live&&save.active&&save.ch===i;
     const st=(!live?'Coming soon':inProg?'Continue':save.done[c.id]?(c.recall&&c.recall.length?`Done · memory ${save.best[c.id]||0}/${c.recall.length}`:'Done'):'Play')+(live&&c.test?' · Test':'');
     const svOk=live&&save.done[c.id]&&w<8&&c.id!=='board'&&c.recall;const nf=svOk?c.rooms.filter(r=>save.sv&&save.sv.found&&save.sv.found[r.name]).length:0;return`<button class="ch" ${live?'':'disabled'} data-i="${i}"><span class="n">${c.n}</span><span class="t"><b>${c.t}</b><span>${c.s}</span></span><span class="s">${st}</span></button>`+(svOk?`<button class="svb" data-i="${i}">◐ Second viewing · ${nf}/${c.rooms.length} found</button>`:'')}).join('')+'</div></section>').join('');
   $('wings').querySelectorAll('.svb').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;SV=true;if(save.active&&save.ch===i)save.active=false;fadeTo(()=>startChapter(i,0,true))});$('wings').querySelectorAll('.ch:not(:disabled)').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,inProg=save.active&&save.ch===i;fadeTo(()=>startChapter(i,inProg?save.room:0,!inProg))});
 }
 function startChapter(c,roomI,freshRun){
   $('thought').classList.remove('on');thoughtPin=false;
-  chI=c;ROOMS=CHAPTERS[c].rooms;
+  chI=c;ROOMS=CHAPTERS[c].rooms;try{box.dataset.wing=String(CHAPTERS[c].wing||0)}catch(e){}
   if(freshRun)save.run={};save.active=true;save.ch=c;save.chId=CHAPTERS[c].id;persist();
   $('hub').hidden=true;$('hud').hidden=false;$('pad').hidden=false;$('notebook').hidden=true;
   cv.style.filter=SV?'hue-rotate(165deg) saturate(.8) contrast(1.06)':'';
@@ -7557,15 +7938,17 @@ function startChapter(c,roomI,freshRun){
 $('bMap').onclick=()=>fadeTo(()=>showHub());
 $('sLeave').onclick=()=>closeSession();
 $('skipPill').onclick=()=>{};$('bSkip').onclick=()=>{if(mode==='play'||mode==='caught'){$('skip').hidden=false;paused=true}};
-$('hBc').onclick=()=>bcList();$('hMy').onclick=()=>mystShow();$('hExt').onclick=()=>{const w=document.querySelectorAll('#wings .wing')[8];w&&w.scrollIntoView({behavior:'smooth'})};$('hCase').onclick=()=>{const w=document.querySelectorAll('#wings .wing')[7];w&&w.scrollIntoView({behavior:'smooth'})};$('hGrp').onclick=()=>{const w=document.querySelectorAll('#wings .wing')[6];w&&w.scrollIntoView({behavior:'smooth'})};$('hCar').onclick=()=>{const w=document.querySelectorAll('#wings .wing')[5];w&&w.scrollIntoView({behavior:'smooth'})};$('hEth').onclick=()=>{const w=document.querySelectorAll('#wings .wing')[4];w&&w.scrollIntoView({behavior:'smooth'})};$('hMir').onclick=()=>{const w=document.querySelectorAll('#wings .wing')[3];w&&w.scrollIntoView({behavior:'smooth'})};$('hGos').onclick=()=>{const w=document.querySelectorAll('#wings .wing')[2];w&&w.scrollIntoView({behavior:'smooth'})};$('hDev').onclick=()=>{const w=document.querySelectorAll('#wings .wing')[1];w&&w.scrollIntoView({behavior:'smooth'})};
+$('hBc').onclick=()=>bcList();$('hAlb').onclick=()=>albumOpen();$('hBurn').onclick=()=>burnOpen();$('hMy').onclick=()=>mystShow();$('hExt').onclick=()=>{const w=document.querySelectorAll('#wings .wing')[8];w&&w.scrollIntoView({behavior:'smooth'})};$('hCase').onclick=()=>{const w=document.querySelectorAll('#wings .wing')[7];w&&w.scrollIntoView({behavior:'smooth'})};$('hGrp').onclick=()=>{const w=document.querySelectorAll('#wings .wing')[6];w&&w.scrollIntoView({behavior:'smooth'})};$('hCar').onclick=()=>{const w=document.querySelectorAll('#wings .wing')[5];w&&w.scrollIntoView({behavior:'smooth'})};$('hEth').onclick=()=>{const w=document.querySelectorAll('#wings .wing')[4];w&&w.scrollIntoView({behavior:'smooth'})};$('hMir').onclick=()=>{const w=document.querySelectorAll('#wings .wing')[3];w&&w.scrollIntoView({behavior:'smooth'})};$('hGos').onclick=()=>{const w=document.querySelectorAll('#wings .wing')[2];w&&w.scrollIntoView({behavior:'smooth'})};$('hDev').onclick=()=>{const w=document.querySelectorAll('#wings .wing')[1];w&&w.scrollIntoView({behavior:'smooth'})};
 
-function frame(){
-  requestAnimationFrame(frame);try{frameBody()}catch(e){console.error(e);if(fade.dir&&fade.a>=1){fade.dir=-1}}
+let lastTick=0,acc=0;const STEP=1000/60;
+function frame(now){
+  requestAnimationFrame(frame);now=now||performance.now();if(!lastTick)lastTick=now-STEP;acc=Math.min(acc+(now-lastTick),STEP*4);lastTick=now;let n=0;
+  while(acc>=STEP-1.5&&n<3){acc-=STEP;n++;try{frameBody()}catch(e){console.error(e);if(fade.dir&&fade.a>=1){fade.dir=-1}}}if(acc<-STEP)acc=0
 }
 function frameBody(){
   T++;{const hd=$('hud');const v=S?'hidden':'';if(hd.style.visibility!==v)hd.style.visibility=v}ctx.setTransform(R,0,0,R,0,0);
   if(!paused){
-    if(mode==='play'&&!fade.dir){updatePlay();if(!S)evTick();if(room.warp)room.warp=Math.max(0,room.warp-.0006)}
+    if(mode==='play'&&!fade.dir){updatePlay();if(!S)evTick();cueTick();if(room.warp)room.warp=Math.max(0,room.warp-.0006)}
     if(mode==='caught'){caughtT--;if(caughtT<=0){respawn(room.spawn);room.reset&&room.reset();mode='play'}}
   }
   if(mode==='hub'){room=ROOMS1[2];if(!room.th)room.init();room.cx+=1.05;cam=(Math.sin(T*.0015)*.5+.5)*(room.w-W);
@@ -7577,7 +7960,69 @@ function frameBody(){
   if(fade.a>0){ctx.fillStyle=`rgba(0,0,0,${fade.a})`;ctx.fillRect(0,0,W,H)}
 }
 showHub();
-window.__o={callRun,portraitFor,openSession,evFreeX,get ri(){return ri},get paused(){return paused},daysLeft,bcPlay,loadRoom,startChapter,startEnd,P,get save(){return save},get mode(){return mode},get room(){return room},get ch(){return chI},get CH(){return CHAPTERS}};
+/* ===================== SAVE CODE (export / import) ===================== */
+function saveCode(){try{return 'OUTLIER1.'+btoa(unescape(encodeURIComponent(JSON.stringify(save))))}catch(e){return ''}}
+function readCode(t){t=String(t||'').trim().replace(/\s+/g,'');if(!t.startsWith('OUTLIER1.'))return null;try{const o=JSON.parse(decodeURIComponent(escape(atob(t.slice(9)))));return o&&typeof o==='object'&&!Array.isArray(o)?o:null}catch(e){return null}}
+let svArm=false,svPrev=false;
+function openSaveBox(){svPrev=paused;paused=true;svArm=false;$('svx').hidden=false;$('svCode').value=saveCode();$('svIn').value='';$('svMsg').textContent='';$('svLoad').textContent='Load this save'}
+$('svCopy').onclick=()=>{const t=$('svCode');t.focus();t.select();t.setSelectionRange(0,t.value.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t.value).then(()=>{$('svMsg').textContent='Copied. Paste it into Notes or text it to yourself.'}).catch(()=>{$('svMsg').textContent=ok?'Copied.':'Press and hold the code to copy it.'});else $('svMsg').textContent=ok?'Copied.':'Press and hold the code to copy it.'};
+$('svLoad').onclick=()=>{const o=readCode($('svIn').value);if(!o){$('svMsg').textContent="That doesn't look like a save code. It should start with OUTLIER1.";return}
+  if(!svArm){svArm=true;$('svLoad').textContent='Tap again to replace this device\'s progress';$('svMsg').textContent='This replaces the progress on this device. (Your current progress is kept as a backup.)';return}
+  try{localStorage.setItem(SKEY+'_beforeImport',JSON.stringify(save))}catch(e){}save=Object.assign(fresh(),o);bakT=0;persist();$('svx').hidden=true;paused=false;svArm=false;toast('Save loaded');showHub()};
+$('svClose').onclick=()=>{$('svx').hidden=true;paused=svPrev;svArm=false};
+$('pmSave').onclick=()=>{$('pm').hidden=true;openSaveBox();$('svClose').onclick=()=>{$('svx').hidden=true;svArm=false;pmOpen()}};
+
+/* ===================== OFFLINE MEDIA (download everything while on Wi-Fi) ===================== */
+const MEDIA_CACHE='outlier-media-v1';
+function mediaList(){const L=ARTS.map(k=>'art/'+k+'.webp');for(const B of BCAST)if(B.v)L.push('vid/'+B.v+'.mp4');
+  ['karla-latin-400-normal','karla-latin-600-normal','karla-latin-700-normal','karla-latin-800-normal','cormorant-garamond-latin-600-normal','cormorant-garamond-latin-700-normal','cormorant-garamond-latin-600-italic','cormorant-garamond-latin-700-italic'].forEach(f=>L.push('fonts/'+f+'.woff2'));return [...new Set(L)]}
+const MED={have:0,total:0,busy:false,ok:null};
+async function mediaSync(fetchMissing){if(!('caches' in window)){MED.ok=false;return}if(MED.busy)return;MED.busy=true;try{const c=await caches.open(MEDIA_CACHE),L=mediaList();MED.total=L.length;let have=0;
+  for(const u of L){let hit=await c.match(u);if(!hit&&fetchMissing&&navigator.onLine!==false){try{const r=await fetch(u,{cache:'no-cache'});if(r.ok&&r.status===200){await c.put(u,r.clone());hit=r}}catch(e){}}if(hit)have++;MED.have=have}
+  MED.ok=have===L.length}catch(e){MED.ok=false}MED.busy=false;if(!$('settings').hidden)renderSettings()}
+setTimeout(()=>mediaSync(true),2500);addEventListener('online',()=>mediaSync(true));
+function mediaLine(){if(MED.ok===null&&!MED.busy)return 'Checking…';if(MED.busy)return 'Saving for offline… '+MED.have+' of '+MED.total;return MED.ok?'✓ All '+MED.total+' pictures, videos and fonts are saved on this device. Ready for Airplane Mode.':'Saved '+MED.have+' of '+MED.total+'. Connect to Wi-Fi and open the game to finish.'}
+
+/* ===================== SCREEN LOCK / APP SWITCH ===================== */
+document.addEventListener('visibilitychange',()=>{const hid=document.hidden;document.querySelectorAll('video').forEach(v=>{try{if(hid){v._was=!v.paused;v.pause()}else if(v._was)v.play().catch(()=>{})}catch(e){}});
+  if(hid){Object.keys(key).forEach(k=>key[k]=0);persist();if((mode==='play'||mode==='caught')&&!paused)pmOpen()}else{lastTick=0}});
+addEventListener('pagehide',()=>persist());
+function later(fn,ms){return setTimeout(()=>{if(document.hidden)later(fn,300);else fn()},ms)}
+
+/*POLISH*/
+/* ===================== SOUND HOOK (silent for now) =====================
+   To add sounds later: drop files in snd/ and fill SFX_FILES, e.g. ring:'snd/ring.mp3'.
+   Every cue already calls sfx(name); a Settings toggle appears once any file is listed. */
+const SFX_FILES={ring:'',voicemail:'',glitch:'',dark:'',stinger:'',good:'',bad:'',solve:'',rare:'',page:'',typing:'',ambient:''};
+const SFX={el:{},has(){return Object.values(SFX_FILES).some(Boolean)},on(){return SET().sound===true&&this.has()}};
+function sfx(n,o){try{if(!SFX.on()||!SFX_FILES[n])return;let a=SFX.el[n];if(!a){a=new Audio(SFX_FILES[n]);a.preload='auto';SFX.el[n]=a}a.loop=!!(o&&o.loop);a.volume=(o&&o.vol)||.7;a.currentTime=0;a.play().catch(()=>{})}catch(e){}}
+function sfxStop(n){try{const a=SFX.el[n];if(a){a.pause();a.currentTime=0}}catch(e){}}
+
+/* ===================== VISUAL CUES (silent play) ===================== */
+function cue(k){const E=$('edge'),c=$('c');try{
+  if(k==='glitch'||k==='coat'||k==='static'){c.classList.remove('glx');void c.offsetWidth;c.classList.add('glx');sfx('glitch')}
+  if(k==='shake'||k==='dark'||k==='mirror'||k==='bad'){c.classList.remove('shk');void c.offsetWidth;c.classList.add('shk');if(k==='dark')sfx('dark')}
+  if(k==='stinger'){E.classList.remove('flash');void E.offsetWidth;E.classList.add('flash');sfx('stinger')}
+  }catch(e){}}
+let edgeState='';
+function cueTick(){const e=mode==='play'&&room&&room._ev;let st='';if(e&&e.on&&!e.done&&e.k==='phone')st=e.vm?'vm':'ring';if(!$('call').hidden)st='ring';
+  if(st!==edgeState){edgeState=st;const E=$('edge');E.className=st;if(st==='ring')sfx('ring',{loop:true});else sfxStop('ring');if(st==='vm')sfx('voicemail')}}
+/* tap ripples where you interact */
+const RIP=[];function ripple(x,y,col){RIP.push({x,y,t:0,col:col||'255,209,102'})}
+function ripDraw(){for(let i=RIP.length-1;i>=0;i--){const r=RIP[i];r.t++;const k=r.t/22;ctx.strokeStyle=`rgba(${r.col},${1-k})`;ctx.lineWidth=3*(1-k)+1;ctx.beginPath();ctx.arc(r.x,r.y,10+k*38,0,7);ctx.stroke();if(r.t>=22)RIP.splice(i,1)}}
+/* wing mood */
+function wingMood(){const c=CHAPTERS[chI];box.dataset.wing=(mode==='hub'||!c)?'':String(c.wing||0)}
+/* broadcast pre-warm: fetch the next broadcast's video before the chapter ends */
+function bcPrewarm(){try{save.bc=save.bc||{n:0,seen:[]};const B=BCAST[save.bc.n];if(!B||!B.v)return;const src='vid/'+B.v+'.mp4';if(vidCache[src])return;fetch(src).then(r=>r.blob()).then(b=>{if(!vidCache[src])vidCache[src]=URL.createObjectURL(b)}).catch(()=>{})}catch(e){}}
+/* thumb slide between the move buttons */
+(function(){const btns=[...document.querySelectorAll('#pad button')];const mv=btns.filter(b=>b.dataset.k==='left'||b.dataset.k==='right');const cur={};
+  mv.forEach(b=>b.addEventListener('pointermove',e=>{const el=document.elementFromPoint(e.clientX,e.clientY);const b2=el&&el.closest&&el.closest('#pad button');const from=cur[e.pointerId]||b;
+    if(b2&&b2!==from&&mv.includes(b2)){key[from.dataset.k]=0;from.classList.remove('down');key[b2.dataset.k]=1;b2.classList.add('down');cur[e.pointerId]=b2}}));
+  mv.forEach(b=>['pointerup','pointercancel'].forEach(t=>b.addEventListener(t,e=>{const c=cur[e.pointerId];if(c){key[c.dataset.k]=0;c.classList.remove('down')}delete cur[e.pointerId]})))})();
+addEventListener('resize',()=>{try{TR&&TR.fitc&&TR.fitc()}catch(e){}});
+
+window.__o={cue,ripple,wingMood,bcPrewarm,brewRun,trkRun,good,albumOpen,burnOpen,burnCheck,rareGive,get BR(){return BR},get TR(){return TR},get T(){return T},mediaSync,get MED(){return MED},saveCode,readCode,callRun,portraitFor,openSession,evFreeX,get ri(){return ri},get paused(){return paused},daysLeft,bcPlay,loadRoom,startChapter,startEnd,P,get save(){return save},get mode(){return mode},get room(){return room},get ch(){return chI},get CH(){return CHAPTERS}};
 requestAnimationFrame(frame);
 try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }

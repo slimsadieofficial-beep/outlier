@@ -1,45 +1,80 @@
-// Offline support: keeps a copy of the game on the phone.
-// Online: always tries the newest version first (gives up after 4 seconds).
-// Offline: plays the saved copy. Nothing is ever sent anywhere.
-const CACHE = 'outlier-v44';
-const ART = ['ar_city','cb_obs','cb_theater','cb_overgrown','cb_doors','cb_hourglass','cb_reel','cb_empty','d_clockhall','d_lantern','d_classroom','d_maskhall','d_furnace','cb_board2','d_radiobooth','sv_upside','sv_sheets','sv_overgrown','sv_frozen','sv_negative','sv_red','sv_flooded','cb_cabinet','cb_hall','cb_dusty','d_antenna','d_train','d_kitchen','d_street','d_vanity','d_carnN','d_carnD','d_seesaw','d_ballroom','d_detox','d_lockers','d_swings','d_alley','cb_inst','cb_elev','cb_coats','cb_board','cb_apt','cb_key','cb_ring','d_radio','d_tapes','d_clocks','d_shatter','d_bar','d_cliff','d_planes','d_pages','d_masks','d_mirrors','d_heart','d_prism','d_lab','d_lineup','d_doors','d_interview','d_office','d_ruleout','e_green','e_party','e_alley','e_archive','e_servers','e_board','forming','storming','masks','curtain','diner','stove','spices','rainbow','clinic','glass','opera','factory','basement','carnival','clockwork','greenhouse','hourglass','scale','abcm','ladder','station','vane','cellar','fair','transition'].map(k => 'art/' + k + '.webp');
-const VID = ['b_phone','b_lighthouse','b_tv','b_projector','b_machine','b_train'].map(k => 'vid/' + k + '.mp4');
-const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-512.png', ...ART, ...VID];
+// Offline support: keeps a copy of the game on this device.
+// - The game page itself: newest version when online, saved copy when offline.
+// - Pictures, videos and fonts: saved copy first (they never change once saved).
+//   They live in their own cache, so updating the game doesn't re-download them.
+// - Videos answer "range" requests, which iPhones need to play video offline.
+// Nothing is ever sent anywhere.
+const CORE_CACHE = 'outlier-core-v46';
+const MEDIA_CACHE = 'outlier-media-v1';
+const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-512.png'];
+const FONTS = ['karla-latin-400-normal', 'karla-latin-600-normal', 'karla-latin-700-normal', 'karla-latin-800-normal',
+  'cormorant-garamond-latin-600-normal', 'cormorant-garamond-latin-700-normal',
+  'cormorant-garamond-latin-600-italic', 'cormorant-garamond-latin-700-italic'].map(f => 'fonts/' + f + '.woff2');
+// The full list of pictures and videos is sent by the game page itself (see mediaSync in index.html),
+// so new files are saved offline automatically once they're listed in the game.
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
+  e.waitUntil(Promise.all([
+    caches.open(CORE_CACHE).then(c => c.addAll(CORE)),
+    caches.open(MEDIA_CACHE).then(c => Promise.all(FONTS.map(u => c.match(u).then(hit => hit || c.add(u).catch(() => {})))))
+  ]).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
-    .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+    .then(keys => Promise.all(keys.filter(k => k !== CORE_CACHE && k !== MEDIA_CACHE).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 
 function timeout(ms) { return new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms)); }
 
+const isMedia = p => /\/(art|vid|fonts)\/[^/]+$/.test(p);
+
+async function rangeResponse(req, res) {
+  const range = req.headers.get('range');
+  if (!range || !res || res.status !== 200) return res;
+  const buf = await res.clone().arrayBuffer();
+  const m = /bytes=(\d*)-(\d*)/.exec(range);
+  const size = buf.byteLength;
+  let start = m && m[1] ? +m[1] : 0, end = m && m[2] ? +m[2] : size - 1;
+  if (m && !m[1] && m[2]) { start = size - +m[2]; end = size - 1; }
+  end = Math.min(end, size - 1);
+  if (start >= size || start > end) return new Response(null, { status: 416, headers: { 'Content-Range': 'bytes */' + size } });
+  return new Response(buf.slice(start, end + 1), { status: 206, statusText: 'Partial Content', headers: {
+    'Content-Type': res.headers.get('Content-Type') || 'video/mp4', 'Content-Range': `bytes ${start}-${end}/${size}`,
+    'Content-Length': String(end - start + 1), 'Accept-Ranges': 'bytes' } });
+}
+
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  const sameSite = url.origin === self.location.origin;
-  const isFont = url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com';
-  if (!sameSite && !isFont) return;
+  if (url.origin !== self.location.origin) return;
 
-  if (isFont) {
-    // Fonts: use the saved copy if there is one, otherwise fetch and save it.
-    e.respondWith(caches.open(CACHE).then(c => c.match(req).then(hit => hit ||
-      fetch(req).then(res => { c.put(req, res.clone()); return res; }))));
+  if (isMedia(url.pathname)) {
+    // Pictures, videos, fonts: saved copy first; otherwise download (full file) and save it.
+    e.respondWith((async () => {
+      const c = await caches.open(MEDIA_CACHE);
+      let hit = await c.match(url.pathname.replace(/^.*\/(art|vid|fonts)\//, '$1/'), { ignoreSearch: true }) || await c.match(req, { ignoreSearch: true });
+      if (!hit) {
+        try {
+          const full = await fetch(url.href, { credentials: 'same-origin' });
+          if (full.ok && full.status === 200) { await c.put(req.url.split('?')[0], full.clone()); }
+          hit = full;
+        } catch (err) { return new Response('', { status: 504 }); }
+      }
+      return rangeResponse(req, hit);
+    })());
     return;
   }
 
-  // Game files: newest version when online, saved copy when offline.
+  // Game page and small files: newest version when online, saved copy when offline.
   e.respondWith(
-    Promise.race([fetch(req), timeout(4000)])
+    Promise.race([fetch(req), timeout(3500)])
       .then(res => {
-        if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
+        if (res && res.ok && res.status === 200) { const copy = res.clone(); caches.open(CORE_CACHE).then(c => c.put(req, copy)); }
         return res;
       })
-      .catch(() => caches.match(req).then(hit => hit || caches.match('index.html')))
+      .catch(() => caches.match(req, { ignoreSearch: true }).then(hit => hit || caches.match('index.html')))
   );
 });
