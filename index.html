@@ -90,6 +90,8 @@ h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;margin:0
   <button class="ib" id="bMap" aria-label="Institute map"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></button>
 </div>
 <div id="thought"></div>
+<div id="cold" hidden><div id="cdimg"></div><div class="cdbar t"></div><div class="cdbar b"></div><div class="cdtxt"><p id="cdprev"></p><p id="cdn"></p><h2 id="cdt"></h2><p id="cdl"></p><p id="cdgo">tap to begin</p></div></div>
+<div id="cine" hidden><div class="cnbar t"></div><div class="cnbar b"></div><div class="cntxt"><p id="cnroom"></p><p id="cntext"></p><p id="cngo">tap to continue</p></div></div>
 <div id="pm" hidden><div class="pmbox"><h2 id="pmt">Paused</h2><p class="pmg" id="pmg"></p><div class="pmgrid"><button class="btn main" id="pmRes">Resume</button><button class="btn" id="pmLog">Story so far</button><button class="btn" id="pmCard">This room's intro</button><button class="btn" id="pmHint">Hint</button><button class="btn" id="pmFiles">Case files</button><button class="btn" id="pmSkip">Skip this room</button></div><div id="pmlog"></div></div></div>
 <div id="card"></div>
 <div id="nameask" hidden><div class="nmbox"><p class="nmq">Before the Institute opens its doors: what's your name?</p><p class="nmh">It stays only on this phone. The story will use it.</p><input id="nmIn" maxlength="24" autocomplete="off" placeholder="Your first name"><div class="nmrow"><button class="btn main" id="nmGo">Enter</button><button class="btn" id="nmSkip">Leave it blank</button></div></div></div>
@@ -146,6 +148,19 @@ h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;margin:0
 #cho{padding:8px 10px;display:flex;flex-direction:column;gap:6px;border-top:1px solid #22262e;min-height:40px}#cho .btn{text-align:left;font-size:15px}
 #bc.recap{background:radial-gradient(ellipse at 50% 40%,#1a1420,#040306 75%)}
 .myst{max-height:62vh;overflow:auto;text-align:left;margin-bottom:10px}.myst .mk{font:16px/1.4 Karla,sans-serif;color:#e8e0d0;margin:0 0 8px;padding-left:12px;border-left:2px solid #c0203f}.myst .mq{font:italic 600 20px/1.3 'Cormorant Garamond',serif;color:#ffd166;margin:10px 0 0}
+#cold{position:absolute;inset:0;z-index:12;background:#000;overflow:hidden;cursor:pointer}#cold[hidden],#cine[hidden]{display:none}
+#cdimg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.55;filter:saturate(.85) contrast(1.05)}
+#cdimg.go{animation:cdkb 14s ease-out forwards}@keyframes cdkb{from{transform:scale(1.18);opacity:0}15%{opacity:.55}to{transform:scale(1.02);opacity:.55}}
+.cdbar,.cnbar{position:absolute;left:0;right:0;height:11%;background:#000;z-index:2}.cdbar.t,.cnbar.t{top:0}.cdbar.b,.cnbar.b{bottom:0}
+.cdtxt{position:absolute;left:8%;right:8%;top:50%;transform:translateY(-50%);z-index:3;text-align:center;text-shadow:0 2px 14px #000}
+#cdprev{font:13px/1.4 Karla,sans-serif;color:#c8b8c8;margin:0 0 14px;opacity:.85}#cdn{font:800 12px Karla,sans-serif;letter-spacing:.22em;color:#ff6f7f;margin:0}
+#cdt{font:italic 700 clamp(30px,calc(var(--u)*46px),46px)/1.1 'Cormorant Garamond',Georgia,serif;color:#f6efe6;margin:6px 0 10px}
+#cdl{font:italic 600 clamp(17px,calc(var(--u)*23px),23px)/1.4 'Cormorant Garamond',Georgia,serif;color:#e8dcd0;margin:0 auto;max-width:640px}
+#cdgo,#cngo{font:700 11px Karla,sans-serif;letter-spacing:.3em;color:#9ab8d8;margin-top:18px;opacity:0;transition:opacity .8s;text-transform:uppercase}
+#cine{position:absolute;inset:0;z-index:8;background:rgba(0,0,0,.62);cursor:pointer;animation:cnin .6s ease-out}@keyframes cnin{from{background:rgba(0,0,0,0)}}
+.cntxt{position:absolute;left:9%;right:9%;top:50%;transform:translateY(-50%);text-align:center;text-shadow:0 2px 14px #000,0 0 3px #000}
+#cnroom{font:800 11px Karla,sans-serif;letter-spacing:.22em;color:#ff8f8f;margin:0 0 10px}#cntext{font:italic 600 clamp(19px,calc(var(--u)*27px),27px)/1.4 'Cormorant Garamond',Georgia,serif;color:#f6efe6;margin:0}
+#hubclock{margin:4px 0 10px;font:800 13px Karla,sans-serif;letter-spacing:.16em;color:#ff6f7f}#hubclock span{display:block;font:italic 600 18px/1.35 'Cormorant Garamond',serif;letter-spacing:0;color:#ffd166;margin-top:4px}
 #bc{position:absolute;inset:0;z-index:9;background:#000;overflow:hidden;cursor:pointer}
 #bc.mirror{background:radial-gradient(ellipse at 50% 40%,#2a3440,#06080c 70%)}
 #bcm img,#bcm video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -178,6 +193,7 @@ h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;margin:0
 <div id="hub" class="ov"><div class="hubtop"><button class="btn" id="hFiles2">📁 Case files</button><button class="btn" id="hSet2">⚙ Settings</button></div>
   <h1>Out<b>l</b>ier</h1>
   <p class="sub">The Institute is waiting for you to be average.</p>
+  <p id="hubclock"></p>
   <div class="hubrow"><button class="btn" id="hFiles">Case files</button><button class="btn" id="hBc">Broadcasts</button><button class="btn" id="hMy">The Mystery</button><button class="btn" id="hSet">Settings</button><button class="btn" id="hDev">The Dollhouse ↓</button><button class="btn" id="hGos">The Gospel Rooms ↓</button><button class="btn" id="hMir">The Mirror District ↓</button><button class="btn" id="hEth">The Hearing ↓</button><button class="btn" id="hCar">The Night Shift ↓</button><button class="btn" id="hGrp">The Ensemble ↓</button><button class="btn main" id="hCase">The Case Files ↓</button><button class="btn" id="hExt">Extras ↓</button></div>
   <div id="wings"></div>
   <p class="later">Chapters marked Test are new: play them and tell Claude what you think. All eight wings are open, plus The Case Files (diagnosis). Extras at the bottom are replayable.</p>
@@ -6534,12 +6550,19 @@ const MYST=[
  {id:'ch3',know:"The Institute measures people until they fit the curve. June was Subject 7: three standard deviations out.",ask:"Who ordered the measuring?"},
  {id:'as1',know:"Subject 9's norm group was one person, tested a thousand times. Someone keeps texting June's phone, calling her {NAME}.",ask:"Who is {NAME}? And how does the texter know where she is?"},
  {id:'as2',know:"Every evaluation on the testing floor was signed with one initial: J. June has been testing herself.",ask:"Why would anyone test themselves a thousand times?"},
+ {id:'rs1',know:"Dr. Voss's study began on April 17th. The woman behind the glass tapped out 4, 1, 7.",ask:"What happened on April 17th?"},
+ {id:'rs2',know:"Voss's study had one participant: June. Without her glasses, Voss looked like June too.",ask:"Is the researcher the same person as the subject?"},
  {id:'ch6',know:"No one at the Institute ever signed consent. Not even June.",ask:"Then who is watching from behind the glass?"},
  {id:'d3',know:"Every crib in the dollhouse says NELL. Someone outside the house is still moving the dolls.",ask:"Whose hand is moving them?"},
+ {id:'dv1',know:"The dolls grew up wearing my face. Dr. Gray called the dollhouse her longest-running subject, since April 17th.",ask:"Who is the subject being raised in the dollhouse?"},
  {id:'g4',know:"The last session's counselor chair was empty, and still warm.",ask:"Who was sitting in it?"},
+ {id:'cn1',know:"A family dinner painting had a sixth chair with my name on it. The texts from 'Mom' were from {NAME}.",ask:"Why does my name keep appearing in other people's families?"},
+ {id:'cn2',know:"Every voice on the crisis line was Remy's. Dr. Rook called him 'a part.'",ask:"A part of what? Of whom?"},
  {id:'m3',know:"The compass cracked: north is wherever the people who live there say it is.",ask:"Who drew the map in the first place?"},
+ {id:'cu1',know:"Someone is counting the lit windows at 4:17 a.m. The case notes say I've begun to notice the observers.",ask:"Who are the observers?"},
  {id:'e3',know:"The hearing's nameplate said VALE. Sloane was never on trial. She was the witness.",ask:"A witness to what?"},
  {id:'c2',know:"A 1987 photo: Cole at the grill, and a man in a trench coat reflected in the window.",ask:"Why is the man in the coat in every decade?"},
+ {id:'cr1',know:"Cole's horoscope: April 17th, you will meet yourself. A pay stub from next year, made out to {NAME}.",ask:"Who signs every file in this building?"},
  {id:'ens2',know:"1985: Juno stage-managed a play for an audience of one, seated behind the glass.",ask:"Who sits behind the glass?"},
  {id:'dx7',know:"Seven case files. Under PATIENT, every one says HALE.",ask:"What is Case #0?"},
  {id:'dxz',know:"HALE rearranged spells HEAL. The glass was supervision. The cases were practice.",ask:"Whose name goes on the empty nameplate?"}];
@@ -7184,6 +7207,61 @@ ROOMS3.splice(ROOMS3.findIndex(r=>r.name==='mindwin')+1,0,pzWire({name:'mseboard
   pairs:[{a:"Laughs while describing her father's funeral",b:"Incongruent affect",why:"Affect that doesn't match the content of what's being said.",hint:"Does the face match the story?"},{a:"Face barely moves; voice monotone",b:"Flat affect",why:"Flat: almost no emotional expression (blunted = reduced).",hint:"How much expression?"},{a:"Tears to giggles and back in seconds",b:"Labile affect",why:"Labile: rapid, intense shifts.",hint:"How fast does it change?"},{a:"Races from topic to topic through rhymes and puns",b:"Flight of ideas",why:"Flight of ideas: rapid speech with loosely linked jumps, common in mania.",hint:"Thought process, sped up."},{a:"Stops mid-sentence; 'my mind went blank'",b:"Thought blocking",why:"An abrupt interruption in the train of thought.",hint:"Sudden stop."},{a:"'People in glass houses' means 'don't throw rocks at windows'",b:"Concrete thinking",why:"Poor abstraction: proverbs interpreted literally.",hint:"Can she abstract?"}],
   done:"Every line wired. The patient behind the glass turns, looks right at the mirror, and waves. She has June's face."}));
 
+/* ===================== STORY LAYER: countdown, cold opens, cinematic room intros ===================== */
+const COLD={
+ ch1:['cb_inst',"The Institute takes in one new patient a year. This year, the patient is June. Nobody asked her."],
+ ch2:['scale',"Every instrument here was calibrated against one person. June is starting to suspect which one."],
+ ch3:['cb_obs',"The Specimen Archive keeps every test ever given. Some of the jars are still warm."],
+ as1:['cb_dusty',"After hours, a phone rings on the testing floor. It knows a name June has never heard. Yours."],
+ as2:['cb_coats',"Dr. Marlowe has testified at every hearing for forty years. He never ages. He never blinks."],
+ ch4:['cb_elev',"The Trial Floors run experiments no one signed up for. The elevator only goes down."],
+ ch5:['clockwork',"The Mean Engine turns people into numbers. June is falling through it."],
+ rs1:['cb_obs',"Dr. Voss runs a study with one participant. The participant is watching her through the glass."],
+ rs2:['d_shatter',"The second study is the same as the first. Except this time, June is the one taking notes."],
+ ch6:['cb_hourglass',"The Tail is where the outliers go. Nobody signed the consent forms. Not even the staff."],
+ d1:['sv_sheets',"A dollhouse in an empty nursery. Every crib has the same name on it."],
+ d2:['d_classroom',"The dolls go to school now. The teacher never turns around."],
+ d3:['cb_overgrown',"The upper floors of the dollhouse. Someone outside is still moving the pieces."],
+ dv1:['d_vanity',"The dolls grew up. They want to be made beautiful for someone who is coming on April 17th."],
+ g1:['clinic',"Remy has a new counselor, Dr. Vane. Her office has no windows, and one extra chair."],
+ g2:['factory',"The Machine turns thoughts into behavior. Remy's thoughts are being fed into it."],
+ g3:['basement',"Under the counseling rooms, the basement keeps everything people refuse to remember."],
+ g4:['cb_reel',"The last session. The tape recorder has been running since before Remy arrived."],
+ cn1:['d_kitchen',"A painting of a family dinner. Every clock in it says 4:17. One chair is waiting."],
+ cn2:['d_radiobooth',"3 a.m. on the crisis line. Every caller sounds a little like Remy."],
+ m1:['d_street',"The Mirror District rotates every night. Mira wakes up in a different neighborhood each time."],
+ m2:['d_mirrors',"In the Mirrored Streets, every reflection disagrees with the person casting it."],
+ m3:['glass',"The Glass Ministry decides which cultures count. Mira has been summoned."],
+ cu1:['d_street',"Every window on the street is awake at 4:17 a.m. Someone is counting them."],
+ e1:['e_alley',"Sloane works the night desk at an ethics board that doesn't officially exist. Tonight a file is missing."],
+ e2:['e_party',"The lines between counselor and client blur after midnight. Sloane is invited to the gala anyway."],
+ e3:['e_board',"The hearing begins. The nameplate on the witness stand has been filed down."],
+ c1:['diner',"Cole works the graveyard shift at a diner that only exists between midnight and dawn."],
+ c2:['d_bar',"Last call. A man in a trench coat has been reflected in the diner window since 1987."],
+ cr1:['cb_hourglass',"Above the diner, a planetarium. Cole's horoscope says he will meet himself on April 17th."],
+ ens1:['forming',"Juno stage-manages a play for an audience of one. Rehearsals start tonight."],
+ ens2:['curtain',"Opening night. The one audience member has a seat behind the glass."],
+ dx0:['d_interview',"Detective Hale's first case. The man in the chair hasn't spoken since March. His thoughts have."],
+ dx2:['d_radiobooth',"A radio host hears voices on the air. One of them is Hale's."],
+ dx3:['d_clockhall',"A man's clocks all stopped at 4:17. So did Hale's watch."],
+ dx4:['d_lantern',"A bartender pours one for herself every hour. Hale has a tab here. He doesn't drink."],
+ dx5:['d_classroom',"A boy who can't sit still keeps folding paper planes. They're all addressed to Hale."],
+ dx6:['d_maskhall',"An actress who's always on stage. The mirrors in her hall are taking notes."],
+ dx7:['d_furnace',"A chef who hasn't slept in nine days. His heart is beating in time with Hale's."],
+ dxz:['cb_apt',"Case #0. The file has no name on it. The address is yours."]};
+const STORYW=[0,1,2,3,4,5,6,7];
+function storyChs(){return CHAPTERS.filter(c=>STORYW.includes(c.wing||0)&&!/^(e0|n0|en0|board)$/.test(c.id)&&c.rooms)}
+function daysLeft(){const L=storyChs();return L.filter(c=>!save.done[c.id]).length}
+function coldOpen(c,done){const C0=COLD[c.id];if(!C0||save.noCold){done();return}paused=true;$('pad').hidden=true;const el=$('cold');el.hidden=false;
+  $('cdimg').style.backgroundImage=`url(art/${C0[0]}.webp)`;$('cdimg').classList.remove('go');void $('cdimg').offsetWidth;$('cdimg').classList.add('go');
+  const k=mystKnown(),last=k[k.length-1];$('cdprev').textContent=last?'LAST TIME: '+NMX(last.know):'';
+  $('cdn').textContent=[typeof c.n==='number'?'CHAPTER '+c.n:'',daysLeft()+' DAYS UNTIL APRIL 17'].filter(Boolean).join('  ·  ');$('cdt').textContent=c.t;$('cdl').textContent=NMX(C0[1]);
+  $('cdgo').style.opacity=0;setTimeout(()=>$('cdgo').style.opacity=1,1400);
+  el.onclick=()=>{if($('cdgo').style.opacity!=='1')return;el.hidden=true;el.onclick=null;$('pad').hidden=false;paused=false;done()}}
+function cine(t){if(save.noCold||mode!=='play'||!room||room.noplayer||((CHAPTERS[chI]||{}).wing||0)>=8){card(t);return}slog(t,'card');paused=true;const el=$('cine');el.hidden=false;
+  $('cnroom').textContent=((CHAPTERS[chI]||{}).t||'').toUpperCase()+'  ·  ROOM '+(ri+1)+' / '+ROOMS.length;$('cntext').textContent=NMX(t);$('cngo').style.opacity=0;setTimeout(()=>$('cngo').style.opacity=1,1100);
+  el.onclick=()=>{if($('cngo').style.opacity!=='1')return;el.hidden=true;el.onclick=null;paused=false}}
+
 const CHAPTERS=[
  {id:'ch1',n:1,t:'Intake',s:'Scales, norms, mean and skew, standard scores, SEM',rooms:ROOMS1,recall:RECALL1,end:'fall',next:'Chapter 2, The Calibration Floor, is next.'},
  {id:'ch2',n:2,t:'The Calibration Floor',s:'Reliability, validity, sensitivity, item analysis, test bias',rooms:ROOMS2,recall:RECALL2,end:'mirror',next:'Chapter 3, The Specimen Archive, is next.'},
@@ -7240,7 +7318,7 @@ let mode='hub',ri=0,room=ROOMS1[2],cam=0,T=0,hot=null,caughtT=0,endT=0,roomT=0,h
 const P={x:110,y:FLOOR-58,w:22,h:58,vx:0,vy:0,on:false,face:1,step:0,carry:null};
 const fade={a:0,dir:0,cb:null};
 function fadeTo(cb){if(fade.dir)return;fade.dir=1;fade.cb=cb}
-function loadRoom(i){closeSession&&closeSession();{const c=document.getElementById('chat');if(c&&!c.hidden){c.hidden=true;paused=false}}lastF=null;trail=[];ri=i;room=ROOMS[i];P.carry=null;room.init();evInit();{const ct=room.card||DCARDS[room.name];if(ct&&!save.run['c_'+room.name]){save.run['c_'+room.name]=1;setTimeout(()=>card(SV?'SECOND VIEWING. Something here has changed. '+ct:ct),700)}}$('pad').classList.toggle('onlight',!!room.toy);$('skipPill').hidden=true;applySettings();P.x=room.spawn;P.y=FLOOR-58;P.vx=P.vy=0;save.ch=chI;save.room=i;persist();cam=Math.max(0,Math.min(room.w-W,P.x+11-W*.45));roomT=0;hintLvl=0;$('bHint').classList.remove('pulse')}
+function loadRoom(i){closeSession&&closeSession();{const c=document.getElementById('chat');if(c&&!c.hidden){c.hidden=true;paused=false}}lastF=null;trail=[];ri=i;room=ROOMS[i];P.carry=null;room.init();evInit();{const ct=room.card||DCARDS[room.name];if(ct&&!save.run['c_'+room.name]){save.run['c_'+room.name]=1;setTimeout(()=>SV?card('SECOND VIEWING. Something here has changed. '+ct):cine(ct),700)}}$('pad').classList.toggle('onlight',!!room.toy);$('skipPill').hidden=true;applySettings();P.x=room.spawn;P.y=FLOOR-58;P.vx=P.vy=0;save.ch=chI;save.room=i;persist();cam=Math.max(0,Math.min(room.w-W,P.x+11-W*.45));roomT=0;hintLvl=0;$('bHint').classList.remove('pulse')}
 function respawn(x){P.x=x;P.y=FLOOR-58;P.vx=P.vy=0;if(P.carry){P.carry.held=false;P.carry.x=x+40;P.carry.fy=FLOOR;P.carry=null}}
 function caught(){if(mode!=='play')return;mode='caught';caughtT=55}
 const overlap=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
@@ -7256,7 +7334,7 @@ function skipRoom(){$('skip').hidden=true;paused=false;(SKIPFILES[room.name]||[]
 $('skYes').onclick=skipRoom;$('skNo').onclick=()=>{$('skip').hidden=true;paused=false};
 $('bHint').onclick=hint;
 $('thought').onclick=()=>{const el=$('thought');thoughtPin=!thoughtPin;el.classList.toggle('pin',thoughtPin);if(!thoughtPin)el.classList.remove('on')};
-function pmOpen(){if(mode!=='play'&&mode!=='caught')return;paused=true;$('pm').hidden=false;$('pmlog').style.display='none';const c=CHAPTERS[chI]||{};$('pmt').textContent=c.t||'Paused';$('pmg').textContent=(c.goal?'GOAL: '+NMX(c.goal):(c.s||''))}
+function pmOpen(){if(mode!=='play'&&mode!=='caught')return;paused=true;$('pm').hidden=false;$('pmlog').style.display='none';const c=CHAPTERS[chI]||{};$('pmt').textContent=c.t||'Paused';$('pmg').textContent=daysLeft()+' DAYS UNTIL APRIL 17'+(mystOpen()?'  ·  '+NMX(mystOpen()):'')}
 function pmClose(){$('pm').hidden=true;paused=false}
 $('bPause').onclick=pmOpen;$('pmRes').onclick=pmClose;
 $('pmLog').onclick=()=>{const L=(save.slog||[]).slice().reverse();const el=$('pmlog');el.style.display=el.style.display==='block'?'none':'block';el.innerHTML=L.length?L.map(x=>`<p class="${x.c}">${String(x.t).replace(/</g,'&lt;')}</p>`).join(''):'<p>Nothing yet.</p>'};
@@ -7383,6 +7461,7 @@ function renderNB(){
 /* ---------- hub ---------- */
 function showHub(){
   if(save.chId){const k=CHAPTERS.findIndex(c=>c.id===save.chId);if(k>=0)save.ch=k}
+  try{const d=daysLeft(),q=mystOpen();$('hubclock').innerHTML=(d>0?d+' DAYS UNTIL APRIL 17':'APRIL 17. IT\'S TIME.')+(q?'<span>'+NMX(q)+'</span>':'')}catch(e){}
   mode='hub';paused=false;SV=false;svBusy=false;cv.style.filter='';$('skipPill').hidden=true;$('hub').hidden=false;$('hud').hidden=true;$('pad').hidden=true;$('thought').classList.remove('on');$('notebook').hidden=true;
   const WINGS=['Wing one: Assessment and Research · Outlier','Wing two: Development · The Dollhouse','Wing three: Counseling · The Gospel Rooms','Wing four: Culture · The Mirror District','Wing five: Ethics · The Hearing','Wing six: Career · The Night Shift','Wing seven: Group · The Ensemble','Wing eight: Diagnosis · The Case Files','Extras · Arcade and One Life'];
   $('wings').innerHTML=WINGS.map((wn,w)=>`<section class="wing"><h3>${wn}</h3><div class="chs">`+CHAPTERS.map((c,i)=>i).sort((a,b)=>(CHAPTERS[a].ord??a)-(CHAPTERS[b].ord??b)).map(i=>{const c=CHAPTERS[i];if((c.wing||0)!==w)return'';const live=!!c.rooms,inProg=live&&save.active&&save.ch===i;
@@ -7398,7 +7477,7 @@ function startChapter(c,roomI,freshRun){
   cv.style.filter=SV?'hue-rotate(165deg) saturate(.8) contrast(1.06)':'';
   const go=()=>{loadRoom(roomI||0);mode='play'};const C0=CHAPTERS[c];save.bc=save.bc||{n:0,seen:[]};
   const story=freshRun&&!SV&&(C0.wing||0)<8&&C0.id!=='board'&&!save.done[C0.id];const bc=()=>{if(story&&save.bc.n<BCAST.length){const k=save.bc.n++;save.bc.seen.push(k);persist();bcPlay(k,go)}else go()};
-  const nm=()=>{if(save.name===undefined){$('pad').hidden=true;askName(()=>{$('pad').hidden=false;story?recapPlay(bc):go()})}else story?recapPlay(bc):go()};nm();
+  const nm=()=>{if(save.name===undefined){$('pad').hidden=true;askName(()=>{$('pad').hidden=false;story?coldOpen(C0,bc):go()})}else story?coldOpen(C0,bc):go()};nm();
 }
 $('bMap').onclick=()=>fadeTo(()=>showHub());
 $('sLeave').onclick=()=>closeSession();
@@ -7423,7 +7502,7 @@ function frameBody(){
   if(fade.a>0){ctx.fillStyle=`rgba(0,0,0,${fade.a})`;ctx.fillRect(0,0,W,H)}
 }
 showHub();
-window.__o={bcPlay,loadRoom,startChapter,startEnd,P,get save(){return save},get mode(){return mode},get room(){return room},get ch(){return chI},get CH(){return CHAPTERS}};
+window.__o={daysLeft,bcPlay,loadRoom,startChapter,startEnd,P,get save(){return save},get mode(){return mode},get room(){return room},get ch(){return chI},get CH(){return CHAPTERS}};
 requestAnimationFrame(frame);
 try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }
