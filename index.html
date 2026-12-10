@@ -90,14 +90,15 @@ h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;margin:0
   <button class="ib" id="bMap" aria-label="Institute map"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></button>
 </div>
 <div id="thought"></div>
+<div id="call" hidden><div class="clbox"><div id="climg"></div><div class="clwave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p id="cltag"></p><h3 id="clwho"></h3><p id="clline"></p><div id="clo"></div><p id="clfb"></p></div></div>
 <div id="cold" hidden><div id="cdimg"></div><div class="cdbar t"></div><div class="cdbar b"></div><div class="cdtxt"><p id="cdprev"></p><p id="cdn"></p><h2 id="cdt"></h2><p id="cdl"></p><p id="cdgo">tap to begin</p></div></div>
 <div id="cine" hidden><div class="cnbar t"></div><div class="cnbar b"></div><div class="cntxt"><p id="cnroom"></p><p id="cntext"></p><p id="cngo">tap to continue</p></div></div>
-<div id="pm" hidden><div class="pmbox"><h2 id="pmt">Paused</h2><p class="pmg" id="pmg"></p><div class="pmgrid"><button class="btn main" id="pmRes">Resume</button><button class="btn" id="pmLog">Story so far</button><button class="btn" id="pmCard">This room's intro</button><button class="btn" id="pmHint">Hint</button><button class="btn" id="pmFiles">Case files</button><button class="btn" id="pmSkip">Skip this room</button></div><div id="pmlog"></div></div></div>
+<div id="pm" hidden><div class="pmbox"><h2 id="pmt">Paused</h2><p class="pmg" id="pmg"></p><div class="pmgrid"><button class="btn main" id="pmRes">Resume</button><button class="btn" id="pmLog">Story so far</button><button class="btn" id="pmCard">This room's intro</button><button class="btn" id="pmHint">Hint</button><button class="btn" id="pmFiles">Case files</button><button class="btn" id="pmRestart">Restart this room</button><button class="btn" id="pmSkip">Skip this room</button></div><div id="pmlog"></div></div></div>
 <div id="card"></div>
 <div id="nameask" hidden><div class="nmbox"><p class="nmq">Before the Institute opens its doors: what's your name?</p><p class="nmh">It stays only on this phone. The story will use it.</p><input id="nmIn" maxlength="24" autocomplete="off" placeholder="Your first name"><div class="nmrow"><button class="btn main" id="nmGo">Enter</button><button class="btn" id="nmSkip">Leave it blank</button></div></div></div>
 <div id="zoom" hidden><div id="zim"></div><div class="zpanel"><p id="zcap"></p><p id="zq"></p><div id="zo"></div><p id="zfb"></p></div><button class="btn" id="zX">Step back</button></div>
 <div id="grid" hidden><div class="gbox"><b id="gdt"></b><ol id="gdc"></ol><div id="gdg"></div><p id="gdmsg"></p><div class="nmrow"><button class="btn main" id="gdCheck">Check</button><button class="btn" id="gdClose">Step back</button></div></div></div>
-<div id="chat" hidden><div class="ph"><div class="phh"><span class="phd"></span><b id="chw">Unknown</b></div><div id="chl"></div><div id="cho"></div></div></div>
+<div id="chat" hidden><div class="ph"><div class="phh"><span class="phd"></span><b id="chw">Unknown</b><button class="phx" id="chClose">✕</button></div><div id="chl"></div><div id="cho"></div></div></div>
 <div id="bc" hidden><div id="bcm"></div><div id="bctag"></div><p id="bcc"></p><div id="bcq"></div><button class="btn" id="bcSkip">Skip</button></div>
 <div id="sess" hidden><div id="sq"></div><div id="sf"></div><div id="sc"></div><button id="sLeave" class="btn">Step back</button></div>
 <div id="skip" hidden><p><b>Stuck?</b> You can skip this room. Its case file unlocks, so you still get the idea.</p><div class="row"><button class="btn main" id="skYes">Skip this room</button><button class="btn" id="skNo">Keep trying</button></div></div>
@@ -161,6 +162,19 @@ h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;margin:0
 .cntxt{position:absolute;left:9%;right:9%;top:50%;transform:translateY(-50%);text-align:center;text-shadow:0 2px 14px #000,0 0 3px #000}
 #cnroom{font:800 11px Karla,sans-serif;letter-spacing:.22em;color:#ff8f8f;margin:0 0 10px}#cntext{font:italic 600 clamp(19px,calc(var(--u)*27px),27px)/1.4 'Cormorant Garamond',Georgia,serif;color:#f6efe6;margin:0}
 #hubclock{margin:4px 0 10px;font:800 13px Karla,sans-serif;letter-spacing:.16em;color:#ff6f7f}#hubclock span{display:block;font:italic 600 18px/1.35 'Cormorant Garamond',serif;letter-spacing:0;color:#ffd166;margin-top:4px}
+#call{position:absolute;inset:0;z-index:12;background:radial-gradient(ellipse at 50% 35%,#1a1420,#020203 75%);display:flex;align-items:center;justify-content:center}#call[hidden]{display:none}#call{animation:clin .5s steps(3)}@keyframes clin{0%{filter:brightness(3) contrast(2);opacity:.3}40%{filter:brightness(.4)}100%{filter:none;opacity:1}}
+.clbox{width:min(92%,560px);text-align:center;max-height:96%;overflow:auto}#climg{width:84px;height:84px;margin:0 auto;background-size:cover;background-repeat:no-repeat;background-position:center top;border-radius:50%;background-color:rgba(255,255,255,.05);box-shadow:0 0 0 2px rgba(255,111,127,.5);animation:clpulse 1.1s ease-in-out infinite}
+#call.vm #climg{box-shadow:0 0 0 2px rgba(155,231,176,.6);animation:none}@keyframes clpulse{50%{box-shadow:0 0 0 10px rgba(255,111,127,0)}}
+.clwave{display:flex;gap:4px;justify-content:center;height:22px;margin:8px 0 2px;align-items:center}.clwave i{display:block;width:4px;background:#ff8f8f;border-radius:2px;animation:clw 0.9s ease-in-out infinite}.clwave i:nth-child(2n){animation-delay:.15s}.clwave i:nth-child(3n){animation-delay:.3s}@keyframes clw{0%,100%{height:4px}50%{height:20px}}
+#cltag{font:800 11px Karla,sans-serif;letter-spacing:.22em;color:#ff6f7f;margin:4px 0 0}#call.vm #cltag{color:#9be7b0}#clwho{font:italic 700 26px 'Cormorant Garamond',Georgia,serif;color:#f6efe6;margin:2px 0 8px}
+#clline{font:italic 600 clamp(18px,calc(var(--u)*23px),23px)/1.4 'Cormorant Garamond',Georgia,serif;color:#f4eee0;min-height:2.8em;margin:0 0 10px;cursor:pointer}
+#clo{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px}#clwho{font-size:22px!important;margin:0 0 4px!important}.clwave{height:14px!important;margin:4px 0 0!important}#clo .btn{font-size:15px}#clo .used{opacity:.4}#clfb{font:14px/1.4 Karla,sans-serif;color:#e8e0d0;margin:8px 0 0}
+#sq .sport{display:block;width:78px;height:78px;margin:0 auto 4px;border-radius:50%;background-color:#1a1420;box-shadow:0 0 0 2px #ffd9a8,0 6px 20px rgba(0,0,0,.6);background-size:cover;background-repeat:no-repeat;background-position:center top;animation:spop .45s cubic-bezier(.2,1.4,.4,1)}@keyframes spop{from{transform:translateY(20px) scale(.6);opacity:0}}
+#sq .say{cursor:pointer}#sc.typing{visibility:hidden}
+.phx{margin-left:auto;background:none;border:1px solid rgba(255,255,255,.3);color:#f4eee0;border-radius:14px;padding:2px 10px;font:700 13px Karla,sans-serif}
+.hubrow{margin:4px 0 8px!important;gap:6px!important}.hubrow .btn,.hubtop .btn{padding:5px 12px!important;font-size:13px!important;min-height:0!important}.hubtop{padding:2px 0!important}.wing{max-width:640px!important;margin-bottom:8px!important}.wing h3{font-size:19px!important;margin-bottom:3px!important}.chs{display:flex;flex-direction:column;gap:4px}#hubclock{margin:2px 0 6px!important}#hubclock span{font-size:16px!important}.ch .n{font-size:18px!important}
+.ch{padding:5px 10px!important;min-height:38px!important;gap:10px!important}.ch .t span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;opacity:.75}.ch .t b{font-size:15px}
+#hub h1{font-size:clamp(34px,8vh,56px)!important;margin:0!important}#hub .sub{margin:2px 0 4px!important}.svb{padding:4px 10px!important;margin:-2px 0 4px 40px!important;font-size:12px!important}
 #bc{position:absolute;inset:0;z-index:9;background:#000;overflow:hidden;cursor:pointer}
 #bc.mirror{background:radial-gradient(ellipse at 50% 40%,#2a3440,#06080c 70%)}
 #bcm img,#bcm video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -3487,7 +3501,8 @@ const KC={Reflect:'#e8907a',Paraphrase:'#e8a07a',Summarize:'#d98a9e',Question:'#
 let S=null;
 function openSession(sess){if(S)return;$('card').classList.remove('on');$('thought').classList.remove('on');S={s:sess,r:0,tried:[]};paused=true;P.vx=0;$('sess').hidden=false;$('pad').hidden=true;renderSess()}
 function renderSess(){const R=S.s.rounds[S.r];if(!R.ord)R.ord=shuffle(R.opts.map((_,i)=>i));
-  $('sq').innerHTML=`<span class="who">${S.s.who}</span><span class="say">“${R.say}”</span><span class="rnd">${S.r+1} / ${S.s.rounds.length}</span>`;
+  const pu=portraitFor(S.s.who);$('sq').innerHTML=`${pu?`<span class="sport" style="background-image:url(${pu})"></span>`:''}<span class="who">${S.s.who}</span><span class="say"></span><span class="rnd">${S.r+1} / ${S.s.rounds.length}</span>`;
+  const sayEl=$('sq').querySelector('.say');if(S.typedR===S.r){sayEl.textContent='“'+R.say+'”'}else{S.typedR=S.r;$('sc').classList.add('typing');const sk=typeInto(sayEl,'“'+R.say+'”',55,()=>$('sc').classList.remove('typing'));sayEl.onclick=()=>sk()}
   $('sc').innerHTML=R.ord.map(i=>{const o=R.opts[i],u=S.tried.includes(i);if(o.need&&!save.run['clue_'+o.need])return`<button class="scard locked" disabled><b><i style="background:#777"></i>Locked</b><span>Something in this world unlocks this answer. Step back and explore.</span></button>`;return`<button class="scard${u?' used':''}" data-i="${i}" ${u?'disabled':''}><b><i style="background:${KC[o.k]||'#a99'}"></i>${o.k}</b><span>“${o.t}”</span></button>`}).join('');
   $('sf').innerHTML='';$('sc').querySelectorAll('.scard').forEach(b=>b.onclick=()=>pickCard(+b.dataset.i))}
 function pickCard(i){const R=S.s.rounds[S.r],o=R.opts[i],last=S.r===S.s.rounds.length-1;
@@ -3511,8 +3526,9 @@ function ethereal(x,fy,o){o=o||{};const s=o.s||1.45,c=o.c||'#9b7ad8',t=o.t||T;ct
   ctx.fillStyle='rgba(255,255,255,.9)';ctx.beginPath();ctx.ellipse(3,-61,2.2,1.4,0,0,7);ctx.fill();if(o.cry){ctx.fillStyle='#9fd8ff';ctx.fillRect(3,-58+(t>>2)%10,1.5,3)}ctx.restore()}
 function hexA(h,a){if(h.startsWith('#')){const n=parseInt(h.slice(1),16);return`rgba(${n>>16},${(n>>8)&255},${n&255},${a})`}return h}
 const ARTS=['ar_city','cb_obs','cb_theater','cb_overgrown','cb_doors','cb_hourglass','cb_reel','cb_empty','d_clockhall','d_lantern','d_classroom','d_maskhall','d_furnace','cb_board2','d_radiobooth','sv_upside','sv_sheets','sv_overgrown','sv_frozen','sv_negative','sv_red','sv_flooded','cb_cabinet','cb_hall','cb_dusty','d_antenna','d_train','d_kitchen','d_street','d_vanity','d_carnN','d_carnD','d_seesaw','d_ballroom','d_detox','d_lockers','d_swings','d_alley','cb_inst','cb_elev','cb_coats','cb_board','cb_apt','cb_key','cb_ring','d_radio','d_tapes','d_clocks','d_shatter','d_bar','d_cliff','d_planes','d_pages','d_masks','d_mirrors','d_heart','d_prism','d_lab','d_lineup','d_doors','d_interview','d_office','d_ruleout','e_green','e_party','e_alley','e_archive','e_servers','e_board','forming','storming','masks','curtain','diner','stove','spices','rainbow','clinic','glass','opera','factory','basement','carnival','clockwork','greenhouse','hourglass','scale','abcm','ladder','station','vane','cellar','fair','transition'];const ART={};
-function art(k){let i=ART[k];if(!i){i=new Image();i.src='art/'+k+'.webp';ART[k]=i}return i.complete&&i.naturalWidth?i:null}
-setTimeout(()=>ARTS.forEach(art),1500);
+function art(k){let i=ART[k];if(!i){i=new Image();i.src='art/'+k+'.webp';ART[k]=i}i._t=T;return i.complete&&i.naturalWidth?i:null}
+function artTrim(){try{const ks=Object.keys(ART);if(ks.length<=14)return;ks.sort((a,b)=>(ART[a]._t||0)-(ART[b]._t||0));for(const k of ks.slice(0,ks.length-14)){if(T-(ART[k]._t||0)<300)continue;try{ART[k].src=''}catch(e){}delete ART[k]}}catch(e){}}
+/* art loads on demand now, to save phone memory */
 function artCover(k,w){const im=art(k);if(!im)return false;const need=W+(w-W)*.25+4,h=FLOOR+40,s=Math.max(h/im.height,need/im.width),iw=im.width*s,ih=im.height*s;ctx.drawImage(im,cam*.75-2,FLOOR+40-ih,iw,ih);return true}
 function artAt(k,ax,o){o=o||{};const im=art(k);if(!im)return;const h=o.h||FLOOR+36,s=h/im.height,iw=im.width*s,x=ax-iw/2+(cam+W/2-ax)*(o.p==null?.3:o.p);ctx.save();ctx.globalAlpha=o.a==null?1:o.a;ctx.drawImage(im,x,FLOOR+36-h+(o.dy||0),iw,h);ctx.restore()}
 function prism(w,t,cg,cr){const R=room;let cov=false;if(R.art){paperBg(w,cg||'#d9dadd',cr||'#8c9098','rgba(255,255,255,.3)',t);cov=artCover(R.art,w);if(cov){ctx.fillStyle='rgba(250,246,240,.2)';ctx.fillRect(cam-10,0,W+20,H)}}else paperBg(w,cg||'#d9dadd',cr||'#8c9098','rgba(255,255,255,.3)',t);(R.feat||[]).forEach(f=>artAt(f[0],f[1],f[2]));if(R.feat&&R.feat.length){ctx.fillStyle='rgba(250,246,240,.14)';ctx.fillRect(cam-10,0,W+20,H)}const b=room.bloom||0;if(b>0){ctx.save();ctx.globalAlpha=b*.55;for(let i=0;i<w/180;i++)wash(i*180+90,120+(i%3)*60,170,110,['#ffb3d1','#ffe29a','#9fe7dc','#c4b3ff','#ffc9a8'][i%5]);ctx.restore()}}
@@ -6504,12 +6520,13 @@ function evRound(){const strip=x=>String(x||'').replace(/<[^>]+>/g,'');const poo
   const useTrap=!!f.trap&&Math.random()<.6;return{evF:f.id,say:(useTrap?'Which idea is this warning about? ':'Which idea is this an example of? ')+strip(useTrap?f.trap:f.ex),opts:shuffle([{k:'Recall',t:f.t,ok:1,resp:'The line clears.',why:strip(f.why)},...ds.map(g=>({k:'Recall',t:g.t,why:"That's "+g.t+": "+strip(g.what).split('. ')[0]+'.'}))])}}
 function evInit(){room.warp=0;halluc=null;room._ev=null;if(SV===undefined)return;if(room.noplayer||room.name==='caseboard'||(CHAPTERS[chI]&&(CHAPTERS[chI].wing||0)>=8))return;if(save.run['ev_'+room.name]||Math.random()>(wkCount()?.38:.3))return;
   const ks=['dark','static','coat'];if((save.files||[]).length>=3){ks.push('phone','note','mirror');if(wkCount())ks.push('phone','note','phone','note','mirror')}room._ev={k:ks[Math.floor(Math.random()*ks.length)],t:T+300+Math.floor(Math.random()*600),on:false,life:0}}
+function evFreeX(pref){const its=(room.items?room.items():[]);const cl=x=>Math.max(80,Math.min(room.w-120,x));for(const d of [0,70,-70,140,-140,210,-210,300,-300,400]){const x=cl(pref+d);if(its.every(it=>Math.abs(it.x-x)>85))return x}return cl(pref)}
 function evTick(){const e=room&&room._ev;if(!e||e.done)return;if(!e.on){if(T<e.t)return;e.on=true;e.life=0;save.run['ev_'+room.name]=1;
-    if(e.k==='phone'){e.x=Math.max(80,Math.min(room.w-80,P.x+11+P.face*240));think('A phone starts ringing somewhere in the room.',4000)}
-    else if(e.k==='note'){e.x=Math.max(60,Math.min(room.w-60,P.x+11+P.face*90));e.sx=e.x+160;think('Something slides across the floor. A folded note.',4000)}
+    if(e.k==='phone'){e.x=evFreeX(P.x+11+P.face*240);think('A phone starts ringing somewhere in the room.',4000)}
+    else if(e.k==='note'){e.x=evFreeX(P.x+11+P.face*90);e.sx=e.x+160;think('Something slides across the floor. A folded note.',4000)}
     else if(e.k==='dark'){think('The lights cut out.',2500)}
     else if(e.k==='static'){}
-    else if(e.k==='mirror'){e.x=Math.max(80,Math.min(room.w-80,P.x+11+P.face*200));think('A tall mirror that wasn\'t there before. Your reflection is already looking at you.',4500)}
+    else if(e.k==='mirror'){e.x=evFreeX(P.x+11+P.face*200);think('A tall mirror that wasn\'t there before. Your reflection is already looking at you.',4500)}
     else if(e.k==='coat'){e.x=Math.max(80,Math.min(room.w-80,cam+W-140));think('Someone is standing at the edge of the room. A long coat. A hat.',4500)}
     return}
   e.life++;
@@ -6517,12 +6534,12 @@ function evTick(){const e=room&&room._ev;if(!e||e.done)return;if(!e.on){if(T<e.t
   if(e.k==='static'&&e.life>80){e.done=true;evGive('Through the static, one word comes through clearly:')}
   if(e.k==='coat'){if(Math.abs(P.x+11-e.x)<70&&e.life>20){e.done=true;evGive("He's gone before you reach him. Scratched into the floor where he stood:")}else if(e.life>540){e.done=true;think("He's gone. You were too slow.",3500)}}
   if(e.k==='mirror'&&e.life>1800){e.done=true;think('The mirror is just a wall again.',3000)}
-  if(e.k==='phone'&&e.life>1500){e.done=true;think('The ringing stops.',3000)}
+  if(e.k==='phone'&&e.life>1500&&!e.vm){e.vm=true;think('The ringing stops. A small green light on the phone starts blinking: 1 new voicemail.',5000)}
   if(e.k==='note'&&e.sx>e.x)e.sx=Math.max(e.x,e.sx-6)}
-function evItem(){const e=room&&room._ev;if(!e||!e.on||e.done||(e.k!=='phone'&&e.k!=='note'&&e.k!=='mirror'))return null;if(e.k==='mirror')return{x:e.x,y:FLOOR-90,act:()=>{const f=mirrorFile();e.done=true;if(!f){evGive('Your reflection smiles and mouths one word:');return}sayBack(f,had=>evGive(had?'Your reflection nods. Then it mouths one word:':'Your reflection looks disappointed. It mouths one word anyway:'))}};return{x:e.x,y:FLOOR-50,act:()=>{const r=evRound();e.done=true;if(!r){evGive(e.k==='phone'?'You pick up. A voice says one word:':'The note has one word on it:');return}
+function evItem(){const e=room&&room._ev;if(!e||!e.on||e.done||(e.k!=='phone'&&e.k!=='note'&&e.k!=='mirror'))return null;if(e.k==='mirror')return{x:e.x,y:FLOOR-90,act:()=>{const f=mirrorFile();e.done=true;if(!f){evGive('Your reflection smiles and mouths one word:');return}sayBack(f,had=>evGive(had?'Your reflection nods. Then it mouths one word:':'Your reflection looks disappointed. It mouths one word anyway:'))}};return{x:e.x,y:FLOOR-50,act:()=>{if(e.k==='phone'){e.done=true;callRun(e.vm,()=>{});return}const r=evRound();e.done=true;if(!r){evGive('The note has one word on it:');return}
   think(e.k==='phone'?'You pick up. A voice asks you something before it will say anything.':'The note is a question. Answer it, and the other side has a word for you.',4000);const sess={who:e.k==='phone'?'The phone':'The note',rounds:[r],evF:r.evF,done:()=>{if(!sess.evMiss){save.weak=save.weak||{};save.weak[r.evF]=Math.max(0,(save.weak[r.evF]||0)-1);persist()}evGive(e.k==='phone'?'The voice says one word, and hangs up:':'You unfold the rest of the note. One word:')}};openSession(sess)}}}
 function evDraw(t){const e=room&&room._ev;if(!e||!e.on||e.done)return;
-  if(e.k==='phone'){const sh=Math.sin(t*.9)*2;glowDot(e.x,FLOOR-14,30,'rgba(255,80,90,.35)');ctx.save();ctx.translate(e.x+sh,FLOOR-14);rr(-16,-8,32,16,5,'#1a1a1e');rr(-14,-16,28,9,4,'#26262c');ctx.restore();if(t%40<26)sign(e.x,FLOOR-44,'RING',9,'#ff8f8f')}
+  if(e.k==='phone'){const sh=e.vm?0:Math.sin(t*.9)*2;glowDot(e.x,FLOOR-14,30,e.vm?'rgba(155,231,176,'+(t%60<30?.5:.15)+')':'rgba(255,80,90,.35)');ctx.save();ctx.translate(e.x+sh,FLOOR-14);rr(-16,-8,32,16,5,'#1a1a1e');rr(-14,-16,28,9,4,'#26262c');ctx.restore();if(e.vm)sign(e.x,FLOOR-44,'VOICEMAIL',8,'#9be7b0');else if(t%40<26)sign(e.x,FLOOR-44,'RING',9,'#ff8f8f')}
   if(e.k==='note'){ctx.save();ctx.translate(e.sx,FLOOR-4);ctx.rotate(-.12);rr(-12,-6,24,10,1,'#f4eee0');rect(-8,-3,16,1.5,'#8a7a6a');ctx.restore()}
   if(e.k==='mirror'){ctx.save();rr(e.x-26,FLOOR-124,52,124,24,'#b8963a');rr(e.x-21,FLOOR-119,42,114,20,'#20262e');ctx.globalAlpha=.5+.2*Math.sin(t*.05);ctx.fillStyle='#d8e4ee';ctx.beginPath();ctx.arc(e.x,FLOOR-84,8,0,7);ctx.fill();ctx.fillRect(e.x-8,FLOOR-74,16,44);ctx.restore();glowDot(e.x,FLOOR-70,40,'rgba(200,220,255,.18)')}
   if(e.k==='coat'){const a=Math.min(1,e.life/40)*(e.life>480?Math.max(0,(540-e.life)/60):1);ctx.save();ctx.globalAlpha=.85*a;ctx.fillStyle='#0c0e12';ctx.beginPath();ctx.moveTo(e.x-20,FLOOR);ctx.lineTo(e.x-13,FLOOR-70);ctx.lineTo(e.x+13,FLOOR-70);ctx.lineTo(e.x+20,FLOOR);ctx.fill();ctx.beginPath();ctx.arc(e.x,FLOOR-80,10,0,7);ctx.fill();rect(e.x-17,FLOOR-88,34,4,'#0c0e12');rect(e.x-10,FLOOR-100,20,13,'#0c0e12');ctx.restore()}}
@@ -6643,10 +6660,10 @@ function pzText(C){return pzBase(C,{
   init(){this.th=trig(C.th||[])},px(){return C.px||520},
   items(){if(this.solved())return[];return[{x:this.px(),y:FLOOR-100,act:()=>chatRun(C,()=>this.win(C.done))}]},
   mid(t){this.bg(t);const x=this.px();rr(x-60,FLOOR-70,120,70,4,'#3a2e24');if(!this.solved()){glowDot(x,FLOOR-80,34,'rgba(120,200,255,.45)');if(t%50<30)sign(x,FLOOR-104,'BZZ',9,'#9ad0e8')}rr(x-12,FLOOR-88,24,16,3,this.solved()?'#3a3e46':'#9ad0e8');this.floor()}})}
-function chatRun(C,done){paused=true;$('pad').hidden=true;const el=$('chat'),L=$('chl'),O=$('cho');el.hidden=false;$('chw').textContent=NMX(C.from||'Unknown');L.innerHTML='';O.innerHTML='';let i=0;
+function chatRun(C,done){paused=true;$('pad').hidden=true;const el=$('chat'),L=$('chl'),O=$('cho');el.hidden=false;const tok={dead:false};chatRun.tok&&(chatRun.tok.dead=true);chatRun.tok=tok;$('chClose').onclick=()=>{tok.dead=true;el.hidden=true;$('pad').hidden=false;paused=false;think('You put the phone down. Pick it up again to start over.',3500)};$('chw').textContent=NMX(C.from||'Unknown');{const pu=portraitFor(C.from||'Unknown'),d=$('chw').previousElementSibling;d.style.cssText=pu?'width:30px;height:30px;border-radius:50%;background:#1a1420 url('+pu+') center top/cover;flex:none':''}L.innerHTML='';O.innerHTML='';let i=0;
   const add=(cls,t)=>{const d=document.createElement('div');d.className='cb '+cls;d.textContent=NMX(t);L.appendChild(d);L.scrollTop=L.scrollHeight};
   const typing=(ms,f)=>{const d=document.createElement('div');d.className='cb them typing';d.textContent='…';L.appendChild(d);L.scrollTop=L.scrollHeight;setTimeout(()=>{d.remove();f()},ms)};
-  const step=()=>{if(i>=C.script.length){O.innerHTML='<button class="btn main" id="chX">Put the phone down</button>';$('chX').onclick=()=>{el.hidden=true;$('pad').hidden=false;paused=false;done&&done()};return}
+  const step=()=>{if(tok.dead)return;if(i>=C.script.length){O.innerHTML='<button class="btn main" id="chX">Put the phone down</button>';$('chX').onclick=()=>{el.hidden=true;$('pad').hidden=false;paused=false;done&&done()};return}
     const s=C.script[i];if(s.t){i++;typing(Math.min(1600,500+s.t.length*18),()=>{add('them',s.t);setTimeout(step,250)});return}
     if(s.ask){const ord=shuffle(s.ask.map((_,k)=>k));O.innerHTML=ord.map(k=>`<button class="btn chopt" data-k="${k}">${NMX(s.ask[k].t)}</button>`).join('');
       O.querySelectorAll('.chopt').forEach(b=>b.onclick=()=>{const a=s.ask[+b.dataset.k];O.innerHTML='';add('me',a.t);if(a.ok){i++;typing(900,()=>{add('them',a.resp||'Good.');if(a.why)add('them sys',a.why);setTimeout(step,300)})}else{missed();typing(900,()=>{add('them',a.resp||'No.');add('them sys',a.why);setTimeout(step,300)})}})}};
@@ -7260,7 +7277,64 @@ function coldOpen(c,done){const C0=COLD[c.id];if(!C0||save.noCold){done();return
   el.onclick=()=>{if($('cdgo').style.opacity!=='1')return;el.hidden=true;el.onclick=null;$('pad').hidden=false;paused=false;done()}}
 function cine(t){if(save.noCold||mode!=='play'||!room||room.noplayer||((CHAPTERS[chI]||{}).wing||0)>=8){card(t);return}slog(t,'card');paused=true;const el=$('cine');el.hidden=false;
   $('cnroom').textContent=((CHAPTERS[chI]||{}).t||'').toUpperCase()+'  ·  ROOM '+(ri+1)+' / '+ROOMS.length;$('cntext').textContent=NMX(t);$('cngo').style.opacity=0;setTimeout(()=>$('cngo').style.opacity=1,1100);
-  el.onclick=()=>{if($('cngo').style.opacity!=='1')return;el.hidden=true;el.onclick=null;paused=false}}
+  el.onclick=()=>{if($('cngo').style.opacity!=='1')return;el.hidden=true;el.onclick=null;paused=!!(S||!$('chat').hidden||!$('call').hidden||!$('pm').hidden||!$('zoom').hidden||!$('grid').hidden)}}
+
+/* ===================== PORTRAITS ===================== */
+const PORTC={};const HEROP={JUNE:'drawJune',REMY:'drawRemy',MIRA:'drawMira',SLOANE:'drawSloane',COLE:'drawCole',JUNO:'drawJuno',HALE:'drawHale',NELL:'drawBallerina'};
+const NPCP={'Dr. Marlowe':['#4a3a3a','#8a8a8a'],'Dr. Voss':['#2a3a4a','#c8c0b0'],'Dr. Rook':['#3a3a4a','#2a1a10'],'Dr. Gray':['#5a5a6a','#d8d8dc'],'Dr. Vane':['#5a2a3a','#1a1210'],'Dr. Ines Rook':['#3a3a4a','#2a1a10']};
+function hashC(s){let h=0;for(const c of String(s))h=(h*33+c.charCodeAt(0))>>>0;const pal=['#5a3a4a','#3a4a5a','#4a5a3a','#6a4a2a','#3a3a6a','#5a5a3a','#2a4a4a','#6a3a5a'],hp=['#2a1a10','#5a3a2a','#c8a060','#1a1a1a','#8a5a3a','#d8d8dc'];return[pal[h%pal.length],hp[(h>>3)%hp.length]]}
+function portraitFor(who){who=String(who||'');if(PORTC[who]!==undefined)return PORTC[who];let url=null;
+  try{if(/^(the phone|the note|second viewing)/i.test(who)||who.includes(':')){PORTC[who]=null;return null}
+    const W0=240,H0=300;ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,W0,H0);
+    const up=who.toUpperCase().replace(/[^A-Z ]/g,' ').trim().split(/\s+/);const hero=Object.keys(HEROP).find(k=>up[0]===k&&!(k==='JUNE'&&up.length>1));
+    const hf=hero&&window[HEROP[hero]];if(typeof hf==='function'){ctx.setTransform(9,0,0,9,0,0);hf(2.5,9,1,0,false,false)}
+    else{let col;for(const C of (typeof CASES!=='undefined'?CASES:[]))if(C.who===who)col=[C.pc,C.ph];col=col||NPCP[who]||hashC(who);
+      if(/^THE (TROUPE|FAMILY|BOARD)/i.test(who)){ctx.setTransform(3.4,0,0,3.4,0,-(FLOOR-80)*3.4);[[16,hashC(who+'a')],[36,hashC(who+'b')],[56,hashC(who+'c')]].forEach(([x,c])=>patron(x,FLOOR,{c:c[0],hair:c[1]}))}
+      else{ctx.setTransform(10,0,0,10,0,-(FLOOR-64)*10);patron(12,FLOOR,{c:col[0],hair:col[1]})}}
+    const pc=document.createElement('canvas');pc.width=W0;pc.height=H0;pc.getContext('2d').drawImage(cv,0,0,W0,H0,0,0,W0,H0);url=pc.toDataURL();ctx.restore()}catch(e){try{ctx.restore()}catch(_){}url=null}
+  PORTC[who]=url;return url}
+
+/* ===================== TYPEWRITER ===================== */
+let typeTok=0;
+function typeInto(el,text,cps,done){const tok=el._tk=(el._tk||0)+1;const g=typeTok;el.textContent='';let i=0;const step=()=>{if(tok!==el._tk||g!==typeTok)return;i=Math.min(text.length,i+Math.max(1,Math.round(cps/30)));el.textContent=text.slice(0,i);if(i<text.length)setTimeout(step,33);else done&&done()};step();return()=>{if(tok!==el._tk||g!==typeTok)return;el._tk++;el.textContent=text;done&&done()}}
+
+/* ===================== PHONE CALLS ===================== */
+const CALLX={
+ ch1:"They gave you a number at intake, {NAME}. Do you want to know what it is?",ch2:"Every scale in this building was set against you. Did you notice they all read zero?",ch3:"I'm in the archive. One of the jars has your handwriting on the label.",
+ as1:"You picked up. Good. Nobody else in the building can hear this phone.",as2:"Marlowe isn't on the stand today. He's in the room with you. Don't turn around.",
+ ch4:"The elevator is coming back up. It's empty. It isn't supposed to be.",ch5:"The Engine skipped a beat when you walked in. It's never done that.",rs1:"Voss is watching the monitor. On the monitor, you're on the phone. In a different room.",
+ rs2:"Same study, second time. Last time, you didn't answer this call. Do you remember what happened?",ch6:"You're out in the tail now. Far from the mean. It gets quiet out here, doesn't it?",
+ d1:"Every crib in the nursery has a name card. I just read yours.",d2:"The teacher turned around today. Only for a second.",d3:"Someone is moving the pieces upstairs. I think they're moving you next.",dv1:"The vanity lights flicker when you lie. They're flickering now.",
+ g1:"There's an extra chair in Vane's office. She told me it's for you.",g2:"The Machine printed a thought just now. It was in your voice.",g3:"The basement door was open. Nobody opens the basement door.",g4:"The tape recorder has been running for 41 sessions. In 32 of them, you're the one talking.",
+ cn1:"Mom set an extra plate. Nobody knows who it's for.",cn2:"This is the crisis line. Wait. I'm the one who called you.",
+ m1:"The district turned again last night. Your street is gone. Your window is still there.",m2:"Your reflection blinked first. Did you see it?",m3:"The Ministry has your file open. The photo isn't you.",cu1:"I counted the lit windows. There's one more than there are people.",
+ e1:"The missing file? I have it. Your name is on page one.",e2:"The gala's guest list has your name on it twice.",e3:"The nameplate on the stand was filed down. I can still read the first letter.",
+ c1:"The diner closes at dawn. You've worked here every night since 1987. Haven't you noticed?",c2:"Last call. The man in the window raised his glass to you.",cr1:"Your chart says you'll meet yourself on April 17th. I already have.",
+ ens1:"The audience of one bought their ticket years ago. The seat number matches your birthday.",ens2:"Opening night. The seat behind the glass isn't empty anymore.",
+ dx0:"The man in the chair spoke today. One sentence. It was your name.",dx2:"Turn on the radio, detective. You're already on it.",dx3:"Every clock stopped at 4:17. Mine too. What does yours say?",dx4:"She poured two drinks tonight. One for you.",dx5:"Another paper plane. This one has a return address.",dx6:"The mirrors in her hall stopped reflecting her. They reflect you now.",dx7:"His heart rate matches yours. Exactly. Even now.",dxz:"Case zero. I'm calling from the address in the file. Look out your window."};
+const CALLEND=["Then the line goes dead. Under the static, someone is breathing.","Click. The dial tone sounds a little like a heartbeat.","\"Don't tell anyone I called.\" Click.","A second voice whispers \"4:17\" just before the line cuts.","The call log says this call lasted zero seconds.","\"I'll call again.\" They don't hang up. You do."];
+
+const CALLERS=[
+ {who:'Dr. Marlowe',tag:'INSTITUTE EXT. 417',open:["June. Don't hang up. I only have a minute before they trace this.","You weren't supposed to wake up yet, {NAME}. The test isn't finished.","Every phone in this building rings for you eventually."]},
+ {who:'Dr. Gray',tag:'THE NURSERY',open:["The dolls are asking for you. They say you used to play with them.","Shh. If you answer quietly, the house won't hear us.","I've been watching you grow up. You were always my favorite subject."]},
+ {who:'Dr. Vane',tag:'SESSION 41',open:["You missed our session. I kept your chair warm.","I'm calling because something you said last time doesn't add up.","Remy, you're not in trouble. I just need you to remember something."]},
+ {who:'The Glass Ministry',tag:'OFFICIAL LINE',open:["This is a courtesy call from the Ministry. Your citizenship is under review.","Please hold. A clerk will verify which version of you is speaking.","The Ministry has noticed you looking at the windows."]},
+ {who:'Dr. Vale',tag:'BOARD HEARING',open:["This call may be recorded for the hearing. It always is.","The board has one more question for the witness.","Sloane, I know you're there. I can hear the rain on your end."]},
+ {who:'The Man in the Coat',tag:'PAYPHONE · 1987',open:["Kid. Don't hang up. I've been calling this number for forty years.","I'm what happens if you stop. Answer my question and maybe you won't.","Last call, Cole. Same as every night."]},
+ {who:'Mara',tag:'BACKSTAGE',open:["Places in five. But first, a question from the director.","The audience of one wants to know if you're paying attention.","Juno, the ghost light just flickered. Someone's on stage."]},
+ {who:'Dr. Rook',tag:'SUPERVISION LINE',open:["Hale. Supervision check-in. Don't make me ask twice.","I'm behind the glass. I can see your hands shaking.","Quick question, detective. Then go back to your case."]}];
+function callerFor(){const w=((CHAPTERS[chI]||{}).wing)||0;return CALLERS[Math.min(w,7)]}
+function callRun(vm,done){const CL=callerFor(),r=evRound();paused=true;$('pad').hidden=true;const el=$('call');el.hidden=false;el.classList.toggle('vm',!!vm);
+  $('clwho').textContent=CL.who.toUpperCase();$('cltag').textContent=vm?'1 NEW VOICEMAIL':'INCOMING CALL · '+CL.tag;const p=portraitFor(CL.who);$('climg').style.backgroundImage=p?`url(${p})`:'none';
+  const L=$('clline'),O=$('clo'),F=$('clfb');O.innerHTML='';F.textContent='';
+  const cid=(CHAPTERS[chI]||{}).id,cx=CALLX[cid];save.calls=save.calls||{};const first=cx&&!save.calls[cid];if(first){save.calls[cid]=1;persist()}
+  const lines=vm?["You didn't pick up, {NAME}. I'll ask anyway."]:(first?[CL.open[Math.floor(Math.random()*CL.open.length)],cx]:[CL.open[Math.floor(Math.random()*CL.open.length)]]);lines.forEach(l=>slog(CL.who+' (phone): '+NMX(l)));
+  const finish=(had)=>{const w=evWord();const msg=w?(had?'"Good. Here\'s something for you: ':'"Wrong. But here\'s something anyway: ')+w+'." ('+save.ev.n+' of '+FRAG.length+' words)':'"You already know everything I know." Click.';
+    let skip=typeInto(L,NMX(msg),40,()=>{O.innerHTML='<button class="btn main" id="clEnd">Hang up</button>';$('clEnd').onclick=()=>{el.hidden=true;$('pad').hidden=false;paused=false;think(CALLEND[Math.floor(Math.random()*CALLEND.length)],5000);done&&done()}});L.onclick=()=>skip()};
+  const ask=()=>{if(!r){finish(true);return}let skip=typeInto(L,NMX(r.say),45,()=>{const ord=r.opts.map((_,i)=>i);O.innerHTML=ord.map(i=>`<button class="btn clopt" data-i="${i}">${r.opts[i].t}</button>`).join('');let miss=false;
+      O.querySelectorAll('.clopt').forEach(b=>b.onclick=()=>{const o=r.opts[+b.dataset.i];if(o.ok){O.innerHTML='';F.textContent=o.why||'';save.weak=save.weak||{};if(!miss)save.weak[r.evF]=Math.max(0,(save.weak[r.evF]||0)-1);else save.weak[r.evF]=(save.weak[r.evF]||0)+1;persist();setTimeout(()=>finish(!miss),300)}else{miss=true;missed(.4);b.disabled=true;b.classList.add('used');F.textContent=o.why||''}})});L.onclick=()=>skip()};
+  let k=0;const intro=()=>{if(k>=lines.length){ask();return}const sk=typeInto(L,NMX(lines[k++]),40,()=>setTimeout(intro,900));L.onclick=()=>sk()};
+  setTimeout(intro,vm?300:900)}
 
 const CHAPTERS=[
  {id:'ch1',n:1,t:'Intake',s:'Scales, norms, mean and skew, standard scores, SEM',rooms:ROOMS1,recall:RECALL1,end:'fall',next:'Chapter 2, The Calibration Floor, is next.'},
@@ -7318,7 +7392,7 @@ let mode='hub',ri=0,room=ROOMS1[2],cam=0,T=0,hot=null,caughtT=0,endT=0,roomT=0,h
 const P={x:110,y:FLOOR-58,w:22,h:58,vx:0,vy:0,on:false,face:1,step:0,carry:null};
 const fade={a:0,dir:0,cb:null};
 function fadeTo(cb){if(fade.dir)return;fade.dir=1;fade.cb=cb}
-function loadRoom(i){closeSession&&closeSession();{const c=document.getElementById('chat');if(c&&!c.hidden){c.hidden=true;paused=false}}lastF=null;trail=[];ri=i;room=ROOMS[i];P.carry=null;room.init();evInit();{const ct=room.card||DCARDS[room.name];if(ct&&!save.run['c_'+room.name]){save.run['c_'+room.name]=1;setTimeout(()=>SV?card('SECOND VIEWING. Something here has changed. '+ct):cine(ct),700)}}$('pad').classList.toggle('onlight',!!room.toy);$('skipPill').hidden=true;applySettings();P.x=room.spawn;P.y=FLOOR-58;P.vx=P.vy=0;save.ch=chI;save.room=i;persist();cam=Math.max(0,Math.min(room.w-W,P.x+11-W*.45));roomT=0;hintLvl=0;$('bHint').classList.remove('pulse')}
+function loadRoom(i){closeSession&&closeSession();artTrim();typeTok++;for(const id of ['chat','call','zoom','grid','cine','skip','pm']){const c=document.getElementById(id);if(c&&!c.hidden){c.hidden=true;if(chatRun.tok)chatRun.tok.dead=true}}paused=false;$('pad').hidden=false;lastF=null;trail=[];ri=i;room=ROOMS[i];P.carry=null;room.init();evInit();{const ct=room.card||DCARDS[room.name];if(ct&&!save.run['c_'+room.name]){save.run['c_'+room.name]=1;setTimeout(()=>SV?card('SECOND VIEWING. Something here has changed. '+ct):cine(ct),700)}}$('pad').classList.toggle('onlight',!!room.toy);$('skipPill').hidden=true;applySettings();P.x=room.spawn;P.y=FLOOR-58;P.vx=P.vy=0;save.ch=chI;save.room=i;persist();cam=Math.max(0,Math.min(room.w-W,P.x+11-W*.45));roomT=0;hintLvl=0;$('bHint').classList.remove('pulse')}
 function respawn(x){P.x=x;P.y=FLOOR-58;P.vx=P.vy=0;if(P.carry){P.carry.held=false;P.carry.x=x+40;P.carry.fy=FLOOR;P.carry=null}}
 function caught(){if(mode!=='play')return;mode='caught';caughtT=55}
 const overlap=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
@@ -7339,6 +7413,7 @@ function pmClose(){$('pm').hidden=true;paused=false}
 $('bPause').onclick=pmOpen;$('pmRes').onclick=pmClose;
 $('pmLog').onclick=()=>{const L=(save.slog||[]).slice().reverse();const el=$('pmlog');el.style.display=el.style.display==='block'?'none':'block';el.innerHTML=L.length?L.map(x=>`<p class="${x.c}">${String(x.t).replace(/</g,'&lt;')}</p>`).join(''):'<p>Nothing yet.</p>'};
 $('pmCard').onclick=()=>{const ct=room&&(room.card||DCARDS[room.name]);pmClose();if(ct)card(NMX(ct))};
+$('pmRestart').onclick=()=>{pmClose();try{delete save.run['ev_'+room.name]}catch(e){}P.carry=null;respawn(room.spawn);fadeTo(()=>loadRoom(ri))};
 $('pmHint').onclick=()=>{pmClose();hint()};$('pmFiles').onclick=()=>{$('pm').hidden=true;toggleJournal(true)};$('pmSkip').onclick=()=>{$('pm').hidden=true;$('skip').hidden=false;paused=true};
 
 function updatePlay(){
@@ -7488,7 +7563,7 @@ function frame(){
   requestAnimationFrame(frame);try{frameBody()}catch(e){console.error(e);if(fade.dir&&fade.a>=1){fade.dir=-1}}
 }
 function frameBody(){
-  T++;ctx.setTransform(R,0,0,R,0,0);
+  T++;{const hd=$('hud');const v=S?'hidden':'';if(hd.style.visibility!==v)hd.style.visibility=v}ctx.setTransform(R,0,0,R,0,0);
   if(!paused){
     if(mode==='play'&&!fade.dir){updatePlay();if(!S)evTick();if(room.warp)room.warp=Math.max(0,room.warp-.0006)}
     if(mode==='caught'){caughtT--;if(caughtT<=0){respawn(room.spawn);room.reset&&room.reset();mode='play'}}
@@ -7502,7 +7577,7 @@ function frameBody(){
   if(fade.a>0){ctx.fillStyle=`rgba(0,0,0,${fade.a})`;ctx.fillRect(0,0,W,H)}
 }
 showHub();
-window.__o={daysLeft,bcPlay,loadRoom,startChapter,startEnd,P,get save(){return save},get mode(){return mode},get room(){return room},get ch(){return chI},get CH(){return CHAPTERS}};
+window.__o={callRun,portraitFor,openSession,evFreeX,get ri(){return ri},get paused(){return paused},daysLeft,bcPlay,loadRoom,startChapter,startEnd,P,get save(){return save},get mode(){return mode},get room(){return room},get ch(){return chI},get CH(){return CHAPTERS}};
 requestAnimationFrame(frame);
 try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }
