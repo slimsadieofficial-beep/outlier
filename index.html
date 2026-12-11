@@ -156,7 +156,7 @@ h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;margin:0
 .phh{padding:10px 14px;border-bottom:1px solid #22262e;color:#f4eee0;font:700 16px Karla,sans-serif;display:flex;align-items:center;gap:8px}.phd{width:10px;height:10px;border-radius:50%;background:#ff5f6f;box-shadow:0 0 8px #ff5f6f}
 #chl{flex:1;overflow-y:auto;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
 .cb{max-width:82%;padding:8px 12px;border-radius:16px;font:15px/1.35 Karla,sans-serif}.cb.them{align-self:flex-start;background:#22262e;color:#e8eef4;border-bottom-left-radius:4px}.cb.me{align-self:flex-end;background:#2a6fd6;color:#fff;border-bottom-right-radius:4px}
-.cb.sys{background:transparent;color:#9be7b0;font-size:13px;padding:0 6px}.cb.lock{color:#8a8070;font:12px/1.3 'Courier New',monospace;letter-spacing:.04em}.cb.frag{background:#17130b;color:#f0dca0;border:1px solid #c9a24a;border-radius:6px;font:13px/1.45 'Courier New',monospace;box-shadow:0 0 14px rgba(201,162,74,.25);animation:fragin .6s ease-out}@keyframes fragin{from{opacity:0;transform:translateY(6px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}.cb.typing{color:#9ab8d8;letter-spacing:.2em}
+.cb.sys{background:transparent;color:#9be7b0;font-size:13px;padding:0 6px}.cbn{display:block;font:800 10px Karla,sans-serif;letter-spacing:.1em;text-transform:uppercase;opacity:.65;margin-bottom:2px}.cb.draft{opacity:.78;outline:1px dashed rgba(255,255,255,.55);outline-offset:-3px}.cbd{display:block;font:italic 10px Karla,sans-serif;opacity:.7;margin-top:3px;text-align:right}.cb.lock{color:#8a8070;font:12px/1.3 'Courier New',monospace;letter-spacing:.04em}.cb.frag{background:#17130b;color:#f0dca0;border:1px solid #c9a24a;border-radius:6px;font:13px/1.45 'Courier New',monospace;box-shadow:0 0 14px rgba(201,162,74,.25);animation:fragin .6s ease-out}@keyframes fragin{from{opacity:0;transform:translateY(6px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}.cb.typing{color:#9ab8d8;letter-spacing:.2em}
 #cho{padding:8px 10px;display:flex;flex-direction:column;gap:6px;border-top:1px solid #22262e;min-height:40px}#cho .btn{text-align:left;font-size:15px}
 #bc.recap{background:radial-gradient(ellipse at 50% 40%,#1a1420,#040306 75%)}
 .myst{max-height:62vh;overflow:auto;text-align:left;margin-bottom:10px}.myst .mk{font:16px/1.4 Karla,sans-serif;color:#e8e0d0;margin:0 0 8px;padding-left:12px;border-left:2px solid #c0203f}.myst .mq{font:italic 600 20px/1.3 'Cormorant Garamond',serif;color:#ffd166;margin:10px 0 0}
@@ -8291,7 +8291,7 @@ const P={x:110,y:FLOOR-58,w:22,h:58,vx:0,vy:0,on:false,face:1,step:0,carry:null}
 const fade={a:0,dir:0,cb:null};
 function fadeTo(cb){if(fade.dir)return;fade.dir=1;fade.cb=cb}
 function driftSet(i){try{const d=$('drift');const c=CHAPTERS[chI]||{};if(mode==='hub'||!c||(c.wing||0)>=8||ROOMS.length<2){d.style.background='none';return}const f=Math.max(0,Math.min(1,i/(ROOMS.length-1)));const r=Math.round(255-185*f),g=Math.round(165-35*f),b=Math.round(90+165*f),a=(.06+.06*f).toFixed(3);d.style.background=`radial-gradient(ellipse at 50% 45%,rgba(${r},${g},${b},${(a*.4).toFixed(3)}),rgba(${r},${g},${b},${a}))`}catch(e){}}
-function loadRoom(i){closeSession&&closeSession();npcReset();setTimeout(()=>{lblPick();foldPick()},0);setTimeout(()=>driftSet(i),0);artTrim();rareSpot=null;setTimeout(()=>{try{rulesCheck();ambCheck();amb2Check()}catch(e){}},80);setTimeout(()=>{try{rareSpawn()}catch(e){}},50);typeTok++;for(const id of ['chat','call','zoom','grid','cine','skip','pm','brew','trk','phone']){const c=document.getElementById(id);if(c&&!c.hidden){c.hidden=true;if(chatRun.tok)chatRun.tok.dead=true}}paused=false;$('pad').hidden=false;lastF=null;trail=[];ri=i;room=ROOMS[i];P.carry=null;room.init();evInit();{const ct=room.card||DCARDS[room.name];if(ct&&!save.run['c_'+room.name]){save.run['c_'+room.name]=1;setTimeout(()=>SV?card('SECOND VIEWING. Something here has changed. '+ct):cine(ct),700)}}$('pad').classList.toggle('onlight',!!room.toy);$('skipPill').hidden=true;applySettings();P.x=room.spawn;P.y=FLOOR-58;P.vx=P.vy=0;save.ch=chI;save.room=i;persist();cam=Math.max(0,Math.min(room.w-W,P.x+11-W*.45));roomT=0;hintLvl=0;$('bHint').classList.remove('pulse')}
+function loadRoom(i){closeSession&&closeSession();npcReset();setTimeout(()=>{lblPick();foldPick()},0);setTimeout(()=>driftSet(i),0);artTrim();rareSpot=null;setTimeout(()=>{try{rulesCheck();ambCheck();amb2Check();outCheck()}catch(e){}},80);setTimeout(()=>{try{rareSpawn()}catch(e){}},50);typeTok++;for(const id of ['chat','call','zoom','grid','cine','skip','pm','brew','trk','phone']){const c=document.getElementById(id);if(c&&!c.hidden){c.hidden=true;if(chatRun.tok)chatRun.tok.dead=true}}paused=false;$('pad').hidden=false;lastF=null;trail=[];ri=i;room=ROOMS[i];P.carry=null;room.init();evInit();{const ct=room.card||DCARDS[room.name];if(ct&&!save.run['c_'+room.name]){save.run['c_'+room.name]=1;setTimeout(()=>SV?card('SECOND VIEWING. Something here has changed. '+ct):cine(ct),700)}}$('pad').classList.toggle('onlight',!!room.toy);$('skipPill').hidden=true;applySettings();P.x=room.spawn;P.y=FLOOR-58;P.vx=P.vy=0;save.ch=chI;save.room=i;persist();cam=Math.max(0,Math.min(room.w-W,P.x+11-W*.45));roomT=0;hintLvl=0;$('bHint').classList.remove('pulse')}
 function respawn(x){P.x=x;P.y=FLOOR-58;P.vx=P.vy=0;if(P.carry){P.carry.held=false;P.carry.x=x+40;P.carry.fy=FLOOR;P.carry=null}}
 function caught(){if(mode!=='play')return;mode='caught';caughtT=55}
 const overlap=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
@@ -8366,7 +8366,7 @@ function drawRoom(t){
 
 /* ---------- chapter endings ---------- */
 const TAILNUMS=['+2.8','−3.2','+3.4','−2.6','+4.1','−3.9','+2.5','+3.1','−2.9','+3.7','−4.4','+2.7'];
-function startEnd(){if(mode==='end')return;try{if((CHAPTERS[chI]||{}).id!=='fin'){sndPlay('fx-droneheart.mp3',AU.fx,.7)||sfx('figure')}}catch(e){}try{bcPrewarm()}catch(e){}mode='end';$('skipPill').hidden=true;$('thought').classList.remove('on');endT=0;$('pad').hidden=true;$('bAct').classList.remove('hot');save.active=false;save.room=0;persist()}
+function startEnd(){if(mode==='end')return;try{outSend(1)}catch(e){}try{if((CHAPTERS[chI]||{}).id!=='fin'){sndPlay('fx-droneheart.mp3',AU.fx,.7)||sfx('figure')}}catch(e){}try{bcPrewarm()}catch(e){}mode='end';$('skipPill').hidden=true;$('thought').classList.remove('on');endT=0;$('pad').hidden=true;$('bAct').classList.remove('hot');save.active=false;save.room=0;persist()}
 function drawFall(t){
   ctx.fillStyle=grad(0,H,'#0a0c0e','#020203');ctx.fillRect(0,0,W,H);
   const k=Math.min(1,endT/320),jy=60+k*300,rot=endT*.03;
@@ -8452,7 +8452,8 @@ function startChapter(c,roomI,freshRun){
   cv.style.filter=SV?'hue-rotate(165deg) saturate(.8) contrast(1.06)':'';
   const go=()=>{loadRoom(roomI||0);mode='play'};const C0=CHAPTERS[c];save.bc=save.bc||{n:0,seen:[]};
   const story=freshRun&&!SV&&(C0.wing||0)<8&&C0.id!=='board'&&!save.done[C0.id];const bc=()=>{if(story&&save.bc.n<BCAST.length){const k=save.bc.n++;save.bc.seen.push(k);persist();bcPlay(k,go)}else go()};
-  const nm=()=>{if(save.name===undefined){$('pad').hidden=true;askName(()=>{$('pad').hidden=false;story?coldOpen(C0,bc):go()})}else story?coldOpen(C0,bc):go()};nm();
+  const intro=!SV&&(C0.wing||0)<8&&C0.id!=='board'&&!!COLD[C0.id];
+  const nm=()=>{if(save.name===undefined){$('pad').hidden=true;askName(()=>{$('pad').hidden=false;intro?coldOpen(C0,bc):bc()})}else intro?coldOpen(C0,bc):bc()};nm();
 }
 $('bMap').onclick=()=>fadeTo(()=>showHub());
 $('sLeave').onclick=()=>closeSession();
@@ -8650,12 +8651,59 @@ const AMB2={ch1:['Dr. Marlowe',"Your intake photo came out blurry. Third time th
  cn1:['Dr. Vane',"Your mother called my office. She asked for you by a name I've never heard."],cn2:['Mom',"Your line's been busy all night. Who are you saving now?"],
  dv1:['Mara',"The vanity in my dressing room is gone. That mirror was the only thing that knew my face."],cu1:['Dr. Rook',"Count the windows again, Mira. Then count the people behind them."],cr1:['The Glass Ministry',"NOTICE: Your sign has been reassigned. Please update your records."]};
 function whenFree(f,n){n=n||0;const free=mode==='play'&&!paused&&$('chat').hidden&&$('call').hidden&&!S;if(free)f();else if(n<60&&(mode==='play'||mode==='caught'))setTimeout(()=>whenFree(f,n+1),2500)}
+
+/* Her character texts people on her own: not answers, just how she feels. A '—' draft was never delivered. */
+const HEROW={0:'June',1:'June',2:'Remy',3:'Mira',4:'Sloane',5:'Cole',6:'Juno',7:'Hale'};
+function heroName(){const c=CHAPTERS[chI]||{};return HEROW[c.wing||0]||'June'}
+const OUT={
+ ch1:[['Mom',"They took my phone at intake and gave it back an hour later. There are texts on it I didn't send."],['Mom',"I'm okay. The band on my wrist says +3.1. Everyone else's says zero. Is that bad?"]],
+ ch2:[['Notes to self',"Things that are real: my name. The cart. The light. Things I'm not sure about: everything they measure."],['Mom',"They keep checking if I'm consistent. I am. That's what scares them."]],
+ ch3:[['Unknown',"Who keeps leaving my file open on the desk?"],['Mom',"There's a jar in the archive with my handwriting on the label. Call me. Please—",1]],
+ as1:[['Notes to self',"Don't answer the night phone. Don't answer the night phone. Don't"],['Unknown',"Fine. You were right about the test. Send the next page."]],
+ as2:[['Dr. Marlowe',"You looked at me like you knew me in there."],['Notes to self',"He didn't blink once. Not once in forty years."]],
+ ch4:[['Mom',"Did I ever sign anything? Consent forms? When I was little?"],['Notes to self',"The elevator only goes down. I'm starting to like it down here. That's the part that worries me."]],
+ ch5:[['Notes to self',"If I'm a number, I want to be an honest one."],['Mom',"I'm not average. I'm not crazy either. I'm just far from the middle."]],
+ rs1:[['Dr. Voss',"Who is the other participant in your study?"],['Notes to self',"N = 1. I counted. It's me."]],
+ rs2:[['Unknown',"Stop changing the conditions on me."],['Mom',"I think somebody has been running an experiment on me my whole life. I think it might be—",1]],
+ ch6:[['Notes to self',"The outliers aren't dangerous. They're just lonely out here."],['Mom',"Found the edge of the curve. It's quiet. You'd hate it. I don't."]],
+ d1:[['Mom',"Did you keep my old crib? Did you ever write my name on it?"],['Notes to self',"The dolls look at the window like they're waiting for someone to come home."]],
+ d2:[['Dr. Gray',"Why does the teacher never turn around?"],['Notes to self',"I passed every stage. I don't remember growing up."]],
+ d3:[['Unknown',"Someone is moving the dolls from outside the house. Is it you?"],['Mom',"I'm taller than the doorframe now. I don't know when that happened."]],
+ dv1:[['Notes to self',"Make me beautiful for whoever is coming. No. Make me real."],['Dr. Gray',"Stop measuring me. I'm done being a chart."]],
+ g1:[['Mom',"New counselor. She keeps an empty chair. I keep looking at it."],['Dr. Vane',"Thank you for not asking why I sat facing the mirror."]],
+ g2:[['Notes to self',"Thought, feeling, behavior. Something feeds my thoughts into a machine and I just do the behavior."],['Mom',"I said the true thing out loud today. Nobody died."]],
+ g3:[['Notes to self',"The basement smells like Grandpa's house."],['Dr. Vane',"I found the box of things I refused to feel. I opened—",1]],
+ g4:[['Dr. Vane',"Is the tape recorder for you or for me?"],['Notes to self',"Last session. I almost said goodbye to the chair."]],
+ cn1:[['Mom',"Why does every clock in the painting say 4:17?"],['Mom',"I'm not coming to dinner. It's not because of you. It's not not because of you."]],
+ cn2:[['Notes to self',"Every caller tonight sounds a little like me. I keep them on the line anyway."],['Unknown',"Line 3 called again. I stayed. I always stay."]],
+ m1:[['Notes to self',"Woke up in a new neighborhood. My face in the window is a stranger's. Be kind to her."],['The Glass Ministry',"My name is Mira. Write that down somewhere it can't rotate."]],
+ m2:[['Notes to self',"My reflection disagreed with me today. It was right."],['Unknown',"Which one of me do you keep texting?"]],
+ m3:[['The Glass Ministry',"I'm not filling out the form. My culture isn't a checkbox."],['Notes to self',"They summoned me. I came. I'm still here. That counts."]],
+ cu1:[['Notes to self',"Every window is awake at 4:17. So am I."],['Mom',"Somebody counted the lit windows and got one too many. It was mine."]],
+ e1:[['Dr. Vale',"Is this board real, or am I the only member?"],['Notes to self',"Do no harm. Say it until it's a habit, not a slogan."]],
+ e2:[['Notes to self',"Don't go to the party. Don't go to the party. Went to the party."],['Dr. Vale',"I held the line tonight. Nobody clapped. That's how you know."]],
+ e3:[['Unknown',"Who filed my name off the witness stand?"],['Dr. Vale',"I'll testify. Even about you. Even about—",1]],
+ c1:[['Notes to self',"Graveyard shift. Same booth, same coffee, same man in a coat. I'm not scared. I'm curious."],['Mom',"I think I've been in the wrong job since '87. I wasn't born in '87."]],
+ c2:[['The Man in the Coat',"Stop sitting in the corner booth. Please."],['Notes to self',"Last call. I didn't drink. I just listened."]],
+ cr1:[['Notes to self',"My horoscope says I'll meet my future tonight. I hope I like him."],['The Man in the Coat',"I think I know who you are. I'm going to keep going anyway."]],
+ ens1:[['Mara',"Who's in the seat? Just tell me if it's someone I know."],['Notes to self',"Rehearsal went fine. Fine is the word I use when I can't feel my hands."]],
+ ens2:[['Notes to self',"Opening night. Breathe. Hit the mark. Don't look past the lights."],['Mara',"I looked. I'm not sor—",1]],
+ dx0:[['Dr. Rook',"First case. The man won't talk. I keep talking to fill the silence. Is that wrong?"],['Notes to self',"Listen longer than is comfortable. Then a little longer."]],
+ dx2:[['Dr. Rook',"The radio said my badge number. Twice."],['Notes to self',"The voices aren't the scariest part. The quiet after is."]],
+ dx3:[['Notes to self',"My watch stopped at 4:17 too. I'm not putting that in the report."],['Dr. Rook',"Everyone's clock stops somewhere. I found where his did."]],
+ dx4:[['Notes to self',"I have a tab at this bar. I don't drink. Whose tab is it?"],['Mom',"Saw someone who reminded me of Dad today. I was gentle with him. I wasn't with Dad."]],
+ dx5:[['Notes to self',"Every paper plane is addressed to me. I haven't opened one."],['Dr. Rook',"He's not bad. He's a kid in a room built for someone else's brain."]],
+ dx6:[['Notes to self',"The mirrors are taking notes. I'm taking notes on the mirrors."],['Unknown',"Which face is the real one? Asking for me."]],
+ dx7:[['Dr. Rook',"Nine days, no sleep. His heart is going too fast. So is mine, watching him."],['Notes to self',"Brought him down slow. Brought myself down slower."]],
+ dxz:[['Dr. Rook',"Case #0 has my address on it."],['Notes to self',"Every case had my handwriting in it. I'm still the one who solves them—",1]]};
+function outSend(k){try{const c=CHAPTERS[chI]||{},L=OUT[c.id];if(!L||!L[k]||SV)return;save.out=save.out||{};const key=c.id+k;if(save.out[key])return;save.out[key]=1;persist();const [to,t,dr]=L[k];msgLog(to,t,dr?'draft':'me');if(k===0)toast('📱 '+heroName()+' → '+NMX(to)+': '+NMX(t).slice(0,44)+(t.length>44?'…':''))}catch(e){}}
+function outCheck(){try{const c=CHAPTERS[chI];if(!c||!OUT[c.id]||SV||(c.wing||0)>=8)return;const at=ROOMS.length>3?2:1;if(ri!==at)return;later(()=>whenFree(()=>outSend(0)),20000)}catch(e){}}
 function rulesCheck(){try{const c=CHAPTERS[chI];if(save.rules||!c||SV||(c.wing||0)>=8||ri!==0)return;save.rules=1;persist();
   later(()=>whenFree(()=>{["Three rules, {NAME}. Learn them now. They'll keep you alive in here.","One. Gold marks what matters. When two colors split apart around someone, they're lying.","Two. Your reflection is always half a second behind you. Always.","Three. The phone only rings when no one is watching."].forEach(t=>msgLog('Unknown',t,'amb'));meReply('Unknown',"Who made these rules? And why should I trust you?");phoneBadge((save.unread||0)+4);sfx('buzz');const b=$('bPhone');b.classList.remove('buzz');void b.offsetWidth;b.classList.add('buzz');toast('📱 Unknown: Three rules. Learn them now.')}),9000)}catch(e){}}
 function amb2Check(){try{const c=CHAPTERS[chI];if(!c||SV||(c.wing||0)>=8)return;const A=AMB2[c.id];if(!A)return;const at=Math.max(2,Math.floor(ROOMS.length/2));if(ri!==at)return;save.amb2=save.amb2||{};if(save.amb2[c.id])return;save.amb2[c.id]=1;persist();
   later(()=>whenFree(()=>{msgLog(A[0],A[1],'amb');meReply(A[0]);phoneBadge((save.unread||0)+1);sfx('buzz');const b=$('bPhone');b.classList.remove('buzz');void b.offsetWidth;b.classList.add('buzz');toast('📱 '+NMX(A[0])+': '+NMX(A[1]).slice(0,48)+(A[1].length>48?'…':''))}),7000)}catch(e){}}
 function phoneStamp(){const d=new Date();return d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}
-function msgLog(from,text,kind){try{save.msgs=save.msgs||[];const c=NMX(from||'Unknown'),t=NMX(text);const L=save.msgs[save.msgs.length-1];if(L&&L.c===c&&L.t===t)return;save.msgs.push({c,t,k:kind||'text',ts:phoneStamp(),ch:(CHAPTERS[chI]||{}).t||''});if(save.msgs.length>500)save.msgs.splice(0,save.msgs.length-500);persist()}catch(e){}}
+function msgLog(from,text,kind){try{save.msgs=save.msgs||[];const c=NMX(from||'Unknown'),t=NMX(text);const L=save.msgs[save.msgs.length-1];if(L&&L.c===c&&L.t===t)return;const o={c,t,k:kind||'text',ts:phoneStamp(),ch:(CHAPTERS[chI]||{}).t||''};if(kind==='me'||kind==='draft')o.n=heroName();save.msgs.push(o);if(save.msgs.length>500)save.msgs.splice(0,save.msgs.length-500);persist()}catch(e){}}
 function callLogAdd(who,tag,lines,vm){try{save.calls2=save.calls2||[];save.calls2.push({c:who,tag,lines:lines.map(NMX),vm:!!vm,ts:phoneStamp(),ch:(CHAPTERS[chI]||{}).t||''});if(save.calls2.length>150)save.calls2.splice(0,save.calls2.length-150);persist()}catch(e){}}
 function phoneBadge(n){const b=$('bPhone');if(!b)return;save.unread=n==null?(save.unread||0):n;b.dataset.n=save.unread>0?save.unread:'';b.classList.toggle('unread',save.unread>0)}
 function ambCheck(){try{const c=CHAPTERS[chI];if(!c||SV||(c.wing||0)>=8||ri!==1)return;const A=AMB[c.id];save.amb=save.amb||{};if(!A||save.amb[c.id])return;save.amb[c.id]=1;persist();
@@ -8664,7 +8712,7 @@ let phTab='msg',phThread=null;
 function phoneOpen(){if(mode!=='play'&&mode!=='caught'&&mode!=='hub')return;const el=$('phone');el.hidden=false;phPrev=paused;paused=true;phoneBadge(0);persist();phRender()}
 let phPrev=false;
 function phRender(){const B=$('phb'),H0=$('phT');const M=save.msgs||[],CL=(save.calls2||[]).slice().reverse();$('phTabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===phTab));
-  if(phTab==='msg'&&phThread){H0.textContent=phThread;const L=M.filter(m=>m.c===phThread);let lastCh='';B.innerHTML=L.map(m=>{const sep=m.ch!==lastCh?`<p class="phsep">${m.ch||''}</p>`:'';lastCh=m.ch;return sep+`<div class="cb ${m.k==='me'?'me':m.k==='frag'?'them frag':'them'}">${esc(m.t)}</div>`}).join('')||'<p class="phe">No messages.</p>';B.scrollTop=B.scrollHeight;$('phBack').hidden=false;return}
+  if(phTab==='msg'&&phThread){H0.textContent=phThread;const L=M.filter(m=>m.c===phThread);let lastCh='';B.innerHTML=L.map(m=>{const sep=m.ch!==lastCh?`<p class="phsep">${m.ch||''}</p>`:'';lastCh=m.ch;return sep+(m.k==='me'||m.k==='draft'?`<div class="cb me${m.k==='draft'?' draft':''}">${m.n?`<b class="cbn">${esc(m.n)}</b>`:''}${esc(m.t)}${m.k==='draft'?'<i class="cbd">not delivered</i>':''}</div>`:`<div class="cb ${m.k==='frag'?'them frag':'them'}">${esc(m.t)}</div>`)}).join('')||'<p class="phe">No messages.</p>';B.scrollTop=B.scrollHeight;$('phBack').hidden=false;return}
   $('phBack').hidden=true;
   if(phTab==='msg'){H0.textContent='Messages';const by={};M.forEach((m,i)=>{by[m.c]={m,i}});const th=Object.values(by).sort((a,b)=>b.i-a.i);
     B.innerHTML=th.length?th.map(({m})=>`<button class="phrow" data-c="${esc(m.c)}"><span class="pav" style="background-image:url(${portraitFor(m.c)||''})"></span><span class="pt"><b>${esc(m.c)}</b><i>${esc(m.t)}</i></span><small>${m.ts}</small></button>`).join(''):'<p class="phe">No messages yet. They\'ll show up here as people reach you.</p>';
@@ -8676,7 +8724,7 @@ $('phBack').onclick=()=>{phThread=null;phRender()};
 $('phX').onclick=()=>{$('phone').hidden=true;paused=mode==='hub'?false:phPrev};
 $('bPhone').onclick=phoneOpen;$('hPhone').onclick=phoneOpen;setTimeout(()=>phoneBadge(),300);
 
-window.__o={driftSet,betrayReady,evInit,get npcList(){return npcList},get npcSay(){return npcSay},amb2Check,ARC,sfx,AU,SYN,phoneOpen,msgLog,ambCheck,reportOpen,reportData,cue,ripple,wingMood,bcPrewarm,brewRun,trkRun,good,albumOpen,burnOpen,burnCheck,rareGive,get BR(){return BR},get TR(){return TR},get T(){return T},mediaSync,get MED(){return MED},saveCode,readCode,callRun,portraitFor,openSession,evFreeX,get ri(){return ri},get paused(){return paused},daysLeft,bcPlay,loadRoom,startChapter,startEnd,P,get save(){return save},get mode(){return mode},get room(){return room},get ch(){return chI},get CH(){return CHAPTERS}};
+window.__o={outCheck,outSend,get SVv(){return SV},driftSet,betrayReady,evInit,get npcList(){return npcList},get npcSay(){return npcSay},amb2Check,ARC,sfx,AU,SYN,phoneOpen,msgLog,ambCheck,reportOpen,reportData,cue,ripple,wingMood,bcPrewarm,brewRun,trkRun,good,albumOpen,burnOpen,burnCheck,rareGive,get BR(){return BR},get TR(){return TR},get T(){return T},mediaSync,get MED(){return MED},saveCode,readCode,callRun,portraitFor,openSession,evFreeX,get ri(){return ri},get paused(){return paused},daysLeft,bcPlay,loadRoom,startChapter,startEnd,P,get save(){return save},get mode(){return mode},get room(){return room},get ch(){return chI},get CH(){return CHAPTERS}};
 requestAnimationFrame(frame);
 try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }
