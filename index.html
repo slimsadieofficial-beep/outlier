@@ -3665,7 +3665,7 @@ const ARTS=['n_abhall','n_clipboards','n_twinwait','n_domes','n_dressing','n_ele
 function art(k){let i=ART[k];if(!i){i=new Image();i.src='art/'+k+'.webp';ART[k]=i}i._t=T;return i.complete&&i.naturalWidth?i:null}
 function artTrim(){try{const ks=Object.keys(ART);if(ks.length<=14)return;ks.sort((a,b)=>(ART[a]._t||0)-(ART[b]._t||0));for(const k of ks.slice(0,ks.length-14)){if(T-(ART[k]._t||0)<300)continue;try{ART[k].src=''}catch(e){}delete ART[k]}}catch(e){}}
 /* art loads on demand now, to save phone memory */
-function artCover(k,w){const im=art(k);if(!im)return false;const need=W+(w-W)*.25+4,h=FLOOR+40,s=Math.max(h/im.height,need/im.width),iw=im.width*s,ih=im.height*s;if(room&&room._flip){ctx.save();ctx.translate(cam*.75-2+iw,0);ctx.scale(-1,1);ctx.drawImage(im,0,FLOOR+40-ih,iw,ih);ctx.restore()}else ctx.drawImage(im,cam*.75-2,FLOOR+40-ih,iw,ih);return true}
+let artMap=null;function artCover(k,w){const im=art(k);if(!im)return false;const pr=String(k).startsWith('r_'),need=W+(w-W)*.25+4,h=pr?H:FLOOR+40,s=Math.max(h/im.height,need/im.width),iw=im.width*s,ih=im.height*s;artMap={k,ox:cam*.75-2,oy:(pr?H:FLOOR+40)-ih,iw,ih,flip:!!(room&&room._flip)};if(room&&room._flip){ctx.save();ctx.translate(cam*.75-2+iw,0);ctx.scale(-1,1);ctx.drawImage(im,0,artMap.oy,iw,ih);ctx.restore()}else ctx.drawImage(im,cam*.75-2,artMap.oy,iw,ih);return true}
 function artAt(k,ax,o){o=o||{};const im=art(k);if(!im)return;const h=o.h||FLOOR+36,s=h/im.height,iw=im.width*s,x=ax-iw/2+(cam+W/2-ax)*(o.p==null?.3:o.p);ctx.save();ctx.globalAlpha=o.a==null?1:o.a;ctx.drawImage(im,x,FLOOR+36-h+(o.dy||0),iw,h);ctx.restore()}
 function prism(w,t,cg,cr){const R=room;let cov=false;if(R.art){paperBg(w,cg||'#d9dadd',cr||'#8c9098','rgba(255,255,255,.3)',t);cov=artCover(R.art,w);if(cov){ctx.fillStyle='rgba(250,246,240,.2)';ctx.fillRect(cam-10,0,W+20,H)}}else paperBg(w,cg||'#d9dadd',cr||'#8c9098','rgba(255,255,255,.3)',t);(R.feat||[]).forEach(f=>artAt(f[0],f[1],f[2]));if(R.feat&&R.feat.length){ctx.fillStyle='rgba(250,246,240,.14)';ctx.fillRect(cam-10,0,W+20,H)}const b=room.bloom||0;if(b>0){ctx.save();ctx.globalAlpha=b*.55;for(let i=0;i<w/180;i++)wash(i*180+90,120+(i%3)*60,170,110,['#ffb3d1','#ffe29a','#9fe7dc','#c4b3ff','#ffc9a8'][i%5]);ctx.restore()}}
 function crumbler(list,t){list.forEach(p=>{if(p.gone>0){p.gone--;if(!p.gone)p.k=0}})}
@@ -6135,9 +6135,53 @@ function drawHale(x,y,face,t,moving,air){const cx=x+11,by=y+58;ctx.save();ctx.tr
   ctx.fillStyle='#d9b99c';ctx.beginPath();ctx.arc(1,-54,7.5,0,7);ctx.fill();
   ctx.fillStyle='#3a2618';ctx.beginPath();ctx.moveTo(-8,-54);ctx.quadraticCurveTo(-8,-64,1,-64);ctx.quadraticCurveTo(10,-64,9,-56);ctx.quadraticCurveTo(3,-60,-3,-58);ctx.lineTo(-6,-51);ctx.closePath();ctx.fill();
   ctx.fillStyle='#1a1210';ctx.beginPath();ctx.arc(5,-54,1.2,0,7);ctx.fill();ctx.restore()}
+
+/* Living paintings: small motions placed on each painting so the room breathes on its own.
+   Points are fractions of the picture (x,y). */
+const LIVE={
+ r_hotline:[['glow',.27,.23,90,'255,214,140',.35,1],['rain',.6,.05,.95,.33],['steam',.58,.3]],
+ r_darkroom:[['wash','255,40,40',.06],['glow',.5,.04,160,'255,60,60',.25,0],['drip',.15,.55],['drip',.29,.6]],
+ r_signalbox:[['blink',.085,.27,'255,60,60',90],['blink',.085,.36,'80,255,120',130],['blink',.28,.3,'255,60,60',70],['blink',.24,.64,'255,190,60',110],['glow',.63,.12,60,'255,220,150',.3,1],['glow',.75,.15,50,'255,220,150',.25,1]],
+ r_trainyard:[['glow',.37,.18,110,'220,240,220',.25,0],['blink',.2,.56,'255,60,60',80],['blink',.33,.58,'80,255,120',120],['blink',.27,.55,'255,190,60',100],['blink',.7,.6,'255,60,60',95],['fog',.62]],
+ r_courtroom:[['shaft',.12,0,.42,.65],['tick',.64,.24]],
+ r_bellcurve:[['twinkle',0,0,1,.3],['flies',.2,.55,.8,.8]],
+ r_toytrain:[['shaft',.15,0,.45,.6],['motes',.2,.2,.8,.7]],
+ r_dollhouselab:[['glow',.5,.12,90,'255,230,170',.35,1],['blink',.73,.37,'255,40,40',60],['ghost',.1,.3,.4,.62]],
+ r_nurserydoor:[['glow',.45,.4,120,'255,240,190',.3,0],['sway',.77,.18]],
+ r_greenhouse:[['shaft',.4,0,.7,.7],['leaves',.55,.1,.95,.5]],
+ r_testbooth:[['blink',.39,.33,'255,90,60',70],['blink',.41,.33,'255,200,60',90],['blink',.43,.33,'80,220,255',110],['blink',.45,.33,'255,90,60',60],['glow',.53,.34,40,'140,255,180',.2,1]],
+ r_familytree:[['shaft',0,.1,.25,.7],['motes',.05,.2,.4,.7]],
+ r_dinner:[['flash',.72,.1,.8,.32],['glow',.51,.12,100,'255,210,140',.3,1],['rain',.72,.1,.8,.32]],
+ r_judges:[['beams',.3,.1,.72,.45],['glow',.18,.56,50,'255,214,140',.3,1],['glow',.82,.56,50,'255,214,140',.3,1]],
+ r_flyloft:[['beams',.65,.05,.95,.6],['sway',.32,.08],['sway',.66,.12]],
+ r_hearing:[['shaft',.1,0,.5,.6],['motes',.3,.3,.7,.7]],
+ r_growthchart:[['glow',.72,.35,120,'255,230,170',.25,0],['motes',.6,.2,.85,.6]],
+ r_evidence:[['swing',.45,.1],['motes',.3,.15,.6,.6]],
+ r_bedroom:[['glow',.56,.48,70,'150,200,255',.45,2],['blinds',.05,.02,.27,.28]],
+ r_examroom:[['cone',.48,0,.35,.85],['motes',.35,.05,.6,.8]],
+ r_supervision:[['glow',.28,.33,90,'255,214,140',.3,1],['glow',.5,.36,50,'140,255,160',.3,1],['ghost',.58,.3,.82,.58]]};
+function liveArt(k,t){const L=LIVE[k],m=artMap;if(!L||!m)return;const X=f=>m.ox+(m.flip?1-f:f)*m.iw,Y=f=>m.oy+f*m.ih,sw=m.iw,sh=m.ih;ctx.save();
+  for(const e of L){const ty=e[0];
+   if(ty==='glow'){const fl=e[6]===1?(Math.random()<.02?.4:1)*(.85+.15*Math.sin(t*.07)):e[6]===2?.6+.4*Math.sin(t*.05):(.8+.2*Math.sin(t*.03));glowDot(X(e[1]),Y(e[2]),e[3],`rgba(${e[4]},${e[5]*fl})`)}
+   else if(ty==='blink'){const on=(t%e[4])<e[4]*.55;if(on)glowDot(X(e[1]),Y(e[2]),18,`rgba(${e[3]},.85)`)}
+   else if(ty==='wash'){ctx.fillStyle=`rgba(${e[1]},${e[2]*(.7+.3*Math.sin(t*.02))})`;ctx.fillRect(cam,0,W,H)}
+   else if(ty==='rain'){ctx.strokeStyle='rgba(200,220,240,.25)';ctx.lineWidth=1;const x0=X(e[1]),x1=X(e[3]),y0=Y(e[2]),y1=Y(e[4]),a=Math.min(x0,x1),b=Math.max(x0,x1);for(let i=0;i<14;i++){const x=a+((i*53.7+t*.3)%(b-a)),y=y0+((i*37+t*(1.2+i%3*.4))%(y1-y0));line(x,y,x,Math.min(y1,y+10))}}
+   else if(ty==='steam'){ctx.strokeStyle='rgba(235,235,235,.18)';ctx.lineWidth=2;for(let i=0;i<2;i++){const o=Math.sin(t*.04+i*2)*4,x=X(e[1])+i*6;ctx.beginPath();ctx.moveTo(x,Y(e[2]));ctx.quadraticCurveTo(x+o,Y(e[2])-14,x-o,Y(e[2])-28);ctx.stroke()}}
+   else if(ty==='drip'){const p=(t*.6+e[1]*999)%140;if(p<120){ctx.fillStyle='rgba(150,20,30,.7)';ctx.fillRect(X(e[1]),Y(e[2])+p*.6,2,4)}}
+   else if(ty==='fog'){ctx.fillStyle='rgba(200,210,220,.07)';for(let i=0;i<3;i++){const x=cam+((t*(.2+i*.1)+i*300)%(W+400))-200;ctx.beginPath();ctx.ellipse(x,Y(e[1])+i*14,220,22,0,0,7);ctx.fill()}}
+   else if(ty==='shaft'||ty==='beams'||ty==='cone'){ctx.globalCompositeOperation='lighter';if(ty==='cone'){const cx=X(e[1]),w=e[3]*sw/2,a=.05+.02*Math.sin(t*.05)+(Math.random()<.01?-.04:0);ctx.fillStyle=`rgba(255,226,160,${a})`;ctx.beginPath();ctx.moveTo(cx-20,Y(e[2]));ctx.lineTo(cx-w,Y(e[4]));ctx.lineTo(cx+w,Y(e[4]));ctx.lineTo(cx+20,Y(e[2]));ctx.fill()}
+     else{const n=ty==='beams'?4:2;for(let i=0;i<n;i++){const x0=X(e[1]+(e[3]-e[1])*(i+.5)/n),a=.035+.025*Math.sin(t*.02+i*1.3);ctx.fillStyle=`rgba(255,236,190,${a})`;ctx.beginPath();ctx.moveTo(x0-12,Y(e[2]));ctx.lineTo(x0+12,Y(e[2]));ctx.lineTo(x0+60+(ty==='beams'?Math.sin(t*.01+i)*30:0),Y(e[4]));ctx.lineTo(x0+20+(ty==='beams'?Math.sin(t*.01+i)*30:0),Y(e[4]));ctx.fill()}}ctx.globalCompositeOperation='source-over'}
+   else if(ty==='motes'||ty==='flies'||ty==='twinkle'||ty==='leaves'){const x0=X(e[1]),x1=X(e[3]),y0=Y(e[2]),y1=Y(e[4]),a=Math.min(x0,x1),b=Math.max(x0,x1);for(let i=0;i<(ty==='twinkle'?20:12);i++){const ph=t*(ty==='leaves'?.4:.15)+i*77;let x=a+((i*97.3+ph*(ty==='leaves'?.3:.5))%(b-a)),y=y0+((i*61.7+(ty==='leaves'?ph:Math.sin(ph*.03)*20+ph*.1))%(y1-y0));
+      if(ty==='twinkle'){const v=Math.max(0,Math.sin(t*.05+i*2.1));ctx.fillStyle=`rgba(255,255,240,${v*.7})`;ctx.fillRect(x,y,2,2)}else if(ty==='flies'){const v=Math.max(0,Math.sin(t*.04+i));glowDot(x,y,7,`rgba(255,240,140,${v*.7})`)}else if(ty==='leaves'){ctx.fillStyle='rgba(190,140,60,.6)';ctx.save();ctx.translate(x,y);ctx.rotate(t*.03+i);ctx.fillRect(-3,-1.5,6,3);ctx.restore()}else{ctx.fillStyle=`rgba(255,248,230,${.12+.1*Math.sin(t*.05+i)})`;ctx.fillRect(x,y,2,2)}}}
+   else if(ty==='flash'){const p=t%720;if(p<6||(p>12&&p<16)){ctx.fillStyle='rgba(220,230,255,.14)';ctx.fillRect(cam,0,W,H)}}
+   else if(ty==='ghost'){const a=.18*(.5+.5*Math.sin(t*.013));ctx.fillStyle=`rgba(10,16,24,${a})`;const x0=X(e[1]),x1=X(e[3]);ctx.fillRect(Math.min(x0,x1),Y(e[2]),Math.abs(x1-x0),Y(e[4])-Y(e[2]))}
+   else if(ty==='sway'||ty==='swing'){const x=X(e[1]),y=Y(e[2]),r=Math.sin(t*.02+e[1]*9)*(ty==='swing'?.18:.06);ctx.save();ctx.translate(x,0);ctx.rotate(r);ctx.strokeStyle='rgba(30,26,22,.35)';ctx.lineWidth=2;line(0,0,0,y);ctx.restore();if(ty==='swing')glowDot(x+Math.sin(r)*-y,y+16,70,'rgba(255,226,160,.18)')}
+   else if(ty==='tick'){const x=X(e[1]),y=Y(e[2]),a=Math.floor(t/60)*Math.PI/30;ctx.strokeStyle='rgba(30,20,10,.7)';ctx.lineWidth=1.5;line(x,y,x+Math.sin(a)*16,y-Math.cos(a)*16)}
+   else if(ty==='blinds'){const a=.04+.03*Math.sin(t*.01);ctx.fillStyle=`rgba(200,210,255,${a})`;for(let i=0;i<8;i++)ctx.fillRect(X(e[1]),Y(e[2])+i*(Y(e[4])-Y(e[2]))/8,X(e[3])-X(e[1]),3)}}
+  ctx.restore()}
 /* Pareidolia: now and then, a pair of eyes in the dark of the painting. Gone before you're sure. */
 function pareido(k,t){let h=0;for(const c of String(k)+(room&&room.name||''))h=(h*31+c.charCodeAt(0))|0;h=Math.abs(h);const per=1300+h%500,ph=(t+h)%per;if(ph>46||mode!=='play')return;const a=Math.sin(ph/46*Math.PI)*.3,x=cam+120+(h*97)%(W-240),y=70+(h*53)%(FLOOR-220);ctx.save();ctx.globalAlpha=a;[-11,11].forEach(dx=>{ctx.fillStyle='#e8e0d0';ctx.beginPath();ctx.ellipse(x+dx,y,6,2.4,0,0,7);ctx.fill();ctx.fillStyle='#120c0c';ctx.beginPath();ctx.arc(x+dx+1,y,1.6,0,7);ctx.fill()});ctx.restore()}
-function caseBg(w,t,k,o){o=o||{};ctx.fillStyle=grad(0,H,'#161a20','#06080a');ctx.fillRect(0,0,w,H);if(k)artCover(k,w);ctx.fillStyle=`rgba(6,10,14,${o.dim==null?.4:o.dim})`;ctx.fillRect(cam-10,0,W+20,H);pareido(k||'x',t);if(o.rain!==false){ctx.strokeStyle='rgba(170,190,210,.14)';ctx.lineWidth=1;for(let i=0;i<30;i++){const x=cam+((i*83+t*3)%W),y=(i*59+t*11)%H;line(x,y,x-5,y+16)}}}
+function caseBg(w,t,k,o){o=o||{};ctx.fillStyle=grad(0,H,'#161a20','#06080a');ctx.fillRect(0,0,w,H);artMap=null;if(k)artCover(k,w);const pr=String(k||'').startsWith('r_');ctx.fillStyle=`rgba(6,10,14,${pr?Math.min(.34,o.dim==null?.4:o.dim):(o.dim==null?.4:o.dim)})`;ctx.fillRect(cam-10,0,W+20,H);if(pr)liveArt(k,t);pareido(k||'x',t);if(o.rain!==false){ctx.strokeStyle='rgba(170,190,210,.14)';ctx.lineWidth=1;for(let i=0;i<30;i++){const x=cam+((i*83+t*3)%W),y=(i*59+t*11)%H;line(x,y,x-5,y+16)}}}
 const SYMS=[{t:'DEPRESSED MOOD, MOST OF THE DAY',ok:1},{t:'NO INTEREST IN THINGS HE USED TO LOVE (ANHEDONIA)',ok:1},{t:'AWAKE AT 3 A.M. EVERY NIGHT (INSOMNIA)',ok:1},{t:'TIRED ALL THE TIME (FATIGUE)',ok:1},{t:'"I\'M WORTHLESS" (WORTHLESSNESS)',ok:1},{t:'CAN\'T CONCENTRATE AT WORK',ok:1},{t:'"I\'M LEFT-HANDED."',ok:0,w:'Not a symptom. Just a fact about him.'},{t:'"I LIKE JAZZ."',ok:0,w:'A preference, not a symptom.'}];
 const DUR=[{label:'A MAJOR DEPRESSIVE EPISODE',d:1,why:'MDD: at least 5 symptoms for at least 2 weeks.'},{label:'A MANIC EPISODE',d:0,why:'Mania: at least 1 week (or any length if hospitalized).'},{label:'PTSD',d:2,why:'PTSD: symptoms for MORE than 1 month.'},{label:'GENERALIZED ANXIETY DISORDER',d:3,why:'GAD: excessive worry more days than not, for at least 6 months.'},{label:'SCHIZOPHRENIA',d:3,why:'Schizophrenia: continuous signs for at least 6 months (with 1 month of active symptoms).'}];
 const DOORS=['1 WEEK','2 WEEKS','1 MONTH +','6 MONTHS'];
@@ -6535,7 +6579,23 @@ const CASES=[
   twist:"Bipolar I. The heart slows. Mine doesn't. Dr. Rook closes the file and turns it toward me. Under PATIENT, on all seven cases, the same name. HALE."},
  ch:{t:'Case #7: The Furnace Heart',s:'Mania (DIGFAST), mood episode durations, bipolar I vs. II vs. cyclothymia, lithium',endArt:'d_heart',caseTag:'CASE #7',endLine:"Seven cases. One patient. Case #0 is open.",next:"Case #0 and the Case Board are open."}}
 ];
-const ROOMS31=[dsmCatch(CASES[0]),dsmSort(CASES[0]),dsmLine(CASES[0])],ROOMS32=[dsmCatch(CASES[1]),dsmSort(CASES[1]),dsmLine(CASES[1])],ROOMS33=[dsmCatch(CASES[2]),dsmSort(CASES[2]),dsmLine(CASES[2])],ROOMS34=[dsmCatch(CASES[3]),dsmSort(CASES[3]),dsmLine(CASES[3])],ROOMS35=[dsmCatch(CASES[4]),dsmSort(CASES[4]),dsmLine(CASES[4])],ROOMS36=[dsmCatch(CASES[5]),dsmSort(CASES[5]),dsmLine(CASES[5])];
+
+/* Case files: the same three-room shape, but the middle rooms play differently case to case */
+const CASEMIX={c2:{s:'bridge'},c3:{c:'scale'},c4:{s:'change'},c5:{s:'weight'},c6:{s:'eye'},c7:{c:'scale'},c0:{s:'align'}};
+function caseKeys(r,K){const s0=r.solved.bind(r),w0=r.win.bind(r);r.dsm=1;r.solved=function(){return !!save.run[K]||s0()};r.win=function(m){save.run[K]=1;persist();w0(m)};return r}
+function caseCatch(C){const m=(CASEMIX[C.id]||{}).c;if(m!=='scale')return dsmCatch(C);const K=C.id+'_sym';
+  const cfg={name:C.rooms[0],get art(){return C.art},dim:.55,col:C.col,files:[K],title:C.title,th:C.th,card:C.card+" Tonight the symptoms come in crates. Carry only the real ones onto the evidence plates.",
+    hints:["Tap a crate to lift it, carry it to a plate and tap to set it down. Only a true criterion symptom stays on a plate. "+C.need+" plates."].concat((C.hints||[]).slice(1)),
+    dials:Array.from({length:C.need},(_,i)=>({q:'EVIDENCE PLATE '+(i+1)+': A REAL SYMPTOM',o:['x'],a:0})),crates:C.syms.map(s=>s.t),
+    accept:t=>!!(C.syms.find(s=>s.t===t)||{}).ok,why:t=>((C.syms.find(s=>s.t===t)||{}).w||'Not a criterion symptom.'),done:C.doneTxt};
+  return caseKeys(pzWeight(cfg),K)}
+function caseSort(C){const m=(CASEMIX[C.id]||{}).s;if(!m)return dsmSort(C);const S=C.sort,K=C.id+'_time';
+  const H0={bridge:"Each tile over the drop is one file. Turn its crank until it names where the file belongs, then step on. A wrong answer won't hold you.",change:"Read every file and where it was filed. Pull the cord. When the lights come back, one file has been moved. Find it.",weight:"The answers are crates. Carry the right one onto each file's plate. A wrong one slides off.",eye:"A light sweeps the room. For each file, hide behind the screen that names where it belongs.",align:"The answers float as scattered letters. Find the spot where the right one lines up for each file, then look."}[m];
+  const base={name:C.rooms[1],get art(){return S.art},dim:.55,col:C.col,files:[K],title:S.title,th:S.th,card:S.card,hints:[H0].concat((S.hints||[]).slice(1)),done:S.doneTxt};
+  let r;if(m==='eye'||m==='align'){base.loops=S.cards.map(c=>({scene:c.t,o:S.zones,a:c.z,why:c.why,miss:c.hint}));r=m==='eye'?pzEye(base):pzAlign(base)}
+  else{base.dials=S.cards.map(c=>({q:c.label,o:S.zones,a:c.z}));r=m==='bridge'?pzBridge(base):m==='change'?pzChange(base):pzWeight(base)}
+  return caseKeys(r,K)}
+const ROOMS31=[caseCatch(CASES[0]),caseSort(CASES[0]),dsmLine(CASES[0])],ROOMS32=[caseCatch(CASES[1]),caseSort(CASES[1]),dsmLine(CASES[1])],ROOMS33=[caseCatch(CASES[2]),caseSort(CASES[2]),dsmLine(CASES[2])],ROOMS34=[caseCatch(CASES[3]),caseSort(CASES[3]),dsmLine(CASES[3])],ROOMS35=[caseCatch(CASES[4]),caseSort(CASES[4]),dsmLine(CASES[4])],ROOMS36=[caseCatch(CASES[5]),caseSort(CASES[5]),dsmLine(CASES[5])];
 
 /* ===================== THE CASE BOARD + CASE #0 ===================== */
 KC.Recall='#ff8f8f';
@@ -6610,7 +6670,7 @@ CASES.push({id:'c0',rooms:['halesroom','zeroelevator','observation'],col:'#ffd16
    {say:"Dr. Rook: 'And the clients behind the glass. What did each of them give?'",opts:[{k:'Specifier',t:"Informed consent to being observed and recorded",ok:1,resp:"'Every one. Unlike you.' She hands me a pen. 'Sign.'",why:"Clients must consent to observation and recording, and know their counselor is in training and supervised."},{k:'Specifier',t:"Nothing: trainees don't need it",why:"Clients always have the right to know and consent."},{k:'Specifier',t:"Only the supervisor's permission",why:"The client's consent is what matters."}]}],
   twist:"Rook opens the one-way glass. It was a door the whole time. On the other side, an empty chair, and a nameplate waiting to be filled in: ________, LICENSED PROFESSIONAL COUNSELOR."},
  ch:{t:'Case #0: Session Zero',s:'The finale: a memory check across all 8 areas, the eight floors, clinical supervision',endArt:'cb_ring',caseTag:'CASE #0',endLine:"HALE, rearranged, spells HEAL. It was never a case. It was a practicum. And you passed, {NAME}.",next:"The Case Board is complete. You're ready."}});
-const ROOMS37=[dsmCatch(CASES[6]),dsmSort(CASES[6]),dsmLine(CASES[6])];
+const ROOMS37=[caseCatch(CASES[6]),caseSort(CASES[6]),dsmLine(CASES[6])];
 [['d_radiobooth','d_tapes',null,'d_antenna','d_street'],['d_clockhall','d_kitchen',null,'d_train','d_clocks'],['d_lantern','d_cliff',null,'d_detox','d_alley'],['d_classroom','d_pages',null,'d_lockers','d_swings'],['d_maskhall','d_vanity',null,'d_ballroom','d_masks'],['d_furnace','d_carnN','d_carnD','d_seesaw','d_heart'],['cb_apt','cb_key',null,'cb_obs','cb_doors']].forEach((a,i)=>{const C=CASES[i];C.art=a[0];C.sort.art=a[1];C.sort.art2=a[2];C.line.art=a[3];C.ch.endArt=a[4]});
 
 /* ===================== SECOND VIEWING ===================== */
@@ -6767,7 +6827,7 @@ function pzBase(C,o){const K=C.file;return Object.assign({name:C.name,w:C.w||140
   baseSolids(){const s=solidsOf([[0,this.w]]);if(!this.solved())s.push({x:this.w-60,y:FLOOR-320,w:26,h:320});return s},
   solids(){return this.baseSolids()},far(t){},
   bg(t){caseBg(this.w,t,ROOMART[C.name]||C.art,{rain:!!C.rain,dim:C.dim==null?.5:C.dim});if(C.title)tb(300,96,360,NMX(C.title),10,C.col||'#9ad0e8')},
-  floor(){if(!this.solved())rr(this.w-60,FLOOR-320,26,320,4,'#2a3038');rect(0,FLOOR,this.w,H-FLOOR,'#14181e');rect(0,FLOOR,this.w,2,'rgba(154,184,216,.3)')},
+  floor(){if(!this.solved())rr(this.w-60,FLOOR-320,26,320,4,'#2a3038');if(String(ROOMART[C.name]||C.art||'').startsWith('r_')){ctx.fillStyle=grad(FLOOR,H,'rgba(8,8,12,.28)','rgba(4,4,8,.78)');ctx.fillRect(0,FLOOR,this.w,H-FLOOR);ctx.fillStyle=grad(FLOOR-18,FLOOR+4,'rgba(0,0,0,0)','rgba(0,0,0,.35)');ctx.fillRect(0,FLOOR-18,this.w,22)}else{rect(0,FLOOR,this.w,H-FLOOR,'#14181e');rect(0,FLOOR,this.w,2,'rgba(154,184,216,.3)')}},
   exitOpen(){return this.solved()}},o)}
 
 
@@ -6820,12 +6880,11 @@ const RPROPS={
  cutoffphone(t){const x=150;rr(x-12,FLOOR-4,24,5,2,'#1a1a20');glowDot(x,FLOOR-4,22,'rgba(160,200,255,'+(.35+.15*Math.sin(t*.04))+')')},
  signaldesk(t){const x=150;ctx.save();ctx.translate(x,FLOOR);ctx.rotate(-.35+Math.sin(t*.01)*.05);rr(-3,-60,6,60,2,'#b8322c');rr(-5,-66,10,8,2,'#c8c8c8');ctx.restore();rr(x-14,FLOOR-6,28,6,2,'#2a2a2e')},
  mseboard(t){const x=150;rr(x-10,FLOOR-30,20,4,1,'#6a4a2a');rr(x-10,FLOOR-4,20,4,1,'#6a4a2a');ctx.fillStyle='rgba(220,235,245,.4)';ctx.beginPath();ctx.moveTo(x-8,FLOOR-26);ctx.lineTo(x+8,FLOOR-26);ctx.lineTo(x,FLOOR-15);ctx.lineTo(x+8,FLOOR-4);ctx.lineTo(x-8,FLOOR-4);ctx.lineTo(x,FLOOR-15);ctx.closePath();ctx.fill();const f=(t%600)/600;ctx.fillStyle='#d8b070';ctx.beginPath();ctx.moveTo(x-6*(1-f),FLOOR-25+11*f);ctx.lineTo(x+6*(1-f),FLOOR-25+11*f);ctx.lineTo(x,FLOOR-16);ctx.fill();ctx.fillRect(x-6*f,FLOOR-4-6*f,12*f,6*f);if(t%10<6)ctx.fillRect(x-.5,FLOOR-15,1,10)},
- paranoialab(t){ctx.strokeStyle='rgba(200,180,140,.6)';ctx.lineWidth=1.2;line(60,120,330,128);[100,170,240,300].forEach((x,i)=>{const sw=Math.sin(t*.015+i)*.06;ctx.save();ctx.translate(x,122+i*1.6);ctx.rotate(sw);rr(-3,-4,6,10,1,'#a07a4a');rr(-14,4,28,32,1,'#f1e6dc');ctx.fillStyle='rgba(120,20,20,.55)';ctx.fillRect(-11,7,22,22);ctx.restore()})},
  rookconsult(t){const x=150;rr(x-28,FLOOR-30,56,30,3,'#3a2a1c');rr(x-26,FLOOR-58,52,28,3,'#c8c8c8');[-12,12].forEach(d=>{ctx.save();ctx.translate(x+d,FLOOR-44);ctx.rotate(t*.04);ctx.strokeStyle='#5a5a60';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,9,0,7);ctx.stroke();line(-9,0,9,0);line(0,-9,0,9);ctx.restore()})}};
 function propDraw(t){try{const f=room&&RPROPS[room.name];if(f&&mode==='play')f.call(room,t);foldDraw(t)}catch(e){}}
 
 /* ===================== NEW MECHANICS: no two neighbouring rooms play the same way ===================== */
-const MECHX={
+var MECHX={
  historyhall:{card:"A hall of portraits, one for every pioneer who decided how to measure a mind. Read every nameplate. Then pull the light cord. When the lights come back, something on this wall will be different.",h0:"Read every nameplate, then pull the cord by the entrance. When the lights come back, one plate is wrong. Walk to it and tap it."},
  raterloop:{card:"The judges' lamp sweeps the stage, looking for someone to score. Hide behind the screen that names the rater's mistake, and the light passes you by.",h0:"Stay out of the beam while you walk. Stand behind the screen that names what's happening and tap it to hide. The wrong screen won't hide you."},
  allportloop:{card:"A searchlight sweeps the block, looking for someone to blame. Hide behind the sign that names what you're watching, and it moves on.",h0:"Stay out of the beam while you walk. Stand behind the sign that names what's happening and tap it to hide. The wrong sign won't hide you."},
@@ -6836,7 +6895,7 @@ const MECHX={
  parsonsdesk:{card:"Crates of traits by the door, and a pressure plate under each question. Carry the true answer onto each plate. Only the truth is heavy enough to hold it down.",h0:"Tap a crate to pick it up. Carry it to a plate and tap to set it down. A wrong crate slides off. Tap a crate's empty spot to put it back."},
  fourrooms:{card:"The floor ends. Tiles hang over the dark, each turned by a crank. Every tile looks solid. Only a true answer will hold your weight.",h0:"Stand at a crank and tap to turn the tile in front of you. Then step onto it. If it's a lie, you fall."},
  changestages:{card:"The roof ends. Tiles hang over the drop, each turned by a crank. Every tile looks solid. Only a true answer will hold your weight.",h0:"Stand at a crank and tap to turn the tile in front of you. Then step onto it. If it's a lie, you fall."}};
-function mx(C){const X=MECHX[C.name];if(!X)return C;return Object.assign({},C,{card:X.card||C.card,hints:[X.h0].concat((C.hints||[]).filter(h=>!/\b(dials?|handle|switch|switches|levers?|flip|tumblers?)\b/i.test(h)))})}
+function mx(C){const X=MECHX&&MECHX[C.name];if(!X)return C;return Object.assign({},C,{card:X.card||C.card,hints:[X.h0].concat((C.hints||[]).filter(h=>!/\b(dials?|handle|switch|switches|levers?|flip|tumblers?)\b/i.test(h)))})}
 function txtWrap(t,x,y,w,size,col,font){const fs=Math.round(size*TS());ctx.font=(font||'700 ')+fs+'px Karla, sans-serif';ctx.textAlign='center';ctx.fillStyle=col;const L=wrapLines(NMX(t),w);L.forEach((l,i)=>ctx.fillText(l,x,y+i*fs*1.2));return L.length*fs*1.2}
 function loopCard(self,C,L,col){tb(cam+W/2-60,180,W-300,L.scene,10,col)}
 
@@ -6897,15 +6956,15 @@ function pzAlign(C){C=mx(C);const NL=C.loops.length;return pzBase(C,{w:1500,
 
 /* Counterweights: carry the true answer onto each plate */
 function pzWeight(C){C=mx(C);const N=C.dials.length,CW=112;return pzBase(C,{w:150+2*N*CW+120+N*175+150,
-  init(){this.th=trig(C.th||[]);const tx=new Set(C.dials.map(d=>d.o[d.a])),cr=C.dials.map(d=>({t:d.o[d.a]}));C.dials.forEach(d=>{const w=d.o.filter((o,k)=>k!==d.a&&!tx.has(o));if(w.length){const o=w[Math.floor(Math.random()*w.length)];tx.add(o);cr.push({t:o})}});
+  init(){this.th=trig(C.th||[]);const tx=new Set(C.dials.map(d=>d.o[d.a])),cr=C.crates?C.crates.map(t=>({t})):C.dials.map(d=>({t:d.o[d.a]}));if(!C.crates)C.dials.forEach(d=>{const w=d.o.filter((o,k)=>k!==d.a&&!tx.has(o));if(w.length){const o=w[Math.floor(Math.random()*w.length)];tx.add(o);cr.push({t:o})}});
     this.cr=shuffle(cr).map((c,k)=>Object.assign(c,{home:150+k*CW,at:-1}));this.held=null;this.on=C.dials.map(()=>null);this.slip=0;
-    if(this.solved())C.dials.forEach((d,i)=>{const c=this.cr.find(c=>c.t===d.o[d.a]&&c.at<0);if(c){c.at=i;this.on[i]=c}})},
+    if(this.solved())C.dials.forEach((d,i)=>{const c=this.cr.find(c=>(C.accept?C.accept(c.t):c.t===d.o[d.a])&&c.at<0);if(c){c.at=i;this.on[i]=c}})},
   px(i){return 150+this.cr.length*CW+120+i*175},
   cx(c){return c.at>=0?this.px(c.at):c.home},
   items(){if(this.solved())return[];if(!this.held)return this.cr.map(c=>({x:this.cx(c),y:FLOOR-80,act:()=>{if(c.at>=0){this.on[c.at]=null;c.at=-1}this.held=c}}));
     const it=C.dials.map((d,i)=>this.on[i]?null:{x:this.px(i),y:FLOOR-80,act:()=>this.place(i)}).filter(Boolean);it.push({x:this.held.home,y:FLOOR-80,act:()=>{this.held=null}});return it},
-  place(i){const c=this.held,d=C.dials[i];this.held=null;if(c.t===d.o[d.a]){c.at=i;this.on[i]=c;sfx('lever');if(this.on.every(Boolean)){this.win(C.done)}else think('The plate sinks under it. Somewhere in the wall, a bolt slides back.',3500)}else{missed(.6);this.slip=30;this.slipX=this.px(i);think("The plate won't hold it. '"+NMX(c.t)+"' slides off. It isn't the true weight for this one.",5000)}},
-  crate(x,y,c,lift){rr(x-52,y-66,104,66,5,lift?'#a8834c':'#8a6a3c');ctx.strokeStyle='rgba(40,26,12,.6)';ctx.lineWidth=2;ctx.strokeRect(x-52,y-66,104,66);rr(x-46,y-58,92,48,3,'rgba(244,234,210,.95)');txtWrap(c.t,x,y-43,86,9,'#2a1a0a')},
+  place(i){const c=this.held,d=C.dials[i];this.held=null;if(C.accept?C.accept(c.t):c.t===d.o[d.a]){c.at=i;this.on[i]=c;sfx('lever');if(this.on.every(Boolean)){this.win(C.done)}else think('The plate sinks under it. Somewhere in the wall, a bolt slides back.',3500)}else{missed(.6);this.slip=30;this.slipX=this.px(i);think("The plate won't hold it. '"+NMX(c.t)+"' slides off. "+(C.why?C.why(c.t):"It isn't the true weight for this one."),5500)}},
+  crate(x,y,c,lift){rr(x-52,y-66,104,66,5,lift?'#a8834c':'#8a6a3c');ctx.strokeStyle='rgba(40,26,12,.6)';ctx.lineWidth=2;ctx.strokeRect(x-52,y-66,104,66);rr(x-46,y-58,92,48,3,'rgba(244,234,210,.95)');txtWrap(c.t,x,y-(c.t.length>26?47:43),88,c.t.length>26?7.5:9,'#2a1a0a')},
   mid(t){this.bg(t);C.dials.forEach((d,i)=>{const x=this.px(i),held=!!this.on[i];tb(x,FLOOR-250,160,NMX(d.q),9,C.col||'#e0b45a');rect(x-2,FLOOR-210,4,150,'rgba(200,190,170,.2)');rr(x-52,FLOOR-8+(held?5:0),104,10,3,held?'#c9a24a':'#5a5a64');if(held)glowDot(x,FLOOR-2,40,'rgba(232,192,96,.4)')});
     for(let i=0;i<N;i++){const on=!!this.on[i];rr(this.w-96,FLOOR-290+i*36,30,10,3,on?'#c9a24a':'#7a3a3a')}
     this.cr.forEach(c=>{if(c===this.held)return;const x=this.cx(c);if(c.at<0){ctx.strokeStyle='rgba(232,192,96,.18)';ctx.strokeRect(c.home-52,FLOOR-66,104,66)}this.crate(x,FLOOR+(c.at>=0?5:0),c)});
