@@ -6834,7 +6834,7 @@ function mystShow(){const k=mystKnown();const el=$('bc');el.hidden=false;el.clas
 /* ===================== NEW GAME TYPES ===================== */
 /* Room backdrops: to swap a room's picture, add  roomName:'artKey'  here (file goes in art/artKey.webp and in ARTS). */
 const ROOMART={courtwall:'r_courtroom',curvegarden:'r_bellcurve',toytrain:'r_toytrain',mindlab:'r_dollhouselab',mahlerloop:'r_nurserydoor',fxdev:'r_greenhouse',mbtiwire:'r_testbooth',crisisline:'r_hotline',genogramwall:'r_familytree',clockyard:'r_trainyard',stancesloop:'r_dinner',raterloop:'r_judges',egowire:'r_flyloft',voshearing:'r_hearing',aceschart:'r_growthchart',datacrime:'r_evidence',cutoffphone:'r_bedroom',signaldesk:'r_signalbox',mseboard:'r_examroom',paranoialab:'r_darkroom',rookconsult:'r_supervision',controlroom:'n_glassrooms',twinrooms:'n_twinwait',surveyhall:'n_clipboards',fourrooms:'n_elevator',samplingroom:'n_domes',mediatorloop:'n_metronome',shaperoom:'n_abhall',maslowstairs:'n_stairs',dollvanity:'n_wigvanity',windowstreet:'n_market',allportloop:'n_bridge',zodiacdome:'n_zodiac',parsonsdesk:'n_guidance',careerfile:'n_departures',nightline:'n_departures',greenroom:'n_dressing',galabar:'n_partycurtain'};
-function pzBase(C,o){const K=C.file;return Object.assign({name:C.name,w:C.w||1400,c0:'#1a1e24',c1:'#06080a',spawn:60,card:C.card,hints:C.hints,
+function pzBase(C,o){const K=C.file;return Object.assign({cfg:C,name:C.name,w:C.w||1400,c0:'#1a1e24',c1:'#06080a',spawn:60,card:C.card,hints:C.hints,
   solved(){return !!save.run['pz_'+C.name]},win(msg){if(!save.run['pz_'+C.name])try{sfx('solved');stamp('ENTRY GRANTED','#e8e0d0',true);burst(50,35,'#e8e0d0',10)}catch(e){}save.run['pz_'+C.name]=1;persist();(C.files||[]).forEach(unlock);if(msg)think(NMX(msg),9000)},
   baseSolids(){const s=solidsOf([[0,this.w]]);if(!this.solved())s.push({x:this.w-60,y:FLOOR-320,w:26,h:320});return s},
   solids(){return this.baseSolids()},far(t){},
@@ -6894,6 +6894,166 @@ const RPROPS={
  mseboard(t){const x=150;rr(x-10,FLOOR-30,20,4,1,'#6a4a2a');rr(x-10,FLOOR-4,20,4,1,'#6a4a2a');ctx.fillStyle='rgba(220,235,245,.4)';ctx.beginPath();ctx.moveTo(x-8,FLOOR-26);ctx.lineTo(x+8,FLOOR-26);ctx.lineTo(x,FLOOR-15);ctx.lineTo(x+8,FLOOR-4);ctx.lineTo(x-8,FLOOR-4);ctx.lineTo(x,FLOOR-15);ctx.closePath();ctx.fill();const f=(t%600)/600;ctx.fillStyle='#d8b070';ctx.beginPath();ctx.moveTo(x-6*(1-f),FLOOR-25+11*f);ctx.lineTo(x+6*(1-f),FLOOR-25+11*f);ctx.lineTo(x,FLOOR-16);ctx.fill();ctx.fillRect(x-6*f,FLOOR-4-6*f,12*f,6*f);if(t%10<6)ctx.fillRect(x-.5,FLOOR-15,1,10)},
  rookconsult(t){const x=150;rr(x-28,FLOOR-30,56,30,3,'#3a2a1c');rr(x-26,FLOOR-58,52,28,3,'#c8c8c8');[-12,12].forEach(d=>{ctx.save();ctx.translate(x+d,FLOOR-44);ctx.rotate(t*.04);ctx.strokeStyle='#5a5a60';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,9,0,7);ctx.stroke();line(-9,0,9,0);line(0,-9,0,9);ctx.restore()})}};
 function propDraw(t){try{const f=room&&RPROPS[room.name];if(f&&mode==='play')f.call(room,t);foldDraw(t)}catch(e){}}
+
+/* ===================== NEW PUZZLE TYPES (her list, Dec 12) ===================== */
+function rotDraw(x,y,a,f){ctx.save();ctx.translate(x,y);ctx.rotate(a);f();ctx.restore()}
+
+/* 1. The balance beam: slide the counterweight to the notch that balances the score */
+function pzSeesaw(C){const N=C.dials.length,SP=320,X0=420;return pzBase(C,{w:X0+N*SP+300,
+ init(){this.th=trig(C.th||[]);const d=this.solved();this.v=C.dials.map(q=>d?q.a:0);this.lv=C.dials.map(()=>d);this.ang=C.dials.map(()=>d?0:-.3);this.tg=this.ang.slice();this.back=C.dials.map(()=>0)},
+ cx(i){return X0+i*SP},
+ solids(){const s=this.baseSolids();C.dials.forEach((d,i)=>{if(!this.lv[i])s.push({x:this.cx(i)+150,y:FLOOR-200,w:22,h:200})});return s},
+ items(){if(this.solved())return[];const it=[];C.dials.forEach((d,i)=>{if(this.lv[i]||(i>0&&!this.lv[i-1]))return;it.push({x:this.cx(i)+90,y:FLOOR-100,act:()=>{if(this.back[i]>0)return;this.v[i]=(this.v[i]+1)%d.o.length}});it.push({x:this.cx(i)-30,y:FLOOR-80,act:()=>this.release(i)})});return it},
+ release(i){const d=C.dials[i],df=this.v[i]-d.a;if(this.back[i]>0)return;if(df===0){this.tg[i]=0;try{sfx('lever')}catch(e){}setTimeout(()=>{this.lv[i]=true;think('The beam settles dead level. '+NMX(d.q)+' → '+d.o[d.a]+'. The barrier sinks into the floor.',6000);if(this.lv.every(Boolean))setTimeout(()=>this.win(C.done),900)},600)}
+   else{missed(.6);this.tg[i]=df>0?.36:-.36;this.back[i]=110;think(df>0?'The right arm slams down. The weight is too far out: that score is too high.':'The left crate wins. The weight isn\'t far enough out: that score is too low.',5000)}},
+ update(){for(let i=0;i<N;i++){if(this.back[i]>0&&--this.back[i]===0)this.tg[i]=-.3;this.ang[i]+=(this.tg[i]-this.ang[i])*.12}},
+ mid(t){this.bg(t);C.dials.forEach((d,i)=>{const x=this.cx(i),py=FLOOR-120,a=this.ang[i],L=-120,R=170;tb(x+20,FLOOR-330,280,NMX(d.q),10,C.col||'#e0c070');
+   ctx.fillStyle='#3a3228';ctx.beginPath();ctx.moveTo(x,py);ctx.lineTo(x-34,FLOOR);ctx.lineTo(x+34,FLOOR);ctx.closePath();ctx.fill();ctx.fillStyle='#c9a24a';ctx.beginPath();ctx.arc(x,py,6,0,7);ctx.fill();
+   rotDraw(x,py,a,()=>{rr(L,-7,R-L,12,3,this.lv[i]?'#c9a24a':'#6a5636');const n=d.o.length;for(let k=0;k<n;k++){const nx=30+k*(R-40)/(n-1);rect(nx-1,-12,2,6,'#e8d8b0');sign(nx,-18,d.o[k],8,k===this.v[i]?'#ffe2a0':'rgba(232,216,176,.6)')}
+     rr(L-6,-62,64,56,4,'#7a5a34');rr(L,-54,52,40,2,'rgba(244,234,210,.95)');txtWrap(String(d.q).split('. ')[0],L+26,-38,48,7,'#2a1a0a');
+     const wx=30+this.v[i]*(R-40)/(n-1);rr(wx-14,6,28,30,5,'#b8963a');rect(wx-2,-2,4,10,'#8a7030');sign(wx,26,'1 SD',6,'#2a1a0a')});
+   if(!this.lv[i])rr(x+150,FLOOR-200,22,200,3,'#2a2a30');else glowDot(x,py,40,'rgba(232,192,96,.25)');
+   sign(x+90,FLOOR-60,'SLIDE',7,'rgba(232,192,96,.7)');sign(x-30,FLOOR-44,'RELEASE',7,'rgba(232,192,96,.7)')});this.floor()}})}
+
+/* 2. The conveyor: every line rides the belt. Flip the switch: FILE the true, BURN the false */
+function pzBelt(C){const GAP=430;return pzBase(C,{w:Math.max(1700,C.w||1700),
+ init(){this.th=trig(C.th||[]);this.q=this.solved()?[]:shuffle(C.fields.map((f,i)=>i));this.cr=[];this.sw=0;this.done=0;this.next=60;this.fx=[];this.need=this.q.length},
+ bx0(){return 140},bx1(){return this.w-380},
+ items(){if(this.solved())return[];return[{x:this.w-330,y:FLOOR-80,act:()=>{this.sw=1-this.sw;try{sfx('lever')}catch(e){}}}]},
+ update(){if(this.solved()||paused)return;if(--this.next<=0&&this.q.length&&(!this.cr.length||this.cr[this.cr.length-1].x>this.bx0()+GAP)){this.cr.push({i:this.q.shift(),x:this.bx0()-60,fall:0});this.next=30}
+   this.cr.forEach(c=>{if(c.fall){c.fall++;return}c.x+=.75;if(c.x>=this.bx1()){c.fall=1;c.to=this.sw;const f=C.fields[c.i],right=(f.bad?1:0)===c.to;c.ok=right;
+     if(right){this.done++;think((f.bad?'BURNED. ':'FILED. ')+f.why,6500);if(this.done>=this.need)setTimeout(()=>this.win(C.done),1400)}else{missed(.7);this.fx.push({x:this.bx1(),t:50});think((f.bad?'That line was false, and now it\'s filed in his record. ':'That line was true, and you burned it. ')+f.why,7000);this.q.push(c.i)}}});
+   this.cr=this.cr.filter(c=>c.fall<60);this.fx=this.fx.filter(f=>--f.t>0)},
+ mid(t){this.bg(t);const y=FLOOR-170,a=this.bx0(),b=this.bx1();rr(a-40,y,b-a+80,16,6,'#2a2c32');for(let k=a-30;k<b+40;k+=26){const o=(k+t*.75)%26;rect(a-30+((k-a+o)%(b-a+70)),y+3,3,10,'#4a4c54')}
+   [a-30,b+30].forEach(x=>{ctx.fillStyle='#3a3c44';ctx.beginPath();ctx.arc(x,y+8,14,0,7);ctx.fill()});for(let k=a;k<b;k+=180)rect(k,y+16,6,FLOOR-y-16,'#26282e');
+   const fx=b+60;rr(fx-90,FLOOR-120,80,120,4,'#3a4a3a');sign(fx-50,FLOOR-130,'FILE',9,'#9be7b0');rr(fx+10,FLOOR-120,90,120,4,'#4a2a20');sign(fx+55,FLOOR-130,'INCINERATE',9,'#ffb07a');glowDot(fx+55,FLOOR-40,60+8*Math.sin(t*.2),'rgba(255,120,40,.35)');
+   ctx.save();ctx.strokeStyle='#c9a24a';ctx.lineWidth=8;line(b+30,y+20,this.sw?b+120:b-10,y+90);ctx.restore();
+   const lx=this.w-330;rect(lx-4,FLOOR-90,8,90,'#3a3e46');rotDraw(lx,FLOOR-90,this.sw?.5:-.5,()=>{rect(-3,-50,6,50,'#8a8a90');ctx.fillStyle=this.sw?'#ffb07a':'#9be7b0';ctx.beginPath();ctx.arc(0,-52,9,0,7);ctx.fill()});sign(lx,FLOOR-160,this.sw?'→ INCINERATE':'→ FILE',9,this.sw?'#ffb07a':'#9be7b0');
+   this.cr.forEach(c=>{let x=c.x,yy=y-50;if(c.fall){x=c.to?fx+55:fx-50;yy=y-50+c.fall*3}ctx.save();ctx.globalAlpha=c.fall?Math.max(0,1-c.fall/50):1;rr(x-90,yy-24,180,58,5,'#8a6a3c');rr(x-84,yy-18,168,46,3,'rgba(244,234,210,.95)');txtWrap(C.fields[c.i].t,x,yy-6,160,7.5,'#2a1a0a');ctx.restore()});
+   this.fx.forEach(f=>{for(let k=0;k<8;k++){const a2=k*.8+f.t*.05;rect(f.x+Math.cos(a2)*(50-f.t)*2,FLOOR-200+Math.sin(a2)*(50-f.t)+ (50-f.t)*2,10,7,'rgba(244,234,210,.8)')}});
+   sign(this.w/2,FLOOR-30,this.done+' / '+this.need,10,'#e8d8b0');this.floor()}})}
+
+/* 3. The flooding tank: pull out the cracked barrels before the water reaches the brim */
+function pzFlood(C){return pzBase(C,{w:C.w||1600,
+ init(){this.th=trig(C.th||[]);const d=this.solved();this.f=C.fields.map((f,i)=>({i,out:d&&f.bad}));this.lvl=0;this.rush=0},
+ bxx(i){return 260+i*((this.w-560)/Math.max(1,C.fields.length-1))},top(){return FLOOR-330},bot(){return FLOOR-20},
+ need(){return C.fields.filter(f=>f.bad).length},got(){return this.f.filter(f=>f.out&&C.fields[f.i].bad).length},
+ items(){if(this.solved())return[];return this.f.filter(f=>!f.out).map(f=>({x:this.bxx(f.i),y:FLOOR-100,act:()=>{const F=C.fields[f.i];if(F.bad){f.out=true;try{sfx('lever')}catch(e){}think('Cracked. A violation. '+F.why,6500);if(this.got()>=this.need())setTimeout(()=>this.win(C.done),800)}else{missed(.7);this.rush=60;think('That barrel was sound. Water pours in where it stood. '+F.why,6500)}}}))},
+ update(){if(this.solved()||paused)return;this.lvl+=0.00042+(this.rush>0?.004:0);if(this.rush>0)this.rush--;if(this.lvl>=1){this.lvl=0;this.f.forEach(f=>{if(!C.fields[f.i].bad||true)f.out=false});missed(.5);think('The water reaches the brim. Everything floats back into place. Faster this time: read, then pull.',5500)}},
+ mid(t){this.bg(t);const T=this.top(),B=this.bot(),wy=B-(B-T)*(.2+.75*this.lvl);rr(170,T-10,this.w-340,B-T+20,8,'rgba(30,40,46,.55)');ctx.strokeStyle='rgba(180,220,230,.4)';ctx.lineWidth=3;ctx.strokeRect(170,T-10,this.w-340,B-T+20);
+   ctx.fillStyle='rgba(40,110,120,.45)';ctx.beginPath();ctx.moveTo(172,B+8);for(let x=172;x<=this.w-172;x+=20)ctx.lineTo(x,wy+Math.sin(x*.03+t*.06)*4);ctx.lineTo(this.w-172,B+8);ctx.closePath();ctx.fill();
+   rect(170,T+10,this.w-340,2,'rgba(255,90,90,.6)');sign(this.w-200,T+2,'BRIM',8,'#ff8a8a');
+   this.f.forEach(f=>{const x=this.bxx(f.i),F=C.fields[f.i];let y=f.out?T-80:wy-38+Math.sin(t*.05+f.i)*5;ctx.save();if(f.out)ctx.globalAlpha=.85;rr(x-58,y,116,74,14,f.out?'#5a3a2a':'#6a5034');rect(x-58,y+14,116,4,'#3a2a1a');rect(x-58,y+56,116,4,'#3a2a1a');
+     if(f.out){ctx.strokeStyle='#ff9a6a';ctx.lineWidth=2;line(x-20,y+10,x+5,y+40);line(x+5,y+40,x-6,y+66)}ctx.restore();tb(x,f.out?T-120:y-44,170,F.t,8,f.out?'#c0203f':'#2a2016')});
+   for(let i=0;i<this.need();i++)rr(this.w/2-this.need()*14+i*28,FLOOR-60+40,20,14,4,i<this.got()?'#c0203f':'rgba(255,255,255,.15)');this.floor()}})}
+
+/* 4. The lens bench: true conclusions focus the light; false ones scatter it */
+function pzLens(C){return pzBase(C,{w:C.w||1900,
+ init(){this.th=trig(C.th||[]);const d=this.solved();this.in=C.fields.map(f=>d?!f.bad:true);this.shot=null},
+ px(i){return 330+i*((this.w-700)/Math.max(1,C.fields.length-1))},by(){return FLOOR-210},
+ items(){if(this.solved()||this.shot)return[];const it=C.fields.map((f,i)=>({x:this.px(i),y:FLOOR-90,act:()=>{this.in[i]=!this.in[i];try{sfx('lever')}catch(e){}}}));it.unshift({x:170,y:FLOOR-90,act:()=>this.fire()});return it},
+ fire(){let stop=null,weak=false;for(let i=0;i<C.fields.length;i++){const f=C.fields[i];if(this.in[i]&&f.bad){stop=i;break}if(!this.in[i]&&!f.bad)weak=true}
+   const endX=stop!=null?this.px(stop):this.w-220;this.shot={x:180,end:endX,stop,weak,t:0};try{sfx('figure')}catch(e){}},
+ update(){const s=this.shot;if(!s)return;s.t++;s.x=Math.min(s.end,s.x+14);if(s.x>=s.end&&s.t>90){const f=s.stop!=null?C.fields[s.stop]:null;this.shot=null;
+   if(f){missed(.7);think('The beam shatters on warped glass. "'+f.t+'" is false. '+f.why,7500)}else if(s.weak){missed(.6);think('The beam reaches the lock, too weak to burn it. A true lens is missing from the bench.',6000)}else{this.win(C.done)}}},
+ mid(t){this.bg(t);const y=this.by();rr(130,FLOOR-130,70,130,4,'#3a3a40');rr(140,y-24,60,48,10,'#8a7a5a');glowDot(200,y,40,'rgba(255,240,200,.35)');sign(170,FLOOR-140,'LAMP',8,'#e8c060');
+   const lk=this.w-220;rr(lk-30,y-60,60,120,6,'#2a2a30');ctx.strokeStyle='#c9a24a';ctx.lineWidth=4;ctx.beginPath();ctx.arc(lk,y,16,0,7);ctx.stroke();
+   C.fields.forEach((f,i)=>{const x=this.px(i),inb=this.in[i];rect(x-3,y+40,6,FLOOR-y-40,'#3a3e46');rotDraw(x,y+40,inb?0:-1.1,()=>{ctx.fillStyle='rgba(190,230,255,.28)';ctx.beginPath();ctx.ellipse(0,-40,12,46,0,0,7);ctx.fill();ctx.strokeStyle='#c9a24a';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(0,-40,12,46,0,0,7);ctx.stroke()});
+     tb(x,FLOOR-340+(i%2)*64,Math.min(240,(this.w-700)/Math.max(1,C.fields.length-1)+30),f.t,8,'#2a2016');sign(x,FLOOR-56,inb?'IN THE BEAM':'SWUNG ASIDE',7,inb?'#e8c060':'rgba(200,200,210,.6)')});
+   const s=this.shot;if(s){ctx.save();ctx.globalCompositeOperation='lighter';ctx.strokeStyle='rgba(255,236,190,.85)';ctx.lineWidth=4+Math.sin(t*.5);line(200,y,s.x,y);if(s.x>=s.end&&s.stop!=null){for(let k=0;k<9;k++){const a=k/9*6.28+t*.1;line(s.x,y,s.x+Math.cos(a)*60,y+Math.sin(a)*60)}}ctx.restore()}this.floor()}})}
+
+/* 5. Possession: step into each researcher and walk them to the door that names what ruined their study */
+function pzPossess(C){const N=C.rows.length;return pzBase(C,{w:1700,
+ init(){this.th=trig(C.th||[]);const d=this.solved();this.at=C.rows.map((r,i)=>d?C.ans[i]:-1);this.host=-1;this.kick=0},
+ rx(i){return 220+i*90},dx(j){return 820+j*200},
+ items(){if(this.solved())return[];const it=[];if(this.host<0){C.rows.forEach((r,i)=>{if(this.at[i]<0)it.push({x:this.rx(i),y:FLOOR-80,act:()=>{this.host=i;try{sfx('mirror')}catch(e){}think('I step inside '+r+'. Their hands feel like gloves that don\'t fit. Which door is theirs?',5000)}})})}
+   else C.cols.forEach((c,j)=>{if(!this.at.includes(j))it.push({x:this.dx(j),y:FLOOR-90,act:()=>this.enter(j)})});return it},
+ enter(j){const i=this.host;if(C.ans[i]===j){this.at[i]=j;this.host=-1;try{sfx('lock')}catch(e){}think(C.rows[i]+' walks through '+C.cols[j]+'. The door seals behind them.',5000);if(this.at.every(v=>v>=0))setTimeout(()=>this.win(C.done),900)}else{missed(.7);this.host=-1;this.kick=40;think('The door shoves '+C.rows[i]+' back out of me. '+(C.clues[i]||''),7000)}},
+ update(){if(this.kick>0)this.kick--},
+ mid(t){this.bg(t);tb(this.w/2,FLOOR-360,this.w-300,(C.gtitle?NMX(C.gtitle)+' · ':'')+'CLUES: '+C.clues.join('  ·  '),8,'#e0c070');
+   C.cols.forEach((c,j)=>{const x=this.dx(j),open=this.at.includes(j);rr(x-50,FLOOR-190,100,190,4,open?'#2a3a2a':'#3a2e2a');rr(x-42,FLOOR-182,84,174,3,open?'#4a6a4a':'#5a463a');ctx.fillStyle='#d8b86a';ctx.beginPath();ctx.arc(x+30,FLOOR-90,5,0,7);ctx.fill();sign(x,FLOOR-205,c,9,'#e8d8b0');
+     const i=this.at.indexOf(j);if(i>=0)sign(x,FLOOR-120,C.rows[i],8,'#9be7b0')});
+   C.rows.forEach((r,i)=>{if(this.at[i]>=0||this.host===i)return;patron(this.rx(i),FLOOR,{c:'#3a3a48',hair:'#8a8a8a'});sign(this.rx(i),FLOOR-112,r,7,'#c8c8d8')});
+   if(this.host>=0){const hx=P.x+11+(this.kick?Math.sin(this.kick)*6:0);ctx.save();ctx.globalAlpha=.8;patron(hx,FLOOR,{c:'#5a3a7a',hair:'#c8b8e8'});ctx.restore();sign(hx,FLOOR-116,C.rows[this.host],8,'#d8c8ff');ctx.save();ctx.fillStyle='rgba(120,60,180,.07)';ctx.fillRect(cam,0,W,H);ctx.restore()}this.floor()}})}
+
+/* 6. The time crank: turn the years forward and watch each study through its window */
+function pzTime(C){const N=C.rows.length;return pzBase(C,{w:1800,
+ init(){this.th=trig(C.th||[]);const d=this.solved();this.yr=0;this.ty=0;this.v=C.rows.map((r,i)=>d?C.ans[i]:0);this.bad=C.rows.map(()=>0)},
+ wx(i){return 470+i*300},
+ items(){if(this.solved())return[];const it=[{x:220,y:FLOOR-90,act:()=>{this.ty=(this.ty+5)%25;try{sfx('lever')}catch(e){}}}];C.rows.forEach((r,i)=>it.push({x:this.wx(i),y:FLOOR-70,act:()=>{this.v[i]=(this.v[i]+1)%C.cols.length}}));it.push({x:this.w-300,y:FLOOR-90,act:()=>this.seal()});return it},
+ seal(){const wrong=C.rows.map((r,i)=>this.v[i]!==C.ans[i]);if(!wrong.some(Boolean)){this.win(C.done);return}missed(.7);wrong.forEach((w,i)=>{if(w)this.bad[i]=70});const k=wrong.indexOf(true);think('The glass of '+C.rows[k]+'\'s window cracks. '+(C.clues[k]||''),7000)},
+ update(){this.yr+=(this.ty-this.yr)*.06;this.bad=this.bad.map(b=>Math.max(0,b-1))},
+ scene(i,x,y){const typ=String(C.cols[C.ans[i]]).toUpperCase(),Y=this.yr,ag=a=>({c:'#3a3a48',hair:a>60?'#d8d8d8':a>40?'#8a8a8a':'#3a2a1a',s:a<15?.5:a<20?.62:.72});
+   const fig=(fx,a)=>patron(fx,y,ag(a));
+   if(typ.includes('COHORT')){[10,30,50].forEach((a,k)=>fig(x-70+k*70,a+Math.floor(Y/5)*5))}
+   else if(typ.includes('LONG')){[20,20,20].forEach((a,k)=>fig(x-60+k*60,a+Y))}
+   else if(typ.includes('CROSS')){[20,40,60].forEach((a,k)=>fig(x-70+k*70,a))}
+   else{fig(x-50,30);fig(x+50,30);const sw=Math.floor(Y/5)%2;sign(x-50,y-110,sw?'B→A':'A→B',9,'#ffe2a0');sign(x+50,y-110,sw?'A→B':'B→A',9,'#ffe2a0')}},
+ mid(t){this.bg(t);const yy=Math.round(this.yr);rr(160,FLOOR-160,120,160,6,'#3a3228');ctx.save();ctx.translate(220,FLOOR-110);ctx.rotate(this.yr*.5);ctx.strokeStyle='#c9a24a';ctx.lineWidth=5;ctx.beginPath();ctx.arc(0,0,26,0,7);ctx.stroke();line(0,0,26,0);ctx.restore();sign(220,FLOOR-175,'YEAR +'+yy,11,'#ffe2a0');sign(220,FLOOR-30,'TURN TIME',7,'rgba(232,192,96,.7)');
+   C.rows.forEach((r,i)=>{const x=this.wx(i),top=FLOOR-330;rr(x-120,top,240,200,6,'#2a2620');rr(x-112,top+8,224,184,4,this.bad[i]?'rgba(120,20,30,.6)':'rgba(170,200,210,.18)');ctx.save();ctx.beginPath();ctx.rect(x-112,top+8,224,184);ctx.clip();this.scene(i,x,top+184);ctx.restore();
+     if(this.bad[i]){ctx.strokeStyle='rgba(255,255,255,.7)';ctx.lineWidth=1.5;line(x-40,top+20,x+10,top+100);line(x+10,top+100,x-10,top+180)}
+     sign(x,top-10,r,9,'#e8d8b0');tb(x,FLOOR-90,200,C.cols[this.v[i]],8,'#2a2016')});
+   rr(this.w-330,FLOOR-150,60,150,6,'#3a2a20');sign(this.w-300,FLOOR-165,'SEAL THE FILES',8,'#e8c060');this.floor()}})}
+
+/* 7. The pneumatic tubes: catch the lie as it falls; let the truth hit the floor */
+function pzCatch(C){const NT=3;return pzBase(C,{w:1500,talk(){return this.solved()},
+ init(){this.th=trig(C.th||[]);this.r=this.solved()?C.rounds.length:0;this.drop=null;this.wait=90;this.ord=[];this.k=0;this.sh=[]},
+ tx(j){return 420+j*300},
+ newRound(){const R=C.rounds[this.r];this.ord=shuffle(R.st.map((_,i)=>i));this.k=0},
+ update(){if(this.solved()||this.r>=C.rounds.length||paused)return;if(!this.ord.length)this.newRound();
+   if(!this.drop){if(--this.wait<=0){const si=this.ord[this.k%this.ord.length];this.k++;this.drop={si,j:Math.floor(Math.random()*NT),y:FLOOR-360}}return}
+   const d=this.drop;d.y+=1.1;const x=this.tx(d.j),px=P.x+11;if(d.y>FLOOR-110&&d.y<FLOOR-40&&Math.abs(px-x)<40){const s=C.rounds[this.r].st[d.si];this.drop=null;this.wait=70;
+     if(s.lie){try{stamp('CAUGHT','#e8c060',true)}catch(e){}think('Caught it. '+s.why,7000);this.r++;this.ord=[];if(this.r>=C.rounds.length)setTimeout(()=>this.win(C.after||C.done),900)}else{missed(.7);think('That one was true. Let it fall. '+s.why,6500)}return}
+   if(d.y>=FLOOR-20){this.sh.push({x,t:30});this.drop=null;this.wait=50}this.sh=this.sh.filter(s=>--s.t>0)},
+ mid(t){this.bg(t);const done=this.solved()||this.r>=C.rounds.length;
+   for(let j=0;j<NT;j++){const x=this.tx(j);rr(x-22,0,44,FLOOR-380,6,'#4a4c52');rr(x-30,FLOOR-390,60,24,6,'#6a6c72');}
+   if(!done){const R=C.rounds[this.r];tb(cam+W/2,140,W-160,'EVIDENCE '+(this.r+1)+'/'+C.rounds.length+': '+R.ev,9,'#ffd166')}
+   if(this.drop){const x=this.tx(this.drop.j),y=this.drop.y;rr(x-16,y-30,32,60,12,'#b8b0a0');rect(x-16,y-8,32,4,'#6a6050');tb(x+(x>this.w/2?-170:170),y,250,C.rounds[this.r].st[this.drop.si].t,8,'#2a2016')}
+   this.sh.forEach(s=>{for(let k=0;k<6;k++)rect(s.x-20+k*8,FLOOR-6-(30-s.t)*.4*(k%3),6,3,'rgba(200,200,210,.7)')});
+   const wx=this.w-170;patron(wx,FLOOR,{c:C.wc||'#3a3a4a',hair:C.wh||'#2a1a10'});sign(wx,FLOOR-112,(C.who||'WITNESS').toUpperCase(),8,'#e8d8b0');
+   if(done)tb(cam+W/2,170,420,NMX(C.after||''),10,'#9be7b0');this.floor()}})}
+
+/* 8. The projector: aim the lamp until its light falls on the lie */
+function pzLamp(C){return pzBase(C,{w:1400,talk(){return this.solved()},
+ init(){this.th=trig(C.th||[]);this.r=this.solved()?C.rounds.length:0;this.aim=0;this.ord=null;this.flash=0},
+ lx(){return this.w/2},
+ sx(k,t){return this.lx()+(k-1)*330+Math.sin(t*.008+k*2)*40},
+ items(){if(this.solved()||this.r>=C.rounds.length)return[];const L=this.lx();return[{x:L-90,y:FLOOR-70,act:()=>{this.aim=Math.max(-1,this.aim-1)}},{x:L+90,y:FLOOR-70,act:()=>{this.aim=Math.min(1,this.aim+1)}},{x:L,y:FLOOR-60,act:()=>this.project()}]},
+ project(){const R=C.rounds[this.r];if(!this.ord)this.ord=shuffle(R.st.map((_,i)=>i));const si=this.ord[this.aim+1],s=R.st[si];this.flash=40;
+   if(s.lie){think('In the light, the shadow on the wall stops matching the man. '+s.why,7500);this.r++;this.ord=null;this.aim=0;if(this.r>=C.rounds.length)setTimeout(()=>this.win(C.after||C.done),900)}else{missed(.7);think('The light holds steady on that one. It\'s true. '+s.why,6500)}},
+ mid(t){this.bg(t);const done=this.solved()||this.r>=C.rounds.length,L=this.lx();
+   if(!done){const R=C.rounds[this.r];if(!this.ord)this.ord=shuffle(R.st.map((_,i)=>i));tb(cam+W/2,140,W-160,'EVIDENCE '+(this.r+1)+'/'+C.rounds.length+': '+R.ev,9,'#ffd166');
+     this.ord.forEach((si,k)=>{const x=this.sx(k,t);ctx.save();ctx.globalAlpha=.55;ctx.fillStyle='#000';ctx.beginPath();ctx.arc(x,FLOOR-300,22,0,7);ctx.fill();ctx.fillRect(x-24,FLOOR-280,48,70);ctx.restore();tb(x,FLOOR-190,250,R.st[si].t,8,'#2a2016')});
+     const ax=this.sx(this.aim+1,t);ctx.save();ctx.globalCompositeOperation='lighter';ctx.fillStyle=`rgba(255,236,190,${this.flash?.35:.14})`;ctx.beginPath();ctx.moveTo(L-8,FLOOR-90);ctx.lineTo(ax-130,FLOOR-340);ctx.lineTo(ax+130,FLOOR-340);ctx.lineTo(L+8,FLOOR-90);ctx.closePath();ctx.fill();ctx.restore()}
+   rr(L-30,FLOOR-110,60,40,8,'#3a3a40');rect(L-4,FLOOR-70,8,70,'#2a2a30');glowDot(L,FLOOR-100,30,'rgba(255,236,190,.5)');sign(L-90,FLOOR-40,'◀',12,'#e8c060');sign(L+90,FLOOR-40,'▶',12,'#e8c060');sign(L,FLOOR-30,'PROJECT',7,'rgba(232,192,96,.8)');if(this.flash)this.flash--;
+   const wx=this.w-140;patron(wx,FLOOR,{c:C.wc||'#4a3a3a',hair:C.wh||'#8a8a8a'});sign(wx,FLOOR-112,(C.who||'').toUpperCase(),8,'#e8d8b0');if(done)tb(cam+W/2,170,420,NMX(C.after||''),10,'#9be7b0');this.floor()}})}
+
+/* 9. The sand hopper: it swings on its own. Open the valve as it passes to build the shape */
+function pzSand(C){const NC=7;return pzBase(C,{w:1500,
+ init(){this.th=trig(C.th||[]);this.k=this.solved()?C.tasks.length:0;this.h=new Array(NC).fill(0);this.open=0;this.grains=[]},
+ cx(i){return 340+i*120},hx(t){const p=(t*.0035)%2,f=p<1?p:2-p;return this.cx(0)-40+f*(this.cx(NC-1)-this.cx(0)+80)},
+ items(){if(this.solved()||this.k>=C.tasks.length)return[];return[{x:200,y:FLOOR-80,act:()=>{this.open=1-this.open;try{sfx('lever')}catch(e){}}},{x:this.w-300,y:FLOOR-80,act:()=>this.submit()},{x:this.w-200,y:FLOOR-80,act:()=>{this.h.fill(0);think('The floor opens. The sand drains away.',2500)}}]},
+ hi(){return this.h.map(v=>Math.floor(v))},
+ submit(){const T=C.tasks[this.k];if(T.check(this.hi())){this.k++;think(T.why,7000);this.h.fill(0);this.open=0;if(this.k>=C.tasks.length)setTimeout(()=>this.win(C.done),900)}else{missed(.7);think('The scale tips the wrong way. '+T.hint,6000)}},
+ update(){if(paused)return;const x=this.hx(T);if(this.open){const i=Math.round((x-this.cx(0))/120);if(i>=0&&i<NC&&Math.abs(x-this.cx(i))<45)this.h[i]=Math.min(8.99,this.h[i]+.025);if(T%2===0)this.grains.push({x:x+(Math.random()-.5)*8,y:FLOOR-300})}this.grains.forEach(g=>g.y+=7);this.grains=this.grains.filter(g=>g.y<FLOOR-10)},
+ mid(t){this.bg(t);const done=this.solved()||this.k>=C.tasks.length;if(!done)tb(cam+W/2,140,W-160,'ORDER '+(this.k+1)+'/'+C.tasks.length+': '+C.tasks[this.k].ask,9,'#ffd166');
+   rect(this.cx(0)-80,FLOOR-330,this.cx(NC-1)-this.cx(0)+160,4,'#5a5a60');const x=this.hx(t);ctx.fillStyle='#8a7a5a';ctx.beginPath();ctx.moveTo(x-30,FLOOR-326);ctx.lineTo(x+30,FLOOR-326);ctx.lineTo(x+6,FLOOR-296);ctx.lineTo(x-6,FLOOR-296);ctx.closePath();ctx.fill();if(this.open)glowDot(x,FLOOR-296,12,'rgba(232,200,122,.8)');
+   ctx.fillStyle='rgba(232,200,122,.85)';this.grains.forEach(g=>ctx.fillRect(g.x,g.y,2,4));
+   for(let i=0;i<NC;i++){const cx=this.cx(i),hh=this.h[i]*26;ctx.strokeStyle='rgba(200,210,220,.3)';ctx.lineWidth=2;ctx.strokeRect(cx-40,FLOOR-240,80,240);ctx.fillStyle='rgba(232,200,122,.9)';ctx.beginPath();ctx.moveTo(cx-40,FLOOR);ctx.lineTo(cx-40,FLOOR-hh+6);ctx.quadraticCurveTo(cx,FLOOR-hh-8,cx+40,FLOOR-hh+6);ctx.lineTo(cx+40,FLOOR);ctx.fill();sign(cx,FLOOR-250,String(Math.floor(this.h[i])),9,'#e8d8b0')}
+   rr(180,FLOOR-110,40,110,4,'#3a3a40');sign(200,FLOOR-120,this.open?'VALVE OPEN':'VALVE SHUT',8,this.open?'#e8c87a':'#9ab8d8');rr(this.w-320,FLOOR-110,40,110,4,'#3a2a20');sign(this.w-300,FLOOR-120,'WEIGH',8,'#e8c060');rr(this.w-220,FLOOR-110,40,110,4,'#2a2a30');sign(this.w-200,FLOOR-120,'DRAIN',8,'#9ab8d8');this.floor();sign(this.cx(3),FLOOR+24,'LOW SCORES → HIGH SCORES',8,'#9ab8d8')}})}
+
+/* 10. The crowd: they follow you. Place them, body by body, to build the shape */
+function pzCrowd(C){const NC=7,NP=16;return pzBase(C,{w:1600,
+ init(){this.th=trig(C.th||[]);this.k=this.solved()?C.tasks.length:0;this.reset0();this.trail=[]},
+ reset0(){this.col=new Array(NC).fill(0);this.free=NP},
+ cx(i){return 420+i*120},
+ items(){if(this.solved()||this.k>=C.tasks.length)return[];const it=[];for(let i=0;i<NC;i++)it.push({x:this.cx(i),y:FLOOR-60,act:()=>{if(this.free>0&&this.col[i]<7){this.col[i]++;this.free--}else if(this.col[i]>0){this.col[i]--;this.free++}}});it.push({x:this.w-260,y:FLOOR-80,act:()=>this.submit()});return it},
+ submit(){const T=C.tasks[this.k];if(T.check(this.col.slice())){this.k++;think(T.why,7000);this.reset0();if(this.k>=C.tasks.length)setTimeout(()=>this.win(C.done),900)}else{missed(.7);think('They stand there, waiting. Wrong shape. '+T.hint,6000)}},
+ update(){this.trail.unshift(P.x+11);if(this.trail.length>400)this.trail.pop()},
+ mid(t){this.bg(t);const done=this.solved()||this.k>=C.tasks.length;if(!done)tb(cam+W/2,140,W-160,'ORDER '+(this.k+1)+'/'+C.tasks.length+': '+C.tasks[this.k].ask,9,'#ffd166');
+   for(let i=0;i<NC;i++){const x=this.cx(i);rr(x-40,FLOOR-4,80,6,2,'rgba(232,192,96,.45)');for(let n=0;n<this.col[i];n++){const fy=FLOOR-n*40;ctx.save();ctx.globalAlpha=.88;patron(x,fy,{c:n%2?'#55556a':'#4a4a58',hair:'#2a2a30',s:.74});ctx.restore()}}
+   for(let n=0;n<this.free;n++){const tx=this.trail[Math.min(this.trail.length-1,12+n*10)]||P.x;ctx.save();ctx.globalAlpha=.75;patron(tx-20,FLOOR,{c:'#4a4a58',hair:'#2a2a30',s:.74});ctx.restore()}
+   sign(this.cx(3),FLOOR-300,'FOLLOWING YOU: '+this.free,8,'#c8c8d8');rr(this.w-280,FLOOR-110,40,110,4,'#3a2a20');sign(this.w-260,FLOOR-120,'SHOW THEM',8,'#e8c060');this.floor();for(let i=0;i<NC;i++)sign(this.cx(i),FLOOR+22,String(this.col[i]),10,'#e8d8b0');sign(this.cx(3),FLOOR+42,'LOW SCORES → HIGH SCORES',8,'#9ab8d8')}})}
 
 /* ===================== NEW MECHANICS: no two neighbouring rooms play the same way ===================== */
 var MECHX={
@@ -7171,25 +7331,25 @@ const ROOMS41=[
    {t:"Last one. Someone might be faking being sick. I need a test that can catch it."},{ask:[{t:"MMPI-3, for its validity scales",ok:1,resp:"Validity scales. You remember.",why:"The MMPI-3 has validity scales (e.g., F for overreporting, L and K for underreporting) that flag faking or careless responding."},{t:"Any projective test",resp:"Projectives can't catch faking reliably.",why:"Projective tests have no standard validity scales."},{t:"The MoCA",resp:"That's a cognitive screen.",why:"The MoCA screens cognition; it has no validity scales."}]},
    {t:"Thank you, {NAME}."},{t:"Go to the safe. Subject 9's file is inside. You set the combination yourself, a long time ago."},{t:"You just don't remember setting it."}],
   done:"The phone goes dark. In the black glass, June's reflection is a half-second late."}),
- pzLock({name:'scoresafe',art:'cb_cabinet',dim:.5,files:['as_conversions'],col:'#d8b47a',card:"A safe with four dials. Each dial is labeled with a question in June's own handwriting.",
-  hints:["Stand at a dial and tap to turn it. Then try the handle.","z = 0 sits in the middle: stanine 5, percentile 50, T 50, IQ 100.","Each SD is 10 T points, 15 IQ points, about 2 stanines. z = +1 → 84th percentile."],
+ pzSeesaw({name:'scoresafe',art:'cb_cabinet',dim:.5,files:['as_conversions'],col:'#d8b47a',card:"A safe with four dials. Each dial is labeled with a question in June's own handwriting.",
+  hints:["Each beam has a weight on the left (a z-score). Tap SLIDE to move the brass 1 SD weight along the right arm, then RELEASE. Level beam = right answer.","z = 0 sits in the middle: stanine 5, percentile 50, T 50, IQ 100.","Each SD is 10 T points, 15 IQ points, about 2 stanines. z = +1 → 84th percentile."],
   th:[[60,"A safe the size of a wardrobe. Four dials, four questions. The handwriting is mine. I don't remember writing it."]],
   dials:[{q:"z = 0. Which STANINE?",o:['1','3','5','7','9'],a:2},{q:"z = +1. Which PERCENTILE?",o:['50','68','84','95','98'],a:2},{q:"z = −1. Which T-SCORE?",o:['30','40','50','60','70'],a:1},{q:"z = +2. Which deviation IQ?",o:['100','115','120','130','145'],a:3}],
   done:"5 · 84 · 40 · 130. The handle turns. Inside: one file, SUBJECT 9. And a sticky note: 'Check the math, {NAME}. They lied.'"}),
- pzReport({name:'report9',w:1900,art:'cb_hall',dim:.5,files:['as_report'],card:"Subject 9's score report, blown up across the whole wall. Someone falsified three lines.",doc:"SCORE REPORT · SUBJECT 9 · EVALUATOR: J.",
-  hints:["Tap the lines that can't be true. There are three.","A percentile is the percent of people scoring BELOW you, not the percent correct.","A grade equivalent isn't the grade level you can work at. SEM gives a band, never an exact true score."],
+ pzBelt({name:'report9',w:1900,art:'cb_hall',dim:.5,files:['as_report'],card:"Subject 9's score report, blown up across the whole wall. Someone falsified three lines.",doc:"SCORE REPORT · SUBJECT 9 · EVALUATOR: J.",
+  hints:["Every line of the report rides the conveyor. Flip the lever before each crate reaches the end: FILE the true lines, INCINERATE the false ones.","A percentile is the percent of people scoring BELOW you, not the percent correct.","A grade equivalent isn't the grade level you can work at. SEM gives a band, never an exact true score."],
   th:[[60,"Subject 9's report. Everything about him came from this page: the class they put him in, the medication, the locked door."],[700,"Three lines on this report are lies. Find them, and maybe someone reopens his file."]],
   fields:[{t:"WISC-V Full Scale IQ 70 = about the 2nd percentile",why:"IQ 70 is 2 SD below the mean: about the 2nd percentile."},{t:"Reading: 50th percentile, so he answered 50% of items correctly",bad:1,why:"A percentile is the percent of the norm group scoring below him, not the percent of items correct."},{t:"T = 60 on the anxiety scale, about the 84th percentile",why:"T 60 = z +1 = about the 84th percentile."},{t:"Math grade equivalent 6.2: he can do sixth-grade math",bad:1,why:"A grade equivalent means he scored like an average 6th grader (2nd month) on THIS test, not that he can do 6th-grade work."},{t:"Stanine 9 in spelling: top 4%",why:"Stanine 9 is the top 4% of scores."},{t:"SEM = 3, so his true IQ is exactly 70",bad:1,why:"The SEM builds a band: about 68% of the time his true score is within ±1 SEM (67–73), 95% within ±2 SEM. Never exact."}],
-  done:"Three lies, stamped red. Under the redaction bar on the signature line, one letter shows through: J."}),
- pzXexam({name:'experttest',art:'cb_theater',dim:.55,files:['as_mmpi'],who:'Dr. Marlowe',wc:'#4a3a3a',wh:'#8a8a8a',card:"The Institute's testing director testifies about Subject 9 to an empty theater. Every seat has a blank name card. Catch his lies.",
-  hints:["Read the EVIDENCE card at the top. Walk to the statement it contradicts and tap to object.","High F on the MMPI = overreporting; the profile may be invalid. Projectives have weak reliability.","Achievement = what's been learned. Aptitude = potential to learn."],
+  done:"Three lies, burned to ash. Under the redaction bar on the signature line, one letter shows through: J."}),
+ pzLamp({name:'experttest',art:'cb_theater',dim:.55,files:['as_mmpi'],who:'Dr. Marlowe',wc:'#4a3a3a',wh:'#8a8a8a',card:"The Institute's testing director testifies about Subject 9 to an empty theater. Every seat has a blank name card. Catch his lies.",
+  hints:["Turn the projector with ◀ ▶ until its light falls on the statement the evidence contradicts, then PROJECT.","High F on the MMPI = overreporting; the profile may be invalid. Projectives have weak reliability.","Achievement = what's been learned. Aptitude = potential to learn."],
   th:[[60,"An empty theater, a blank card on every seat. On stage, Dr. Marlowe, testing director, in a chair that faces the audience."],[800,"He talks like a man who's given this speech before. Wait for the lie. Then object."]],
   rounds:[{ev:"MMPI-3: F (infrequent responses) is extremely high. Clinical scales all elevated.",st:[{t:"The clinical scales are sky-high. He's severely disturbed.",lie:1,why:"A very high F means overreporting or random responding: the profile may be invalid. Check validity scales before reading clinical scales."},{t:"We gave him the MMPI-3 on the first day.",why:"Timing isn't the issue."},{t:"The MMPI-3 is a self-report inventory.",why:"True: it's an objective self-report inventory."}]},
    {ev:"Rorschach and TAT given. No standardized scoring system used.",st:[{t:"Projective tests are our most reliable personality measures.",lie:1,why:"Projective tests (Rorschach, TAT) have the weakest reliability and validity, especially without a standardized system like Exner's."},{t:"He saw a moth in card one.",why:"A response, not a claim about the test."},{t:"Projectives use ambiguous stimuli.",why:"True: ambiguous stimuli are the point of projectives."}]},
    {ev:"WIAT-4 (achievement) and WISC-V (ability) given in the same week.",st:[{t:"The WIAT shows his potential; the WISC shows what he's learned.",lie:1,why:"Reversed. Achievement tests (WIAT) measure what's been learned; ability/aptitude tests predict potential."},{t:"We compared ability and achievement.",why:"That comparison (a discrepancy) is real practice."},{t:"Both are individually administered.",why:"True."}]}],
   after:"Marlowe smiles at the empty seats. 'You've done this before,' he says. 'Every night. You never remember.'"}),
- pzGraph({name:'curvegarden',art:'d_pages',dim:.6,files:['as_ceiling'],card:"The plotting room. Seven columns of file boxes. Build the shape each order asks for.",
-  hints:["Stand at a column and tap to add a box (it wraps back to 0). Pull SUBMIT.","A test that's too easy piles scores at the TOP: ceiling effect (negative skew). Too hard piles them at the BOTTOM: floor effect.","Positive skew: most scores low, a long tail to the right."],
+ pzSand({name:'curvegarden',art:'d_pages',dim:.6,files:['as_ceiling'],card:"The plotting room. Seven columns of file boxes. Build the shape each order asks for.",
+  hints:["The hopper swings back and forth on its own. Open the valve as it passes over the columns you want to fill. WEIGH to submit, DRAIN to start over.","A test that's too easy piles scores at the TOP: ceiling effect (negative skew). Too hard piles them at the BOTTOM: floor effect.","Positive skew: most scores low, a long tail to the right."],
   th:[[60,"Seven columns of file boxes. Each box is a person. The orders come down a pneumatic tube."]],
   tasks:[{ask:"The test was far too EASY. Almost everyone aced it. Show the distribution.",check:h=>{const m=Math.max(...h);return h[6]===m&&h[6]>=4&&h[0]<=1&&h[6]>h[2]},why:"A ceiling effect: scores bunch at the top, with a tail to the left (negative skew). The test can't tell high scorers apart.",hint:"Pile them at the high end, with only a few low scores."},
    {ask:"The test was far too HARD. Show it.",check:h=>{const m=Math.max(...h);return h[0]===m&&h[0]>=4&&h[6]<=1&&h[0]>h[4]},why:"A floor effect: scores bunch at the bottom (positive skew). The test can't tell low scorers apart.",hint:"Pile them at the low end."},
@@ -7232,11 +7392,11 @@ const ROOMS42=[
    {ev:"Diana v. State Board of Education (1970): children must be tested in their primary language.",st:[{t:"He speaks Spanish at home, but we tested in English to keep things uniform.",lie:1,why:"Diana: assess in the child's primary language (and with nonverbal measures)."},{t:"We noted his language background in the report.",why:"Documenting it is required."},{t:"We used an interpreter for the interview.",why:"Reasonable when done carefully."}]},
    {ev:"Griggs v. Duke Power (1971): employment tests must be related to the job.",st:[{t:"We required a general IQ test for the janitorial job, just to be safe.",lie:1,why:"Griggs: tests with disparate impact must be job-related and valid for the job."},{t:"The job description lists the real duties.",why:"Fine."},{t:"Applicants could ask for accommodations.",why:"Fine."}]}],
   after:"Marlowe loosens his tie. Under it, the collar of a trench coat."}),
- pzReport({name:'rawdata',w:1900,art:'cb_overgrown',dim:.55,files:['as_ethics'],card:"Marlowe's testing release log. Four entries break the ethics code.",doc:"TESTING LOG · RELEASES AND PRACTICES · SIGNED: J. MARLOWE",
-  hints:["Tap the four violations.","Raw data goes only to qualified professionals the client designates. Test items stay secure.","Don't use obsolete or outdated tests; test in the client's language; note reservations in the report."],
+ pzFlood({name:'rawdata',w:1900,art:'cb_overgrown',dim:.55,files:['as_ethics'],card:"Marlowe's testing release log. Four entries break the ethics code.",doc:"TESTING LOG · RELEASES AND PRACTICES · SIGNED: J. MARLOWE",
+  hints:["The tank is filling. Pull out the barrels that are violations before the water reaches the brim. Pulling a sound barrel lets water rush in.","Raw data goes only to qualified professionals the client designates. Test items stay secure.","Don't use obsolete or outdated tests; test in the client's language; note reservations in the report."],
   th:[[60,"The original intake office, decades older. Vines through the desk. The log is still open."]],
   fields:[{t:"Raw test data faxed to the client's employer at the employer's request",bad:1,why:"Raw data is released only with consent, to qualified professionals the client names (ACA E.4)."},{t:"Client gave informed consent before testing",why:"Required (ACA E.3)."},{t:"Test items posted online so clients can prepare",bad:1,why:"Test security: don't reproduce or publish test items (ACA E.10)."},{t:"Report notes the norms didn't include his age group",why:"Good: note reservations about validity (ACA E.9)."},{t:"Used the old MMPI-2 forms because they were cheaper",bad:1,why:"Don't use obsolete tests or outdated results (ACA E.11)."},{t:"Tested in English though the client only speaks Spanish; no note made",bad:1,why:"Consider culture and language, and note any limits (ACA E.8, E.9)."}],
-  done:"Four violations, stamped. The signature at the bottom isn't Marlowe's. It's June's. Every evaluation here was signed J."})];
+  done:"Four violations, hauled out of the water. The signature at the bottom isn't Marlowe's. It's June's. Every evaluation here was signed J."})];
 const RECALL42=[
  {q:"Rating everyone in the middle to play it safe is...",o:['central tendency','halo','leniency'],a:0,w:"Central tendency error avoids the extremes."},
  {q:"Who introduced the deviation IQ (mean 100, SD 15)?",o:['Wechsler','Binet','Galton'],a:0,w:"Wechsler replaced the ratio IQ (MA/CA × 100)."},
@@ -7353,8 +7513,8 @@ const ROOMS43=[
    {ask:"Simplest design: a baseline, then treatment, then a return to baseline to see if it holds. Use the first three tiles; leave the last on baseline.",ans:['ABAA'],why:"ABA: baseline, treatment, withdrawal. Ethically awkward to end on no treatment, which is why ABAB is preferred.",hint:"Treatment only in the second slot."},
    {ask:"Compare two treatments in the same person by switching back and forth between them.",ans:['BCBC','CBCB'],why:"Alternating treatments design: rapidly alternate two treatments and compare the data paths.",hint:"No baseline tiles at all this time."}],
   done:"The chart drops to zero. Behind the glass, the woman stops checking the door. She looks straight at me and taps the glass four times. One, seven."}),
- pzLogic({name:'twinrooms',art:'d_vanity',dim:.6,files:['rs_effects'],px:480,card:"Three researchers' notebooks, one per study. Each study was ruined by a different effect. Work out which.",
-  hints:["Open the notebook on the desk. Mark ✗ and ✓ to match each researcher to an effect.","Hawthorne: behavior changes because people know they're being watched. John Henry: the control group works harder to compete.","Pygmalion (Rosenthal): the researcher's expectations shape the results. Novelty: it's just new and exciting."],
+ pzPossess({name:'twinrooms',art:'d_vanity',dim:.6,files:['rs_effects'],px:480,card:"Three researchers' notebooks, one per study. Each study was ruined by a different effect. Work out which.",
+  hints:["Tap a researcher to step inside them. Walk them to the door that names the effect that ruined their study. Read the clues across the top.","Hawthorne: behavior changes because people know they're being watched. John Henry: the control group works harder to compete.","Pygmalion (Rosenthal): the researcher's expectations shape the results. Novelty: it's just new and exciting."],
   th:[[60,"Two identical rooms through the glass. Same furniture, same clock. One gets the treatment. One doesn't. Both are watching me."]],
   gtitle:"WHICH EFFECT RUINED EACH STUDY?",rows:['DR. VOSS','DR. ABARA','DR. LUND','DR. MARLOWE'],cols:['HAWTHORNE','JOHN HENRY','PYGMALION','NOVELTY'],ans:[1,2,0,3],
   clues:["Voss's control group heard they were 'the comparison group' and outworked everyone out of spite.","Abara told teachers which kids were 'about to bloom.' Those kids' scores rose.","Lund's factory workers improved no matter what she changed, because she was always watching.","Marlowe's new app worked great for two weeks, then results faded back to nothing."],
@@ -7395,27 +7555,27 @@ const ROOMS44=[
    {scene:"Therapy helps a lot for teens, but barely helps adults. Same therapy, different strength by age.",o:['Age is a moderator','Age is a mediator','Age is the IV','Age is a confound'],a:0,why:"A moderator changes the strength or direction of the X → Y relationship."},
    {scene:"Ice cream sales and drownings rise together. Both go up in summer heat.",o:['Heat is a confound (third variable)','Heat is a mediator','Heat is a moderator','It\'s reverse causation'],a:0,why:"A third variable causes both: correlation isn't causation."}],
   done:"The glass finishes falling. For the first time, the teacup hits the floor."}),
- pzReport({name:'datacrime',w:1900,art:'cb_cabinet',dim:.5,files:['rs_interp'],card:"Dr. Voss's published paper, pinned to a drawer the size of a bridge. Four of her conclusions are wrong.",doc:"VOSS ET AL. · RESULTS AND DISCUSSION",
-  hints:["Tap the four wrong conclusions.","p = .03 means: IF the null were true, data this extreme would happen 3% of the time. It is NOT the chance the null is true.","Correlation ≠ causation. The sign is direction; the size is strength."],
+ pzLens({name:'datacrime',w:1900,art:'cb_cabinet',dim:.5,files:['rs_interp'],card:"Dr. Voss's published paper, pinned to a drawer the size of a bridge. Four of her conclusions are wrong.",doc:"VOSS ET AL. · RESULTS AND DISCUSSION",
+  hints:["Each conclusion is a lens. True ones focus the light; false ones scatter it. Swing the false ones aside, then pull the LAMP cord.","p = .03 means: IF the null were true, data this extreme would happen 3% of the time. It is NOT the chance the null is true.","Correlation ≠ causation. The sign is direction; the size is strength."],
   th:[[60,"A filing drawer stretched across the sky like a bridge. Voss's paper is pinned to the front of it."]],
   fields:[{t:"p = .03, so there's a 3% chance the null hypothesis is true",bad:1,why:"A p-value is the probability of results this extreme IF the null were true, not the probability that the null is true."},{t:"Results were significant at α = .05",why:"p = .03 < .05: significant."},{t:"r = .62 between watching and anxiety proves watching causes anxiety",bad:1,why:"Correlation doesn't establish causation."},{t:"r = −.80 is weaker than r = +.30",bad:1,why:"Strength is the absolute value: |−.80| > |.30|."},{t:"A non-significant result proves the treatment has no effect",bad:1,why:"Failing to reject the null isn't proof of no effect (it may be low power: a Type II error)."},{t:"Effect size: d = .45, small to medium",why:"Between .2 and .5: small to medium."}],
-  done:"Four conclusions, stamped. Under the paper, a second one: the same study, with June listed as participant 1 of 1."}),
- pzLogic({name:'samplingroom',art:'cb_coats',dim:.55,files:['rs_designs2'],px:520,card:"Four coats, four researchers, four studies. Match each to its design.",
-  hints:["Open the notebook.","Counterbalancing switches the order of conditions so order effects cancel out. A Latin square is one way to do it.","Cross-sectional: different ages, one time. Longitudinal: same people over time. Cohort-sequential: both."],
+  done:"The beam burns the lock open. Under Voss's paper, a second one: the same study, with June listed as participant 1 of 1."}),
+ pzTime({name:'samplingroom',art:'cb_coats',dim:.55,files:['rs_designs2'],px:520,card:"Four coats, four researchers, four studies. Match each to its design.",
+  hints:["Turn the time crank and watch each window over the years. Set the placard under each window to its design, then SEAL THE FILES.","Counterbalancing switches the order of conditions so order effects cancel out. A Latin square is one way to do it.","Cross-sectional: different ages, one time. Longitudinal: same people over time. Cohort-sequential: both."],
   th:[[60,"Four coats on four hooks. Each pocket holds a study summary."]],
   gtitle:"WHICH DESIGN DID EACH RESEARCHER USE?",rows:['VOSS','ABARA','LUND','MARLOWE'],cols:['LONGITUDINAL','CROSS-SECTIONAL','COUNTERBALANCED','COHORT-SEQUENTIAL'],ans:[3,0,1,2],
   clues:["Abara followed the same 40 patients for 20 years.","Lund tested 20-, 40- and 60-year-olds all in one afternoon.","Marlowe gave half the group task A first and half task B first, so order wouldn't skew results.","Voss tested several age groups, then retested each of them every 5 years."],
   why:"Abara: longitudinal. Lund: cross-sectional (cohort effects are its weakness). Marlowe: counterbalanced (controls order effects). Voss: cohort-sequential (combines both).",
   done:"Four coats, four designs. The fifth hook has a coat on it now. It's wet, like someone just came in from the rain."}),
- pzXexam({name:'voshearing',art:'cb_theater',dim:.55,files:['rs_ethics2'],who:'Dr. Voss',wc:'#2a3a4a',wh:'#c8c0b0',card:"An ethics review of Dr. Voss's study, held in the empty theater. Catch what she got wrong.",
-  hints:["Read the evidence card, then object to the statement it contradicts.","Deception is only allowed if needed, harmless and followed by debriefing. Participants can withdraw any time.","IRBs protect vulnerable groups: prisoners, children, people with impaired capacity."],
+ pzCatch({name:'voshearing',art:'cb_theater',dim:.55,files:['rs_ethics2'],who:'Dr. Voss',wc:'#2a3a4a',wh:'#c8c0b0',card:"An ethics review of Dr. Voss's study, held in the empty theater. Catch what she got wrong.",
+  hints:["Statements drop from the tubes. Stand under the one the evidence proves false to catch it. Let the true ones hit the floor.","Deception is only allowed if needed, harmless and followed by debriefing. Participants can withdraw any time.","IRBs protect vulnerable groups: prisoners, children, people with impaired capacity."],
   th:[[60,"The theater again. More of the name cards are filled in now. They're all the same handwriting."]],
   rounds:[{ev:"Participants were told the study was about 'sleep.' It was about surveillance. No debriefing was given.",st:[{t:"Deception is fine. They'd never have agreed otherwise, so we didn't need to tell them after.",lie:1,why:"Deception requires justification, no serious harm, and debriefing as soon as possible afterward."},{t:"The study was reviewed by our board.",why:"IRB review is required, but it doesn't excuse skipping debriefing."},{t:"We kept data anonymous.",why:"Good practice."}]},
    {ev:"Signed consent form: 'You may withdraw at any time, without penalty.'",st:[{t:"One woman asked to stop. We told her she'd lose her bed if she left.",lie:1,why:"Withdrawal must be free of penalty or coercion."},{t:"We explained the risks before they signed.",why:"Part of informed consent."},{t:"Consent forms were in plain language.",why:"Good practice."}]},
    {ev:"Participants: residents of a locked psychiatric unit.",st:[{t:"They're adults, so no extra protections were needed.",lie:1,why:"People with impaired capacity or in institutions are vulnerable populations; IRBs require extra safeguards."},{t:"A patient advocate was available.",why:"An appropriate safeguard."},{t:"We screened for capacity to consent.",why:"Required with impaired capacity."}]}],
   after:"Voss takes off her glasses. Without them, she's younger. She looks like a girl I used to know. She looks like June."}),
- pzGraph({name:'shaperoom',art:'d_pages',dim:.6,files:['rs_shapes'],card:"The plotting room again. New orders. Harder shapes.",
-  hints:["Tap columns to stack boxes, then SUBMIT.","Bimodal: two peaks. Leptokurtic: tall and narrow. Platykurtic: flat and wide.","Negative skew: tail to the LEFT (most scores high)."],
+ pzCrowd({name:'shaperoom',art:'d_pages',dim:.6,files:['rs_shapes'],card:"The plotting room again. New orders. Harder shapes.",
+  hints:["The subjects follow you. Tap a column to send one to stand there (tap a full column to call one back). Build the shape, then SHOW THEM.","Bimodal: two peaks. Leptokurtic: tall and narrow. Platykurtic: flat and wide.","Negative skew: tail to the LEFT (most scores high)."],
   th:[[60,"The same plotting room. The orders are typed on Institute letterhead now, with my initials on them."]],
   tasks:[{ask:"Two separate groups were tested together. Show a BIMODAL distribution.",check:h=>{let p=0;for(let i=1;i<6;i++)if(h[i]>h[i-1]&&h[i]>=h[i+1])p++;if(h[0]>h[1])p++;if(h[6]>h[5])p++;const m=Math.min(...h.slice(2,5));return p>=2&&Math.max(...h)>=3&&m<Math.max(...h)-1},why:"Bimodal: two modes, often two different groups mixed together.",hint:"Two peaks with a dip between them."},
    {ask:"LEPTOKURTIC: tall, narrow peak, most scores in the middle.",check:h=>h[3]>=5&&h[2]<=2&&h[4]<=2&&h[0]<=1&&h[6]<=1,why:"Leptokurtic: tall and thin, scores bunched near the mean.",hint:"A spike in the middle column, low everywhere else."},
@@ -7775,7 +7935,7 @@ function clipPlay(key,done){const C=CLIPS[key];if(!C){done();return}save.clips=s
   const type=(t,at)=>{tt.push(setTimeout(()=>{if(fin)return;let i=0;cap.textContent='';const iv=setInterval(()=>{if(fin){clearInterval(iv);return}cap.textContent=t.slice(0,++i);if(i>=t.length)clearInterval(iv)},34);tt.push(iv)},at))};
   v.src='vid/'+C.v+'.mp4';v.muted=!sndOn();v.volume=Math.min(1,sndVol()*.85);v.onended=end;v.onerror=end;
   const p=v.play();if(p&&p.catch)p.catch(()=>{v.muted=true;v.play().catch(end)});setTimeout(()=>{v.style.opacity=1},60);
-  type(C.c[0],1500);type(C.c[1],5600);tt.push(setTimeout(()=>{$('clipskip').style.opacity=1;el.onclick=end},1500));tt.push(setTimeout(end,16000))}
+  type(C.c[0],2000);type(C.c[1],9000);tt.push(setTimeout(()=>{$('clipskip').style.opacity=1;el.onclick=end},1500));tt.push(setTimeout(end,21000))}
 function coldOpen(c,done){const C0=COLD[c.id];if(C0&&!save.noCold)sfx('coldopen');if(!C0||save.noCold){done();return}paused=true;$('pad').hidden=true;const el=$('cold');el.hidden=false;
   $('cdimg').style.backgroundImage=`url(art/${C0[0]}.webp)`;$('cdimg').classList.remove('go');void $('cdimg').offsetWidth;$('cdimg').classList.add('go');
   const k=mystKnown(),last=k[k.length-1];$('cdprev').textContent=last?'LAST TIME: '+NMX(last.know):'';
@@ -8525,7 +8685,7 @@ $('svClose').onclick=()=>{$('svx').hidden=true;paused=svPrev;svArm=false};
 $('pmSave').onclick=()=>{$('pm').hidden=true;openSaveBox();$('svClose').onclick=()=>{$('svx').hidden=true;svArm=false;pmOpen()}};
 
 /* ===================== OFFLINE MEDIA (download everything while on Wi-Fi) ===================== */
-const MEDIA_CACHE='outlier-media-v2';
+const MEDIA_CACHE='outlier-media-v3';
 function mediaList(){const L=ARTS.map(k=>'art/'+k+'.webp');for(const k in CLIPS)L.push('vid/'+CLIPS[k].v+'.mp4');for(const B of BCAST)if(B.v)L.push('vid/'+B.v+'.mp4');
   ['karla-latin-400-normal','karla-latin-600-normal','karla-latin-700-normal','karla-latin-800-normal','cormorant-garamond-latin-600-normal','cormorant-garamond-latin-700-normal','cormorant-garamond-latin-600-italic','cormorant-garamond-latin-700-italic'].forEach(f=>L.push('fonts/'+f+'.woff2'));try{SND_FILES.forEach(f=>L.push('snd/'+f))}catch(e){}return [...new Set(L)]}
 const MED={have:0,total:0,busy:false,ok:null};
