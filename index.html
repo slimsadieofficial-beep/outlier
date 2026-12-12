@@ -6895,6 +6895,171 @@ const RPROPS={
  rookconsult(t){const x=150;rr(x-28,FLOOR-30,56,30,3,'#3a2a1c');rr(x-26,FLOOR-58,52,28,3,'#c8c8c8');[-12,12].forEach(d=>{ctx.save();ctx.translate(x+d,FLOOR-44);ctx.rotate(t*.04);ctx.strokeStyle='#5a5a60';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,9,0,7);ctx.stroke();line(-9,0,9,0);line(0,-9,0,9);ctx.restore()})}};
 function propDraw(t){try{const f=room&&RPROPS[room.name];if(f&&mode==='play')f.call(room,t);foldDraw(t)}catch(e){}}
 
+
+/* ===================== MORE PUZZLE TYPES (her loves, Dec 12, batch 2) ===================== */
+function topQ(t,col){tb(cam+W/2,112,Math.min(720,W-160),NMX(t),10,col||'#e8d8b0')}
+function onGround(){return P.y+P.h>=FLOOR-6}
+
+/* 1. The charge: something heavy lives in the pen. Stand in front of the right wall, hop at the last second, let it break the wall for you */
+function pzCharge(C){const R=C.dials,NP=R.reduce((m,d)=>Math.max(m,d.o.length),0),X0=600,SP=250,HOME=200;return pzBase(C,{w:X0+NP*SP+240,
+ init(){this.th=trig(C.th||[]);this.r=this.solved()?R.length:0;this.b={x:HOME,st:'idle',t:0};this.cool=90;this.brk=-1;this.brkT=0;this.deb=[];this.hits=0;this.told=0},
+ px(k){return X0+k*SP},
+ zone(x){const n=R[this.r].o.length;let best=-1,bd=1e9;for(let k=0;k<n;k++){const d=Math.abs(x-this.px(k));if(d<bd){bd=d;best=k}}return best},
+ update(){const b=this.b,px=P.x+11;this.deb.forEach(d=>{d.x+=d.vx;d.y+=d.vy;d.vy+=.35;d.a+=d.va});this.deb=this.deb.filter(d=>d.y<FLOOR+30);if(this.brkT>0)this.brkT--;
+  if(paused||this.solved()||this.r>=R.length){if(b.st!=='idle'){b.x+=(HOME-b.x)*.05}return}b.t++;
+  if(b.st==='idle'){b.x=HOME+Math.sin(b.t*.03)*26;if(this.cool>0)this.cool--;else if(px>X0-140&&onGround()){b.st='paw';b.t=0;if(!this.told++)think('Something in the pen lowers its head and scrapes the floor. It\'s going to charge at whatever is standing still.',5200)}}
+  else if(b.st==='paw'){if(b.t>80){b.st='run';b.t=0;b.passed=false}}
+  else if(b.st==='run'){const nx=b.x+11;
+   if(!b.passed&&b.x+90<px&&nx+90>=px){if(onGround()){b.st='back';b.t=0;missed(.5);respawn(X0-230);P.vy=-5;this.hits++;think(this.hits<3?'It slams into you and throws you back to the gate. Stand in front of a wall, let it come, and jump just before it reaches you.':'Thrown back. Jump later, when it\'s almost on you.',5500);return}
+    b.passed=true;b.tk=this.zone(px)}
+   b.x=nx;if(b.passed){const tx=this.px(b.tk)-150;if(b.x>=tx){b.x=tx;this.smash(b.tk)}}else if(b.x>this.w-300){b.st='back';b.t=0}}
+  else if(b.st==='stun'){if(b.t>100){b.st='back';b.t=0}}
+  else if(b.st==='back'){b.x-=4.5;if(b.x<=HOME){b.x=HOME;b.st='idle';b.t=0;this.cool=140}}},
+ smash(k){const b=this.b,d=R[this.r],x=this.px(k);try{sfx('lock')}catch(e){}
+  for(let i=0;i<18;i++)this.deb.push({x:x+(Math.random()-.5)*120,y:FLOOR-60-Math.random()*170,vx:(Math.random()-.3)*6,vy:-Math.random()*6,a:0,va:(Math.random()-.5)*.3,c:k===d.a?'#d8cfc0':'#6a6058'});
+  b.st='stun';b.t=0;
+  if(k===d.a){this.brk=k;this.brkT=80;b.t=30;think('The wall caves in. '+NMX(d.q)+': '+d.o[d.a]+'.',6500);this.r++;if(this.r>=R.length)setTimeout(()=>this.win(C.done),1300)}
+  else{missed(.6);think('It hits "'+d.o[k]+'" and the wall holds. That isn\'t the answer to: '+NMX(d.q)+'.',6500)}},
+ drawBeast(t){const b=this.b,run=b.st==='run'||b.st==='back',sh=b.st==='paw'?Math.sin(b.t*.9)*2.5:0,fl=b.st==='back'?-1:1;ctx.save();ctx.translate(b.x+sh,FLOOR);ctx.scale(fl,1);
+  ctx.strokeStyle='#b0303f';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-64,-66);for(let i=1;i<9;i++)ctx.lineTo(-64-i*15,-66+Math.sin(t*.18+i)*7+i*4);ctx.stroke();
+  const lg=run?Math.sin(t*.8)*11:0;ctx.strokeStyle='#24242a';ctx.lineWidth=10;ctx.lineCap='round';line(-42,-32,-42+lg,-3);line(-16,-32,-16-lg,-3);line(26,-32,26+lg,-3);line(48,-32,48-lg,-3);
+  ctx.fillStyle='#34343c';ctx.beginPath();ctx.ellipse(0,-66,74,42,0,0,7);ctx.fill();
+  for(let i=0;i<10;i++){ctx.save();ctx.translate(-56+i*12,-90+((i*37)%22));ctx.rotate(((i*53)%10-5)*.09);rect(-10,-7,20,14,'rgba(226,218,200,.88)');rect(-7,-3,14,1.6,'rgba(60,60,70,.5)');rect(-7,1,10,1.6,'rgba(60,60,70,.5)');ctx.restore()}
+  ctx.fillStyle='#2a2a32';ctx.beginPath();ctx.ellipse(70,-58,32,25,.2,0,7);ctx.fill();rr(90,-54,20,17,6,'#222228');ctx.fillStyle='#e8e0d0';ctx.beginPath();ctx.moveTo(96,-40);ctx.lineTo(106,-60);ctx.lineTo(100,-40);ctx.fill();
+  ctx.fillStyle=b.st==='stun'?'#77777f':'#ff5a5a';ctx.beginPath();ctx.arc(76,-64,3.2,0,7);ctx.fill();ctx.restore();
+  if(b.st==='paw')glowDot(b.x-60,FLOOR-6,40,'rgba(200,180,150,.25)');if(b.st==='run')for(let i=0;i<4;i++)rect(b.x-90-i*26,FLOOR-30-i*9,18,2,'rgba(220,210,190,.35)')},
+ mid(t){this.bg(t);const done=this.r>=R.length,d=R[Math.min(this.r,R.length-1)],n=d.o.length;
+  rr(70,FLOOR-120,300,120,6,'rgba(60,44,30,.5)');for(let x=80;x<370;x+=36)rect(x,FLOOR-118,5,118,'rgba(110,80,50,.7)');rect(70,FLOOR-110,300,6,'rgba(120,90,56,.8)');rect(70,FLOOR-60,300,6,'rgba(120,90,56,.8)');sign(220,FLOOR-130,'THE PEN',8,'rgba(232,216,176,.6)');
+  for(let k=0;k<NP;k++){const x=this.px(k),broken=done||(this.brkT>0&&this.brk===k);
+   if(!broken&&k<n){rr(x-84,FLOOR-262,168,262,4,'#4e4842');rr(x-76,FLOOR-254,152,246,3,C.col?'rgba(232,216,190,.12)':'rgba(232,216,190,.12)');ctx.strokeStyle='rgba(20,18,16,.45)';ctx.lineWidth=1.5;line(x-40,FLOOR-200,x-20,FLOOR-160);line(x-20,FLOOR-160,x-34,FLOOR-120);line(x+30,FLOOR-230,x+44,FLOOR-190);
+    tb(x,FLOOR-190,150,d.o[k],9,C.col||'#e0b45a')}
+   else{ctx.fillStyle='rgba(8,8,10,.85)';ctx.beginPath();ctx.moveTo(x-70,FLOOR);ctx.lineTo(x-78,FLOOR-120);ctx.lineTo(x-50,FLOOR-210);ctx.lineTo(x+10,FLOOR-236);ctx.lineTo(x+64,FLOOR-190);ctx.lineTo(x+78,FLOOR-90);ctx.lineTo(x+70,FLOOR);ctx.closePath();ctx.fill();glowDot(x,FLOOR-120,90,'rgba(255,230,180,.08)')}
+   ctx.fillStyle='rgba(110,78,48,.9)';rect(x-SP/2+24,FLOOR-36,SP-48,5);rect(x-SP/2+24,FLOOR-22,SP-48,5);rect(x-SP/2+30,FLOOR-44,6,44,'rgba(110,78,48,.9)');rect(x+SP/2-36,FLOOR-44,6,44,'rgba(110,78,48,.9)')}
+  this.deb.forEach(q=>{ctx.save();ctx.translate(q.x,q.y);ctx.rotate(q.a);rect(-7,-5,14,10,q.c);ctx.restore()});
+  this.drawBeast(t);if(!done)topQ((this.r+1)+' / '+R.length+' · '+d.q,C.col);this.floor()}})}
+
+/* 2. The shockwave yard: a blast sweeps the yard on a beat. Move in the quiet, shelter behind the walls, object to the lie */
+function pzShock(C){const R=C.rounds,SEG=840,X0=460,CV=[160,390,620],PER=330;return pzBase(C,{w:X0+R.length*SEG+240,
+ init(){this.th=trig((C.th||[]).concat([[X0-300,'Every few seconds a blast tears down the yard. Anything not sheltered on the far side of a wall gets thrown back.']]));this.r=this.solved()?R.length:0;this.ph=0;this.wave=-1;this.safe=X0-220;this.kn=0;this.order=R.map(r=>shuffle(r.st.map((s,i)=>i)))},
+ sx(r){return X0+r*SEG},cx(r,k){return this.sx(r)+CV[k]},
+ solids(){const s=this.baseSolids();R.forEach((rd,r)=>{CV.forEach((c,k)=>s.push({x:this.cx(r,k)-16,y:FLOOR-92,w:32,h:92}));if(r>=this.r)s.push({x:this.sx(r)+SEG-46,y:FLOOR-320,w:26,h:320})});return s},
+ shel(px){for(let r=0;r<R.length;r++)for(let k=0;k<3;k++){const c=this.cx(r,k);if(px>c+14&&px<c+110)return true}return px<X0-130},
+ items(){if(this.solved()||this.r>=R.length)return[];const r=this.r;return CV.map((c,k)=>({x:this.cx(r,k)+52,y:FLOOR-70,act:()=>this.obj(k)}))},
+ obj(k){const rd=R[this.r],s=rd.st[this.order[this.r][k]];if(s.lie){try{sfx('lock')}catch(e){}think('Objection sustained. "'+s.t+'" '+s.why,7500);this.r++;if(this.r>=R.length)setTimeout(()=>this.win(C.done||C.after),900)}else{missed(.6);think('Overruled. That one is true. '+s.why,6500)}},
+ update(){if(paused||this.solved())return;this.ph++;const p=this.ph%PER,px=P.x+11;this.warn=p>PER-70;
+  if(p===0)this.wave=-60;
+  if(this.wave>-100){const ow=this.wave;this.wave+=44;if(ow<px&&this.wave>=px&&!this.shel(px)){respawn(this.safe);P.vy=-4;missed(.4);this.kn++;if(this.kn<3)think('The blast picks you up and drops you back at the last wall you hid behind. Move while it\'s quiet. When the far end starts to glow, get behind a wall.',6500)}if(this.wave>this.w+200)this.wave=-200}
+  if(this.shel(px)&&onGround())this.safe=P.x},
+ mid(t){this.bg(t);const done=this.r>=R.length;
+  const g=this.warn?(.35+.25*Math.sin(t*.5)):.12;rr(20,FLOOR-300,90,300,8,'#2a2c34');for(let i=0;i<5;i++){ctx.fillStyle='rgba(255,'+(170+i*10)+',120,'+g+')';ctx.beginPath();ctx.arc(65,FLOOR-250+i*48,16,0,7);ctx.fill()}glowDot(65,FLOOR-150,140,'rgba(255,190,120,'+(g*.5)+')');
+  R.forEach((rd,r)=>{const x0=this.sx(r);CV.forEach((c,k)=>{const x=this.cx(r,k);rr(x-16,FLOOR-92,32,92,3,'#3a3e48');rect(x-16,FLOOR-92,32,6,'#5a606c');for(let j=0;j<4;j++){ctx.fillStyle='#6a707c';ctx.beginPath();ctx.arc(x-8+(j%2)*16,FLOOR-76+(j>>1)*50,2.4,0,7);ctx.fill()}
+     if(r===this.r&&!done){const s=rd.st[this.order[r][k]];tb(x+52,FLOOR-160-(k%2)*62,212,s.t,8,C.col||'#e8c07a')}else if(r<this.r){const s=rd.st[this.order[r][k]];if(s.lie)sign(x+52,FLOOR-120,'✕ OBJECTION',8,'rgba(255,140,140,.7)')}});
+   if(r>=this.r){const gx=x0+SEG-46;rr(gx,FLOOR-320,26,320,3,'#2a2e36');rect(gx+10,FLOOR-320,6,320,'rgba(255,200,120,.25)')}});
+  if(this.wave>-100){const x=this.wave;ctx.save();ctx.globalCompositeOperation='lighter';const gr=ctx.createLinearGradient(x-120,0,x+20,0);gr.addColorStop(0,'rgba(255,220,180,0)');gr.addColorStop(.85,'rgba(255,220,180,.35)');gr.addColorStop(1,'rgba(255,255,255,.6)');ctx.fillStyle=gr;ctx.fillRect(x-120,FLOOR-340,140,340);for(let i=0;i<10;i++)rect(x-20-((i*37+t*3)%110),FLOOR-20-((i*53)%280),5,2,'rgba(255,240,220,.6)');ctx.restore()}
+  if(!done)topQ('EVIDENCE · '+R[this.r].ev,C.col);this.floor()}})}
+
+/* 3. The flock: lost things imprint on whoever walks through them. Hop over the false ones, lead the true ones into the intake */
+function pzFlock(C){const F=C.fields,N=F.length,X0=420,X1=1320,IN=1500,LX=1660,LY=FLOOR-250;return pzBase(C,{w:1900,
+ init(){this.th=trig(C.th||[]);const d=this.solved();this.k=F.map((f,i)=>({i,hx:X0+i*(X1-X0)/Math.max(1,N-1),x:0,y:FLOOR,st:d&&!f.bad?'loft':'home',ph:Math.random()*6,t:0}));this.k.forEach(c=>c.x=c.hx);this.line=[];this.hist=[];this.tip=d?1:0;this.need=F.filter(f=>!f.bad).length;this.busy=0;this.told=0},
+ inLoft(){return this.k.filter(c=>c.st==='loft').length},
+ update(){const px=P.x+11;this.hist.unshift(px);if(this.hist.length>240)this.hist.pop();if(this.solved()){this.tip=Math.min(1,this.tip+.02);return}if(paused)return;
+  this.k.forEach(c=>{c.ph+=.18;
+   if(c.st==='home'&&!this.busy&&Math.abs(px-c.x)<15&&onGround()){c.st='follow';this.line.push(c);try{sfx('page')}catch(e){}if(!this.told++)think('It hops after me. Whatever I walk through follows me. Whatever I jump over stays put.',5500)}
+   if(c.st==='follow'){const j=this.line.indexOf(c),hx=this.hist[Math.min(this.hist.length-1,(j+1)*14)];c.x+=(hx-c.x)*.25}
+   if(c.st==='fly'){c.t++;const u=Math.min(1,c.t/55);c.x=IN+(LX-IN)*u;c.y=FLOOR-20-Math.sin(u*Math.PI*.5)*(FLOOR-20-LY);if(u>=1)this.land(c)}
+   if(c.st==='spit'){c.t++;c.y=Math.min(FLOOR,c.y+5);c.x+=(c.hx-c.x)*.04;if(c.t>120&&Math.abs(c.x-c.hx)<4){c.st='home';c.y=FLOOR}}});
+  if(!this.busy&&this.line.length&&px>IN-40){this.busy=1;this.line.forEach((c,j)=>{c.st='fly';c.t=-j*16});this.line=[];try{sfx('lever')}catch(e){}}
+  if(this.busy&&!this.k.some(c=>c.st==='fly')){this.busy=0;if(this.inLoft()>=this.need)setTimeout(()=>this.win(C.done),900)}},
+ land(c){const f=F[c.i];if(f.bad){c.st='spit';c.t=0;missed(.6);think('The loft spits one back out. "'+f.t+'" '+f.why,7500)}else{c.st='loft';think('It lands in the loft. True: '+f.t+'.',4500)}},
+ tick(x,y,ph,hop,col){const by=y-Math.abs(Math.sin(ph))*(hop?7:2);ctx.save();ctx.translate(x,by);ctx.strokeStyle='#5a4a20';ctx.lineWidth=2;line(-4,-2,-5+Math.sin(ph)*3,4);line(4,-2,5-Math.sin(ph)*3,4);rr(-11,-18,22,16,3,col||'#f2d35a');ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.arc(-6,-10,2.2,0,7);ctx.fill();ctx.fillStyle='#1a1410';ctx.beginPath();ctx.arc(2,-12,1.6,0,7);ctx.arc(7,-12,1.6,0,7);ctx.fill();ctx.restore()},
+ mid(t){this.bg(t);
+  ctx.strokeStyle='#4a4e58';ctx.lineWidth=26;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(IN,FLOOR-30);ctx.quadraticCurveTo(IN+10,LY-40,LX-40,LY-40);ctx.stroke();ctx.strokeStyle='#5c606c';ctx.lineWidth=18;ctx.stroke();
+  ctx.fillStyle='#3a3e48';ctx.beginPath();ctx.moveTo(IN-46,FLOOR);ctx.lineTo(IN-20,FLOOR-44);ctx.lineTo(IN+20,FLOOR-44);ctx.lineTo(IN+46,FLOOR);ctx.fill();glowDot(IN,FLOOR-20,50,'rgba(180,220,255,'+(this.busy?.35:.12)+')');sign(IN,FLOOR-60,'INTAKE',8,'rgba(232,216,176,.7)');
+  rect(LX-2,40,3,LY-60,'#3a3a40');rect(LX+118,40,3,LY-60+this.tip*60,'#3a3a40');ctx.save();ctx.translate(LX,LY);ctx.rotate(this.tip*.5);rr(-20,-20,160,26,4,'#6a5034');rr(-20,-48,8,30,2,'#6a5034');rr(132,-48,8,30,2,'#6a5034');ctx.restore();
+  for(let i=0;i<this.need;i++)rr(LX+4+i*22,FLOOR-30,16,10,3,i<this.inLoft()?'#f2d35a':'rgba(255,255,255,.12)');sign(LX+60,FLOOR-40,'LOFT '+this.inLoft()+' / '+this.need,8,'#e8d8b0');
+  this.k.forEach((c,j)=>{if(c.st==='home'||c.st==='spit')tb(c.hx,FLOOR-112-(c.i%2)*74,230,F[c.i].t,8,C.col||'#f2d35a');else{ctx.save();ctx.globalAlpha=.25;rr(c.hx-10,FLOOR-4,20,4,2,'#f2d35a');ctx.restore()}
+   if(c.st==='loft'){const q=this.k.filter(z=>z.st==='loft').indexOf(c);this.tick(LX+10+q*22,LY-20+this.tip*q*10,c.ph*.2,false)}else this.tick(c.x,c.y,c.ph,c.st==='follow')});
+  this.floor()}})}
+
+/* 4. The duet: you on the floor, your partner on the balcony, mirroring every step. Turn the balcony, then cast */
+function pzDuo(C){const N=C.rows.length,X0=470,SP=240,BY=FLOOR-226;const MC=['#7a4a5a','#4a6a7a','#6a6a4a','#5a4a7a','#7a5a3a'];return pzBase(C,{w:X0+N*SP+360,
+ init(){this.th=trig(C.th||[]);const d=this.solved();this.cast=C.rows.map((r,i)=>d?C.ans[i]:-1);this.sh=0;this.rx=C.cols.map((c,j)=>this.mx(j));this.beam=-1;this.bt=0;this.cx=this.A()-P.x},
+ mx(i){return X0+i*SP},A(){return this.mx(0)+this.mx(N-1)},
+ role(k){for(let j=0;j<N;j++)if((j+this.sh)%N===k)return j;return 0},
+ items(){if(this.solved())return[];const it=[{x:X0-190,y:FLOOR-90,act:()=>{this.sh=(this.sh+1)%N;try{sfx('lever')}catch(e){}}}];C.rows.forEach((r,i)=>{if(this.cast[i]<0)it.push({x:this.mx(i),y:FLOOR-80,act:()=>this.tryCast(i)})});return it},
+ tryCast(i){const j=this.role(N-1-i);if(this.cast.includes(j)){think('That spotlight is already taken. Turn the balcony.',3500);return}
+  if(C.ans[i]===j){this.cast[i]=j;this.beam=i;this.bt=70;try{sfx('lock')}catch(e){}think(C.rows[i]+' steps into the light: '+C.cols[j]+'.',5000);if(this.cast.every(v=>v>=0))setTimeout(()=>this.win(C.done),1100)}
+  else{missed(.6);think('The light slides off '+C.rows[i]+'. Not '+C.cols[j].toLowerCase()+'. '+(C.clues[i]||''),7500)}},
+ update(){C.cols.forEach((c,j)=>{const tx=this.mx((j+this.sh)%N);this.rx[j]+=(tx-this.rx[j])*.12});const tx=Math.max(this.mx(0)-70,Math.min(this.mx(N-1)+70,this.A()-(P.x+11)));this.cx+=(tx-this.cx)*.3;if(this.bt>0)this.bt--},
+ mid(t){this.bg(t);const a=this.mx(0)-130,b=this.mx(N-1)+130;
+  rr(a,BY,b-a,14,4,'#3a3440');rect(a,BY+14,b-a,4,'rgba(0,0,0,.3)');[a+20,b-26].forEach(x=>rect(x,BY+18,6,FLOOR-BY-18,'#2e2a34'));
+  ctx.save();ctx.setLineDash([4,8]);ctx.strokeStyle='rgba(232,216,176,.18)';ctx.lineWidth=1.5;line(P.x+11,FLOOR-70,this.cx,BY-40);ctx.restore();
+  C.cols.forEach((c,j)=>{const x=this.rx[j],lit=this.cast.includes(j),here=Math.abs(this.cx-x)<40;rr(x-16,BY-18,32,18,4,'#5a5060');ctx.fillStyle=lit?'#ffe2a0':(here?'#e8d8b0':'#8a8090');ctx.beginPath();ctx.moveTo(x-10,BY-18);ctx.lineTo(x+10,BY-18);ctx.lineTo(x+6,BY-34);ctx.lineTo(x-6,BY-34);ctx.fill();
+   tb(x,BY-70,170,c,8,lit?'#ffe2a0':(C.col||'#c8b8e8'));if(lit){const i=this.cast.indexOf(j);ctx.save();ctx.globalCompositeOperation='lighter';ctx.fillStyle='rgba(255,226,160,'+(this.beam===i&&this.bt>0?.22:.08)+')';ctx.beginPath();ctx.moveTo(x-8,BY);ctx.lineTo(x+8,BY);ctx.lineTo(this.mx(i)+40,FLOOR);ctx.lineTo(this.mx(i)-40,FLOOR);ctx.fill();ctx.restore()}});
+  person(this.cx,BY,{s:.74,body:'#c8a24a',hair:'#3a2418',long:1,skin:'#d9b99c',f:(P.x+11)<this.A()/2?-1:1});
+  C.rows.forEach((r,i)=>{const x=this.mx(i),c=this.cast[i];patron(x,FLOOR,{c:MC[i%MC.length],hair:['#2a2018','#8a6a3a','#1a1a1a','#5a3a2a'][i%4],s:.74});sign(x,FLOOR-52,r,8,c>=0?'#ffe2a0':'#e8d8b0');if(c<0)tb(x,FLOOR-148,220,C.clues[i]||'',8,'#e8d8b0');else sign(x,FLOOR-100,C.cols[c],8,'#ffe2a0')});
+  const kx=X0-190;rect(kx-4,FLOOR-80,8,80,'#3a3440');rotDraw(kx,FLOOR-80,this.sh*1.4,()=>{rect(-30,-3,60,6,'#8a8090');ctx.fillStyle='#c8a24a';ctx.beginPath();ctx.arc(30,0,6,0,7);ctx.fill()});sign(kx,FLOOR-110,'TURN THE BALCONY',7,'rgba(232,216,176,.7)');
+  topQ(NMX(C.gtitle||'CAST EVERY MEMBER'),C.col);this.floor()}})}
+
+/* 5. The sonar sub: a dark tank, a little yellow sub, hatches you can only see when the sonar pings. Ram the right one. Keep your light on whatever swims toward you */
+function pzSub(C){const PR=C.pairs,N=PR.length,M=330;return pzBase(C,{w:C.w||Math.max(1800,M*2+(N-1)*230+200),
+ init(){this.th=trig(C.th||[]);const d=this.solved();this.lab=shuffle(PR.map((p,i)=>i));this.open=PR.map(()=>d);this.seq=shuffle(PR.map((p,i)=>i));this.cur=d?N:0;this.s={x:M,y:this.mid0(),st:'hover',vy:0};this.ping=-999;this.dead=0;this.sir={on:false,x:0,y:0,t:1500,fl:0};this.bub=[];this.next=60;this.told=0},
+ TOP(){return FLOOR-318},BOT(){return FLOOR-40},mid0(){return FLOOR-160},
+ hx(k){return M+k*((this.w-2*M)/Math.max(1,N-1))},
+ under(){for(let k=0;k<N;k++)if(!this.open[this.lab[k]]&&Math.abs(this.s.x-this.hx(k))<46)return k;return -1},
+ items(){if(this.solved()||this.s.st!=='hover')return[];const k=this.under();if(k<0)return[];return[{x:P.x+11,y:FLOOR-60,act:()=>this.boost(k)}]},
+ boost(k){this.s.st='up';this.s.vy=-10;this.s.k=k;try{sfx('lever')}catch(e){}},
+ hit(k){const s=this.s,want=this.seq[this.cur],i=this.lab[k];
+  if(i===want){this.open[i]=true;for(let q=0;q<22;q++)this.bub.push({x:this.hx(k)+(Math.random()-.5)*50,y:this.TOP()+30,vy:-1-Math.random()*2,r:2+Math.random()*5,l:80});try{sfx('lock')}catch(e){}think(PR[i].a+' → '+PR[i].b+'. '+(PR[i].why||''),7000);this.cur++;if(this.cur>=N)setTimeout(()=>this.win(C.done),1200)}
+  else{missed(.6);think('Clang. "'+PR[i].b+'" won\'t give. '+(PR[want].hint||''),6000)}},
+ update(){const s=this.s,px=P.x+11;this.bub.forEach(b=>{b.y+=b.vy;b.l--});this.bub=this.bub.filter(b=>b.l>0&&b.y>this.TOP());if(paused)return;
+  s.x+=(Math.max(M-40,Math.min(this.w-M+40,px))-s.x)*.08;
+  if(s.st==='hover')s.y+=(this.mid0()+Math.sin(T*.04)*6-s.y)*.1;else if(s.st==='up'){s.y+=s.vy;if(s.y<=this.TOP()+52){s.y=this.TOP()+52;s.st='down';this.hit(s.k)}}else if(s.st==='down'){s.y+=3;if(s.y>=this.mid0()){s.st='hover'}}
+  if(this.solved())return;
+  if(this.dead>0)this.dead--;else if(--this.next<=0){this.ping=T;this.next=250;if(!this.told++)think('A sonar ping. For a second the hatches in the ceiling show their names, then the dark takes them back. Remember where each one is.',6500)}
+  const r=this.sir;if(!r.on){if(--r.t<=0&&this.cur>0){r.on=true;r.d=-P.face;r.x=s.x+r.d*560;r.y=s.y+(Math.random()-.5)*60;r.fl=0}}
+  else{const dx=s.x-r.x,dist=Math.abs(dx);if(r.fl>0){r.x-=Math.sign(dx)*7;r.fl--;if(r.fl<=0){r.on=false;r.t=900+Math.random()*700}}
+   else{r.x+=Math.sign(dx)*1.25;r.y+=(s.y-r.y)*.01;const lit=Math.sign(r.x-s.x)===P.face&&dist<320;if(lit){r.fl=70;think('The light hits her face and she twists away into the dark.',4000)}else if(dist<44){this.dead=320;r.fl=70;missed(.3);think('Something pale presses against the glass. The lights stutter and the sonar dies for a while. Keep the light pointed at the dark.',6500)}}}},
+ mid(t){this.bg(t);const T0=this.TOP(),B=this.BOT(),s=this.s;
+  ctx.fillStyle='rgba(4,12,18,.86)';ctx.fillRect(120,T0-20,this.w-240,B-T0+20);for(let x=140;x<this.w-140;x+=60){ctx.strokeStyle='rgba(120,200,220,.05)';ctx.lineWidth=2;line(x+Math.sin(t*.02+x)*10,T0,x+Math.sin(t*.02+x+2)*10,B)}rect(120,T0-24,this.w-240,6,'#2a3a44');rect(120,B,this.w-240,6,'#2a3a44');
+  const age=T-this.ping,lit=this.dead>0?0:Math.max(0,Math.min(1,1-(age-12)/70));
+  if(age<60&&this.dead<=0){ctx.save();ctx.strokeStyle='rgba(150,240,230,'+(1-age/60)*.5+')';ctx.lineWidth=3;ctx.beginPath();ctx.arc(s.x,s.y,age*12,0,7);ctx.stroke();ctx.restore()}
+  for(let k=0;k<N;k++){const x=this.hx(k),i=this.lab[k],op=this.open[i];rr(x-40,T0-6,80,18,6,op?'#2a4a3a':'#3a4650');ctx.strokeStyle=op?'#9be7b0':'rgba(150,200,210,.35)';ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,T0+3,26,0,Math.PI);ctx.stroke();
+   if(op){ctx.save();ctx.globalCompositeOperation='lighter';ctx.fillStyle='rgba(180,255,220,.08)';ctx.beginPath();ctx.moveTo(x-26,T0+10);ctx.lineTo(x+26,T0+10);ctx.lineTo(x+70,B);ctx.lineTo(x-70,B);ctx.fill();ctx.restore();tb(x,T0+58,190,PR[i].b,8,'#9be7b0')}
+   else if(lit>0){ctx.save();ctx.globalAlpha=lit;tb(x,T0+58,190,PR[i].b,8,C.col||'#9ad0e8');ctx.restore()}else{ctx.fillStyle='rgba(150,200,210,.25)';ctx.beginPath();ctx.arc(x,T0+40,3,0,7);ctx.fill()}}
+  this.bub.forEach(b=>{ctx.strokeStyle='rgba(200,240,255,.5)';ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,7);ctx.stroke()});
+  const r=this.sir;if(r.on){const inl=Math.sign(r.x-s.x)===P.face&&Math.abs(r.x-s.x)<330;ctx.save();ctx.globalAlpha=inl?.9:(.16+lit*.5);ctx.translate(r.x,r.y);ctx.scale(Math.sign(s.x-r.x)||1,1);ctx.fillStyle='#e8eef0';ctx.beginPath();ctx.ellipse(0,0,30,9,0,0,7);ctx.fill();ctx.beginPath();ctx.arc(30,-2,8,0,7);ctx.fill();ctx.strokeStyle='rgba(30,30,36,.8)';ctx.lineWidth=2.5;for(let h=0;h<6;h++){ctx.beginPath();ctx.moveTo(28,-8+h*2);ctx.quadraticCurveTo(0,-14+h*3+Math.sin(t*.1+h)*6,-46,-6+h*3+Math.sin(t*.08+h)*8);ctx.stroke()}ctx.strokeStyle='#e8eef0';ctx.lineWidth=3;line(14,4,34,14+Math.sin(t*.1)*4);line(-26,2,-44,8+Math.sin(t*.12)*5);ctx.restore()}
+  ctx.save();ctx.translate(s.x,s.y);if(this.dead<=0||t%9<4){ctx.globalCompositeOperation='lighter';const f=P.face,g=ctx.createLinearGradient(0,0,f*330,0);g.addColorStop(0,'rgba(255,230,150,.35)');g.addColorStop(1,'rgba(255,230,150,0)');ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(f*30,-6);ctx.lineTo(f*330,-80);ctx.lineTo(f*330,80);ctx.lineTo(f*30,6);ctx.fill();ctx.globalCompositeOperation='source-over'}
+   ctx.fillStyle='#d8b040';ctx.beginPath();ctx.ellipse(0,0,46,24,0,0,7);ctx.fill();rr(-12,-34,24,12,4,'#c8a030');ctx.fillStyle='rgba(255,240,190,.9)';ctx.beginPath();ctx.arc(P.face*18,-2,9,0,7);ctx.fill();ctx.strokeStyle='#8a7020';ctx.lineWidth=3;ctx.beginPath();ctx.arc(P.face*18,-2,9,0,7);ctx.stroke();rect(-P.face*52-3,-10,6,20,'#8a7020');ctx.restore();
+  if(this.under()>=0&&s.st==='hover')sign(s.x,s.y+44,'▲ RAM',8,'#ffe2a0');
+  if(this.cur<N)topQ((this.cur+1)+' / '+N+' · '+PR[this.seq[this.cur]].a,C.col);this.floor()}})}
+
+/* 6. The turning tower in the dark: a bell lights it for a heartbeat. Track where the right face went. Stop it there */
+function pzWheel(C){let PR=C.pairs,FC=C.faces;if(C.loops){PR=C.loops.map(l=>({a:l.scene,b:l.o[l.a],why:l.why}))}if(!FC){FC=[...new Set(PR.map(p=>p.b))];if(C.loops)C.loops.forEach(l=>l.o.forEach(o=>{if(FC.length<6&&!FC.includes(o))FC.push(o)}))}
+ const N=FC.length,ST=6.2832/N,RAD=160;return pzBase(C,{w:C.w||1500,
+ init(){this.th=trig(C.th||[]);const d=this.solved();this.order=shuffle(FC.map((f,i)=>i));this.seq=shuffle(PR.map((p,i)=>i));this.cur=d?PR.length:0;this.rot=Math.random()*6.28;this.spin=!d;this.fl=0;this.cand=3;this.rel=0;this.ev=0;this.got=[];this.told=0},
+ cx(){return this.w/2},
+ items(){if(this.solved())return[];return[{x:this.cx()-320,y:FLOOR-90,act:()=>this.ring()},{x:this.cx()+320,y:FLOOR-90,act:()=>this.stop()}]},
+ ring(){if(this.cand<=0){think('The bell needs a moment before it will ring again.',3000);return}this.cand--;this.fl=46;try{sfx('note')}catch(e){}if(!this.told++)think('For one heartbeat, the bell lights every face turned toward me. Then the dark again. It keeps turning.',6000)},
+ front(){let k=Math.round(-this.rot/ST);return((k%N)+N)%N},
+ stop(){if(!this.spin||this.ev)return;this.spin=false;const k=this.front();this.k=k;let tg=-k*ST;while(tg-this.rot>Math.PI)tg-=6.2832;while(this.rot-tg>Math.PI)tg+=6.2832;this.tg=tg;this.ev=40;try{sfx('lever')}catch(e){}},
+ judge(){const k=this.k,face=FC[this.order[k]],p=PR[this.seq[this.cur]];
+  if(face===p.b){this.got.push(k);try{sfx('lock')}catch(e){}think(p.b+'. '+(p.why||''),6500);this.cur++;this.cand=3;if(this.cur>=PR.length){setTimeout(()=>this.win(C.done),1000);return}}
+  else{missed(.6);think('The face that stops in front of me: "'+face+'". Not that one. '+(p.hint||''),6000)}setTimeout(()=>{this.spin=true},900)},
+ update(){if(paused)return;if(this.fl>0)this.fl--;if(this.cand<3&&++this.rel>420){this.rel=0;this.cand++}if(this.solved())return;
+  if(this.spin)this.rot+=.0105;else if(this.ev>0){this.rot+=(this.tg-this.rot)*.2;if(--this.ev===0)this.judge()}},
+ mid(t){this.bg(t);const X=this.cx(),fl=this.fl/46;ctx.fillStyle='rgba(2,2,6,'+(.55-fl*.35)+')';ctx.fillRect(cam,0,W,FLOOR);
+  rr(X-RAD-24,FLOOR-344,2*RAD+48,22,8,'#1e1c24');rr(X-RAD-30,FLOOR-30,2*RAD+60,30,6,'#1e1c24');
+  const fs=[];for(let k=0;k<N;k++){const a=this.rot+k*ST,c=Math.cos(a);if(c<=0.02)continue;fs.push({k,a,c,s:Math.sin(a)})}fs.sort((p,q)=>p.c-q.c);
+  fs.forEach(f=>{const x=X+f.s*RAD,w=Math.max(4,ST*RAD*f.c*.98),lit=this.got.includes(f.k),stopped=!this.spin&&f.k===this.k;const base=22+Math.round(f.c*34);ctx.fillStyle='rgb('+base+','+base+','+(base+8)+')';ctx.fillRect(x-w/2,FLOOR-322,w,292);ctx.fillStyle='rgba(210,210,240,'+(.12+f.c*.18)+')';ctx.fillRect(x-w/2,FLOOR-322,2,292);ctx.fillRect(x-w/2,FLOOR-322,w,2);
+   if(f.k===0){ctx.fillStyle='rgba(230,230,255,'+(.12+f.c*.2)+')';ctx.beginPath();ctx.arc(x,FLOOR-300,6*f.c,0,7);ctx.fill();ctx.fillStyle='rgb('+base+','+base+','+(base+8)+')';ctx.beginPath();ctx.arc(x+2.5*f.c,FLOOR-302,5*f.c,0,7);ctx.fill()}
+   const al=lit?f.c:(stopped?1:fl*f.c);if(al>0.03){ctx.save();ctx.globalAlpha=Math.min(1,al);if(f.c>.35)tb(x,FLOOR-180,Math.max(60,w-6),FC[this.order[f.k]],8,lit?'#9be7b0':(C.col||'#c8b8e8'));ctx.restore()}});
+  if(fl>0)glowDot(X,FLOOR-180,420,'rgba(255,240,210,'+(fl*.25)+')');
+  const bx=X-320;rect(bx-2,FLOOR-200,4,60,'#3a3440');ctx.fillStyle='#b89040';ctx.beginPath();ctx.moveTo(bx-22,FLOOR-110);ctx.quadraticCurveTo(bx-20,FLOOR-150,bx,FLOOR-152);ctx.quadraticCurveTo(bx+20,FLOOR-150,bx+22,FLOOR-110);ctx.fill();sign(bx,FLOOR-215,'RING',8,'rgba(232,216,176,.7)');
+  for(let i=0;i<3;i++){const on=i<this.cand;rect(bx-26+i*24,FLOOR-40,8,24,'#d8d0c0');if(on)glowDot(bx-22+i*24,FLOOR-46,14,'rgba(255,200,120,.7)')}
+  const lx=X+320;rect(lx-4,FLOOR-90,8,90,'#3a3440');rotDraw(lx,FLOOR-90,this.spin?-.5:.5,()=>{rect(-3,-50,6,50,'#8a8a90');ctx.fillStyle='#c0203f';ctx.beginPath();ctx.arc(0,-52,9,0,7);ctx.fill()});sign(lx,FLOOR-160,'STOP',8,'rgba(232,216,176,.7)');
+  if(this.cur<PR.length)topQ((this.cur+1)+' / '+PR.length+' · '+PR[this.seq[this.cur]].a,C.col);this.floor()}})}
+
 /* ===================== NEW PUZZLE TYPES (her list, Dec 12) ===================== */
 function rotDraw(x,y,a,f){ctx.save();ctx.translate(x,y);ctx.rotate(a);f();ctx.restore()}
 
@@ -7667,11 +7832,11 @@ const ROOMS46=[
   th:[[60,"A rooftop of freestanding doors. Behind each one, someone at a different point in changing their life."]],
   dials:[{q:"'My drinking isn't a problem. My wife is the problem.'",o:['precontemplation','contemplation','preparation','action','maintenance'],a:0},{q:"'I know I should quit, but it's how I relax...'",o:['precontemplation','contemplation','preparation','action','maintenance'],a:1},{q:"'I start the program Monday. I told my boss.'",o:['precontemplation','contemplation','preparation','action','maintenance'],a:2},{q:"'Eight months sober. I still go to meetings.'",o:['precontemplation','contemplation','preparation','action','maintenance'],a:4}],
   done:"All four doors open. One more door stands behind them, unlabeled, and it's already ajar."}),CN),
- Object.assign(pzWire({name:'egowire',art:'cb_theater',dim:.55,files:['cn_ta'],lhead:'WHAT THEY SAID',rhead:'EGO STATE',card:"Transactional analysis on a switchboard: wire each line of dialogue to the ego state speaking it.",
-  hints:["Critical Parent: rules, judgment. Nurturing Parent: care, protection. Adult: facts, problem solving.","Free Child: spontaneous, playful. Adapted Child: compliant or rebellious, shaped by rules."],
+ Object.assign(pzWheel({name:'egowire',col:'#e8a8a0',art:'cb_theater',dim:.55,files:['cn_ta'],lhead:'WHAT THEY SAID',rhead:'EGO STATE',card:"The empty theater. A revolving stage turns in the dark: five faces, five ego states. A bell lights it for a heartbeat. Stop it on the part of her that spoke the line.",
+  hints:["Ring the bell to light the stage for a moment (three rings; they come back). Track where the right face goes as it turns, then pull STOP when it's in front.","Critical Parent: rules, judgment. Nurturing Parent: care, protection. Adult: facts, problem solving.","Free Child: spontaneous, playful. Adapted Child: compliant or rebellious, shaped by rules."],
   th:[[60,"The empty theater. On stage, a family rehearses. Every line comes from a different part of them."]],
   pairs:[{a:"'You should have known better. Again.'",b:"Critical Parent",why:"Judging, rule-giving.",hint:"Who scolds?"},{a:"'Come here, I'll make you some tea.'",b:"Nurturing Parent",why:"Caring, comforting.",hint:"Who soothes?"},{a:"'The train leaves at 6. If we pack now, we make it.'",b:"Adult",why:"Here-and-now facts and reasoning (Berne).",hint:"Who just processes data?"},{a:"'Let's skip work and go to the beach!'",b:"Free Child",why:"Spontaneous, playful, uncensored.",hint:"Who plays?"},{a:"'Okay, sorry, I'll do whatever you want.'",b:"Adapted Child",why:"Shaped by others' rules: compliant (or rebellious).",hint:"Who complies?"}],
-  done:"Every line wired. The stage lights cut out. In the dark, all five voices speak at once, and they're all Remy's."}),CN),
+  done:"Every face found. The stage stops turning. The lights cut out. In the dark, all five voices speak at once, and they're all Remy's."}),CN),
  Object.assign(pzXexam({name:'rookconsult',art:'cb_obs',dim:.55,files:['cn_consult'],who:'Dr. Rook',wc:'#3a3a4a',wh:'#2a1a10',card:"Dr. Rook, from another floor, is consulting with Dr. Vane. She's saying things that aren't true. Object.",
   hints:["Caplan: client-centered case consultation, consultee-centered case consultation, program-centered administrative, consultee-centered administrative.","In consultation, the consultee keeps responsibility for the client. Relational-cultural therapy (Jean Baker Miller): growth through connection. Feminist therapy: the personal is political, egalitarian relationship."],
   th:[[60,"The observation room. Dr. Rook is here, from the Case Files floor. She's never supposed to come up here."]],
@@ -7841,13 +8006,13 @@ const ROOMS49=[
   th:[[60,"The back office. A safe older than the diner, and a guidance manual from 1909, 'Choosing a Vocation.'"]],
   dials:[{q:"Parsons' first step",o:['know yourself','know the job market','true reasoning','test your interests'],a:0},{q:"Roe: warm, accepting parents → orientation...",o:['toward people','away from people','toward data','toward things'],a:0},{q:"Gottfredson: ages 6–8 rule out jobs by...",o:['size and power','sex roles','social valuation','internal self'],a:1},{q:"Gottfredson: giving up the ideal for the accessible",o:['circumscription','compromise','crystallization','congruence'],a:1}],
   done:"Self · toward people · sex roles · compromise. Inside the safe: a pay stub from 1987, made out to Cole. And one from next year, made out to {NAME}."}),KR),
- Object.assign(pzWire({name:'mbtiwire',art:'d_radiobooth',dim:.55,files:['cr_mbti'],lhead:'THE READING',rhead:'THE LETTER',card:"A fortune-teller's switchboard in the diner booth. Each reading belongs to one MBTI letter. Wire them up.",
-  hints:["Carry each reading on the left to the letter it describes.","E/I: where you get energy. S/N: how you take in information. T/F: how you decide. J/P: how you deal with the outside world."],
+ Object.assign(pzSub({name:'mbtiwire',col:'#c8a8e8',art:'d_radiobooth',dim:.55,files:['cr_mbti'],lhead:'THE READING',rhead:'THE LETTER',card:"The diner booth's crystal ball, sunk in a dark tank. A little sub drifts under the hatches, one for each MBTI letter. The sonar only shows them for a moment.",
+  hints:["Walk to steer the sub. Each sonar ping shows the letters for a moment. Under the letter that fits the reading at the top, tap to ram it open. Keep the light facing anything that swims toward you.","E/I: where you get energy. S/N: how you take in information. T/F: how you decide. J/P: how you deal with the outside world."],
   th:[[60,"The corner booth has been turned into a fortune-teller's stand. 'Your type is written in the stars,' says the sign. 'And in Myers and Briggs.'"]],
   pairs:[{a:"Recharges alone, after the party",b:"I · Introversion",why:"E/I is about where energy comes from, not shyness.",hint:"Energy source."},{a:"Trusts facts, details and what's real now",b:"S · Sensing",why:"Sensing: concrete, present, detail.",hint:"Information style."},{a:"Sees patterns, possibilities, the big picture",b:"N · Intuition",why:"Intuition: abstract, future, meaning.",hint:"Information style."},{a:"Decides by logic, even when it stings",b:"T · Thinking",why:"Thinking: objective analysis.",hint:"Deciding."},{a:"Decides by values and harmony",b:"F · Feeling",why:"Feeling: values, people impact.",hint:"Deciding."},{a:"Loves a plan, closure, a finished list",b:"J · Judging",why:"Judging: structured, decided. Perceiving: flexible, open.",hint:"Lifestyle."}],
-  done:"Every reading wired. The booth's crystal ball fogs and clears: four letters, then a name. The letters are mine. The name is Cole's."}),KR),
- Object.assign(pzAlign({name:'quiltloop',art:'d_lantern',dim:.55,files:['cr_later'],card:"Closing time, looping. Four regulars, four career ideas. Name each to let the night end.",
-  hints:["Brown: values-based career choice. Hansen: Integrative Life Planning (the quilt: work, love, learning, leisure).","O*NET replaced the Dictionary of Occupational Titles (DOT). The SOC (Standard Occupational Classification) classifies jobs for federal statistics."],
+  done:"Every hatch open. The booth's crystal ball fogs and clears: four letters, then a name. The letters are mine. The name is Cole's."}),KR),
+ Object.assign(pzWheel({name:'quiltloop',col:'#f0c070',art:'d_lantern',dim:.55,files:['cr_later'],card:"Closing time at the Lantern. A carousel of lanterns turns in the dark, one for each career idea. The bell lights it for a heartbeat. Stop it on the idea each regular is living.",
+  hints:["Ring the bell to light the carousel for a moment (three rings; they come back). Track where the right lantern goes as it turns, then pull STOP when it's in front.","Brown: values-based career choice. Hansen: Integrative Life Planning (the quilt: work, love, learning, leisure).","O*NET replaced the Dictionary of Occupational Titles (DOT). The SOC (Standard Occupational Classification) classifies jobs for federal statistics."],
   th:[[60,"The Lantern bar at closing. The same four regulars, the same last call, over and over."]],
   loops:[{scene:"A regular turned down a promotion because it clashed with her values of family and faith. Her counselor builds the whole plan around values.",o:["Brown's values-based model","Holland's congruence","Parsons","Super's maintenance"],a:0,why:"Brown: values are central in career and life-role decisions."},
    {scene:"Another sews a quilt on her barstool: work, love, learning and leisure, stitched into one life, with attention to social change.",o:["Hansen's Integrative Life Planning","Krumboltz","Roe","Gottfredson"],a:0,why:"Hansen's ILP: career as part of a holistic life 'quilt,' including social justice and spirituality."},
@@ -8365,38 +8530,36 @@ for(const id in ATTN){const c=CHAPTERS.find(x=>x.id===id);if(!c||!c.rooms||c.roo
 
 /* ===================== THE EXAM ROOM (finale: opens when the countdown reaches 0) ===================== */
 const ROOMSF=[
- Object.assign(pzLock({name:'fxethics',art:'n_certhall',dim:.5,col:'#e0b45a',title:'QUESTION BLOCK 1 · ETHICS',card:"The exam hall's first door opens onto the licensing hallway. Every frame on the wall holds a certificate. One frame is empty. Sloane is waiting by it.",
-  hints:["Tap a dial to cycle it, then try the handle.","Nonmaleficence: do no harm. Beneficence: do good. Fidelity: keep your promises. Justice: be fair. Autonomy: the client decides. Veracity: be truthful.","ACA 2014: no romantic relationship with a former client for 5 years. Privilege belongs to the client."],
+ Object.assign(pzCharge({name:'fxethics',art:'n_certhall',dim:.5,col:'#e0b45a',title:'QUESTION BLOCK 1 · ETHICS',card:"The exam hall's first door opens onto the licensing hallway. Every frame on the wall has turned into a wall of plaster, and something heavy lives in the pen at the end. It charges at whatever stands still. Sloane is waiting past the last wall.",
+  hints:["Stand in front of the wall with the right answer. When it charges, jump at the last second, so it smashes that wall instead of you.","Nonmaleficence: do no harm. Beneficence: do good. Fidelity: keep your promises. Justice: be fair. Autonomy: the client decides. Veracity: be truthful.","ACA 2014: no romantic relationship with a former client for 5 years. Privilege belongs to the client."],
   th:[[60,"Sloane taps the empty frame. 'Four answers,' she says. 'Then it's yours.'"]],
   dials:[{q:"The principle that means: do no harm",o:['beneficence','nonmaleficence','fidelity','justice','autonomy'],a:1},{q:"Keeping promises and being trustworthy",o:['veracity','justice','fidelity','autonomy','beneficence'],a:2},{q:"Waiting period before a romantic relationship with a former client (ACA 2014)",o:['1 year','2 years','5 years','7 years','none'],a:2},{q:"Who holds privileged communication?",o:['the counselor','the court','the client','the supervisor','the agency'],a:2}],
   done:"Nonmaleficence · fidelity · five years · the client. Sloane steps aside. The empty frame isn't empty anymore. The certificate in it is blank, waiting for a name."}),{eth:1}),
- Object.assign(pzLoop({name:'fxculture',art:'n_market',dim:.55,title:'QUESTION BLOCK 2 · CULTURE',card:"A street where every window reflects a different city. The same moment keeps replaying. Mira has to name what's happening before the street will let her through.",
-  hints:["Read the scene. Flip the switch that names it.","Sue's microaggressions: microassault (deliberate and explicit), microinsult (a subtle put-down of someone's identity), microinvalidation (dismisses someone's reality or experience).","Alloplastic: change the environment. Autoplastic: change yourself to fit it."],
+ Object.assign(pzPossess({name:'fxculture',art:'n_market',dim:.55,title:'QUESTION BLOCK 2 · CULTURE',card:"A street where every window reflects a different city. The same moment keeps replaying. Mira can step inside the people in it. Walk each one through the door that names what they're doing.",
+  hints:["Tap a person to step inside them, then walk to the door that names what's happening in their scene and tap it.","Sue's microaggressions: microassault (deliberate and explicit), microinsult (a subtle put-down of someone's identity), microinvalidation (dismisses someone's reality or experience).","Alloplastic: change the environment. Autoplastic: change yourself to fit it."],
   th:[[60,"The windows flicker between cities. In every one, the same people say the same things."]],
-  loops:[{scene:"A coworker tells a colleague born and raised in Ohio: 'Your English is so good! Where are you really from?'",o:['Microinvalidation','Microassault','Microinsult','Alloplastic'],a:0,why:"Microinvalidation: treating her as a foreigner in her own country denies her reality (Sue's 'alien in own land')."},
-   {scene:"A store clerk follows a Black customer up and down every aisle.",o:['Microinsult','Microinvalidation','Microassault','Autoplastic'],a:0,why:"Microinsult: the behavior assumes criminality, a subtle message that demeans the person's identity."},
-   {scene:"Someone uses a slur on purpose, then says 'I was only joking.'",o:['Microassault','Microinsult','Microinvalidation','Emic'],a:0,why:"Microassault: explicit and deliberate, closest to 'old-fashioned' racism."},
-   {scene:"A counselor helps a client push the landlord to fix the building, instead of teaching her to cope with the mold.",o:['Alloplastic approach','Autoplastic approach','Etic approach','Color-blind approach'],a:0,why:"Alloplastic: changing the environment to fit the person. Autoplastic: the person adapts to the environment."}],
+  gtitle:"WHAT IS EACH OF THEM DOING?",rows:['THE COWORKER','THE CLERK','THE JOKER','THE COUNSELOR'],cols:['MICROASSAULT','ALLOPLASTIC','MICROINVALIDATION','MICROINSULT'],ans:[2,3,0,1],
+  clues:["The coworker tells a colleague born and raised in Ohio: 'Your English is so good! Where are you really from?'","The clerk follows a Black customer up and down every aisle","The joker uses a slur on purpose, then says 'I was only joking'","The counselor helps a client push the landlord to fix the building, instead of teaching her to cope with the mold"],
   done:"The loop breaks. Every window shows the same city now. In each reflection, Mira is holding the door open for someone."}),{mira:1}),
- Object.assign(pzXexam({name:'fxdev',art:'n_stairs',dim:.55,who:'Dr. Gray',wc:'#5a5a6a',wh:'#d8d8dc',title:'QUESTION BLOCK 3 · DEVELOPMENT',card:"The staircase of bedrooms, one decade per step. Dr. Gray testifies from the top. Nell has to catch every lie on the way up.",
-  hints:["Read the EVIDENCE card. Walk to the statement it contradicts and tap to object.","A child who fails conservation is preoperational (about 2 to 7). Concrete operational kids (7 to 11) can conserve.","Kohlberg's original sample was all boys; Gilligan answered with an ethic of care. Harlow: contact comfort beats food."],
+ Object.assign(pzShock({name:'fxdev',col:'#e8c07a',art:'n_stairs',dim:.55,who:'Dr. Gray',wc:'#5a5a6a',wh:'#d8d8dc',title:'QUESTION BLOCK 3 · DEVELOPMENT',card:"The staircase of bedrooms, flattened into one long yard. Every few seconds a year rips through it like a blast. Dr. Gray testifies from the far end. Nell has to shelter, move in the quiet, and object to every lie.",
+  hints:["Move while it's quiet. When the far end glows, get on the far side of a wall. Read the EVIDENCE, then tap the wall whose statement is the lie.","A child who fails conservation is preoperational (about 2 to 7). Concrete operational kids (7 to 11) can conserve.","Kohlberg's original sample was all boys; Gilligan answered with an ethic of care. Harlow: contact comfort beats food."],
   th:[[60,"Dr. Gray, at the top of the stairs. 'Every step,' she says, 'is a year I wrote down.'"]],
   rounds:[{ev:"A 4-year-old says the tall, thin glass has more juice than the short, wide one, after watching it poured.",st:[{t:"She's in the concrete operational stage.",lie:1,why:"Failing conservation means preoperational (about 2 to 7). Conservation arrives in concrete operations."},{t:"She is focusing on one dimension: height.",why:"True: centration."},{t:"She'll likely understand conservation in a few years.",why:"True."}]},
    {ev:"Kohlberg's original study followed 84 boys for 20 years.",st:[{t:"His stages were built on a balanced sample of girls and boys.",lie:1,why:"The sample was all boys. Gilligan argued it missed the ethic of care."},{t:"He used moral dilemmas like Heinz.",why:"True."},{t:"He scored the reasoning, not the answer.",why:"True: the 'why' is what's staged."}]},
    {ev:"Harlow's infant monkeys clung to the soft cloth mother, even when only the wire mother gave milk.",st:[{t:"This proves attachment comes from being fed.",lie:1,why:"The opposite: contact comfort mattered more than food."},{t:"The monkeys ran to the cloth mother when frightened.",why:"True: a secure base."},{t:"It influenced attachment theory.",why:"True."}]}],
   after:"Gray closes her notebook. 'I raised her,' she says. 'Then she started raising herself. That was the study.'"}),{balle:1}),
- Object.assign(pzWire({name:'fxcounsel',art:'clinic',dim:.55,title:'QUESTION BLOCK 4 · COUNSELING',card:"Dr. Vane's office, but every wall is a switchboard. Each theory on the left is missing its technique. Remy carries the cables.",
-  hints:["Take a cable from a theory on the left, walk right, and tap the technique that belongs to it.","Narrative: externalizing ('the anger visits you'). Solution-focused: exception questions ('when is it NOT a problem?'). Adlerian: acting as if.","Frankl's logotherapy: paradoxical intention. Behavioral: systematic desensitization. MI: rolling with resistance."],
+ Object.assign(pzSub({name:'fxcounsel',col:'#9ad0e8',art:'clinic',dim:.55,title:'QUESTION BLOCK 4 · COUNSELING',card:"Dr. Vane's office, flooded into a dark tank. Every hatch in the ceiling is a technique. Remy steers a little yellow sub from behind the glass. Something else is in the water.",
+  hints:["Walk to steer the sub. Each sonar ping shows the hatch names for a moment. Under the technique that fits the theory at the top, tap to ram it open. Face whatever swims at you so the light drives it off.","Narrative: externalizing ('the anger visits you'). Solution-focused: exception questions ('when is it NOT a problem?'). Adlerian: acting as if.","Frankl's logotherapy: paradoxical intention. Behavioral: systematic desensitization. MI: rolling with resistance."],
   th:[[60,"The empty chair is here too. Remy doesn't look at it."]],
   pairs:[{a:"Narrative therapy",b:"Externalizing the problem",why:"Separating the person from the problem: 'The worry tells you...'",hint:"The problem becomes a character."},{a:"Solution-focused brief therapy",b:"Exception questions",why:"'When is the problem absent, or a little smaller?'",hint:"Look for when it isn't happening."},{a:"Adlerian",b:"Acting as if",why:"Acting 'as if' you were the person you want to be.",hint:"Pretend first."},{a:"Logotherapy (Frankl)",b:"Paradoxical intention",why:"Wishing for the feared thing to happen, to break its grip.",hint:"Do the opposite on purpose."},{a:"Behavioral (Wolpe)",b:"Systematic desensitization",why:"Relaxation paired with a step-by-step anxiety hierarchy.",hint:"A ladder of fears."},{a:"Motivational interviewing",b:"Rolling with resistance",why:"Don't argue for change; reflect and roll with it.",hint:"Don't push back."}],
-  done:"The last line connects. Every phone in the office rings once, then stops. Remy finally looks at the empty chair. It's warm."}),{remy:1}),
- Object.assign(pzReport({name:'fxcareer',w:1900,art:'n_departures',dim:.5,title:'QUESTION BLOCK 5 · CAREER',card:"The departures board, blown up across the whole wall. It's a career file now, and it has your name on it. Three lines are false.",doc:"CAREER FILE · CLIENT: {NAME}",
-  hints:["Tap the three lines that can't be true.","Holland made the SDS. Super's stages can recycle: people go back through exploration.","Gottfredson's order: size and power, sex roles, social valuation (prestige), then the internal unique self."],
+  done:"The last hatch bursts open. Every phone in the office rings once, then stops. Remy finally looks at the empty chair. It's warm."}),{remy:1}),
+ Object.assign(pzFlock({name:'fxcareer',col:'#f2d35a',w:1900,art:'n_departures',dim:.5,title:'QUESTION BLOCK 5 · CAREER',card:"The platform under the departures board. Lost tickets wander the floor like chicks, and they follow whoever walks through them. The luggage hose lifts whatever follows you up to the loft. Three tickets are lying.",doc:"CAREER FILE · CLIENT: {NAME}",
+  hints:["Walk through the true lines so they follow you. Jump over the three false ones. Then lead your little flock into the INTAKE.","Holland made the SDS. Super's stages can recycle: people go back through exploration.","Gottfredson's order: size and power, sex roles, social valuation (prestige), then the internal unique self."],
   th:[[60,"Cole sweeps the platform. 'Every train out of here is a job,' he says. 'Pick the true ones.'"]],
   fields:[{t:"Holland code SAE: Social, Artistic, Enterprising",why:"A three-letter Holland code."},{t:"Congruence: her interests match her work environment",why:"Holland's congruence."},{t:"Super: life stages happen once, in order; she can't go back to Exploration",bad:1,why:"Super described recycling: people move back through earlier stages at transitions."},{t:"Krumboltz: an unplanned event became an opportunity",why:"Planned happenstance."},{t:"Roe: early parent-child relationships shaped her career direction",why:"Roe's personality theory of career choice."},{t:"Gottfredson: she ruled out jobs by prestige first, then by sex type",bad:1,why:"Reversed. Sex roles (ages 6–8) come before social valuation/prestige (9–13)."},{t:"O*NET replaced the Dictionary of Occupational Titles",why:"True."},{t:"The Self-Directed Search was developed by Parsons",bad:1,why:"The SDS is Holland's. Parsons (1909) was trait-and-factor: know yourself, know the work, match them."}],
-  done:"Three lines struck. The board clicks over. Every destination now reads the same: APRIL 17. Cole sets down his broom and boards."}),{colef:1}),
- Object.assign(pzLogic({name:'fxgroup',art:'n_sociogram',dim:.55,px:520,title:'QUESTION BLOCK 6 · GROUP',card:"The gym with the chalk sociogram on the floor. Four members, four roles. Juno has to cast the scene before the curtain goes up.",
-  hints:["Open the notebook. Mark ✗ and ✓ to match each member to a role.","Monopolizer: dominates the talk. Rescuer: band-aids someone's pain before it's felt. Silent member: says nothing.","Scapegoat: the one the group blames when things go wrong."],
+  done:"The loft fills and tips. The board clicks over. Every destination now reads the same: APRIL 17. Cole sets down his broom and boards."}),{colef:1}),
+ Object.assign(pzDuo({name:'fxgroup',col:'#c8b8e8',art:'n_sociogram',dim:.55,px:520,title:'QUESTION BLOCK 6 · GROUP',card:"The gym with the chalk sociogram on the floor. Four members below, four spotlights on the balcony above. Juno has to cast the scene, and someone up on the balcony mirrors every step she takes.",
+  hints:["Stand under a member. Your partner on the balcony mirrors you. Turn the balcony until the right role is above your partner, then tap to cast.","Monopolizer: dominates the talk. Rescuer: band-aids someone's pain before it's felt. Silent member: says nothing.","Scapegoat: the one the group blames when things go wrong."],
   th:[[60,"Chalk arrows run between the chairs. They all point at one of them."]],
   gtitle:"WHICH ROLE IS EACH MEMBER PLAYING?",rows:['IVY','REID','TESS','BO'],cols:['RESCUER','SILENT MEMBER','MONOPOLIZER','SCAPEGOAT'],ans:[2,0,3,1],
   clues:["Ivy answers every question first, and every story ends up being about Ivy.","Whenever someone starts to cry, Reid jumps in to make it better before they finish.","Bo hasn't said a word in four sessions.","Whoever is left gets the blame when a session goes badly."],
