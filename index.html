@@ -8525,7 +8525,7 @@ $('svClose').onclick=()=>{$('svx').hidden=true;paused=svPrev;svArm=false};
 $('pmSave').onclick=()=>{$('pm').hidden=true;openSaveBox();$('svClose').onclick=()=>{$('svx').hidden=true;svArm=false;pmOpen()}};
 
 /* ===================== OFFLINE MEDIA (download everything while on Wi-Fi) ===================== */
-const MEDIA_CACHE='outlier-media-v1';
+const MEDIA_CACHE='outlier-media-v2';
 function mediaList(){const L=ARTS.map(k=>'art/'+k+'.webp');for(const k in CLIPS)L.push('vid/'+CLIPS[k].v+'.mp4');for(const B of BCAST)if(B.v)L.push('vid/'+B.v+'.mp4');
   ['karla-latin-400-normal','karla-latin-600-normal','karla-latin-700-normal','karla-latin-800-normal','cormorant-garamond-latin-600-normal','cormorant-garamond-latin-700-normal','cormorant-garamond-latin-600-italic','cormorant-garamond-latin-700-italic'].forEach(f=>L.push('fonts/'+f+'.woff2'));try{SND_FILES.forEach(f=>L.push('snd/'+f))}catch(e){}return [...new Set(L)]}
 const MED={have:0,total:0,busy:false,ok:null};
