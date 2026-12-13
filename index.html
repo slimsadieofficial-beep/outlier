@@ -367,6 +367,7 @@ details.say{margin-top:8px;border:1px dashed rgba(214,51,108,.6);border-radius:1
 </div>
 </div>
 
+<script src="sv_replay_engine.js"></script>
 <script>
 {
 /* ================= setup ================= */
@@ -7020,13 +7021,13 @@ const MIRROR_RIDDLES={
  library:["Every time you take a new corridor, the plaster rewires its own veins behind the paint."]
 };
 function svSpot(){const h=svHash(room.name);return{x:Math.min(room.w-120,140+h%Math.max(200,room.w-320)),k:h%4}}
-function svItem(){if(!SV||room.noplayer||room.btg)return null;save.sv=save.sv||{found:{},gate:{}};if(save.sv.found[room.name])return null;const s=svSpot();return{x:s.x,y:FLOOR-40,act:()=>{save.sv.found[room.name]=1;persist();const rr=MIRROR_RIDDLES[room.name];if(rr&&rr.length){let d=0;rr.forEach((r,i)=>{const t=(i?"":"Something that wasn't here last time. It speaks backwards from the glass: ")+r,rn=room.name;setTimeout(()=>{if(room&&room.name===rn)think(t,8000)},d);d+=Math.max(8000,2800+t.length*62)+500})}else think("Something that wasn't here last time. "+SVLINES[svHash(room.name+'l')%SVLINES.length],8000)}}}
+function svItem(){if(!SV||room.noplayer||room.btg)return null;save.sv=save.sv||{found:{},gate:{}};if(save.sv.found[room.name])return null;const s=svSpot();return{x:s.x,y:FLOOR-40,act:()=>{save.sv.found[room.name]=1;persist();const ro=window.SVR&&SVR.has(room.name)&&SVR.cfg(room.name).redObject,rr=ro?[].concat(ro):MIRROR_RIDDLES[room.name];if(rr&&rr.length){let d=0;rr.forEach((r,i)=>{const t=(i?"":"Something that wasn't here last time. It speaks backwards from the glass: ")+r,rn=room.name;setTimeout(()=>{if(room&&room.name===rn)think(t,8000)},d);d+=Math.max(8000,2800+t.length*62)+500})}else think("Something that wasn't here last time. "+SVLINES[svHash(room.name+'l')%SVLINES.length],8000)}}}
 function svDraw(t){if(!SV||room.noplayer||room.btg||(save.sv&&save.sv.found[room.name]))return;const s=svSpot(),x=s.x,y=FLOOR-22+Math.sin(t*.05)*3;glowDot(x,y,24,'rgba(255,60,80,.4)');ctx.save();ctx.translate(x,y);ctx.strokeStyle='#ffd166';ctx.lineWidth=2;
   if(s.k===0){ctx.beginPath();ctx.arc(0,0,9,0,7);ctx.stroke();ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,-6);ctx.moveTo(0,0);ctx.lineTo(4,2);ctx.stroke()}
   else if(s.k===1){ctx.strokeStyle='#ff4a5a';ctx.beginPath();ctx.moveTo(-12,4);ctx.bezierCurveTo(-4,-10,4,14,12,-4);ctx.stroke()}
   else if(s.k===2){ctx.fillStyle='#f4eee0';ctx.beginPath();ctx.moveTo(12,0);ctx.lineTo(-9,-6);ctx.lineTo(-4,0);ctx.lineTo(-9,5);ctx.closePath();ctx.fill()}
   else{ctx.fillStyle='#f0e8dc';ctx.beginPath();ctx.ellipse(0,0,7,9,0,0,7);ctx.fill();ctx.fillStyle='#1a1e24';ctx.fillRect(-4,-3,3,2);ctx.fillRect(1,-3,3,2)}ctx.restore()}
-function svGate(go){save.sv=save.sv||{found:{},gate:{}};const ids=(SKIPFILES[room.name]||[]).map(id=>FILES.find(f=>f.id===id)).filter(Boolean);if(!SV||!ids.length||save.sv.gate[room.name]){go();return}
+function svGate(go){save.sv=save.sv||{found:{},gate:{}};{const mg=window.SVR&&SVR.has(room.name)&&SVR.cfg(room.name).memoryGate;if(SV&&mg&&mg.q&&mg.o&&!save.sv.gate[room.name]){const st=x=>String(x||'').replace(/<[^>]+>/g,'');openSession({who:'Second viewing',rounds:[{say:'A memory gate. '+st(mg.q),opts:shuffle([{t:mg.o[0],ok:1,resp:'The lock turns.',why:st(mg.w)},...mg.o.slice(1).map(t=>({t,why:st(mg.n)||'Not that one. Remember the first time.'}))])}],done:()=>{save.sv.gate[room.name]=1;persist();go()}});return}}const ids=(SKIPFILES[room.name]||[]).map(id=>FILES.find(f=>f.id===id)).filter(Boolean);if(!SV||!ids.length||save.sv.gate[room.name]){go();return}
   const f=ids[svHash(room.name)%ids.length],strip=x=>String(x||'').replace(/<[^>]+>/g,'');
   const ok=g=>g!==f&&g.t&&g.what&&!ids.includes(g)&&g.t!==f.t&&!/demo/i.test(g.t+(g.w||''));let ds=shuffle(FILES.filter(g=>ok(g)&&g.ch===f.ch)).slice(0,2);if(ds.length<2)ds=ds.concat(shuffle(FILES.filter(g=>ok(g)&&g.ch!==f.ch&&Math.abs((g.ch||0)-(f.ch||0))<=1))).slice(0,2);if(ds.length<2||!(f.trap||f.ex)){go();return}
   const say=f.trap?"A memory gate. The door won't open until you remember. Which idea does this trap belong to? "+strip(f.trap):"A memory gate. Which idea is this an example of? "+strip(f.ex);
@@ -9323,7 +9324,7 @@ function updatePlay(){
   if(actQ){if(hot){ripple(hot.x,hot.fy!=null?hot.fy-30:(hot.y||FLOOR-60)+20);hot.act()}else if(P.carry&&room.drop)room.drop()}actQ=false;
   (room.th||[]).forEach(o=>{if(!o.done&&P.x>=o.x){o.done=true;think(o.t,6000)}});
   if(P.x>room.w-40&&ri===ROOMS.length-1&&!room.noplayer&&((CHAPTERS[chI]||{}).wing||0)<8&&(CHAPTERS[chI]||{}).id!=='board'&&room.exitOpen()&&!S&&!svBusy){startEnd();return}
-  if(P.x>room.w-40&&room.exitOpen()&&ri<ROOMS.length-1&&!S&&!svBusy){if(SV&&!(save.sv&&save.sv.gate&&save.sv.gate[room.name])&&(SKIPFILES[room.name]||[]).length){svBusy=true;P.x=room.w-70;P.vx=0;svGate(()=>{svBusy=false;fadeTo(()=>loadRoom(ri+1))})}else fadeTo(()=>loadRoom(ri+1))}
+  if(P.x>room.w-40&&room.exitOpen()&&ri<ROOMS.length-1&&!S&&!svBusy){if(SV&&!(save.sv&&save.sv.gate&&save.sv.gate[room.name])&&((SKIPFILES[room.name]||[]).length||(window.SVR&&SVR.has(room.name)&&SVR.cfg(room.name).memoryGate))){svBusy=true;P.x=room.w-70;P.vx=0;svGate(()=>{svBusy=false;fadeTo(()=>loadRoom(ri+1))})}else fadeTo(()=>loadRoom(ri+1))}
   trail.push({x:P.x,y:P.y,f:P.face,s:P.step,m:!!P.vx&&P.on,a:!P.on});if(trail.length>24)trail.shift();
   const ct=Math.max(0,Math.min(room.w-W,P.x+11-W*.45));cam+=(ct-cam)*.12;
 }
@@ -9863,7 +9864,7 @@ const BTGM={
 };
 function startChapter(c,roomI,freshRun){
   $('thought').classList.remove('on');thoughtPin=false;
-  chI=c;{const bt=SV&&BTG[CHAPTERS[c].id]&&btgFor(c);ROOMS=bt?[bt,...CHAPTERS[c].rooms]:CHAPTERS[c].rooms}try{box.dataset.wing=String(CHAPTERS[c].wing||0)}catch(e){}
+  chI=c;{const bt=SV&&BTG[CHAPTERS[c].id]&&btgFor(c);ROOMS=bt?[bt,...CHAPTERS[c].rooms]:CHAPTERS[c].rooms;if(SV&&window.SVR)ROOMS=ROOMS.map(r=>r&&!r.btg&&SVR.has(r.name)?SVR.build(r,CHAPTERS[c].wing||0):r)}try{box.dataset.wing=String(CHAPTERS[c].wing||0)}catch(e){}
   if(freshRun)save.run={};save.active=true;save.ch=c;save.chId=CHAPTERS[c].id;persist();
   $('hub').hidden=true;$('hud').hidden=false;$('pad').hidden=false;$('notebook').hidden=true;
   cv.style.filter=SV?'hue-rotate(165deg) saturate(.8) contrast(1.06)':'';
@@ -10153,7 +10154,8 @@ $('phBack').onclick=()=>{phThread=null;phRender()};
 $('phX').onclick=()=>{$('phone').hidden=true;paused=mode==='hub'?false:phPrev};
 $('bPhone').onclick=phoneOpen;$('hPhone').onclick=phoneOpen;setTimeout(()=>phoneBadge(),300);
 
-window.__o={svItem(){return svItem()},MR:MIRROR_RIDDLES,btgStart(i){SV=true;startChapter(i,0,true)},BTG,BTGM,get T(){return T},get FLOORY(){return FLOOR},get TOUCH(){return TOUCH},touchItem,clipPlay,clipKey,oldArt,outCheck,outSend,get SVv(){return SV},driftSet,betrayReady,evInit,get npcList(){return npcList},get npcSay(){return npcSay},amb2Check,ARC,sfx,AU,SYN,phoneOpen,msgLog,ambCheck,reportOpen,reportData,cue,ripple,wingMood,bcPrewarm,brewRun,trkRun,good,albumOpen,burnOpen,burnCheck,rareGive,get BR(){return BR},get TR(){return TR},get T(){return T},mediaSync,get MED(){return MED},saveCode,readCode,callRun,portraitFor,openSession,evFreeX,get ri(){return ri},get paused(){return paused},daysLeft,bcPlay,loadRoom,startChapter,startEnd,P,get save(){return save},get mode(){return mode},get room(){return room},get ch(){return chI},get CH(){return CHAPTERS}};
+window.__svk={get P(){return P},get ctx(){return ctx},get cam(){return cam},get T(){return T},get room(){return room},get save(){return save},W,H,FLOOR,TS,think,missed,sfx,card,glowDot,solidsOf,trig,holdItem,dropHere,btgShuf,unlock,persist,SKIPFILES};
+  window.__o={svItem(){return svItem()},MR:MIRROR_RIDDLES,btgStart(i){SV=true;startChapter(i,0,true)},BTG,BTGM,get T(){return T},get FLOORY(){return FLOOR},get TOUCH(){return TOUCH},touchItem,clipPlay,clipKey,oldArt,outCheck,outSend,get SVv(){return SV},driftSet,betrayReady,evInit,get npcList(){return npcList},get npcSay(){return npcSay},amb2Check,ARC,sfx,AU,SYN,phoneOpen,msgLog,ambCheck,reportOpen,reportData,cue,ripple,wingMood,bcPrewarm,brewRun,trkRun,good,albumOpen,burnOpen,burnCheck,rareGive,get BR(){return BR},get TR(){return TR},get T(){return T},mediaSync,get MED(){return MED},saveCode,readCode,callRun,portraitFor,openSession,evFreeX,get ri(){return ri},get paused(){return paused},daysLeft,bcPlay,loadRoom,startChapter,startEnd,P,get save(){return save},get mode(){return mode},get room(){return room},get ch(){return chI},get CH(){return CHAPTERS}};
 requestAnimationFrame(frame);
 try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }
