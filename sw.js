@@ -4,9 +4,9 @@
 //   They live in their own cache, so updating the game doesn't re-download them.
 // - Videos answer "range" requests, which iPhones need to play video offline.
 // Nothing is ever sent anywhere.
-const CORE_CACHE = 'outlier-core-v79';
+const CORE_CACHE = 'outlier-core-v81';
 const MEDIA_CACHE = 'outlier-media-v3';
-const CORE = ['./', 'index.html', 'sv_replay_engine.js', 'sv_wing1.js', 'manifest.webmanifest', 'icon-180.png', 'icon-512.png'];
+const CORE = ['./', 'index.html', 'sv_replay_engine.js', 'sv_wing1.js', 'sv_wing2.js', 'manifest.webmanifest', 'icon-180.png', 'icon-512.png'];
 const FONTS = ['karla-latin-400-normal', 'karla-latin-600-normal', 'karla-latin-700-normal', 'karla-latin-800-normal',
   'cormorant-garamond-latin-600-normal', 'cormorant-garamond-latin-700-normal',
   'cormorant-garamond-latin-600-italic', 'cormorant-garamond-latin-700-italic'].map(f => 'fonts/' + f + '.woff2');

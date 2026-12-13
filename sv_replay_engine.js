@@ -142,9 +142,10 @@ cadenceKnock:{w:1600,tip:'A pulse moves through the floor. Knock on a door three
   front(R,t){const F=K().FLOOR;for(let j=0;j<R.n;j++)stamp(lay(R,j),F-120,82,R.lbl(j),'#fff1dc',9,R.got(j)?.35:1)}},
 
 /* 7. BEAM MIX: carry prisms into the beam's slots, then throw the switch. */
-beamMix:{w:1700,tip:'Carry the prisms into the light. Fill the slots, then throw the switch at the end of the beam.',
+beamMix:{w:1900,tip:'Carry the prisms into the light. Fill the slots, then throw the switch at the end of the beam.',
   init(R){const F=K().FLOOR;R.sl=Array(R.k).fill(-1);R.sx=Array.from({length:R.k},(_,i)=>R.w*.5+(i-(R.k-1)/2)*130);
-    R.pr=Array.from({length:R.n},(_,j)=>({j,x:200+j*((R.w*.5-300-200)/Math.max(1,R.n-1)),fy:F}));if(R.n>R.k+3)R.pr.forEach((p,i)=>{if(i%2)p.x+=R.w*.42})},
+    const s0=R.sx[0]-110,s1=R.sx[R.k-1]+110,nl=Math.ceil(R.n/2),nr=R.n-nl,sp=(a,b,m,i)=>m<2?(a+b)/2:a+(b-a)*i/(m-1);
+    R.pr=Array.from({length:R.n},(_,j)=>({j,x:j<nl?sp(170,s0,nl,j):sp(s1,R.w-300,nr,j-nl),fy:F}))},
   items(R){const k=K(),P=k.P;if(P.carry&&P.carry.svr){const i=R.sx.findIndex((x,i)=>R.sl[i]<0&&near(x,60));if(i>=0)return[{x:R.sx[i],y:k.FLOOR-80,act:()=>{const c=P.carry;R.sl[i]=c.j;c.placed=true;c.held=false;P.carry=null;k.sfx('lock')}}]}
     const its=R.pr.filter(p=>!p.held&&!p.placed).map(p=>({x:p.x,y:p.fy-40,fy:p.fy,act:()=>{p.svr=1;k.holdItem(p)}}));
     R.sl.forEach((j,i)=>{if(j>=0&&!P.carry)its.push({x:R.sx[i],y:k.FLOOR-80,act:()=>{const p=R.pr.find(q=>q.j===j);p.placed=false;p.x=R.sx[i];p.fy=k.FLOOR;R.sl[i]=-1;p.svr=1;k.holdItem(p)}})});
@@ -207,7 +208,7 @@ shadowTrace:{w:1600,tip:'The light behind you throws your shadow onto the wall. 
     for(let j=0;j<R.n;j++){const x=lay(R,j),f=R.got(j)?1:R.fillv[j]/need;ctx.strokeStyle=R.acc;ctx.lineWidth=2;ctx.setLineDash([6,6]);ctx.beginPath();ctx.ellipse(x,F-200,30,80,0,0,7);ctx.stroke();ctx.beginPath();ctx.arc(x,F-292,26,0,7);ctx.stroke();ctx.setLineDash([]);
       if(f>0){ctx.save();ctx.beginPath();ctx.rect(x-40,F-120-f*200,80,f*200);ctx.clip();ctx.fillStyle=hex(R.acc,.4);ctx.beginPath();ctx.ellipse(x,F-200,30,80,0,0,7);ctx.fill();ctx.beginPath();ctx.arc(x,F-292,26,0,7);ctx.fill();ctx.restore()}}
     K().glowDot(sx,F+10,80,'rgba(255,240,200,.25)')},
-  front(R,t){const F=K().FLOOR;for(let j=0;j<R.n;j++)stamp(lay(R,j),F-200,70,R.lbl(j),'#fff',9,R.got(j)?.45:1)}},
+  front(R,t){const F=K().FLOOR;for(let j=0;j<R.n;j++)stamp(lay(R,j),F-200,104,R.lbl(j),'#fff',10,R.got(j)?.45:1)}},
 
 /* 12. WEIGHT DROP: climb to the ledge. Shove the right weight off onto the pressure plate below. */
 weightDrop:{w:1600,tip:'The weights wait on the high ledge. Climb up and shove the right one off, onto the plate below.',
