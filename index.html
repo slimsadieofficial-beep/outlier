@@ -6402,6 +6402,310 @@ function dsmSort(C){const K=C.id+'_time',S=C.sort,SW=S.w||1200,TX=SW/2;return{ n
     rect(0,FLOOR,SW,H-FLOOR,'#1a1e24');rect(0,FLOOR,SW,2,'rgba(154,184,216,.3)');if(P.carry)drawTag(P.x+11,P.y-12,P.carry.label,'rgba(255,236,190,.97)')},
   exitOpen(){return this.done} }}
 
+/* ===================== CASE FILE LINE-UPS: one move per case (Dec 12) =====================
+   Same clues, answers and final session as dsmLine. Only the way a clue reaches a suspect changes. */
+function lnFig(x,y,s,col,a,mask){ctx.save();ctx.globalAlpha=a==null?.92:a;ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(x-17*s,y);ctx.lineTo(x-13*s,y-62*s);ctx.lineTo(x+13*s,y-62*s);ctx.lineTo(x+17*s,y);ctx.fill();ctx.beginPath();ctx.arc(x,y-73*s,11*s,0,7);ctx.fill();
+ if(mask){ctx.fillStyle=mask;ctx.beginPath();ctx.ellipse(x,y-74*s,8.5*s,6*s,0,0,7);ctx.fill();ctx.fillStyle='rgba(20,10,20,.8)';ctx.beginPath();ctx.ellipse(x-3.5*s,y-75*s,2*s,1.3*s,0,0,7);ctx.ellipse(x+3.5*s,y-75*s,2*s,1.3*s,0,0,7);ctx.fill()}ctx.restore()}
+function lnTag(x,y,k,a,bg,fg){ctx.save();ctx.globalAlpha=a==null?1:a;rr(x-56,y,112,18,3,bg||'#e2d6b0');sign(x,y+12.5,k,7,fg||'#2a1a10');ctx.restore()}
+const LN_COLS=['#7a6a8a','#5a6a7a','#6a5a5a','#5a7a6a','#7a7a5a','#6a6a7a'];
+function lnCore(C,V){const K=C.id+'_ddx',L=C.line;return{name:C.rooms[2],dsm:1,w:V.w||1400,c0:'#161a20',c1:'#06080a',spawn:60,card:L.card,
+ hints:["First the rule-out lab by the door: medical and substance causes come first."].concat(V.hints),
+ init(){this.th=trig(L.th);const d=!!save.run[K];this.lab=d;this.acc=d;this.out={};this.ord=shuffle(L.susp.slice());this.q=d?[]:shuffle(L.clues.map(c=>Object.assign({},c)));if(d)L.susp.forEach(k=>{if(k!==L.ans)this.out[k]=1});this.fx=[];V.init&&V.init.call(this)},
+ left(){return this.ord.filter(k=>!this.out[k])},
+ hit(b){const c=this.q[0];if(!c)return false;
+  if(c.k===b){this.q.shift();if(b!=='NONE')this.out[b]=1;try{sfx('lock')}catch(e){}think((b==='NONE'?(V.binSay||'Rules no one out.')+' ':b+' ruled out. ')+c.why,6500);V.onHit&&V.onHit.call(this,b);return true}
+  missed();think(b==='NONE'?'That clue does rule someone out. Look again.':'That clue doesn\'t rule out '+b+'.',4500);V.onMiss&&V.onMiss.call(this,b);return false},
+ accuse(){openSession({who:L.who,rounds:L.final,done:()=>{this.acc=true;save.run[K]=1;persist();unlock(K);think(NMX(L.twist.replace('________',NM()||'________')),10000);setTimeout(()=>startEnd(),9500)}})},
+ solids(){return V.solids?V.solids.call(this):solidsOf([[0,this.w]])},
+ movers:V.movers?function(){return V.movers.call(this)}:undefined,
+ items(){if(this.acc)return[];
+  if(!this.lab)return[{x:150,y:FLOOR-120,act:()=>{this.lab=true;think(L.lab,9000);V.start&&V.start.call(this)}}];
+  if(!this.q.length)return V.accItem?V.accItem.call(this):[];
+  return V.items?V.items.call(this):[]},
+ update(){if(paused||this.acc||mode!=='play')return;V.update&&V.update.call(this)},
+ drop(){},far(t){},
+ mid(t){caseBg(this.w,t,bArt(C.name)||L.art||C.art,{rain:false,dim:V.dim==null?.2:V.dim});
+  rr(110,FLOOR-70,80,70,4,'#3a4048');if(!this.lab){rr(125,FLOOR-84,50,14,3,'#e8e8ee');glowDot(150,FLOOR-80,26,'rgba(160,220,255,.5)')}tp(150,FLOOR-95,this.lab?'RULED OUT FIRST':'RULE-OUT LAB',7,'#9ab8d8');
+  V.draw.call(this,t);
+  if(!this.lab)topQ('Start at the rule-out lab by the door. Medical and substance causes come first.',C.col);
+  else if(this.q.length)topQ('CLUE: '+this.q[0].label+'.  '+V.ask,C.col);
+  else if(!this.acc)topQ('One left. '+V.accAsk,'#ff8fab')},
+ front(t){V.front&&V.front.call(this,t)},
+ exitOpen:()=>false}}
+const LN_CORE=['init','start','update','items','accItem','draw','front','solids','movers','hints','w','dim','ask','accAsk','binSay','onHit','onMiss'];
+function caseLine(C){const F=LNV[C.id];if(!F)return dsmLine(C);const V=F(),r=lnCore(C,V);for(const k in V)if(!LN_CORE.includes(k))r[k]=V[k];return r}
+
+const LNV={
+/* c2 psychosis: radio towers. Stand still near a mast to tune it in. Static hides the name until you do. */
+c2:()=>({w:1500,dim:.12,ask:'Stand still under a mast to tune it in, then transmit to the one it rules out.',accAsk:'Tune in the last mast and accuse.',binSay:'Dead air.',
+ hints:["Each mast broadcasts one suspect, but static hides the name. Stand still right under a mast and it slowly tunes in.","When a name comes through clearly, transmit the clue there. The frequencies drift after every transmission.","A clue that rules out no one goes to DEAD AIR."],
+ init(){this.tn={};this.bands=[];this.drift()},
+ drift(){const ks=this.left().concat(this.q.length?['NONE']:[]);this.bands=shuffle(ks).map((k,i)=>({k,x:360+i*(900/Math.max(1,ks.length-1))}));this.tn={}},
+ onHit(){this.drift()},onMiss(){this.drift()},
+ near(){const px=P.x+11;let b=null,bd=60;this.bands.forEach(B=>{const d=Math.abs(px-B.x);if(d<bd){bd=d;b=B}});return b},
+ update(){const b=this.near(),still=onGround()&&!P.vx;this.bands.forEach(B=>{const v=this.tn[B.k]||0;this.tn[B.k]=B===b&&still?Math.min(1,v+.012):Math.max(0,v-.02)})},
+ items(){const b=this.near();if(!b||(this.tn[b.k]||0)<1)return[];return[{x:b.x,y:FLOOR-150,act:()=>this.hit(b.k)}]},
+ accItem(){const b=this.near();if(!b||b.k!==L0(this).ans||(this.tn[b.k]||0)<1)return[];return[{x:b.x,y:FLOOR-150,act:()=>this.accuse()}]},
+ draw(t){const px=P.x+11;let nd=1e9;this.bands.forEach(B=>{nd=Math.min(nd,Math.abs(px-B.x))});
+  ctx.strokeStyle='rgba(180,220,200,.5)';ctx.lineWidth=2;line(300,FLOOR-236,1300,FLOOR-236);for(let x=300;x<=1300;x+=25){line(x,FLOOR-236,x,FLOOR-(x%100?230:224))}
+  this.bands.forEach(B=>{const v=this.tn[B.k]||0,x=B.x,top=FLOOR-210;ctx.strokeStyle='rgba(30,40,40,.95)';ctx.lineWidth=2.5;line(x-22,FLOOR,x,top);line(x+22,FLOOR,x,top);for(let y=FLOOR-20;y>top+10;y-=24){const w=22*(y-top)/(FLOOR-top);line(x-w,y,x+w,y-12)}
+   const on=(t>>4)%2||v>=1;glowDot(x,top-4,v>=1?40:18,on?(B.k==='NONE'?'rgba(150,170,180,.6)':'rgba(255,170,90,.75)'):'rgba(255,170,90,.15)');
+   if(v>0){ctx.strokeStyle=`rgba(200,255,220,${.25+.5*v})`;ctx.lineWidth=1.5;for(let r=1;r<=3;r++){ctx.beginPath();ctx.arc(x,top-4,r*14*v+((t*.6)%14),Math.PI*1.15,Math.PI*1.85);ctx.stroke()}}
+   ctx.fillStyle=`rgba(232,240,230,${.08+.1*(1-v)})`;for(let i=0;i<7;i++)rect(x-50+Math.random()*100,FLOOR-176+Math.random()*30,2+Math.random()*6,2);
+   const name=B.k==='NONE'?'DEAD AIR: RULES NO ONE OUT':B.k;let shown=name;if(v<1){const keep=Math.floor(name.length*v*v);shown=name.split('').map((c,i)=>i<keep||c===' '?c:'#%&@?*~'[(i*7+((t>>2)%7))%7]).join('')}
+   lnTag(x,FLOOR-182,shown,.35+.65*v,v>=1?'#dff0e0':'#9aa8a0');if(v>0&&v<1){rr(x-30,FLOOR-158,60,4,2,'rgba(0,0,0,.4)');rr(x-30,FLOOR-158,60*v,4,2,'#9be7b0')}});
+  if(this.lab&&!this.acc){const a=Math.max(0,Math.min(.22,(nd-20)/500));ctx.fillStyle=`rgba(200,220,210,${a})`;for(let i=0;i<60;i++)rect(cam+Math.random()*W,Math.random()*FLOOR,2+Math.random()*30,1.5)}}}),
+
+/* c3 PTSD: the frozen train car. Time only moves while you move. Debris flies; jump the low pieces, stay down for the high ones. */
+c3:()=>({w:1700,dim:.12,ask:'Time only moves when you do. Reach the shape it rules out.',accAsk:'Walk to the last shape and accuse.',binSay:'The brake.',
+ hints:["Nothing moves while you stand still. Every step lets the crash play on. Stop, look, then move.","Low debris: jump it. High debris: stay on the ground and let it pass over you.","Clues that rule out no one go to the emergency brake at the far end."],
+ init(){this.tt=0;this.deb=[];this.sp=60;this.hurt=0},
+ sx(i){return 520+i*170},brakeX:1600,
+ pos(k){return k==='NONE'?this.brakeX:this.sx(this.ord.indexOf(k))},
+ update(){const mv=!!P.vx||!onGround();if(this.hurt>0)this.hurt--;if(!mv)return;this.tt++;if(--this.sp<=0){const low=Math.random()<.55;this.deb.push({x:cam+W+30,y:low?FLOOR-22:FLOOR-92,low,a:Math.random()*6,k:(Math.random()*3)|0});this.sp=55+((Math.random()*40)|0)}
+  this.deb.forEach(d=>{d.x-=5.2;d.a+=.15});this.deb=this.deb.filter(d=>d.x>cam-60);
+  for(const d of this.deb){if(d.x>P.x-10&&d.x<P.x+P.w+10&&d.y+12>P.y&&d.y-12<P.y+P.h&&!this.hurt){this.hurt=50;missed(.3);P.x=Math.max(220,P.x-110);P.vy=-4;this.deb=this.deb.filter(q=>q!==d);think(d.low?'A piece of the bus clips my legs and the car snaps back a few seconds. Jump the low ones.':'Something from the luggage rack catches me mid-jump. Stay down for the high ones.',3800);break}}},
+ near(){const px=P.x+11;let b=null,bd=48;this.left().concat(this.q.length?['NONE']:[]).forEach(k=>{const d=Math.abs(px-this.pos(k));if(d<bd){bd=d;b=k}});return b},
+ items(){const b=this.near();if(!b||!onGround())return[];return[{x:this.pos(b),y:FLOOR-140,act:()=>this.hit(b)}]},
+ accItem(){const b=this.near();if(b!==L0(this).ans)return[];return[{x:this.pos(b),y:FLOOR-140,act:()=>this.accuse()}]},
+ draw(t){const tt=this.tt;for(let i=0;i<7;i++){const x=300+i*200,y=70+((i*37)%50);ctx.save();ctx.translate(x,y);ctx.rotate(Math.sin(i)+tt*.002*(i%2?1:-1));ctx.fillStyle='rgba(232,220,190,.85)';ctx.beginPath();ctx.arc(0,0,14,0,7);ctx.fill();ctx.strokeStyle='#3a2a1a';ctx.lineWidth=2;line(0,0,0,-10);line(0,0,7*Math.cos(tt*.05+i),7*Math.sin(tt*.05+i));ctx.restore()}
+  this.ord.forEach((k,i)=>{const x=this.sx(i),o=!!this.out[k];lnFig(x,FLOOR,1,LN_COLS[i%6],o?.12:.9);if(!o){ctx.fillStyle='rgba(232,220,190,.9)';ctx.beginPath();ctx.arc(x+14,FLOOR-40,5,0,7);ctx.fill()}lnTag(x,FLOOR-48,k,o?.15:1)});
+  rr(this.brakeX-8,FLOOR-120,16,120,3,'#6a3030');rr(this.brakeX-24,FLOOR-130,48,14,4,'#c84040');tp(this.brakeX,FLOOR-150,'EMERGENCY BRAKE: RULES NO ONE OUT',7,'#e8a0a0');
+  this.deb.forEach(d=>{ctx.save();ctx.translate(d.x,d.y);ctx.rotate(d.a);if(d.k===0){ctx.fillStyle='#b89a5a';ctx.beginPath();for(let j=0;j<8;j++){const a=j/8*7,r=j%2?8:13;ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r)}ctx.fill()}else if(d.k===1)rr(-14,-9,28,18,3,'#8a5a3a');else{ctx.fillStyle='rgba(200,230,240,.8)';ctx.beginPath();ctx.moveTo(-12,-10);ctx.lineTo(12,-4);ctx.lineTo(-4,12);ctx.fill()}ctx.restore()});
+  if(this.lab&&!this.acc&&!P.vx&&onGround()){ctx.fillStyle='rgba(180,200,220,.07)';ctx.fillRect(cam,0,W,H);tp(cam+W-120,150,'FROZEN',8,'#9ab8d8')}}}),
+
+/* c4 substance use: the detox ward. Carry the glass on a tray. Starting, stopping, turning and jumping all slosh it. */
+c4:()=>({w:1500,dim:.12,ask:'Carry the glass to the bed it rules out without spilling. Smooth steps.',accAsk:'Carry a glass to the last bed and accuse.',binSay:'Down the sink.',
+ hints:["The glass sloshes every time you start, stop, turn or jump. Walk in long smooth runs, and stand still to let it settle.","If it spills, the nurse pours another at the station by the door.","A clue that rules out no one goes down the sink at the far end."],
+ init(){this.hold=false;this.sl=0;this.pvx=0;this.pon=true;this.spill=0},
+ start(){this.hold=true;this.sl=0},
+ bx(i){return 430+i*165},sinkX:1420,
+ pos(k){return k==='NONE'?this.sinkX:this.bx(this.ord.indexOf(k))},
+ onHit(){this.sl=Math.max(0,this.sl-.2)},
+ update(){if(this.spill>0)this.spill--;if(!this.hold){this.pvx=P.vx;return}let d=0;if(P.vx!==this.pvx)d+=(this.pvx&&P.vx&&this.pvx!==P.vx)?.32:.15;if(!onGround())d+=.012;if(this.pon&&!onGround())d+=.25;if(P.vx&&onGround())d+=.0011;if(!P.vx&&onGround())this.sl=Math.max(0,this.sl-.006);this.sl+=d;this.pvx=P.vx;this.pon=onGround();
+  if(this.sl>=1){this.hold=false;this.sl=0;this.spill=60;missed(.3);try{sfx('spill')}catch(e){}think('It slops over the rim and the glass slips off the tray. A fresh one is waiting at the station by the door.',4200)}},
+ near(){const px=P.x+11;let b=null,bd=55;this.left().concat(this.q.length?['NONE']:[]).forEach(k=>{const d=Math.abs(px-this.pos(k));if(d<bd){bd=d;b=k}});return b},
+ items(){if(!this.hold){if(Math.abs(P.x+11-260)<70)return[{x:260,y:FLOOR-120,act:()=>{this.hold=true;this.sl=0;think('A full glass on a steel tray. Smooth steps.',2500)}}];return[]}const b=this.near();if(!b)return[];return[{x:this.pos(b),y:FLOOR-120,act:()=>this.hit(b)}]},
+ accItem(){if(!this.hold){if(Math.abs(P.x+11-260)<70)return[{x:260,y:FLOOR-120,act:()=>{this.hold=true;this.sl=0}}];return[]}const b=this.near();if(b!==L0(this).ans)return[];return[{x:this.pos(b),y:FLOOR-120,act:()=>this.accuse()}]},
+ draw(t){rr(220,FLOOR-64,80,64,4,'#3c4a4c');tp(260,FLOOR-80,'NURSE STATION',7,'#a8d0c8');if(!this.hold&&this.lab){ctx.fillStyle='rgba(220,200,140,.8)';rr(252,FLOOR-84,16,20,3,'rgba(230,220,180,.6)')}
+  this.ord.forEach((k,i)=>{const x=this.bx(i),o=!!this.out[k];rr(x-55,FLOOR-34,110,14,4,'#c8ccd0');rr(x-55,FLOOR-20,6,20,2,'#5a6068');rr(x+49,FLOOR-20,6,20,2,'#5a6068');rr(x-58,FLOOR-56,8,36,3,'#5a6068');
+   if(!o){ctx.fillStyle=LN_COLS[i%6];ctx.beginPath();ctx.ellipse(x+4,FLOOR-40,42,9,0,0,7);ctx.fill();ctx.beginPath();ctx.arc(x-38,FLOOR-46,9,0,7);ctx.fill()}
+   rect(x+40,FLOOR-120,2,86,'#8a9098');rr(x+33,FLOOR-124,16,22,4,'rgba(200,230,240,.5)');lnTag(x,FLOOR-84,k,o?.18:1)});
+  rr(this.sinkX-34,FLOOR-48,68,48,4,'#7a8088');rr(this.sinkX-28,FLOOR-48,56,10,3,'#2a3034');tp(this.sinkX,FLOOR-70,'SINK: RULES NO ONE OUT',7,'#a8c0d0');
+  if(this.spill>0){ctx.fillStyle=`rgba(200,170,90,${this.spill/90})`;ctx.beginPath();ctx.ellipse(P.x+11,FLOOR-2,30+(60-this.spill)*.6,5,0,0,7);ctx.fill()}},
+ front(t){if(!this.hold||this.acc)return;const x=P.x+11+P.face*8,y=P.y+22,a=this.sl*Math.sin(t*.35)*.5+(P.vx?P.face*.06:0);ctx.save();ctx.translate(x,y);ctx.rotate(a);rect(-16,0,32,3,'#b0b8c0');rr(-6,-18,12,18,2,'rgba(220,235,240,.55)');rect(-5,-13+this.sl*4,10,13-this.sl*4,'rgba(210,170,70,.85)');ctx.restore();
+  rr(cam+W/2-80,150,160,8,4,'rgba(0,0,0,.45)');rr(cam+W/2-80,150,160*Math.min(1,this.sl),8,4,this.sl>.7?'#ff6f7f':'#e0a85a');sign(cam+W/2,146,'SLOSH',7,'#e8d8b0')}}),
+
+/* c5 ADHD: the school hall. Fold the clue into a paper plane and throw it into the right locker. Rushing speeds the meter up. */
+c5:()=>({w:1400,dim:.12,ask:'Stand on the throw line and throw it into the locker it rules out.',accAsk:'Throw one last plane at that locker to accuse.',binSay:'Into the bin.',
+ hints:["Stand on the throw line. The power bar swings back and forth: tap THROW when it matches the locker you want.","Every miss makes the bar swing faster. Wait a few seconds and it calms down again.","A clue that rules out no one goes in the bin at the far end."],
+ init(){this.pw=0;this.ph=0;this.sp=.035;this.pl=null},
+ lx(i){return 560+i*110},binX:1260,
+ pos(k){return k==='NONE'?this.binX:this.lx(this.ord.indexOf(k))},
+ onLine(){return Math.abs(P.x+11-280)<60&&onGround()},
+ update(){if(this.pl){this.pl.t++;if(this.pl.t>=this.pl.d){const x=this.pl.x1;this.pl=null;this.land(x)}return}this.sp=Math.max(.035,this.sp-.00006);this.ph+=this.sp;this.pw=(1-Math.cos(this.ph))/2},
+ throwIt(){if(this.pl)return;const x1=440+this.pw*900;this.pl={t:0,d:50,x0:P.x+11,x1,y0:P.y+20}},
+ land(x){const ks=this.left().concat(this.q.length?['NONE']:[]);let b=null,bd=42;ks.forEach(k=>{const d=Math.abs(x-this.pos(k));if(d<bd){bd=d;b=k}});
+  if(!this.q.length){if(b===L0(this).ans)this.accuse();else{think('It lands short of the right locker.',2500)}return}
+  if(!b){this.sp=Math.min(.09,this.sp+.012);think('It skids along the floor between lockers. Too much or too little.',2800);return}
+  if(!this.hit(b))this.sp=Math.min(.09,this.sp+.015)},
+ items(){if(!this.onLine()||this.pl)return[];return[{x:280,y:FLOOR-150,act:()=>this.throwIt()}]},
+ accItem(){return this.items()},
+ draw(t){rect(230,FLOOR-2,100,4,'#e8d8b0');sign(280,FLOOR+16,'THROW LINE',7,'#e8d8b0');
+  this.ord.forEach((k,i)=>{const x=this.lx(i),o=!!this.out[k];rr(x-38,FLOOR-170,76,170,3,o?'rgba(90,100,110,.35)':'#6f8496');rr(x-30,FLOOR-160,60,6,2,'rgba(20,30,40,.6)');rr(x-30,FLOOR-150,60,6,2,'rgba(20,30,40,.6)');rr(x-6,FLOOR-110,12,24,2,'rgba(20,30,40,.5)');lnTag(x,FLOOR-200,k,o?.2:1)});
+  rr(this.binX-26,FLOOR-56,52,56,8,'#5a6068');tp(this.binX,FLOOR-76,'BIN: RULES NO ONE OUT',7,'#c0d0e0');
+  if(this.lab&&!this.acc&&!this.pl){const x=440+this.pw*900;ctx.strokeStyle='rgba(255,236,190,.7)';ctx.setLineDash([6,6]);ctx.lineWidth=2;line(x,FLOOR-8,x,FLOOR-30);ctx.setLineDash([]);ctx.fillStyle='rgba(255,236,190,.9)';ctx.beginPath();ctx.moveTo(x-7,FLOOR-36);ctx.lineTo(x+7,FLOOR-36);ctx.lineTo(x,FLOOR-26);ctx.fill();
+   rr(cam+W/2-120,150,240,8,4,'rgba(0,0,0,.45)');rr(cam+W/2-120,150,240*this.pw,8,4,this.sp>.06?'#ff8f6a':'#9ad0e8');sign(cam+W/2,146,this.onLine()?'POWER':'STAND ON THE THROW LINE',7,'#e8e0d0')}
+  if(this.pl){const p=this.pl,f=p.t/p.d,x=p.x0+(p.x1-p.x0)*f,y=p.y0-Math.sin(f*Math.PI)*140+(FLOOR-60-p.y0)*f;ctx.save();ctx.translate(x,y);ctx.rotate(Math.cos(f*Math.PI)*-.4);ctx.fillStyle='#f4f0e6';ctx.beginPath();ctx.moveTo(14,0);ctx.lineTo(-12,-7);ctx.lineTo(-6,0);ctx.lineTo(-12,7);ctx.fill();ctx.restore()}}}),
+
+/* c6 personality: the ballroom. Six masked dancers waltz in a ring. Only the ones on your side of the ring can be reached. */
+c6:()=>({w:1500,dim:.12,ask:'Catch the dancer it rules out as they come round to your side of the ring.',accAsk:'Catch the last dancer and accuse.',binSay:'Out the curtain.',
+ hints:["The dancers circle the floor. Their masks only show a name on the near side of the ring.","Wait for the right mask to come toward you, then step in and hand over the clue.","A clue that rules out no one goes out through the curtain at the far end."],
+ init(){this.ph={};this.ord.forEach((k,i)=>this.ph[k]=i/6*Math.PI*2);this.fade={}},
+ cx:780,R:430,curX:1420,
+ dpos(k){const a=this.ph[k];return{x:this.cx+this.R*Math.cos(a),front:Math.sin(a)>0,s:.85+.25*Math.sin(a)}},
+ update(){this.ord.forEach(k=>{this.ph[k]+=.0058;if(this.out[k])this.fade[k]=Math.min(1,(this.fade[k]||0)+.02)})},
+ near(){const px=P.x+11;let b=null,bd=34;this.left().forEach(k=>{const d=this.dpos(k);if(!d.front)return;const dd=Math.abs(px-d.x);if(dd<bd){bd=dd;b=k}});if(!b&&this.q.length&&Math.abs(px-this.curX)<50)b='NONE';return b},
+ items(){const b=this.near();if(!b)return[];const x=b==='NONE'?this.curX:this.dpos(b).x;return[{x,y:FLOOR-150,act:()=>this.hit(b)}]},
+ accItem(){const b=this.near();if(b!==L0(this).ans)return[];return[{x:this.dpos(b).x,y:FLOOR-150,act:()=>this.accuse()}]},
+ draw(t){rr(this.curX-40,FLOOR-230,80,230,4,'#8a3048');for(let i=0;i<5;i++)rect(this.curX-36+i*16,FLOOR-230,3,230,'rgba(40,10,20,.35)');tp(this.curX,FLOOR-250,'CURTAIN: RULES NO ONE OUT',7,'#f0b8c8');
+  const ds=this.ord.map((k,i)=>({k,i,...this.dpos(k)})).sort((a,b)=>a.s-b.s);
+  ds.forEach(d=>{if(this.out[d.k]&&(this.fade[d.k]||0)>=1)return;const a=(this.out[d.k]?1-(this.fade[d.k]||0):1)*(d.front?.95:.45),y=d.front?FLOOR:FLOOR-26;
+   ctx.save();ctx.globalAlpha=a;ctx.fillStyle=LN_COLS[d.i%6];ctx.beginPath();ctx.moveTo(d.x-24*d.s,y);ctx.quadraticCurveTo(d.x,y-30*d.s,d.x-10*d.s,y-58*d.s);ctx.lineTo(d.x+10*d.s,y-58*d.s);ctx.quadraticCurveTo(d.x,y-30*d.s,d.x+24*d.s,y);ctx.fill();ctx.restore();
+   lnFig(d.x,y-6*d.s,d.s,LN_COLS[d.i%6],a*.9,d.front?'#f4ecdc':'#cfc6b4');
+   if(d.front&&!this.out[d.k])lnTag(d.x,y-118*d.s,d.k,a);else if(!this.out[d.k])lnTag(d.x,y-118*d.s,'?',.4,'#8a8090','#f0e8f0')})}}),
+
+/* c7 bipolar: the furnace and the ice. A giant beam tips between fire and ice. Ride it; the shapes at the low end can't be reached until it levels out. */
+c7:()=>({w:1500,dim:.12,ask:'Ride the beam to the shape it rules out. The low end is too hot or too cold to reach.',accAsk:'Reach the last shape on the beam and accuse.',binSay:'Into the thermostat.',
+ hints:["The beam tips toward the fire, then toward the ice, over and over. Jump on and walk with it.","Shapes at the low end disappear into the fire or the frost. Wait for the beam to level out, then reach them.","A clue that rules out no one goes in the thermostat at the far end."],
+ init(){this.a=0;this.tt=0},
+ bpx:750,bpy:FLOOR-120,half:520,thX:1420,
+ ang(){return .2*Math.sin(this.tt*.0075)},
+ off(i){return -450+i*180},
+ at(d){const a=this.ang();return{x:this.bpx+d*Math.cos(a),y:this.bpy+d*Math.sin(a)}},
+ segs(){const out=[];for(let i=0;i<16;i++){const d=-this.half+i*65+32.5,p=this.at(d);out.push({id:i,x:p.x-33,y:p.y-2,w:66,h:14})}return out},
+ solids(){return solidsOf([[0,this.w]]).concat(this.segs())},
+ movers(){return this.segs()},
+ update(){this.tt++},
+ hidden(i){const d=this.off(i),a=this.ang();return Math.abs(a)>.12&&Math.abs(d)>260&&Math.sign(d)===Math.sign(a)},
+ near(){const px=P.x+11,py=P.y+P.h;let b=null,bd=42;this.ord.forEach((k,i)=>{if(this.out[k]||this.hidden(i))return;const p=this.at(this.off(i));const dd=Math.abs(px-p.x);if(dd<bd&&Math.abs(py-p.y)<60){bd=dd;b=k}});if(!b&&this.q.length&&Math.abs(px-this.thX)<50&&onGround())b='NONE';return b},
+ pos(b){return b==='NONE'?{x:this.thX,y:FLOOR}:this.at(this.off(this.ord.indexOf(b)))},
+ items(){const b=this.near();if(!b)return[];const p=this.pos(b);return[{x:p.x,y:p.y-130,act:()=>this.hit(b)}]},
+ accItem(){const b=this.near();if(b!==L0(this).ans)return[];const p=this.pos(b);return[{x:p.x,y:p.y-130,act:()=>this.accuse()}]},
+ draw(t){const a=this.ang();glowDot(200,FLOOR-60,260,`rgba(255,120,40,${.12+Math.max(0,-a)*1.4})`);glowDot(1300,FLOOR-60,260,`rgba(150,220,255,${.1+Math.max(0,a)*1.4})`);
+  ctx.fillStyle='#3a3a42';ctx.beginPath();ctx.moveTo(this.bpx-60,FLOOR);ctx.lineTo(this.bpx,this.bpy+8);ctx.lineTo(this.bpx+60,FLOOR);ctx.fill();
+  const e1=this.at(-this.half),e2=this.at(this.half);ctx.strokeStyle='#5a5a66';ctx.lineWidth=14;ctx.lineCap='butt';line(e1.x,e1.y+5,e2.x,e2.y+5);ctx.strokeStyle='#8a8a96';ctx.lineWidth=3;line(e1.x,e1.y-1,e2.x,e2.y-1);
+  ctx.fillStyle='rgba(255,140,60,.8)';for(let i=0;i<6;i++){const p=this.at(-this.half+i*16);ctx.beginPath();ctx.moveTo(p.x-6,p.y);ctx.lineTo(p.x,p.y-12-Math.sin(t*.3+i)*6);ctx.lineTo(p.x+6,p.y);ctx.fill()}
+  ctx.fillStyle='rgba(210,240,255,.8)';for(let i=0;i<6;i++){const p=this.at(this.half-i*16);ctx.beginPath();ctx.moveTo(p.x-5,p.y+10);ctx.lineTo(p.x,p.y+22+(i%3)*5);ctx.lineTo(p.x+5,p.y+10);ctx.fill()}
+  this.ord.forEach((k,i)=>{if(this.out[k])return;const p=this.at(this.off(i)),h=this.hidden(i);lnFig(p.x,p.y-1,.9,LN_COLS[i%6],h?.3:.92);if(h)glowDot(p.x,p.y-40,50,this.off(i)<0?'rgba(255,120,40,.45)':'rgba(170,230,255,.45)');lnTag(p.x,p.y-106,h?(this.off(i)<0?'TOO HOT':'TOO COLD'):k,h?.6:1,h?(this.off(i)<0?'#ffb08a':'#cfeeff'):null)});
+  rr(this.thX-22,FLOOR-80,44,80,6,'#4a4a52');ctx.fillStyle='#e8e0d0';ctx.beginPath();ctx.arc(this.thX,FLOOR-56,13,0,7);ctx.fill();ctx.strokeStyle='#c84040';ctx.lineWidth=2;line(this.thX,FLOOR-56,this.thX+10*Math.cos(a*6-1.6),FLOOR-56+10*Math.sin(a*6-1.6));tp(this.thX,FLOOR-100,'THERMOSTAT: RULES NO ONE OUT',7,'#e8d0b0')}}),
+
+/* c0 the observation room: a shell game. Read the names, then follow the shapes as they swap chairs. */
+c0:()=>({w:1400,dim:.12,ask:'Watch the names, follow the swaps, then give the clue to the shape it rules out.',accAsk:'One shape is left. Accuse it.',binSay:'Against the glass.',
+ hints:["The names show for a moment, then the shapes swap chairs. Keep your eyes on the one you need.","Get it wrong and the names show again before they reshuffle.","A clue that rules out no one goes against the glass at the far end."],
+ init(){this.sl={};this.ord.forEach((k,i)=>this.sl[k]=i);this.st='idle';this.stT=0;this.sw=null;this.left2=0;this.rnd=0},
+ cx(i){return 470+i*130},glassX:1300,
+ start(){this.round()},
+ round(){this.st='show';this.stT=150;this.rnd++;this.left2=Math.min(7,2+this.rnd)},
+ onHit(){if(this.q.length)this.round();else{this.st='show';this.stT=99999}},
+ onMiss(){this.st='show';this.stT=120;this.left2=Math.min(7,2+this.rnd)},
+ slotX(k){const s=this.sw;if(s&&(k===s.a||k===s.b)){const f=Math.min(1,s.t/s.d),e=f<.5?2*f*f:1-Math.pow(-2*f+2,2)/2,from=k===s.a?this.sl[s.a]:this.sl[s.b],to=k===s.a?this.sl[s.b]:this.sl[s.a];return{x:this.cx(from)+(this.cx(to)-this.cx(from))*e,lift:Math.sin(f*Math.PI)*(k===s.a?36:-10)}}return{x:this.cx(this.sl[k]),lift:0}},
+ update(){if(this.st==='show'){if(--this.stT<=0){this.st='swap';this.sw=null}}
+  else if(this.st==='swap'){if(!this.sw){if(this.left2<=0){this.st='pick';return}const L2=this.left();if(L2.length<2){this.st='pick';return}const a=L2[(Math.random()*L2.length)|0];let b=a;while(b===a)b=L2[(Math.random()*L2.length)|0];this.sw={a,b,t:0,d:Math.max(26,46-this.rnd*3)};this.left2--}
+   else if(++this.sw.t>=this.sw.d){const s=this.sw,t2=this.sl[s.a];this.sl[s.a]=this.sl[s.b];this.sl[s.b]=t2;this.sw=null}}},
+ near(){const px=P.x+11;let b=null,bd=48;this.left().forEach(k=>{const d=Math.abs(px-this.cx(this.sl[k]));if(d<bd){bd=d;b=k}});if(!b&&this.q.length&&Math.abs(px-this.glassX)<50)b='NONE';return b},
+ items(){if(this.st!=='pick')return[];const b=this.near();if(!b)return[];const x=b==='NONE'?this.glassX:this.cx(this.sl[b]);return[{x,y:FLOOR-140,act:()=>this.hit(b)}]},
+ accItem(){const b=this.near();if(b!==L0(this).ans)return[];return[{x:this.cx(this.sl[b]),y:FLOOR-140,act:()=>this.accuse()}]},
+ draw(t){for(let i=0;i<6;i++){const x=this.cx(i);rr(x-18,FLOOR-36,36,8,2,'#4a4e56');rr(x-18,FLOOR-70,6,40,2,'#4a4e56');rect(x-15,FLOOR-28,3,28,'#3a3e46');rect(x+12,FLOOR-28,3,28,'#3a3e46')}
+  const showAll=this.st==='show'||!this.q.length||!this.lab;
+  this.ord.forEach((k,i)=>{if(this.out[k])return;const p=this.slotX(k);lnFig(p.x,FLOOR-p.lift,1,'#5a5e6a',.92);lnTag(p.x,FLOOR-104-p.lift,showAll?k:'?',showAll?1:.5,showAll?null:'#6a6e7a',showAll?null:'#e8e8ee')});
+  rr(this.glassX-30,FLOOR-230,60,230,3,'rgba(200,230,240,.22)');ctx.strokeStyle='rgba(220,240,250,.5)';ctx.lineWidth=2;line(this.glassX-20,FLOOR-210,this.glassX+10,FLOOR-180);tp(this.glassX,FLOOR-250,'THE GLASS: RULES NO ONE OUT',7,'#c8e0e8');
+  if(this.lab&&this.q.length){const lab=this.st==='show'?'WATCH THE NAMES':this.st==='swap'?'FOLLOW THEM':'CHOOSE';tp(cam+W/2,150,lab,8,this.st==='pick'?'#ff8fab':'#c8d8e8')}}})
+};
+function L0(r){return r.__L||(r.__L=CASES.find(c=>c.rooms[2]===r.name).line)}
+
+/* ===================== CASE FILE SYMPTOM ROOMS: one move per case (Dec 12) =====================
+   Same symptoms, distractors and explanations. Only how you pick the real ones changes. */
+const SY_CORE=['init','update','items','draw','front','solids','movers','boxes','hints','w','dim','start'];
+function symCore(C,V){const K=C.id+'_sym';const r={name:C.rooms[0],dsm:1,w:V.w||1400,c0:'#161a20',c1:'#06080a',spawn:60,card:C.card,
+ hints:V.hints.concat((C.hints||[]).slice(1)),
+ init(){this.th=trig(C.th);const d=!!save.run[K];this.sy=shuffle(C.syms.map(s=>Object.assign({},s))).map((s,i)=>Object.assign(s,{i,got:d&&s.ok}));V.init&&V.init.call(this)},
+ real(){return this.sy.filter(s=>s.ok&&s.got).length},
+ isDone(){return this.real()>=C.need},
+ take(s,how){if(s.got||s.bad)return;if(s.ok){s.got=true;try{sfx('lock')}catch(e){}const n=this.real();if(n<C.need)think((how||'Real.')+' '+s.t+' ('+n+' of '+C.need+')',4500);else{think(C.doneTxt,8000);save.run[K]=1;persist();unlock(K)}return true}
+  s.bad=true;missed(.3);think(s.t+'. '+s.w,6500);return false},
+ solids(){const s=V.solids?V.solids.call(this):solidsOf([[0,this.w]]);if(!this.isDone())s.push({x:this.w-110,y:FLOOR-320,w:26,h:320});return s},
+ items(){if(this.isDone())return[];return V.items?V.items.call(this):[]},
+ update(){if(paused||mode!=='play')return;V.update&&V.update.call(this)},
+ far(t){},
+ mid(t){caseBg(this.w,t,bArt(C.name)||C.art,{rain:false,dim:V.dim==null?.15:V.dim});tb(290,112,340,C.title,10,C.col);
+  V.draw.call(this,t);
+  for(let i=0;i<C.need;i++)rr(cam+W-40-(C.need-i)*26,112,20,20,4,i<this.real()?C.col:'rgba(255,255,255,.12)');tp(cam+W-40-C.need*13-10,148,'CRITERIA',7,C.col);
+  if(!this.isDone())rr(this.w-110,FLOOR-320,26,320,4,'#2a3038')},
+ front(t){V.front&&V.front.call(this,t)},
+ exitOpen(){return this.isDone()}};
+ if(V.movers)r.movers=function(){return V.movers.call(this)};
+ for(const k in V)if(!SY_CORE.includes(k))r[k]=V[k];
+ return r}
+function symTxt(x,y,s,a,w){ctx.save();ctx.globalAlpha=a==null?1:a;tb(x,y,w||210,s.t,9,'#f0e8d8');ctx.restore()}
+
+const SYV={
+/* c2: voices hang in the studio like green smoke. They drift away from you. Herd the real ones into the tape deck; the rest go out the window. */
+c2:()=>({w:1500,hints:["The voices drift away from wherever you stand. Walk behind one to push it.","Push the real symptoms into the TAPE DECK on the right. Push the others out the WINDOW on the left. A real one won't leave through the window."],
+ init(){this.sm=this.sy.map((s,i)=>({s,x:520+i*60+Math.random()*30,y:FLOOR-80-(i%4)*45,vx:0,vy:0,ph:i*1.7}));this.deckX=this.w-260},
+ update(){const px=P.x+11,py=P.y+30;this.sm.forEach(m=>{if(m.s.got||m.s.bad)return;const dx=m.x-px,dy=m.y-py,d=Math.hypot(dx,dy);if(d<150&&d>1){const f=(1-d/150)*.16;m.vx+=dx/d*f;m.vy+=dy/d*f*.35}
+   m.ph+=.03;m.vy+=Math.sin(m.ph)*.012;m.vx*=.975;m.vy*=.95;m.x+=m.vx;m.y+=m.vy;m.y=Math.max(FLOOR-250,Math.min(FLOOR-40,m.y));
+   if(m.x>this.deckX){if(m.s.ok){this.take(m.s,'On tape.')}else{this.take(m.s);m.x=this.deckX-60;m.vx=-3}}
+   else if(m.x<240){if(m.s.ok){m.x=260;m.vx=3;think('It won\'t leave. Marisol hears this one every night. It\'s real.',4200)}else{m.s.bad=true;think('Out the window. '+m.s.t+'. '+m.s.w,6500)}}})},
+ draw(t){rr(170,FLOOR-230,70,150,4,'rgba(30,50,60,.7)');ctx.strokeStyle='rgba(160,220,220,.5)';ctx.lineWidth=2;ctx.strokeRect(170,FLOOR-230,70,150);tp(205,FLOOR-250,'WINDOW',7,'#a8d8d0');
+  const X=this.deckX;rr(X,FLOOR-120,150,120,6,'#2e3a3c');[X+40,X+110].forEach(x=>{ctx.strokeStyle='#9ad0c4';ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,FLOOR-80,22,0,7);ctx.stroke();ctx.save();ctx.translate(x,FLOOR-80);ctx.rotate(t*.05);line(-18,0,18,0);line(0,-18,0,18);ctx.restore()});tp(X+75,FLOOR-140,'TAPE DECK: REAL ONLY',7,'#9ad0c4');
+  const px=P.x+11;this.sm.forEach(m=>{if(m.s.got||m.s.bad)return;ctx.save();ctx.strokeStyle='rgba(120,240,190,.55)';ctx.lineWidth=5;ctx.lineCap='round';ctx.beginPath();for(let j=0;j<6;j++){const yy=m.y+18-j*9,xx=m.x+Math.sin(t*.06+m.ph+j)*10;j?ctx.lineTo(xx,yy):ctx.moveTo(xx,yy)}ctx.stroke();ctx.restore();glowDot(m.x,m.y,26,'rgba(120,240,190,.25)');
+   const d=Math.abs(m.x-px);symTxt(m.x,m.y-34,m.s,d<220?1:.35,170)})}}),
+
+/* c3: the clock shop. The big hand follows you as you walk the gear floor. Strike the chime when it points at a real symptom. The train shakes everything when it passes. */
+c3:()=>({w:1400,hints:["Walk along the gear floor under the clock: the big hand turns with you. Strike the chime when it points at a real symptom.","When the train passes, the shop shakes and the chime won't ring. Wait it out. You need one symptom from every cluster."],
+ init(){this.cx0=760;this.cy0=FLOOR-235;this.rad=110;this.tr=-1;this.trT=600},
+ ang(){return ((P.x+11-380)/640)*Math.PI*2-Math.PI/2},
+ slot(i){return i/this.sy.length*Math.PI*2-Math.PI/2},
+ aimed(){const a=this.ang();let b=null,bd=.3;this.sy.forEach((s,i)=>{if(s.got||s.bad)return;let d=Math.abs(((a-this.slot(i))%(Math.PI*2)+Math.PI*3)%(Math.PI*2)-Math.PI);if(d<bd){bd=d;b=s}});return b},
+ update(){if(--this.trT<=0){this.tr=this.w+200;this.trT=900}if(this.tr>-700)this.tr-=9},
+ shaking(){return this.tr>-600&&this.tr<this.w},
+ items(){const px=P.x+11;if(px<380||px>1020||this.shaking())return[];const s=this.aimed();if(!s)return[];return[{x:px,y:FLOOR-120,act:()=>this.take(s,'The chime rings true.')}]},
+ draw(t){const sh=this.shaking()?Math.sin(t*1.3)*3:0,cx=this.cx0+sh,cy=this.cy0;ctx.fillStyle='rgba(240,228,196,.92)';ctx.beginPath();ctx.arc(cx,cy,this.rad,0,7);ctx.fill();ctx.strokeStyle='#6a5030';ctx.lineWidth=6;ctx.stroke();
+  this.sy.forEach((s,i)=>{const a=this.slot(i),x=cx+Math.cos(a)*(this.rad+70),y=cy+Math.sin(a)*(this.rad+34);ctx.strokeStyle='#6a5030';ctx.lineWidth=3;line(cx+Math.cos(a)*(this.rad-14),cy+Math.sin(a)*(this.rad-14),cx+Math.cos(a)*this.rad,cy+Math.sin(a)*this.rad);
+   if(s.got){glowDot(x,y,30,'rgba(255,220,140,.5)')}if(!s.bad)symTxt(x,y-10,s,s.got?.45:1,150)});
+  const a=this.ang();ctx.strokeStyle='#2a1a10';ctx.lineWidth=6;ctx.lineCap='round';line(cx,cy,cx+Math.cos(a)*(this.rad-18),cy+Math.sin(a)*(this.rad-18));ctx.lineWidth=4;line(cx,cy,cx+Math.cos(-1.6+.3)*50,cy+Math.sin(-1.6+.3)*50);ctx.fillStyle='#2a1a10';ctx.beginPath();ctx.arc(cx,cy,8,0,7);ctx.fill();
+  for(let x=380;x<=1020;x+=40){ctx.save();ctx.translate(x,FLOOR-4);ctx.rotate((P.x/20)*(x%80?1:-1));ctx.fillStyle='rgba(150,120,70,.55)';for(let j=0;j<8;j++){ctx.rotate(Math.PI/4);rect(-3,-18,6,8)}ctx.beginPath();ctx.arc(0,0,13,0,7);ctx.fill();ctx.restore()}tp(700,FLOOR+24,'GEAR FLOOR: THE HAND FOLLOWS YOU',7,'#e0c890');
+  if(this.tr>-700){const x=this.tr;rr(x,FLOOR-70,640,62,10,'rgba(60,70,90,.85)');for(let j=0;j<9;j++)rr(x+20+j*68,FLOOR-60,44,24,4,'rgba(255,220,140,.6)')}
+  if(this.shaking())tp(cam+W/2,150,'THE TRAIN IS PASSING',8,'#e8c090')}}),
+
+/* c4: the bar. Push the rolling ladder under a bottle, climb it, and take down only the real criteria. */
+c4:()=>({w:1500,hints:["Walk into the rolling ladder to push it. Stand on it and jump to reach the top shelf.","Take down only what counts toward June's diagnosis. Each bottle you take goes on her tab."],
+ init(){this.bx=b=>360+b*120;this.lad={x:250,y:FLOOR-72,w:46,h:72};this.boxes=[this.lad]},
+ by(i){return i%2?FLOOR-250:FLOOR-170},
+ items(){const px=P.x+11,py=P.y+20,its=[];this.sy.forEach((s,i)=>{if(s.got||s.bad)return;const x=this.bx(i),y=this.by(i);if(Math.abs(px-x)<40&&Math.abs(py-y)<72)its.push({x,y:y-30,act:()=>this.take(s,'On the tab.')})});return its.slice(0,1)},
+ draw(t){[FLOOR-150,FLOOR-230].forEach(y=>{rr(320,y,920,10,2,'#5a3a24');rect(320,y+10,920,3,'rgba(0,0,0,.3)')});
+  this.sy.forEach((s,i)=>{if(s.got||s.bad)return;const x=this.bx(i),y=this.by(i);rr(x-9,y-38,18,38,4,['#3a6a4a','#7a3a2a','#6a5a2a','#3a4a6a'][i%4]);rr(x-4,y-50,8,14,2,'#2a2a2a');glowDot(x,y-20,22,'rgba(255,200,120,.2)');const d=Math.abs(P.x+11-x);if(d<170)symTxt(x,y-64,s,d<60?1:.55,150)});
+  const L=this.lad;rect(L.x,L.y,6,L.h,'#8a6a40');rect(L.x+L.w-6,L.y,6,L.h,'#8a6a40');for(let y=L.y+10;y<L.y+L.h;y+=16)rect(L.x,y,L.w,4,'#a8844e');rect(L.x-2,L.y,L.w+4,6,'#a8844e');ctx.fillStyle='#2a2a2a';ctx.beginPath();ctx.arc(L.x+8,FLOOR-3,4,0,7);ctx.arc(L.x+L.w-8,FLOOR-3,4,0,7);ctx.fill();
+  const got=this.sy.filter(s=>s.got);rr(1250,FLOOR-70,150,70,4,'#4a2e1e');tp(1325,FLOOR-90,"JUNE'S TAB: "+got.length,7,'#e0c890')}}),
+
+/* c6: the theatre of masks. The scene changes: at work, with friends, in love. Celeste's masks watch you in every scene. The others only in one. */
+c6:()=>({w:1500,hints:["The stage light changes scene every few seconds: at work, with friends, in love. Watch which masks keep their eyes on you in every one.","A personality disorder is an enduring pattern across settings. Take the masks that watch you everywhere."],
+ init(){this.sc=0;this.scT=0;this.sy.forEach((s,i)=>s.only=i%3)},
+ mx(i){return 330+i*((this.w-640)/(this.sy.length-1))},my(i){return i%2?FLOOR-250:FLOOR-175},
+ watching(s){return s.ok||s.only===this.sc},
+ update(){if(++this.scT>=280){this.scT=0;this.sc=(this.sc+1)%3}},
+ items(){const px=P.x+11;let b=null,bi=-1,bd=44;this.sy.forEach((s,i)=>{if(s.got||s.bad)return;const d=Math.abs(px-this.mx(i));if(d<bd){bd=d;b=s;bi=i}});if(!b)return[];return[{x:this.mx(bi),y:this.my(bi)+40,act:()=>this.take(b,'Her mask. It never looks away.')}]},
+ draw(t){const SC=['AT WORK','WITH FRIENDS','IN LOVE'],COL=['rgba(150,180,255,.16)','rgba(255,210,120,.16)','rgba(255,120,160,.18)'];ctx.fillStyle=COL[this.sc];ctx.fillRect(cam-10,0,W+20,H);tp(cam+W/2,150,'SCENE: '+SC[this.sc],8,['#b8c8ff','#ffd890','#ff9ab8'][this.sc]);
+  [FLOOR-150,FLOOR-225].forEach(y=>{rr(280,y+40,this.w-560,8,3,'rgba(120,40,50,.7)')});
+  const px=P.x+11,py=P.y+20;this.sy.forEach((s,i)=>{if(s.got||s.bad)return;const x=this.mx(i),y=this.my(i),wa=this.watching(s);ctx.fillStyle='rgba(244,236,222,.95)';ctx.beginPath();ctx.ellipse(x,y,20,26,0,0,7);ctx.fill();
+   if(wa){const a=Math.atan2(py-y,px-x);ctx.fillStyle='#1a1018';[-8,8].forEach(o=>{ctx.beginPath();ctx.ellipse(x+o+Math.cos(a)*3,y-5+Math.sin(a)*3,4,3,0,0,7);ctx.fill()});glowDot(x,y,34,'rgba(255,230,200,.18)')}
+   else{ctx.strokeStyle='#5a4a50';ctx.lineWidth=2;line(x-12,y-5,x-4,y-4);line(x+4,y-4,x+12,y-5)}
+   ctx.strokeStyle='#8a3048';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y+8,7,.2,Math.PI-.2);ctx.stroke();const d=Math.abs(px-x);if(d<160)symTxt(x,y+48,s,d<50?1:.5,150)})}}),
+
+/* c7: the furnace heart. Cards loop through a glass pipe. The valve only opens on the heartbeat, and the beat speeds up with every catch. */
+c7:()=>({w:1400,hints:["Stand at the valve. It only opens on a heartbeat: tap right as the heart pulses, while a real symptom is in the valve.","Every catch speeds the heart up. That's mania for you."],
+ init(){this.per=96;this.bt=0;this.off=0;this.flash=0;this.valX=700},
+ cardX(k){const n=this.sy.length,L=1000;return 200+((this.off+k*L/n)%L)},
+ update(){this.off+=1.1;if(++this.bt>=this.per){this.bt=0;this.flash=12;try{sfx('heartbeat')}catch(e){}}if(this.flash>0)this.flash--},
+ inBeat(){return this.bt<14||this.bt>this.per-6},
+ items(){if(Math.abs(P.x+11-this.valX)>60||!onGround())return[];return[{x:this.valX,y:FLOOR-120,act:()=>{if(!this.inBeat()){think('Locked between beats. Tap on the pulse.',2200);return}let b=null;this.sy.forEach((s,k)=>{if(s.got||s.bad)return;if(Math.abs(this.cardX(k)-this.valX)<42)b=s});if(!b){think('The valve opens on nothing but steam.',2000);return}if(this.take(b,'Pulled through the valve.'))this.per=Math.max(52,this.per-8)}}]},
+ draw(t){const y=FLOOR-210;rr(190,y-26,1020,52,26,'rgba(200,230,240,.12)');ctx.strokeStyle='rgba(220,240,250,.45)';ctx.lineWidth=2;ctx.strokeRect(190,y-26,1020,52);
+  const v=this.valX;rr(v-46,y-38,92,76,8,this.inBeat()?'rgba(255,120,80,.35)':'rgba(120,120,130,.25)');rr(v-6,y+38,12,FLOOR-y-38,3,'#6a5a50');rr(v-26,FLOOR-96,52,14,4,'#c84838');tp(v,FLOOR-140,'VALVE: TAP ON THE BEAT',7,'#ffb090');
+  this.sy.forEach((s,k)=>{if(s.got||s.bad)return;const x=this.cardX(k);rr(x-50,y-18,100,36,5,'rgba(244,236,222,.92)');ctx.save();ctx.font=`700 ${Math.round(7*TS())}px Karla, sans-serif`;ctx.fillStyle='#2a1a10';ctx.textAlign='center';const wds=s.t.split(' ');let l1='',l2='';wds.forEach(w=>{(l1.length<16?(l1+=w+' '):(l2+=w+' '))});ctx.fillText(l1.trim(),x,y-3);ctx.fillText(l2.trim().slice(0,22),x,y+10);ctx.restore()});
+  const hb=this.flash/12;glowDot(700,FLOOR-330,80+hb*80,`rgba(255,110,60,${.2+hb*.5})`);
+  rr(cam+W/2-90,150,180,6,3,'rgba(0,0,0,.4)');rr(cam+W/2-90,150,180*(1-this.bt/this.per),6,3,this.inBeat()?'#ff8060':'#806060');sign(cam+W/2,144,'HEART '+Math.round(3600/this.per)+' BPM',7,'#ffc0a0')}})
+};
+function symRoom(C){const F=SYV[C.id];return F?symCore(C,F()):null}
+
+/* c5 sorting room: the page flood. The tide lifts you. Carry each file up to the balcony that names it. */
+function tideSort(C){const K=C.id+'_time',S=C.sort,WW=1600,Z=S.zones,BX=Z.map((z,i)=>260+i*((WW-520)/(Z.length-1)));return{name:C.rooms[1],dsm:1,w:WW,c0:'#161a20',c1:'#06080a',spawn:60,card:S.card,
+ hints:["The pages rise and fall like a tide. When it's high, the water lifts you: jump up onto a balcony.","Take a file from the raft in the middle, then carry it to the balcony that names where it belongs."].concat((S.hints||[]).slice(1)),
+ init(){this.th=trig(S.th);this.done=!!save.run[K];this.q=this.done?[]:shuffle(S.cards.map(c=>Object.assign({},c)));this.n=this.done?S.cards.length:0;this.tt=0},
+ tide(){return 60+60*Math.sin(this.tt*.006-1.5)},
+ wy(){return FLOOR-this.tide()},
+ balc(i){return{x:BX[i]-62,y:FLOOR-190,w:124,h:12}},
+ raftX:WW/2,
+ movers(){return[{id:'tide',x:0,y:this.wy(),w:WW,h:20}]},
+ solids(){const s=solidsOf([[0,WW]]);s.push({x:0,y:this.wy(),w:WW,h:20});Z.forEach((z,i)=>s.push(this.balc(i)));if(!this.done)s.push({x:WW-60,y:FLOOR-330,w:26,h:330});return s},
+ update(){if(paused||mode!=='play')return;this.tt++},
+ onBalc(){if(!P.on)return-1;for(let i=0;i<Z.length;i++){const b=this.balc(i);if(Math.abs(P.y+P.h-b.y)<4&&P.x+P.w>b.x&&P.x<b.x+b.w)return i}return-1},
+ items(){if(this.done)return[];if(!P.carry){if(Math.abs(P.x+11-this.raftX)<60&&this.q.length)return[{x:this.raftX,y:this.wy()-110,act:()=>{const c=this.q[0];P.carry=c;c.held=true;think(c.t,6000)}}];return[]}
+  const b=this.onBalc();if(b<0)return[];return[{x:BX[b],y:FLOOR-300,act:()=>{const c=P.carry;if(c.z===b){P.carry=null;c.held=false;this.q.shift();this.n++;try{sfx('lock')}catch(e){}
+    if(!this.q.length){this.done=true;save.run[K]=1;persist();unlock(K);think('✓ '+Z[b]+'. '+c.why,6500);setTimeout(()=>think(S.doneTxt,8000),6600)}else think('✓ '+Z[b]+'. '+c.why+' Back to the raft for the next one.',6500)}
+   else{missed();think('Not '+Z[b]+'. '+(c.hint||'Read the file again.'),5000)}}}]},
+ drop(){const c=P.carry;if(c){P.carry=null;c.held=false}},
+ far(t){},
+ mid(t){caseBg(WW,t,bArt(C.rooms[1])||S.art,{rain:false,dim:.15});tb(300,104,360,S.title,10,C.col);
+  Z.forEach((z,i)=>{const b=this.balc(i);rr(b.x,b.y,b.w,b.h,3,'#c8ccd4');for(let x=b.x+6;x<b.x+b.w;x+=14)rect(x,b.y-22,3,22,'rgba(200,204,212,.8)');rect(b.x,b.y-24,b.w,3,'#c8ccd4');tb(BX[i],b.y-56,150,z,8,C.col)});
+  const wy=this.wy();ctx.fillStyle='rgba(120,160,200,.32)';ctx.fillRect(0,wy,WW,H-wy);for(let i=0;i<40;i++){const x=(i*97+t*.4)%WW,y=wy+4+((i*13)%30);ctx.save();ctx.translate(x,y);ctx.rotate(Math.sin(i+t*.02)*.5);rect(-8,-5,16,10,'rgba(244,240,230,.75)');ctx.restore()}
+  rect(0,wy,WW,2,'rgba(230,240,250,.6)');
+  if(this.q.length&&!P.carry){rr(this.raftX-40,wy-14,80,14,4,'#8a6a40');for(let k=0;k<Math.min(3,this.q.length);k++)rr(this.raftX-16+k*3,wy-30-k*5,32,18,2,'rgba(244,236,222,.95)');tp(this.raftX,wy-60,'FILES: '+this.q.length,7,'#e8d8b0')}
+  if(!this.done)rr(WW-60,FLOOR-330,26,330,4,'#2a3038');
+  if(P.carry)drawTag(P.x+11,P.y-12,P.carry.label,'rgba(255,236,190,.97)');
+  sign(cam+W-90,160,this.n+' / '+S.cards.length,10,'#e8d8b0')},
+ exitOpen(){return this.done}}}
+
 function dsmLine(C){const K=C.id+'_ddx',L=C.line;return{ name:C.rooms[2],dsm:1,w:1400,c0:'#161a20',c1:'#06080a',spawn:60,card:L.card,hints:["First the rule-out lab by the door: medical and substance causes come first.","Each clue lands in your hands. Carry it to the suspect it rules out. If it rules out no one, it goes in the bin at the far end.","When only one suspect is left, accuse them, then answer the questions behind the glass."],
   init(){this.th=trig(L.th);const d=!!save.run[K];this.lab=d;this.acc=d;this.out={};this.ord=shuffle(L.susp.slice());this.q=d?[]:shuffle(L.clues.map(c=>Object.assign({},c)));if(d)L.susp.forEach(k=>{if(k!==L.ans)this.out[k]=1})},
   sx(i){return 430+i*120},binX:1230,
@@ -6436,7 +6740,7 @@ const CASES=[
 {id:'c2',rooms:['radiovoices','tapedial','radiolineup'],col:'#9ad0c4',who:'Marisol Vey',pc:'#4a5a6a',ph:'#1a1a1a',art:'d_radio',mode:'sink',need:5,
  card:"Case #2: The Night Radio. Marisol Vey hosts the 3 a.m. show. Lately, the station talks back.",
  title:"SCHIZOPHRENIA, CRITERION A: 2+ OF DELUSIONS, HALLUCINATIONS, DISORGANIZED SPEECH, DISORGANIZED OR CATATONIC BEHAVIOR, NEGATIVE SYMPTOMS. ONE MUST BE DELUSIONS, HALLUCINATIONS OR DISORGANIZED SPEECH.",
- th:[[60,"Studio 4, 3 a.m. Every radio in the booth is on, tuned to nothing. Marisol's thoughts leak out of the speakers like smoke."],[650,"Positive symptoms rise: something added. Negative symptoms sink: something taken away. Dr. Rook told me that once. I don't remember when."],[1150,"One of the radios says my badge number. Then it says it again, slower."]],
+ th:[[60,"Studio 4, 3 a.m. Every radio in the booth is on, tuned to nothing. Marisol's thoughts leak out of the speakers like smoke, and they drift away from me when I come close."],[650,"Positive symptoms rise: something added. Negative symptoms sink: something taken away. Dr. Rook told me that once. I don't remember when."],[1150,"One of the radios says my badge number. Then it says it again, slower."]],
  hints:["Positive symptoms rise from the radios. Negative ones sink from the ceiling. Catch the five real psychotic symptoms.","Criterion A: delusions, hallucinations, disorganized speech, disorganized or catatonic behavior, negative symptoms (flat affect, avolition).","Watch out for normal experiences, cultural beliefs and mood symptoms."],
  syms:[{t:"A voice comments on everything she does",ok:1},{t:"Sure the station sends her coded orders",ok:1},{t:"Answers turn into word salad",ok:1},{t:"Flat face, monotone voice",ok:1,neg:1},{t:"Stopped showering; no drive to do anything",ok:1,neg:1},
   {t:"Saw her late grandmother once, while falling asleep",w:"Images while falling asleep (hypnagogic) are common and normal."},{t:"Believes in astrology, like her whole family",w:"A belief shared by your culture or group isn't a delusion."},{t:"Five days of no sleep and big plans",neg:1,w:"That's mania. It points toward bipolar disorder, not criterion A."}],
@@ -6463,7 +6767,7 @@ const CASES=[
 {id:'c3',rooms:['clockwitness','stoppedtime','clocklineup'],col:'#d8b47a',who:'Theo Brandt',pc:'#3a4a6a',ph:'#4a3a2a',art:'d_clocks',mode:'flash',need:5,
  card:"Case #3: The Stopped Clocks. Theo Brandt's bus went through a red light in March. Every clock in his house stopped at 4:17.",
  title:"PTSD: A TRAUMA (ACTUAL OR THREATENED DEATH, SERIOUS INJURY, SEXUAL VIOLENCE), THEN INTRUSION, AVOIDANCE, NEGATIVE MOOD AND THOUGHTS, AROUSAL, FOR MORE THAN 1 MONTH.",
- th:[[60,"The clock hallway. The lights only come on when the clocks strike, and the clocks strike when they like. In the flashes, Theo's thoughts hang in the air."],[650,"Catch what's real while you can see it. In the dark, everything looks like a symptom."],[1150,"My watch says 4:17. It said 4:17 when I came in."]],
+ th:[[60,"The clock shop. One huge clock, and Theo's thoughts written around its face. The hand moves when I move."],[650,"Strike the chime only when it points at something real. And when the train comes through, hold still."],[1150,"My watch says 4:17. It said 4:17 when I came in."]],
  hints:["The lights flash on every few seconds. You can only catch thoughts while you can see them.","PTSD clusters: intrusion (nightmares, flashbacks), avoidance, negative thoughts and mood (self-blame), arousal (startle, poor sleep).","Five symptoms: at least one from every cluster."],
  syms:[{t:"Nightmares of the crash, 4 nights a week",ok:1},{t:"Smells diesel and he's back in the bus",ok:1},{t:"40-minute detour to avoid the intersection",ok:1},{t:"Blames himself: 'I should have seen her'",ok:1},{t:"Jumps at every horn; can't sleep",ok:1},
   {t:"A voice tells him to drive",w:"A commanding voice is psychosis, not a trauma memory."},{t:"Cried one afternoon at the funeral",w:"Brief grief at a funeral is a normal reaction."},{t:"Shy and anxious since childhood",w:"PTSD symptoms begin or worsen after the trauma. A lifelong trait isn't one."}],
@@ -6490,7 +6794,7 @@ const CASES=[
 {id:'c4',rooms:['lanternbar','dryout','barlineup'],col:'#e0a85a',who:'June Okafor',pc:'#6a3a3a',ph:'#1a1a1a',art:'d_bar',mode:'sway',need:6,
  card:"Case #4: Last Call. June Okafor has poured drinks at the Lantern for 20 years. Lately she pours one for herself every hour.",
  title:"SUBSTANCE USE DISORDER: 2+ OF 11 CRITERIA IN 12 MONTHS. 2–3 IS MILD, 4–5 MODERATE, 6+ SEVERE.",
- th:[[60,"The Lantern, after closing. The bottles have clocks inside them, each one running a little faster than the last. June's thoughts float over the bar, swaying."],[650,"Six criteria makes it severe. The swaying isn't the room. It's her."],[1100,"June, wiping the bar: 'Same as every night, detective?' I don't drink. There's a tab with my name on it."]],
+ th:[[60,"The Lantern, after closing. The bottles have clocks inside them, each one running a little faster than the last. June's thoughts are bottled on the shelves, too high to reach without the ladder."],[650,"Six criteria makes it severe. Every bottle I take down goes on her tab."],[1100,"June, wiping the bar: 'Same as every night, detective?' I don't drink. There's a tab with my name on it."]],
  hints:["The thoughts sway side to side. Wait under one until it swings to you, then catch it.","The 11: more than intended, can't cut down, lots of time, craving, fails roles, social problems, gives up activities, hazardous use, use despite problems, tolerance, withdrawal.","Legal problems are NOT a DSM-5 criterion."],
  syms:[{t:"Drinks more than she means to",ok:1},{t:"Tried to cut down 3 times; couldn't",ok:1},{t:"Thinks about drinking all shift",ok:1},{t:"Needs 3x as much to feel it",ok:1},{t:"Morning shakes until she drinks",ok:1},{t:"Quit painting, her old passion",ok:1},
   {t:"Had a DUI 15 years ago",w:"Legal problems were dropped from DSM-5. Craving was added instead."},{t:"One glass of wine with dinner",w:"Moderate drinking with no problems isn't a disorder."}],
@@ -6523,7 +6827,7 @@ const CASES=[
   {t:"Lines up cars; meltdown if routine changes",w:"Rigid routines and repetitive play point to autism spectrum disorder."},{t:"Reads 2 grades below, despite good teaching",w:"Persistent academic trouble despite good teaching points to specific learning disorder."}],
  doneTxt:"Six. Inattentive and hyperactive-impulsive both. Combined presentation, if the rest holds.",
  sort:{art:'d_pages',card:"The school library, mid-storm. Every page is flying.",title:"ADHD NEEDS MORE THAN SYMPTOMS: SEVERAL BEFORE AGE 12, IN 2+ SETTINGS, FOR 6+ MONTHS.",
-  th:[[60,"The library. The windows are open to the storm and the pages won't settle. Every one is a note about a child who couldn't sit still."],[700,"Five files. Which rule does each one prove, if any?"]],
+  th:[[60,"The library is flooding with pages. They rise and fall like a tide. Every one is a note about a child who couldn't sit still."],[700,"Five files. Which rule does each one prove, if any?"]],
   hints:["Take each file from the tube and carry it to the rule it proves.","Before 12: an old report card. 2+ settings: home AND school AND somewhere else. 6+ months: how long.","One setting only, or a brand-new change after a stressor: it doesn't count."],
   zones:['BEFORE AGE 12','2+ SETTINGS','6+ MONTHS','DOESN\'T COUNT'],
   cards:[{label:"1st-grade report says the same",t:"His 1st-grade report card: 'Can't sit still. Loses everything.'",z:0,why:"Several symptoms were present before age 12.",hint:"How old was he?"},
@@ -6544,7 +6848,7 @@ const CASES=[
 {id:'c6',rooms:['maskhall','mirrorgallery','masklineup'],col:'#e8b8c8',who:'Celeste Marrow',pc:'#8a2a4a',ph:'#c89a5a',art:'d_masks',mode:'mirror',need:5,
  card:"Case #6: Hall of Masks. Celeste Marrow, 29, actress. Three directors have fired her. 'They all fall in love with me,' she says. 'Then they leave.'",
  title:"PERSONALITY DISORDER: AN ENDURING, RIGID PATTERN, STARTING BY ADOLESCENCE OR EARLY ADULTHOOD, ACROSS MANY SITUATIONS.",
- th:[[60,"The hall of mirrors. Everything here is backwards: press left and you go right. Masks float in the glass with Celeste's thoughts on them."],[650,"Five traits from one personality disorder. Three masks belong to someone else."],[1150,"In the last mirror there's a man in my coat. He doesn't have a face."]],
+ th:[[60,"The theatre of masks. The stage light keeps changing the scene: work, friends, love. Some masks watch me in every scene."],[650,"Five traits from one personality disorder. Three masks belong to someone else."],[1150,"In the last mirror there's a man in my coat. He doesn't have a face."]],
  hints:["Your controls are reversed in here. Left goes right. Catch five traits.","Histrionic: needs to be the center of attention, provocative, shallow shifting emotions, uses looks, vague dramatic speech, theatrical, suggestible, overestimates closeness.","Three masks belong to borderline, narcissistic and avoidant PD."],
  syms:[{t:"Uneasy unless she's the center of attention",ok:1},{t:"Dresses and acts to draw notice",ok:1},{t:"Emotions flip fast but feel shallow",ok:1},{t:"Speech is dramatic but vague",ok:1},{t:"Calls acquaintances her best friends",ok:1},{t:"Easily swayed by others",ok:1},
   {t:"Frantic to avoid abandonment; self-harms",w:"That's borderline PD: unstable relationships, identity and mood, impulsivity, self-harm."},{t:"Needs admiration; lacks empathy",w:"That's narcissistic PD: grandiosity, need for admiration, lack of empathy."},{t:"Avoids people, fearing criticism",w:"That's avoidant PD (cluster C): feels inadequate, fears rejection."}],
@@ -6572,7 +6876,7 @@ const CASES=[
 {id:'c7',rooms:['furnaceheart','prismdays','heartlineup'],col:'#ff9a6a',who:'Rafe Quill',pc:'#e8e0d0',ph:'#3a2a1a',art:'d_heart',mode:'fast',need:5,
  card:"Case #7: The Furnace Heart. Rafe Quill, 38, chef. Last week he bought a restaurant he can't afford. He hasn't slept since.",
  title:"MANIC EPISODE: ELEVATED OR IRRITABLE MOOD AND MORE ENERGY, 1 WEEK+ (ANY LENGTH IF HOSPITALIZED), PLUS 3+ SYMPTOMS (4 IF ONLY IRRITABLE).",
- th:[[60,"The house of moods. One room burns, one storms, one is chained. In the middle, a heart the size of a car, beating fast. His thoughts fly out of it."],[650,"Five manic symptoms. They rise twice as fast here. That's the point."],[1150,"The heart beats in time with my pulse. When I hold my breath, it skips."]],
+ th:[[60,"The house of moods. One room burns, one storms, one is chained. In the middle, a heart the size of a car, beating fast. His thoughts run through a glass pipe around it."],[650,"Five manic symptoms. The valve only opens on a heartbeat, and the beat keeps getting faster. That's the point."],[1150,"The heart beats in time with my pulse. When I hold my breath, it skips."]],
  hints:["Thoughts rise fast here. Catch them as they leave the floor, or jump for them.","DIGFAST: Distractible, Indiscreet (risky spending), Grandiose, Flight of ideas, Activity up, Sleep need down, Talkative.","Insomnia with exhaustion isn't a decreased NEED for sleep."],
  syms:[{t:"Sleeps 2 hours, not tired, for 9 days",ok:1},{t:"Will be the most famous chef on earth",ok:1},{t:"Talks so fast no one gets a word in",ok:1},{t:"Thoughts race, topic to topic",ok:1},{t:"Spent $80,000 in a week",ok:1},
   {t:"Can't sleep, but exhausted and worried",w:"Insomnia with exhaustion isn't the decreased NEED for sleep of mania."},{t:"Great mood one afternoon after good news",w:"A happy afternoon is a normal reaction, not an episode."},{t:"Hears voices even when his mood is normal",w:"Psychosis outside mood episodes points to schizoaffective disorder."}],
@@ -6600,19 +6904,19 @@ const CASES=[
 /* Case files: the same three-room shape, but the middle rooms play differently case to case */
 const CASEMIX={c2:{s:'bridge'},c3:{c:'scale'},c4:{s:'change'},c5:{s:'weight'},c6:{s:'eye'},c7:{c:'scale'},c0:{s:'align'}};
 function caseKeys(r,K){const s0=r.solved.bind(r),w0=r.win.bind(r);r.dsm=1;r.solved=function(){return !!save.run[K]||s0()};r.win=function(m){save.run[K]=1;persist();w0(m)};return r}
-function caseCatch(C){const m=(CASEMIX[C.id]||{}).c;if(m!=='scale')return dsmCatch(C);const K=C.id+'_sym';
+function caseCatch(C){const SR=symRoom(C);if(SR)return SR;const m=(CASEMIX[C.id]||{}).c;if(m!=='scale')return dsmCatch(C);const K=C.id+'_sym';
   const cfg={name:C.rooms[0],get art(){return C.art},dim:.55,col:C.col,files:[K],title:C.title,th:C.th,card:C.card+" Tonight the symptoms come in crates. Carry only the real ones onto the evidence plates.",
     hints:["Tap a crate to lift it, carry it to a plate and tap to set it down. Only a true criterion symptom stays on a plate. "+C.need+" plates."].concat((C.hints||[]).slice(1)),
     dials:Array.from({length:C.need},(_,i)=>({q:'EVIDENCE PLATE '+(i+1)+': A REAL SYMPTOM',o:['x'],a:0})),crates:C.syms.map(s=>s.t),
     accept:t=>!!(C.syms.find(s=>s.t===t)||{}).ok,why:t=>((C.syms.find(s=>s.t===t)||{}).w||'Not a criterion symptom.'),done:C.doneTxt};
   return caseKeys(pzWeight(cfg),K)}
-function caseSort(C){const m=(CASEMIX[C.id]||{}).s;if(!m)return dsmSort(C);const S=C.sort,K=C.id+'_time';
+function caseSort(C){if(C.id==='c5')return tideSort(C);const m=(CASEMIX[C.id]||{}).s;if(!m)return dsmSort(C);const S=C.sort,K=C.id+'_time';
   const H0={bridge:"Each tile over the drop is one file. Turn its crank until it names where the file belongs, then step on. A wrong answer won't hold you.",change:"Read every file and where it was filed. Pull the cord. When the lights come back, one file has been moved. Find it.",weight:"The answers are crates. Carry the right one onto each file's plate. A wrong one slides off.",eye:"A light sweeps the room. For each file, hide behind the screen that names where it belongs.",align:"The answers float as scattered letters. Find the spot where the right one lines up for each file, then look."}[m];
   const base={name:C.rooms[1],get art(){return S.art},dim:.55,col:C.col,files:[K],title:S.title,th:S.th,card:S.card,hints:[H0].concat((S.hints||[]).slice(1)),done:S.doneTxt};
   let r;if(m==='eye'||m==='align'){base.loops=S.cards.map(c=>({scene:c.t,o:S.zones,a:c.z,why:c.why,miss:c.hint}));r=m==='eye'?pzEye(base):pzAlign(base)}
   else{base.dials=S.cards.map(c=>({q:c.label,o:S.zones,a:c.z}));r=m==='bridge'?pzBridge(base):m==='change'?pzChange(base):pzWeight(base)}
   return caseKeys(r,K)}
-const ROOMS31=[caseCatch(CASES[0]),caseSort(CASES[0]),dsmLine(CASES[0])],ROOMS32=[caseCatch(CASES[1]),caseSort(CASES[1]),dsmLine(CASES[1])],ROOMS33=[caseCatch(CASES[2]),caseSort(CASES[2]),dsmLine(CASES[2])],ROOMS34=[caseCatch(CASES[3]),caseSort(CASES[3]),dsmLine(CASES[3])],ROOMS35=[caseCatch(CASES[4]),caseSort(CASES[4]),dsmLine(CASES[4])],ROOMS36=[caseCatch(CASES[5]),caseSort(CASES[5]),dsmLine(CASES[5])];
+const ROOMS31=[caseCatch(CASES[0]),caseSort(CASES[0]),caseLine(CASES[0])],ROOMS32=[caseCatch(CASES[1]),caseSort(CASES[1]),caseLine(CASES[1])],ROOMS33=[caseCatch(CASES[2]),caseSort(CASES[2]),caseLine(CASES[2])],ROOMS34=[caseCatch(CASES[3]),caseSort(CASES[3]),caseLine(CASES[3])],ROOMS35=[caseCatch(CASES[4]),caseSort(CASES[4]),caseLine(CASES[4])],ROOMS36=[caseCatch(CASES[5]),caseSort(CASES[5]),caseLine(CASES[5])];
 
 /* ===================== THE CASE BOARD + CASE #0 ===================== */
 KC.Recall='#ff8f8f';
@@ -6687,7 +6991,7 @@ CASES.push({id:'c0',rooms:['halesroom','zeroelevator','observation'],col:'#ffd16
    {say:"Dr. Rook: 'And the clients behind the glass. What did each of them give?'",opts:[{k:'Specifier',t:"Informed consent to being observed and recorded",ok:1,resp:"'Every one. Unlike you.' She hands me a pen. 'Sign.'",why:"Clients must consent to observation and recording, and know their counselor is in training and supervised."},{k:'Specifier',t:"Nothing: trainees don't need it",why:"Clients always have the right to know and consent."},{k:'Specifier',t:"Only the supervisor's permission",why:"The client's consent is what matters."}]}],
   twist:"Rook opens the one-way glass. It was a door the whole time. On the other side, an empty chair, and a nameplate waiting to be filled in: ________, LICENSED PROFESSIONAL COUNSELOR."},
  ch:{t:'Case #0: Session Zero',s:'The finale: a memory check across all 8 areas, the eight floors, clinical supervision',endArt:'cb_ring',caseTag:'CASE #0',endLine:"HALE, rearranged, spells HEAL. It was never a case. It was a practicum. And you passed, {NAME}.",next:"The Case Board is complete. You're ready."}});
-const ROOMS37=[caseCatch(CASES[6]),caseSort(CASES[6]),dsmLine(CASES[6])];
+const ROOMS37=[caseCatch(CASES[6]),caseSort(CASES[6]),caseLine(CASES[6])];
 [['d_radiobooth','d_tapes',null,'d_antenna','d_street'],['d_clockhall','d_kitchen',null,'d_train','d_clocks'],['d_lantern','d_cliff',null,'d_detox','d_alley'],['d_classroom','d_pages',null,'d_lockers','d_swings'],['d_maskhall','d_vanity',null,'d_ballroom','d_masks'],['d_furnace','d_carnN','d_carnD','d_seesaw','d_heart'],['cb_apt','cb_key',null,'cb_obs','cb_doors']].forEach((a,i)=>{const C=CASES[i];C.art=a[0];C.sort.art=a[1];C.sort.art2=a[2];C.line.art=a[3];C.ch.endArt=a[4]});
 
 /* ===================== SECOND VIEWING ===================== */
@@ -9096,7 +9400,7 @@ $('phBack').onclick=()=>{phThread=null;phRender()};
 $('phX').onclick=()=>{$('phone').hidden=true;paused=mode==='hub'?false:phPrev};
 $('bPhone').onclick=phoneOpen;$('hPhone').onclick=phoneOpen;setTimeout(()=>phoneBadge(),300);
 
-window.__o={clipPlay,clipKey,oldArt,outCheck,outSend,get SVv(){return SV},driftSet,betrayReady,evInit,get npcList(){return npcList},get npcSay(){return npcSay},amb2Check,ARC,sfx,AU,SYN,phoneOpen,msgLog,ambCheck,reportOpen,reportData,cue,ripple,wingMood,bcPrewarm,brewRun,trkRun,good,albumOpen,burnOpen,burnCheck,rareGive,get BR(){return BR},get TR(){return TR},get T(){return T},mediaSync,get MED(){return MED},saveCode,readCode,callRun,portraitFor,openSession,evFreeX,get ri(){return ri},get paused(){return paused},daysLeft,bcPlay,loadRoom,startChapter,startEnd,P,get save(){return save},get mode(){return mode},get room(){return room},get ch(){return chI},get CH(){return CHAPTERS}};
+window.__o={get FLOORY(){return FLOOR},clipPlay,clipKey,oldArt,outCheck,outSend,get SVv(){return SV},driftSet,betrayReady,evInit,get npcList(){return npcList},get npcSay(){return npcSay},amb2Check,ARC,sfx,AU,SYN,phoneOpen,msgLog,ambCheck,reportOpen,reportData,cue,ripple,wingMood,bcPrewarm,brewRun,trkRun,good,albumOpen,burnOpen,burnCheck,rareGive,get BR(){return BR},get TR(){return TR},get T(){return T},mediaSync,get MED(){return MED},saveCode,readCode,callRun,portraitFor,openSession,evFreeX,get ri(){return ri},get paused(){return paused},daysLeft,bcPlay,loadRoom,startChapter,startEnd,P,get save(){return save},get mode(){return mode},get room(){return room},get ch(){return chI},get CH(){return CHAPTERS}};
 requestAnimationFrame(frame);
 try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }
