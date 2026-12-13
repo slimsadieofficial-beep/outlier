@@ -384,6 +384,7 @@ details.say{margin-top:8px;border:1px dashed rgba(214,51,108,.6);border-radius:1
 <script src="sv_questions_wing7.js"></script>
 <script src="sv_wing8.js"></script>
 <script src="sv_questions_wing8.js"></script>
+<script src="btg_research_exam_pack.js"></script>
 <script>
 {
 /* ================= setup ================= */
@@ -7037,7 +7038,7 @@ const MIRROR_RIDDLES={
  library:["Every time you take a new corridor, the plaster rewires its own veins behind the paint."]
 };
 function svSpot(){const h=svHash(room.name);return{x:Math.min(room.w-120,140+h%Math.max(200,room.w-320)),k:h%4}}
-function svItem(){if(!SV||room.noplayer||room.btg)return null;save.sv=save.sv||{found:{},gate:{}};if(save.sv.found[room.name])return null;const s=svSpot();return{x:s.x,y:FLOOR-40,act:()=>{save.sv.found[room.name]=1;persist();const ro=window.SVR&&SVR.cfgFor(room)&&SVR.cfgFor(room).redObject,rr=ro?[].concat(ro):(MIRROR_RIDDLES[room.name]||(window.SVR&&SVR.riddles(room.name)));if(rr&&rr.length){let d=0;rr.forEach((r,i)=>{const t=(i?"":"Something that wasn't here last time. "+(ro?"":"It speaks backwards from the glass: "))+r,rn=room.name;setTimeout(()=>{if(room&&room.name===rn)think(t,8000)},d);d+=Math.max(8000,2800+t.length*62)+500})}else think("Something that wasn't here last time. "+SVLINES[svHash(room.name+'l')%SVLINES.length],8000)}}}
+function svItem(){if(!SV||room.noplayer||room.btg)return null;save.sv=save.sv||{found:{},gate:{}};if(save.sv.found[room.name])return null;const s=svSpot();return{x:s.x,y:FLOOR-40,act:()=>{save.sv.found[room.name]=1;persist();const ro=window.SVR&&SVR.cfgFor(room)&&SVR.cfgFor(room).redObject,rr=[].concat(ro||[],MIRROR_RIDDLES[room.name]||(window.SVR&&SVR.riddles(room.name))||[]);if(rr&&rr.length){let d=0;rr.forEach((r,i)=>{const t=(i?(ro&&i===1?"Then, from the glass: ":""):"Something that wasn't here last time. "+(ro?"":"It speaks backwards from the glass: "))+r,rn=room.name;setTimeout(()=>{if(room&&room.name===rn)think(t,8000)},d);d+=Math.max(8000,2800+t.length*62)+500})}else think("Something that wasn't here last time. "+SVLINES[svHash(room.name+'l')%SVLINES.length],8000)}}}
 function svDraw(t){if(!SV||room.noplayer||room.btg||(save.sv&&save.sv.found[room.name]))return;const s=svSpot(),x=s.x,y=FLOOR-22+Math.sin(t*.05)*3;glowDot(x,y,24,'rgba(255,60,80,.4)');ctx.save();ctx.translate(x,y);ctx.strokeStyle='#ffd166';ctx.lineWidth=2;
   if(s.k===0){ctx.beginPath();ctx.arc(0,0,9,0,7);ctx.stroke();ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,-6);ctx.moveTo(0,0);ctx.lineTo(4,2);ctx.stroke()}
   else if(s.k===1){ctx.strokeStyle='#ff4a5a';ctx.beginPath();ctx.moveTo(-12,4);ctx.bezierCurveTo(-4,-10,4,14,12,-4);ctx.stroke()}
@@ -9581,6 +9582,7 @@ const BTG={
   {q:"OUTER RING: a client mentions a suicide plan in the last minutes of a session. First priority:",o:["Assess risk and keep them safe","Reschedule to talk about it next week","Refer them to a psychiatrist","Explore the feelings behind it"],n:"The outer ring: the clock doesn't outrank safety.",w:"Assess risk and plan for safety now, even if the session runs over."},
   {q:"INNER RING: a new anxiety scale correlates highly with an established anxiety scale. That supports...",o:["Convergent validity","Discriminant validity","Test-retest reliability","Content validity"],n:"The inner ring: two measures of the SAME thing.",w:"Convergent validity: it correlates with measures of the same construct."}]}
 };
+try{const PT=window.SVR_BTG_PATCH||{};for(const k in PT)if(BTG[k])BTG[k]=Object.assign({},BTG[k],{q:PT[k].q||BTG[k].q,red:PT[k].red,e:[BTG[k].e[0],PT[k].echo||BTG[k].e[1]]})}catch(e){}
 const BTG_LOGS=[
  "04:17 · CALIBRATION LOG 01: Pane discharged cleanly. Residue taste: metallic, cold. The subject below hesitated at the false wires before finding the median.",
  "04:17 · CALIBRATION LOG 02: Booth 4 is warm, like someone just left. The chair is already set to my height. Nobody else is on the night roster.",
@@ -9655,7 +9657,7 @@ function btgFor(c){const C=CHAPTERS[c],cfg=BTG[C.id];if(!cfg)return null;const w
   win(qi){const q=this.Q(qi);sfx('lock');this.flash=40;think(q.w,9500);this.r=qi==null?this.r+1:Math.max(this.r,qi+1);if(this.r>=cfg.q.length)this.solve();else{this.lock=70}},
   lose(qi,txt){missed(.6);sfx('buzz');this.fb=40;think(txt||('Defensible. Not the best. '+(this.Q(qi).n||'')),7000)},
   solve(){this.solved=true;this.lock=0;save.run['btg_'+C.id]=1;persist();M.onSolve&&M.onSolve(this);setTimeout(()=>{if(room===this)card('ECHO · '+cfg.e[0]+', 04:17: “'+cfg.e[1]+'”')},2600)},
-  takeRed(){save.sv=save.sv||{found:{},gate:{}};save.sv.btg=save.sv.btg||{};if(save.sv.btg[C.id])return;save.sv.btg[C.id]=1;this.red=false;const n=Object.keys(save.sv.btg).length,log=BTG_LOGS[Math.min(n,BTG_LOGS.length)-1];persist();sfx('page');msgLog('Booth 4',log,'frag');think('A red '+BTGRED[(n-1)%BTGRED.length]+', still warm. A slip of paper is folded around it. '+log,14000)},
+  takeRed(){save.sv=save.sv||{found:{},gate:{}};save.sv.btg=save.sv.btg||{};if(save.sv.btg[C.id])return;save.sv.btg[C.id]=1;this.red=false;const n=Object.keys(save.sv.btg).length,log=BTG_LOGS[Math.min(n,BTG_LOGS.length)-1];persist();sfx('page');msgLog('Booth 4',log,'frag');think(cfg.red?(cfg.red.name+', still warm. A slip of paper is folded around it. '+cfg.red.log):('A red '+BTGRED[(n-1)%BTGRED.length]+', still warm. A slip of paper is folded around it. '+log),14000)},
   exitOpen(){return this.solved},
   movers(){return M.movers?M.movers(this):[]},
   solids(){return M.solids?M.solids(this):solidsOf([[0,this.w]])},
