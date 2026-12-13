@@ -8724,7 +8724,9 @@ function cine(t){if(save.noCold||mode!=='play'||!room||room.noplayer||((CHAPTERS
 const PORTC={};const HEROP={JUNE:'drawJune',REMY:'drawRemy',MIRA:'drawMira',SLOANE:'drawSloane',COLE:'drawCole',JUNO:'drawJuno',HALE:'drawHale',NELL:'drawBallerina'};
 const NPCP={'Dr. Marlowe':['#4a3a3a','#8a8a8a'],'Dr. Voss':['#2a3a4a','#c8c0b0'],'Dr. Rook':['#3a3a4a','#2a1a10'],'Dr. Gray':['#5a5a6a','#d8d8dc'],'Dr. Vane':['#5a2a3a','#1a1210'],'Dr. Ines Rook':['#3a3a4a','#2a1a10']};
 function hashC(s){let h=0;for(const c of String(s))h=(h*33+c.charCodeAt(0))>>>0;const pal=['#5a3a4a','#3a4a5a','#4a5a3a','#6a4a2a','#3a3a6a','#5a5a3a','#2a4a4a','#6a3a5a'],hp=['#2a1a10','#5a3a2a','#c8a060','#1a1a1a','#8a5a3a','#d8d8dc'];return[pal[h%pal.length],hp[(h>>3)%hp.length]]}
-function portraitFor(who){who=String(who||'');if(PORTC[who]!==undefined)return PORTC[who];let url=null;
+/* her phone icons (art/pt_*.webp); pt_static is a spare */
+const PORTIMG={'Booth 4 Dispatch':'dispatch','The Folder':'folder','Notes to self':'notes','Booth 4':'booth4','The Glass Ministry':'ministry','Dr. Rook':'rook','The Man in the Coat':'coat','Dr. Marlowe':'marlowe','4:17':'417','Dr. Voss':'voss','Mara':'mara','Unknown':'unknown','Sam':'sam','Mom':'mom','Dr. Vale':'vale','Dr. Gray':'gray','Dr. Vane':'vane'};
+function portraitFor(who){who=String(who||'');if(PORTIMG[who])return 'art/pt_'+PORTIMG[who]+'.webp';if(PORTC[who]!==undefined)return PORTC[who];let url=null;
   try{if(/^(the phone|the note|second viewing|booth 4)/i.test(who)||who.includes(':')){PORTC[who]=null;return null}
     const up=who.toUpperCase().replace(/[^A-Z ]/g,' ').trim().split(/\s+/);const hero=Object.keys(HEROP).find(k=>up[0]===k&&!(k==='JUNE'&&up.length>1));
     if(!hero&&!/^THE (TROUPE|FAMILY|BOARD)/i.test(who)){let col;for(const C of (typeof CASES!=='undefined'?CASES:[]))if(C.who===who)col=[C.pc,C.ph];col=col||NPCP[who];PORTC[who]=drawFace(who,col&&col[0]);return PORTC[who]}
@@ -9934,7 +9936,7 @@ $('pmSave').onclick=()=>{$('pm').hidden=true;openSaveBox();$('svClose').onclick=
 
 /* ===================== OFFLINE MEDIA (download everything while on Wi-Fi) ===================== */
 const MEDIA_CACHE='outlier-media-v3';
-function mediaList(){const L=ARTS.map(k=>'art/'+k+'.webp');for(const k in CLIPS)L.push('vid/'+CLIPS[k].v+'.mp4');for(const B of BCAST)if(B.v)L.push('vid/'+B.v+'.mp4');
+function mediaList(){const L=ARTS.map(k=>'art/'+k+'.webp');Object.values(PORTIMG).forEach(k=>L.push('art/pt_'+k+'.webp'));for(const k in CLIPS)L.push('vid/'+CLIPS[k].v+'.mp4');for(const B of BCAST)if(B.v)L.push('vid/'+B.v+'.mp4');
   ['karla-latin-400-normal','karla-latin-600-normal','karla-latin-700-normal','karla-latin-800-normal','cormorant-garamond-latin-600-normal','cormorant-garamond-latin-700-normal','cormorant-garamond-latin-600-italic','cormorant-garamond-latin-700-italic'].forEach(f=>L.push('fonts/'+f+'.woff2'));try{SND_FILES.forEach(f=>L.push('snd/'+f))}catch(e){}return [...new Set(L)]}
 const MED={have:0,total:0,busy:false,ok:null};
 async function mediaSync(fetchMissing){if(!('caches' in window)){MED.ok=false;return}if(MED.busy)return;MED.busy=true;try{const c=await caches.open(MEDIA_CACHE),L=mediaList();MED.total=L.length;let have=0;
