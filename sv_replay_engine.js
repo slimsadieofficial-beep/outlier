@@ -96,12 +96,12 @@ conveyorSync:{w:1500,tip:'Crates ride the belt under the press. Pull the lever w
   front(R,t){const by=K().FLOOR-150;for(let j=0;j<R.n;j++)if(!R.got(j))stamp(this.bx(R,j),by-37,84,R.lbl(j),'#fff4d8',9)}},
 
 /* 3. GAZE STEALTH: a searchlight sweeps. Freeze in its light. Take the right answer from its pedestal unseen. */
-gazeStealth:{w:1700,tip:'Something watches from the ceiling. In its light, stand completely still. Take the answer when it looks away.',
+gazeStealth:{w:1700,tip:'Something watches from the ceiling. In its light, stand completely still, or it pushes you back. Take the answer when it looks away.',
   init(R){R.ex=R.w/2;R.seen=0;R.x0=330;R.x1=200},
   beam(R){const a=Math.sin(R.tk*(R.p.speed||.012))*0.95,F=K().FLOOR;return{a,c:R.ex+Math.tan(a)*(F-60),hw:90+Math.abs(Math.tan(a))*40}},
   lit(R,x){const b=this.beam(R);return Math.abs(x-b.c)<b.hw},
   items(R){return Array.from({length:R.n},(_,j)=>({x:lay(R,j),y:K().FLOOR-110,act:()=>{if(this.lit(R,lay(R,j))){this.catch(R);return}R.choose(j)}}))},
-  catch(R){const k=K();R.seen=40;k.sfx('buzz');k.think('Seen. Back to the door you came in.',2600);k.P.x=R.spawn;k.P.vx=0},
+  catch(R){const k=K();R.seen=70;k.sfx('buzz');k.think('Seen. It pushed you back. Freeze while the light is on you.',2600);k.P.x=Math.max(R.spawn,k.P.x-240);k.P.vx=0},
   update(R){const P=K().P;R.tk=(R.tk||0)+1;if(R.seen>0){R.seen--;return}if(P.vx&&this.lit(R,P.x+11))this.catch(R)},
   mid(R,t){const F=K().FLOOR,b=this.beam(R),ctx=K().ctx;
     for(let j=0;j<R.n;j++){const x=lay(R,j);fillR(x-30,F-70,60,70,'#3b3f48');fillR(x-38,F-78,76,10,'#565c68');ctx.fillStyle=R.got(j)?'rgba(255,255,255,.1)':hex(R.acc,.5);ctx.beginPath();ctx.moveTo(x-26,F-78);ctx.lineTo(x,F-150);ctx.lineTo(x+26,F-78);ctx.fill()}
@@ -170,10 +170,10 @@ beamMix:{w:1900,tip:'Carry the prisms into the light. Fill the slots, then throw
     if(P.carry&&P.carry.svr){this.prism(R,P.x+11,P.y-46);stamp(P.x+11,P.y-34,96,R.lbl(P.carry.j),'#fff',10)}}},
 
 /* 8. TETHER PULL: grab a rope and walk away from it to haul its weight up to the hook. */
-tetherPull:{w:1600,tip:'Each answer hangs on a rope over a pulley. Grab a rope and walk back to haul it up to the hook.',
+tetherPull:{w:1600,tip:'Each answer hangs on a rope over a pulley. Grab a rope and walk away from it, either way, to haul it up to the hook.',
   init(R){R.hold=-1;R.ht=Array(R.n).fill(0);R.x0=480;R.x1=200},
   items(R){return Array.from({length:R.n},(_,j)=>({x:lay(R,j),y:K().FLOOR-60,act:()=>{if(R.hold===j){R.hold=-1;return}R.hold=j;R.ax=K().P.x;K().sfx('cable')}}))},
-  update(R){const need=R.p.need||260,P=K().P;for(let j=0;j<R.n;j++){if(R.hold===j){R.ht[j]=Math.max(R.ht[j],Math.min(need,R.ax-P.x));if(R.ht[j]>=need){R.hold=-1;R.choose(j)}}else if(!R.got(j))R.ht[j]=Math.max(0,R.ht[j]-4)}},
+  update(R){const need=R.p.need||260,P=K().P;for(let j=0;j<R.n;j++){if(R.hold===j){R.ht[j]=Math.max(R.ht[j],Math.min(need,Math.abs(R.ax-P.x)));if(R.ht[j]>=need){R.hold=-1;R.choose(j)}}else if(!R.got(j))R.ht[j]=Math.max(0,R.ht[j]-4)}},
   mid(R,t){const F=K().FLOOR,need=R.p.need||260,ctx=K().ctx,top=F-need-140,P=K().P;fillR(0,top-6,R.w,4,R.acc);
     for(let j=0;j<R.n;j++){const x=lay(R,j),wy=F-60-(R.got(j)?need:R.ht[j]);circ(x,110,16,'#999',3);ctx.strokeStyle='#cfc6b4';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x+16,110);ctx.lineTo(x+16,wy);ctx.stroke();
       ctx.beginPath();ctx.moveTo(x-16,110);if(R.hold===j)ctx.lineTo(P.x+11,P.y+20);else ctx.lineTo(x-16,F-40);ctx.stroke();fillR(x-24,wy,80,56,R.got(j)?'#26302a':'#3c3530');ctx.strokeStyle=R.acc;ctx.strokeRect(x-24,wy,80,56)}},
@@ -229,11 +229,11 @@ weightDrop:{w:1600,tip:'The weights wait on the high ledge. Climb up and shove t
 /* ---------- room builder: replaces a run-1 room in second viewing ---------- */
 const PAL=['#ffd166','#8fd3ff','#ff8fab','#b28bff','#7fcfa0','#ffb26b','#9be7ff','#f7a8ff'];
 const KEY=(n,ch)=>ch&&DATA[ch+':'+n]?ch+':'+n:n;
-function build(orig,wing,ch){const cfg=DATA[KEY(orig.name,ch)],M=B[cfg.behavior],k=K();
+function build(orig,wing,ch){const SK=KEY(orig.name,ch),cfg=DATA[SK],M=B[cfg.behavior],k=K();
   const R={name:orig.name,svr:1,toy:orig.toy,c0:orig.c0||'#20242c',c1:orig.c1||'#0a0c10',art:orig.art,w:Math.max(M.w,orig.w||0,1300),spawn:60,
     acc:cfg.color||PAL[(wing||0)%PAL.length],p:cfg.params||{},cfg,M,
     card:cfg.card||'The room rebuilt itself around a harder question.',hints:[],
-    init(){this.r=0;this.solved=!!k.save.run['svr_'+this.name];if(this.solved)this.r=cfg.rounds.length;this.lock=0;this.pflip=0;
+    init(){this.r=0;this.solved=!!k.save.run['svr_'+SK];if(this.solved)this.r=cfg.rounds.length;this.lock=0;this.pflip=0;
       this.th=k.trig([[70,cfg.tip||M.tip]]);this.newRound()},
     Q(){return cfg.rounds[Math.min(this.r,cfg.rounds.length-1)]},
     newRound(){const q=this.Q();this.n=q.ps.length;this.k=q.mode==='order'?q.ps.length:q.k;this.mode=q.mode;this.ord=k.btgShuf(this.n);this.prog=[];
@@ -247,7 +247,7 @@ function build(orig,wing,ch){const cfg=DATA[KEY(orig.name,ch)],M=B[cfg.behavior]
       if(p.n===this.prog.length){this.prog.push(j);k.sfx('lever');if(this.prog.length>=this.n)this.win();return true}this.lose(p,'Out of order. '+(this.Q().n||'Start again from the first.'));this.prog=[];return false},
     win(){const q=this.Q();k.sfx('lock');this.r++;if(this.r>=cfg.rounds.length)this.solve();else{k.think(q.w||'Yes.',7000);this.lock=80}},
     lose(p,txt){k.missed(.6);k.sfx('buzz');k.think(txt||((p&&p.why?p.why+' ':'Defensible. Not the best. ')+(this.Q().n||'')),7000)},
-    solve(){this.solved=true;this.lock=0;k.save.run['svr_'+this.name]=1;k.persist();(k.SKIPFILES[this.name]||[]).forEach(id=>{try{k.unlock(id)}catch(e){}});
+    solve(){this.solved=true;this.lock=0;k.save.run['svr_'+SK]=1;k.persist();(k.SKIPFILES[this.name]||[]).forEach(id=>{try{k.unlock(id)}catch(e){}});
       M.onSolve&&M.onSolve(this);const w=cfg.w||this.Q().w;k.think(w||'The room settles. The door is open.',9500)},
     exitOpen(){return this.solved},
     movers(){return M.movers?M.movers(this):[]},
@@ -260,5 +260,5 @@ function build(orig,wing,ch){const cfg=DATA[KEY(orig.name,ch)],M=B[cfg.behavior]
     front(t){M.front&&M.front(this,t)}};
   return R}
 
-window.SVR={riddles:n=>RIDDLES[n],has:(n,ch)=>!!DATA[KEY(n,ch)],cfg:(n,ch)=>DATA[KEY(n,ch)],key:KEY,cfgFor:r=>r&&(r.svr?r.cfg:DATA[r.name]),build,behaviors:Object.keys(B),uses:()=>Object.assign({},USES),data:DATA};
+window.SVR={lay:(R,j)=>lay(R,j),riddles:n=>RIDDLES[n],has:(n,ch)=>!!DATA[KEY(n,ch)],cfg:(n,ch)=>DATA[KEY(n,ch)],key:KEY,cfgFor:r=>r&&(r.svr?r.cfg:DATA[r.name]),build,behaviors:Object.keys(B),uses:()=>Object.assign({},USES),data:DATA};
 })();
