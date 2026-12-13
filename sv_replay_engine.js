@@ -160,8 +160,8 @@ beamMix:{w:1700,tip:'Carry the prisms into the light. Fill the slots, then throw
     fillR(R.w-200,y-30,24,60,'#2a2e36');fillR(R.w-188,F-80,16,80,'#555');circ(R.w-180,F-84,11,R.acc);if(R.fl)R.fl--;
     R.pr.forEach(p=>{if(!p.placed&&!p.held)this.prism(R,p.x,p.fy-40)})},
   prism(R,x,y){const ctx=K().ctx;ctx.fillStyle=hex(R.acc,.45);ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x,y-38);ctx.lineTo(x+34,y+30);ctx.lineTo(x-34,y+30);ctx.closePath();ctx.fill();ctx.stroke()},
-  front(R,t){const F=K().FLOOR,P=K().P;R.sl.forEach((j,i)=>{if(j>=0)stamp(R.sx[i],F-108,64,R.lbl(j),'#fff',8)});R.pr.forEach(p=>{if(!p.placed&&!p.held)stamp(p.x,p.fy-28,64,R.lbl(p.j),'#fff',8)});
-    if(P.carry&&P.carry.svr){this.prism(R,P.x+11,P.y-46);stamp(P.x+11,P.y-34,64,R.lbl(P.carry.j),'#fff',8)}}},
+  front(R,t){const F=K().FLOOR,P=K().P;R.sl.forEach((j,i)=>{if(j>=0)stamp(R.sx[i],F-108,96,R.lbl(j),'#fff',10)});R.pr.forEach(p=>{if(!p.placed&&!p.held)stamp(p.x,p.fy-28,96,R.lbl(p.j),'#fff',10)});
+    if(P.carry&&P.carry.svr){this.prism(R,P.x+11,P.y-46);stamp(P.x+11,P.y-34,96,R.lbl(P.carry.j),'#fff',10)}}},
 
 /* 8. TETHER PULL: grab a rope and walk away from it to haul its weight up to the hook. */
 tetherPull:{w:1600,tip:'Each answer hangs on a rope over a pulley. Grab a rope and walk back to haul it up to the hook.',
@@ -225,7 +225,7 @@ const PAL=['#ffd166','#8fd3ff','#ff8fab','#b28bff','#7fcfa0','#ffb26b','#9be7ff'
 function build(orig,wing){const cfg=DATA[orig.name],M=B[cfg.behavior],k=K();
   const R={name:orig.name,svr:1,toy:orig.toy,c0:orig.c0||'#20242c',c1:orig.c1||'#0a0c10',art:orig.art,w:Math.max(M.w,orig.w||0,1300),spawn:60,
     acc:cfg.color||PAL[(wing||0)%PAL.length],p:cfg.params||{},cfg,M,
-    card:cfg.card||'Second viewing. The room rebuilt itself around a harder question.',hints:[],
+    card:cfg.card||'The room rebuilt itself around a harder question.',hints:[],
     init(){this.r=0;this.solved=!!k.save.run['svr_'+this.name];if(this.solved)this.r=cfg.rounds.length;this.lock=0;this.pflip=0;
       this.th=k.trig([[70,cfg.tip||M.tip]]);this.newRound()},
     Q(){return cfg.rounds[Math.min(this.r,cfg.rounds.length-1)]},

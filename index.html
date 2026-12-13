@@ -368,6 +368,7 @@ details.say{margin-top:8px;border:1px dashed rgba(214,51,108,.6);border-radius:1
 </div>
 
 <script src="sv_replay_engine.js"></script>
+<script src="sv_wing1.js"></script>
 <script>
 {
 /* ================= setup ================= */
@@ -7021,7 +7022,7 @@ const MIRROR_RIDDLES={
  library:["Every time you take a new corridor, the plaster rewires its own veins behind the paint."]
 };
 function svSpot(){const h=svHash(room.name);return{x:Math.min(room.w-120,140+h%Math.max(200,room.w-320)),k:h%4}}
-function svItem(){if(!SV||room.noplayer||room.btg)return null;save.sv=save.sv||{found:{},gate:{}};if(save.sv.found[room.name])return null;const s=svSpot();return{x:s.x,y:FLOOR-40,act:()=>{save.sv.found[room.name]=1;persist();const ro=window.SVR&&SVR.has(room.name)&&SVR.cfg(room.name).redObject,rr=ro?[].concat(ro):MIRROR_RIDDLES[room.name];if(rr&&rr.length){let d=0;rr.forEach((r,i)=>{const t=(i?"":"Something that wasn't here last time. It speaks backwards from the glass: ")+r,rn=room.name;setTimeout(()=>{if(room&&room.name===rn)think(t,8000)},d);d+=Math.max(8000,2800+t.length*62)+500})}else think("Something that wasn't here last time. "+SVLINES[svHash(room.name+'l')%SVLINES.length],8000)}}}
+function svItem(){if(!SV||room.noplayer||room.btg)return null;save.sv=save.sv||{found:{},gate:{}};if(save.sv.found[room.name])return null;const s=svSpot();return{x:s.x,y:FLOOR-40,act:()=>{save.sv.found[room.name]=1;persist();const ro=window.SVR&&SVR.has(room.name)&&SVR.cfg(room.name).redObject,rr=ro?[].concat(ro):MIRROR_RIDDLES[room.name];if(rr&&rr.length){let d=0;rr.forEach((r,i)=>{const t=(i?"":"Something that wasn't here last time. "+(ro?"":"It speaks backwards from the glass: "))+r,rn=room.name;setTimeout(()=>{if(room&&room.name===rn)think(t,8000)},d);d+=Math.max(8000,2800+t.length*62)+500})}else think("Something that wasn't here last time. "+SVLINES[svHash(room.name+'l')%SVLINES.length],8000)}}}
 function svDraw(t){if(!SV||room.noplayer||room.btg||(save.sv&&save.sv.found[room.name]))return;const s=svSpot(),x=s.x,y=FLOOR-22+Math.sin(t*.05)*3;glowDot(x,y,24,'rgba(255,60,80,.4)');ctx.save();ctx.translate(x,y);ctx.strokeStyle='#ffd166';ctx.lineWidth=2;
   if(s.k===0){ctx.beginPath();ctx.arc(0,0,9,0,7);ctx.stroke();ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,-6);ctx.moveTo(0,0);ctx.lineTo(4,2);ctx.stroke()}
   else if(s.k===1){ctx.strokeStyle='#ff4a5a';ctx.beginPath();ctx.moveTo(-12,4);ctx.bezierCurveTo(-4,-10,4,14,12,-4);ctx.stroke()}
