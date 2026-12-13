@@ -4,7 +4,7 @@
 //   They live in their own cache, so updating the game doesn't re-download them.
 // - Videos answer "range" requests, which iPhones need to play video offline.
 // Nothing is ever sent anywhere.
-const CORE_CACHE = 'outlier-core-v90';
+const CORE_CACHE = 'outlier-core-v91';
 const MEDIA_CACHE = 'outlier-media-v3';
 const CORE = ['./', 'index.html', 'sv_replay_engine.js', 'sv_wing1.js', 'sv_wing2.js', 'sv_wing3.js', 'sv_questions_wing3.js', 'sv_wing4.js', 'mirror_wing4_mirror_district.js', 'sv_wing5.js', 'sv_questions_wing5.js', 'mirror_wing6_night_shift.js', 'sv_wing6.js', 'sv_questions_wing6.js', 'mirror_wing7_ensemble.js', 'sv_wing7.js', 'sv_questions_wing7.js', 'sv_wing8.js', 'sv_questions_wing8.js', 'btg_research_exam_pack.js', 'btg_phone_data.js', 'manifest.webmanifest', 'icon-180.png', 'icon-512.png'];
 const FONTS = ['karla-latin-400-normal', 'karla-latin-600-normal', 'karla-latin-700-normal', 'karla-latin-800-normal',

@@ -8691,7 +8691,15 @@ function storyChs(){return CHAPTERS.filter(c=>STORYW.includes(c.wing||0)&&!/^(e0
 function daysLeft(){const L=storyChs();return L.filter(c=>!save.done[c.id]).length}
 
 /* Story clips: one per wing, before the intro card. Plays the first time; replay from the intro card. */
-const CLIPS={w0:{v:'s_w0',c:["The last thing she remembers is a bow, a spotlight, and the lights cutting out.","When they came back on, someone had already written her name on a wristband."]},
+const CLIPS={  /* case-file intros (her videos, 10 s; t = caption times) */
+  dx2:{v:'c_dx2',t:[1000,5200],c:["Every night at 4:17 the station signs off. Tonight it didn't.","Someone is still talking into the dead microphone. It sounds like Hale."]},
+  dx3:{v:'c_dx3',t:[1000,5200],c:["Every clock on the wall stopped at the same minute.","The tea is still falling. It hasn't touched the saucer in three years."]},
+  dx4:{v:'c_dx4',t:[1000,5200],c:["Last call was hours ago. The lantern is still lit.","The glass keeps filling. Nobody is pouring."]},
+  dx5:{v:'c_dx5',t:[1000,5200],c:["The classroom has been empty since the last bell.","The paper planes are still flying. Every wing has Hale's name on it."]},
+  dx6:{v:'c_dx6',t:[1000,5200],c:["Every seat in the house is taken. None of them are people.","One mask waits on the throne, facing the stage. It's waiting for its cue."]},
+  dx7:{v:'c_dx7',t:[1000,5200],c:["The kitchen hasn't gone dark in nine days.","Something behind the stove is beating. It keeps time with Hale."]},
+  dxz:{v:'c_dxz',t:[1000,5200],c:["One lamp, one chair, one file with no name on it.","Case #0. Session Zero. The chair is already pulled out for you."]},
+w0:{v:'s_w0',c:["The last thing she remembers is a bow, a spotlight, and the lights cutting out.","When they came back on, someone had already written her name on a wristband."]},
  w1:{v:'s_w1b',c:["Every room in the dollhouse goes dark at the same minute.","Every room except one. Someone in there is still awake, and she's watching the hand."]},
  w2:{v:'s_w2',c:["Remy's sessions are always booked for the same hour.","Every week, the second chair is already warm when he walks in."]},
  w5:{v:'s_w5',c:["The diner on the corner never closes. Neither does the man in the back booth.","His reflection in the window hasn't aged a day. He has."]},
@@ -8701,7 +8709,7 @@ const CLIPS={w0:{v:'s_w0',c:["The last thing she remembers is a bow, a spotlight
  w6b:{v:'s_w6b',c:["Opening night. One ticket sold.","The seat folded down before anyone sat in it."]},
  w7:{v:'s_w7',c:["Every case on Hale's board ends at the same photograph.","It has been pinned face down for years. Nobody remembers pinning it."]},
  fin:{v:'s_fin',c:["One desk. One lamp. One window you can't see through.","Whoever is behind the glass has been waiting for you to sit down."]}};
-function clipKey(c){if(!c)return null;if(c.id==='fin')return'fin';if(c.id==='ens2')return'w6b';const k='w'+(c.wing||0);return CLIPS[k]?k:null}
+function clipKey(c){if(!c)return null;if(CLIPS[c.id])return c.id;if(c.id==='fin')return'fin';if(c.id==='ens2')return'w6b';const k='w'+(c.wing||0);return CLIPS[k]?k:null}
 function clipPlay(key,done){const C=CLIPS[key];if(!C){done();return}save.clips=save.clips||{};save.clips[key]=1;persist();paused=true;$('pad').hidden=true;
   const el=$('clip'),v=$('clipv'),cap=$('clipcap');el.hidden=false;cap.textContent='';$('clipskip').style.opacity=0;v.style.opacity=0;let fin=false,tt=[];
   try{AU.amb&&AU.amb.gain&&AU.amb.gain.setTargetAtTime(0,AU.ctx.currentTime,.3);AU.mus&&AU.mus.gain&&AU.mus.gain.setTargetAtTime(0,AU.ctx.currentTime,.3)}catch(e){}
@@ -8709,7 +8717,7 @@ function clipPlay(key,done){const C=CLIPS[key];if(!C){done();return}save.clips=s
   const type=(t,at)=>{tt.push(setTimeout(()=>{if(fin)return;let i=0;cap.textContent='';const iv=setInterval(()=>{if(fin){clearInterval(iv);return}cap.textContent=t.slice(0,++i);if(i>=t.length)clearInterval(iv)},34);tt.push(iv)},at))};
   v.src='vid/'+C.v+'.mp4';v.muted=!sndOn();v.volume=Math.min(1,sndVol()*.85);v.onended=end;v.onerror=end;
   const p=v.play();if(p&&p.catch)p.catch(()=>{v.muted=true;v.play().catch(end)});setTimeout(()=>{v.style.opacity=1},60);
-  type(C.c[0],2000);type(C.c[1],9000);tt.push(setTimeout(()=>{$('clipskip').style.opacity=1;el.onclick=end},1500));tt.push(setTimeout(end,21000))}
+  type(C.c[0],C.t?C.t[0]:2000);type(C.c[1],C.t?C.t[1]:9000);tt.push(setTimeout(()=>{$('clipskip').style.opacity=1;el.onclick=end},1500));tt.push(setTimeout(end,21000))}
 function coldOpen(c,done){const C0=COLD[c.id];if(C0&&!save.noCold)sfx('coldopen');if(!C0||save.noCold){done();return}paused=true;$('pad').hidden=true;const el=$('cold');el.hidden=false;
   $('cdimg').style.backgroundImage=`url(art/${C0[0]}.webp)`;$('cdimg').classList.remove('go');void $('cdimg').offsetWidth;$('cdimg').classList.add('go');
   const k=mystKnown(),last=k[k.length-1];$('cdprev').textContent=last?'LAST TIME: '+NMX(last.know):'';
