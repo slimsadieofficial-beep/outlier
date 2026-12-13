@@ -32,7 +32,8 @@ const DATA={},USES={};
 const K=()=>window.__svk;               /* game kit, exposed by index.html */
 const warn=m=>{try{console.warn('[SVR] '+m)}catch(e){}};
 
-/* ---------- registration + checks ---------- */
+/* ---------- registration + checks ----------
+   A key may be 'roomName' or 'chapterId:roomName' (for rooms whose names repeat across chapters). */
 window.SVR_ADD=function(obj){
   for(const name in obj){const c=obj[name];
     if(!c||!c.behavior||!B[c.behavior]){warn(name+': unknown behavior '+(c&&c.behavior));continue}
@@ -227,7 +228,8 @@ weightDrop:{w:1600,tip:'The weights wait on the high ledge. Climb up and shove t
 
 /* ---------- room builder: replaces a run-1 room in second viewing ---------- */
 const PAL=['#ffd166','#8fd3ff','#ff8fab','#b28bff','#7fcfa0','#ffb26b','#9be7ff','#f7a8ff'];
-function build(orig,wing){const cfg=DATA[orig.name],M=B[cfg.behavior],k=K();
+const KEY=(n,ch)=>ch&&DATA[ch+':'+n]?ch+':'+n:n;
+function build(orig,wing,ch){const cfg=DATA[KEY(orig.name,ch)],M=B[cfg.behavior],k=K();
   const R={name:orig.name,svr:1,toy:orig.toy,c0:orig.c0||'#20242c',c1:orig.c1||'#0a0c10',art:orig.art,w:Math.max(M.w,orig.w||0,1300),spawn:60,
     acc:cfg.color||PAL[(wing||0)%PAL.length],p:cfg.params||{},cfg,M,
     card:cfg.card||'The room rebuilt itself around a harder question.',hints:[],
@@ -258,5 +260,5 @@ function build(orig,wing){const cfg=DATA[orig.name],M=B[cfg.behavior],k=K();
     front(t){M.front&&M.front(this,t)}};
   return R}
 
-window.SVR={riddles:n=>RIDDLES[n],has:n=>!!DATA[n],cfg:n=>DATA[n],build,behaviors:Object.keys(B),uses:()=>Object.assign({},USES),data:DATA};
+window.SVR={riddles:n=>RIDDLES[n],has:(n,ch)=>!!DATA[KEY(n,ch)],cfg:(n,ch)=>DATA[KEY(n,ch)],key:KEY,cfgFor:r=>r&&(r.svr?r.cfg:DATA[r.name]),build,behaviors:Object.keys(B),uses:()=>Object.assign({},USES),data:DATA};
 })();
