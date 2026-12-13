@@ -6178,7 +6178,7 @@ const OLDART={'ch1:intake':'b_intake','ch1:sorting':'b_sorting','ch1:normline':'
 const NEWART=new Set(['mirrorroom','videocall','hearing','tapedial','radiolineup','clockwork','abc','alley','archive','barlineup','basement','carnival','clinic','clocklineup','clockwitness','clockyard','controlroom','courtwall','curvegarden','datacrime','dawn','desert','dryout','durationhall','experttest','factory','fogstairs','fourrooms','furnaceheart','gala','galabar','glass','halesroom','heartlineup','historyhall','interviewroom','itembank','ladder','lanternbar','lighthouse','lineup','machinepour','maskhall','masklineup','mediatorloop','mindlab','mirrorgallery','nightdesk','observation','opera','pageflood','paperplanes','patchbay','planelineup','presses','prismdays','radiovoices','raterloop','rawdata','records','report9','rooftop','samplingroom','scoresafe','servers','shaperoom','signaldesk','station','statues','stoppedtime','surveyhall','tapes','twinrooms','voshearing','vvault','zeroelevator']);
 /* flat side-view backdrops (b_*.webp): room name -> art; archive only in the Gospel wing */
 function bArt(n){if(!NEWART.has(n))return null;if(n==='archive'&&!(room&&room.gospel))return null;return 'b_'+n}
-function oldArt(){try{if(mode!=='play'&&mode!=='end'&&mode!=='caught')return null;const o=OLDART[(CHAPTERS[chI]||{}).id+':'+room.name];if(o)return o;if(room.cfg||room.dsm)return null;return bArt(room.name)}catch(e){return null}}
+function oldArt(){try{if(mode!=='play'&&mode!=='end'&&mode!=='caught')return null;if(room&&room.btg)return room.btgArt;const o=OLDART[(CHAPTERS[chI]||{}).id+':'+room.name];if(o)return o;if(room.cfg||room.dsm)return null;return bArt(room.name)}catch(e){return null}}
 function bLive(k,t){const m=artMap;if(!m)return;let h=0;for(const c of String(k))h=(h*31+c.charCodeAt(0))|0;h=Math.abs(h);ctx.save();const br=.035+.03*Math.sin(t*.011+h);ctx.fillStyle=`rgba(255,236,200,${br})`;ctx.fillRect(m.ox,m.oy,m.iw,m.ih);for(let i=0;i<22;i++){const sd=(h>>(i%12))+i*977,x=m.ox+((sd*37+t*(.15+(i%5)*.06))%m.iw),y=m.oy+m.ih*.12+((sd*53-t*(.1+(i%3)*.05))%(m.ih*.7)+m.ih*.7)%(m.ih*.7),a=.18+.16*Math.sin(t*.03+i);ctx.fillStyle=`rgba(255,240,215,${a})`;ctx.beginPath();ctx.arc(x,y,1+(i%3)*.6,0,7);ctx.fill()}ctx.restore()}
 function liveArt(k,t){const L=LIVE[k],m=artMap;if(!L&&String(k).startsWith('b_')){bLive(k,t);return}if(!L||!m)return;const X=f=>m.ox+(m.flip?1-f:f)*m.iw,Y=f=>m.oy+f*m.ih,sw=m.iw,sh=m.ih;ctx.save();
   for(const e of L){const ty=e[0];
@@ -7002,8 +7002,8 @@ let SV=false,svBusy=false;
 const SVLINES=["A pocket watch, stopped at 4:17. It's still warm.","A red thread, tied to nothing. Someone was here, connecting things.","A paper plane. Inside, in pencil: 'You've been here before. You'll be here again.'","A white mask, face down. The inside is labeled with your name.","The sign says the same thing it did last time. The handwriting doesn't.","A visitor badge: OBSERVER. The photo has been scratched out.","A cassette, labeled with today's date. It's already been recorded.","A consent form. Your signature is on it. You don't remember signing.","A chair that wasn't here before, facing the wall. Facing the glass.","A note in Dr. Rook's handwriting: 'Second viewing. Watch what they notice.'","Footprints in the dust that match your shoes, leading the other way.","A clock with no hands. The ticking is coming from you.","A coat button, the same as the ones on Hale's coat.","A key. It doesn't fit anything here. Yet."];
 function svHash(s){let h=7;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h}
 function svSpot(){const h=svHash(room.name);return{x:Math.min(room.w-120,140+h%Math.max(200,room.w-320)),k:h%4}}
-function svItem(){if(!SV||room.noplayer)return null;save.sv=save.sv||{found:{},gate:{}};if(save.sv.found[room.name])return null;const s=svSpot();return{x:s.x,y:FLOOR-40,act:()=>{save.sv.found[room.name]=1;persist();think("Something that wasn't here last time. "+SVLINES[svHash(room.name+'l')%SVLINES.length],8000)}}}
-function svDraw(t){if(!SV||room.noplayer||(save.sv&&save.sv.found[room.name]))return;const s=svSpot(),x=s.x,y=FLOOR-22+Math.sin(t*.05)*3;glowDot(x,y,24,'rgba(255,60,80,.4)');ctx.save();ctx.translate(x,y);ctx.strokeStyle='#ffd166';ctx.lineWidth=2;
+function svItem(){if(!SV||room.noplayer||room.btg)return null;save.sv=save.sv||{found:{},gate:{}};if(save.sv.found[room.name])return null;const s=svSpot();return{x:s.x,y:FLOOR-40,act:()=>{save.sv.found[room.name]=1;persist();think("Something that wasn't here last time. "+SVLINES[svHash(room.name+'l')%SVLINES.length],8000)}}}
+function svDraw(t){if(!SV||room.noplayer||room.btg||(save.sv&&save.sv.found[room.name]))return;const s=svSpot(),x=s.x,y=FLOOR-22+Math.sin(t*.05)*3;glowDot(x,y,24,'rgba(255,60,80,.4)');ctx.save();ctx.translate(x,y);ctx.strokeStyle='#ffd166';ctx.lineWidth=2;
   if(s.k===0){ctx.beginPath();ctx.arc(0,0,9,0,7);ctx.stroke();ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,-6);ctx.moveTo(0,0);ctx.lineTo(4,2);ctx.stroke()}
   else if(s.k===1){ctx.strokeStyle='#ff4a5a';ctx.beginPath();ctx.moveTo(-12,4);ctx.bezierCurveTo(-4,-10,4,14,12,-4);ctx.stroke()}
   else if(s.k===2){ctx.fillStyle='#f4eee0';ctx.beginPath();ctx.moveTo(12,0);ctx.lineTo(-9,-6);ctx.lineTo(-4,0);ctx.lineTo(-9,5);ctx.closePath();ctx.fill()}
@@ -8687,7 +8687,7 @@ const PORTC={};const HEROP={JUNE:'drawJune',REMY:'drawRemy',MIRA:'drawMira',SLOA
 const NPCP={'Dr. Marlowe':['#4a3a3a','#8a8a8a'],'Dr. Voss':['#2a3a4a','#c8c0b0'],'Dr. Rook':['#3a3a4a','#2a1a10'],'Dr. Gray':['#5a5a6a','#d8d8dc'],'Dr. Vane':['#5a2a3a','#1a1210'],'Dr. Ines Rook':['#3a3a4a','#2a1a10']};
 function hashC(s){let h=0;for(const c of String(s))h=(h*33+c.charCodeAt(0))>>>0;const pal=['#5a3a4a','#3a4a5a','#4a5a3a','#6a4a2a','#3a3a6a','#5a5a3a','#2a4a4a','#6a3a5a'],hp=['#2a1a10','#5a3a2a','#c8a060','#1a1a1a','#8a5a3a','#d8d8dc'];return[pal[h%pal.length],hp[(h>>3)%hp.length]]}
 function portraitFor(who){who=String(who||'');if(PORTC[who]!==undefined)return PORTC[who];let url=null;
-  try{if(/^(the phone|the note|second viewing)/i.test(who)||who.includes(':')){PORTC[who]=null;return null}
+  try{if(/^(the phone|the note|second viewing|booth 4)/i.test(who)||who.includes(':')){PORTC[who]=null;return null}
     const up=who.toUpperCase().replace(/[^A-Z ]/g,' ').trim().split(/\s+/);const hero=Object.keys(HEROP).find(k=>up[0]===k&&!(k==='JUNE'&&up.length>1));
     if(!hero&&!/^THE (TROUPE|FAMILY|BOARD)/i.test(who)){let col;for(const C of (typeof CASES!=='undefined'?CASES:[]))if(C.who===who)col=[C.pc,C.ph];col=col||NPCP[who];PORTC[who]=drawFace(who,col&&col[0]);return PORTC[who]}
     const W0=240,H0=300;ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,W0,H0);
@@ -9254,7 +9254,7 @@ const P={x:110,y:FLOOR-58,w:22,h:58,vx:0,vy:0,on:false,face:1,step:0,carry:null}
 const fade={a:0,dir:0,cb:null};
 function fadeTo(cb){if(fade.dir)return;fade.dir=1;fade.cb=cb}
 function driftSet(i){try{const d=$('drift');const c=CHAPTERS[chI]||{};if(mode==='hub'||!c||(c.wing||0)>=8||ROOMS.length<2){d.style.background='none';return}const f=Math.max(0,Math.min(1,i/(ROOMS.length-1)));const r=Math.round(255-185*f),g=Math.round(165-35*f),b=Math.round(90+165*f),a=(.06+.06*f).toFixed(3);d.style.background=`radial-gradient(ellipse at 50% 45%,rgba(${r},${g},${b},${(a*.4).toFixed(3)}),rgba(${r},${g},${b},${a}))`}catch(e){}}
-function loadRoom(i){closeSession&&closeSession();npcReset();setTimeout(()=>{lblPick();foldPick()},0);setTimeout(()=>driftSet(i),0);artTrim();rareSpot=null;setTimeout(()=>{try{rulesCheck();ambCheck();amb2Check();outCheck()}catch(e){}},80);setTimeout(()=>{try{rareSpawn()}catch(e){}},50);typeTok++;for(const id of ['chat','call','zoom','grid','cine','skip','pm','brew','trk','phone']){const c=document.getElementById(id);if(c&&!c.hidden){c.hidden=true;if(chatRun.tok)chatRun.tok.dead=true}}paused=false;$('pad').hidden=false;lastF=null;trail=[];ri=i;room=ROOMS[i];P.carry=null;room.init();evInit();{const ct=room.card||DCARDS[room.name];if(ct&&!save.run['c_'+room.name]){save.run['c_'+room.name]=1;setTimeout(()=>SV?card('SECOND VIEWING. Something here has changed. '+ct):cine(ct),700)}}$('pad').classList.toggle('onlight',!!room.toy);$('skipPill').hidden=true;applySettings();P.x=room.spawn;P.y=FLOOR-58;P.vx=P.vy=0;save.ch=chI;save.room=i;persist();cam=Math.max(0,Math.min(room.w-W,P.x+11-W*.45));roomT=0;hintLvl=0;$('bHint').classList.remove('pulse')}
+function loadRoom(i){closeSession&&closeSession();npcReset();setTimeout(()=>{lblPick();foldPick()},0);setTimeout(()=>driftSet(i),0);artTrim();rareSpot=null;setTimeout(()=>{try{rulesCheck();ambCheck();amb2Check();outCheck()}catch(e){}},80);setTimeout(()=>{try{rareSpawn()}catch(e){}},50);typeTok++;for(const id of ['chat','call','zoom','grid','cine','skip','pm','brew','trk','phone']){const c=document.getElementById(id);if(c&&!c.hidden){c.hidden=true;if(chatRun.tok)chatRun.tok.dead=true}}paused=false;$('pad').hidden=false;lastF=null;trail=[];ri=i;room=ROOMS[i];P.carry=null;room.init();evInit();{const ct=room.card||DCARDS[room.name];if(ct&&!save.run['c_'+room.name]){save.run['c_'+room.name]=1;setTimeout(()=>SV?card('SECOND VIEWING. Something here has changed. '+ct):cine(ct),700)}}$('pad').classList.toggle('onlight',!!room.toy);$('skipPill').hidden=true;applySettings();P.x=room.spawn;P.y=FLOOR-58;P.vx=P.vy=0;save.ch=chI;save.room=(ROOMS[0]&&ROOMS[0].btg)?Math.max(0,i-1):i;persist();cam=Math.max(0,Math.min(room.w-W,P.x+11-W*.45));roomT=0;hintLvl=0;$('bHint').classList.remove('pulse')}
 function respawn(x){P.x=x;P.y=FLOOR-58;P.vx=P.vy=0;if(P.carry){P.carry.held=false;P.carry.x=x+40;P.carry.fy=FLOOR;P.carry=null}}
 function caught(){if(mode!=='play')return;mode='caught';caughtT=55}
 const overlap=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
@@ -9315,7 +9315,7 @@ function drawRoom(t){
   if(!room.toy){ctx.fillStyle='rgba(110,125,128,.12)';ctx.fillRect(0,0,W,H)}
   ctx.save();ctx.translate(-cam,0);npcBase=mode==='play'?ctx.getTransform():null;npcRec=npcBase?[]:null;room.mid&&room.mid(t);propDraw(t);
   if(room.n&&room.n.on&&!(room.n.delay>0))drawOrderly(room.n,t);
-  if(room.noplayer){}else if(room.colef){if(P.on){ctx.fillStyle='rgba(0,0,0,.4)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawCole(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.mira){if(P.on){ctx.fillStyle='rgba(30,20,40,.25)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawMira(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.balle){if(P.on){ctx.fillStyle='rgba(30,12,24,.28)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawBallerina(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.remy){if(P.on){ctx.fillStyle='rgba(30,12,24,.25)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawRemy(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.dsm){if(P.on){ctx.fillStyle='rgba(0,0,0,.4)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawHale(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.possess){drawJune(room.jx-11,FLOOR-58,1,0,false,false);drawHelmet(room.jx+1,FLOOR-62);drawSpec(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.ens){if(P.on){ctx.fillStyle='rgba(0,0,0,.4)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawJuno(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.nite){if(P.on){ctx.fillStyle='rgba(0,0,0,.4)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawCole(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.eth){if(P.on){ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawSloane(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.mv){if(P.on){ctx.fillStyle='rgba(30,20,40,.25)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawMira(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.gospel){if(P.on){ctx.fillStyle='rgba(30,12,24,.25)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawRemy(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.toy){if(P.on){ctx.fillStyle='rgba(30,12,24,.28)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawBallerina(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else drawJune(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on);
+  if(room.pflip){ctx.save();ctx.translate(0,2*P.y+58);ctx.scale(1,-1)}if(room.noplayer){}else if(room.colef){if(P.on){ctx.fillStyle='rgba(0,0,0,.4)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawCole(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.mira){if(P.on){ctx.fillStyle='rgba(30,20,40,.25)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawMira(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.balle){if(P.on){ctx.fillStyle='rgba(30,12,24,.28)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawBallerina(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.remy){if(P.on){ctx.fillStyle='rgba(30,12,24,.25)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawRemy(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.dsm){if(P.on){ctx.fillStyle='rgba(0,0,0,.4)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawHale(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.possess){drawJune(room.jx-11,FLOOR-58,1,0,false,false);drawHelmet(room.jx+1,FLOOR-62);drawSpec(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.ens){if(P.on){ctx.fillStyle='rgba(0,0,0,.4)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawJuno(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.nite){if(P.on){ctx.fillStyle='rgba(0,0,0,.4)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawCole(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.eth){if(P.on){ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawSloane(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.mv){if(P.on){ctx.fillStyle='rgba(30,20,40,.25)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawMira(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.gospel){if(P.on){ctx.fillStyle='rgba(30,12,24,.25)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawRemy(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.toy){if(P.on){ctx.fillStyle='rgba(30,12,24,.28)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawBallerina(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else drawJune(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on);if(room.pflip)ctx.restore();
   if(trail.length>10&&((chI===3&&save.run.jFree&&room.name!=='blind')||(chI===4&&!(room.name==='core'&&P.x>950))||(chI===5&&(save.jSaved||save.run.jFound)))){const q=trail[0];drawJ41(q.x-38*q.f,q.y,q.f,q.s,q.m,q.a,.7)}
   if(P.carry){if(P.carry.label)drawTag(P.x+11,P.y-12,P.carry.label,'rgba(255,232,180,.97)')}
   room.front&&room.front(t);if(npcRec){npcList=npcRec;npcRec=null}try{npcTick();npcDraw()}catch(e){}svDraw(t);evDraw(t);rareDraw(t);ripDraw();
@@ -9406,12 +9406,446 @@ function showHub(){
   const WINGS=['Wing one: Assessment and Research · Outlier','Wing two: Development · The Dollhouse','Wing three: Counseling · The Gospel Rooms','Wing four: Culture · The Mirror District','Wing five: Ethics · The Hearing','Wing six: Career · The Night Shift','Wing seven: Group · The Ensemble','Wing eight: Diagnosis · The Case Files','Extras · Arcade and One Life'];
   $('wings').innerHTML=WINGS.map((wn,w)=>`<section class="wing"><h3>${wn}</h3><div class="chs">`+CHAPTERS.map((c,i)=>i).sort((a,b)=>(CHAPTERS[a].ord??a)-(CHAPTERS[b].ord??b)).map(i=>{const c=CHAPTERS[i];if((c.wing||0)!==w||c.hide)return'';const live=!!c.rooms,inProg=live&&save.active&&save.ch===i;
     const st=(!live?'Coming soon':inProg?'Continue':save.done[c.id]?(c.recall&&c.recall.length?`Done · memory ${save.best[c.id]||0}/${c.recall.length}`:'Done'):'Play')+(live&&c.test?' · Test':'');
-    const svOk=live&&save.done[c.id]&&w<8&&c.id!=='board'&&c.recall;const nf=svOk?c.rooms.filter(r=>save.sv&&save.sv.found&&save.sv.found[r.name]).length:0;return`<button class="ch" ${live?'':'disabled'} data-i="${i}"><span class="n">${c.n}</span><span class="t"><b>${c.t}</b><span>${c.s}</span></span><span class="s">${st}</span></button>`+(svOk?`<button class="svb" data-i="${i}">◐ Second viewing · ${nf}/${c.rooms.length} found</button>`:'')}).join('')+'</div></section>').join('');
+    const svOk=live&&save.done[c.id]&&w<8&&c.id!=='board'&&c.recall;const nf=svOk?c.rooms.filter(r=>save.sv&&save.sv.found&&save.sv.found[r.name]).length:0;return`<button class="ch" ${live?'':'disabled'} data-i="${i}"><span class="n">${c.n}</span><span class="t"><b>${c.t}</b><span>${c.s}</span></span><span class="s">${st}</span></button>`+(svOk?`<button class="svb" data-i="${i}">◐ Second viewing · ${nf}/${c.rooms.length} found${BTG[c.id]?(save.sv&&save.sv.btg&&save.sv.btg[c.id]?' · glass ◆':' · glass ◇'):''}</button>`:'')}).join('')+'</div></section>').join('');
   $('wings').querySelectorAll('.svb').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;SV=true;if(save.active&&save.ch===i)save.active=false;fadeTo(()=>startChapter(i,0,true))});$('wings').querySelectorAll('.ch:not(:disabled)').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,inProg=save.active&&save.ch===i;fadeTo(()=>startChapter(i,inProg?save.room:0,!inProg))});
 }
+/* ===================== BEHIND THE GLASS: data (second viewing) ===================== */
+const BTGPAL=[['#2C4A52','#8FF7C5'],['#3D314A','#F3C969'],['#163A3D','#F5A623'],['#14213D','#4CC9F0'],['#4A151B','#F4C96B'],['#1E152A','#FF5DA2'],['#2B090C','#F8F9FA'],['#262B28','#E9C46A']];
+/* q: MC → o[0] is best (shuffled in play). k:3 → MULTI, first 3 correct. ord:1 → ORDER, o listed in correct order. word → SPELL. n = nudge after a miss. w = why. */
+const BTG={
+ ch1:{m:'tether',e:["Dr. Marlowe","Drop the outlier from the norm table before the board sees the curve."],q:[
+  {q:"A town's household incomes: most are modest, a handful are enormous. Which single number best tells a new client what 'typical' looks like here?",o:["The median","The mean","The mode","The midrange"],n:"Every one of those is a real average. Which one doesn't get dragged toward the few enormous incomes?",w:"The median. In a positively skewed distribution the mean is pulled toward the long tail; the median stays in the middle of the pile."},
+  {q:"A client's T-score is 30. Which statement is the most accurate?",o:["2 SDs below the mean, about the 2nd percentile","1 SD below the mean, about the 16th percentile","3 SDs below the mean, under the 1st percentile","Stanine 3, the low-average range"],n:"T-scores have a mean of 50 and an SD of 10. Count the steps down from 50.",w:"T = 50 ± 10. A 30 is two SDs below the mean (z = −2), which is roughly the 2nd percentile."}]},
+ ch2:{m:'aperture',e:["Dr. Marlowe","Widen the error band enough and anyone looks average on paper."],q:[
+  {q:"Two tests measure the same trait with the same SD. Test A's reliability is .95; Test B's is .70. For the same obtained score, Test A's confidence band is...",o:["Narrower, because SEM shrinks as reliability rises","Wider, because high reliability magnifies error","The same, because the SDs are the same","Narrower, but only if A's validity is also higher"],n:"SEM = SD × √(1 − r). Plug in a bigger r.",w:"Narrower. SEM = SD√(1 − r), so higher reliability means a smaller SEM and a tighter band around the obtained score."},
+  {q:"A depression screener flags nearly everyone who truly has depression, but it also flags many people who don't. It has...",o:["High sensitivity, low specificity","High specificity, low sensitivity","High reliability, low validity","High positive predictive value"],n:"Catching the true cases is one property. Clearing the people without it is the other.",w:"High sensitivity (it catches the true cases) but low specificity (it also flags people who don't have it), so there are lots of false positives."}]},
+ ch3:{m:'prism',e:["Dr. Voss","Write 'ideas of reference' in the chart. Do not write what the radio actually said."],q:[
+  {q:"During a mental status exam, a client says the news anchor is sending her coded messages. Where does that go in your write-up?",o:["Thought content","Thought process","Perception","Insight and judgment"],n:"Is this about HOW her thoughts connect, WHAT she believes, or what her senses report?",w:"Thought content. A belief that public messages are meant for her is an idea of reference (or a delusion), which is WHAT she thinks, not how her thoughts flow."},
+  {q:"A 9-year-old is referred for an intellectual assessment. Which instrument fits best?",o:["WISC-V","WAIS-IV","WPPSI-IV","Stanford-Binet 5"],n:"More than one of these could legally be given. Which one was built for school-age children?",w:"WISC-V, which is normed for ages 6 to 16. The SB5 covers ages 2 to 85, but the Wechsler made for this age group is the best fit."}]},
+ ch4:{m:'tread',e:["Dr. Voss","Randomize the assignment. If anyone asks, Booth 4 was never a condition."],q:[
+  {q:"Press the steps of the research process in order.",ord:1,o:["Identify the problem and review the literature","State the hypothesis","Collect the data","Analyze and interpret"],n:"You can't test a hypothesis you haven't stated, and you can't state one before you've read what's known.",w:"Problem and literature, then hypothesis, then data collection, then analysis and interpretation."},
+  {q:"Press these designs in order, from WEAKEST to STRONGEST internal validity.",ord:1,o:["One-shot case study","One-group pretest-posttest","Nonequivalent control group","Randomized pretest-posttest control group"],n:"Each step adds one protection: a pretest, then a comparison group, then random assignment.",w:"One-shot (no pretest, no comparison), then one-group pre-post, then nonequivalent groups (quasi-experimental), then a true experiment with random assignment."}]},
+ ch5:{m:'stack',e:["Dr. Marlowe","Power isn't the sample size. Power is who gets to set alpha."],q:[
+  {q:"Stack only the changes that INCREASE statistical power.",k:3,o:["A larger sample","A larger effect size","Raising alpha from .01 to .05","Lowering alpha to .001","More variability in the scores","A smaller sample"],n:"Power is the chance of catching a real effect. What makes a real effect easier to see?",w:"More participants, a bigger effect, and a more lenient alpha all raise power. A stricter alpha, noisier scores and fewer people lower it."},
+  {q:"Stack only the PARAMETRIC tests.",k:3,o:["Independent t-test","ANOVA","Pearson r","Chi-square","Mann-Whitney U","Spearman rho"],n:"Parametric tests assume interval data and roughly normal distributions.",w:"t-tests, ANOVA and Pearson r are parametric. Chi-square, Mann-Whitney U and Spearman rho are their nonparametric cousins."}]},
+ ch6:{m:'frost',e:["Dr. Voss","Member-check everyone except the one in the booth. That one already agrees with us."],q:[
+  {q:"A researcher wants the essence of how veterans experience 'coming home' after deployment. Which qualitative tradition fits best?",o:["Phenomenology","Grounded theory","Ethnography","Narrative inquiry"],n:"Is the goal a theory, a culture, a life story, or the essence of a lived experience?",w:"Phenomenology. It describes the essence of a lived experience shared by participants. Grounded theory would build a theory; ethnography studies a culture."},
+  {q:"To check that her interpretations match what participants actually meant, a qualitative researcher should most directly use...",o:["Member checking","Triangulation","An audit trail","Thick description"],n:"All four build trustworthiness. Only one goes back to the participants themselves.",w:"Member checking: taking the findings back to participants to confirm they ring true. That's the most direct check on credibility."}]},
+ rs1:{m:'magnet',e:["Dr. Marlowe","Pull the treatment, watch it fall, put it back. That's how you prove you were the cause."],q:[
+  {q:"Two therapy groups are compared on depression, but they already differed at pretest. Which analysis handles that best?",o:["ANCOVA with the pretest as a covariate","MANOVA","An independent t-test on posttest scores","A two-way ANOVA"],n:"You need a test that statistically removes the head start one group had.",w:"ANCOVA. Using the pretest as a covariate adjusts the posttest means for where each group started."},
+  {q:"In an ABAB design, why does the researcher withdraw the treatment?",o:["To show the behavior changes with the intervention","To get a stable baseline","To reduce carryover effects","To control for the Hawthorne effect"],n:"Think about what it proves if the behavior falls back and then improves again.",w:"Withdrawal shows a functional relationship: the behavior improves with treatment, slips without it, and improves again when it returns."}]},
+ rs2:{m:'bubble',e:["Dr. Voss","Hope was the mediator. Take the hope out and see what's left."],q:[
+  {q:"Therapy lowers depression BY raising hope. Hope is the...",word:"MEDIATOR",n:"Hope explains HOW the effect happens.",w:"A mediator explains the mechanism: therapy → hope → less depression."},
+  {q:"Therapy works better for teens than for adults. Age is the...",word:"MODERATOR",n:"Age changes WHEN or FOR WHOM the effect is stronger.",w:"A moderator changes the strength or direction of a relationship, here for whom it works best."}]},
+ as1:{m:'silho',e:["Dr. Marlowe","A perfect score means the test ran out of ceiling, not that the patient ran out of problems."],q:[
+  {q:"On the MMPI-2, a very high L (Lie) scale most likely means the client...",o:["Presented an unrealistically virtuous picture","Exaggerated symptoms to look worse","Answered at random","Has unusual or psychotic experiences"],n:"L measures a naive attempt to look good: claiming saintly behavior nobody really has.",w:"A high L suggests an unsophisticated effort to look good, claiming virtues almost no one has. Faking bad shows up on F instead."},
+  {q:"A gifted 10-year-old gets every item right, so the test can't show how far above it she really is. That's a...",o:["Ceiling effect","Floor effect","Halo effect","Practice effect"],n:"The test ran out of room at the top.",w:"A ceiling effect: the test isn't hard enough to measure the top of the range."}]},
+ as2:{m:'turn',e:["Dr. Voss","Rate them all average. Nobody investigates average."],q:[
+  {q:"A supervisor rates every intern 'average' on everything to avoid conflict. This rater error is...",o:["Central tendency","Leniency","Halo effect","Contrast error"],n:"Everybody piled into the middle of the scale.",w:"Central tendency error: avoiding the extremes so every rating lands in the middle."},
+  {q:"Which advantage belongs to item response theory over classical test theory?",o:["Item parameters don't depend on the sample","It needs smaller samples","It ignores item difficulty","It gives one SEM for every examinee"],n:"CTT's item statistics change when you change the group tested. IRT's don't.",w:"IRT item parameters are sample-invariant, and it gives a different error estimate at each ability level. It actually needs larger samples."}]},
+ d1:{m:'sbridge',e:["Dr. Gray","If the child realizes the volume never changed, the whole stage collapses."],q:[
+  {q:"A child says the clay ball has 'more' now that it's rolled into a long snake. She's in Piaget's...",o:["Preoperational stage","Sensorimotor stage","Concrete operational stage","Formal operational stage"],n:"She hasn't conserved yet. Which stage comes just before conservation?",w:"Preoperational (about 2 to 7). She focuses on one dimension (length), which is centration, and misses that the amount didn't change."},
+  {q:"A toddler is very upset when Mom leaves. When Mom returns, he clings to her AND pushes her away. Ainsworth would call this...",o:["Anxious-ambivalent (resistant)","Avoidant","Disorganized","Secure"],n:"He wants comfort and resists it at the same time.",w:"Anxious-ambivalent (resistant): distress at separation, then seeking contact and angrily resisting it at reunion."}]},
+ d2:{m:'bubble',e:["Dr. Gray","She thinks the whole audience is watching. Let her. Someone is."],q:[
+  {q:"Marcia: a teen commits to the career her parents picked, without exploring anything else. Identity status:",word:"FORECLOSURE",n:"Commitment without exploration.",w:"Foreclosure: committed, but without a crisis or exploration."},
+  {q:"Elkind: 'Everyone at school noticed my pimple.' The imaginary...",word:"AUDIENCE",n:"Teens feel like everyone is watching them.",w:"The imaginary audience, part of adolescent egocentrism, along with the personal fable."}]},
+ d3:{m:'slice',e:["Dr. Gray","Every locked stage underneath keeps pulling on the floorboards above."],q:[
+  {q:"A 70-year-old looks back on his life with bitterness and dreads dying. Erikson's crisis:",o:["Integrity vs. despair","Generativity vs. stagnation","Intimacy vs. isolation","Identity vs. role confusion"],n:"Which stage is about looking back over a whole life?",w:"Integrity vs. despair, late adulthood's review of life. Bitterness and fear of death are the despair side."},
+  {q:"A divorce at age 6 hits differently than one at 16. Bronfenbrenner puts that TIMING in the...",o:["Chronosystem","Exosystem","Mesosystem","Macrosystem"],n:"Which system is about time and change across the lifespan?",w:"The chronosystem: life transitions and when they happen."}]},
+ dv1:{m:'pend',e:["Dr. Gray","She keeps running back to check the door is still there. Leave it open a crack."],q:[
+  {q:"A 4-year-old says a boy who wears a dress becomes a girl. He hasn't reached...",o:["Gender constancy","Gender identity","Gender stability","Theory of mind"],n:"He knows he's a boy. What he doesn't get yet is that gender survives a change in appearance.",w:"Gender constancy (around 5 to 7): understanding that gender stays the same despite changes in clothes or hair."},
+  {q:"Mahler: a toddler darts away to explore, then rushes back to 'check in' with Mom. Subphase:",o:["Rapprochement","Practicing","Differentiation","Symbiosis"],n:"The push away and the run back happen together.",w:"Rapprochement (about 15 to 24 months): newly aware of being separate, the toddler goes back and forth between independence and reunion."}]},
+ g1:{m:'pend',e:["Dr. Vane","I keep the second chair empty so I don't have to admit who sat in it last."],q:[
+  {q:"Client: 'I've applied to forty jobs and heard nothing back.' Which response is a reflection of FEELING?",o:["\"You're feeling discouraged and worn down.\"","\"Forty applications and no replies yet.\"","\"What kinds of jobs did you apply for?\"","\"The market sounds rough right now.\""],n:"One names content. One names an emotion.",w:"Naming the emotion ('discouraged, worn down') reflects feeling. Restating the forty applications is a paraphrase of content."},
+  {q:"In Gestalt therapy, a client talks to an empty chair as her late father. The main aim is to...",o:["Finish unfinished business in the here and now","Gain insight into childhood defenses","Dispute irrational beliefs about loss","Rehearse a new behavior for later"],n:"Gestalt lives in the present moment.",w:"The empty chair brings unfinished business into the present so it can be felt and finished."}]},
+ g2:{m:'gflip',e:["Remy","It's not the thing that happened. It's what I keep telling myself it means."],q:[
+  {q:"In Ellis's ABC model, what does REBT say causes the emotional consequence (C)?",o:["The belief about the event (B)","The activating event (A)","The dispute (D)","The new effect (E)"],n:"Ellis's point is that the event isn't the cause.",w:"B, the belief. Events don't upset us; our irrational beliefs about them do."},
+  {q:"Reality therapy's WDEP: which question comes from the E?",o:["\"Is what you're doing getting you what you want?\"","\"What do you want?\"","\"What are you doing now?\"","\"What's your plan?\""],n:"W, D, E, P. The E is self-evaluation.",w:"E is evaluation: asking whether the current behavior is working. W is wants, D is doing, P is the plan."}]},
+ g3:{m:'para',e:["Dr. Vane","Stop reacting to the lab coat in the glass. That wound isn't yours."],q:[
+  {q:"A counselor feels a surge of irritation whenever a client sounds like her own critical mother. That's...",o:["Countertransference","Transference","Projection","Displacement"],n:"Whose history is being stirred, the client's or the counselor's?",w:"Countertransference: the counselor's own unresolved material reacting to the client."},
+  {q:"Bowen: a client calmly holds her own view while her family is in an uproar. She shows...",o:["High differentiation of self","Emotional cutoff","Triangulation","Fusion"],n:"She stays connected without getting swept away.",w:"High differentiation: she separates thinking from feeling and keeps her own position without leaving the family."}]},
+ g4:{m:'turn',e:["Remy","I'm a three. Ask me why I'm not a one. Nobody ever asks that."],q:[
+  {q:"'On a scale of 1 to 10, where are you today?' 'A 3.' The best solution-focused follow-up:",o:["\"What has you at a 3 and not a 1?\"","\"What's keeping you from a 10?\"","\"Why do you think you're so low?\"","\"What would a 10 look like?\""],n:"SFBT looks for what's already working.",w:"Asking what has them at a 3 rather than a 1 draws out existing strengths and exceptions, which is the heart of SFBT."},
+  {q:"In MI, 'I need to quit, but it's the only way I relax' is best understood as...",o:["Ambivalence: change talk and sustain talk together","Resistance toward the counselor","Discord in the relationship","Precontemplation"],n:"Both sides of the argument came out of the same mouth.",w:"Ambivalence. MI treats it as normal and works with it: change talk ('I need to quit') sits right beside sustain talk."}]},
+ cn1:{m:'stack',e:["Dr. Vane","Draw the family table again. Leave a place set for the one who isn't coming."],q:[
+  {q:"Stack only MINUCHIN'S structural ideas.",k:3,o:["Boundaries","Enactment","Joining","Genogram","Paradoxical directive","Family sculpting"],n:"Structural therapy maps and reshapes the family's organization in the room.",w:"Boundaries, enactment and joining are structural. Genograms are Bowen's, paradox is strategic (Haley), sculpting is Satir's."},
+  {q:"Stack only BOWEN'S ideas.",k:3,o:["Differentiation of self","Triangles","Multigenerational transmission","Enmeshment","Ordeal therapy","The placater role"],n:"Bowen thinks across generations.",w:"Differentiation, triangles and multigenerational transmission are Bowen. Enmeshment is Minuchin, ordeals are Haley, placating is Satir."}]},
+ cn2:{m:'frost',e:["Remy","The line rang at 04:17. I picked up. It was my own breathing."],q:[
+  {q:"In crisis intervention, which concern takes priority throughout EVERY step?",o:["Client safety","Defining the problem","Examining alternatives","Getting a commitment"],n:"James and Gilliland name one thing that stays active the whole way through.",w:"Safety. It's assessed and protected continuously, not just once."},
+  {q:"Caplan: a consultant helps a counselor whose own feelings are clouding how she sees a client. That's...",o:["Consultee-centered case consultation","Client-centered case consultation","Program-centered administrative consultation","Consultee-centered administrative consultation"],n:"The focus is on the counselor's blind spot, about one case.",w:"Consultee-centered case consultation: the problem is the consultee's lack of objectivity about a specific case."}]},
+ m1:{m:'prism',e:["Mira","One model for every window. That's how the Ministry keeps the panes from talking."],q:[
+  {q:"A counselor applies one universal depression model to every culture she sees. That's...",o:["An etic approach","An emic approach","Cultural humility","Acculturation"],n:"Universal or culture-specific?",w:"Etic: treating a concept as universal across cultures. Emic looks from inside a particular culture."},
+  {q:"Sue's worldview model: a client believes outside forces control her life AND that the system is to blame. Quadrant?",o:["External control, external responsibility","Internal control, internal responsibility","External control, internal responsibility","Internal control, external responsibility"],n:"Control: who's driving? Responsibility: whose fault is it?",w:"EC-ER: she has little control and blames the system, often a realistic read of oppression."}]},
+ m2:{m:'water',e:["Mira","I kept both languages. The Ministry only stamped one of them."],q:[
+  {q:"Berry: an immigrant keeps her heritage culture AND fully joins the new one. Strategy:",o:["Integration","Assimilation","Separation","Marginalization"],n:"Both cultures kept.",w:"Integration: holding on to the heritage culture while taking part in the new one."},
+  {q:"Cross's model: after a racist incident, a Black client suddenly questions everything he believed about race. Stage:",o:["Encounter","Pre-encounter","Immersion-emersion","Internalization"],n:"Something happened that cracked the old view.",w:"Encounter: an event shatters the pre-encounter worldview and pushes him to rethink his identity."}]},
+ m3:{m:'valve',e:["Mira","The upper catwalk gets a tailwind. Down here, the Ministry bolts the doors."],q:[
+  {q:"A White counselor tells a Black client, 'I don't see color.' Sue's term for this is...",o:["A microinvalidation","A microassault","A microinsult","Broaching"],n:"It erases the client's lived experience of race.",w:"A microinvalidation: it negates the client's racial reality. Color blindness is the textbook example."},
+  {q:"Broaching means the counselor...",o:["Invites talk about race and culture as part of the work","Waits for the client to raise culture first","Matches clients with counselors of their culture","Shares their own privilege story first"],n:"Who opens the door?",w:"The counselor names race and culture and invites the conversation, instead of leaving that burden to the client."}]},
+ cu1:{m:'mirror',e:["Mira","Equal status, shared goal. The Ministry hates that sentence more than any riot."],q:[
+  {q:"Allport: which condition makes contact between groups most likely to reduce prejudice?",o:["Equal status, working toward a shared goal","Frequent casual contact","Contact the majority group chooses","Learning facts about the other group"],n:"Contact alone isn't enough. Which conditions does Allport add?",w:"Equal status, common goals, cooperation and support from authority. Casual contact alone can even reinforce stereotypes."},
+  {q:"Cass: 'I probably am gay. I'm starting to seek out others like me, but I'm not out.' Stage:",o:["Identity tolerance","Identity comparison","Identity acceptance","Identity pride"],n:"Past 'maybe', not yet 'yes', and starting to connect.",w:"Identity tolerance: increasing commitment, seeking community, still mostly private."}]},
+ e0:{m:'string',e:["Sloane","Confidential means the room keeps it. It doesn't mean the booth can't hear it."],q:[
+  {q:"String only valid EXCEPTIONS to confidentiality.",k:3,o:["Client is in serious danger of harming self","Suspected child abuse","A court order","A parent asks about an adult client","The client's employer calls","A colleague is curious about the case"],n:"Exceptions come from safety and the law, not from who's asking.",w:"Danger to self or others, suspected abuse, and a court order. Parents of adults, employers and curious colleagues get nothing without consent."},
+  {q:"String only the steps that make a boundary crossing SAFER.",k:3,o:["Talk it through with the client first","Document your reasoning","Consult a colleague","Keep it private to protect trust","Do it only for clients you're close to","Decide alone, in the moment"],n:"Safer means transparent and checked.",w:"Discuss it, document it, consult. Secrecy, favoritism and snap decisions turn a crossing into a violation."}]},
+ e1:{m:'tether',e:["Sloane","A subpoena is a request with a seal on it. The seal in Booth 4 isn't the court's."],q:[
+  {q:"A subpoena arrives for client records, with no court order and no client consent. Best first step?",o:["Contact the client and get legal advice","Send the records; a subpoena is an order","Send only a treatment summary","Ignore it; subpoenas aren't binding"],n:"A subpoena isn't a court order. Who holds the privilege?",w:"Protect the client's privilege: talk to the client and get legal counsel before releasing anything."},
+  {q:"Tarasoff is best known for establishing...",o:["A duty to protect identifiable victims","Privilege for therapists in federal court","The client's right to refuse treatment","The least restrictive environment"],n:"Jaffee v. Redmond is the federal privilege case.",w:"Tarasoff: when a client poses a serious danger to an identifiable person, the counselor has a duty to protect that person."}]},
+ e2:{m:'magnet',e:["Dr. Vale","You don't refer someone away for being who they are. You refer yourself to training."],q:[
+  {q:"A counselor's personal values clash with a client's goals. Under the ACA Code she should...",o:["Get training and keep serving the client's goals","Refer the client because of her values","Share her values so the client can choose","Continue, but gently steer toward her values"],n:"ACA A.11.b is clear about referrals based only on values.",w:"Don't refer based solely on personal values. Seek training, consult, and keep the client's goals at the center."},
+  {q:"A counselor licensed in Ohio does telehealth with a client who just moved to Texas. The main issue:",o:["Licensure laws where the client is","Laws where the counselor lives","The platform's privacy policy","The client's insurance coverage"],n:"Where does the session legally happen?",w:"The client's location governs. She must check Texas's licensure rules (and her own state's)."}]},
+ e3:{m:'iris',e:["Dr. Vale","Seal the Booth 4 transcript. Nobody on the board signed off on affective glass."],q:[
+  {q:"OUTER RING: Kitchener's principle that means 'above all, do no harm':",o:["Nonmaleficence","Beneficence","Autonomy","Fidelity"],n:"The outer ring: doing good isn't the same as avoiding harm.",w:"Nonmaleficence: avoid causing harm."},
+  {q:"INNER RING: a colleague commits a minor ethics slip that hurt no one. First step under the ACA Code?",o:["Talk to the colleague informally","Report them to the licensing board","Tell their clients","Stay out of it"],n:"The inner ring: the code starts small when it's appropriate.",w:"Informal resolution first (ACA I.2.a), if it's appropriate and won't breach confidentiality."}]},
+ n0:{m:'wind',e:["Cole","Realistic across from Social. The hexagon always puts what I'm missing on the far side."],q:[
+  {q:"Holland: a client scores highest on Realistic. Which type sits OPPOSITE it on the hexagon?",o:["Social","Investigative","Conventional","Enterprising"],n:"R-I-A-S-E-C. Go halfway around.",w:"Social. Opposite types on the hexagon are the least alike: R and S, I and E, A and C."},
+  {q:"Super: a 45-year-old focused on holding her position and updating her skills is in...",o:["Maintenance","Establishment","Exploration","Disengagement"],n:"She's not building a place anymore. She's keeping it.",w:"Maintenance (about 45 to 65): holding on, keeping up, innovating."}]},
+ c1:{m:'tread',e:["The Man in the Coat","Communication, analysis, synthesis, valuing. Execution is the part you keep skipping."],q:[
+  {q:"Press CASVE in order (Execution comes after these four).",ord:1,o:["Communication","Analysis","Synthesis","Valuing"],n:"First you notice the gap. Then you learn about it.",w:"Communication (a gap is noticed), Analysis, Synthesis (options widen, then narrow), Valuing, then Execution."},
+  {q:"Press Super's life stages in order.",ord:1,o:["Growth","Exploration","Establishment","Maintenance"],n:"Disengagement comes last, after these four.",w:"Growth, exploration, establishment, maintenance, then disengagement."}]},
+ c2:{m:'slice',e:["Cole","The guy in the corner booth isn't a stranger. He's the version of me who quit in time."],q:[
+  {q:"SCCT: 'If I become a nurse, people will respect me and I'll be secure.' That's...",o:["An outcome expectation","Self-efficacy","A personal goal","A contextual support"],n:"'If I do this, then...'",w:"An outcome expectation: a belief about what will happen if you do something. Self-efficacy is 'Can I do it?'"},
+  {q:"Ginzberg: a 12-year-old picks careers based on what she likes and what she's good at. Period:",o:["Tentative","Fantasy","Realistic","Crystallization"],n:"Past pure play, not yet weighing the real world.",w:"Tentative (about 11 to 17): interests, then capacities, then values. Realistic comes after 17."}]},
+ cr1:{m:'para',e:["The Man in the Coat","You crossed off the job because of who you thought it was for. That's circumscription, kid."],q:[
+  {q:"Gottfredson: a teen drops 'nurse' from his list because it seems like a job for girls. That's...",o:["Circumscription","Compromise","Crystallization","Foreclosure"],n:"Cutting options because they don't fit your self-image.",w:"Circumscription: narrowing the options that don't fit your self-concept, with sex type one of the first filters."},
+  {q:"Roe's theory ties career choice mostly to...",o:["Early parent-child relationships and needs","Matching traits to job factors","Life roles and values","Chance events"],n:"Roe was a personality theorist working from Maslow.",w:"Early parent-child climate shapes needs, which steer people toward or away from working with people."}]},
+ en0:{m:'bell',e:["Juno","Everybody in the circle thinks they're the only one. The one in the booth thinks so too."],q:[
+  {q:"Yalom: a member realizes the others feel the same shame she does. Therapeutic factor:",o:["Universality","Instillation of hope","Catharsis","Altruism"],n:"'I'm not the only one.'",w:"Universality: discovering you aren't alone in your struggles."},
+  {q:"Pre-group screening mainly helps the leader...",o:["Select members whose needs fit the group's goals","Learn members' secrets ahead of time","Set the group's ground rules","Choose co-leaders"],n:"Screening is about fit.",w:"It matches members to the group's goals and screens out people who'd be harmed by the group or harm it."}]},
+ ens1:{m:'silho',e:["Mara","Your blind spot is what everybody else can see. Mine has a window."],q:[
+  {q:"Johari window: what others know about you but you don't.",o:["Blind area","Hidden area","Open area","Unknown area"],n:"Known to others, not to self.",w:"The blind area. Feedback from the group shrinks it."},
+  {q:"A leader stops a member from telling the same story about her ex for the third time. Technique:",o:["Blocking","Linking","Drawing out","Reframing"],n:"Stopping something unproductive.",w:"Blocking stops counterproductive behavior (like rambling or gossip) to protect the group's work."}]},
+ ens2:{m:'sbridge',e:["Mara","Look up at Booth 4. The audience of one has been wearing our wristband the whole time."],q:[
+  {q:"A member monopolizes every session. The best first move:",o:["Acknowledge her, then invite others in","Confront her sharply in front of the group","Ignore her until she stops","Ask her to leave the group"],n:"Protect her dignity and the group's time.",w:"Gently block and redirect: validate her, then link to or invite others. Harsh confrontation or exclusion comes much later, if ever."},
+  {q:"Bion: the group acts as if a leader will rescue them. Basic assumption:",o:["Dependency","Fight-flight","Pairing","The work group"],n:"Waiting to be saved.",w:"Dependency: the group looks to the leader to provide everything."}]},
+ dx0:{m:'aperture',e:["Dr. Rook","Shine the UV on the floor. Two of those shadows belong to a vial, not a disorder."],q:[
+  {q:"Before diagnosing a depressive disorder, the FIRST rule-out is...",o:["Medical conditions and substances","Personality disorders","Malingering","Cultural norms"],n:"What could produce the same picture without being a mental disorder?",w:"Rule out substances and medical conditions (thyroid, medication effects) before calling it a primary disorder."},
+  {q:"Persistent depressive disorder in an adult requires depressed mood for at least...",o:["2 years","2 weeks","6 months","1 year"],n:"One year is the rule for children and teens.",w:"Two years for adults (one year for children and adolescents)."}]},
+ dx2:{m:'bell',e:["Hale","The voices lasted four months. The radio's been on a lot longer than that."],q:[
+  {q:"Psychotic symptoms for 4 months, prodrome included, and now improving. Best diagnosis:",o:["Schizophreniform disorder","Brief psychotic disorder","Schizophrenia","Schizoaffective disorder"],n:"Brief is under a month. Schizophrenia is 6 months or more.",w:"Schizophreniform: 1 to 6 months."},
+  {q:"Schizoaffective disorder vs. bipolar with psychotic features. The key difference:",o:["Psychosis for 2+ weeks with no mood episode","Hallucinations are present","How long the mania lasted","A family history of bipolar"],n:"When does the psychosis happen, relative to the mood episodes?",w:"Schizoaffective requires psychosis for 2 weeks or more without a major mood episode. In bipolar, psychosis only appears during mood episodes."}]},
+ dx3:{m:'gflip',e:["Dr. Rook","Three weeks of nightmares and then quiet. The clocks only stopped in one room."],q:[
+  {q:"Trauma symptoms began 3 days after the event, lasted 3 weeks, then faded. Diagnosis:",o:["Acute stress disorder","PTSD","Adjustment disorder","PTSD with delayed expression"],n:"PTSD needs more than a month.",w:"Acute stress disorder: 3 days to 1 month after the trauma."},
+  {q:"Which symptom falls in PTSD Criterion D, negative changes in thinking and mood?",o:["Persistent blame of self for the event","Nightmares about the event","Avoiding the place it happened","An exaggerated startle response"],n:"B is intrusion, C is avoidance, E is arousal.",w:"Distorted self-blame is Criterion D. Nightmares are B, avoidance is C, startle is E."}]},
+ dx4:{m:'water',e:["Hale","Craving doesn't break remission. Neither does wanting to go back to that night."],q:[
+  {q:"A client meets 5 substance use disorder criteria in the past year. Severity:",o:["Moderate","Mild","Severe","Can't rate it without tolerance"],n:"2 to 3, 4 to 5, 6 or more.",w:"Moderate: 4 to 5 criteria."},
+  {q:"After meeting full criteria, a client has had no criteria except craving for 5 months. Specifier:",o:["In early remission","In sustained remission","In a controlled environment","Still active, because craving counts"],n:"Craving is the one criterion allowed during remission.",w:"Early remission: 3 to 12 months with no criteria except craving."}]},
+ dx5:{m:'wind',e:["Dr. Rook","Before twelve. The file says the symptoms started before twelve. So did the booth."],q:[
+  {q:"DSM-5-TR ADHD requires several symptoms to be present before age...",o:["12","7","18","5"],n:"DSM-5 raised the old age-7 rule.",w:"Before 12. DSM-IV used 7."},
+  {q:"A 9-year-old has severe temper outbursts 3+ times a week and is irritable between them, for over a year. Best fit:",o:["DMDD","ODD","Bipolar disorder","Intermittent explosive disorder"],n:"Chronic irritability between outbursts, in a child.",w:"DMDD: severe recurrent outbursts plus persistent irritable mood, onset before 10, diagnosed between ages 6 and 18."}]},
+ dx6:{m:'mirror',e:["Hale","Every mask in this hall was fitted for the same face."],q:[
+  {q:"Which personality disorders make up Cluster B?",o:["Antisocial, borderline, histrionic, narcissistic","Paranoid, schizoid, schizotypal","Avoidant, dependent, obsessive-compulsive","Borderline, avoidant, dependent, narcissistic"],n:"Dramatic, emotional, erratic.",w:"Cluster B: antisocial, borderline, histrionic, narcissistic. A is odd and eccentric, C is anxious and fearful."},
+  {q:"DBT was first developed to treat...",o:["Borderline personality disorder","Antisocial personality disorder","Bipolar disorder","Eating disorders"],n:"Linehan, chronic suicidality.",w:"Borderline PD (Linehan). It was adapted for other problems later."}]},
+ dx7:{m:'string',e:["Dr. Rook","Decreased need for sleep. Whoever is in Booth 4 hasn't slept in a year."],q:[
+  {q:"String only DIGFAST symptoms of mania.",k:3,o:["Distractibility","Flight of ideas","Decreased need for sleep","Hypersomnia","Psychomotor slowing","Feelings of worthlessness"],n:"The other three belong to depression.",w:"Distractibility, Indiscretion, Grandiosity, Flight of ideas, Activity up, Sleep need down, Talkativeness."},
+  {q:"String only facts that fit BIPOLAR II.",k:3,o:["At least one hypomanic episode","At least one major depressive episode","Never a full manic episode","At least one manic episode","2 years of symptoms with no full episodes","Mania lasting 7 days"],n:"One full manic episode makes it bipolar I.",w:"Bipolar II = hypomania + major depression, never mania. Two years with no full episodes is cyclothymia."}]},
+ dxz:{m:'valve',e:["Dr. Rook","File 00 isn't a patient. It's the Night Archivist sitting in Booth 4."],q:[
+  {q:"Bernard's discrimination model says a supervisor moves between which roles?",o:["Teacher, counselor, consultant","Evaluator, mentor, friend","Teacher, therapist, administrator","Coach, judge, therapist"],n:"Three roles, chosen to fit what the supervisee needs.",w:"Teacher, counselor and consultant, aimed at intervention, conceptualization and personalization skills."},
+  {q:"A supervisee's error leads to client harm. The supervisor can be held liable under...",o:["Vicarious liability","Direct liability only","Duty to warn","Privileged communication"],n:"Respondeat superior: 'let the master answer'.",w:"Vicarious liability: supervisors are responsible for the work of those they supervise."}]},
+ fin:{m:'iris',e:["Dr. Marlowe","Safety first. Then the truth. In that order, every time."],q:[
+  {q:"OUTER RING: a client mentions a suicide plan in the last minutes of a session. First priority:",o:["Assess risk and keep them safe","Reschedule to talk about it next week","Refer them to a psychiatrist","Explore the feelings behind it"],n:"The outer ring: the clock doesn't outrank safety.",w:"Assess risk and plan for safety now, even if the session runs over."},
+  {q:"INNER RING: a new anxiety scale correlates highly with an established anxiety scale. That supports...",o:["Convergent validity","Discriminant validity","Test-retest reliability","Content validity"],n:"The inner ring: two measures of the SAME thing.",w:"Convergent validity: it correlates with measures of the same construct."}]}
+};
+const BTG_LOGS=[
+ "04:17 · CALIBRATION LOG 01: Pane discharged cleanly. Residue taste: metallic, cold. The subject below hesitated at the false wires before finding the median.",
+ "04:17 · CALIBRATION LOG 02: Booth 4 is warm, like someone just left. The chair is already set to my height. Nobody else is on the night roster.",
+ "04:17 · CALIBRATION LOG 03: Recalibrated the affective glass. Standard procedure: the subject sees a room; I see what the subject feels about the room. Tonight it tastes like chalk.",
+ "04:17 · CALIBRATION LOG 04: Widened the error band on Booth 4's dial. If you blur the edges enough, nobody looks like an outlier.",
+ "04:17 · CALIBRATION LOG 05: The wall clock in Booth 4 reads 04:17. So does my watch. So did my watch an hour ago.",
+ "04:17 · CALIBRATION LOG 06: The subject solved it faster than last time. There is no last time on my sheet. There is a last time in my handwriting.",
+ "04:17 · CALIBRATION LOG 07: Someone has scratched tally marks into the underside of the desk. Forty-four of them. Some look fresh.",
+ "04:17 · CALIBRATION LOG 08: My hand shook wiping the glass after The Dollhouse. My reflection in Booth 4 stayed still for half a second.",
+ "04:17 · CALIBRATION LOG 09: The band on my wrist is the same blue as the patients'. I assumed it was a staff badge. Staff badges don't have a room number.",
+ "04:17 · CALIBRATION LOG 10: Protocol says the observer does not tap the glass. I didn't tap it. The subject turned around anyway.",
+ "04:17 · CALIBRATION LOG 11: Peeled back the nursery layer. Every unresolved stage underneath is still pulling on the present floorboards.",
+ "04:17 · CALIBRATION LOG 12: The intercom crackled a name from the roster. I answered before I realized it wasn't my name. Then I realized it was.",
+ "04:17 · CALIBRATION LOG 13: Every room I calibrate leaves a red thing behind. I don't put them there. I find them in my coat pocket after.",
+ "04:17 · CALIBRATION LOG 14: Pulled the night roster. One observer, one subject, same intake date. The handwriting on both lines is identical.",
+ "04:17 · CALIBRATION LOG 15: Dr. Vane's empty chair isn't empty on this side of the glass. Something is sitting in it at 04:17.",
+ "04:17 · CALIBRATION LOG 16: The glass fogged on my side. I wrote a word in it without thinking. It was a name I haven't said out loud in a year.",
+ "04:17 · CALIBRATION LOG 17: Booth 4 has no handle on the inside of the door. I checked how I got in. The entry says: 'Escorted. Calm. Cooperative.'",
+ "04:17 · CALIBRATION LOG 18: The reflection wore a lab coat and flinched when I raised my lamp. The glass is leaking someone else's fear into me.",
+ "04:17 · CALIBRATION LOG 19: Asked the Archive to define 'affective glass.' It printed a consent form. The signature line is blank, and still wet.",
+ "04:17 · CALIBRATION LOG 20: The subject below cried at the same second I did. I timed it. 04:17 and some change.",
+ "04:17 · CALIBRATION LOG 21: I keep a list of the counselors in each wing so I can file my reports. Every one of them has, at some point, looked straight up at me.",
+ "04:17 · CALIBRATION LOG 22: Rerouted the upper tailwind down to the lower street. The Ministry's registry doesn't like unpruned branches.",
+ "04:17 · CALIBRATION LOG 23: I'm not supposed to eat in Booth 4. There's a hospital tray by my chair. Applesauce. A paper cup. Two pills I don't remember being prescribed.",
+ "04:17 · CALIBRATION LOG 24: The Night Archivist isn't on any staff list. The Night Archivist's chair is the one I'm sitting in.",
+ "04:17 · CALIBRATION LOG 25: A phone in the lower wing is ringing in my mother's pattern. Three rings, stop, two rings. Nobody else knows that pattern.",
+ "04:17 · CALIBRATION LOG 26: The handwriting on the earlier logs matches mine, though my intake badge says I started tonight.",
+ "04:17 · CALIBRATION LOG 27: Rewound the session tape to check my notes. On the tape, Booth 4 is empty. The light is on. The chair is turning slowly by itself.",
+ "04:17 · CALIBRATION LOG 28: I've started answering the questions before the subject does. My answers are always the ones they pick.",
+ "04:17 · CALIBRATION LOG 29: 'Grief is not a stage model,' I wrote in the margin. Then I crossed it out, because the margin had said it first.",
+ "04:17 · CALIBRATION LOG 30: The brick wall on Cole's track was just a projection on the affective glass. Wipe it away and the road is open.",
+ "04:17 · CALIBRATION LOG 31: The glass between us is thinner tonight. When the subject breathes on it, I feel it on my side.",
+ "04:17 · CALIBRATION LOG 32: The wings aren't eight wings. They're eight versions of one hallway, bent around something I won't look at.",
+ "04:17 · CALIBRATION LOG 33: Found my own intake form in the Archive. Reason for admission: redacted. Date: tomorrow. Time: 04:17.",
+ "04:17 · CALIBRATION LOG 34: Mara looked straight up at Booth 4 during rehearsal. She knows the audience of one is wearing a wristband.",
+ "04:17 · CALIBRATION LOG 35: A message on the booth phone, in my own voice: 'Stop calibrating. You aren't measuring them. You're measuring how long you can stay up here.'",
+ "04:17 · CALIBRATION LOG 36: I tried to leave Booth 4 to find the subject. The stairs only go down into the room I just watched.",
+ "04:17 · CALIBRATION LOG 37: Every red object is from the night it happened. I'm being handed the room back one piece at a time.",
+ "04:17 · CALIBRATION LOG 38: Two of the three shadows in Hale's precinct belong to medical vials, not a primary diagnosis. Someone staged this.",
+ "04:17 · CALIBRATION LOG 39: The subject is wearing my wristband. Or I'm wearing theirs. The numbers are the same either way.",
+ "04:17 · CALIBRATION LOG 40: Read my reports back in order. They aren't about the subject. Every single one describes me.",
+ "04:17 · CALIBRATION LOG 41: The case board has one file without a name. The folder is warm. It's labeled 00.",
+ "04:17 · CALIBRATION LOG 42: I know what I'm hiding from now. I just haven't let myself see it all the way through the glass.",
+ "04:17 · CALIBRATION LOG 43: Last calibration. The glass is clear from both sides. The person below looks up, has my face, and waits for me to come down.",
+ "04:17 · CALIBRATION LOG 44 (FILE 00): There is no new cohort. I stepped into Booth 4 after The Exam Room to hide from my own grief, and fractured the eight wings at 04:17."
+];
+/* ===================== BEHIND THE GLASS: rooms + 22 mechanics ===================== */
+const BTGRED=['caliper','pencil','key','spool','cassette','tape','lens','mask','ticket','vial','folder','badge'];
+function btgShuf(n){const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const BTGBG={ch4:'r_testbooth',ch5:'clockwork',ch6:'r_darkroom',d1:'r_nurserydoor',d3:'r_growthchart',m2:'d_mirrors',m3:'r_vault',e0:'e_green',n0:'station',c2:'d_bar',en0:'forming',ens2:'opera',dx0:'d_interview',dx5:'d_planes',dx7:'d_heart'};
+function btgArtFor(c){const C=CHAPTERS[c];for(const r of (C.rooms||[])){for(const k of [OLDART[C.id+':'+r.name],(r.cfg||r.dsm)?null:bArt(r.name),ROOMART[r.name],r.cfg&&r.cfg.art,r.art])if(k&&ARTS.includes(k))return k}return BTGBG[C.id]&&ARTS.includes(BTGBG[C.id])?BTGBG[C.id]:null}
+function btgPlate(x,y,w,txt,col,a){ctx.save();if(a!=null)ctx.globalAlpha=a;tb(x,y,w,txt,9,col);ctx.restore()}
+function btgRedDraw(x,y,k,t){glowDot(x,y,26,'rgba(255,40,60,.45)');ctx.save();ctx.translate(x,y+Math.sin(t*.05)*3);ctx.fillStyle='#d8202e';ctx.strokeStyle='#ff9aa4';ctx.lineWidth=1.5;
+ switch(k%6){case 0:ctx.fillRect(-10,-3,20,6);ctx.fillRect(-10,-12,4,12);ctx.fillRect(6,-12,4,12);break;
+  case 1:ctx.rotate(-.5);ctx.fillRect(-12,-2.5,24,5);ctx.fillStyle='#f4d0a0';ctx.beginPath();ctx.moveTo(12,-2.5);ctx.lineTo(17,0);ctx.lineTo(12,2.5);ctx.fill();break;
+  case 2:ctx.beginPath();ctx.arc(-6,0,6,0,7);ctx.fill();ctx.fillRect(-1,-2,14,4);ctx.fillRect(8,0,3,6);break;
+  case 3:ctx.fillRect(-9,-8,18,16);ctx.strokeRect(-9,-8,18,16);ctx.beginPath();ctx.arc(-3,0,3,0,7);ctx.arc(4,0,3,0,7);ctx.strokeStyle='#300';ctx.stroke();break;
+  case 4:ctx.beginPath();ctx.ellipse(0,0,10,8,0,0,7);ctx.fill();ctx.fillStyle='#1a0a0c';ctx.fillRect(-6,-3,4,3);ctx.fillRect(2,-3,4,3);break;
+  default:ctx.fillRect(-4,-12,8,22);ctx.fillStyle='#ffd0d4';ctx.fillRect(-4,-12,8,4)}ctx.restore()}
+function btgFor(c){const C=CHAPTERS[c],cfg=BTG[C.id];if(!cfg)return null;const wing=C.id==='fin'?0:(C.wing||0),M=BTGM[cfg.m];const pal=BTGPAL[wing]||BTGPAL[0];
+ const R={name:'btg_'+C.id,btg:1,btgCh:C.id,btgArt:btgArtFor(c),w:M.w||1500,spawn:60,c0:pal[0],c1:'#06080a',pal,cfg,M,wingN:wing,
+  card:'Behind the glass. Same room, harder questions. This time the answers are the pieces.',
+  hints:['No hints behind the glass.'],
+  init(){for(const k of ['g','flip','fa','k','a','b','LX','lc','h','off','aim','ph'])delete this[k];this.r=0;this.solved=!!save.run['btg_'+C.id];if(this.solved)this.r=cfg.q.length;this.red=!(save.sv&&save.sv.btg&&save.sv.btg[C.id]);this.lock=0;this.fb=0;this.flash=0;this.pflip=0;this.th=trig([[70,M.tip]]);this.newRound()},
+  Q(qi){return cfg.q[Math.min(qi==null?this.r:qi,cfg.q.length-1)]},
+  newRound(){const q=this.Q();this.ord=btgShuf((q.o||[]).length);this.prog=[];M.init&&M.init(this)},
+  opt(j,qi){const q=this.Q(qi);return q.o[(qi==null?this.ord:this.ordB)[j]]},
+  isOk(j){const q=this.Q(),k=this.ord[j];return q.k?k<q.k:k===0},
+  pick(j){if(this.solved||this.lock)return;if(this.isOk(j))this.win();else this.lose()},
+  take(j){if(this.solved||this.lock)return false;const q=this.Q();if(this.prog.includes(j)){think('Already there.',2000);return false}if(this.isOk(j)){this.prog.push(j);sfx('lock');if(this.prog.length>=q.k)this.win();return true}this.lose();this.prog=[];return false},
+  step(j){if(this.solved||this.lock)return false;if(this.prog.includes(j))return false;if(this.ord[j]===this.prog.length){this.prog.push(j);sfx('lever');if(this.prog.length>=this.Q().o.length)this.win();return true}this.lose();this.prog=[];return false},
+  win(qi){const q=this.Q(qi);sfx('lock');this.flash=40;think(q.w,9500);this.r=qi==null?this.r+1:Math.max(this.r,qi+1);if(this.r>=cfg.q.length)this.solve();else{this.lock=70}},
+  lose(qi,txt){missed(.6);sfx('buzz');this.fb=40;think(txt||('Defensible. Not the best. '+(this.Q(qi).n||'')),7000)},
+  solve(){this.solved=true;this.lock=0;save.run['btg_'+C.id]=1;persist();M.onSolve&&M.onSolve(this);setTimeout(()=>{if(room===this)card('ECHO · '+cfg.e[0]+', 04:17: “'+cfg.e[1]+'”')},2600)},
+  takeRed(){save.sv=save.sv||{found:{},gate:{}};save.sv.btg=save.sv.btg||{};if(save.sv.btg[C.id])return;save.sv.btg[C.id]=1;this.red=false;const n=Object.keys(save.sv.btg).length,log=BTG_LOGS[Math.min(n,BTG_LOGS.length)-1];persist();sfx('page');msgLog('Booth 4',log,'frag');think('A red '+BTGRED[(n-1)%BTGRED.length]+', still warm. A slip of paper is folded around it. '+log,14000)},
+  exitOpen(){return this.solved},
+  movers(){return M.movers?M.movers(this):[]},
+  solids(){return M.solids?M.solids(this):solidsOf([[0,this.w]])},
+  items(){let its=M.items?M.items(this):[];if(this.solved)its=its.filter(i=>i.keep);if(this.solved&&this.red)its.push({x:this.w-170,y:FLOOR-60,act:()=>this.takeRed()});return its},
+  drop(){M.drop&&M.drop(this)},
+  update(){if(this.lock>0){this.lock--;if(this.lock===0&&!this.solved)this.newRound()}if(this.fb>0)this.fb--;if(this.flash>0)this.flash--;M.update&&M.update(this,T)},
+  far(t){},
+  mid(t){ctx.fillStyle=pal[0]+'66';ctx.fillRect(cam-10,0,W+20,H);ctx.save();ctx.globalAlpha=.07;ctx.strokeStyle=pal[1];ctx.lineWidth=40;for(let i=0;i<5;i++){const x=cam+((i*260+t*.3)%(W+400))-200;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x-160,H);ctx.stroke()}ctx.restore();M.mid&&M.mid(this,t)},
+  front(t){M.front&&M.front(this,t);if(this.solved&&this.red)btgRedDraw(this.w-170,FLOOR-24,Object.keys((save.sv&&save.sv.btg)||{}).length,t);
+   if(!this.solved){const q=this.Q(),y=M.qy||112;if(!M.ownQ)tb(cam+W/2,y,Math.min(720,W-160),q.q,10,pal[1]);ctx.save();ctx.font='800 11px Karla, sans-serif';ctx.textAlign='left';ctx.fillStyle=pal[1];ctx.fillText('BEHIND THE GLASS · '+Math.min(this.r+1,cfg.q.length)+' / '+cfg.q.length,cam+16,24);ctx.restore()}
+   if(this.fb){ctx.fillStyle='rgba(255,40,60,'+(this.fb/40*.18)+')';ctx.fillRect(cam,0,W,H)}if(this.flash){ctx.fillStyle='rgba(255,255,255,'+(this.flash/40*.16)+')';ctx.fillRect(cam,0,W,H)}}};
+ const C0=(C.rooms||[])[0]||{};for(const f of ['colef','mira','balle','remy','dsm','ens','nite','eth','mv','gospel','toy'])if(C0[f])R[f]=C0[f];return R}
+const BTGM={
+ /* 1. TETHER LEAD: four live wires, one real. Cut the three that aren't best. */
+ tether:{w:1500,tip:'Four wires feed one pipe. Only one is real. Cut the three that aren\'t the best answer.',X:[460,680,900,1120],
+  init(R){R.cut=[0,0,0,0];R.zap=0},
+  items(R){return this.X.map((x,j)=>({x,y:FLOOR-70,act:()=>{if(R.lock||R.solved)return;if(R.cut[j]){think('Already cut.',1800);return}if(R.isOk(j)){R.zap=40;R.cut=[0,0,0,0];R.lose(null,'You cut the live wire. The others knit back together. '+R.Q().n);return}R.cut[j]=1;sfx('cable');if(R.cut.reduce((a,b)=>a+b,0)>=3)R.win()}}))},
+  update(R){if(R.zap)R.zap--},
+  mid(R,t){const F=FLOOR;rect(400,F-46,820,14,'#3a3f44');rect(1210,F-140,22,108,'#3a3f44');this.X.forEach((x,j)=>{const cut=R.cut[j],live=!R.solved||R.isOk(j);ctx.strokeStyle=cut?'#555':live?R.pal[1]:'#777';ctx.lineWidth=4;const sw=Math.sin(t*.03+j)*14;
+    if(!cut){ctx.beginPath();ctx.moveTo(x+(j%2?40:-40),40);ctx.bezierCurveTo(x+sw-60,170,x-sw+60,300,x,F-46);ctx.stroke();if(R.zap&&R.isOk(j))glowDot(x,F-60,40,'rgba(255,240,140,.6)')}
+    else{ctx.beginPath();ctx.moveTo(x+(j%2?40:-40),40);ctx.quadraticCurveTo(x-20+sw*.3,140,x-6,210);ctx.stroke();ctx.beginPath();ctx.moveTo(x,F-46);ctx.quadraticCurveTo(x+14,F-120,x+4,F-160);ctx.stroke()}
+    rect(x-14,F-30,28,30,'#262a2e');ctx.fillStyle=R.pal[1];ctx.fillRect(x-4,F-26,8,6)})},
+  front(R,t){this.X.forEach((x,j)=>btgPlate(x,250,190,R.opt(j),R.pal[1],R.cut[j]?.35:1))}},
+ /* 2. IRIS LOCK: two rings, two questions, one handle. */
+ iris:{w:1300,tip:'Two rings, two questions. The left lever turns the outer ring, the right lever turns the inner ring. Then pull the handle.',ownQ:1,
+  init(R){R.oa=btgShuf(4);R.ob=btgShuf(4);R.ordB=R.ob;R.ord=R.oa;R.so=0;R.si=0;R.spin=0},
+  items(R){const cyc=(k)=>{if(R.solved)return;R[k]=(R[k]+1)%4;R.spin=24;sfx('lever')};return[{x:330,y:FLOOR-90,act:()=>cyc('so')},{x:540,y:FLOOR-90,act:()=>cyc('si')},{x:820,y:FLOOR-90,act:()=>{if(R.solved)return;const a=R.oa[R.so]===0,b=R.ob[R.si]===0;if(a&&b){R.win(0);R.win(1)}else if(!a)R.lose(0);else R.lose(1)}}]},
+  update(R){if(R.spin)R.spin--},
+  mid(R,t){const F=FLOOR,cx=820,cy=F-200;ctx.save();ctx.translate(cx,cy);ctx.fillStyle='#14181c';ctx.beginPath();ctx.arc(0,0,170,0,7);ctx.fill();
+   const ro=R.so*Math.PI/2+(R.spin?Math.sin(R.spin*.3)*.1:0),ri=-R.si*Math.PI/2;
+   for(let i=0;i<12;i++){const a=ro+i*Math.PI/6;ctx.strokeStyle=R.pal[1];ctx.globalAlpha=.6;ctx.lineWidth=6;ctx.beginPath();ctx.arc(0,0,150,a,a+.4);ctx.stroke()}
+   for(let i=0;i<8;i++){const a=ri+i*Math.PI/4;ctx.strokeStyle='#e8e0d0';ctx.globalAlpha=.55;ctx.lineWidth=5;ctx.beginPath();ctx.arc(0,0,95,a,a+.5);ctx.stroke()}
+   ctx.globalAlpha=1;ctx.fillStyle=R.solved?R.pal[1]:'#2a2f35';ctx.beginPath();ctx.arc(0,0,R.solved?60:40,0,7);ctx.fill();ctx.restore();
+   [[330,'OUTER'],[540,'INNER'],[820,'HANDLE']].forEach(([x,l])=>{rect(x-6,F-70,12,70,'#2b3036');rect(x-18,F-84,36,16,'#4a5058');ctx.fillStyle=R.pal[1];ctx.font='800 10px Karla, sans-serif';ctx.textAlign='center';ctx.fillText(l,x,F-92)})},
+  front(R,t){if(R.solved)return;const q0=R.Q(0),q1=R.Q(1);tb(cam+W/2,86,Math.min(760,W-120),q0.q,9,R.pal[1]);tb(cam+W/2,158,Math.min(760,W-120),q1.q,9,'#e8e0d0');
+   btgPlate(330,FLOOR-160,200,R.opt(R.so),R.pal[1]);btgPlate(540,FLOOR-230,200,R.Q(1).o[R.ob[R.si]],'#e8e0d0')}},
+ /* 3. FROST WIPE: wipe a pane, read it before it refreezes, tap a clear pane to choose. */
+ frost:{w:1400,tip:'The panes keep frosting over. Wipe one to read it. Tap a clear pane to choose it.',X:[420,640,860,1080],L:[0,1,0,1],
+  init(R){R.fr=[1,1,1,1]},
+  solids(R){return[...solidsOf([[0,1400]]),...this.X.filter((x,j)=>this.L[j]).map(x=>({x:x-75,y:FLOOR-88,w:150,h:14}))]},
+  items(R){return this.X.map((x,j)=>({x,y:this.L[j]?FLOOR-150:FLOOR-60,fy:this.L[j]?FLOOR-88:FLOOR,act:()=>{if(R.fr[j]>.35){R.fr[j]=0;sfx('mirror')}else R.pick(j)}}))},
+  update(R){for(let j=0;j<4;j++)R.fr[j]=Math.min(1,R.fr[j]+.0036)},
+  front(R,t){this.X.forEach((x,j)=>{const y=this.L[j]?FLOOR-215:FLOOR-125,f=R.fr[j];rect(x-92,y-58,184,116,'rgba(190,220,235,.12)');ctx.strokeStyle='#9fb7c4';ctx.lineWidth=3;ctx.strokeRect(x-92,y-58,184,116);
+   btgPlate(x,y,170,R.opt(j),R.pal[1],Math.max(0,1-f*1.6));ctx.fillStyle='rgba(235,245,250,'+(f*.88)+')';ctx.fillRect(x-90,y-56,180,112);
+   if(f>.2){ctx.strokeStyle='rgba(255,255,255,'+(f*.6)+')';ctx.lineWidth=1;for(let i=0;i<7;i++){const a=i*.9+j,cx=x-70+((i*53+j*31)%140),cy=y-40+((i*37)%80);ctx.beginPath();for(let s=0;s<6;s++){ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.cos(a+s)*12*f,cy+Math.sin(a+s)*12*f)}ctx.stroke()}}})}},
+ /* 4. MIRROR SWAP: the words read backwards. Step on the pad to turn the room through the mirror. */
+ mirror:{w:1400,tip:'Every word reads backwards from this side. Step on the floor pad to turn the room through the mirror.',X:[440,660,880,1100],
+  init(R){R.flip=R.flip||0;R.fa=R.flip},
+  pos(R,j){const a=R.fa;return this.X[j]+(this.X[3-j]-this.X[j])*a},
+  items(R){const its=[{x:230,y:FLOOR-40,act:()=>{R.flip=R.flip?0:1;sfx('mirror')},keep:1}];for(let j=0;j<4;j++)its.push({x:this.pos(R,j),y:FLOOR-110,act:()=>{if(!R.flip||Math.abs(R.fa-1)>.05){think('It reads backwards from this side. Turn the room first.',2600);return}R.pick(j)}});return its},
+  update(R){R.fa+=((R.flip?1:0)-R.fa)*.06},
+  mid(R,t){rect(220,FLOOR-8,60,8,R.pal[1]);ctx.strokeStyle=R.pal[1];ctx.globalAlpha=.4;ctx.lineWidth=2;ctx.strokeRect(760-3,40,6,FLOOR-40);ctx.globalAlpha=1},
+  front(R,t){for(let j=0;j<4;j++){const x=this.pos(R,j),sx=Math.cos(Math.PI*(1-R.fa));ctx.save();ctx.translate(x,0);ctx.scale(Math.abs(sx)<.08?.08*Math.sign(sx||1):sx,1);btgPlate(0,FLOOR-170,180,R.opt(j),R.pal[1]);ctx.restore();rect(x-3,FLOOR-140,6,140,'rgba(40,44,50,.8)')}}},
+ /* 5. PRISM SPLIT: crank the prism; only the lit door opens. */
+ prism:{w:1400,tip:'Turn the crank to aim the prism. Only the door the light falls on will open.',X:[640,830,1020,1210],
+  init(R){R.k=R.k||0;R.aim=R.aim==null?this.X[R.k]:R.aim},
+  items(R){return[{x:300,y:FLOOR-70,keep:1,act:()=>{R.k=(R.k+1)%4;sfx('lever')}},...this.X.map((x,j)=>({x,y:FLOOR-90,act:()=>{if(R.k!==j||Math.abs(R.aim-x)>10){think('Dark. The light isn\'t on this door.',2200);return}R.pick(j)}}))]},
+  update(R){R.aim+=(this.X[R.k]-R.aim)*.08},
+  mid(R,t){const F=FLOOR;rect(290,F-60,20,60,'#3a3f44');ctx.fillStyle='#bfe8ff';ctx.beginPath();ctx.moveTo(420,60);ctx.lineTo(446,104);ctx.lineTo(394,104);ctx.closePath();ctx.fill();
+   const cols=['#ff5a5a','#ffb347','#ffe066','#7be37b','#5ab4ff','#b57bff'];cols.forEach((c,i)=>{ctx.strokeStyle=c;ctx.globalAlpha=.35;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(420,96);ctx.lineTo(R.aim-30+i*12,F-150);ctx.stroke()});ctx.globalAlpha=1;
+   ctx.fillStyle=R.pal[1]+'55';ctx.beginPath();ctx.moveTo(420,96);ctx.lineTo(R.aim-40,F);ctx.lineTo(R.aim+40,F);ctx.closePath();ctx.fill();
+   this.X.forEach((x,j)=>{const lit=Math.abs(R.aim-x)<12;rect(x-45,F-150,90,150,lit?'#3c4a44':'#1b1f23');ctx.strokeStyle=lit?R.pal[1]:'#444';ctx.lineWidth=3;ctx.strokeRect(x-45,F-150,90,150);if(lit)glowDot(x,F-75,60,R.pal[1]+'55')})},
+  front(R,t){this.X.forEach((x,j)=>btgPlate(x,FLOOR-200,175,R.opt(j),R.pal[1],Math.abs(R.aim-x)<12?1:.55))}},
+ /* 6. WIND TUNNEL: the lever picks a vent; ride the updraft to that ledge. */
+ wind:{w:1500,tip:'The lever switches which vent is blowing. Stand over it and ride the updraft, then step onto the ledge and choose.',VX:[360,620,880,1140],
+  init(R){R.k=R.k||0},
+  solids(R){return[...solidsOf([[0,1500]]),...this.VX.map(v=>({x:v+50,y:FLOOR-235,w:120,h:14}))]},
+  items(R){return[{x:170,y:FLOOR-70,keep:1,act:()=>{R.k=(R.k+1)%4;sfx('lever')}},...this.VX.map((v,j)=>({x:v+120,y:FLOOR-290,fy:FLOOR-235,act:()=>R.pick(j)}))]},
+  update(R){const v=this.VX[R.k],cx=P.x+11;if(Math.abs(cx-v)<30&&P.y>FLOOR-330){P.vy=Math.max(P.vy-1.35,-5.2);P.on=false}},
+  mid(R,t){const F=FLOOR;rect(160,F-60,20,60,'#3a3f44');this.VX.forEach((v,j)=>{rect(v-32,F-6,64,6,j===R.k?R.pal[1]:'#3a3f44');rect(v+50,F-235,120,14,'#4a4f56');if(j===R.k){ctx.strokeStyle=R.pal[1];ctx.globalAlpha=.35;ctx.lineWidth=2;for(let i=0;i<7;i++){const y=F-((t*4+i*48)%300);ctx.beginPath();ctx.moveTo(v-24+i*8,y);ctx.lineTo(v-24+i*8+Math.sin(y*.05)*6,y-22);ctx.stroke()}ctx.globalAlpha=1}})},
+  front(R,t){this.VX.forEach((v,j)=>btgPlate(v+110,FLOOR-280,190,R.opt(j),R.pal[1]))}},
+ /* 7. TREADMILL STEP: the floor runs backwards; press the switches in order. */
+ tread:{w:1500,tip:'The floor runs backwards. Press the switches in the right order.',X:[420,700,980,1260],
+  update(R){if(P.on&&P.y+P.h>=FLOOR-1&&P.x>260&&P.x<1330)P.x-=1.5},
+  items(R){return this.X.map((x,j)=>({x,y:FLOOR-110,act:()=>R.step(j)}))},
+  mid(R,t){const F=FLOOR;rect(260,F-6,1070,6,'#2a2e33');ctx.fillStyle='#4a5058';for(let x=260+((-t*1.5)%40+40)%40;x<1330;x+=40)ctx.fillRect(x,F-6,18,3);
+   this.X.forEach((x,j)=>{rect(x-5,F-90,10,90,'#33383e');const on=R.prog.includes(j);ctx.fillStyle=on?R.pal[1]:'#1a1d21';ctx.beginPath();ctx.arc(x,F-96,11,0,7);ctx.fill();if(on)glowDot(x,F-96,26,R.pal[1]+'66')})},
+  front(R,t){this.X.forEach((x,j)=>btgPlate(x,FLOOR-160,200,R.opt(j),R.pal[1],R.prog.includes(j)?.5:1))}},
+ /* 8. GRAVITY FLIP: turn the hourglass and walk on the ceiling. */
+ gflip:{w:1400,tip:'The answers hang from the ceiling. Turn the hourglass to fall upward. Turn it again to come down.',qy:FLOOR+44,X:[480,700,920,1140],
+  init(R){R.g=R.g||0;R.pflip=R.g},
+  solids(R){return[...solidsOf([[0,1400]]),{x:0,y:0,w:1400,h:60}]},
+  items(R){const fl=()=>{R.g=R.g?0:1;R.pflip=R.g;sfx('mirror')};return[{x:260,y:FLOOR-60,fy:FLOOR,keep:1,act:fl},{x:300,y:130,fy:118,keep:1,act:fl},...this.X.map((x,j)=>({x,y:150,fy:118,act:()=>R.pick(j)}))]},
+  update(R){if(R.g){P.vy=Math.max(P.vy-1.2,-14);P.on=false}},
+  mid(R,t){const F=FLOOR;rect(0,0,1400,60,'#1c2024');[[260,F-30],[300,88]].forEach(([x,y])=>{ctx.save();ctx.translate(x,y);ctx.rotate(R.g?Math.PI:0);ctx.fillStyle='#d9c08a';ctx.fillRect(-12,-24,24,4);ctx.fillRect(-12,20,24,4);ctx.fillStyle='rgba(220,235,245,.5)';ctx.beginPath();ctx.moveTo(-9,-20);ctx.lineTo(9,-20);ctx.lineTo(0,0);ctx.lineTo(9,20);ctx.lineTo(-9,20);ctx.lineTo(0,0);ctx.closePath();ctx.fill();ctx.restore()});
+   this.X.forEach(x=>{rect(x-2,60,4,60,'#555')})},
+  front(R,t){this.X.forEach((x,j)=>btgPlate(x,180,190,R.opt(j),R.pal[1]))}},
+ /* 9. STRING PULL: take the string and tie it to the three pegs that belong. */
+ string:{w:1500,tip:'Take the string from the spool. Tie it to the three pegs that belong. One wrong peg and it snaps back.',X:[420,600,780,960,1140,1320],U:[0,1,0,1,0,1],
+  init(R){R.hold=false},
+  solids(R){return[...solidsOf([[0,1500]]),...this.X.filter((x,j)=>this.U[j]).map(x=>({x:x-40,y:FLOOR-80,w:80,h:80}))]},
+  items(R){return[{x:200,y:FLOOR-60,act:()=>{if(R.hold)return;R.hold=true;sfx('cable')}},...this.X.map((x,j)=>({x,y:this.U[j]?FLOOR-140:FLOOR-80,fy:this.U[j]?FLOOR-80:FLOOR,act:()=>{if(!R.hold){think('Nothing to tie. The spool is by the door.',2400);return}if(!R.take(j))R.hold=R.prog.length>0}}))]},
+  mid(R,t){const F=FLOOR;rect(186,F-30,28,30,'#5a3a2a');ctx.fillStyle=R.pal[1];ctx.beginPath();ctx.arc(200,F-36,12,0,7);ctx.fill();
+   this.X.forEach((x,j)=>{if(this.U[j])rect(x-40,F-80,80,80,'#3a3027');const py=this.U[j]?F-120:F-40;rect(x-3,py,6,this.U[j]?40:40,'#7a6a55');ctx.fillStyle=R.prog.includes(j)?R.pal[1]:'#bba';ctx.beginPath();ctx.arc(x,py,6,0,7);ctx.fill()});
+   if(R.hold||R.prog.length){ctx.strokeStyle='#d8202e';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(200,F-36);R.prog.forEach(j=>ctx.lineTo(this.X[j],this.U[j]?F-120:F-40));if(R.hold)ctx.lineTo(P.x+11,P.y+30);ctx.stroke()}},
+  front(R,t){this.X.forEach((x,j)=>btgPlate(x,this.U[j]?FLOOR-200:FLOOR-130,165,R.opt(j),R.pal[1],R.prog.includes(j)?.5:1))}},
+ /* 10. MAGNET POLE: match your boots to a plate and it throws you up to its ledge. */
+ magnet:{w:1500,tip:'Same poles push apart. Switch your boots at the console, then stand on a plate with the same pole to launch.',PX:[360,620,880,1140],
+  init(R){R.b=R.b||0;R.pol=btgShuf(4).map(i=>i%2);R.cd=0},
+  solids(R){return[...solidsOf([[0,1500]]),...this.PX.map(v=>({x:v+50,y:FLOOR-235,w:120,h:14}))]},
+  items(R){return[{x:180,y:FLOOR-70,fy:FLOOR,keep:1,act:()=>{R.b=R.b?0:1;sfx('lever')}},...this.PX.map((v,j)=>({x:v+120,y:FLOOR-290,fy:FLOOR-235,act:()=>R.pick(j)}))]},
+  update(R){if(R.cd)R.cd--;if(!P.on||P.y+P.h<FLOOR-2||R.cd)return;const cx=P.x+11;this.PX.forEach((v,j)=>{if(Math.abs(cx-v)<30){if(R.pol[j]===R.b){P.vy=-17.6;P.on=false;R.cd=40;sfx('lever')}}})},
+  mid(R,t){const F=FLOOR;[180].forEach(x=>{rect(x-12,F-60,24,60,'#3a3f44');ctx.fillStyle=R.b?'#5ab4ff':'#ff5a5a';ctx.fillRect(x-8,F-54,16,10)});
+   this.PX.forEach((v,j)=>{rect(v-34,F-6,68,6,R.pol[j]?'#5ab4ff':'#ff5a5a');ctx.fillStyle='#fff';ctx.font='800 12px Karla, sans-serif';ctx.textAlign='center';ctx.fillText(R.pol[j]?'S':'N',v,F-12);rect(v+50,F-235,120,14,'#4a4f56')})},
+  front(R,t){if(!R.solved){ctx.fillStyle=R.b?'#5ab4ff':'#ff5a5a';ctx.font='800 11px Karla, sans-serif';ctx.textAlign='center';ctx.fillText(R.b?'BOOTS: S':'BOOTS: N',P.x+11,P.y-8)}this.PX.forEach((v,j)=>btgPlate(v+110,FLOOR-280,190,R.opt(j),R.pal[1]))}},
+ /* 11. SILHOUETTE SCALE: move the lamp until the shadow's head touches a word, then close the shutter. */
+ silho:{w:1400,tip:'Carry the lamp toward or away from the figure. When the shadow\'s head touches the word you want, set the lamp down and close the shutter.',FX:900,LY:[110,190,270,350],
+  init(R){if(R.LX==null)R.LX=200;R.lc=false},
+  head(R){const lx=R.lc?P.x+11:R.LX,d=Math.max(60,Math.min(780,this.FX-lx));return FLOOR-(100+(700-Math.min(700,d))*.4)},
+  items(R){const its=[{x:this.FX+70,y:FLOOR-90,act:()=>{if(R.lc){think('Set the lamp down first.',2000);return}const h=this.head(R);const j=this.LY.findIndex(y=>Math.abs((FLOOR-y)-h)<24);if(j<0){think('The shadow\'s head isn\'t touching any word.',2400);return}R.pick(j)}}];if(!R.lc)its.push({x:R.LX,y:FLOOR-60,keep:1,act:()=>{R.lc=true;P.carry={label:'LAMP',held:true,x:R.LX,fy:FLOOR,btgLamp:1}}});return its},
+  drop(R){if(!R.lc)return;R.lc=false;R.LX=Math.min(this.FX-60,P.x+11);P.carry=null;sfx('page')},
+  update(R){if(R.lc&&!(P.carry&&P.carry.btgLamp)){R.lc=false;R.LX=Math.min(this.FX-60,Math.max(80,P.x+11))}},
+  mid(R,t){const F=FLOOR,h=this.head(R),s=(F-h)/90,lx=R.lc?P.x+11:R.LX;ctx.fillStyle='rgba(5,5,8,.75)';const wx=1110;ctx.beginPath();ctx.ellipse(wx,h+16*s,14*s,16*s,0,0,7);ctx.fill();ctx.fillRect(wx-20*s,h+30*s,40*s,F-(h+30*s));
+   ctx.fillStyle='#d6cbb8';ctx.beginPath();ctx.arc(this.FX,F-80,12,0,7);ctx.fill();ctx.fillRect(this.FX-14,F-66,28,52);ctx.fillRect(this.FX-3,F-14,6,14);
+   rect(this.FX+62,F-110,8,110,'#3a3f44');rect(this.FX+48,F-120,36,12,'#555');
+   ctx.fillStyle='rgba(255,236,170,.12)';ctx.beginPath();ctx.moveTo(lx,F-50);ctx.lineTo(wx+80,40);ctx.lineTo(wx+80,F);ctx.closePath();ctx.fill();if(!R.lc){rect(lx-8,F-40,16,40,'#6b5b45');glowDot(lx,F-48,30,'rgba(255,230,150,.6)')}},
+  front(R,t){const h=this.head(R);this.LY.forEach((y,j)=>{const on=Math.abs((FLOOR-y)-h)<24;btgPlate(1260,FLOOR-y,200,R.opt(j),R.pal[1],on?1:.6);if(on)glowDot(1150,FLOOR-y,20,R.pal[1]+'88')})}},
+ /* 12. SEQUENCE BELL: land on a plate on the fourth beat. */
+ bell:{w:1400,tip:'The bell counts four. Jump and land on a plate exactly on the fourth beat to choose it.',X:[420,640,860,1080],
+  init(R){R.was=true;R.off=-1},
+  solids(R){return[...solidsOf([[0,1400]]),...this.X.map(x=>({x:x-50,y:FLOOR-12,w:100,h:12}))]},
+  beat(){return Math.floor((T%168)/42)},
+  update(R){const on=P.on;if(on&&!R.was){const cx=P.x+11,j=this.X.findIndex(x=>Math.abs(cx-x)<52&&Math.abs(P.y+P.h-(FLOOR-12))<4);if(j>=0){if(this.beat()===3)R.pick(j);else{R.off=j;R.offT=40;sfx('note')}}}R.was=on;if(R.offT)R.offT--},
+  mid(R,t){const b=this.beat();for(let i=0;i<4;i++){ctx.fillStyle=i===b?(i===3?'#ff4a5a':R.pal[1]):'#2a2e33';ctx.beginPath();ctx.arc(cam+W/2-60+i*40,190,i===3?12:9,0,7);ctx.fill()}
+   ctx.fillStyle='#c9a54a';ctx.save();ctx.translate(cam+W/2,FLOOR-330);ctx.rotate(b===3?Math.sin(T*.5)*.12:0);ctx.beginPath();ctx.moveTo(-22,22);ctx.quadraticCurveTo(-20,-18,0,-20);ctx.quadraticCurveTo(20,-18,22,22);ctx.closePath();ctx.fill();ctx.restore();
+   this.X.forEach((x,j)=>{rect(x-50,FLOOR-12,100,12,(R.offT&&R.off===j)?'#5a2a30':b===3?R.pal[1]+'aa':'#3a3f44')})},
+  front(R,t){this.X.forEach((x,j)=>btgPlate(x,FLOOR-120,190,R.opt(j),R.pal[1]))}},
+ /* 13. CEILING WATER: the water hangs from the ceiling. Climb, dive up, choose a hatch. */
+ water:{w:1500,tip:'The water hangs upside down from the ceiling. Climb the steps and jump in; it carries you up to the hatches.',qy:FLOOR+44,X:[520,740,960,1180],
+  solids(R){return[...solidsOf([[0,1500]]),{x:200,y:FLOOR-60,w:90,h:60},{x:290,y:FLOOR-120,w:90,h:120},{x:380,y:0,w:940,h:60}]},
+  items(R){return this.X.map((x,j)=>({x,y:150,fy:118,act:()=>R.pick(j)}))},
+  update(R){const cx=P.x+11;if(cx>380&&cx<1320&&P.y<FLOOR-200){P.vy=P.vy*.86-.95;P.on=false}},
+  mid(R,t){const F=FLOOR,wb=F-200;rect(200,F-60,90,60,'#33383e');rect(290,F-120,90,120,'#3a3f44');const g=ctx.createLinearGradient(0,60,0,wb);g.addColorStop(0,'rgba(40,90,120,.75)');g.addColorStop(1,'rgba(60,130,160,.45)');ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(380,60);ctx.lineTo(1320,60);ctx.lineTo(1320,wb);for(let x=1320;x>=380;x-=20)ctx.lineTo(x,wb+Math.sin(x*.03+t*.06)*5);ctx.closePath();ctx.fill();
+   for(let i=0;i<14;i++){const x=400+((i*67)%900),y=wb-((t*1.2+i*40)%(wb-70));glowDot(x,y,4,'rgba(255,255,255,.4)')}rect(380,0,940,60,'#1a1e22');
+   this.X.forEach(x=>{rect(x-34,52,68,10,R.pal[1]);ctx.strokeStyle='#0c0f12';ctx.lineWidth=2;ctx.strokeRect(x-34,52,68,10)})},
+  front(R,t){this.X.forEach((x,j)=>btgPlate(x,175,190,R.opt(j),R.pal[1]))}},
+ /* 14. TURN WALK: crank the walkway to the door you want; it only meets one shelf at a time. */
+ turn:{w:1500,tip:'The crank swings the walkway. It only reaches one door at a time. Walk up to the one you choose.',HS:[30,110,190,270],
+  init(R){R.k=R.k||0;R.h=R.h==null?this.HS[R.k]:R.h},
+  solids(R){const s=[...solidsOf([[0,500],[1070,1500]]),{x:960,y:FLOOR-30,w:110,h:170}];this.HS.slice(1).forEach(h=>s.push({x:960,y:FLOOR-h,w:110,h:14}));const n=29;for(let i=0;i<n;i++)s.push({x:500+i*16,y:FLOOR-R.h*(i+1)/n,w:16,h:12});return s},
+  items(R){const cr=()=>{R.k=(R.k+1)%4;sfx('lever')};return[{x:450,y:FLOOR-70,keep:1,act:cr},{x:1160,y:FLOOR-70,fy:FLOOR,keep:1,act:cr},...this.HS.map((h,j)=>({x:1035,y:FLOOR-h-60,fy:FLOOR-h,act:()=>{if(R.k!==j){think('The walkway isn\'t connected to this door.',2200);return}R.pick(j)}}))]},
+  update(R){R.h+=(this.HS[R.k]-R.h)*.06;if(Math.abs(R.h-this.HS[R.k])<.5)R.h=this.HS[R.k]},
+  mid(R,t){const F=FLOOR;rect(440,F-60,20,60,'#3a3f44');rect(1150,F-60,20,60,'#3a3f44');ctx.fillStyle='#0a0c0e';ctx.fillRect(500,F,460,H-F);rect(960,F-30,110,H-F+30,'#2a2e33');
+   this.HS.forEach((h,j)=>{rect(960,F-h,110,14,'#4a4f56');rect(1020,F-h-56,30,56,R.k===j?R.pal[1]+'99':'#1b1f23')});
+   ctx.strokeStyle=R.pal[1];ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(500,F);ctx.lineTo(960,F-R.h);ctx.stroke()},
+  front(R,t){this.HS.forEach((h,j)=>btgPlate(1270,FLOOR-h-28,220,R.opt(j),R.pal[1],R.k===j?1:.6))}},
+ /* 15. STACK TOP: the crane swings blocks over the pad. Drop only the ones that belong. */
+ stack:{w:1400,tip:'The crane swings each block over the pad. Pull DROP to stack it. Stack only the three that belong; a wrong one topples the tower.',PX:760,
+  init(R){R.cur=0;R.fall=null;R.miss=0},
+  cx(){return this.PX+330*Math.sin(T*.018)},
+  next(R){let c=R.cur;for(let i=0;i<6;i++){c=(c+1)%6;if(!R.prog.includes(c))break}R.cur=c},
+  items(R){return[{x:360,y:FLOOR-80,act:()=>{if(R.fall||R.lock||R.solved)return;R.fall={j:R.cur,x:this.cx(),y:230,vy:0};sfx('lever')}}]},
+  update(R){const f=R.fall;if(!f)return;f.vy+=.5;f.y+=f.vy;const top=FLOOR-46*R.prog.length-46;if(f.y>=top){R.fall=null;if(Math.abs(f.x-this.PX)<50){const ok=R.take(f.j);if(!ok)R.miss=30}else{think('It missed the pad and shattered. Another one is coming.',2200);sfx('spill')}this.next(R)}},
+  mid(R,t){const F=FLOOR;rect(200,170,1100,10,'#3a3f44');rect(350,F-60,20,60,'#3a3f44');rect(this.PX-70,F-8,140,8,R.pal[1]);
+   R.prog.forEach((j,i)=>{const y=F-46*(i+1)-(R.miss?Math.sin(R.miss)*4:0);rect(this.PX-65,y,130,44,'#4a4036');btgPlate(this.PX,y+22,128,R.opt(j),R.pal[1])});
+   const cx=this.cx();rect(cx-20,170,40,16,'#555');ctx.strokeStyle='#888';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx,186);ctx.lineTo(cx,R.fall?186:230);ctx.stroke();if(R.miss)R.miss--},
+  front(R,t){const f=R.fall,j=f?f.j:R.cur,x=f?f.x:this.cx(),y=f?f.y:230;if(!R.solved&&!R.lock){rect(x-70,y,140,46,'#5a4a3a');btgPlate(x,y+23,138,R.opt(j),R.pal[1])}}},
+ /* 16. WORD BUBBLE: pop the letters in order to spell the term. */
+ bubble:{w:1400,tip:'Letters drift through the room. Jump into them in order to spell the answer.',
+  init(R){const w=R.Q().word;R.bub=[];for(const ch of w)this.add(R,ch);for(let i=0;i<6;i++)this.add(R,'ABCDEFGHILMNOPRSTU'[Math.floor(Math.random()*18)]);R.wt=0},
+  add(R,ch){R.bub.push({ch,x:220+Math.random()*1060,y:300+Math.random()*110,ph:Math.random()*7,v:(Math.random()<.5?-1:1)*(.3+Math.random()*.4)})},
+  update(R){if(R.solved||R.lock)return;const w=R.Q().word,nx=w[R.prog.length];if(R.wt)R.wt--;if(nx&&!R.bub.some(b=>b.ch===nx))this.add(R,nx);
+   for(const b of R.bub){b.x+=b.v;if(b.x<200||b.x>1300)b.v*=-1;b.ph+=.02;b.yy=b.y+Math.sin(b.ph)*26}
+   for(let i=R.bub.length-1;i>=0;i--){const b=R.bub[i];if(b.yy==null)continue;const dx=Math.max(P.x,Math.min(b.x,P.x+22))-b.x,dy=Math.max(P.y,Math.min(b.yy,P.y+58))-b.yy;if(dx*dx+dy*dy<22*22){R.bub.splice(i,1);if(b.ch===nx){R.prog.push(b.ch);sfx('note');if(R.prog.length>=w.length){R.win();return}}else{this.add(R,b.ch);if(!R.wt){R.wt=90;missed(.3);think('Not that letter. The next one is still out there.',2000)}}}}},
+  front(R,t){if(R.solved)return;const w=R.Q().word||'';if(!R.lock)for(const b of (R.bub||[])){if(b.yy==null)continue;ctx.strokeStyle=R.pal[1];ctx.globalAlpha=.8;ctx.lineWidth=2;ctx.beginPath();ctx.arc(b.x,b.yy,20,0,7);ctx.stroke();ctx.globalAlpha=.12;ctx.fillStyle=R.pal[1];ctx.fill();ctx.globalAlpha=1;ctx.fillStyle='#fff';ctx.font='800 18px Karla, sans-serif';ctx.textAlign='center';ctx.fillText(b.ch,b.x,b.yy+6)}
+   const s=w.split('').map((c,i)=>i<R.prog.length?c:'_').join(' ');btgPlate(cam+W/2,200,Math.min(560,W-200),s,R.pal[1])}},
+ /* 17. PARALLAX: walk until a word slides into the frame, then lock it. */
+ para:{w:1500,tip:'The words on the far wall slide as you walk. Stop where one sits inside the frame, then lock it.',FX:760,S:[460,660,860,1060],
+  lx(R,j){return this.FX+(this.S[j]-(P.x+11))*.9},
+  items(R){const j=[0,1,2,3].find(j=>Math.abs(this.lx(R,j)-this.FX)<24);if(j==null)return[];return[{x:P.x+11,y:P.y-10,act:()=>R.pick(j)}]},
+  mid(R,t){for(let j=0;j<4;j++){const x=this.lx(R,j),d=Math.abs(x-this.FX);btgPlate(x,FLOOR-230,180,R.opt(j),R.pal[1],d<24?1:Math.max(.2,.7-d/900))}},
+  front(R,t){const x=this.FX,y=FLOOR-230;ctx.strokeStyle='#d9c08a';ctx.lineWidth=10;ctx.strokeRect(x-110,y-55,220,110);ctx.lineWidth=2;ctx.strokeStyle='#5a4a2a';ctx.strokeRect(x-118,y-63,236,126);rect(x-4,y+55,8,FLOOR-(y+55),'#3a3027')}},
+ /* 18. SHADOW BRIDGE: set the lamp under the cut-out that's the best answer; its shadow becomes the bridge. */
+ sbridge:{w:1500,tip:'Pick up the lamp and set it down under the cut-out you choose. Only the best answer casts a shadow solid enough to walk on.',X:[380,580,780,980],
+  init(R){if(R.LX==null)R.LX=200;R.lc=false},
+  solids(R){const s=[...solidsOf([[0,1120],[1260,1500]])];if(R.solved)s.push({x:1120,y:FLOOR,w:140,h:20});return s},
+  items(R){if(R.lc)return[];return[{x:R.LX,y:FLOOR-60,act:()=>{R.lc=true;P.carry={label:'LAMP',held:true,x:R.LX,fy:FLOOR,btgLamp:1}}}]},
+  drop(R){if(!R.lc)return;R.lc=false;R.LX=Math.max(140,Math.min(1080,P.x+11));P.carry=null;const j=this.X.findIndex(x=>Math.abs(R.LX-x)<40);if(j>=0)R.pick(j);else sfx('page')},
+  update(R){if(R.lc&&!(P.carry&&P.carry.btgLamp)){R.lc=false;R.LX=Math.max(140,Math.min(1080,P.x+11))}},
+  mid(R,t){const F=FLOOR,lx=R.lc?P.x+11:R.LX;ctx.fillStyle='#050608';ctx.fillRect(1120,F,140,H-F);
+   this.X.forEach((x,j)=>{ctx.strokeStyle='#666';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,120);ctx.stroke();ctx.fillStyle='#2a2420';ctx.beginPath();ctx.moveTo(x-40,120);ctx.lineTo(x+40,120);ctx.lineTo(x+28,170);ctx.lineTo(x-28,170);ctx.closePath();ctx.fill();
+    if(Math.abs(lx-x)<40&&!R.lc){ctx.fillStyle='rgba(0,0,0,.5)';ctx.beginPath();ctx.moveTo(x-40,120);ctx.lineTo(x+40,120);ctx.lineTo(x+140,0);ctx.lineTo(x-140,0);ctx.closePath();ctx.fill()}});
+   if(R.solved){ctx.fillStyle='rgba(8,8,12,.92)';ctx.fillRect(1120,F,140,10)}if(!R.lc){rect(lx-8,F-40,16,40,'#6b5b45');glowDot(lx,F-48,30,'rgba(255,230,150,.6)')}},
+  front(R,t){this.X.forEach((x,j)=>btgPlate(x,215,180,R.opt(j),R.pal[1]))}},
+ /* 19. VALVE ROUTE: two valves send the flow to one of four tanks; pull the lever to commit. */
+ valve:{w:1700,tip:'Two valves decide which tank the flow reaches. Set them, then pull the lever.',X:[880,1080,1280,1480],
+  init(R){R.a=R.a||0;R.b=R.b||0;R.flow=0},
+  solids(R){return[...solidsOf([[0,1700]]),{x:590,y:FLOOR-90,w:100,h:14}]},
+  items(R){return[{x:360,y:FLOOR-80,keep:1,act:()=>{R.a^=1;sfx('lever')}},{x:640,y:FLOOR-150,fy:FLOOR-90,keep:1,act:()=>{R.b^=1;sfx('lever')}},{x:780,y:FLOOR-80,act:()=>{if(R.flow)return;R.flow=60;sfx('spill');const j=R.a*2+R.b;setTimeout(()=>{R.flow=0;R.pick(j)},900)}}]},
+  mid(R,t){const F=FLOOR,ya=[110,170],out=R.a*2+R.b,pc='#3a4048',fc=R.pal[1];const P_=(x0,y0,x1,y1,on)=>{ctx.strokeStyle=on?fc:pc;ctx.lineWidth=10;ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ctx.stroke()};
+   P_(80,140,360,140,true);[0,1].forEach(a=>{P_(360,140,400,ya[a],R.a===a);P_(400,ya[a],640,ya[a],R.a===a);[0,1].forEach(b=>{const k=a*2+b,x=this.X[k];P_(640,ya[a],x,ya[a],R.a===a&&R.b===b);P_(x,ya[a],x,F-120,R.a===a&&R.b===b)})});
+   [[360,F-60,R.a],[640,F-150,R.b]].forEach(([x,y,v])=>{rect(x-4,140,8,y-140,'#2a2e33');ctx.save();ctx.translate(x,y);ctx.rotate(v*Math.PI/2);ctx.strokeStyle=fc;ctx.lineWidth=4;ctx.beginPath();ctx.arc(0,0,14,0,7);ctx.moveTo(-14,0);ctx.lineTo(14,0);ctx.moveTo(0,-14);ctx.lineTo(0,14);ctx.stroke();ctx.restore()});
+   rect(590,F-90,100,14,'#4a4f56');rect(774,F-70,12,70,'#3a3f44');this.X.forEach((x,k)=>{rect(x-50,F-120,100,120,'#1d2226');const lvl=k===out?(R.flow?(60-R.flow)/60:.25):.1;rect(x-46,F-4-110*lvl,92,110*lvl,k===out?fc+'aa':'#2a3036')})},
+  front(R,t){this.X.forEach((x,j)=>btgPlate(x,FLOOR-170,180,R.opt(j),R.pal[1],(R.a*2+R.b)===j?1:.6))}},
+ /* 20. APERTURE: the projector aims at the mirror image of where you stand. */
+ aperture:{w:1500,tip:'The projector aims at the spot opposite you. Move until its light lands on the plate you want, then open the aperture.',CX:760,X:[380,620,900,1140],
+  tx(){return Math.max(200,Math.min(1320,2*this.CX-(P.x+11)))},
+  items(R){const tx=this.tx(),j=this.X.findIndex(x=>Math.abs(tx-x)<50);if(j<0)return[];return[{x:P.x+11,y:P.y-10,act:()=>R.pick(j)}]},
+  mid(R,t){const F=FLOOR,tx=this.tx();rect(this.CX-30,50,60,30,'#2a2e33');ctx.fillStyle=R.pal[1]+'40';ctx.beginPath();ctx.moveTo(this.CX-8,80);ctx.lineTo(this.CX+8,80);ctx.lineTo(tx+55,F);ctx.lineTo(tx-55,F);ctx.closePath();ctx.fill();
+   this.X.forEach((x,j)=>{const on=Math.abs(tx-x)<50;rect(x-60,F-6,120,6,on?R.pal[1]:'#3a3f44');if(on)glowDot(x,F-6,50,R.pal[1]+'66')})},
+  front(R,t){const tx=this.tx();this.X.forEach((x,j)=>btgPlate(x,FLOOR-200,190,R.opt(j),R.pal[1],Math.abs(tx-x)<50?1:.55))}},
+ /* 21. SLICE: crank the right half of the room until one ledge lines up with yours. */
+ slice:{w:1500,tip:'The room is cut in two. The crank slides the right half up and down. Line up a ledge with yours and walk across to choose.',
+  init(R){R.k=R.k||0;R.off=R.off==null?R.k:R.off},
+  ly(R,j){return FLOOR-120+(j-R.off)*95},
+  solids(R){const s=[...solidsOf([[0,1500]]),{x:480,y:FLOOR-60,w:80,h:60},{x:560,y:FLOOR-120,w:200,h:14}];for(let j=0;j<4;j++){const y=this.ly(R,j);if(y>60&&y<FLOOR-70)s.push({x:760,y,w:300,h:14})}return s},
+  items(R){const its=[{x:320,y:FLOOR-70,keep:1,act:()=>{R.k=(R.k+1)%4;sfx('lever')}}];for(let j=0;j<4;j++){const y=this.ly(R,j);if(y>60&&y<FLOOR-70)its.push({x:1010,y:y-60,fy:y,act:()=>{if(Math.abs(y-(FLOOR-120))>3){think('This ledge doesn\'t line up with yours.',2200);return}R.pick(j)}})}return its},
+  update(R){R.off+=(R.k-R.off)*.06;if(Math.abs(R.off-R.k)<.01)R.off=R.k},
+  mid(R,t){const F=FLOOR;rect(310,F-60,20,60,'#3a3f44');rect(480,F-60,80,60,'#33383e');rect(560,F-120,200,14,'#4a4f56');const dy=(R.off%1)*95;ctx.fillStyle='rgba(0,0,0,.25)';ctx.fillRect(760,0,320,F);ctx.strokeStyle=R.pal[1];ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(760,0);ctx.lineTo(760,F);ctx.stroke();
+   for(let j=0;j<4;j++){const y=this.ly(R,j);if(y>60&&y<FLOOR-70){rect(760,y,300,14,Math.abs(y-(F-120))<3?R.pal[1]+'cc':'#4a4f56');rect(1000,y-40,20,40,'#2a2e33')}}},
+  front(R,t){for(let j=0;j<4;j++){const y=this.ly(R,j);if(y>60&&y<FLOOR-70)btgPlate(1200,y-14,200,R.opt(j),R.pal[1],Math.abs(y-(FLOOR-120))<3?1:.6)}}},
+ /* 22. PENDULUM GATE: set the tempo; a gate opens only when the pendulum peaks. */
+ pend:{w:1400,tip:'Each gate has its own tempo. Set the dial to match a gate, then step through when the pendulum peaks and holds still.',X:[480,700,920,1140],PER:[70,95,120,145],
+  init(R){R.k=R.k||0;R.ph=R.ph||0},
+  open(R){return Math.abs(Math.sin(R.ph*Math.PI*2))>.94},
+  items(R){return[{x:260,y:FLOOR-70,keep:1,act:()=>{R.k=(R.k+1)%4;sfx('lever')}},...this.X.map((x,j)=>({x,y:FLOOR-90,act:()=>{if(R.k!==j){think('Shut. Its notches don\'t match the dial.',2200);return}if(!this.open(R)){think('Wait for the swing to peak.',1600);return}R.pick(j)}}))]},
+  update(R){R.ph+=1/(this.PER[R.k]*2)},
+  mid(R,t){const F=FLOOR,px=810,ang=Math.sin(R.ph*Math.PI*2)*.9,bx=px+Math.sin(ang)*300,by=40+Math.cos(ang)*300;ctx.strokeStyle='#888';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(px,40);ctx.lineTo(bx,by);ctx.stroke();ctx.fillStyle='#b9a06a';ctx.beginPath();ctx.arc(bx,by,22,0,7);ctx.fill();
+   rect(250,F-60,20,60,'#3a3f44');for(let i=0;i<=R.k;i++)rect(244+i*9,F-74,6,8,R.pal[1]);
+   const op=this.open(R);this.X.forEach((x,j)=>{rect(x-44,F-140,88,140,'#121518');for(let i=0;i<=j;i++)rect(x-30+i*10,F-156,6,10,R.pal[1]);const g=R.k===j&&op?0:1;rect(x-44,F-140,88,140*g,'rgba(70,76,84,.95)')})},
+  front(R,t){this.X.forEach((x,j)=>btgPlate(x,FLOOR-210,190,R.opt(j),R.pal[1],R.k===j?1:.6))}}
+};
 function startChapter(c,roomI,freshRun){
   $('thought').classList.remove('on');thoughtPin=false;
-  chI=c;ROOMS=CHAPTERS[c].rooms;try{box.dataset.wing=String(CHAPTERS[c].wing||0)}catch(e){}
+  chI=c;{const bt=SV&&BTG[CHAPTERS[c].id]&&btgFor(c);ROOMS=bt?[bt,...CHAPTERS[c].rooms]:CHAPTERS[c].rooms}try{box.dataset.wing=String(CHAPTERS[c].wing||0)}catch(e){}
   if(freshRun)save.run={};save.active=true;save.ch=c;save.chId=CHAPTERS[c].id;persist();
   $('hub').hidden=true;$('hud').hidden=false;$('pad').hidden=false;$('notebook').hidden=true;
   cv.style.filter=SV?'hue-rotate(165deg) saturate(.8) contrast(1.06)':'';
@@ -9701,7 +10135,7 @@ $('phBack').onclick=()=>{phThread=null;phRender()};
 $('phX').onclick=()=>{$('phone').hidden=true;paused=mode==='hub'?false:phPrev};
 $('bPhone').onclick=phoneOpen;$('hPhone').onclick=phoneOpen;setTimeout(()=>phoneBadge(),300);
 
-window.__o={get FLOORY(){return FLOOR},get TOUCH(){return TOUCH},touchItem,clipPlay,clipKey,oldArt,outCheck,outSend,get SVv(){return SV},driftSet,betrayReady,evInit,get npcList(){return npcList},get npcSay(){return npcSay},amb2Check,ARC,sfx,AU,SYN,phoneOpen,msgLog,ambCheck,reportOpen,reportData,cue,ripple,wingMood,bcPrewarm,brewRun,trkRun,good,albumOpen,burnOpen,burnCheck,rareGive,get BR(){return BR},get TR(){return TR},get T(){return T},mediaSync,get MED(){return MED},saveCode,readCode,callRun,portraitFor,openSession,evFreeX,get ri(){return ri},get paused(){return paused},daysLeft,bcPlay,loadRoom,startChapter,startEnd,P,get save(){return save},get mode(){return mode},get room(){return room},get ch(){return chI},get CH(){return CHAPTERS}};
+window.__o={btgStart(i){SV=true;startChapter(i,0,true)},BTG,BTGM,get T(){return T},get FLOORY(){return FLOOR},get TOUCH(){return TOUCH},touchItem,clipPlay,clipKey,oldArt,outCheck,outSend,get SVv(){return SV},driftSet,betrayReady,evInit,get npcList(){return npcList},get npcSay(){return npcSay},amb2Check,ARC,sfx,AU,SYN,phoneOpen,msgLog,ambCheck,reportOpen,reportData,cue,ripple,wingMood,bcPrewarm,brewRun,trkRun,good,albumOpen,burnOpen,burnCheck,rareGive,get BR(){return BR},get TR(){return TR},get T(){return T},mediaSync,get MED(){return MED},saveCode,readCode,callRun,portraitFor,openSession,evFreeX,get ri(){return ri},get paused(){return paused},daysLeft,bcPlay,loadRoom,startChapter,startEnd,P,get save(){return save},get mode(){return mode},get room(){return room},get ch(){return chI},get CH(){return CHAPTERS}};
 requestAnimationFrame(frame);
 try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }
