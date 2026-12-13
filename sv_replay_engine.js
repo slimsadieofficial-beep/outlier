@@ -42,6 +42,10 @@ window.SVR_ADD=function(obj){
     if(c.mechId){USES[c.mechId]=(USES[c.mechId]||0)+1;if(USES[c.mechId]>2)warn(c.mechId+' used more than twice')}
     DATA[name]=Object.assign({},c,{rounds:rounds.map(norm)})}
 };
+/* add rounds to a room already registered (her own question files). replace=true drops the old rounds */
+window.SVR_ROUNDS=function(name,rounds,replace){const c=DATA[name];if(!c){warn('SVR_ROUNDS: no room '+name);return}const add=rounds.map(norm);c.rounds=replace?add:c.rounds.concat(add)};
+/* mirror riddles keyed by room, from her riddle files */
+const RIDDLES={};window.SVR_RIDDLES=function(map){for(const k in map)RIDDLES[k]=(RIDDLES[k]||[]).concat(map[k])};
 function norm(r){const ps=r.pieces.map((p,i)=>typeof p==='string'?{t:p}:Object.assign({},p));
   if(r.answer!=null){const a=[].concat(r.answer);ps.forEach((p,i)=>{if(a.includes(i))p.ok=1})}
   const order=ps.every(p=>p.n!=null),k=order?ps.length:Math.max(1,ps.filter(p=>p.ok).length);
@@ -49,8 +53,8 @@ function norm(r){const ps=r.pieces.map((p,i)=>typeof p==='string'?{t:p}:Object.a
 
 /* ---------- small drawing helpers (labels stamped ON objects, no boxes) ---------- */
 function wrap(ctx,t,w){const out=[];String(t).split(' ').forEach(word=>{const l=out.length?out[out.length-1]+' '+word:word;if(out.length&&ctx.measureText(l).width<=w)out[out.length-1]=l;else out.push(word)});return out}
-function stamp(x,y,w,t,col,sz,a){const k=K(),ctx=k.ctx;ctx.save();if(a!=null)ctx.globalAlpha=a;const fs=Math.round((sz||11)*(k.TS?k.TS():1));ctx.font=`800 ${fs}px Karla, sans-serif`;ctx.textAlign='center';
-  const L=wrap(ctx,t,w),h=L.length*fs*1.15;ctx.lineWidth=3;ctx.strokeStyle='rgba(0,0,0,.55)';ctx.fillStyle=col||'#fff';
+function stamp(x,y,w,t,col,sz,a){const k=K(),ctx=k.ctx;ctx.save();if(a!=null)ctx.globalAlpha=a;t=String(t);w=Math.max(w,Math.min(190,t.length*2.3));let fs=Math.round((sz||11)*(k.TS?k.TS():1)),L;
+  for(;;){ctx.font=`800 ${fs}px Karla, sans-serif`;L=wrap(ctx,t,w);if(L.length<=4||fs<=8)break;fs--}ctx.textAlign='center';const h=L.length*fs*1.15;ctx.lineWidth=3;ctx.strokeStyle='rgba(0,0,0,.55)';ctx.fillStyle=col||'#fff';
   L.forEach((l,i)=>{const yy=y-h/2+fs*.9+i*fs*1.15;ctx.strokeText(l,x,yy);ctx.fillText(l,x,yy)});ctx.restore()}
 function fillR(x,y,w,h,c){const ctx=K().ctx;ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
 function circ(x,y,r,c,stroke){const ctx=K().ctx;ctx.beginPath();ctx.arc(x,y,r,0,7);if(stroke){ctx.strokeStyle=c;ctx.lineWidth=stroke;ctx.stroke()}else{ctx.fillStyle=c;ctx.fill()}}
@@ -254,5 +258,5 @@ function build(orig,wing){const cfg=DATA[orig.name],M=B[cfg.behavior],k=K();
     front(t){M.front&&M.front(this,t)}};
   return R}
 
-window.SVR={has:n=>!!DATA[n],cfg:n=>DATA[n],build,behaviors:Object.keys(B),uses:()=>Object.assign({},USES),data:DATA};
+window.SVR={riddles:n=>RIDDLES[n],has:n=>!!DATA[n],cfg:n=>DATA[n],build,behaviors:Object.keys(B),uses:()=>Object.assign({},USES),data:DATA};
 })();
