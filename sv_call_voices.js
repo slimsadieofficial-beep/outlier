@@ -52,14 +52,15 @@ const SV_CALL_VOICES = {
   pickSystemVoice(gender = "male") {
     if (!window.speechSynthesis) return null;
     const voices = window.speechSynthesis.getVoices();
-    const enVoices = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith("en"));
-    const pool = enVoices.length ? enVoices : voices;
+    const localEn = voices.filter(v => v.localService && v.lang && v.lang.toLowerCase().startsWith("en"));
+    const pool = localEn.length ? localEn : voices.filter(v => v.localService);
+    const fallbackPool = pool.length ? pool : voices;
 
-    const femaleHints = ["female", "samantha", "victoria", "karen", "moira", "zira", "aria", "jenny", "google us english"];
-    const maleHints = ["male", "daniel", "alex", "fred", "david", "mark", "guy", "google uk english male"];
+    const femaleHints = ["female", "samantha", "victoria", "karen", "moira", "zira", "aria", "jenny"];
+    const maleHints = ["male", "daniel", "alex", "fred", "david", "mark", "guy"];
     const hints = gender === "female" ? femaleHints : maleHints;
 
-    return pool.find(v => hints.some(h => v.name.toLowerCase().includes(h))) || pool[0] || null;
+    return fallbackPool.find(v => hints.some(h => v.name.toLowerCase().includes(h))) || fallbackPool[0] || null;
   },
 
   startStaticBed(level = 0.025) {
