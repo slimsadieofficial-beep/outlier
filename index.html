@@ -8712,7 +8712,10 @@ w0:{v:'s_w0',c:["The last thing she remembers is a bow, a spotlight, and the lig
  w6:{v:'s_w6',c:["Every empty theater keeps one light on.","Something is always standing just outside of it."]},
  w6b:{v:'s_w6b',c:["Opening night. One ticket sold.","The seat folded down before anyone sat in it."]},
  w7:{v:'s_w7',c:["Every case on Hale's board ends at the same photograph.","It has been pinned face down for years. Nobody remembers pinning it."]},
+ bt_pro:{v:'bt_pro'},bt_w1:{v:'bt_w1'},bt_w2:{v:'bt_w2'},bt_w3:{v:'bt_w3'},bt_w4:{v:'bt_w4'},bt_w5:{v:'bt_w5'},bt_w6:{v:'bt_w6'},bt_w6b:{v:'bt_w6b'},bt_w7:{v:'bt_w7'},bt_w8:{v:'bt_w8'},
  fin:{v:'s_fin',c:["One desk. One lamp. One window you can't see through.","Whoever is behind the glass has been waiting for you to sit down."]}};
+/* Run 2 (Behind the Glass) intros: her videos, by section */
+const BTCLIP={ch1:'bt_w1',ch2:'bt_w1',d1:'bt_w2',d2:'bt_w2',d3:'bt_w2',dv1:'bt_w2',m1:'bt_w3',m2:'bt_w3',m3:'bt_w3',cu1:'bt_w3',n0:'bt_w4',c1:'bt_w4',c2:'bt_w4',cr1:'bt_w4',ch3:'bt_w5',as1:'bt_w5',as2:'bt_w5',ch4:'bt_w6',e0:'bt_w6',e1:'bt_w6',e2:'bt_w6',e3:'bt_w6',en0:'bt_w6b',ens1:'bt_w6b',ens2:'bt_w6b',ch5:'bt_w7',rs1:'bt_w7',rs2:'bt_w7',ch6:'bt_w8',fin:'bt_w8'};
 function clipKey(c){if(!c)return null;if(CLIPS[c.id])return c.id;if(c.id==='fin')return'fin';if(c.id==='ens2')return'w6b';const k='w'+(c.wing||0);return CLIPS[k]?k:null}
 function clipPlay(key,done){const C=CLIPS[key];if(!C){done();return}save.clips=save.clips||{};save.clips[key]=1;persist();paused=true;$('pad').hidden=true;
   const el=$('clip'),v=$('clipv'),cap=$('clipcap');el.hidden=false;cap.textContent='';$('clipskip').style.opacity=0;v.style.opacity=0;let fin=false,tt=[];
@@ -8721,12 +8724,12 @@ function clipPlay(key,done){const C=CLIPS[key];if(!C){done();return}save.clips=s
   const type=(t,at)=>{tt.push(setTimeout(()=>{if(fin)return;let i=0;cap.textContent='';const iv=setInterval(()=>{if(fin){clearInterval(iv);return}cap.textContent=t.slice(0,++i);if(i>=t.length)clearInterval(iv)},34);tt.push(iv)},at))};
   v.src='vid/'+C.v+'.mp4';v.muted=!sndOn();v.volume=Math.min(1,sndVol()*.85);v.onended=end;v.onerror=end;
   const p=v.play();if(p&&p.catch)p.catch(()=>{v.muted=true;v.play().catch(end)});setTimeout(()=>{v.style.opacity=1},60);
-  type(C.c[0],C.t?C.t[0]:2000);type(C.c[1],C.t?C.t[1]:9000);tt.push(setTimeout(()=>{$('clipskip').style.opacity=1;el.onclick=end},1500));tt.push(setTimeout(end,21000))}
+  if(C.c){type(C.c[0],C.t?C.t[0]:2000);type(C.c[1],C.t?C.t[1]:9000)}tt.push(setTimeout(()=>{$('clipskip').style.opacity=1;el.onclick=end},1500));tt.push(setTimeout(end,21000))}
 function coldOpen(c,done){const C0=COLD[c.id];if(C0&&!save.noCold)sfx('coldopen');if(!C0||save.noCold){done();return}paused=true;$('pad').hidden=true;const el=$('cold');el.hidden=false;
   $('cdimg').style.backgroundImage=`url(art/${C0[0]}.webp)`;$('cdimg').classList.remove('go');void $('cdimg').offsetWidth;$('cdimg').classList.add('go');
   const k=mystKnown(),last=k[k.length-1];$('cdprev').textContent=last?'LAST TIME: '+NMX(last.know):'';
   $('cdn').textContent=[typeof c.n==='number'?'CHAPTER '+c.n:'',daysLeft()+' DAYS UNTIL APRIL 17'].filter(Boolean).join('  ·  ');$('cdt').textContent=c.t;$('cdl').textContent=NMX(C0[1]);
-  $('cdgo').style.opacity=0;setTimeout(()=>$('cdgo').style.opacity=1,1400);const ck=clipKey(c),cb=$('cdclip');cb.hidden=!(ck&&(save.clips||{})[ck]);cb.onclick=ev=>{ev.stopPropagation();clipPlay(ck,()=>{paused=true;$('pad').hidden=true})};
+  $('cdgo').style.opacity=0;setTimeout(()=>$('cdgo').style.opacity=1,1400);const ck=SV?(BTCLIP[c.id]||null):clipKey(c),cb=$('cdclip');cb.hidden=!(ck&&(save.clips||{})[ck]);cb.onclick=ev=>{ev.stopPropagation();clipPlay(ck,()=>{paused=true;$('pad').hidden=true})};
   el.onclick=()=>{if($('cdgo').style.opacity!=='1')return;el.hidden=true;el.onclick=null;$('pad').hidden=false;paused=false;done()}}
 function cine(t){if(save.noCold||mode!=='play'||!room||room.noplayer||((CHAPTERS[chI]||{}).wing||0)>=8){card(t);return}slog(t,'card');paused=true;const el=$('cine');el.hidden=false;
   $('cnroom').textContent=((CHAPTERS[chI]||{}).t||'').toUpperCase()+'  ·  ROOM '+(ri+1)+' / '+ROOMS.length;$('cntext').textContent=NMX(t);$('cngo').style.opacity=0;setTimeout(()=>$('cngo').style.opacity=1,1100);
@@ -9941,8 +9944,8 @@ function startChapter(c,roomI,freshRun){
   if(SV)setTimeout(()=>btgPhone('wing_enter'),6000);cv.style.filter=SV?'hue-rotate(165deg) saturate(.8) contrast(1.06)':'';
   const go=()=>{loadRoom(roomI||0);mode='play'};const C0=CHAPTERS[c];save.bc=save.bc||{n:0,seen:[]};
   const story=freshRun&&!SV&&(C0.wing||0)<8&&C0.id!=='board'&&!save.done[C0.id];const bc=()=>{if(story&&save.bc.n<BCAST.length){const k=save.bc.n++;save.bc.seen.push(k);persist();bcPlay(k,go)}else go()};
-  const intro=!SV&&(C0.wing||0)<8&&C0.id!=='board'&&!!COLD[C0.id];const ck=!SV?clipKey(C0):null,first=ck&&!(save.clips||{})[ck];
-  const co=()=>intro?coldOpen(C0,bc):bc(),go2=()=>first?clipPlay(ck,co):co();
+  const intro=!SV&&(C0.wing||0)<8&&C0.id!=='board'&&!!COLD[C0.id];const ck=!SV?clipKey(C0):(BTCLIP[C0.id]||null),first=ck&&!(save.clips||{})[ck];
+  const co=()=>intro?coldOpen(C0,bc):bc(),go2=()=>{const q=[];if(SV&&!(save.clips||{}).bt_pro)q.push('bt_pro');if(first)q.push(ck);const nx=()=>q.length?clipPlay(q.shift(),nx):co();nx()};
   const nm=()=>{if(save.name===undefined){$('pad').hidden=true;askName(()=>{$('pad').hidden=false;go2()})}else go2()};nm();
 }
 $('bMap').onclick=()=>fadeTo(()=>showHub());
