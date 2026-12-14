@@ -4,14 +4,14 @@
 //   They live in their own cache, so updating the game doesn't re-download them.
 // - Videos answer "range" requests, which iPhones need to play video offline.
 // Nothing is ever sent anywhere.
-const CORE_CACHE = 'outlier-core-v101';
+const CORE_CACHE = 'outlier-core-v102';
 const MEDIA_CACHE = 'outlier-media-v3';
 const CORE = ['./', 'index.html', 'sv_replay_engine.js', 'sv_wing1.js', 'sv_wing2.js', 'sv_wing3.js', 'sv_questions_wing3.js', 'sv_wing4.js', 'mirror_wing4_mirror_district.js', 'sv_wing5.js', 'sv_questions_wing5.js', 'mirror_wing6_night_shift.js', 'sv_wing6.js', 'sv_questions_wing6.js', 'mirror_wing7_ensemble.js', 'sv_wing7.js', 'sv_questions_wing7.js', 'sv_wing8.js', 'sv_questions_wing8.js', 'btg_research_exam_pack.js', 'btg_phone_data.js', 'sv_call_voices.js', 'ipad_fix.js', 'manifest.webmanifest', 'icon-180.png', 'icon-512.png'];
 const FONTS = ['karla-latin-400-normal', 'karla-latin-600-normal', 'karla-latin-700-normal', 'karla-latin-800-normal',
   'cormorant-garamond-latin-600-normal', 'cormorant-garamond-latin-700-normal',
   'cormorant-garamond-latin-600-italic', 'cormorant-garamond-latin-700-italic'].map(f => 'fonts/' + f + '.woff2');
 // Behind the Glass intro videos (Run 2): saved offline on install.
-const BTG_VIDS = ['bt_pro', 'bt_w1', 'bt_w2', 'bt_w3', 'bt_w4', 'bt_w5', 'bt_w6', 'bt_w6b', 'bt_w7', 'bt_w8'].map(v => 'vid/' + v + '.mp4');
+const BTG_VIDS = ['bt_pro', 'bt_w1', 'bt_w2', 'bt_w3', 'bt_w4', 'bt_w5', 'bt_w6', 'bt_w6b', 'bt_w7', 'bt_w8'].map(v => 'vid/' + v + '.mp4').concat(['pro', 'w1', 'w2', 'w3', 'w4', 'w5', 'w6', 'w7', 'w8'].map(v => 'art/btgi_' + v + '.webp'));
 // The full list of pictures and videos is sent by the game page itself (see mediaSync in index.html),
 // so new files are saved offline automatically once they're listed in the game.
 
