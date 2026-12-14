@@ -9699,7 +9699,7 @@ function btgFor(c){const C=CHAPTERS[c],cfg=BTG[C.id];if(!cfg)return null;const w
  const R={name:'btg_'+C.id,btg:1,btgCh:C.id,btgArt:btgArtFor(c),w:M.w||1500,spawn:60,c0:pal[0],c1:'#06080a',pal,cfg,M,wingN:wing,
   card:'Behind the glass. Same room, harder questions. This time the answers are the pieces.',
   hints:['No hints behind the glass.'],
-  init(){for(const k of ['g','flip','fa','k','a','b','LX','lc','h','off','aim','ph'])delete this[k];this.r=0;this.solved=!!save.run['btg_'+C.id];if(this.solved)this.r=cfg.q.length;this.red=!(save.sv&&save.sv.btg&&save.sv.btg[C.id]);this.lock=0;this.fb=0;this.flash=0;this.pflip=0;this.th=trig([[70,M.tip]]);this.newRound()},
+  init(){for(const k of ['g','flip','fa','k','a','b','LX','lc','h','off','aim','ph'])delete this[k];this.r=0;this.solved=!!save.run['btg_'+C.id];if(this.solved)this.r=cfg.q.length;this.red=!(save.sv&&save.sv.btg&&save.sv.btg[C.id]);this.lock=0;this.fb=0;this.flash=0;this.pflip=0;this.th=trig([[70,M.tip]]);this.newRound();setTimeout(()=>sfx('intercomclick'),350);const me=this;clearTimeout(window.__btgKnock);if(!this.solved)window.__btgKnock=setTimeout(()=>{if(room===me&&!me.solved&&!paused)sfx('glasstap')},26000)},
   Q(qi){return cfg.q[Math.min(qi==null?this.r:qi,cfg.q.length-1)]},
   newRound(){const q=this.Q();this.ord=btgShuf((q.o||[]).length);this.prog=[];M.init&&M.init(this)},
   opt(j,qi){const q=this.Q(qi);return q.o[(qi==null?this.ord:this.ordB)[j]]},
@@ -9709,8 +9709,8 @@ function btgFor(c){const C=CHAPTERS[c],cfg=BTG[C.id];if(!cfg)return null;const w
   step(j){if(this.solved||this.lock)return false;if(this.prog.includes(j))return false;if(this.ord[j]===this.prog.length){this.prog.push(j);sfx('lever');if(this.prog.length>=this.Q().o.length)this.win();return true}this.lose();this.prog=[];return false},
   win(qi){const q=this.Q(qi);sfx('lock');this.flash=40;think(q.w,9500);this.r=qi==null?this.r+1:Math.max(this.r,qi+1);if(this.r>=cfg.q.length)this.solve();else{this.lock=70}},
   lose(qi,txt){missed(.6);sfx('buzz');this.fb=40;think(txt||('Defensible. Not the best. '+(this.Q(qi).n||'')),7000)},
-  solve(){this.solved=true;this.lock=0;save.run['btg_'+C.id]=1;persist();M.onSolve&&M.onSolve(this);setTimeout(()=>{if(room===this)card('ECHO · '+cfg.e[0]+', 04:17: “'+cfg.e[1]+'”')},2600)},
-  takeRed(){save.sv=save.sv||{found:{},gate:{}};save.sv.btg=save.sv.btg||{};if(save.sv.btg[C.id])return;save.sv.btg[C.id]=1;this.red=false;const n=Object.keys(save.sv.btg).length,log=BTG_LOGS[Math.min(n,BTG_LOGS.length)-1];persist();sfx('page');msgLog('Booth 4',log,'frag');btgPhone('red_object');think(cfg.red?(cfg.red.name+', still warm. A slip of paper is folded around it. '+cfg.red.log):('A red '+BTGRED[(n-1)%BTGRED.length]+', still warm. A slip of paper is folded around it. '+log),14000)},
+  solve(){this.solved=true;this.lock=0;save.run['btg_'+C.id]=1;persist();setTimeout(()=>sfx('intercomclick'),1200);M.onSolve&&M.onSolve(this);setTimeout(()=>{if(room===this)card('ECHO · '+cfg.e[0]+', 04:17: “'+cfg.e[1]+'”')},2600)},
+  takeRed(){save.sv=save.sv||{found:{},gate:{}};save.sv.btg=save.sv.btg||{};if(save.sv.btg[C.id])return;save.sv.btg[C.id]=1;this.red=false;const n=Object.keys(save.sv.btg).length,log=BTG_LOGS[Math.min(n,BTG_LOGS.length)-1];persist();sfx('page');setTimeout(()=>sfx('glasstap'),900);msgLog('Booth 4',log,'frag');btgPhone('red_object');think(cfg.red?(cfg.red.name+', still warm. A slip of paper is folded around it. '+cfg.red.log):('A red '+BTGRED[(n-1)%BTGRED.length]+', still warm. A slip of paper is folded around it. '+log),14000)},
   exitOpen(){return this.solved},
   movers(){return M.movers?M.movers(this):[]},
   solids(){return M.solids?M.solids(this):solidsOf([[0,this.w]])},
@@ -10014,7 +10014,7 @@ function sndVol(){return {l:.35,m:.65,h:1}[SET().vol||'m']}
 function auInit(){if(AU.ctx)return AU.ctx;const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;try{try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
   const c=new C();AU.ctx=c;AU.m=c.createGain();AU.m.connect(c.destination);
   const comp=c.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=4;comp.connect(AU.m);
-  AU.fx=c.createGain();AU.fx.connect(comp);AU.amb=c.createGain();AU.amb.gain.value=.32;AU.amb.connect(comp);AU.mus=c.createGain();AU.mus.gain.value=.55;AU.mus.connect(comp);AU.call=c.createGain();AU.call.connect(comp);
+  AU.fx=c.createGain();AU.fx.connect(comp);AU.amb=c.createGain();AU.amb.gain.value=.32;AU.ambLP=c.createBiquadFilter();AU.ambLP.type='lowpass';AU.ambLP.Q.value=.707;AU.ambLP.frequency.value=Math.min(20000,c.sampleRate/2-100);AU.amb.connect(AU.ambLP);AU.ambLP.connect(comp);AU.mus=c.createGain();AU.mus.gain.value=.55;AU.mus.connect(comp);AU.call=c.createGain();AU.call.connect(comp);
   const L=c.sampleRate*2.6,ir=c.createBuffer(2,L,c.sampleRate);for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<L;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/L,2.6)}
   AU.rev=c.createConvolver();AU.rev.buffer=ir;const rg=c.createGain();rg.gain.value=.45;AU.rev.connect(rg);rg.connect(comp);auVol();return c}catch(e){return null}}
 function auVol(){if(!AU.ctx)return;const s=SET();AU.m.gain.setTargetAtTime(sndOn()?sndVol():0,AU.ctx.currentTime,.05);AU.amb.gain.setTargetAtTime(s.ambOn===false?0:.32,AU.ctx.currentTime,.3)}
@@ -10060,7 +10060,11 @@ const SYN={
  switch(t){anoise(t,{type:'lowpass',f:900,r:.06,v:.45});anoise(t+.07,{f:2600,q:5,r:.04,v:.3})},
  arrive(t){atone(1568,t,{r:.7,v:.1,rev:.3});atone(2349,t,{r:.5,v:.04,rev:.3})},
  wrongplatform(t){atone(147,t,{type:'sawtooth',a:.05,h:.8,r:.3,v:.05});atone(156,t,{type:'sawtooth',a:.05,h:.8,r:.3,v:.05})},
- breath(t){anoise(t,{type:'bandpass',f:900,q:.9,a:.35,h:.25,r:.5,v:.07,bus:AU.call})}};
+ breath(t){anoise(t,{type:'bandpass',f:900,q:.9,a:.35,h:.25,r:.5,v:.07,bus:AU.call})},
+ intercomclick(t){anoise(t,{type:'highpass',f:2600,q:.7,a:.001,h:.004,r:.02,v:.5});atone(180,t,{type:'square',a:.001,h:.006,r:.03,v:.07,f2:90});anoise(t+.034,{f:1800,q:4,a:.001,h:.003,r:.025,v:.32});anoise(t+.05,{f:5200,q:.4,a:.02,h:.14,r:.18,v:.025})},
+ glasstap(t){for(let k=0;k<2;k++){const s=t+k*.17;atone(150,s,{a:.002,h:.01,r:.1,v:.34,f2:105});anoise(s,{type:'lowpass',f:650,a:.001,h:.008,r:.07,v:.34});atone(1850,s,{a:.001,h:.002,r:.14,v:.018,rev:.15})}}};
+/* Run 2 only: muffle ambient room tone through the two-way glass inside Behind the Glass booths */
+setInterval(()=>{try{if(!AU.ctx||!AU.ambLP)return;const on=mode==='play'&&room&&room.btg;const f=on?550:Math.min(20000,AU.ctx.sampleRate/2-100);if(Math.abs(AU.ambLP.frequency.value-f)>5)AU.ambLP.frequency.setTargetAtTime(f,AU.ctx.currentTime,.25)}catch(e){}},400);
 function sfx(n,o){try{if(!sndOn())return;const c=auInit();if(!c||c.state!=='running')return;const now=c.currentTime;if(AU.last[n]&&now-AU.last[n]<({right:1.2,streak:.8,wrong:1.2,switch:.3,pour:.4}[n]||.05))return;AU.last[n]=now;
   if(n==='ring'){if(o&&o.loop)ringStart();return}if(n==='dark')n='lightsout';const FF=(FXFILES[n]||[]).filter(sndHas);const sc=SET().scare||'full';
   if(n==='stinger'){if(sc==='off')return;if(FF.length&&Math.random()<.5){sndPlay(FF[Math.floor(Math.random()*FF.length)],AU.fx,sc==='gentle'?.45:1);return}SYN.stinger(now,o&&o.n);return}
