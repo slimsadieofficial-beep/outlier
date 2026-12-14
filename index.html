@@ -45,7 +45,7 @@ h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;margin:0
 .phreps{display:flex;flex-direction:column;gap:6px;margin:10px 4px 4px}.phreps button{font:inherit;font-size:.9em;text-align:left;padding:8px 11px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(120,140,255,.18);color:#fff;cursor:pointer}
 #album{background:#0D0F14;opacity:1;z-index:40}#alList{max-height:70vh;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain}
 </style>
-<style id="mgfix">#juice,#juice *,.jp{pointer-events:none}#card[hidden],#thought[hidden]{pointer-events:none}.ov:not([hidden]),#brew:not([hidden]),#trk:not([hidden]),#rare:not([hidden]){z-index:20}#album{z-index:40}body.mgopen #pad{visibility:hidden;pointer-events:none}#trk button,#brew button,.ov button,#rare button{pointer-events:auto;touch-action:manipulation}</style>
+<style id="mgfix">#juice,#juice *,.jp{pointer-events:none}#card[hidden],#thought[hidden]{pointer-events:none}.ov:not([hidden]),#brew:not([hidden]),#trk:not([hidden]),#rare:not([hidden]){z-index:20}#album{z-index:40}body.mgopen #pad{visibility:hidden;pointer-events:none}#trk button,#brew button,.ov button,#rare button{pointer-events:auto;touch-action:manipulation}#burn{position:fixed!important;inset:0!important;z-index:9600!important;opacity:1!important;background-color:#ffd6e8!important;width:auto!important;height:auto!important;zoom:1!important}#bnList{max-height:75dvh!important;max-height:75vh!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch!important;touch-action:pan-y!important;overscroll-behavior:contain!important}body.sv #card.on::after,body.sv #thought.on:not(.pin)::after{content:'tap to continue';display:block;margin-top:6px;font:700 10px Karla,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.6;font-style:normal}body.sv #card.on,body.sv #thought.on{pointer-events:auto}</style>
 </head>
 <body>
 <div id="box">
@@ -9134,7 +9134,7 @@ function burnText(f){return [f.t,f.what,f.ex,f.why,f.trap].join(' ').replace(/<[
 function burnCheck(quiet){save.burn=save.burn||{};const txt=(save.files||[]).map(id=>{const f=FILES.find(x=>x.id===id);return f?burnText(f):''}).join(' ');let n=0;
   for(const b of BURN)if(!save.burn[b.id]&&b.k.test(txt)){save.burn[b.id]=Date.now();n++}if(n){persist();if(!quiet)setTimeout(()=>toast('📓 '+(n>1?n+' new Burn Book pages':'New Burn Book page')),900)}}
 function burnBonus(){save.burn=save.burn||{};const L=BURN.filter(b=>!save.burn[b.id]);if(!L.length)return;const b=L[Math.floor(Math.random()*L.length)];save.burn[b.id]=Date.now();persist();toast('📓 Someone wrote in the Burn Book: '+b.n)}
-function burnOpen(){sfx('page');save.burn=save.burn||{};burnCheck(true);const el=$('burn');el.hidden=false;const got=BURN.filter(b=>save.burn[b.id]).length;
+function burnOpen(){sfx('page');save.burn=save.burn||{};try{burnCheck(true)}catch(e){}const el=$('burn');if(el.parentElement!==document.body)document.body.appendChild(el);el.hidden=false;const got=BURN.filter(b=>save.burn[b.id]).length;
   $('bnList').innerHTML=`<p class="bnc">${got} of ${BURN.length} pages. New pages appear when your case files mention someone, or on big streaks.</p>`+BURN.map((b,i)=>save.burn[b.id]?`<div class="bnp${save.burn[b.id]>(save.burnSeen||0)?' new':''}" style="--r:${(i%5-2)*.6}deg;--i:${i}"><b>${b.n}</b><p>${b.g}</p></div>`:`<div class="bnp lk" style="--r:${(i%5-2)*.6}deg;--i:${i}"><b>████████</b><p>This page is torn out. Keep going.</p></div>`).join('');
   $('bnX').onclick=()=>{el.hidden=true};save.burnSeen=Date.now();persist();sfx('page')}
 
@@ -9942,7 +9942,7 @@ function startChapter(c,roomI,freshRun){
   chI=c;{const bt=SV&&BTG[CHAPTERS[c].id]&&btgFor(c);ROOMS=bt?[bt,...CHAPTERS[c].rooms]:CHAPTERS[c].rooms;if(SV&&window.SVR)ROOMS=ROOMS.map(r=>r&&!r.btg&&SVR.has(r.name,CHAPTERS[c].id)?SVR.build(r,CHAPTERS[c].wing||0,CHAPTERS[c].id):r)}try{box.dataset.wing=String(CHAPTERS[c].wing||0)}catch(e){}
   if(freshRun)save.run={};save.active=true;save.ch=c;save.chId=CHAPTERS[c].id;persist();
   $('hub').hidden=true;$('hud').hidden=false;$('pad').hidden=false;$('notebook').hidden=true;
-  if(SV)setTimeout(()=>btgPhone('wing_enter'),6000);cv.style.filter=SV?'hue-rotate(165deg) saturate(.8) contrast(1.06)':'';
+  if(SV)setTimeout(()=>btgPhone('wing_enter'),6000);document.body.classList.toggle('sv',!!SV);cv.style.filter=SV?'hue-rotate(165deg) saturate(.8) contrast(1.06)':'';
   const go=()=>{loadRoom(roomI||0);mode='play'};const C0=CHAPTERS[c];save.bc=save.bc||{n:0,seen:[]};
   const story=freshRun&&!SV&&(C0.wing||0)<8&&C0.id!=='board'&&!save.done[C0.id];const bc=()=>{if(story&&save.bc.n<BCAST.length){const k=save.bc.n++;save.bc.seen.push(k);persist();bcPlay(k,go)}else go()};
   const intro=(C0.wing||0)<8&&C0.id!=='board'&&(SV?!!BTCOLD[BTCLIP[C0.id]]:!!COLD[C0.id]);const ck=!SV?clipKey(C0):(BTCLIP[C0.id]||null),first=ck&&!(save.clips||{})[ck];
@@ -10261,8 +10261,8 @@ try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hos
 const SEL='.ov,#brew,#trk,#rare';function chk(){let o=false;document.querySelectorAll(SEL).forEach(el=>{if(!el.hidden&&el.offsetParent!==null)o=true});document.body.classList.toggle('mgopen',o)}
 const mo=new MutationObserver(chk);document.querySelectorAll(SEL).forEach(el=>mo.observe(el,{attributes:true,attributeFilter:['hidden','class','style']}));chk();
 const last=new WeakMap();let d=null;
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button,[data-act]');if(b)last.set(b,performance.now())},true);
-document.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch'){d=null;return}const b=e.target.closest&&e.target.closest('button,[data-act]');d=(b&&!b.disabled&&!b.closest('#pad'))?{b,x:e.clientX,y:e.clientY,id:e.pointerId,t:performance.now()}:null},true);
+const TSEL='button,[data-act],#card.on,#thought.on,#cine,#clip,#cold';document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest(TSEL);if(b)last.set(b,performance.now())},true);
+document.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch'){d=null;return}const b=e.target.closest&&e.target.closest(TSEL);d=(b&&!b.disabled&&!b.closest('#pad'))?{b,x:e.clientX,y:e.clientY,id:e.pointerId,t:performance.now()}:null},true);
 document.addEventListener('pointercancel',()=>{d=null},true);
 document.addEventListener('pointerup',e=>{if(!d||e.pointerId!==d.id)return;const o=d;d=null;if(Math.hypot(e.clientX-o.x,e.clientY-o.y)>=12)return;setTimeout(()=>{if((last.get(o.b)||0)>=o.t||!o.b.isConnected||o.b.disabled)return;last.set(o.b,performance.now());o.b.click()},250)},true);
 })()</script>
