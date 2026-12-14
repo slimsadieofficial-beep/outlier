@@ -45,6 +45,7 @@ h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;margin:0
 .phreps{display:flex;flex-direction:column;gap:6px;margin:10px 4px 4px}.phreps button{font:inherit;font-size:.9em;text-align:left;padding:8px 11px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(120,140,255,.18);color:#fff;cursor:pointer}
 #album{background:#0D0F14;opacity:1;z-index:40}#alList{max-height:70vh;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain}
 </style>
+<style id="mgfix">#juice,#juice *,.jp{pointer-events:none}#card[hidden],#thought[hidden]{pointer-events:none}.ov:not([hidden]),#brew:not([hidden]),#trk:not([hidden]),#rare:not([hidden]){z-index:20}#album{z-index:40}body.mgopen #pad{visibility:hidden;pointer-events:none}#trk button,#brew button,.ov button,#rare button{pointer-events:auto;touch-action:manipulation}</style>
 </head>
 <body>
 <div id="box">
@@ -10247,5 +10248,15 @@ try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hos
 </script>
 
 <script>addEventListener('pointerdown',function u(){removeEventListener('pointerdown',u,true);try{const t=new SpeechSynthesisUtterance(' ');t.volume=0;speechSynthesis.speak(t)}catch(e){}try{SV_CALL_VOICES.initAudio()}catch(e){}},true)</script>
+<script src="./ipad_fix.js"></script>
+<script>/* mini-game guard + iPad tap bridge */(function(){
+const SEL='.ov,#brew,#trk,#rare';function chk(){let o=false;document.querySelectorAll(SEL).forEach(el=>{if(!el.hidden&&el.offsetParent!==null)o=true});document.body.classList.toggle('mgopen',o)}
+const mo=new MutationObserver(chk);document.querySelectorAll(SEL).forEach(el=>mo.observe(el,{attributes:true,attributeFilter:['hidden','class','style']}));chk();
+const last=new WeakMap();let d=null;
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button,[data-act]');if(b)last.set(b,performance.now())},true);
+document.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch'){d=null;return}const b=e.target.closest&&e.target.closest('button,[data-act]');d=(b&&!b.disabled&&!b.closest('#pad'))?{b,x:e.clientX,y:e.clientY,id:e.pointerId,t:performance.now()}:null},true);
+document.addEventListener('pointercancel',()=>{d=null},true);
+document.addEventListener('pointerup',e=>{if(!d||e.pointerId!==d.id)return;const o=d;d=null;if(Math.hypot(e.clientX-o.x,e.clientY-o.y)>=12)return;setTimeout(()=>{if((last.get(o.b)||0)>=o.t||!o.b.isConnected||o.b.disabled)return;last.set(o.b,performance.now());o.b.click()},250)},true);
+})()</script>
 </body>
 </html>
