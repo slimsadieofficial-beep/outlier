@@ -380,26 +380,7 @@ details.say{margin-top:8px;border:1px dashed rgba(214,51,108,.6);border-radius:1
 </div>
 </div>
 
-<script src="sv_replay_engine.js"></script>
-<script src="sv_wing1.js"></script>
-<script src="sv_wing2.js"></script>
-<script src="sv_wing3.js"></script>
-<script src="sv_questions_wing3.js"></script>
-<script src="sv_wing4.js"></script>
-<script src="mirror_wing4_mirror_district.js"></script>
-<script src="sv_wing5.js"></script>
-<script src="sv_questions_wing5.js"></script>
-<script src="mirror_wing6_night_shift.js"></script>
-<script src="sv_wing6.js"></script>
-<script src="sv_questions_wing6.js"></script>
-<script src="mirror_wing7_ensemble.js"></script>
-<script src="sv_wing7.js"></script>
-<script src="sv_questions_wing7.js"></script>
-<script src="sv_wing8.js"></script>
-<script src="sv_questions_wing8.js"></script>
-<script src="btg_research_exam_pack.js"></script>
-<script src="btg_phone_data.js"></script>
-<script src="sv_call_voices.js"></script>
+<script src="glass_bundle.js"></script>
 <script>
 {
 /* ================= setup ================= */
@@ -8737,7 +8718,7 @@ w0:{v:'s_w0',c:["The last thing she remembers is a bow, a spotlight, and the lig
  fin:{v:'s_fin',c:["One desk. One lamp. One window you can't see through.","Whoever is behind the glass has been waiting for you to sit down."]}};
 /* Run 2 (Behind the Glass) intros: her videos, by section */
 const BTCLIP={dxz:'bt_dxz',dx4:'bt_dx4',g1:'bt_g',g2:'bt_g2',g3:'bt_g3',g4:'bt_g4',cn1:'bt_cn1',cn2:'bt_cn2',dx0:'bt_dx0',dx2:'bt_dx2',dx3:'bt_dx3',dx5:'bt_dx5',dx6:'bt_dx6',dx7:'bt_dx7',ch1:'bt_w1',ch2:'bt_w1',d1:'bt_w2',d2:'bt_d2',d3:'bt_d3',dv1:'bt_dv1',m1:'bt_w3',m2:'bt_m2',m3:'bt_w3',cu1:'bt_w3',n0:'bt_w4',c1:'bt_w4',c2:'bt_c2',cr1:'bt_w4',ch3:'bt_w5',as1:'bt_w5',as2:'bt_w5',ch4:'bt_w6',e0:'bt_w6',e1:'bt_w6',e2:'bt_w6',e3:'bt_w6',en0:'bt_w6b',ens1:'bt_w6b',ens2:'bt_w6b',ch5:'bt_w7',rs1:'bt_w7',rs2:'bt_w7',ch6:'bt_w8',fin:'bt_w8'};
-const BTCOLD={"bt_g2":["btgi_g2","Thoughts, feelings, behavior. Watch which one he blames."],"bt_g3":["btgi_g3","Every family keeps a basement. Count the generations."],"bt_g4":["btgi_g4","Termination is planned. Abandonment isn't."],"bt_d2":["btgi_d2","Watch what she can do at seven. Then at twelve."],"bt_d3":["btgi_d3","The upper floors keep a different time. So does grief."],"bt_dv1":["btgi_dv1","Grown up, measured, still reflected. Be gentle at the mirror."],"bt_m2":["btgi_m2","The same street from every window. None of them wrong."],"bt_c2":["btgi_c2","Every shift ends. Every choice keeps a schedule."],"bt_dx4":["btgi_dx4","Count the criteria. Then count the months."],"bt_dxz":["btgi_dxz","Session zero. Everything starts with intake."],"bt_g":["btgi_g","Same sessions. This time you're the one taking notes."],"bt_cn1":["btgi_cn1","Every family has a seating chart. Someone always drew it."],"bt_cn2":["btgi_cn2","Stay on the line. That's the whole job."],"bt_dx0":["btgi_dx0","Sadness isn't the whole story. Duration is."],"bt_dx2":["btgi_dx2","Listen for criterion A. Then check the calendar."],"bt_dx3":["btgi_dx3","Some clocks stop. Some people stop with them."],"bt_dx5":["btgi_dx5","Before age 12, in two settings. The rules matter."],"bt_dx6":["btgi_dx6","Enduring, inflexible, everywhere. That's the cluster."],"bt_dx7":["btgi_dx7","Count the days. Four or seven changes everything."],"bt_pro":["btgi_pro","Two chairs on the other side. One of them is yours now.","Booth 4"],"bt_w1": ["btgi_w1", "You signed every one of these in. Now see what they kept."], "bt_w2": ["btgi_w2", "Same house. The other side of it."], "bt_w3": ["btgi_w3", "Down here, the reflection gets to answer first."], "bt_w4": ["btgi_w4", "Every choice you made is on file. So is every one you didn't."], "bt_w5": ["btgi_w5", "Nothing in the archive was ever thrown out. Including you."], "bt_w6": ["btgi_w6", "The board is in session. The witness is behind the glass."], "bt_w6b": ["btgi_w6", "Same circle. One more chair than there are people."], "bt_w7": ["btgi_w7", "The numbers remember every run. Even the ones you'd take back."], "bt_w8": ["btgi_w8", "The far end of the curve. Nobody comes out here by accident."]};
+const BTCOLD={"bt_g2":["btgi_g","Thoughts, feelings, behavior. Watch which one he blames."],"bt_g3":["btgi_g","Every family keeps a basement. Count the generations."],"bt_g4":["btgi_g","Termination is planned. Abandonment isn't."],"bt_d2":["btgi_w2","Watch what she can do at seven. Then at twelve."],"bt_d3":["btgi_w2","The upper floors keep a different time. So does grief."],"bt_dv1":["btgi_w2","Grown up, measured, still reflected. Be gentle at the mirror."],"bt_m2":["btgi_w3","The same street from every window. None of them wrong."],"bt_c2":["btgi_w4","Every shift ends. Every choice keeps a schedule."],"bt_dx4":["btgi_w8","Count the criteria. Then count the months."],"bt_dxz":["btgi_pro","Session zero. Everything starts with intake."],"bt_g":["btgi_g","Same sessions. This time you're the one taking notes."],"bt_cn1":["btgi_cn1","Every family has a seating chart. Someone always drew it."],"bt_cn2":["btgi_cn2","Stay on the line. That's the whole job."],"bt_dx0":["btgi_dx0","Sadness isn't the whole story. Duration is."],"bt_dx2":["btgi_dx2","Listen for criterion A. Then check the calendar."],"bt_dx3":["btgi_dx3","Some clocks stop. Some people stop with them."],"bt_dx5":["btgi_dx5","Before age 12, in two settings. The rules matter."],"bt_dx6":["btgi_dx6","Enduring, inflexible, everywhere. That's the cluster."],"bt_dx7":["btgi_dx7","Count the days. Four or seven changes everything."],"bt_pro":["btgi_pro","Two chairs on the other side. One of them is yours now.","Booth 4"],"bt_w1": ["btgi_w1", "You signed every one of these in. Now see what they kept."], "bt_w2": ["btgi_w2", "Same house. The other side of it."], "bt_w3": ["btgi_w3", "Down here, the reflection gets to answer first."], "bt_w4": ["btgi_w4", "Every choice you made is on file. So is every one you didn't."], "bt_w5": ["btgi_w5", "Nothing in the archive was ever thrown out. Including you."], "bt_w6": ["btgi_w6", "The board is in session. The witness is behind the glass."], "bt_w6b": ["btgi_w6", "Same circle. One more chair than there are people."], "bt_w7": ["btgi_w7", "The numbers remember every run. Even the ones you'd take back."], "bt_w8": ["btgi_w8", "The far end of the curve. Nobody comes out here by accident."]};
 function clipKey(c){if(!c)return null;if(CLIPS[c.id])return c.id;if(c.id==='fin')return'fin';if(c.id==='ens2')return'w6b';const k='w'+(c.wing||0);return CLIPS[k]?k:null}
 function clipPlay(key,done){const C=CLIPS[key];if(!C){done();return}save.clips=save.clips||{};save.clips[key]=1;persist();paused=true;$('pad').hidden=true;
   const el=$('clip'),v=$('clipv'),cap=$('clipcap');el.hidden=false;cap.textContent='';$('clipskip').style.opacity=0;v.style.opacity=0;let fin=false,tt=[];
