@@ -9577,6 +9577,255 @@ setInterval(()=>{try{const g=$('spGaze'),r=$('spReset');if(!g||!r)return;const o
   if(!g.onclick)g.onclick=()=>{if(room&&room===SPR.narrator){room.gazeLock=!room.gazeLock;if(room.gazeLock)P.face=1;try{sfx('glasstap')}catch(e){}ripple(P.x+11,P.y,'160,230,255')}};
   if(!r.onclick)r.onclick=()=>{if(room&&room===SPR.marionette){room.reset0(false);try{sfx('lever')}catch(e){}ripple(225,FLOOR-40,'155,231,176');think('Every thread is whole again. The shears are back on the tray.',3500)}}}catch(e){}},250);
 
+/* ===================== BOOTH 4 OBSERVER ROOMS (Behind the Glass only)
+   16 rooms, 2 per CPCE wing. You are in the booth: a console at the bottom, a one-way window into the wing's room.
+   Each room: a booth task you do with the console -> it opens one question card -> 3 rounds -> the booth door unlocks. */
+const B4X=360,B4Y=84,B4W=780;function B4H(){return FLOOR-B4Y-150}
+function b4Box(t,x,y,w,txt,col){rr(x-w/2,y-16,w,24,5,'rgba(10,12,16,.86)');ctx.strokeStyle=col||'rgba(160,230,255,.5)';ctx.lineWidth=1.5;ctx.strokeRect(x-w/2+.5,y-15.5,w-1,23);sign(x,y+1,txt,9,col||'#cfe8f2')}
+function b4Key(x,lab,on,col){rr(x-26,FLOOR-96,52,30,6,on?(col||'#9be7b0'):'#2a2e36');ctx.strokeStyle='rgba(255,255,255,.25)';ctx.strokeRect(x-25.5,FLOOR-95.5,51,29);sign(x,FLOOR-76,lab,8,on?'#10141a':'#e8e0d0')}
+function b4Room(C,S){const Q=C.qs;return spRoom(Object.assign({art:'b_x_supervision',dim:.62,w:1500,b4:C.b4||'The glass only works one way. She checked twice.'},C),Object.assign({},S,{
+  init(){this.k=save.run['pz_'+C.name]?Q.length:0;this.pend=0;this.fx=[];S.init.call(this)},
+  items(){const r=S.items.call(this);if(this.pend)r.unshift({x:1180,y:FLOOR-90,act:()=>this.ask()});return r},
+  target(){return this.pend?[1180,FLOOR-90]:(S.target?S.target.call(this):null)},
+  mid(t){const F=FLOOR,H2=B4H(),im=art(C.win);rr(B4X-14,B4Y-14,B4W+28,H2+28,8,'#1a1c22');ctx.save();ctx.beginPath();ctx.rect(B4X,B4Y,B4W,H2);ctx.clip();
+    if(im){const sc=Math.max(B4W/im.width,H2/im.height);ctx.globalAlpha=.9;ctx.drawImage(im,B4X+(B4W-im.width*sc)/2,B4Y+(H2-im.height*sc)/2,im.width*sc,im.height*sc);ctx.globalAlpha=1}else rect(B4X,B4Y,B4W,H2,'#22303a');
+    S.scene&&S.scene.call(this,t,B4X,B4Y,B4W,H2);ctx.fillStyle='rgba(120,200,230,.08)';ctx.fillRect(B4X,B4Y,B4W,H2);ctx.globalCompositeOperation='lighter';ctx.fillStyle='rgba(255,255,255,.05)';ctx.beginPath();ctx.moveTo(B4X+60,B4Y);ctx.lineTo(B4X+180,B4Y);ctx.lineTo(B4X+80,B4Y+H2);ctx.lineTo(B4X-40,B4Y+H2);ctx.fill();ctx.restore();
+    sign(B4X+B4W-60,B4Y+H2+8,'BOOTH 4 · ONE-WAY',8,'rgba(160,230,255,.6)');rr(300,F-62,920,62,4,'#2a2420');rect(300,F-62,920,4,'#4a3c30');
+    for(let i=0;i<Q.length;i++)rr(312+i*22,F-52,14,8,2,i<this.k?'#9be7b0':'rgba(255,255,255,.15)');S.mid.call(this,t);
+    if(this.pend){glowDot(1180,F-90,26,'rgba(255,209,102,.5)');b4Key(1180,'LOG IT',1,'#ffd166')}
+    if(this.k>=Q.length){rr(1300,F-130,56,130,4,'#2f8a4a');sign(1328,F-140,'OUT',9,'#9be7b0')}spFlakesDraw(this.fx)},
+  update(){S.update&&S.update.call(this);if(this.k>=Q.length&&P.x>1250&&P.on)this.solve()},
+  ok1(){this.pend=1;try{sfx('typebell')}catch(e){}ripple(750,B4Y+B4H()/2,'155,231,176');spFlakes(this.fx,750,B4Y+40,'#bfefff',10);this.ask()},
+  ask(){spSeq(C.head||'BOOTH 4 LOG',[Q[this.k]],0,()=>{this.pend=0;this.k++;S.next&&S.next.call(this);if(this.k>=Q.length)setTimeout(()=>{if(room===this)think('The booth door clicks. Logged, signed, filed.',4000)},2600)})}}))}
+function b4Miss(msg){try{sfx('rattle')}catch(e){}ripple(P.x+11,P.y+10,'150,150,160');if(msg)think(msg,3200)}
+const B4R={};
+
+/* ---------- ASSESSMENT ---------- */
+B4R.as1=b4Room({name:'ob_tally',win:'b_x_examroom',files:[],t:'The Tally Clicker',ttl:'BOOTH 4 · THE TALLY CLICKER · BEHAVIORAL OBSERVATION',head:'BOOTH 4 · OBSERVATION LOG',
+ card:"Through the glass, a man taps his pen while he takes a test. Booth 4 wants a count. Click the tally every time the pen comes down, and only then.",
+ hints:['Stand at the clicker and tap it the moment you see the pen flash. Four clean counts fill the round.','Tapping between flashes just rattles. It never erases a count.','Event (frequency) recording counts every instance. Partial-interval recording overestimates. Being watched changes behavior: reactivity.'],
+ nudge:"Count what you see, not what you expect to see.",why:"Behavioral observation can count every instance (event recording) or sample intervals, partial-interval recording tends to overestimate, and people change when they know they're watched (reactivity).",
+ qs:[{p:"Counting every pen tap across the whole session is ___ recording.",o:[{t:'event (frequency)',ok:1,why:'Every instance is counted.'},{t:'duration',why:'Duration recording times how long a behavior lasts.'},{t:'momentary time sampling',why:'That checks only at the instant each interval ends.'}]},
+  {p:"Marking each 10-second interval if the tapping happened at any point tends to ___ the behavior.",o:[{t:'overestimate',ok:1,why:'Partial-interval recording counts a whole interval for one tap.'},{t:'underestimate',why:'Whole-interval recording is the one that underestimates.'},{t:'measure it exactly',why:'Interval methods estimate. Only event recording counts exactly.'}]},
+  {p:"He taps less once he notices the glass. That change is ___.",o:[{t:'reactivity',ok:1,why:'Being observed changes the behavior being observed.'},{t:'regression to the mean',why:'That is extreme scores drifting back toward average on retest.'},{t:'the halo effect',why:'That is one good trait coloring a rater\'s whole judgment.'}]}]},
+ {init(){this.h=0;this.ev=0;this.nx=90},next(){this.h=0},
+  items(){return this.k<3&&!this.pend?[{x:750,y:FLOOR-80,act:()=>{if(this.ev>0){this.ev=0;this.h++;try{sfx('mtick')}catch(e){}ripple(750,FLOOR-80,'155,231,176');if(this.h>=4)this.ok1()}else b4Miss('No tap that time. Wait for the flash.')}}]:[]},
+  target(){return[750,FLOOR-80]},update(){if(this.ev>0)this.ev--;if(--this.nx<=0){this.ev=42;this.nx=70+Math.random()*110}},
+  scene(t,x,y,w,h){const px=x+w*.55,py=y+h*.62;rect(px-40,py,120,8,'#5a4a3a');ctx.save();ctx.translate(px+20,py-6);ctx.rotate(this.ev>30?.5:-.3);rect(-2,-26,4,26,'#e8e0d0');ctx.restore();if(this.ev>0){ctx.globalCompositeOperation='lighter';glowDot(px+20,py,30,'rgba(255,209,102,.7)');ctx.globalCompositeOperation='source-over'}},
+  mid(){b4Key(750,'TALLY '+this.h+'/4',this.ev>0,'#ffd166')}});
+B4R.as2=b4Room({name:'ob_norms',win:'b_x_examhall',files:[],t:'The Norm Glass',ttl:'BOOTH 4 · THE NORM GLASS · WHO ARE WE COMPARING HER TO?',head:'BOOTH 4 · SCORING NOTE',
+ card:"A crowd fills the glass: the norm group. The file on the console says how old today's client is. Turn the lens until the crowd matches her.",
+ hints:['Use ◀ and ▶ to turn the lens to an age band, then tap LOCK.','The file on the console gives her age. The crowd only clears when the band fits.','Norm-referenced scores compare her with a representative group like her. T-scores: mean 50, SD 10.'],
+ nudge:"A score means nothing until you know who it's compared to.",why:"Norm-referenced scores only mean something against a recent, representative norm group that matches the test taker, and standard scores like T (mean 50, SD 10) place her within it.",
+ qs:[{p:"Comparing her score with people her own age is ___ interpretation.",o:[{t:'norm-referenced',ok:1,why:'Her score is read against a comparison group.'},{t:'criterion-referenced',why:'Criterion-referenced compares her with a fixed standard, like 80% correct.'},{t:'ipsative',why:'Ipsative compares a person with herself across scales.'}]},
+  {p:"A good norm group is ___.",o:[{t:'representative of the test taker, and recent',ok:1,why:'It has to look like the people who will take the test, and not be outdated.'},{t:'as large as possible, whoever is in it',why:'Size doesn\'t help if the group doesn\'t match the test taker.'},{t:'made only of clinical clients',why:'Only for tests meant to compare with clinical groups.'}]},
+  {p:"She scores 1 SD above the mean. On the T-score scale, that's ___.",o:[{t:'60',ok:1,why:'T-scores have a mean of 50 and SD of 10.'},{t:'115',why:'That would be a deviation IQ (mean 100, SD 15).'},{t:'7',why:'That would be a stanine.'}]}]},
+ {init(){this.b=0;this.ages=[23,52,68]},BANDS:['18–29','30–44','45–59','60–74','75+'],want(){return[0,2,3][this.k]||0},
+  items(){if(this.k>=3||this.pend)return[];return[{x:560,y:FLOOR-80,act:()=>{this.b=(this.b+4)%5;try{sfx('mtick')}catch(e){}}},{x:660,y:FLOOR-80,act:()=>{this.b=(this.b+1)%5;try{sfx('mtick')}catch(e){}}},{x:900,y:FLOOR-80,act:()=>{if(this.b===this.want())this.ok1();else b4Miss('The crowd in the glass doesn\'t look like her. Check her age.')}}]},
+  target(){return[900,FLOOR-80]},
+  scene(t,x,y,w,h){const ok=this.b===this.want();for(let i=0;i<14;i++){const px=x+60+i*52,py=y+h*.55+(i%3)*10,ht=30+((i*37)%18);ctx.globalAlpha=ok?.9:.35;rr(px-8,py-ht,16,ht,6,ok?'#9ad0e8':'#5a6470');ctx.beginPath();ctx.arc(px,py-ht-8,8,0,7);ctx.fill();ctx.globalAlpha=1}if(!ok){ctx.fillStyle='rgba(20,30,40,.35)';ctx.fillRect(x,y,w,h)}},
+  mid(){b4Box(0,450,FLOOR-80,120,'CLIENT AGE '+(this.ages[Math.min(this.k,2)]),'#ffd166');b4Key(560,'◀',0);b4Key(660,'▶',0);b4Box(0,780,FLOOR-80,120,'LENS '+this.BANDS[this.b]);b4Key(900,'LOCK',this.b===this.want())}});
+
+/* ---------- RESEARCH ---------- */
+B4R.rs1=b4Room({name:'ob_blind',win:'b_x_glassrooms',files:[],t:'The Blind Shutters',ttl:'BOOTH 4 · THE BLIND SHUTTERS · WHO KNOWS WHICH GROUP?',head:'BOOTH 4 · PROTOCOL NOTE',
+ card:"Three group labels keep flickering into view behind the glass. If the raters see them, the study is ruined. Drop a shutter over each label while it shows.",
+ hints:['When a label lights up, tap the shutter switch under it. Close all three to finish the round.','A wrong switch just rattles; closed shutters stay closed.','Double-blind: neither participants nor raters know the group. Experimenter bias and placebo effects are what blinding protects against.'],
+ nudge:"What the rater knows leaks into what the rater sees.",why:"Blinding keeps expectations out of the data: double-blind hides group membership from participants and raters, which guards against experimenter bias and lets you separate real effects from placebo.",
+ qs:[{p:"Neither participants nor raters know who got the treatment. That's ___.",o:[{t:'a double-blind design',ok:1,why:'Both sides are kept unaware.'},{t:'a single-blind design',why:'Single-blind hides it from participants only.'},{t:'an open trial',why:'In an open trial everyone knows.'}]},
+  {p:"The researcher's hopes quietly nudging the results is ___.",o:[{t:'experimenter (Rosenthal) bias',ok:1,why:'Expectations shape how data are collected or scored.'},{t:'the Hawthorne effect',why:'That is participants changing because they\'re observed.'},{t:'maturation',why:'Maturation is natural change over time.'}]},
+  {p:"Getting better just from believing you got treatment is ___.",o:[{t:'the placebo effect',ok:1,why:'Expectation alone produces improvement.'},{t:'the John Henry effect',why:'That is a control group working harder to compete.'},{t:'regression to the mean',why:'That is extreme scores drifting back toward average.'}]}]},
+ {init(){this.sh=[0,0,0];this.lit=-1;this.lt=0},next(){this.sh=[0,0,0]},
+  items(){if(this.k>=3||this.pend)return[];return[0,1,2].map(i=>({x:520+i*230,y:FLOOR-80,act:()=>{if(this.sh[i]){b4Miss('That shutter is already down.');return}if(this.lit===i&&this.lt>0){this.sh[i]=1;try{sfx('paperthump')}catch(e){}ripple(520+i*230,B4Y+60,'155,231,176');if(this.sh.every(Boolean))this.ok1()}else b4Miss('Nothing showing behind that one yet.')}}))},
+  target(){const i=this.sh.findIndex(v=>!v);return i<0?null:[520+i*230,FLOOR-80]},
+  update(){if(this.lt>0)this.lt--;else if(Math.random()<.03){const open=[0,1,2].filter(i=>!this.sh[i]);if(open.length){this.lit=open[Math.floor(Math.random()*open.length)];this.lt=80}}},
+  scene(t,x,y,w,h){['TREATMENT','PLACEBO','CONTROL'].forEach((L,i)=>{const cx=520+i*230;if(this.sh[i])rr(cx-80,y+20,160,60,4,'#3a3e46');else if(this.lit===i&&this.lt>0)b4Box(0,cx,y+50,150,L,'#ffd166')})},
+  mid(){[0,1,2].forEach(i=>b4Key(520+i*230,this.sh[i]?'SHUT':'SHUTTER',this.lit===i&&this.lt>0&&!this.sh[i],'#ffd166'))}});
+B4R.rs2=b4Room({name:'ob_sample',win:'b_x_departures',files:[],t:'The Sampling Net',ttl:'BOOTH 4 · THE SAMPLING NET · EVERY KTH PERSON',head:'BOOTH 4 · SAMPLE LOG',
+ card:"People cross the glass one at a time, each with a number. The protocol card says which ones to sample. Throw the net when the right number is in it.",
+ hints:['Read the rule on the console, then tap NET while the right numbered person is inside the frame.','Wrong catches just rattle. You need three right catches per round.','Systematic: every kth after a random start. Stratified: random within subgroups. Cluster: whole groups at random.'],
+ nudge:"A sample is only as good as the rule that picked it.",why:"Systematic sampling takes every kth case after a random start, stratified sampling samples randomly within subgroups, and cluster sampling picks whole groups at random.",
+ qs:[{p:"Choosing every 4th person after a random start is ___ sampling.",o:[{t:'systematic',ok:1,why:'Every kth case after a random start.'},{t:'simple random',why:'Simple random gives every case an equal, independent chance.'},{t:'cluster',why:'Cluster sampling picks whole groups.'}]},
+  {p:"Splitting people into age groups, then sampling randomly inside each, is ___.",o:[{t:'stratified random sampling',ok:1,why:'It guarantees each subgroup is represented.'},{t:'quota sampling',why:'Quota fills subgroups, but not randomly.'},{t:'convenience sampling',why:'Convenience takes whoever is easy to reach.'}]},
+  {p:"Picking whole clinics at random and studying everyone in them is ___.",o:[{t:'cluster sampling',ok:1,why:'The unit chosen is the group.'},{t:'stratified sampling',why:'Stratified samples within every subgroup.'},{t:'snowball sampling',why:'Snowball uses participants to recruit others.'}]}]},
+ {init(){this.n=1;this.px=0;this.c=0;this.R=[[3,4],[2,5],[1,3]]},next(){this.c=0;this.n=1;this.px=0},
+  want(){const[a,k]=this.R[Math.min(this.k,2)];return(this.n-a)%k===0&&this.n>=a},
+  items(){if(this.k>=3||this.pend)return[];return[{x:750,y:FLOOR-80,act:()=>{const inN=this.px>.42&&this.px<.58;if(inN&&this.want()){this.c++;try{sfx('mtick')}catch(e){}ripple(750,B4Y+80,'155,231,176');this.n++;this.px=0;if(this.c>=3)this.ok1()}else b4Miss(inN?'Not that number. Check the rule.':'Nobody in the net.')}}]},
+  target(){return[750,FLOOR-80]},update(){if(this.pend)return;this.px+=.006;if(this.px>1){this.px=0;this.n++}},
+  scene(t,x,y,w,h){ctx.strokeStyle='rgba(255,209,102,.7)';ctx.lineWidth=2;ctx.strokeRect(x+w*.42,y+30,w*.16,h-60);const px=x+this.px*w,py=y+h*.7;rr(px-10,py-44,20,44,8,'#c9d6e0');ctx.fillStyle='#c9d6e0';ctx.beginPath();ctx.arc(px,py-54,10,0,7);ctx.fill();sign(px,py-22,String(this.n),10,'#10141a')},
+  mid(){const[a,k]=this.R[Math.min(this.k,2)];b4Box(0,520,FLOOR-80,250,'RULE: START AT '+a+', THEN EVERY '+k+'TH','#ffd166');b4Key(750,'NET '+this.c+'/3',this.px>.42&&this.px<.58)}});
+
+/* ---------- COUNSELING ---------- */
+B4R.g2=b4Room({name:'ob_gain',win:'b_x_interview',files:[],t:'The Gain Knob',ttl:'BOOTH 4 · THE GAIN KNOB · WHAT HE SAID UNDER HIS BREATH',head:'BOOTH 4 · SESSION AUDIO',
+ card:"The client in the glass is mumbling. Booth 4's audio is either too quiet or clipping. Find the gain where his words come through, then play them back.",
+ hints:['Use − and + to set the gain. When the waveform is clean (not flat, not red), tap PLAY.','Each line needs a different gain. Listen, then answer.','REBT: activating event, Belief, Consequence. Beck: cognitive distortions like overgeneralization. Glasser: WDEP.'],
+ nudge:"Too quiet and you miss it. Too loud and you distort it. Same with listening.",why:"REBT targets irrational beliefs (the B in ABC), Beck's CBT names distortions like overgeneralization, and reality therapy asks what the client is doing and whether it's getting him what he wants.",
+ qs:[{p:"He whispers: 'If I fail this exam, I'm worthless.' REBT calls that thought ___.",o:[{t:'an irrational belief (the B in ABC)',ok:1,why:'Ellis: A (event) → B (belief) → C (consequence). Dispute the B.'},{t:'the activating event',why:'The exam is the activating event. The thought about it is the belief.'},{t:'the consequence',why:'The consequence is the feeling or behavior that follows.'}]},
+  {p:"'I always ruin everything.' In Beck's CBT, that's ___.",o:[{t:'overgeneralization',ok:1,why:'One event becomes a never-ending pattern.'},{t:'personalization',why:'Personalization is blaming yourself for things outside your control.'},{t:'mind reading',why:'Mind reading is assuming you know what others think.'}]},
+  {p:"'I keep doing what I've always done.' Glasser's reality therapy asks first ___.",o:[{t:'what he is doing, and whether it gets him what he wants',ok:1,why:'WDEP: Wants, Doing, Evaluation, Planning.'},{t:'what happened in his childhood',why:'Reality therapy stays in the present.'},{t:'what his dreams mean',why:'That is psychoanalytic.'}]}]},
+ {init(){this.g=2},want(){return[6,4,8][Math.min(this.k,2)]},
+  items(){if(this.k>=3||this.pend)return[];return[{x:560,y:FLOOR-80,act:()=>{this.g=Math.max(0,this.g-1);try{sfx('mtick')}catch(e){}}},{x:660,y:FLOOR-80,act:()=>{this.g=Math.min(10,this.g+1);try{sfx('mtick')}catch(e){}}},{x:900,y:FLOOR-80,act:()=>{const d=this.g-this.want();if(d===0)this.ok1();else b4Miss(d<0?'Just hiss. Turn it up.':'It clips into noise. Turn it down.')}}]},
+  target(){return[900,FLOOR-80]},
+  mid(t){const d=this.g-this.want();rr(420,FLOOR-140,560,40,4,'#0e1418');ctx.strokeStyle=d>0?'#ff6b6b':d<0?'#5a6a74':'#9be7b0';ctx.lineWidth=2;ctx.beginPath();for(let i=0;i<=110;i++){const a=Math.min(18,(this.g/this.want())*9)*Math.sin(i*.6+T*.2)*Math.sin(i*.07);ctx.lineTo(425+i*5,FLOOR-120+a)}ctx.stroke();b4Key(560,'−',0);b4Key(660,'+',0);b4Box(0,780,FLOOR-80,100,'GAIN '+this.g);b4Key(900,'PLAY',d===0)}});
+B4R.cn2=b4Room({name:'ob_earpiece',win:'b_x_hotline',files:[],t:'The Earpiece',ttl:'BOOTH 4 · THE EARPIECE · LIVE SUPERVISION',head:'BOOTH 4 · SUPERVISION NOTE',
+ card:"The trainee on the crisis line wears an earpiece. You can coach her from the booth, but only in the pauses. Talk over the caller and you break the call.",
+ hints:['Watch the caller\'s speech bubble. Tap TALK only when it shows "…" (a pause). Two good coaching moments per round.','Talking while she speaks just rattles. Nothing resets.','Suicide assessment: ideation, plan, intent, means. Safety plans have replaced no-suicide contracts.'],
+ nudge:"The silence is where you're allowed in.",why:"A suicide assessment asks about ideation, plan, intent and access to means, current practice builds a collaborative safety plan instead of a no-suicide contract, and coaching a trainee in real time from behind the glass is live supervision.",
+ qs:[{p:"Assessing risk, the trainee asks about ideation, plan, intent and ___.",o:[{t:'access to lethal means',ok:1,why:'Means are part of every risk assessment, and of the safety plan.'},{t:'insurance coverage',why:'Not part of a risk assessment.'},{t:'only past diagnoses',why:'History matters, but current means are essential.'}]},
+  {p:"Instead of a 'no-suicide contract,' current practice uses ___.",o:[{t:'a collaborative safety plan',ok:1,why:'Warning signs, coping steps, people and places, professionals, and making the environment safer (Stanley and Brown).'},{t:'a signed promise not to act',why:'Contracts have no evidence of preventing suicide.'},{t:'a referral letter, and nothing else',why:'Referral without a plan leaves the person unsupported.'}]},
+  {p:"Coaching the trainee in real time from behind the glass is ___.",o:[{t:'live supervision',ok:1,why:'Bug-in-the-ear and one-way mirror methods are live supervision.'},{t:'peer consultation',why:'Consultation is voluntary and non-evaluative.'},{t:'self-supervision',why:'There is someone else supervising here.'}]}]},
+ {init(){this.c=0;this.ph=0},next(){this.c=0},talking(){return(this.ph%260)<170},
+  items(){if(this.k>=3||this.pend)return[];return[{x:750,y:FLOOR-80,act:()=>{if(!this.talking()&&!this.used){this.used=1;this.c++;try{sfx('intercomclick')}catch(e){}ripple(750,FLOOR-80,'155,231,176');if(this.c>=2)this.ok1()}else b4Miss(this.used?'You already said your piece in this pause.':'She\'s mid-sentence. Wait for the pause.')}}]},
+  target(){return[750,FLOOR-80]},update(){this.ph++;if(this.talking())this.used=0},
+  scene(t,x,y,w,h){const tk=this.talking();b4Box(0,x+w*.6,y+50,tk?300:80,tk?['I don\'t know why I called','everything stopped tonight','I just needed someone'][Math.floor(this.ph/260)%3]:'…',tk?'#e8e0d0':'#9be7b0')},
+  mid(){b4Key(750,'TALK '+this.c+'/2',!this.talking())}});
+
+/* ---------- DOLLHOUSE (development) ---------- */
+B4R.d2=b4Room({name:'ob_years',win:'b_vgrowth',files:[],t:'The Year Dial',ttl:'BOOTH 4 · THE YEAR DIAL · WATCHING HER GROW UP',head:'BOOTH 4 · DEVELOPMENT NOTE',
+ card:"The dollhouse room ages when you turn the dial. Booth 4 wants three moments logged. Turn the years until the glass shows the one on the card.",
+ hints:['Use ◀ and ▶ to move through the years. When the doll\'s room glows, tap LOG.','Each round asks for a different age. Wrong logs just rattle.','Concrete operations about 7 to 11. Kohlberg\'s conventional level: approval and rules. Marcia: achievement means explored, then committed.'],
+ nudge:"Every age has a thing it's ready for. Find the moment, then name it.",why:"Concrete operations bring conservation around age 7, conventional moral reasoning follows rules for approval and order, and Marcia's identity achievement means a teen explored options before committing.",
+ qs:[{p:"About 7: she knows the water didn't change when it was poured into a taller glass. Piaget's stage is ___.",o:[{t:'concrete operational',ok:1,why:'Conservation arrives around 7 with concrete operations.'},{t:'preoperational',why:'Preoperational children (2 to 7) can\'t conserve yet.'},{t:'formal operational',why:'Formal operations (11+) bring abstract reasoning.'}]},
+  {p:"About 10: she follows rules because 'that's what good girls do.' Kohlberg's level is ___.",o:[{t:'conventional',ok:1,why:'Conventional reasoning seeks approval and social order (stages 3 and 4).'},{t:'preconventional',why:'Preconventional is about punishment and reward.'},{t:'postconventional',why:'Postconventional rests on chosen principles.'}]},
+  {p:"About 16: she explored options and then committed to who she is. Marcia calls that ___.",o:[{t:'identity achievement',ok:1,why:'Exploration, then commitment.'},{t:'foreclosure',why:'Foreclosure is commitment without exploring.'},{t:'moratorium',why:'Moratorium is exploring without committing yet.'}]}]},
+ {init(){this.y=3},want(){return[7,10,16][Math.min(this.k,2)]},
+  items(){if(this.k>=3||this.pend)return[];return[{x:560,y:FLOOR-80,act:()=>{this.y=Math.max(0,this.y-1);try{sfx('mtick')}catch(e){}}},{x:660,y:FLOOR-80,act:()=>{this.y=Math.min(18,this.y+1);try{sfx('mtick')}catch(e){}}},{x:900,y:FLOOR-80,act:()=>{if(this.y===this.want())this.ok1();else b4Miss('Not that year. The room doesn\'t glow.')}}]},
+  target(){return[900,FLOOR-80]},
+  scene(t,x,y,w,h){const ok=this.y===this.want(),hh=20+this.y*7;rr(x+w*.5-9,y+h-14-hh,18,hh,8,'#e8c8a8');ctx.fillStyle='#e8c8a8';ctx.beginPath();ctx.arc(x+w*.5,y+h-24-hh,10,0,7);ctx.fill();for(let i=0;i<=18;i+=3)rect(x+w*.5+30,y+h-14-(20+i*7),14,2,'rgba(255,255,255,.4)');if(ok){ctx.globalCompositeOperation='lighter';glowDot(x+w*.5,y+h*.5,120,'rgba(255,209,102,.35)');ctx.globalCompositeOperation='source-over'}},
+  mid(){b4Box(0,450,FLOOR-80,130,'FIND AGE '+this.want(),'#ffd166');b4Key(560,'◀',0);b4Key(660,'▶',0);b4Box(0,780,FLOOR-80,100,'AGE '+this.y);b4Key(900,'LOG',this.y===this.want())}});
+B4R.dv1=b4Room({name:'ob_bulbs',win:'b_x_vanity',files:[],t:'The Vanity Bulbs',ttl:'BOOTH 4 · THE VANITY BULBS · WHAT COMES FIRST',head:'BOOTH 4 · DEVELOPMENT NOTE',
+ card:"Around the vanity mirror, the bulbs are labeled in someone else's handwriting. Light them in the order a life actually needs them.",
+ hints:['Walk to a bulb and tap it. Light them in order, first to last. A wrong bulb rattles but keeps what you\'ve lit.','Round 1: Maslow from the bottom. Round 2: Erikson\'s adult stages. Round 3: Fowler\'s faith stages.','Maslow: physiological, safety, belonging, esteem, self-actualization.'],
+ nudge:"You can't light the top bulb on an empty socket.",why:"Maslow's needs build from physiological up to self-actualization, Erikson's adult crises run intimacy, generativity, integrity, and Fowler's faith moves from inherited (synthetic-conventional) to examined (individuative-reflective).",
+ qs:[{p:"In Maslow's hierarchy, love and belonging come right after ___.",o:[{t:'safety',ok:1,why:'Physiological, safety, belonging, esteem, self-actualization.'},{t:'esteem',why:'Esteem comes after belonging.'},{t:'self-actualization',why:'That is the top.'}]},
+  {p:"Erikson's midlife crisis is ___.",o:[{t:'generativity vs. stagnation',ok:1,why:'Caring for the next generation, or feeling stuck.'},{t:'intimacy vs. isolation',why:'Young adulthood.'},{t:'integrity vs. despair',why:'Late adulthood.'}]},
+  {p:"In Fowler's stages, critically examining the faith you inherited is ___.",o:[{t:'individuative-reflective',ok:1,why:'Usually young adulthood: owning your beliefs.'},{t:'synthetic-conventional',why:'That is faith taken from the group, without examining it.'},{t:'universalizing',why:'The rare final stage of selfless, universal commitment.'}]}]},
+ {init(){this.L=[];this.on=0},SETS:[['PHYSIOLOGICAL','SAFETY','BELONGING','ESTEEM','SELF-ACTUALIZATION'],['INTIMACY','GENERATIVITY','INTEGRITY'],['MYTHIC-LITERAL','SYNTHETIC-CONV.','INDIVIDUATIVE','CONJUNCTIVE']],
+  set(){return this.SETS[Math.min(this.k,2)]},ord(){const n=this.set().length;if(!this._o||this._o.n!==n||this._o.k!==this.k){const a=[...Array(n).keys()];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}this._o={n,k:this.k,a}}return this._o.a},
+  bx(i){const n=this.set().length;return 440+i*(620/(n-1))},next(){this.on=0},
+  items(){if(this.k>=3||this.pend)return[];const o=this.ord();return o.map((li,pos)=>({x:this.bx(pos),y:FLOOR-80,act:()=>{if(li<this.on){b4Miss('Already lit.');return}if(li===this.on){this.on++;try{sfx('mtick')}catch(e){}ripple(this.bx(pos),FLOOR-110,'255,209,102');if(this.on>=this.set().length)this.ok1()}else b4Miss('Not yet. Something comes before that.')}}))},
+  target(){const o=this.ord(),pos=o.indexOf(this.on);return pos<0?null:[this.bx(pos),FLOOR-80]},
+  mid(){if(this.k>=3)return;const o=this.ord(),S=this.set();o.forEach((li,pos)=>{const x=this.bx(pos),lit=li<this.on;ctx.save();if(lit){ctx.globalCompositeOperation='lighter';glowDot(x,FLOOR-118,26,'rgba(255,220,140,.6)')}ctx.restore();ctx.fillStyle=lit?'#ffe2a0':'#4a4438';ctx.beginPath();ctx.arc(x,FLOOR-118,11,0,7);ctx.fill();b4Box(0,x,FLOOR-80,Math.min(150,620/(S.length-1)-6),S[li],lit?'#ffe2a0':'#cfe8f2')})}});
+
+/* ---------- CULTURE ---------- */
+B4R.m2=b4Room({name:'ob_lanterns',win:'b_x_lantern',files:[],t:'The Two Lanterns',ttl:'BOOTH 4 · THE TWO LANTERNS · NAMING WHERE SHE IS',head:'BOOTH 4 · CULTURE NOTE',
+ card:"Notes drift down past the glass, one at a time: things the client said. Two lanterns hang in the booth. Carry each note to the lantern it belongs to.",
+ hints:['Walk to the left or right lantern and tap it to file the note that\'s showing.','Each round, the lanterns change labels. Three notes per round.','Berry: integration keeps both cultures. Cross: immersion-emersion is deep, often angry focus on your own group. Helms: contact is "I don\'t see color."'],
+ nudge:"The same words can mean different places on the map. Listen for where she is now.",why:"Berry's integration keeps both cultures while assimilation gives up the heritage one, Cross's immersion-emersion is an intense turn toward one's own group, and Helms's contact status is the color-blind starting point.",
+ qs:[{p:"Berry's strategy that keeps the heritage culture and joins the new one is ___.",o:[{t:'integration',ok:1,why:'Both cultures kept. Usually the healthiest outcome.'},{t:'separation',why:'Separation keeps the heritage culture and avoids the new one.'},{t:'marginalization',why:'Marginalization loses connection with both.'}]},
+  {p:"In Cross's model, deep, often angry immersion in one's own culture is ___.",o:[{t:'immersion-emersion',ok:1,why:'It follows the encounter and comes before internalization.'},{t:'pre-encounter',why:'Pre-encounter downplays race or holds mainstream views.'},{t:'internalization',why:'Internalization is a secure, settled identity.'}]},
+  {p:"Helms: 'I don't see color' fits the ___ status.",o:[{t:'contact',ok:1,why:'Unaware of racism and one\'s own whiteness.'},{t:'autonomy',why:'Autonomy is the mature, anti-racist status.'},{t:'pseudo-independence',why:'Pseudo-independence understands racism intellectually but still leans on people of color to explain it.'}]}]},
+ {init(){this.i=0},next(){this.i=0},
+  R:[{L:'INTEGRATION',Rr:'ASSIMILATION',n:[['Speaks both languages, at home and at work',0],['Changed her name so she\'d fit in',1],['Celebrates both families\' holidays',0]]},
+   {L:'PRE-ENCOUNTER',Rr:'IMMERSION-EMERSION',n:[['Says race has nothing to do with her life',0],['Only reads authors from her own heritage now',1],['Angry at anything she sees as mainstream',1]]},
+   {L:'CONTACT',Rr:'PSEUDO-INDEPENDENCE',n:[['"I don\'t see color."',0],['Understands racism in theory, still asks others to explain it',1],['Surprised anyone would call her privileged',0]]}],
+  cur(){return this.R[Math.min(this.k,2)]},
+  items(){if(this.k>=3||this.pend)return[];const c=this.cur();const f=side=>()=>{const nt=c.n[this.i];if(nt[1]===side){this.i++;try{sfx('rustle')}catch(e){}ripple(side?1040:460,FLOOR-130,'255,209,102');if(this.i>=c.n.length)this.ok1()}else b4Miss('That note doesn\'t burn in that lantern.')};return[{x:460,y:FLOOR-80,act:f(0)},{x:1040,y:FLOOR-80,act:f(1)}]},
+  target(){return null},
+  scene(t,x,y,w,h){if(this.k>=3||this.pend)return;const nt=this.cur().n[this.i];if(nt){const yy=y+40+Math.sin(T*.05)*6;b4Box(0,x+w/2,yy,420,nt[0],'#f4ecd8')}},
+  mid(){const c=this.cur();[[460,c.L],[1040,c.Rr]].forEach(([x,l])=>{ctx.save();ctx.globalCompositeOperation='lighter';glowDot(x,FLOOR-130,34,'rgba(255,190,120,.45)');ctx.restore();rr(x-14,FLOOR-150,28,40,8,'#c9703a');b4Box(0,x,FLOOR-80,170,l,'#ffd7a8')});b4Box(0,750,FLOOR-80,90,(this.i)+'/3')}});
+B4R.cu1=b4Room({name:'ob_windows',win:'',files:[],t:'The Extra Window',ttl:'BOOTH 4 · THE EXTRA WINDOW · WHAT THE BLUEPRINT LEAVES OUT',head:'BOOTH 4 · CULTURE NOTE',
+ card:"Through the glass, an apartment block at night. The blueprint on the console says which windows should be lit. One lit window isn't on it.",
+ hints:['Compare the building with the blueprint on the console. Walk to the column with the extra lit window and tap it.','Wrong columns rattle. Three rounds, a new extra window each time.','ADDRESSING lists cultural influences. Allport\'s contact needs equal status, shared goals, cooperation and support from authorities.'],
+ nudge:"What's missing from the official plan is usually the person you need to see.",why:"Hays's ADDRESSING framework names the many cultural influences on a person, Allport's contact hypothesis needs equal status, shared goals, cooperation and institutional support, and healthy cultural paranoia is a reasonable response to real mistreatment.",
+ qs:[{p:"Hays's ADDRESSING framework helps a counselor ___.",o:[{t:'consider the many cultural influences on a client',ok:1,why:'Age, disability, religion, ethnicity, social class, sexual orientation, indigenous heritage, national origin, gender.'},{t:'diagnose culture-bound syndromes',why:'That is the CFI and cultural concepts of distress.'},{t:'rank clients by minority status',why:'It is a reminder list, not a ranking.'}]},
+  {p:"Allport: contact cuts prejudice when groups have equal status, shared goals, cooperation and ___.",o:[{t:'support from authorities',ok:1,why:'Institutional support is the fourth condition.'},{t:'competition',why:'Competition tends to increase prejudice.'},{t:'separate spaces',why:'Separation removes the contact.'}]},
+  {p:"A client's careful mistrust of institutions that have harmed her community is ___.",o:[{t:'healthy cultural paranoia',ok:1,why:'Grier and Cobbs: an adaptive response to real mistreatment, not pathology.'},{t:'paranoid personality disorder',why:'That is pervasive and unrelated to real threat.'},{t:'resistance to treatment',why:'Calling it resistance misses its cultural meaning.'}]}]},
+ {init(){this.x=Math.floor(Math.random()*5)},next(){let n;do n=Math.floor(Math.random()*5);while(n===this.x);this.x=n},
+  cx(i){return 480+i*130},
+  items(){if(this.k>=3||this.pend)return[];return[0,1,2,3,4].map(i=>({x:this.cx(i),y:FLOOR-80,act:()=>{if(i===this.x)this.ok1();else b4Miss('Every lit window in that column is on the blueprint.')}}))},
+  target(){return null},
+  scene(t,x,y,w,h){rect(x,y,w,h,'#0e1420');for(let i=0;i<5;i++){const bx=this.cx(i);rr(bx-50,y+16,100,h-20,3,'#1c2230');for(let r=0;r<3;r++){const lit=((i*7+r*3+this.k)%3===0)||(i===this.x&&r===1&&this.k<3&&!this.pend);rr(bx-30,y+30+r*44,24,28,2,lit?'#ffd88a':'#2a3040');rr(bx+6,y+30+r*44,24,28,2,((i+r)%2===0)?'#ffd88a':'#2a3040')}}},
+  mid(){rr(1000,FLOOR-150,170,74,4,'#1a2a3a');sign(1085,FLOOR-140,'BLUEPRINT',7,'#9ad0e8');for(let i=0;i<5;i++)for(let r=0;r<3;r++){const lit=((i*7+r*3+this.k)%3===0);rect(1012+i*31,FLOOR-130+r*15,8,10,lit?'#9ad0e8':'#2a3a4a');rect(1022+i*31,FLOOR-130+r*15,8,10,((i+r)%2===0)?'#9ad0e8':'#2a3a4a')}
+   for(let i=0;i<5;i++)b4Key(this.cx(i),'COL '+(i+1),0)}});
+
+/* ---------- GROUP (Ensemble) ---------- */
+B4R.ens1=b4Room({name:'ob_sociogram',win:'b_x_sociogram',files:[],t:'The Sociogram',ttl:'BOOTH 4 · THE SOCIOGRAM · WHO TALKS TO WHOM',head:'BOOTH 4 · GROUP NOTE',
+ card:"Five members sit in a circle behind the glass. Every time one speaks to another, a line flashes. Watch, then mark the member the round asks about.",
+ hints:['Watch the flashing lines for a while. Then tap the button under the member the console asks for.','Round 1 and 3: the isolate (no lines). Round 2: the star (the most lines).','Moreno built the sociogram (and psychodrama). Yalom calls group closeness cohesiveness.'],
+ nudge:"The quiet one is data too.",why:"A sociogram maps who chooses whom (the star draws the most, the isolate none), Moreno created it along with psychodrama, and Yalom calls the group's sense of belonging cohesiveness.",
+ qs:[{p:"A member no one chooses on a sociogram is ___.",o:[{t:'an isolate',ok:1,why:'No lines in or out.'},{t:'a star',why:'The star is chosen most.'},{t:'a dyad',why:'A dyad is a mutual pair.'}]},
+  {p:"Moreno, who created the sociogram, also founded ___.",o:[{t:'psychodrama',ok:1,why:'Action methods, role reversal, the empty chair on a stage.'},{t:'T-groups',why:'T-groups came from Kurt Lewin.'},{t:'encounter groups',why:'Encounter groups are tied to Carl Rogers.'}]},
+  {p:"Yalom's name for a group's sense of belonging and closeness is ___.",o:[{t:'cohesiveness',ok:1,why:'The group version of the therapeutic relationship.'},{t:'universality',why:'Universality is "I\'m not the only one."'},{t:'catharsis',why:'Catharsis is releasing strong feelings.'}]}]},
+ {init(){this.pick()},next(){this.pick()},pick(){this.iso=Math.floor(Math.random()*5);do this.star=Math.floor(Math.random()*5);while(this.star===this.iso);this.ln=null;this.lt=0},
+  want(){return this.k===1?this.star:this.iso},mx(i){return 470+i*140},
+  items(){if(this.k>=3||this.pend)return[];return[0,1,2,3,4].map(i=>({x:this.mx(i),y:FLOOR-80,act:()=>{if(i===this.want())this.ok1();else b4Miss(this.k===1?'Someone else draws more lines.':'Lines keep reaching that one.')}}))},
+  target(){return null},
+  update(){if(this.lt>0){this.lt--;return}const o=[0,1,2,3,4].filter(i=>i!==this.iso);let a=o[Math.floor(Math.random()*o.length)],b;if(Math.random()<.55&&a!==this.star)b=this.star;else{do b=o[Math.floor(Math.random()*o.length)];while(b===a)}this.ln=[a,b];this.lt=50},
+  scene(t,x,y,w,h){const py=y+h*.62;if(this.ln&&this.lt>10){ctx.strokeStyle='rgba(255,209,102,.85)';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(this.mx(this.ln[0]),py-30);ctx.lineTo(this.mx(this.ln[1]),py-30);ctx.stroke()}for(let i=0;i<5;i++){rr(this.mx(i)-12,py-24,24,34,8,'#c9b8e0');ctx.fillStyle='#c9b8e0';ctx.beginPath();ctx.arc(this.mx(i),py-34,11,0,7);ctx.fill()}},
+  mid(){b4Box(0,750,FLOOR-130,240,this.k===1?'MARK THE STAR':'MARK THE ISOLATE','#ffd166');for(let i=0;i<5;i++)b4Key(this.mx(i),'M'+(i+1),0)}});
+B4R.ens2=b4Room({name:'ob_stagedial',win:'b_y_forming',files:[],t:'The Stage Dial',ttl:'BOOTH 4 · THE STAGE DIAL · WHERE IS THIS GROUP?',head:'BOOTH 4 · GROUP NOTE',
+ card:"The group behind the glass keeps shifting. The booth's dial labels what stage they're in, and right now it's wrong. Read the room, set the dial, lock it.",
+ hints:['Read the note on the glass. Turn the dial with ◀ ▶ to the stage it describes, then LOCK.','Wrong locks rattle. Three rounds.','Tuckman: forming, storming, norming, performing, adjourning. Corey: initial, transition, working, final.'],
+ nudge:"Groups don't announce their stage. They act it out.",why:"Tuckman's stages run forming, storming, norming, performing and adjourning, Corey's transition stage holds the anxiety and conflict before real work, and leaders build trust early and help members consolidate learning at the end.",
+ qs:[{p:"Corey's anxious, resistant stage between the start and the real work is ___.",o:[{t:'the transition stage',ok:1,why:'Anxiety, defensiveness and conflict before the working stage.'},{t:'the working stage',why:'Working is the productive middle.'},{t:'the initial stage',why:'Initial is orientation and building trust.'}]},
+  {p:"In the first sessions, the leader's main job is ___.",o:[{t:'building trust and setting norms',ok:1,why:'Safety and clear expectations come first.'},{t:'pushing members to confront each other',why:'Too early. Trust isn\'t there yet.'},{t:'summarizing what members learned',why:'That belongs to the final stage.'}]},
+  {p:"In the final stage, the leader helps members ___.",o:[{t:'consolidate what they learned and say goodbye',ok:1,why:'Review, plan to carry it forward, deal with endings.'},{t:'open new conflicts',why:'Not a time to start new work.'},{t:'recruit new members',why:'Closed groups end together.'}]}]},
+ {init(){this.s=0},ST:['FORMING','STORMING','NORMING','PERFORMING','ADJOURNING'],want(){return[1,0,4][Math.min(this.k,2)]},
+  NOTE:['They challenge the leader and argue over who talks.','Polite and careful, everyone looking at the leader.','Last night together. Someone brought photos.'],
+  items(){if(this.k>=3||this.pend)return[];return[{x:560,y:FLOOR-80,act:()=>{this.s=(this.s+4)%5;try{sfx('mtick')}catch(e){}}},{x:660,y:FLOOR-80,act:()=>{this.s=(this.s+1)%5;try{sfx('mtick')}catch(e){}}},{x:900,y:FLOOR-80,act:()=>{if(this.s===this.want())this.ok1();else b4Miss('That isn\'t what they\'re doing in there.')}}]},
+  target(){return[900,FLOOR-80]},
+  scene(t,x,y,w,h){if(this.k<3&&!this.pend)b4Box(0,x+w/2,y+40,460,this.NOTE[Math.min(this.k,2)],'#f4ecd8')},
+  mid(){b4Key(560,'◀',0);b4Key(660,'▶',0);b4Box(0,780,FLOOR-80,130,this.ST[this.s]);b4Key(900,'LOCK',this.s===this.want())}});
+
+/* ---------- CAREER (Night Shift) ---------- */
+B4R.c1=b4Room({name:'ob_punch',win:'b_vdiner',files:[],t:'The Punch Clock',ttl:'BOOTH 4 · THE PUNCH CLOCK · CLOCKING IN THE NIGHT SHIFT',head:'BOOTH 4 · CAREER NOTE',
+ card:"Through the glass, the diner's time clock. Booth 4 logs every shift change. Punch the card when the hand crosses into the green.",
+ hints:['Tap PUNCH while the clock hand is in the green arc.','Early or late punches rattle. They never cost you a round.','Krumboltz: planned happenstance. CIP: CASVE. Savickas: career construction through life stories.'],
+ nudge:"Not every good shift is the one you planned.",why:"Krumboltz's planned happenstance turns unplanned events into opportunities, CIP's CASVE cycle runs communication, analysis, synthesis, valuing and execution, and Savickas's career construction works through the client's life story.",
+ qs:[{p:"Krumboltz's planned happenstance encourages clients to ___.",o:[{t:'turn unplanned events into opportunities',ok:1,why:'Curiosity, persistence, flexibility, optimism and risk-taking.'},{t:'plan every step in advance',why:'The point is that you can\'t.'},{t:'wait until a calling appears',why:'Happenstance is active, not passive.'}]},
+  {p:"In CIP, CASVE is communication, analysis, synthesis, valuing and ___.",o:[{t:'execution',ok:1,why:'The cycle ends with acting on the choice.'},{t:'evaluation',why:'Close, but the E is execution.'},{t:'employment',why:'Not the term.'}]},
+  {p:"Savickas's career construction theory centers on ___.",o:[{t:'the client\'s life story and themes',ok:1,why:'Narrative: career adaptability and life themes.'},{t:'matching traits to jobs, only',why:'That is trait-and-factor (Parsons).'},{t:'fixed age-based stages',why:'Closer to Super\'s life stages.'}]}]},
+ {init(){this.a=0},
+  items(){if(this.k>=3||this.pend)return[];return[{x:750,y:FLOOR-80,act:()=>{const g=this.green();if(g){try{sfx('lock')}catch(e){}this.ok1()}else b4Miss('Off the line. Wait for the green.')}}]},
+  green(){const a=((this.a%(Math.PI*2))+Math.PI*2)%(Math.PI*2),c=[1.1,3.6,5.2][Math.min(this.k,2)];return Math.abs(a-c)<.32},
+  target(){return[750,FLOOR-80]},update(){this.a+=.035+this.k*.01},
+  scene(t,x,y,w,h){const cx=x+w*.5,cy=y+h*.5,r=Math.min(80,h*.38);ctx.fillStyle='#f4ecd8';ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.fill();const c=[1.1,3.6,5.2][Math.min(this.k,2)];ctx.strokeStyle='#2f8a4a';ctx.lineWidth=10;ctx.beginPath();ctx.arc(cx,cy,r-8,c-.32-Math.PI/2,c+.32-Math.PI/2);ctx.stroke();ctx.strokeStyle='#2a2016';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.sin(this.a)*(r-14),cy-Math.cos(this.a)*(r-14));ctx.stroke()},
+  mid(){b4Key(750,'PUNCH',this.green(),'#9be7b0')}});
+B4R.cr1=b4Room({name:'ob_hexagon',win:'b_vdome',files:[],t:'The Hexagon Ring',ttl:'BOOTH 4 · THE HEXAGON RING · HOLLAND UNDER THE DOME',head:'BOOTH 4 · CAREER NOTE',
+ card:"The planetarium's ring of six letters turns under the dome. Each client's file names their top type. Turn the ring until that letter sits at the top marker.",
+ hints:['Use ◀ ▶ to rotate the ring, then LOCK when the client\'s letter is at the top.','Order around the hexagon: R, I, A, S, E, C.','Adjacent letters: consistency. A clear high peak: differentiation. The right fit to the job: congruence.'],
+ nudge:"The letters next to each other belong together. The ones across are strangers.",why:"Holland's hexagon (RIASEC) shows consistency when a person's top types sit next to each other, differentiation when one type clearly stands out, and congruence when the person's type matches the environment.",
+ qs:[{p:"Top types next to each other on the hexagon, like R and I, show ___.",o:[{t:'consistency',ok:1,why:'Adjacent types share more in common.'},{t:'differentiation',why:'Differentiation is how clearly one type stands out.'},{t:'congruence',why:'Congruence is person-environment fit.'}]},
+  {p:"One clear high peak and low scores elsewhere is ___.",o:[{t:'differentiation',ok:1,why:'A well-defined profile.'},{t:'consistency',why:'Consistency is about adjacent letters.'},{t:'vocational identity',why:'Identity is clarity about goals and talents.'}]},
+  {p:"A Social type working as a counselor has high ___.",o:[{t:'congruence',ok:1,why:'Person and environment match.'},{t:'consistency',why:'Consistency compares the person\'s own types.'},{t:'calculus',why:'Calculus is how well the hexagon\'s distances fit the data.'}]}]},
+ {init(){this.r=0},L:['R','I','A','S','E','C'],want(){return[3,4,1][Math.min(this.k,2)]},
+  items(){if(this.k>=3||this.pend)return[];return[{x:560,y:FLOOR-80,act:()=>{this.r=(this.r+5)%6;try{sfx('mtick')}catch(e){}}},{x:660,y:FLOOR-80,act:()=>{this.r=(this.r+1)%6;try{sfx('mtick')}catch(e){}}},{x:900,y:FLOOR-80,act:()=>{if(this.r===this.want())this.ok1();else b4Miss('Not this client\'s letter.')}}]},
+  target(){return[900,FLOOR-80]},
+  scene(t,x,y,w,h){const cx=x+w*.5,cy=y+h*.55,R=Math.min(80,h*.36);ctx.strokeStyle='rgba(200,220,255,.5)';ctx.lineWidth=2;ctx.beginPath();for(let i=0;i<=6;i++){const a=(i-this.r)*Math.PI/3-Math.PI/2;ctx.lineTo(cx+Math.cos(a)*R,cy+Math.sin(a)*R)}ctx.stroke();for(let i=0;i<6;i++){const a=(i-this.r)*Math.PI/3-Math.PI/2;sign(cx+Math.cos(a)*(R+16),cy+Math.sin(a)*(R+16)+4,this.L[i],12,i===this.r?'#ffd166':'#e8e0f8')}ctx.fillStyle='#ffd166';ctx.beginPath();ctx.moveTo(cx,cy-R-40);ctx.lineTo(cx-8,cy-R-54);ctx.lineTo(cx+8,cy-R-54);ctx.fill()},
+  mid(){b4Box(0,430,FLOOR-80,150,'CLIENT: '+['SOCIAL','ENTERPRISING','INVESTIGATIVE'][Math.min(this.k,2)],'#ffd166');b4Key(560,'◀',0);b4Key(660,'▶',0);b4Key(900,'LOCK',this.r===this.want())}});
+
+/* ---------- ETHICS ---------- */
+B4R.e1=b4Room({name:'ob_stamp',win:'b_x_vault',files:[],t:'The Records Stamp',ttl:'BOOTH 4 · THE RECORDS STAMP · WHAT LEAVES THE BUILDING',head:'BOOTH 4 · RECORDS NOTE',
+ card:"Requests for client records slide past the glass on a belt. Booth 4 has two stamps: RELEASE and HOLD. Stamp each request while it's under the press.",
+ hints:['Read the request on the glass. Walk to RELEASE or HOLD and tap it while the request is under the press.','A wrong stamp rattles and the request comes back around.','Subpoena alone: hold, contact the client, assert privilege, consult. Court order: comply, minimum necessary. Signed release: release what it covers.'],
+ nudge:"A signature from a lawyer isn't the same as a signature from a judge.",why:"A subpoena alone doesn't require handing over records (contact the client, assert privilege, get legal advice), Tarasoff created a duty to warn or protect an identifiable victim, and for minors the right to records usually rests with parents or guardians.",
+ qs:[{p:"When only an attorney's subpoena arrives, the counselor should ___.",o:[{t:'hold the records, contact the client, assert privilege and consult',ok:1,why:'A subpoena isn\'t a court order.'},{t:'send the whole file the same day',why:'That can breach confidentiality.'},{t:'destroy the file',why:'Never. That can be obstruction.'}]},
+  {p:"Tarasoff established ___.",o:[{t:'a duty to warn or protect an identifiable victim',ok:1,why:'When a client poses a serious danger to a specific person.'},{t:'the right to refuse treatment',why:'A different line of cases.'},{t:'HIPAA',why:'HIPAA is a federal privacy law from 1996.'}]},
+  {p:"For a minor client, the legal right to the records usually belongs to ___.",o:[{t:'the parents or guardians',ok:1,why:'Counselors still protect as much privacy as they ethically can.'},{t:'the minor alone',why:'Some states give minors rights for specific services, but generally it\'s the parents.'},{t:'the school',why:'Not the school.'}]}]},
+ {init(){this.p=0},REQ:[['SUBPOENA · ATTORNEY · NO JUDGE',1],['COURT ORDER · SIGNED BY JUDGE',0],['RELEASE SIGNED BY CLIENT · TO HER DOCTOR',0]],
+  under(){return this.p>.42&&this.p<.58},
+  items(){if(this.k>=3||this.pend)return[];const q=this.REQ[Math.min(this.k,2)];const st=(hold)=>()=>{if(!this.under()){b4Miss('Wait until it\'s under the press.');return}if(q[1]===hold){try{sfx('paperthump')}catch(e){}this.ok1();this.p=0}else{b4Miss('Wrong stamp. It slides back around.');this.p=0}};return[{x:560,y:FLOOR-80,act:st(0)},{x:940,y:FLOOR-80,act:st(1)}]},
+  target(){return null},update(){if(!this.pend)this.p=(this.p+.0045)%1},
+  scene(t,x,y,w,h){rect(x,y+h-40,w,10,'#3a3a40');const px=x+this.p*w;rr(px-90,y+h-90,180,50,3,'#f4ecd8');sign(px,y+h-62,this.REQ[Math.min(this.k,2)][0],7,'#2a2016');rect(x+w*.5-30,y,60,y+h-120-y,'#5a5a64')},
+  mid(){b4Key(560,'RELEASE',this.under(),'#9be7b0');b4Key(940,'HOLD',this.under(),'#ff8f8f')}});
+B4R.e3=b4Room({name:'ob_strips',win:'b_vtrial',files:[],t:'The Transcript Strips',ttl:'BOOTH 4 · THE TRANSCRIPT STRIPS · PUTTING IT IN ORDER',head:'BOOTH 4 · HEARING NOTE',
+ card:"The hearing transcript came back from the shredder in strips. Put them in the right order so the board reads what actually should happen.",
+ hints:['Tap one strip, then another, to swap them. When they\'re in order, tap LOCK.','Round 1: reporting a colleague. Round 2: malpractice\'s four Ds. Round 3: a decision-making model.','Informal resolution comes first when it\'s appropriate. The four Ds: duty, dereliction, direct causation, damages.'],
+ nudge:"Order is the whole argument.",why:"With a colleague's violation, counselors try informal resolution first when it's appropriate and safe, malpractice needs duty, dereliction, direct causation and damages, and decision-making models start with identifying the problem and applying the code.",
+ qs:[{p:"When a colleague's violation seems minor, the ACA's first step is usually ___.",o:[{t:'an informal resolution with the colleague',ok:1,why:'If that fails, or harm is serious, report to the ethics committee or board.'},{t:'reporting straight to the board',why:'Reserved for serious harm or when informal resolution fails.'},{t:'warning the colleague\'s clients',why:'Not a first step.'}]},
+  {p:"In malpractice, failing to meet the standard of care is ___.",o:[{t:'dereliction (breach) of duty',ok:1,why:'Duty, Dereliction, Direct causation, Damages.'},{t:'damages',why:'Damages are the harm suffered.'},{t:'direct causation',why:'Causation links the breach to the harm.'}]},
+  {p:"Kitchener's 'do no harm' is ___.",o:[{t:'nonmaleficence',ok:1,why:'Avoid causing harm.'},{t:'beneficence',why:'Beneficence is actively doing good.'},{t:'justice',why:'Justice is fairness.'}]}]},
+ {init(){this.sel=-1;this.shuf()},next(){this.sel=-1;this.shuf()},
+  SETS:[['TALK TO THE COLLEAGUE','DOCUMENT IT','IF UNRESOLVED, REPORT'],['DUTY','DERELICTION','DIRECT CAUSATION','DAMAGES'],['IDENTIFY THE PROBLEM','APPLY THE ACA CODE','GENERATE OPTIONS','CHOOSE AND ACT']],
+  set(){return this.SETS[Math.min(this.k,2)]},shuf(){const n=this.set().length;let a;do{a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}}while(a.every((v,i)=>v===i));this.o=a},
+  sx(i){const n=this.set().length;return 430+i*(560/(n-1))},
+  items(){if(this.k>=3||this.pend)return[];const r=this.o.map((v,i)=>({x:this.sx(i),y:FLOOR-80,act:()=>{if(this.sel<0){this.sel=i;try{sfx('mtick')}catch(e){}}else{if(this.sel!==i){[this.o[this.sel],this.o[i]]=[this.o[i],this.o[this.sel]];try{sfx('rustle')}catch(e){}}this.sel=-1}}}));r.push({x:1100,y:FLOOR-80,act:()=>{if(this.o.every((v,i)=>v===i))this.ok1();else b4Miss('The board reads it out of order.')}});return r},
+  target(){return null},
+  mid(){if(this.k>=3)return;const S=this.set();this.o.forEach((v,i)=>b4Box(0,this.sx(i),FLOOR-80,Math.min(170,560/(S.length-1)-8),S[v],i===this.sel?'#ffd166':'#f4ecd8'));b4Key(1100,'LOCK',this.o.every((v,i)=>v===i))}});
+
+/* Insert one observer room into the middle of these Behind the Glass chapters */
+window.B4R=B4R;
+
 
 const CHAPTERS=[
  {id:'ch1',n:1,t:'Intake',s:'Scales, norms, mean and skew, standard scores, SEM',rooms:ROOMS1,recall:RECALL1,end:'fall',next:'Chapter 2, The Calibration Floor, is next.'},
@@ -10384,7 +10633,7 @@ const BTGM={
 };
 function startChapter(c,roomI,freshRun){
   $('thought').classList.remove('on');thoughtPin=false;
-  chI=c;{const bt=SV&&BTG[CHAPTERS[c].id]&&btgFor(c);ROOMS=bt?[bt,...CHAPTERS[c].rooms]:CHAPTERS[c].rooms;if(SV&&window.SVR)ROOMS=ROOMS.map(r=>r&&!r.btg&&SVR.has(r.name,CHAPTERS[c].id)?SVR.build(r,CHAPTERS[c].wing||0,CHAPTERS[c].id):r)}try{box.dataset.wing=String(CHAPTERS[c].wing||0)}catch(e){}
+  chI=c;{const bt=SV&&BTG[CHAPTERS[c].id]&&btgFor(c);ROOMS=bt?[bt,...CHAPTERS[c].rooms]:CHAPTERS[c].rooms;if(SV&&window.SVR)ROOMS=ROOMS.map(r=>r&&!r.btg&&SVR.has(r.name,CHAPTERS[c].id)?SVR.build(r,CHAPTERS[c].wing||0,CHAPTERS[c].id):r);if(SV&&window.B4R&&B4R[CHAPTERS[c].id]){const m=Math.max(1,Math.floor(ROOMS.length/2));ROOMS=[...ROOMS.slice(0,m),B4R[CHAPTERS[c].id],...ROOMS.slice(m)]}}try{box.dataset.wing=String(CHAPTERS[c].wing||0)}catch(e){}
   if(freshRun)save.run={};save.active=true;save.ch=c;save.chId=CHAPTERS[c].id;persist();
   $('hub').hidden=true;$('hud').hidden=false;$('pad').hidden=false;$('notebook').hidden=true;
   if(SV)setTimeout(()=>btgPhone('wing_enter'),6000);document.body.classList.toggle('sv',!!SV);cv.style.filter=SV?'hue-rotate(165deg) saturate(.8) contrast(1.06)':'';
