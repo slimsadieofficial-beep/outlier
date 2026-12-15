@@ -46,6 +46,12 @@ h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;margin:0
 #album{background:#0D0F14;opacity:1;z-index:40}#alList{max-height:70vh;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain}
 </style>
 <style id="mgfix">#juice,#juice *,.jp{pointer-events:none}#card[hidden],#thought[hidden]{pointer-events:none}.ov:not([hidden]),#brew:not([hidden]),#trk:not([hidden]),#rare:not([hidden]){z-index:20}#album{z-index:40}body.mgopen #pad{visibility:hidden;pointer-events:none}#trk button,#brew button,.ov button,#rare button{pointer-events:auto;touch-action:manipulation}#burn{position:fixed!important;inset:0!important;z-index:9600!important;opacity:1!important;background-color:#ffd6e8!important;width:auto!important;height:auto!important;zoom:1!important}#bnList{max-height:75dvh!important;max-height:75vh!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch!important;touch-action:pan-y!important;overscroll-behavior:contain!important}body.sv #card.on::after,body.sv #thought.on:not(.pin)::after{content:'tap to continue';display:block;margin-top:6px;font:700 10px Karla,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.6;font-style:normal}body.sv #card.on,body.sv #thought.on{pointer-events:auto}#thought{transition:opacity .45s,transform .45s}#thought:not(.on){transform:translateY(-130%)}#bTip{display:flex}.mgx{position:absolute;top:max(8px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));min-width:64px;min-height:44px;z-index:30;pointer-events:auto;touch-action:manipulation}#brew,#trk{padding-top:max(60px,calc(env(safe-area-inset-top) + 52px))!important}#seal{position:absolute;inset:0;z-index:25;background:rgba(6,6,10,.86);display:flex;align-items:center;justify-content:center;padding:max(12px,env(safe-area-inset-top)) 4% max(12px,env(safe-area-inset-bottom))}.slbox{width:min(94%,620px);max-height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#f3ead8;color:#2a1c18;border-radius:10px;padding:16px 18px;border:2px solid #b8352f;box-shadow:0 0 30px rgba(0,0,0,.6)}.slk{font:800 11px Karla,sans-serif;letter-spacing:.2em;color:#b8352f;margin:0}.slbox h3{font:italic 700 24px 'Cormorant Garamond',serif;margin:2px 0 6px}.slq{font:600 16px/1.4 Karla,sans-serif;margin:0 0 10px}.slo{display:flex;flex-direction:column;gap:8px}.slo .btn{text-align:left;border-radius:10px;background:#fffaf0;color:#2a1c18;border-color:#bfae96;min-height:48px;touch-action:manipulation}.slo .btn.ok{background:#d9f2df;border-color:#2f8a4a}.slo .btn.no{background:#f6d4d2;border-color:#b8352f}.slw{font:15px/1.45 Karla,sans-serif;margin:10px 0}#slGo{margin-top:4px;background:#2a1c18;color:#f3ead8;border-color:#2a1c18}#flagBtn{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(max(12px,env(safe-area-inset-bottom)) + 96px);z-index:6;background:rgba(127,29,29,.92);border-color:rgba(248,113,113,.8);color:#fef2f2;font-weight:700;min-height:44px;touch-action:manipulation}#anom417{position:absolute;left:50%;top:calc(max(8px,env(safe-area-inset-top)) + 4px);transform:translate(-50%,-8px);padding:4px 10px;border-radius:6px;background:rgba(15,23,42,.85);border:1px solid rgba(148,163,184,.35);color:#fca5a5;font:600 12px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.08em;pointer-events:none;opacity:0;transition:opacity .25s,transform .25s;z-index:5}#anom417.on{opacity:1;transform:translate(-50%,0)}.dbx{grid-column:1/-1;margin-top:10px}.dbx h3{color:#d6246e;font:italic 900 24px 'Cormorant Garamond',serif;margin:6px 0}.dbr{background:#fff;border-radius:6px;padding:8px 12px;margin:6px 0;cursor:pointer;border-left:4px solid #d6246e}.dbr small{display:block;font:800 10px Karla,sans-serif;letter-spacing:.14em;color:#b0506a}.dbr b{display:block;color:#3a1028}.dbr p{display:none;margin:6px 0 0;color:#5a2a40;font-size:14px}.dbr.open p{display:block}#spX{z-index:7;top:calc(max(8px,env(safe-area-inset-top)) + 56px)}#svp{position:absolute;inset:0;z-index:22;background:rgba(6,8,12,.92);display:flex;align-items:center;justify-content:center;padding:max(10px,env(safe-area-inset-top)) 3% max(10px,env(safe-area-inset-bottom))}#svp[hidden]{display:none}.svpbox{width:min(96%,760px);height:100%;justify-content:center;display:flex;flex-direction:column;gap:6px;align-items:center}.svpk{font:800 11px Karla,sans-serif;letter-spacing:.18em;color:#ffd166;margin:0}.svpq{font:600 16px/1.35 Karla,sans-serif;color:#f3ead8;margin:0;text-align:center}#svp #svpc{position:relative!important;inset:auto!important;width:auto!important;height:auto!important;max-width:100%;max-height:calc(100% - 96px);flex:0 1 auto;min-height:0;touch-action:none;border-radius:10px;border:2px solid #3a3f48;background:#000}.svph{font:13px/1.4 Karla,sans-serif;color:#cfd6e0;margin:0;text-align:center}#svpX{z-index:23}</style>
+<style id="spqcss">#spq{position:absolute;inset:0;z-index:22;background:rgba(6,8,12,.9);display:flex;align-items:center;justify-content:center;padding:max(10px,env(safe-area-inset-top)) 4% max(10px,env(safe-area-inset-bottom));touch-action:none}#spq[hidden]{display:none}
+.spqbox{width:min(94%,680px);background:#14161c;border:2px solid #3a3f48;border-radius:14px;padding:18px 18px 14px;display:flex;flex-direction:column;gap:10px}
+.spqk{font:800 11px Karla,sans-serif;letter-spacing:.18em;color:#ffd166;margin:0}.spqp{font:600 18px/1.45 Karla,sans-serif;color:#f3ead8;margin:0}.spqb{color:#ffd166;letter-spacing:.1em}.spqok{color:#9be7b0}
+.spqo{display:flex;flex-wrap:wrap;gap:10px}.spqs{min-height:48px;min-width:44px;flex:1 1 160px;font:700 15px Karla,sans-serif;background:#f4ecd8;color:#2a2016;border-radius:6px;box-shadow:0 3px 0 #b9a070;touch-action:manipulation}.spqs.used{opacity:.35}
+.spqf{font:14px/1.4 Karla,sans-serif;color:#cfd6e0;margin:0;min-height:20px}
+#spGaze,#spReset{position:absolute;z-index:12;left:50%;transform:translateX(-50%);bottom:calc(150px + env(safe-area-inset-bottom));min-height:48px;padding:10px 18px;font:800 13px Karla,sans-serif;letter-spacing:.06em;touch-action:manipulation}#spGaze[hidden],#spReset[hidden]{display:none}</style>
 </head>
 <body>
 <div id="box">
@@ -117,7 +123,7 @@ h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;margin:0
 <div id="bc" hidden><div id="bcm"></div><div id="bctag"></div><p id="bcc"></p><div id="bcq"></div><button class="btn" id="bcSkip">Skip</button></div>
 <div id="sess" hidden><div id="sq"></div><div id="sf"></div><div id="sc"></div><button id="sLeave" class="btn">Step back</button></div>
 <div id="skip" hidden><p><b>Stuck?</b> You can skip this room. Its case file unlocks, so you still get the idea.</p><div class="row"><button class="btn main" id="skYes">Skip this room</button><button class="btn" id="skNo">Keep trying</button></div></div>
-<div id="toast"></div><div id="svp" class="ov" hidden></div><div id="seal" hidden></div><button id="flagBtn" class="btn" hidden>Flag discrepancy</button><button id="spX" class="btn mgx" hidden>Done</button><div id="anom417">BOOTH 4 // 04:17</div>
+<div id="toast"></div><div id="svp" class="ov" hidden></div><div id="seal" hidden></div><button id="flagBtn" class="btn" hidden>Flag discrepancy</button><button id="spX" class="btn mgx" hidden>Done</button><div id="spq" class="ov" hidden></div><button id="spGaze" class="btn" hidden>LOCK GAZE / WALK BACKWARD: OFF</button><button id="spReset" class="btn" hidden>RESET ROOM</button><div id="anom417">BOOTH 4 // 04:17</div>
 <div id="tint"></div><div id="drift"></div><div id="edge"></div>
 <div id="pad" hidden>
   <div id="padL">
@@ -9259,7 +9265,7 @@ function spRoom(C,S){const X={};for(const k in S)if(!['init','solids','items','u
   items(){if(this.solved())return[];return S.items.call(this)},
   update(){if(S.update)S.update.call(this);const pit=this.pits();if(pit&&P.y>FLOOR+60){P.x=pit[0]-110;P.y=FLOOR-58;P.vy=0;think(C.fall||'I drop, and climb back out at the edge.',3000)}
     if(!this.solved()&&!paused&&!S_open()){const e=(T-this.t0)/60;if(e>25&&this.hs<1)this.hs=1;if(e>45&&this.hs<2){this.hs=2;think((SV?'BOOTH 4 // ':'4:17 · ')+C.nudge,7000)}if(e>65&&this.hs<3)this.hs=3}},
-  solve(){if(this.solved())return;this.win();save.spd=save.spd||{};save.spd[C.name]={t:C.t,why:C.why};persist();try{stamp('CASE VERIFIED','#e03a3a',true);sfx('paperthump')}catch(e){}setTimeout(()=>think('DEBRIEF · '+C.why,9500),1600)},
+  solve(){if(this.solved())return;this.win(C.done);save.spd=save.spd||{};save.spd[C.name]={t:C.t,why:C.why};persist();try{stamp('CASE VERIFIED','#e03a3a',true);sfx('paperthump')}catch(e){}setTimeout(()=>think('DEBRIEF · '+C.why,9500),C.done?7500:1600)},
   skip(){if(this.solved())return;save.run['pz_'+C.name]=1;persist();(C.files||[]).forEach(unlock);think('The door opens anyway. This one will still be here if I want to come back and solve it.',5000)},
   mid(t){this.bg(t);ctx.fillStyle='rgba(6,8,14,.58)';ctx.fillRect(cam-10,0,W+20,H);if(C.ttl)tb(cam+W/2-60,68,520,NMX(C.ttl),9,'#ffd166');S.mid.call(this,t);if(!this.solved()&&S.target&&this.hs>=1){const g=S.target.call(this);if(g){const a=.35+.35*Math.sin(T*.12);ctx.save();ctx.strokeStyle=`rgba(255,209,102,${a})`;ctx.lineWidth=4;ctx.beginPath();ctx.arc(g[0],g[1],46+6*Math.sin(T*.12),0,7);ctx.stroke();
       if(this.hs>=3){ctx.globalCompositeOperation='lighter';ctx.fillStyle='rgba(255,240,200,.10)';ctx.beginPath();ctx.moveTo(g[0]-20,0);ctx.lineTo(g[0]+20,0);ctx.lineTo(g[0]+70,g[1]+30);ctx.lineTo(g[0]-70,g[1]+30);ctx.closePath();ctx.fill()}ctx.restore()}}
@@ -9441,6 +9447,133 @@ SPR.leak=spRoom({name:'sp_leak',art:'b_x_glassrooms',dim:.62,files:['rs_sampling
    for(let k=0;k<5;k++)glowDot(1240+k*28,F-260,k<this.arr?12:5,k<this.arr?'rgba(155,231,176,.95)':'rgba(255,255,255,.2)');sign(1296,F-230,'FINISHED '+this.arr+'/5'+(this.lost?'  ·  DROPPED '+this.lost:''),10,'#e8e0d0')}});
 /* put them in place of the repeating puzzles in the four chapters */
 [[ROOMS41,{experttest:'fivelb',scoresafe:'catwalk',nightdesk:'ink'}],[ROOMS42,{raterloop:'nod',itembank:'ceiling',rawdata:'breath'}],[ROOMS43,{controlroom:'aba',twinrooms:'twin',surveyhall:'leak'}],[ROOMS44,{shaperoom:'dust',datacrime:'rafters',samplingroom:'shy'}]].forEach(([A,M])=>{for(let i=0;i<A.length;i++){const k=A[i]&&M[A[i].name];if(k)A[i]=SPR[k]}});
+/* ===================== 4 SHOWPIECE ROOMS (1-for-1 swaps; each used once in the whole game)
+   Typewriter (Assessment, history of testing) · Unreliable Narrator (Research, effect size)
+   Breathing Wall (Ethics, decision-making) · Marionette (Development, Mahler).
+   Each keeps the CPCE topic of the room it replaced. Question cards: 3 tappable slips, no typing. */
+function spSeq(head,qs,k0,onEach,onDone){const el=$('spq');if(!el)return;let k=k0||0;paused=true;$('pad').hidden=true;el.hidden=false;
+  const close=()=>{el.hidden=true;el.innerHTML='';$('pad').hidden=false;paused=false};
+  const draw=()=>{const q=qs[k];if(!q){close();onDone&&onDone();return}const ord=shuffle(q.o.map((_,i)=>i)),tried={};
+    const ren=(fb)=>{el.innerHTML=`<button class="btn mgx" id="spqX">Done</button><div class="spqbox"><p class="spqk">${head}${qs.length>1?' · '+(k+1)+' OF '+qs.length:''}</p><p class="spqp">${NMX(q.p).replace('___','<span class="spqb">______</span>')}</p><div class="spqo">${ord.map(i=>`<button class="btn spqs${tried[i]?' used':''}" data-i="${i}" ${tried[i]?'disabled':''}>${q.o[i].t}</button>`).join('')}</div><p class="spqf">${fb||''}</p></div>`;
+      $('spqX').onclick=close;el.querySelectorAll('.spqs').forEach(b=>b.onclick=()=>{const o=q.o[+b.dataset.i];
+        if(o.ok){el.querySelectorAll('.spqs').forEach(x=>x.disabled=true);el.querySelector('.spqp').innerHTML=NMX(q.p).replace('___','<b class="spqok">'+o.t+'</b>');el.querySelector('.spqf').innerHTML='<b style="color:#9be7b0">✓</b> '+(o.why||'');try{onEach&&onEach(k)}catch(e){}k++;setTimeout(()=>{if(!el.hidden)draw()},k<qs.length?1500:2600)}
+        else{tried[+b.dataset.i]=1;try{missed(.5);sfx('rattle')}catch(e){}ren('<b style="color:#ff8f8f">✗</b> '+(o.why||'Not that one.'))}})};
+    ren('')};
+  draw()}
+/* shared paper/particle bits for visual cues when the iPad is muted */
+function spFlakes(arr,x,y,col,n){for(let i=0;i<(n||10);i++)arr.push({x,y,vx:(Math.random()-.5)*5,vy:-Math.random()*4-1,t:40+Math.random()*20,c:col})}
+function spFlakesDraw(arr){for(let i=arr.length-1;i>=0;i--){const p=arr[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.18;if(p.y>FLOOR-2){p.y=FLOOR-2;p.vx*=.8}if(--p.t<=0){arr.splice(i,1);continue}ctx.globalAlpha=Math.min(1,p.t/20);rect(p.x,p.y,5,3,p.c);ctx.globalAlpha=1}}
+
+/* A · THE UNFINISHED-SENTENCE TYPEWRITER (replaces The Psychometrician's coat-hook hall; same topic: history of testing) */
+SPR.typewriter=spRoom({name:'historyhall',art:'cb_hall',dim:.62,files:['as_history'],t:'The Unfinished-Sentence Typewriter',ttl:'THE UNFINISHED-SENTENCE TYPEWRITER · WHAT STAYS UNFINISHED KEEPS PULLING',
+ card:"Booth 4's typewriter sits at a desk under a row of coat hooks, one for every testing pioneer. Three sentences are stuck in the roller, each one unfinished. Until they're finished, the paper won't stop flying.",
+ hints:['Walk to the typewriter and tap it. Each sentence is missing one word. Tap the slip that finishes it.','Binet built the first practical intelligence test (with Simon, 1905). Terman brought it to the U.S. as the Stanford-Binet.','Terman used the ratio IQ (mental age ÷ chronological age × 100). Wechsler replaced it with the deviation IQ: mean 100, SD 15.'],
+ nudge:"Unfinished things keep circling. That's the Zeigarnik effect. Finish the sentences and the storm runs out of reasons.",b4:'She kept every unfinished sentence. She just never typed the endings.',
+ why:'Binet built the first practical intelligence test (1905), Terman turned it into the Stanford-Binet with the ratio IQ, and Wechsler replaced that with the deviation IQ (mean 100, SD 15), after Galton had first measured individual differences.',
+ done:"Galton · Binet · Terman · Wechsler. The last hook isn't empty. It's June's coat, and the tag says 1987."},
+ {init(){this.k=save.run['pz_historyhall']?3:0;this.fx=[];this.flat=[];this.pp=Array.from({length:30},(_,i)=>({a:Math.random()*7,r:20+Math.random()*90,s:.02+Math.random()*.04,y:Math.random()}))},
+  QS:[{p:"The first practical intelligence test, built with Simon in 1905 to find schoolchildren who needed help, was created by ___.",o:[{t:'Binet',ok:1,why:'Alfred Binet and Théodore Simon, 1905.'},{t:'Galton',why:'Galton came earlier: individual differences and the anthropometric lab, not a practical school test.'},{t:'Wechsler',why:'Wechsler came later, with the deviation IQ.'}]},
+   {p:"Terman revised it at Stanford and brought the ___ to the United States.",o:[{t:'ratio IQ (MA ÷ CA × 100)',ok:1,why:'The Stanford-Binet (1916) popularized the ratio IQ.'},{t:'deviation IQ',why:'That was Wechsler.'},{t:'stanine',why:'A stanine is a 1 to 9 standard score, not Terman\'s IQ.'}]},
+   {p:"Wechsler replaced the ratio IQ with the ___: mean 100, SD 15.",o:[{t:'deviation IQ',ok:1,why:'Each score is compared with same-age peers on a normal curve.'},{t:'T-score',why:'T-scores have a mean of 50 and SD of 10.'},{t:'percentile rank',why:'A percentile is the percent scoring below you, not an IQ metric.'}]}],
+  items(){if(this.k>=3)return[];return[{x:630,y:FLOOR-70,act:()=>spSeq('BOOTH 4 TYPEWRITER',this.QS,this.k,k=>{this.k=k+1;try{sfx('typebell');setTimeout(()=>sfx('rustle'),180)}catch(e){}ripple(630,FLOOR-110,'255,240,200');ripple(1140,FLOOR-160,'255,240,200');for(let i=0;i<10;i++)this.flat.push({x:1030+Math.random()*220,r:Math.random()*.6-.3});spFlakes(this.fx,1140,FLOOR-200,'#f4ecd8',16);if(this.k>=3)setTimeout(()=>{if(room===this)think('The last page drops flat. The wind just stops.',4000)},2700)})}]},
+  solids(){return this.k<3?[{x:1020,y:FLOOR-[340,230,130][this.k],w:240,h:[340,230,130][this.k]}]:[]},
+  target(){return this.k<3?[630,FLOOR-70]:[1350,FLOOR-60]},
+  update(){if(this.k>=3&&P.x>1290&&P.on)this.solve()},
+  mid(t){const F=FLOOR;for(let i=0;i<5;i++){const x=200+i*130;rect(x,F-300,4,16,'#8a7a5a');ctx.fillStyle=i===4?'#5a4a6a':'#3a3430';ctx.beginPath();ctx.moveTo(x-16,F-284);ctx.lineTo(x+20,F-284);ctx.lineTo(x+26,F-190);ctx.lineTo(x-22,F-190);ctx.fill();sign(x+2,F-176,['GALTON','BINET','TERMAN','WECHSLER','?'][i],8,'#e8d8b0')}
+   rr(560,F-60,140,60,4,'#4a3a2a');rr(590,F-96,80,36,6,'#2a2c30');rr(600,F-118,60,22,3,'#f4ecd8');for(let i=0;i<8;i++)rect(596+i*9,F-72,6,6,'#c9b48a');tb(630,F-150,220,this.k<3?'SENTENCE '+(this.k+1)+' OF 3 · UNFINISHED':'ALL SENTENCES FINISHED',8,this.k<3?'#ffd166':'#9be7b0');
+   const n=Math.round(30*(3-this.k)/3),h=[340,230,130,0][this.k];if(n){ctx.save();ctx.strokeStyle='rgba(220,230,240,.18)';ctx.lineWidth=2;for(let i=0;i<5;i++){ctx.beginPath();ctx.arc(1140,F-h/2,40+i*22,t*.05+i,t*.05+i+2.4);ctx.stroke()}ctx.restore()}
+   for(let i=0;i<n;i++){const p=this.pp[i];p.a+=p.s;const x=1140+Math.cos(p.a)*Math.min(110,p.r),y=F-20-p.y*Math.max(20,h-20)+Math.sin(p.a*1.7)*14;ctx.save();ctx.translate(x,y);ctx.rotate(p.a*2);rect(-8,-5,16,10,'rgba(244,236,216,.9)');ctx.restore()}
+   this.flat.forEach(p=>{ctx.save();ctx.translate(p.x,F-2);ctx.rotate(p.r);rect(-9,-2,18,3,'#e8dcc0');ctx.restore()});spFlakesDraw(this.fx);
+   rr(1330,F-120,50,120,4,this.k>=3?'#2f8a4a':'#3a3a40');sign(1355,F-132,'EXIT',9,this.k>=3?'#9be7b0':'#888')}});
+
+/* B · THE UNRELIABLE NARRATOR (replaces The Control Room's four elevators; same topic: effect size, Solomon, meta-analysis) */
+SPR.narrator=spRoom({name:'fourrooms',art:'b_x_glassrooms',dim:.62,files:['rs_effectsize'],t:'The Unreliable Narrator',ttl:'THE UNRELIABLE NARRATOR · MEMORY REBUILDS ITSELF EVERY TIME YOU LOOK',
+ card:"A tall mirror, a ladder, and a doorway up high. The mirror holds four evidence cards. Look straight at it and the room rewrites itself, and the doorway is suddenly a brick wall.",
+ hints:['Look straight at the mirror and the cards change and the exit turns to brick. Use LOCK GAZE / WALK BACKWARD, back up to the mirror, and tap it.','Cohen\'s d: .2 small, .5 medium, .8 large. r² is variance explained: r = .50 → 25%.','Solomon four-group adds groups with no pretest, to catch pretest sensitization. Meta-analysis pools effect sizes across studies. With all four cards read, climb the ladder facing the door.'],
+ nudge:"Every time she looks at a memory, she rebuilds it. Read the mirror the way it reads you: backward.",b4:'She looked straight at the memory, and it agreed with whatever she needed.',
+ why:"Effect size says how big a result is (Cohen's d .2, .5, .8; r² = variance explained), the Solomon four-group design checks for pretest sensitization, and a meta-analysis pools effect sizes across many studies.",
+ done:".5 · 25% · pretest · meta-analysis. The elevators open at once, onto four copies of the same room. In each one, a chair, warm."},
+ {init(){this.q=save.run['pz_fourrooms']?4:0;this.gazeLock=false;this.fx=[];this.wasW=false},
+  QS:[{p:"Evidence card 1: Cohen's d = .5 is a ___ effect.",o:[{t:'medium',ok:1,why:'Cohen: .2 small, .5 medium, .8 large.'},{t:'small',why:'Small is about .2.'},{t:'large',why:'Large is about .8.'}]},
+   {p:"Evidence card 2: r = .50 means the variables share ___ of their variance.",o:[{t:'25%',ok:1,why:'r² = .50² = .25.'},{t:'50%',why:'Square r first: .50² = .25.'},{t:'5%',why:'That would be r ≈ .22.'}]},
+   {p:"Evidence card 3: the Solomon four-group design adds groups with no ___ to check for sensitization.",o:[{t:'pretest',ok:1,why:'It detects whether taking the pretest changed the results.'},{t:'control group',why:'It already has control groups.'},{t:'random assignment',why:'It still uses random assignment.'}]},
+   {p:"Evidence card 4: pooling effect sizes from many studies is a ___.",o:[{t:'meta-analysis',ok:1,why:'Meta-analysis combines effect sizes across studies.'},{t:'factorial design',why:'Factorial designs test 2+ independent variables in one study.'},{t:'case study',why:'A case study looks deeply at one person or unit.'}]}],
+  walled(){return P.face===-1&&!this.gazeLock},
+  items(){if(this.solved())return[];const r=[];if(this.q<4)r.push({x:300,y:FLOOR-90,act:()=>{if(P.face!==1){try{sfx('glasstap')}catch(e){}ripple(270,FLOOR-160,'160,230,255');think("Looking straight at it, the cards rewrite themselves: different numbers, my handwriting. Read it the way the mirror does. Lock your gaze and back up to it.",6500);return}
+     spSeq('THE MIRROR · READ IN REVERSE',this.QS,this.q,k=>{this.q=k+1;try{sfx('glasstap')}catch(e){}ripple(270,FLOOR-160,'155,231,176');spFlakes(this.fx,270,FLOOR-200,'#bfefff',10)})}});
+   r.push({x:1110,y:FLOOR-80,act:()=>{if(this.q<4){think("The rungs are blank. The evidence is still in the mirror.",4500);return}if(this.walled()){think("From here, the doorway up top is brick. Face the door.",4000);return}
+     try{sfx('lever')}catch(e){}P.x=1170;P.y=FLOOR-170-58;P.vy=0;ripple(1180,FLOOR-200,'155,231,176');this.solve()}});return r},
+  solids(){const s=[{x:1150,y:FLOOR-170,w:350,h:170}];if(this.walled()){const b={x:1300,y:FLOOR-300,w:40,h:130};if(!(P.x<b.x+b.w&&P.x+P.w>b.x&&P.y<b.y+b.h&&P.y+P.h>b.y))s.push(b)}return s},
+  target(){return this.q<4?[300,FLOOR-90]:[1110,FLOOR-80]},
+  update(){const w=this.walled();if(w!==this.wasW){this.wasW=w;ripple(1320,FLOOR-235,w?'200,120,90':'160,230,255');if(w)try{sfx('paperthump')}catch(e){}}},
+  mid(t){const F=FLOOR,w=this.walled();ctx.save();ctx.globalCompositeOperation='lighter';const g=ctx.createLinearGradient(300,0,975,0);g.addColorStop(0,'rgba(160,230,255,.22)');g.addColorStop(1,'rgba(160,230,255,0)');ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(300,F-300);ctx.lineTo(975,F-380);ctx.lineTo(975,F);ctx.lineTo(300,F);ctx.closePath();ctx.fill();ctx.restore();
+   rr(232,F-330,76,330,6,'#5a4a34');rr(240,F-322,60,314,3,w?'#8fb8c8':'#a8d8e8');ctx.save();ctx.globalAlpha=.5;ctx.translate(270,0);ctx.scale(-1,1);rr(-11,F-80,22,58,6,'#2a3a4a');ctx.restore();
+   tb(270,F-350,200,'EVIDENCE '+this.q+'/4',8,this.q>=4?'#9be7b0':'#9ad0e8');if(w&&this.q<4)tb(270,F-200,140,'7 · 99% · NEVER · ALWAYS',7,'#ff8f8f');
+   rect(1098,F-200,4,200,'#8a6a4a');rect(1122,F-200,4,200,'#8a6a4a');for(let y=F-190;y<F;y+=22)rect(1098,y,28,4,'#8a6a4a');
+   rr(1150,F-170,350,170,4,'#2a2c34');if(w){for(let r=0;r<6;r++)for(let c=0;c<2;c++)rr(1300+c*20+(r%2)*6-3,F-300+r*21,18,19,2,'#7a4a3a')}else{rr(1300,F-300,40,130,4,'#1a1a22');ctx.save();ctx.globalCompositeOperation='lighter';ctx.fillStyle='rgba(155,231,176,.25)';ctx.fillRect(1302,F-298,36,126);ctx.restore();sign(1320,F-310,'DOOR',8,'#9be7b0')}spFlakesDraw(this.fx);
+   sign(cam+W/2,F+30,this.gazeLock?'GAZE LOCKED · WALKING BACKWARD':'',9,'#9ad0e8')}});
+
+/* C · THE BREATHING WALL (replaces the Ethics gala's open-bar pour; same area: ethical decision-making, self-care) */
+SPR.breathwall=spRoom({name:'galabar',art:'e_party',dim:.62,w:1500,t:'The Breathing Wall',ttl:'THE BREATHING WALL · SOMATIC COUNTERTRANSFERENCE AND CO-REGULATION',
+ card:"A velvet corridor whose ceiling beams breathe in at 4:17's pace, shut tight. A brass metronome stands in a glowing ring on the floor. Slow it down, one calm beat at a time.",
+ hints:['Stand inside the glowing ring. Watch the pale ring grow and shrink like a breath.','Tap the metronome only when the breathing ring reaches the outer marker (the slow exhale). Tapping early just rattles; you never lose a beat.','Each calm beat asks one ethics question. Three calm beats and the beams stay open.'],
+ nudge:"Her heart is keeping the room's time. A counselor's body notices first. Slow the beat before you decide anything.",b4:'Her pulse matched the client\'s, beat for beat, and she called it intuition.',
+ why:'Ethical decisions follow a process (identify the problem, apply the ACA Code, weigh principles like fidelity, consult, then act and evaluate), and a counselor who feels a client in her own body takes that countertransference to supervision.'},
+ {init(){this.calm=0;this.ph=0;this.fx=[];this.tick=0},
+  QS:[{p:"Forester-Miller and Davis: after identifying the problem, the next step is to ___.",o:[{t:'apply the ACA Code of Ethics',ok:1,why:'Then determine the nature of the dilemma, generate options, weigh consequences, evaluate, and implement.'},{t:'choose a course of action',why:'Choosing comes after you consult the Code and generate options.'},{t:'ask the client\'s family',why:'Consultation is with colleagues and supervisors, not the client\'s family.'}]},
+   {p:"Your chest tightens every time this client talks about her father. Noticing that in your own body is ___.",o:[{t:'somatic countertransference, for supervision',ok:1,why:'Your reaction is data about you. Take it to supervision rather than acting on it.'},{t:'proof the client is lying',why:'Your body\'s reaction says something about you, not the client\'s honesty.'},{t:'the client\'s transference',why:'Transference is the client\'s feelings toward you.'}]},
+   {p:"Kitchener: being faithful, keeping promises and staying trustworthy is the principle of ___.",o:[{t:'fidelity',ok:1,why:'The others: autonomy, nonmaleficence, beneficence, justice, and (added later) veracity.'},{t:'veracity',why:'Veracity is truthfulness.'},{t:'justice',why:'Justice is fairness and equal treatment.'}]}],
+  per(){return[250,300,360,430][this.calm]},ring(){const p=this.per();return 18+62*(.5-.5*Math.cos(2*Math.PI*(this.ph%p)/p))},inRing(){return Math.abs(P.x+11-600)<55},
+  items(){if(this.calm>=3)return[];return[{x:600,y:FLOOR-80,act:()=>{if(!this.inRing()){think('Stand inside the glowing ring first.',3000);return}const r=this.ring();
+     if(r<68){try{sfx('rattle')}catch(e){}ripple(600,FLOOR-30,'150,150,160');think('Too soon. Wait for the slow exhale to reach the outer marker.',3000);return}
+     try{sfx('mtick')}catch(e){}ripple(600,FLOOR-30,'155,231,176');spSeq('THE METRONOME · CALM BEAT '+(this.calm+1),[this.QS[this.calm]],0,()=>{this.calm++;spFlakes(this.fx,975,FLOOR-260,'#e8c0d0',12);ripple(975,FLOOR-200,'232,192,208');if(this.calm>=3)setTimeout(()=>{if(room===this)think('The beams lift and stay lifted. The passage is open.',4500)},2700)})}}]},
+  solids(){if(this.calm>=3)return[];const gap=24+this.calm*9+8*(.5+.5*Math.sin(this.ph*2*Math.PI/this.per()));return[{x:780,y:0,w:390,h:FLOOR-gap}]},
+  target(){return this.calm<3?[600,FLOOR-80]:[1330,FLOOR-60]},
+  update(){if(!paused)this.ph++;if(this.calm<3&&this.ph%this.per()===0&&Math.abs(P.x-600)<600){try{sfx('mtick',{v:.4})}catch(e){}}if(this.calm>=3&&P.x>1220&&P.on)this.solve()},
+  mid(t){const F=FLOOR;ctx.fillStyle='rgba(90,20,40,.45)';ctx.fillRect(780,0,390,F);const open=this.calm>=3,gap=open?F:24+this.calm*9+8*(.5+.5*Math.sin(this.ph*2*Math.PI/this.per()));
+   for(let i=0;i<6;i++){const x=790+i*64;rr(x,0,54,F-gap,4,'#3a1a24');rect(x+4,F-gap-6,46,6,'#c9a24a')}
+   ctx.save();ctx.globalCompositeOperation='lighter';glowDot(600,F-6,70,'rgba(255,209,102,.35)');ctx.restore();ctx.strokeStyle='rgba(255,209,102,.6)';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(600,F-4,58,10,0,0,7);ctx.stroke();
+   const sw=Math.sin(this.ph*Math.PI*2/this.per())*.45;rr(580,F-150,40,150,6,'#6a4a24');ctx.save();ctx.translate(600,F-140);ctx.rotate(sw);rect(-2,0,4,110,'#e0c070');rr(-9,70,18,16,3,'#c9a24a');ctx.restore();
+   if(this.inRing()&&this.calm<3){const r=this.ring();ctx.strokeStyle='rgba(232,240,255,.85)';ctx.lineWidth=3;ctx.beginPath();ctx.arc(600,F-200,r,0,7);ctx.stroke();ctx.setLineDash([6,6]);ctx.strokeStyle=r>=68?'#9be7b0':'rgba(255,209,102,.7)';ctx.beginPath();ctx.arc(600,F-200,76,0,7);ctx.stroke();ctx.setLineDash([]);sign(600,F-292,r>=68?'EXHALE · TAP':'BREATHE OUT…',8,r>=68?'#9be7b0':'#ffd166')}
+   for(let i=0;i<3;i++)rr(560+i*30,F-176,20,10,3,i<this.calm?'#9be7b0':'rgba(255,255,255,.15)');spFlakesDraw(this.fx)}});
+
+/* D · THE PUPPET-STRING MARIONETTE (replaces The Vanity's hourglass loop; same topic: Mahler) */
+SPR.marionette=spRoom({name:'mahlerloop',art:'r_nurserydoor',dim:.62,files:['dv_mahler'],t:'The Puppet-String Marionette',ttl:'THE PUPPET-STRING MARIONETTE · ENMESHMENT AND DIFFERENTIATION OF SELF',spawn:225,
+ card:"Three crimson threads run from June's back, over the ceiling pulleys, to three wooden mannequins. A brass thread holds the exit gate up. Surgical shears lie on a tray.",
+ hints:['Take the shears from the tray. Walk right until a thread pulls tight, then tap its knot.','Each knot is a Mahler subphase: normal autism (first weeks), symbiosis, then separation-individuation (differentiation, practicing, rapprochement, object constancy).','Cut the crimson threads. Leave the brass one alone: it holds the gate up. If it drops, tap RESET ROOM.'],
+ nudge:"Becoming yourself isn't cutting everyone off. Cut what binds. Keep what holds the door open.",b4:'She cut every thread once. The door came down with them.',
+ why:"Mahler's separation-individuation moves from normal autism and symbiosis through differentiation, practicing, rapprochement and object constancy: becoming a self without cutting the bond, which is Bowen's differentiation, not cutoff.",
+ done:"The sand stops. The chair is empty, but the cushion is still warm."},
+ {init(){this.reset0(true)},
+  reset0(first){const d=!!save.run['pz_mahlerloop'];this.cut=[d,d,d];this.gold=false;this.shears=d;this.fx=[];this.tw=0;if(!first){P.x=225;P.vx=0;P.y=FLOOR-58}},
+  QS:[{p:"In Mahler's first weeks, the newborn seems barely aware of anyone else. That's ___.",o:[{t:'normal autism',ok:1,why:'Mahler\'s earliest phase, the first few weeks.'},{t:'symbiosis',why:'Symbiosis comes next: infant and caregiver as one unit.'},{t:'rapprochement',why:'Rapprochement is around 15 to 24 months.'}]},
+   {p:"About 15 to 24 months: the toddler runs off to explore, then clings and pushes away by turns. That's ___.",o:[{t:'rapprochement',ok:1,why:'Wanting closeness and independence at once.'},{t:'practicing',why:'Practicing is the earlier, exuberant exploring with little worry.'},{t:'differentiation (hatching)',why:'Hatching is earlier: first noticing the caregiver as separate.'}]},
+   {p:"The child keeps a steady inner image of the caregiver even while apart. That's ___.",o:[{t:'object constancy',ok:1,why:'The last subphase: a stable inner representation.'},{t:'symbiosis',why:'Symbiosis is the early merged phase.'},{t:'practicing',why:'Practicing is exploring away from the caregiver.'}]}],
+  n(){return this.cut.filter(Boolean).length},leash(){return this.n()>=3?99999:470+180*this.n()},
+  knot(i){return 450+i*180},
+  items(){if(this.solved())return[];const r=[];if(!this.shears)r.push({x:360,y:FLOOR-60,act:()=>{this.shears=true;try{sfx('snip')}catch(e){}ripple(360,FLOOR-40,'232,232,240');think('Surgical shears. Cold. Heavier than they look.',3500)}});
+   for(let i=0;i<3;i++)if(!this.cut[i]&&this.n()>=i)r.push({x:this.knot(i),y:FLOOR-100,act:()=>{if(!this.shears){think('The thread is taut as wire. I need something sharp.',3500);return}
+     spSeq('CRIMSON THREAD '+(i+1),[this.QS[i]],0,()=>{this.cut[i]=true;try{sfx('snip');setTimeout(()=>sfx('twang'),120)}catch(e){}ripple(this.knot(i),FLOOR-120,'230,60,70');spFlakes(this.fx,this.knot(i)+60,120,'#c0303a',10)})}});
+   if(!this.gold&&this.n()>=3)r.push({x:1140,y:FLOOR-100,act:()=>{if(!this.shears)return;this.gold=true;try{sfx('snip');setTimeout(()=>sfx('clang'),250)}catch(e){}ripple(1290,FLOOR-100,'201,162,74');missed(.5);think("The brass thread parts and the gate crashes down. Cutting every tie isn't independence. It's cutoff. Tap RESET ROOM.",7000)}});
+   return r},
+  solids(){const s=[540,720,900].map(x=>({x,y:FLOOR-34,w:30,h:34}));if(this.gold)s.push({x:1290,y:FLOOR-220,w:24,h:220});return s},
+  target(){if(!this.shears)return[360,FLOOR-60];for(let i=0;i<3;i++)if(!this.cut[i])return[this.knot(i),FLOOR-100];return this.gold?null:[1360,FLOOR-60]},
+  update(){if(this.tw>0)this.tw--;const L=this.leash();if(P.x>L){P.x=L-18;P.vx=0;if(!this.tw){this.tw=90;try{sfx('twang')}catch(e){}ripple(P.x+11,P.y+20,'230,60,70');think('The threads snap taut and pull me back.',2500)}}
+   if(this.n()>=3&&!this.gold&&P.x>1330&&P.on)this.solve()},
+  mid(t){const F=FLOOR,hx=P.x+11,hy=P.y+22;rr(330,F-30,60,30,3,'#5a5a64');if(!this.shears){ctx.strokeStyle='#e8e8f0';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(342,F-36);ctx.lineTo(378,F-44);ctx.moveTo(342,F-44);ctx.lineTo(378,F-36);ctx.stroke()}
+   [510,690,870].forEach((x,i)=>{const px=x+40;ctx.fillStyle='#3a3a40';ctx.beginPath();ctx.arc(px,60,10,0,7);ctx.fill();rr(x-12,F-110,24,70,8,'#b88a5a');ctx.fillStyle='#c89a6a';ctx.beginPath();ctx.arc(x,F-124,13,0,7);ctx.fill();rect(x-3,F-40,6,40,'#8a6a4a');rr(x+30,F-34,30,34,3,'#4a4038');
+     ctx.lineWidth=3;if(!this.cut[i]){ctx.strokeStyle='#c0303a';ctx.beginPath();ctx.moveTo(hx,hy);ctx.lineTo(px,60);ctx.lineTo(x,F-124);ctx.stroke();glowDot(this.knot(i),F-100,16,'rgba(230,60,70,.5)')}else{ctx.strokeStyle='rgba(192,48,58,.5)';ctx.beginPath();ctx.moveTo(px,60);ctx.lineTo(px+6,150+Math.sin(t*.05+i)*8);ctx.stroke()}});
+   ctx.fillStyle='#3a3a40';ctx.beginPath();ctx.arc(1180,50,10,0,7);ctx.fill();const gy=this.gold?F-220:F-420;rr(1290,gy,24,220,3,'#6a6a74');
+   if(!this.gold){ctx.strokeStyle='#d8b24a';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(1140,F-20);ctx.lineTo(1180,50);ctx.lineTo(1302,gy);ctx.stroke();rr(1128,F-30,24,30,3,'#c9a24a')}else{rr(1128,F-14,24,14,3,'#c9a24a')}
+   sign(1302,F-240,this.gold?'GATE DOWN':'',9,'#ff8f8f');spFlakesDraw(this.fx)}});
+
+[[ROOMS42,{historyhall:'typewriter'}],[ROOMS43,{fourrooms:'narrator'}],[ROOMS47,{mahlerloop:'marionette'}]].forEach(([A,M])=>{for(let i=0;i<A.length;i++){const k=A[i]&&M[A[i].name];if(k&&!A[i].sp)A[i]=SPR[k]}});
+if(!save.b5m){save.b5m=1;['historyhall','fourrooms','galabar','mahlerloop'].forEach(n=>{try{delete save.run['pz_'+n]}catch(e){}})}
+setInterval(()=>{try{const g=$('spGaze'),r=$('spReset');if(!g||!r)return;const on=mode==='play'&&room&&!paused;const sg=on&&room===SPR.narrator&&!room.solved();if(g.hidden===!!sg)g.hidden=!sg;if(sg){const L='LOCK GAZE / WALK BACKWARD: '+(room.gazeLock?'ON':'OFF');if(g.textContent!==L)g.textContent=L}
+  const sr=on&&room===SPR.marionette&&!room.solved()&&(room.gold||room.n()>0);if(r.hidden===!!sr)r.hidden=!sr;
+  if(!g.onclick)g.onclick=()=>{if(room&&room===SPR.narrator){room.gazeLock=!room.gazeLock;if(room.gazeLock)P.face=1;try{sfx('glasstap')}catch(e){}ripple(P.x+11,P.y,'160,230,255')}};
+  if(!r.onclick)r.onclick=()=>{if(room&&room===SPR.marionette){room.reset0(false);try{sfx('lever')}catch(e){}ripple(225,FLOOR-40,'155,231,176');think('Every thread is whole again. The shears are back on the tray.',3500)}}}catch(e){}},250);
+
 
 const CHAPTERS=[
  {id:'ch1',n:1,t:'Intake',s:'Scales, norms, mean and skew, standard scores, SEM',rooms:ROOMS1,recall:RECALL1,end:'fall',next:'Chapter 2, The Calibration Floor, is next.'},
@@ -9496,9 +9629,7 @@ const ATTN={
  g2:pzBrew({name:'machinepour',art:'factory',dim:.55,title:"THE MACHINE'S TAP",px:640,card:"The Machine pours thoughts like drinks. Every order has to go in layer by layer, in the right order, or the whole batch curdles.",
   hints:["Use the tap at the center of the floor.","Each cup is one model. Tap its stages in order. While one cup pours, start another.","Spills cost you, but the shift keeps going."],th:[[80,"A tap marked THOUGHTS. Below it, a row of empty cups with names on them."]],
   ok:"The Machine prints a receipt: BATCH APPROVED. Under it, in pencil: 'You're getting faster, Remy.'",no:"The Machine hums, unimpressed. It will take another batch whenever you are ready."}),
- e2:pzBrew({name:'galabar',art:'e_party',dim:.5,title:'THE OPEN BAR',px:700,card:"The gala's bartender walked out mid-shift. Someone hands Sloane an apron. The guests order by theory, and they notice every mistake.",
-  hints:["Use the bar.","Pour each model's stages in order. Keep several drinks going at once.","When a guest's bar runs out, they leave and remember your face."],th:[[80,"Glasses everywhere. Nobody behind the bar. Everyone watching the bar."]],
-  ok:"A guest raises a glass to you from across the room. You've never seen her before. She knows your name.",no:"The guests go back to their whispering. The bar stays open if you want to try again."}),
+ e2:SPR.breathwall,
  ens1:Object.assign(pzZoom({name:'greenroom',art:'masks',map:1,fy:.4,title:"“THE CAST” · oil on board · found in the green room",card:"The green room's mirror is gone. In its place hangs a painting of the masks backstage. Five glints. Juno wants to know you can read a group before rehearsal starts.",
   hints:["Walk under a glint and tap to zoom in. Answer what the detail shows.","Blocking stops a harmful pattern. Linking and drawing out bring quieter members in. Band-aiding soothes pain before it can be felt.","Benne and Sheats: task roles move the work, maintenance roles keep the group working together, individual roles block it."],
   th:[[80,"The green room smells like coffee and stage dust. Where the mirror was, there's a painting of masks."]],
@@ -9690,7 +9821,7 @@ function updatePlay(){
   room.update&&room.update(T);
   if(ride!=null){const m=room.movers().find(q=>q.id===ride);if(m){P.x+=m.x-rb.x;P.y+=m.y-rb.y}}
   if(mode!=='play')return;
-  const ax=room.hiding?0:(key.right-key.left)*(room.mirrorCtl?-1:1);P.vx=ax*3.1;if(room.hiding)jumpQ=false;if(ax){P.face=ax;if(!save.run.moved){save.run.moved=1}}
+  const ax=room.hiding?0:(key.right-key.left)*(room.mirrorCtl?-1:1);P.vx=ax*3.1;if(room.hiding)jumpQ=false;if(ax){P.face=room.gazeLock?1:ax;if(!save.run.moved){save.run.moved=1}}
   const JF=SET().jump||'m';if(jumpQ){jb={g:1,m:5,f:10}[JF];jumpQ=false}if(P.on)coy={g:3,m:5,f:7}[JF];else if(coy>0)coy--;
   if(jb>0){jb--;if(P.on||coy>0){P.vy={g:-11.6,m:-11.8,f:-12.4}[JF];P.on=false;jb=0;coy=0}}
   P.vy=Math.min(P.vy+.6,14);
@@ -10379,6 +10510,13 @@ const SYN={
  intercomclick(t){anoise(t,{type:'highpass',f:2600,q:.7,a:.001,h:.004,r:.02,v:.5});atone(180,t,{type:'square',a:.001,h:.006,r:.03,v:.07,f2:90});anoise(t+.034,{f:1800,q:4,a:.001,h:.003,r:.025,v:.32});anoise(t+.05,{f:5200,q:.4,a:.02,h:.14,r:.18,v:.025})},
  paperthump(t){atone(115,t,{type:'triangle',a:.002,h:.02,r:.14,v:.26,f2:38});anoise(t,{type:'lowpass',f:900,a:.001,h:.01,r:.07,v:.22})},
  anomtick(t){atone(880,t,{a:.002,h:.01,r:.06,v:.05,f2:420});atone(55,t+.05,{a:.2,h:.6,r:.8,v:.025})},
+ typebell(t){atone(2093,t,{a:.002,h:.02,r:.9,v:.12,rev:.3});atone(3136,t,{a:.002,h:.01,r:.5,v:.04,rev:.3})},
+ rustle(t){anoise(t,{type:'highpass',f:2400,q:.6,a:.02,h:.18,r:.25,v:.18});anoise(t+.12,{type:'bandpass',f:4200,q:.8,a:.02,h:.1,r:.2,v:.1})},
+ snip(t){anoise(t,{type:'highpass',f:5000,q:.8,a:.001,h:.01,r:.04,v:.45});atone(2600,t,{type:'triangle',a:.001,h:.005,r:.08,v:.06,f2:1400})},
+ twang(t){atone(196,t,{type:'sawtooth',a:.002,h:.03,r:.5,v:.06,f2:150,det:6});atone(392,t,{a:.002,h:.02,r:.35,v:.04,f2:300})},
+ clang(t){atone(330,t,{type:'square',a:.001,h:.02,r:.8,v:.08,rev:.4,f2:280});atone(523,t,{a:.001,h:.02,r:1.1,v:.06,rev:.4});anoise(t,{type:'lowpass',f:700,a:.001,h:.03,r:.3,v:.3})},
+ rattle(t){for(let k=0;k<3;k++)anoise(t+k*.045,{type:'bandpass',f:1300,q:3,a:.001,h:.008,r:.03,v:.12})},
+ mtick(t){atone(1760,t,{a:.001,h:.004,r:.05,v:.09});anoise(t,{type:'highpass',f:3000,a:.001,h:.003,r:.02,v:.12})},
  glasstap(t){for(let k=0;k<2;k++){const s=t+k*.17;atone(150,s,{a:.002,h:.01,r:.1,v:.34,f2:105});anoise(s,{type:'lowpass',f:650,a:.001,h:.008,r:.07,v:.34});atone(1850,s,{a:.001,h:.002,r:.14,v:.018,rev:.15})}}};
 /* Run 2 only: muffle ambient room tone through the two-way glass inside Behind the Glass booths */
 setInterval(()=>{try{if(!AU.ctx||!AU.ambLP)return;const on=mode==='play'&&room&&room.btg;const f=on?550:Math.min(20000,AU.ctx.sampleRate/2-100);if(Math.abs(AU.ambLP.frequency.value-f)>5)AU.ambLP.frequency.setTargetAtTime(f,AU.ctx.currentTime,.25)}catch(e){}},400);
