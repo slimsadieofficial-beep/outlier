@@ -45,7 +45,7 @@ h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;margin:0
 .phreps{display:flex;flex-direction:column;gap:6px;margin:10px 4px 4px}.phreps button{font:inherit;font-size:.9em;text-align:left;padding:8px 11px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(120,140,255,.18);color:#fff;cursor:pointer}
 #album{background:#0D0F14;opacity:1;z-index:40}#alList{max-height:70vh;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain}
 </style>
-<style id="mgfix">#juice,#juice *,.jp{pointer-events:none}#card[hidden],#thought[hidden]{pointer-events:none}.ov:not([hidden]),#brew:not([hidden]),#trk:not([hidden]),#rare:not([hidden]){z-index:20}#album{z-index:40}body.mgopen #pad{visibility:hidden;pointer-events:none}#trk button,#brew button,.ov button,#rare button{pointer-events:auto;touch-action:manipulation}#burn{position:fixed!important;inset:0!important;z-index:9600!important;opacity:1!important;background-color:#ffd6e8!important;width:auto!important;height:auto!important;zoom:1!important}#bnList{max-height:75dvh!important;max-height:75vh!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch!important;touch-action:pan-y!important;overscroll-behavior:contain!important}body.sv #card.on::after,body.sv #thought.on:not(.pin)::after{content:'tap to continue';display:block;margin-top:6px;font:700 10px Karla,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.6;font-style:normal}body.sv #card.on,body.sv #thought.on{pointer-events:auto}#thought{transition:opacity .45s,transform .45s}#thought:not(.on){transform:translateY(-130%)}#bTip{display:flex}.mgx{position:absolute;top:max(8px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));min-width:64px;min-height:44px;z-index:30;pointer-events:auto;touch-action:manipulation}#brew,#trk{padding-top:max(60px,calc(env(safe-area-inset-top) + 52px))!important}#seal{position:absolute;inset:0;z-index:25;background:rgba(6,6,10,.86);display:flex;align-items:center;justify-content:center;padding:max(12px,env(safe-area-inset-top)) 4% max(12px,env(safe-area-inset-bottom))}.slbox{width:min(94%,620px);max-height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#f3ead8;color:#2a1c18;border-radius:10px;padding:16px 18px;border:2px solid #b8352f;box-shadow:0 0 30px rgba(0,0,0,.6)}.slk{font:800 11px Karla,sans-serif;letter-spacing:.2em;color:#b8352f;margin:0}.slbox h3{font:italic 700 24px 'Cormorant Garamond',serif;margin:2px 0 6px}.slq{font:600 16px/1.4 Karla,sans-serif;margin:0 0 10px}.slo{display:flex;flex-direction:column;gap:8px}.slo .btn{text-align:left;border-radius:10px;background:#fffaf0;color:#2a1c18;border-color:#bfae96;min-height:48px;touch-action:manipulation}.slo .btn.ok{background:#d9f2df;border-color:#2f8a4a}.slo .btn.no{background:#f6d4d2;border-color:#b8352f}.slw{font:15px/1.45 Karla,sans-serif;margin:10px 0}#slGo{margin-top:4px;background:#2a1c18;color:#f3ead8;border-color:#2a1c18}#flagBtn{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(max(12px,env(safe-area-inset-bottom)) + 96px);z-index:6;background:rgba(127,29,29,.92);border-color:rgba(248,113,113,.8);color:#fef2f2;font-weight:700;min-height:44px;touch-action:manipulation}#anom417{position:absolute;left:50%;top:calc(max(8px,env(safe-area-inset-top)) + 4px);transform:translate(-50%,-8px);padding:4px 10px;border-radius:6px;background:rgba(15,23,42,.85);border:1px solid rgba(148,163,184,.35);color:#fca5a5;font:600 12px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.08em;pointer-events:none;opacity:0;transition:opacity .25s,transform .25s;z-index:5}#anom417.on{opacity:1;transform:translate(-50%,0)}.dbx{grid-column:1/-1;margin-top:10px}.dbx h3{color:#d6246e;font:italic 900 24px 'Cormorant Garamond',serif;margin:6px 0}.dbr{background:#fff;border-radius:6px;padding:8px 12px;margin:6px 0;cursor:pointer;border-left:4px solid #d6246e}.dbr small{display:block;font:800 10px Karla,sans-serif;letter-spacing:.14em;color:#b0506a}.dbr b{display:block;color:#3a1028}.dbr p{display:none;margin:6px 0 0;color:#5a2a40;font-size:14px}.dbr.open p{display:block}</style>
+<style id="mgfix">#juice,#juice *,.jp{pointer-events:none}#card[hidden],#thought[hidden]{pointer-events:none}.ov:not([hidden]),#brew:not([hidden]),#trk:not([hidden]),#rare:not([hidden]){z-index:20}#album{z-index:40}body.mgopen #pad{visibility:hidden;pointer-events:none}#trk button,#brew button,.ov button,#rare button{pointer-events:auto;touch-action:manipulation}#burn{position:fixed!important;inset:0!important;z-index:9600!important;opacity:1!important;background-color:#ffd6e8!important;width:auto!important;height:auto!important;zoom:1!important}#bnList{max-height:75dvh!important;max-height:75vh!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch!important;touch-action:pan-y!important;overscroll-behavior:contain!important}body.sv #card.on::after,body.sv #thought.on:not(.pin)::after{content:'tap to continue';display:block;margin-top:6px;font:700 10px Karla,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.6;font-style:normal}body.sv #card.on,body.sv #thought.on{pointer-events:auto}#thought{transition:opacity .45s,transform .45s}#thought:not(.on){transform:translateY(-130%)}#bTip{display:flex}.mgx{position:absolute;top:max(8px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));min-width:64px;min-height:44px;z-index:30;pointer-events:auto;touch-action:manipulation}#brew,#trk{padding-top:max(60px,calc(env(safe-area-inset-top) + 52px))!important}#seal{position:absolute;inset:0;z-index:25;background:rgba(6,6,10,.86);display:flex;align-items:center;justify-content:center;padding:max(12px,env(safe-area-inset-top)) 4% max(12px,env(safe-area-inset-bottom))}.slbox{width:min(94%,620px);max-height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#f3ead8;color:#2a1c18;border-radius:10px;padding:16px 18px;border:2px solid #b8352f;box-shadow:0 0 30px rgba(0,0,0,.6)}.slk{font:800 11px Karla,sans-serif;letter-spacing:.2em;color:#b8352f;margin:0}.slbox h3{font:italic 700 24px 'Cormorant Garamond',serif;margin:2px 0 6px}.slq{font:600 16px/1.4 Karla,sans-serif;margin:0 0 10px}.slo{display:flex;flex-direction:column;gap:8px}.slo .btn{text-align:left;border-radius:10px;background:#fffaf0;color:#2a1c18;border-color:#bfae96;min-height:48px;touch-action:manipulation}.slo .btn.ok{background:#d9f2df;border-color:#2f8a4a}.slo .btn.no{background:#f6d4d2;border-color:#b8352f}.slw{font:15px/1.45 Karla,sans-serif;margin:10px 0}#slGo{margin-top:4px;background:#2a1c18;color:#f3ead8;border-color:#2a1c18}#flagBtn{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(max(12px,env(safe-area-inset-bottom)) + 96px);z-index:6;background:rgba(127,29,29,.92);border-color:rgba(248,113,113,.8);color:#fef2f2;font-weight:700;min-height:44px;touch-action:manipulation}#anom417{position:absolute;left:50%;top:calc(max(8px,env(safe-area-inset-top)) + 4px);transform:translate(-50%,-8px);padding:4px 10px;border-radius:6px;background:rgba(15,23,42,.85);border:1px solid rgba(148,163,184,.35);color:#fca5a5;font:600 12px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.08em;pointer-events:none;opacity:0;transition:opacity .25s,transform .25s;z-index:5}#anom417.on{opacity:1;transform:translate(-50%,0)}.dbx{grid-column:1/-1;margin-top:10px}.dbx h3{color:#d6246e;font:italic 900 24px 'Cormorant Garamond',serif;margin:6px 0}.dbr{background:#fff;border-radius:6px;padding:8px 12px;margin:6px 0;cursor:pointer;border-left:4px solid #d6246e}.dbr small{display:block;font:800 10px Karla,sans-serif;letter-spacing:.14em;color:#b0506a}.dbr b{display:block;color:#3a1028}.dbr p{display:none;margin:6px 0 0;color:#5a2a40;font-size:14px}.dbr.open p{display:block}#spX{z-index:7;top:calc(max(8px,env(safe-area-inset-top)) + 56px)}</style>
 </head>
 <body>
 <div id="box">
@@ -117,7 +117,7 @@ h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;margin:0
 <div id="bc" hidden><div id="bcm"></div><div id="bctag"></div><p id="bcc"></p><div id="bcq"></div><button class="btn" id="bcSkip">Skip</button></div>
 <div id="sess" hidden><div id="sq"></div><div id="sf"></div><div id="sc"></div><button id="sLeave" class="btn">Step back</button></div>
 <div id="skip" hidden><p><b>Stuck?</b> You can skip this room. Its case file unlocks, so you still get the idea.</p><div class="row"><button class="btn main" id="skYes">Skip this room</button><button class="btn" id="skNo">Keep trying</button></div></div>
-<div id="toast"></div><div id="seal" hidden></div><button id="flagBtn" class="btn" hidden>Flag discrepancy</button><div id="anom417">BOOTH 4 // 04:17</div>
+<div id="toast"></div><div id="seal" hidden></div><button id="flagBtn" class="btn" hidden>Flag discrepancy</button><button id="spX" class="btn mgx" hidden>Done</button><div id="anom417">BOOTH 4 // 04:17</div>
 <div id="tint"></div><div id="drift"></div><div id="edge"></div>
 <div id="pad" hidden>
   <div id="padL">
@@ -8970,7 +8970,7 @@ function flagOffer(id,log){const b=$('flagBtn');if(!b)return;b.hidden=false;clea
     think('Observer Insight: Booth 4\'s note doesn\'t match your Run 1 record of '+(ch.t||'this chapter')+'. Linked in the Burn Book.',5200)}}
 function dbxRows(){const strip=x=>String(x||'').replace(/<[^>]+>/g,'').trim(),one=x=>{const s=strip(x);const m=s.match(/^.*?[.!?](\s|$)/);return m?m[0].trim():s};const rows=[];
   Object.entries(save.seal||{}).forEach(([k,v])=>{if(v&&v.q)rows.push({id:'s:'+k,tag:v.ok?'SEAL · VERIFIED':'SEAL · MISSED',t:v.q,why:v.why})});
-  Object.entries(save.disc||{}).forEach(([k,v])=>rows.push({id:'d:'+k,tag:'OBSERVER INSIGHT',t:'Discrepancy: '+(v.ch||k),why:'Booth 4 logged: '+strip(v.log)}));
+  Object.entries(save.spd||{}).forEach(([k,v])=>rows.push({id:'p:'+k,tag:'SPATIAL ROOM · SOLVED',t:v.t,why:v.why}));Object.entries(save.disc||{}).forEach(([k,v])=>rows.push({id:'d:'+k,tag:'OBSERVER INSIGHT',t:'Discrepancy: '+(v.ch||k),why:'Booth 4 logged: '+strip(v.log)}));
   (save.files||[]).forEach(fid=>{const f=FILES.find(x=>x.id===fid);if(!f||!f.t||/demo/i.test(f.t))return;const w=one(f.why||f.what);const tr=f.trap?' Trap: '+one(f.trap):'';if(w)rows.push({id:'f:'+fid,tag:'CASE FILE',t:strip(f.t),why:w+tr})});
   return rows}
 function dbxHTML(){const R=dbxRows();save.dbx=save.dbx||{};if(!R.length)return'';const n=Object.keys(save.disc||{}).length;
@@ -9245,6 +9245,201 @@ function burnBonus(){save.burn=save.burn||{};const L=BURN.filter(b=>!save.burn[b
 function burnOpen(){sfx('page');save.burn=save.burn||{};try{burnCheck(true)}catch(e){}const el=$('burn');if(el.parentElement!==document.body)document.body.appendChild(el);el.hidden=false;const got=BURN.filter(b=>save.burn[b.id]).length;
   $('bnList').innerHTML=`<p class="bnc">${got} of ${BURN.length} pages. New pages appear when your case files mention someone, or on big streaks.</p>`+BURN.map((b,i)=>save.burn[b.id]?`<div class="bnp${save.burn[b.id]>(save.burnSeen||0)?' new':''}" style="--r:${(i%5-2)*.6}deg;--i:${i}"><b>${b.n}</b><p>${b.g}</p></div>`:`<div class="bnp lk" style="--r:${(i%5-2)*.6}deg;--i:${i}"><b>████████</b><p>This page is torn out. Keep going.</p></div>`).join('');
   try{$('bnList').insertAdjacentHTML('beforeend',dbxHTML())}catch(e){}$('bnList').onclick=ev=>{const r=ev.target.closest('.dbr');if(!r)return;r.classList.toggle('open');save.dbx=save.dbx||{};if(r.classList.contains('open'))save.dbx[r.dataset.id]=1;else delete save.dbx[r.dataset.id];persist()};$('bnX').onclick=()=>{el.hidden=true};save.burnSeen=Date.now();persist();sfx('page')}
+
+/* ===================== 12 SPATIAL CPCE ROOMS (Assessment + Research) =====================
+   Each room acts out one concept. Shared: cables, 3-step hints (25s pulse, 45s nudge, 65s spotlight),
+   Done button (#spX), 1-sentence debrief to the Burn Book (save.spd), Booth 4 framing in Behind the Glass. */
+function spCable(x1,y1,x2,y2,on){ctx.save();ctx.strokeStyle=on?'#ffd166':'rgba(200,210,230,.75)';ctx.lineWidth=4;ctx.setLineDash([10,8]);ctx.lineDashOffset=-T*(on?1.6:.4);ctx.beginPath();ctx.moveTo(x1,y1);ctx.quadraticCurveTo((x1+x2)/2,Math.min(y1,y2)-70,x2,y2);ctx.stroke();ctx.restore();if(on)glowDot(x2,y2,14,'rgba(255,209,102,.6)')}
+function spBtn(x,y,label,on,col){glowDot(x,y,40,on?'rgba(155,231,176,.35)':'rgba(255,209,102,.28)');rr(x-36,y-28,72,56,12,on?'#9be7b0':(col?'#9ad0e8':'#ffd166'));rr(x-30,y-22,60,44,9,'#1b1f27');rr(x-14,y-8,28,16,5,on?'#9be7b0':'#ffd166');sign(x,y-38,label,11,'#fff6e0')}
+function spRoom(C,S){const X={};for(const k in S)if(!['init','solids','items','update','mid','target','pits'].includes(k))X[k]=S[k];return pzBase(C,Object.assign(X,{w:C.w||1500,sp:1,dim:.3,
+  init(){this.th=trig(C.th||[]);this.t0=T;this.hs=0;this.sk=0;S.init.call(this);if(SV&&C.b4){const me=this;setTimeout(()=>{if(room===me&&!me.solved())think('BOOTH 4 // '+C.b4,7000)},2600)}},
+  pits(){return S.pits?S.pits.call(this):null},
+  solids(){const pit=this.pits();let s=pit?solidsOf([[0,pit[0]],[pit[1],this.w]]):solidsOf([[0,this.w]]);if(!this.solved())s.push({x:this.w-60,y:FLOOR-320,w:26,h:320});return S.solids?[...s,...S.solids.call(this)]:s},
+  items(){if(this.solved())return[];return S.items.call(this)},
+  update(){if(S.update)S.update.call(this);const pit=this.pits();if(pit&&P.y>FLOOR+60){P.x=pit[0]-110;P.y=FLOOR-58;P.vy=0;think(C.fall||'I drop, and climb back out at the edge.',3000)}
+    if(!this.solved()&&!paused&&!S_open()){const e=(T-this.t0)/60;if(e>25&&this.hs<1)this.hs=1;if(e>45&&this.hs<2){this.hs=2;think((SV?'BOOTH 4 // ':'4:17 · ')+C.nudge,7000)}if(e>65&&this.hs<3)this.hs=3}},
+  solve(){if(this.solved())return;this.win();save.spd=save.spd||{};save.spd[C.name]={t:C.t,why:C.why};persist();try{stamp('CASE VERIFIED','#e03a3a',true);sfx('paperthump')}catch(e){}setTimeout(()=>think('DEBRIEF · '+C.why,9500),1600)},
+  skip(){if(this.solved())return;save.run['pz_'+C.name]=1;persist();(C.files||[]).forEach(unlock);think('The door opens anyway. This one will still be here if I want to come back and solve it.',5000)},
+  mid(t){this.bg(t);ctx.fillStyle='rgba(6,8,14,.58)';ctx.fillRect(cam-10,0,W+20,H);if(C.ttl)tb(cam+W/2-60,68,520,NMX(C.ttl),9,'#ffd166');S.mid.call(this,t);if(!this.solved()&&S.target&&this.hs>=1){const g=S.target.call(this);if(g){const a=.35+.35*Math.sin(T*.12);ctx.save();ctx.strokeStyle=`rgba(255,209,102,${a})`;ctx.lineWidth=4;ctx.beginPath();ctx.arc(g[0],g[1],46+6*Math.sin(T*.12),0,7);ctx.stroke();
+      if(this.hs>=3){ctx.globalCompositeOperation='lighter';ctx.fillStyle='rgba(255,240,200,.10)';ctx.beginPath();ctx.moveTo(g[0]-20,0);ctx.lineTo(g[0]+20,0);ctx.lineTo(g[0]+70,g[1]+30);ctx.lineTo(g[0]-70,g[1]+30);ctx.closePath();ctx.fill()}ctx.restore()}}
+    this.floor()}}))}
+function S_open(){return typeof S!=='undefined'&&!!S}
+const SPR={};setInterval(()=>{try{const b=$('spX');if(!b)return;const sh=mode==='play'&&room&&room.sp&&!room.solved()&&!paused;if(b.hidden===!!sh)b.hidden=!sh;if(!b.onclick)b.onclick=()=>{if(room&&room.sp)room.skip()}}catch(e){}},300);
+/* 1 · Reliability vs. validity */
+SPR.fivelb=spRoom({name:'sp_fivelb',art:'b_x_fair',dim:.62,files:['as_mmpi'],t:'The Five-Pound-Off Bridge',ttl:'THE FIVE-POUND-OFF BRIDGE · RELIABLE IS NOT THE SAME AS VALID',
+ card:'A scale on the floor drives a bridge over the gap. It stops in exactly the same place every time.',
+ hints:['Step on the scale and watch where the bridge stops.','It\'s off by the same amount every time. Consistent, but wrong. Something is jammed under the floor grate.','Knock the wedge loose at the grate, then use the scale again.'],
+ nudge:'If it fails the exact same way every time, the problem isn\'t random. Look under the floor.',b4:'She trusted the scale because it agreed with itself.',
+ why:'A measure can be perfectly reliable, giving the same reading every time, and still not valid if it\'s consistently wrong. Consistency isn\'t accuracy.'},
+ {init(){this.b=0;this.on=0;this.wedge=0;this.n=0},pits(){return[620,960]},
+  solids(){return this.b>0?[{x:620,y:FLOOR,w:(this.wedge?340:170)*this.b,h:14}]:[]},
+  items(){const r=[{x:470,y:FLOOR-60,act:()=>{this.on=1;this.b=0;this.n++;try{sfx('lever')}catch(e){}if(!this.wedge)setTimeout(()=>{if(room===this)think(this.n>1?'Same spot again. Exactly five feet short, every single time.':'The bridge stops five feet short of the ledge.',4200)},1200)}}];if(!this.wedge)r.push({x:330,y:FLOOR-40,act:()=>{this.wedge=1;this.b=0;this.on=0;try{sfx('lever')}catch(e){}think('Under the grate, a brass wedge is jammed in the gears. It knocks loose and drops away.',5000)}});return r},
+  target(){return !this.on?[470,FLOOR-60]:!this.wedge?[330,FLOOR-40]:[470,FLOOR-60]},
+  update(){if(this.on&&this.b<1)this.b=Math.min(1,this.b+1/50);if(P.x>965&&P.on)this.solve()},
+  mid(t){const F=FLOOR;rect(620,F,340,H-F,'#08080c');rr(430,F-12,80,12,4,'#b9852f');spBtn(470,F-60,'SCALE',this.on);tb(470,F-150,170,this.wedge?'READS: 125 · ACTUAL: 125':'READS: 120 · ACTUAL: 125',8,this.wedge?'#9be7b0':'#ffd166');
+   rect(290,F-6,80,6,'#5a5f66');for(let i=0;i<5;i++)rect(294+i*16,F-6,8,6,'#1a1c20');if(!this.wedge){ctx.fillStyle='#c79a3a';ctx.beginPath();ctx.moveTo(310,F+20);ctx.lineTo(350,F+20);ctx.lineTo(330,F+6);ctx.fill();sign(330,F-18,'GRATE',10,'#e8e0d0')}
+   spCable(510,F-40,625,F,this.on);if(this.b>0)rr(620,F,(this.wedge?340:170)*this.b,14,3,'#8a6a4a');if(!this.wedge&&this.b>=1){ctx.save();ctx.setLineDash([6,6]);ctx.strokeStyle='#ff6b6b';ctx.beginPath();ctx.moveTo(790,F+7);ctx.lineTo(960,F+7);ctx.stroke();ctx.restore();sign(875,F-12,'5 FT SHORT',10,'#ff6b6b')}}});
+/* 2 · SEM */
+SPR.catwalk=spRoom({name:'sp_catwalk',art:'b_x_screen',dim:.62,files:['as_conversions'],t:'The Jittering Catwalk',ttl:'THE JITTERING CATWALK · STANDARD ERROR OF MEASUREMENT',
+ card:'A catwalk shakes between two brackets marked ±SEM. The true score is the dotted line in the middle.',
+ hints:['The catwalk wobbles around the dotted line. That wobble is error.','Two vents are rattling the room. Each one you shut narrows the band.','Shut both vents, then cross while it sits near the true line.'],
+ nudge:'Two vents are shaking everything. Quiet them and the wobble narrows.',b4:'She waited for the error to shrink instead of jumping on a guess.',
+ why:'SEM is the band of error around a true score: cut the noise and the band shrinks, so the score you see sits closer to the score that\'s true.'},
+ {init(){this.v=[1,1];this.ph=0},amp(){return [6,50,100][this.v[0]+this.v[1]]},pits(){return[600,960]},
+  py(){return FLOOR+Math.sin(this.ph*.05)*this.amp()},
+  solids(){return[{x:600,y:this.py(),w:360,h:12}]},
+  items(){return[0,1].filter(i=>this.v[i]).map(i=>({x:260+i*170,y:FLOOR-70,act:()=>{this.v[i]=0;try{sfx('lever')}catch(e){}think(this.v[0]+this.v[1]?'One vent goes quiet. The brackets close in.':'Both vents off. The catwalk settles right on the true line.',4000)}}))},
+  target(){const i=this.v.indexOf(1);return i<0?[780,FLOOR-30]:[260+i*170,FLOOR-70]},
+  update(){this.ph++;if(P.x>965&&P.on)this.solve()},
+  mid(t){const F=FLOOR,a=this.amp();rect(600,F,360,H-F,'#08080c');[0,1].forEach(i=>{const x=260+i*170;rr(x-40,F-140,80,140,8,'#2a2e36');for(let k=0;k<4;k++)rect(x-30,F-128+k*18+(this.v[i]?Math.sin(T*.6+k)*3:0),60,6,'#5a6270');spBtn(x,F-70,this.v[i]?'VENT ON':'OFF',!this.v[i]);spCable(x,F-140,620,F-a,this.v[i])});
+   ctx.save();ctx.strokeStyle='rgba(255,209,102,.8)';ctx.lineWidth=3;[F-a,F+a].forEach(y=>{ctx.beginPath();ctx.moveTo(600,y);ctx.lineTo(960,y);ctx.stroke()});ctx.setLineDash([6,8]);ctx.strokeStyle='#9be7b0';ctx.beginPath();ctx.moveTo(600,F);ctx.lineTo(960,F);ctx.stroke();ctx.restore();sign(990,F-a-6,'+SEM',10,'#ffd166');sign(990,F+a+14,'−SEM',10,'#ffd166');sign(780,F-a-24,'TRUE SCORE',10,'#9be7b0');rr(600,this.py(),360,12,3,'#8a6a4a')}});
+/* 3 · Standardization */
+SPR.breath=spRoom({name:'sp_breath',art:'b_x_examroom',dim:.62,files:['as_ethics'],t:'The Un-Timed Breath',ttl:'THE UN-TIMED BREATH · STANDARDIZED ADMINISTRATION',
+ card:'Booth A is quiet and still. Booth B drips, flickers and leans. Same test, different rooms.',
+ hints:['Booth A is the standard. Compare Booth B to it.','Three things are different in Booth B: a sound, a light and a chair.','Fix the dripping pipe, the strobe bulb and the crooked chair.'],
+ nudge:'Booth A is the standard. Make Booth B match it: listen, look, and straighten.',b4:'She fixed the room before she judged the person.',
+ why:'Standardization means every test-taker gets the same directions, timing and conditions, so score differences come from the person, not the room.'},
+ {init(){this.f=[0,0,0];this.done=0},
+  items(){const X=[760,900,1040],L=['pipe','strobe','chair'];return X.map((x,i)=>this.f[i]?null:{x,y:FLOOR-60,act:()=>{this.f[i]=1;try{sfx('lever')}catch(e){}think(['The pipe stops dripping.','The strobe goes dark. Steady light, like Booth A.','The chair sits straight, like the one in Booth A.'][i],3500);if(this.f.every(Boolean))setTimeout(()=>this.solve(),900)}}).filter(Boolean)},
+  target(){const i=this.f.indexOf(0);return i<0?null:[[760,900,1040][i],FLOOR-60]},
+  mid(t){const F=FLOOR;[[230,'A'],[900,'B']].forEach(([x,n])=>{rr(x-200,F-300,400,300,10,'rgba(20,24,32,.55)');sign(x,F-312,'BOOTH '+n,10,'#e8e0d0')});
+   rect(222,F-60,40,8,'#8a6a4a');rect(226,F-52,6,52,'#8a6a4a');rect(256,F-52,6,52,'#8a6a4a');rect(256,F-100,6,48,'#8a6a4a');
+   for(let i=0;i<3;i++){glowDot(180+i*50,F-250,10,this.f[i]?'rgba(155,231,176,.9)':'rgba(255,255,255,.15)');spCable([760,900,1040][i],F-120,180+i*50,F-250,!!this.f[i])}
+   if(!this.f[0]){rect(740,F-260,60,8,'#5a6270');const d=(T*3)%120;glowDot(770,F-250+d,5,'rgba(150,200,255,.8)')}else rect(740,F-260,60,8,'#3a5a40');
+   if(!this.f[1]&&(T%20)<8){ctx.save();ctx.globalCompositeOperation='lighter';ctx.fillStyle='rgba(255,255,255,.18)';ctx.fillRect(700,F-300,400,300);ctx.restore()}glowDot(900,F-280,12,this.f[1]?'rgba(255,236,190,.5)':'rgba(255,255,255,.9)');
+   ctx.save();ctx.translate(1040,F);ctx.rotate(this.f[2]?0:-.35);rect(-20,-60,40,8,'#8a6a4a');rect(-16,-52,6,52,'#8a6a4a');rect(10,-52,6,52,'#8a6a4a');rect(10,-100,6,48,'#8a6a4a');ctx.restore();
+   [760,900,1040].forEach((x,i)=>spBtn(x,F-60,['PIPE','BULB','CHAIR'][i],!!this.f[i]))}});
+/* 4 · Inter-rater reliability */
+SPR.nod=spRoom({name:'sp_nod',art:'b_x_judges',dim:.62,files:['as_rater'],t:'The Three-Booth Nod',ttl:'THE THREE-BOOTH NOD · INTER-RATER RELIABILITY',
+ card:'Three raters watch from high booths. Each one nods at a different moment. Agreement is low.',
+ hints:['The dimmer lever changes the light all three booths watch through.','Find the setting where all three nod together.','Then stand still on the center mark so they can rate the same thing.'],
+ nudge:'They\'re all watching the same thing from different angles. Find the light where they see it the same way, then hold still.',b4:'Three raters, one plane. Agreement isn\'t luck; it\'s training.',
+ why:'Inter-rater reliability is how much independent scorers agree; shared criteria and training put everyone on the same viewing plane so their ratings line up.'},
+ {init(){this.s=0;this.still=0},PH:[[0,1.4,2.8],[0,2.2,.9],[0,0,0],[1.6,0,2.3]],
+  items(){return[{x:300,y:FLOOR-70,act:()=>{this.s=(this.s+1)%4;this.still=0;try{sfx('lever')}catch(e){}if(this.s===2)think('All three booths nod together now. Same plane, same criteria. Hold still on the mark.',4500)}}]},
+  target(){return this.s!==2?[300,FLOOR-70]:[750,FLOOR-20]},
+  update(){if(this.s===2&&Math.abs(P.x+11-750)<40&&Math.abs(P.vx||0)<.3&&P.on){this.still++;if(this.still>110)this.solve()}else this.still=0},
+  mid(t){const F=FLOOR,ph=this.PH[this.s],agree=this.s===2?'.94':['.31','.18','','.42'][this.s];spBtn(300,F-70,'DIMMER '+(this.s+1),this.s===2);
+   [500,750,1000].forEach((x,k)=>{rr(x-60,F-380,120,90,8,'rgba(20,24,32,.7)');const y=F-340+Math.sin(T*.08+ph[k])*8;ctx.fillStyle='#0b0d12';ctx.beginPath();ctx.arc(x,y,14,0,7);ctx.fill();ctx.fillRect(x-16,y+12,32,30);spCable(300,F-110,x,F-290,this.s===2)});
+   tb(750,F-430,240,'AGREEMENT  r = '+agree,9,this.s===2?'#9be7b0':'#ffd166');rr(710,F-6,80,6,3,this.s===2?'#9be7b0':'#5a5f66');sign(750,F-14,'STAND HERE',10,'#e8e0d0');if(this.still>0)rr(700,F-30,100*this.still/110,5,2,'#9be7b0')}});
+/* 5 · Ceiling effect */
+SPR.ceiling=spRoom({name:'sp_ceiling',art:'b_x_items',dim:.62,files:['as_ctt_irt'],t:'The Unseen Ceiling-Slab',ttl:'THE UNSEEN CEILING · CEILING EFFECT',
+ card:'A jump pad throws everyone into the same glass slab. Everybody scores the max. Nobody can be told apart.',
+ hints:['Use the jump pad. Notice where everyone stops.','The slab is chained down. The anchor is outside the frame, far to the left.','Unhook the chain, then jump and steer right onto the high ledge.'],
+ nudge:'Everyone launches to the same height and stops. The cap isn\'t in the room; check outside the frame on the far left.',b4:'She looked outside the test to find what was holding everyone down.',
+ why:'A ceiling effect happens when a test is too easy: everyone hits the top score, so it can\'t tell strong performers apart. Raise the ceiling with harder items.'},
+ {init(){this.hook=1;this.cd=0;this.drop=0},
+  solids(){const s=[{x:660,y:FLOOR-230,w:260,h:14}];if(this.hook)s.push({x:520,y:FLOOR-170,w:200,h:12});return s},
+  items(){const r=[{x:600,y:FLOOR-40,act:()=>{if(this.cd)return;P.vy=-17.6;P.on=false;this.cd=30;try{sfx('lever')}catch(e){}if(this.hook)setTimeout(()=>{if(room===this&&this.hook)think('I hit the glass. Same height as everyone else. Top score, no way to tell us apart.',4200)},500)}},{x:800,y:FLOOR-270,fy:FLOOR-230,act:()=>this.solve()}];if(this.hook)r.push({x:90,y:FLOOR-70,act:()=>{this.hook=0;this.drop=1;try{sfx('lever')}catch(e){}think('Outside the frame, the chain unhooks. The glass slab swings up and out of the way.',4500)}});return r},
+  target(){return this.hook?[90,FLOOR-70]:[800,FLOOR-270]},
+  update(){if(this.cd)this.cd--;if(this.drop&&this.drop<60)this.drop++},
+  mid(t){const F=FLOOR;ctx.save();ctx.strokeStyle='rgba(232,224,208,.5)';ctx.lineWidth=6;ctx.strokeRect(170,F-420,1120,420);ctx.restore();sign(160,F-430,'THE TEST',10,'#e8e0d0');
+   spBtn(90,F-70,this.hook?'ANCHOR':'FREE',!this.hook);if(this.hook)spCable(90,F-110,520,F-170,true);
+   rr(570,F-8,60,8,3,'#e8c060');sign(600,F-20,'JUMP',10,'#e8c060');
+   if(this.hook){const pulse=(T%250)<20;rr(520,F-170,200,12,3,pulse?'rgba(200,230,255,.9)':'rgba(200,230,255,.45)');sign(620,F-184,'CEILING',10,'#cfe6ff')}else if(this.drop<60){ctx.save();ctx.globalAlpha=1-this.drop/60;rr(520,F-170-this.drop*4,200,12,3,'rgba(200,230,255,.6)');ctx.restore()}
+   rr(660,F-230,260,14,3,'#8a6a4a');spBtn(800,F-270,'TOP',false,'#3a4a6a')}});
+/* 6 · Projective vs. objective */
+SPR.ink=spRoom({name:'sp_ink',art:'b_x_dusty',dim:.62,files:['as_instruments'],t:'The Breathing Ink-Cloud',ttl:'THE BREATHING INK-CLOUD · PROJECTIVE VS. OBJECTIVE',
+ card:'An inkblot breathes on the wall. It means whatever you bring to it. The way up is somewhere inside it.',
+ hints:['Your shadow lands on the cloud. Move the floor lamp.','Then change how you stand at the pose mark.','When the shadow takes a fixed shape, it turns into ledges you can climb.'],
+ nudge:'The cloud means whatever you bring to it. Give it a fixed shape: move the lamp, then change how you stand.',b4:'She stopped reading the cloud and gave it a structure.',
+ why:'Projective tests ask people to project meaning onto ambiguous material and need interpretation; objective tests use fixed items and scoring, so they\'re more reliable.'},
+ {init(){this.l=0;this.c=0},ok(){return this.l===1&&this.c===1},
+  solids(){return this.ok()?[{x:700,y:FLOOR-80,w:100,h:12},{x:820,y:FLOOR-160,w:100,h:12},{x:940,y:FLOOR-240,w:120,h:12}]:[]},
+  items(){const r=[{x:[380,500,620][this.l],y:FLOOR-70,act:()=>{this.l=(this.l+1)%3;try{sfx('lever')}catch(e){}}},{x:250,y:FLOOR-60,act:()=>{this.c=1-this.c;try{sfx('lever')}catch(e){}}}];if(this.ok())r.push({x:1000,y:FLOOR-280,fy:FLOOR-240,act:()=>this.solve()});return r},
+  target(){return this.l!==1?[[380,500,620][this.l],FLOOR-70]:this.c!==1?[250,FLOOR-60]:[1000,FLOOR-280]},
+  update(){if(this.ok()&&!this.said){this.said=1;think('The shadow stops shifting. A fixed shape, the same for anyone who looks. Ledges.',4500)}if(!this.ok())this.said=0},
+  mid(t){const F=FLOOR,lx=[380,500,620][this.l];ctx.save();ctx.fillStyle='rgba(10,10,16,.75)';for(let k=0;k<7;k++){const r=60+20*Math.sin(T*.03+k);ctx.beginPath();ctx.arc(880+Math.cos(k)*70,F-200+Math.sin(k*1.7)*60,r,0,7);ctx.fill()}ctx.restore();
+   rect(lx-4,F-100,8,100,'#3a3a40');rr(lx-22,F-120,44,24,6,'#e8c060');glowDot(lx,F-108,30,'rgba(255,236,190,.5)');spBtn(lx,F-70,'LAMP',this.l===1);spBtn(250,F-60,this.c?'CROUCH':'STAND',this.c===1);spCable(lx,F-120,860,F-200,this.ok());
+   if(this.ok()){[[700,80,100],[820,160,100],[940,240,120]].forEach(([x,h,w])=>rr(x,F-h,w,12,3,'#2a2a34'));spBtn(1000,F-280,'TOP',false,'#3a4a6a');sign(880,F-330,'OBJECTIVE · FIXED FORM',10,'#9be7b0')}else{ctx.save();ctx.globalAlpha=.25;[[700,80,100],[820,160,100],[940,240,120]].forEach(([x,h,w])=>rr(x,F-h,w,12,3,'#2a2a34'));ctx.restore();sign(880,F-330,'PROJECTIVE · ANY SHAPE',10,'#ffd166')}}});
+/* 7 · Hawthorne effect */
+SPR.shy=spRoom({name:'sp_shy',art:'b_x_abhall',dim:.62,files:['rs_designs2'],t:'The Shy-Glass Corridor',ttl:'THE SHY-GLASS CORRIDOR · THE HAWTHORNE EFFECT',
+ card:'Workers behind the glass lower a drawbridge, but they freeze whenever they can see you.',
+ hints:['They only work when they don\'t know they\'re being watched.','Step into the shadow alcove.','Wait there until the bridge is all the way down, then cross.'],
+ nudge:'Every time they see you, they stop. Try being somewhere they can\'t see you.',b4:'The observers changed the experiment just by being seen. So did we.',
+ why:'The Hawthorne effect: people change their behavior because they know they\'re being watched, which can make a treatment look like it worked.',fall:'I fall, and the workers all turn to look. I climb back out.'},
+ {init(){this.hid=0;this.b=0},pits(){return[700,960]},
+  solids(){return this.b>=1?[{x:700,y:FLOOR,w:260,h:14}]:[]},
+  items(){return[{x:520,y:FLOOR-60,act:()=>{this.hid=1-this.hid;try{sfx('lever')}catch(e){}think(this.hid?'I step into the shadow. Behind the glass, they start working again.':'I step out. Every worker freezes.',3200)}}]},
+  target(){return this.b<1?[520,FLOOR-60]:[830,FLOOR-10]},
+  update(){if(this.hid&&Math.abs(P.x+11-520)>60)this.hid=0;if(this.b<1){if(this.hid)this.b=Math.min(1,this.b+1/240);else this.b=Math.max(0,this.b-1/600)}if(P.x>965&&P.on)this.solve()},
+  mid(t){const F=FLOOR;rect(700,F,260,H-F,'#08080c');rr(200,F-330,460,200,10,'rgba(160,200,230,.18)');[300,420,540].forEach((x,k)=>{const y=F-230+(this.hid?Math.sin(T*.1+k)*6:0);ctx.fillStyle='#0b0d12';ctx.beginPath();ctx.arc(x,y,12,0,7);ctx.fill();ctx.fillRect(x-12,y+10,24,40);if(!this.hid)glowDot(x,y-2,10,'rgba(255,255,255,.6)')});sign(430,F-344,this.hid?'WORKING':'FROZEN · BEING WATCHED',8,this.hid?'#9be7b0':'#ffd166');
+   rr(480,F-150,80,150,8,'rgba(0,0,0,.55)');spBtn(520,F-60,this.hid?'HIDDEN':'SHADOW',this.hid===1);spCable(430,F-130,700,F-10,this.hid===1);
+   ctx.save();ctx.translate(700,F);ctx.rotate(-(1-this.b)*1.2);rr(0,-7,260,14,3,'#8a6a4a');ctx.restore()}});
+/* 8 · A-B-A single-subject design */
+SPR.aba=spRoom({name:'sp_aba',art:'b_x_greenhouse',dim:.62,files:['rs_single'],t:'The Withdrawn-Lamp Vine',ttl:'THE WITHDRAWN-LAMP VINE · A-B-A DESIGN',
+ card:'Three bulbs: A, B, A. A grow lamp hangs over a vine. The door wants proof, not a lucky streak.',
+ hints:['Bulb 1 is the baseline: lamp off. Wait for it.','Bulb 2 is the treatment: lamp on. Watch the vine grow.','Bulb 3: take the lamp away again. If the vine pulls back, that\'s your proof.'],
+ nudge:'Two bulbs lit isn\'t proof. Take the treatment away and watch what happens.',b4:'She proved it worked by taking it away.',
+ why:'In an A-B-A design you measure baseline, add the treatment, then withdraw it; if the behavior returns to baseline, that\'s strong evidence the treatment caused the change.'},
+ {init(){this.on=0;this.st=0;this.tm=0;this.v=0},
+  items(){return[{x:420,y:FLOOR-70,act:()=>{this.on=1-this.on;this.tm=0;try{sfx('lever')}catch(e){}}}]},
+  target(){return[420,FLOOR-70]},
+  update(){const want=[0,1,0][this.st];this.v+=this.on?.004:-.004;this.v=Math.max(0,Math.min(1,this.v));if(this.st<3&&this.on===want){this.tm++;if(this.tm>180){this.st++;this.tm=0;try{sfx('lever')}catch(e){}think(['Bulb A lights: the baseline is recorded. Now the treatment.','Bulb B lights. The vine grew under the lamp. But is that proof yet?','Bulb A lights again: the vine pulled back when the lamp went away. That\'s the proof.'][this.st-1],5000);if(this.st===3)setTimeout(()=>this.solve(),1000)}}else this.tm=0},
+  mid(t){const F=FLOOR;spBtn(420,F-70,this.on?'LAMP ON':'LAMP OFF',this.on===1);rect(700,F-320,8,320,'#6b4a2e');const h=40+this.v*240;ctx.save();ctx.strokeStyle='#5aa37a';ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(704,F);for(let y=0;y<h;y+=10)ctx.lineTo(704+Math.sin(y*.08)*14,F-y);ctx.stroke();ctx.restore();
+   rr(660,F-360,90,24,6,'#e8c060');if(this.on){ctx.save();ctx.globalCompositeOperation='lighter';ctx.fillStyle='rgba(255,236,190,.15)';ctx.beginPath();ctx.moveTo(670,F-336);ctx.lineTo(740,F-336);ctx.lineTo(820,F);ctx.lineTo(590,F);ctx.fill();ctx.restore()}spCable(420,F-110,705,F-360,this.on===1);
+   ['A','B','A'].forEach((n,i)=>{const x=900+i*90;glowDot(x,F-260,i<this.st?16:6,i<this.st?'rgba(155,231,176,.95)':'rgba(255,255,255,.2)');sign(x,F-226,n,12,'#e8e0d0')});if(this.st<3)rr(880,F-200,200*this.tm/180,6,3,'#ffd166')}});
+/* 9 · Correlation is not causation */
+SPR.rafters=spRoom({name:'sp_rafters',art:'b_x_metronome',dim:.62,files:['rs_interp'],t:'The Hidden-Wheel Rafters',ttl:'THE HIDDEN-WHEEL RAFTERS · CORRELATION IS NOT CAUSATION',
+ card:'A cage on the left and a floodgate on the right rise and fall in perfect lockstep. Which one moves the other?',
+ hints:['Neither one moves the other. Look up.','Climb the steps into the rafters.','Jam the master wheel when the gate is up.'],
+ nudge:'The cage doesn\'t move the gate, and the gate doesn\'t move the cage. Something above both of them does.',b4:'She quit arguing about which one caused which and climbed to the third thing.',
+ why:'Correlation isn\'t causation: two things moving together may both be driven by a hidden third variable, so look for the confound before claiming one causes the other.'},
+ {init(){this.jam=0;this.ph=0},g(){return this.jam?1:(Math.sin(this.ph*.03)+1)/2},
+  solids(){const s=[{x:440,y:FLOOR-90,w:90,h:12},{x:560,y:FLOOR-180,w:90,h:12},{x:660,y:FLOOR-270,w:220,h:14}];if(this.g()<.97)s.push({x:1060,y:FLOOR-200+this.g()*-170,w:26,h:200});return s},
+  items(){return this.jam?[]:[{x:770,y:FLOOR-310,fy:FLOOR-270,act:()=>{this.jam=1;try{sfx('lever')}catch(e){}think('I jam the master wheel. Up in the rafters, one wheel was driving both the cage and the gate.',5000)}}]},
+  target(){return P.y<FLOOR-200?[770,FLOOR-310]:[490,FLOOR-110]},
+  update(){if(!this.jam)this.ph++;if(P.x>1120)this.solve()},
+  mid(t){const F=FLOOR,g=this.g(),up=P.y<FLOOR-200||this.jam;[[440,90,90],[560,180,90],[660,270,220]].forEach(([x,h,w])=>rr(x,F-h,w,12,3,'#6b4a2e'));
+   const cy=F-120-g*150;rect(258,F-420,4,cy-(F-420),'#9ca3af');rr(220,cy,80,90,6,'rgba(30,30,40,.9)');for(let k=0;k<5;k++)rect(226+k*15,cy+4,3,82,'#9ca3af');sign(260,cy+108,'CAGE',10,'#e8e0d0');
+   rr(1060,F-200-g*170,26,200,4,'#4a5a6a');sign(1073,F-214-g*170,'GATE',10,'#e8e0d0');ctx.save();ctx.translate(770,F-330);ctx.rotate(this.jam?0:this.ph*.03);ctx.fillStyle=this.jam?'#9be7b0':'#c2410c';for(let k=0;k<10;k++){ctx.rotate(Math.PI/5);ctx.fillRect(-5,-34,10,10)}ctx.beginPath();ctx.arc(0,0,26,0,7);ctx.fill();ctx.fillStyle='#1a1c20';ctx.beginPath();ctx.arc(0,0,8,0,7);ctx.fill();ctx.restore();
+   if(up){spCable(770,F-330,262,F-420,!this.jam);spCable(770,F-330,1073,F-210-g*170,!this.jam)}else{ctx.save();ctx.globalAlpha=.25;spCable(770,F-330,262,F-420,false);spCable(770,F-330,1073,F-210-g*170,false);ctx.restore()}
+   tb(660,F-450,280,'CAGE ↑↓ GATE  ·  r = +1.00',8,'#ffd166')}});
+/* 10 · Type I / Type II error and power */
+SPR.dust=spRoom({name:'sp_dust',art:'b_vengine',dim:.62,files:['rs_shapes'],t:'The Dust-Plate Alley',ttl:'THE DUST-PLATE ALLEY · TYPE I, TYPE II AND POWER',
+ card:'A pressure plate opens the door. Too sensitive and dust sets it off. Not sensitive enough and one person isn\'t enough.',
+ hints:['Turn the alpha dial down so dust stops causing false alarms.','Now you\'re too light alone. Wake the two mannequins.','Lead them onto the plate: three of you, low alpha.'],
+ nudge:'Too sensitive and the dust sets it off. Not sensitive enough and you\'re too light alone. Bring company.',b4:'She fixed power with people, not with wishful thresholds.',
+ why:'Lowering alpha cuts false alarms (Type I) but makes misses (Type II) more likely; adding participants (a bigger n) restores the power to detect a real effect.'},
+ {init(){this.a=1;this.m=[{x:260,on:0},{x:520,on:0}];this.fa=0},
+  items(){const r=[{x:400,y:FLOOR-70,act:()=>{this.a=1-this.a;try{sfx('lever')}catch(e){}think(this.a?'Alpha up: the plate jumps at every speck of dust.':'Alpha down: no more false alarms. But now the plate barely notices me.',4000)}}];this.m.forEach((m,i)=>{if(!m.on)r.push({x:m.x,y:FLOOR-60,act:()=>{m.on=1;try{sfx('lever')}catch(e){}think('The mannequin wakes and follows me.',2500)}})});return r},
+  target(){if(this.a)return[400,FLOOR-70];const i=this.m.findIndex(m=>!m.on);return i>=0?[this.m[i].x,FLOOR-60]:[1000,FLOOR-20]},
+  n(){const on=x=>Math.abs(x-1000)<110;return (on(P.x+11)?1:0)+this.m.filter(m=>m.on&&on(m.x)).length},
+  update(){this.m.forEach((m,i)=>{if(m.on){const tx=P.x+11-(i+1)*32*(P.face||1);m.x+=Math.max(-3,Math.min(3,tx-m.x))}});if(this.a&&Math.random()<.01)this.fa=40;if(this.fa)this.fa--;if(!this.a&&this.n()>=3)this.solve()},
+  mid(t){const F=FLOOR,n=this.n();spBtn(400,F-70,this.a?'α HIGH':'α LOW',!this.a);rr(890,F-8,220,8,3,n>=3&&!this.a?'#9be7b0':'#b9852f');sign(1000,F-20,'PLATE · n = '+n+(this.a?'':' / 3'),10,'#e8e0d0');spCable(400,F-110,1000,F-10,!this.a);
+   this.m.forEach(m=>{ctx.fillStyle=m.on?'#d6cfc4':'#8a857c';ctx.beginPath();ctx.arc(m.x,F-62,10,0,7);ctx.fill();ctx.fillRect(m.x-9,F-52,18,36);ctx.fillRect(m.x-8,F-16,5,16);ctx.fillRect(m.x+3,F-16,5,16)});
+   if(this.a)for(let k=0;k<12;k++)glowDot(940+(k*37+T)%140,F-20-(k*23+T*.5)%120,3,'rgba(255,255,255,.5)');
+   if(this.fa){tb(1000,F-220,220,'FALSE ALARM · TYPE I',9,'#ff6b6b')}else if(!this.a&&n>0&&n<3){tb(1000,F-220,220,'TOO LIGHT · TYPE II',9,'#ffd166')}}});
+/* 11 · Control vs. experimental group */
+SPR.twin=spRoom({name:'sp_twin',art:'b_x_glassrooms',dim:.62,files:['rs_effects'],t:'The Two-Room Mirror',ttl:'THE TWO-ROOM MIRROR · CONTROL VS. EXPERIMENTAL',
+ card:'On the other side of the glass, a twin copies your every move. A mist vent sprays both rooms at once.',
+ hints:['If both rooms get the mist, there\'s nothing to compare.','Push the rolling partition along its rail to shield the twin\'s room.','Then press COMPARE at the console.'],
+ nudge:'If both rooms get the mist, there\'s nothing to compare. Shield one of them.',b4:'Someone has to not get the treatment. That\'s the whole point.',
+ why:'A control group gets everything except the treatment, so the difference between the groups shows what the treatment itself did.'},
+ {init(){this.p=0},
+  items(){return[{x:560,y:FLOOR-70,act:()=>{this.p=1-this.p;try{sfx('lever')}catch(e){}think(this.p?'The partition rolls over and seals the twin\'s room from the mist.':'The partition rolls back. Both rooms get the mist again.',3500)}},{x:300,y:FLOOR-70,act:()=>{if(this.p)this.solve();else{missed(.3);think('Both rooms got the same mist. Nothing to compare: no control group.',4500)}}}]},
+  target(){return this.p?[300,FLOOR-70]:[560,FLOOR-70]},
+  mid(t){const F=FLOOR;rect(745,F-420,10,420,'rgba(200,230,255,.5)');const tx=1500-(P.x+11);ctx.save();ctx.globalAlpha=.7;ctx.fillStyle='#1f2a3a';ctx.beginPath();ctx.arc(tx,F-48,10,0,7);ctx.fill();ctx.fillRect(tx-10,F-38,20,38);ctx.restore();sign(1100,F-360,'TWIN · '+(this.p?'CONTROL':'TREATED'),9,this.p?'#9be7b0':'#ffd166');sign(400,F-360,'YOU · TREATED',9,'#ffd166');
+   rr(700,F-440,100,24,6,'#5a6270');for(let k=0;k<14;k++){const s=k%2?1:-1,x=750+s*((T*2+k*40)%320),y=F-410+(k*29)%200;if(s>0&&this.p)continue;glowDot(x,y,8,'rgba(190,230,255,.35)')}
+   if(this.p)rr(770,F-420,40,420,6,'rgba(60,70,90,.85)');rect(560,F-12,500,4,'#5a5f66');spBtn(560,F-70,'PARTITION',this.p===1);spBtn(300,F-70,'COMPARE',false,'#3a4a6a');spCable(560,F-110,790,F-300,this.p===1)}});
+/* 12 · Attrition */
+SPR.leak=spRoom({name:'sp_leak',art:'b_x_glassrooms',dim:.62,files:['rs_sampling'],t:'The Double-Wall Leak',ttl:'THE DOUBLE-WALL LEAK · ATTRITION',
+ card:'Five mannequins march to the finish. Two steaming grates swallow some of them on the way. Five bulbs wait at the end.',
+ hints:['Count who makes it to the end. Every drop-out changes the sample.','Grab a plank from the pile.','Lay a plank over each grate, then watch all five arrive.'],
+ nudge:'Count who makes it to the end. Every drop-out changes your sample. Cover the leaks.',b4:'She counted the ones who didn\'t finish. Most people only count the ones who did.',
+ why:'Attrition (experimental mortality): when participants drop out, especially unevenly, the remaining sample can be biased; keep everyone in to protect validity.'},
+ {init(){this.c=[0,0];this.hold=0;this.ms=[];this.sp=0;this.arr=0;this.lost=0},
+  items(){const r=[];if(!this.hold&&(!this.c[0]||!this.c[1]))r.push({x:300,y:FLOOR-60,act:()=>{this.hold=1;try{sfx('lever')}catch(e){}think('I pick up a plank.',2000)}});[640,960].forEach((x,i)=>{if(!this.c[i]&&this.hold)r.push({x,y:FLOOR-40,act:()=>{this.c[i]=1;this.hold=0;this.arr=0;this.lost=0;try{sfx('lever')}catch(e){}think(this.c[0]&&this.c[1]?'Both grates covered. Now count them in.':'One grate covered.',3000)}})});return r},
+  target(){if(!this.hold&&(!this.c[0]||!this.c[1]))return[300,FLOOR-60];const i=this.c.indexOf(0);return i>=0?[[640,960][i],FLOOR-40]:[1300,FLOOR-200]},
+  update(){if(this.arr>=5)return;this.sp++;if(this.sp>90&&this.ms.length<5){this.sp=0;this.ms.push({x:160,y:0,d:0})}
+    this.ms.forEach(m=>{if(m.d){m.y+=4;return}m.x+=1.6;[640,960].forEach((g,i)=>{if(!this.c[i]&&Math.abs(m.x-g)<6){m.d=1;this.lost++}})});
+    this.ms=this.ms.filter(m=>{if(m.d&&m.y>120)return false;if(m.x>1300){this.arr++;return false}return true});if(this.arr>=5&&this.c[0]&&this.c[1])setTimeout(()=>this.solve(),600);else if(this.arr>=5){this.arr=0}},
+  mid(t){const F=FLOOR;spBtn(300,F-60,this.hold?'HOLDING':'PLANKS',this.hold===1);for(let k=0;k<4;k++)rr(270,F-12-k*6,60,5,2,'#8a6a4a');
+   [640,960].forEach((g,i)=>{rect(g-30,F-4,60,8,'#1a1c20');if(this.c[i])rr(g-40,F-8,80,10,3,'#8a6a4a');else for(let k=0;k<3;k++)glowDot(g-15+k*15,F-20-(T*1.5+k*20)%60,8,'rgba(255,255,255,.25)');spCable(300,F-100,g,F-10,!!this.c[i])});
+   this.ms.forEach(m=>{ctx.fillStyle='#d6cfc4';ctx.beginPath();ctx.arc(m.x,F-62+m.y,10,0,7);ctx.fill();ctx.fillRect(m.x-9,F-52+m.y,18,36)});
+   for(let k=0;k<5;k++)glowDot(1240+k*28,F-260,k<this.arr?12:5,k<this.arr?'rgba(155,231,176,.95)':'rgba(255,255,255,.2)');sign(1296,F-230,'FINISHED '+this.arr+'/5'+(this.lost?'  ·  DROPPED '+this.lost:''),10,'#e8e0d0')}});
+/* put them in place of the repeating puzzles in the four chapters */
+[[ROOMS41,{experttest:'fivelb',scoresafe:'catwalk',nightdesk:'ink'}],[ROOMS42,{raterloop:'nod',itembank:'ceiling',rawdata:'breath'}],[ROOMS43,{controlroom:'aba',twinrooms:'twin',surveyhall:'leak'}],[ROOMS44,{shaperoom:'dust',datacrime:'rafters',samplingroom:'shy'}]].forEach(([A,M])=>{for(let i=0;i<A.length;i++){const k=A[i]&&M[A[i].name];if(k)A[i]=SPR[k]}});
 
 const CHAPTERS=[
  {id:'ch1',n:1,t:'Intake',s:'Scales, norms, mean and skew, standard scores, SEM',rooms:ROOMS1,recall:RECALL1,end:'fall',next:'Chapter 2, The Calibration Floor, is next.'},
