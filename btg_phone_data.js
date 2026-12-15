@@ -15,7 +15,7 @@ const BTG_PHONE_DATA = {
       wing: 1,
       trigger: "wing_enter",
       tier: "AMB",
-      text: "Booth 4 Dispatch: Shift 04 logged. Keep the observation side dark, clear the frost, and tag the red object before moving to the next wing."
+      text: "Booth 4 Dispatch: Shift 04 logged. For program continuity: keep the observation side dark, clear the frost, and tag the red object before you move to the next wing."
     },
     {
       id: "btg_msg_d2",
@@ -23,7 +23,7 @@ const BTG_PHONE_DATA = {
       wing: 1,
       trigger: "room_clear",
       tier: "OUT",
-      text: "Booth 4 Dispatch: Baseline variance detected in Booth 4. Confirm the observer is seated behind the tinted pane, not standing on the norm curve."
+      text: "Booth 4 Dispatch: Minor baseline variance in Booth 4. Nothing punitive. Please confirm the observer is seated behind the tinted pane — not standing on the norm curve."
     },
     {
       id: "btg_msg_d3",
@@ -31,7 +31,7 @@ const BTG_PHONE_DATA = {
       wing: 2,
       trigger: "red_object",
       tier: "AMB",
-      text: "Booth 4 Dispatch: Warning: your galvanic skin response spiked during Wing 2. Remember—you are calibrating the Dollhouse, not living in it."
+      text: "Booth 4 Dispatch: Your galvanic skin response spiked in Wing 2. We'd call that boundary drift. Gentle reminder: you are calibrating the Dollhouse... not living in it."
     },
     {
       id: "btg_msg_d4",
@@ -39,7 +39,7 @@ const BTG_PHONE_DATA = {
       wing: 3,
       trigger: "wing_enter",
       tier: "OUT",
-      text: "Booth 4 Dispatch: Do not tap on the partition during Remy’s 3 a.m. session. Subject reactivity skews the baseline."
+      text: "Booth 4 Dispatch: Please refrain from tapping the partition during Remy’s 3 a.m. session. Subject reactivity skews the baseline, and we’d hate to note it in your file."
     },
     {
       id: "btg_msg_d5",
@@ -47,7 +47,7 @@ const BTG_PHONE_DATA = {
       wing: 3,
       trigger: "room_clear",
       tier: "OUT",
-      text: "Booth 4 Dispatch: Audio bleed from the 3 a.m. line is leaking into the observation booth. Mute your headset if the empty chair addresses you by name."
+      text: "Booth 4 Dispatch: Audio from the 3 a.m. line is bleeding into the booth. If the empty chair addresses you by name, mute your headset. That’s procedure, not concern."
     },
     {
       id: "btg_msg_d6",
@@ -55,7 +55,7 @@ const BTG_PHONE_DATA = {
       wing: 4,
       trigger: "wing_enter",
       tier: "AMB",
-      text: "Booth 4 Dispatch: Glass Ministry sensors flagged an unregistered silhouette inside the booth. Keep your badge turned inward toward the dark."
+      text: "Booth 4 Dispatch: Ministry sensors flagged an unregistered silhouette inside the booth. Keep your badge turned inward toward the dark. We’ll reconcile the headcount later."
     },
     {
       id: "btg_msg_d7",
@@ -63,7 +63,7 @@ const BTG_PHONE_DATA = {
       wing: 4,
       trigger: "red_object",
       tier: "OUT",
-      text: "Booth 4 Dispatch: Red object #14 was logged from inside Booth 4, not the floor below. Re-verify your intake badge."
+      text: "Booth 4 Dispatch: Red object #14 was logged from inside Booth 4, not the floor below. Please re-verify your intake badge... at your earliest convenience."
     },
     {
       id: "btg_msg_d8",
@@ -71,7 +71,7 @@ const BTG_PHONE_DATA = {
       wing: 5,
       trigger: "room_clear",
       tier: "OUT",
-      text: "Booth 4 Dispatch: Hearing transcript #09 has been sealed under Section B. Do not reply to inquiries from Dr. Vale’s office."
+      text: "Booth 4 Dispatch: Hearing transcript #09 is sealed under Section B, for everyone’s protection. Do not reply to inquiries from Dr. Vale’s office."
     },
     {
       id: "btg_msg_d9",
@@ -79,7 +79,7 @@ const BTG_PHONE_DATA = {
       wing: 6,
       trigger: "wing_enter",
       tier: "AMB",
-      text: "Booth 4 Dispatch: Unauthorized backlight detected in Wing 6. Step away from the dimmer—you are absorbing residual affect."
+      text: "Booth 4 Dispatch: Unauthorized backlight in Wing 6. Step away from the dimmer — you’re absorbing residual affect. Emotional regulation is part of your shift."
     },
     {
       id: "btg_msg_d10",
@@ -87,7 +87,7 @@ const BTG_PHONE_DATA = {
       wing: 7,
       trigger: "red_object",
       tier: "AMB",
-      text: "Booth 4 Dispatch: Spotlight glare has crossed the observation threshold. You are no longer logging group cohesion—you are participating in it."
+      text: "Booth 4 Dispatch: Spotlight glare has crossed the observation threshold. You are no longer logging group cohesion... you are participating in it. Please step back."
     },
     {
       id: "btg_msg_d11",
@@ -95,7 +95,7 @@ const BTG_PHONE_DATA = {
       area: "The Control Room",
       trigger: "room_clear",
       tier: "OUT",
-      text: "Booth 4 Dispatch: Solomon four-group protocol requires two un-pretested arms. Stop feeding answers through the patchbay to the subjects below."
+      text: "Booth 4 Dispatch: The Solomon four-group design requires two un-pretested arms. Stop feeding answers through the patchbay to the subjects below. This is a design-integrity matter."
     },
     {
       id: "btg_msg_d12",
@@ -103,7 +103,7 @@ const BTG_PHONE_DATA = {
       wing: 8,
       trigger: "red_object",
       tier: "AMB",
-      text: "Booth 4 Dispatch: File 00 is sealed for your protection. Do not invert the master breaker.",
+      text: "Booth 4 Dispatch: File 00 is sealed for your protection. Please do not invert the master breaker. Curiosity is noted — not rewarded.",
       replies: [
         { label: "[Clinical] Acknowledged. Returning to standard protocol.", response: "Booth 4 Dispatch: Protocol lock confirmed. Remain seated until 04:18." },
         { label: "[Personal] Why does File 00 have my handwriting on it?", response: "Booth 4 Dispatch: [SIGNAL INTERRUPTED — UNAUTHORIZED QUERY]" }
@@ -115,7 +115,7 @@ const BTG_PHONE_DATA = {
       area: "The Exam Room",
       trigger: "wing_enter",
       tier: "AMB",
-      text: "Booth 4 Dispatch: Final evaluation complete. Remain in Booth 4 until Shift Control unlocks the outer door.",
+      text: "Booth 4 Dispatch: Final evaluation complete. Thank you for your cooperation. Remain in Booth 4 until Shift Control unlocks the outer door.",
       replies: [
         { label: "[Clinical] Standing by for shift relief.", response: "Booth 4 Dispatch: Relief team delayed. Keep your eyes off the ceiling glass." },
         { label: "[Defiant] The outer door has been bolted from the inside since 4:17.", response: "Booth 4 Dispatch: [NO CARRIER]" }

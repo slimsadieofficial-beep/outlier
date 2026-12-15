@@ -4851,17 +4851,17 @@ const ROOMS16=[
   hints:["The compass has four rings. Turn them so the domains run in order from the inside out: self-awareness, client worldview, relationship, then interventions and advocacy.","The MSJCC (Ratts and colleagues) start with the counselor looking at herself.","Then talk to the Guild Master."],
   init(){this.th=trig([[60,"The top of the Guild tower. A giant brass compass, and the Guild Master, waiting. His face looks like mine."]]);this.r=save.run.msjcc?[0,1,2,3]:[2,3,0,1];this.ok=!!save.run.msjcc},
   sess:{who:'THE GUILD MASTER',rounds:[
-   {say:"Our maps are neutral. The compass points to the truth.",opts:[
+   {say:"Our maps are neutral, of course. The Guild drew them for everyone's benefit. The compass simply... points to the truth.",opts:[
     {k:'Confront',t:'The compass points to MY truth. Every street I erased was one I didn\'t know how to see.',ok:true,resp:'...Then whose map is right?',why:'Cultural encapsulation (Wrenn): mistaking your own culture\'s view for universal truth. Counselor self-awareness comes first in the MSJCC.'},
     {k:'Reassure',t:'You\'re right. Maps are maps.',why:'Accepts the myth of neutrality.'},
     {k:'Advice',t:'Just add the missing streets back.',why:'Fixes the symptom, not the lens that keeps erasing them.'},
     {k:'Judge',t:'You\'re a bigot.',why:'Shaming won\'t change the system. Understanding the bias will.'}]},
-   {say:"Whose map is right, then?",opts:[
+   {say:"Then tell me, gently. Whose map is right?",opts:[
     {k:'Open question',t:'What if we drew it with the people who live there, instead of about them?',ok:true,resp:'With them. The Guild has never done that.',why:'Acting WITH communities, not just on their behalf, is part of the ACA Advocacy Competencies.'},
     {k:'Advice',t:'Mine, now that I\'ve learned.',why:'Swaps one expert for another.'},
     {k:'Closed question',t:'Does it matter?',why:'It matters to everyone who was erased.'},
     {k:'Reassure',t:'Nobody\'s map is right.',why:'True, but it stops short of doing anything.'}]},
-   {say:"And if the Guild refuses?",opts:[
+   {say:"And if the Guild declines your — revision?",opts:[
     {k:'Plan',t:'Then we go beyond the Guild: to the city council, the public, whoever can change the rules.',ok:true,resp:'(The compass cracks down the middle.)',why:'Advocacy happens at the client, school/community, and public arena levels. Sometimes the system itself is the client\'s problem.'},
     {k:'Advice',t:'Then we keep quiet and work around it.',why:'Silence protects the system that caused the harm.'},
     {k:'Judge',t:'Then the Guild is evil.',why:'Labels don\'t change policy.'},
@@ -5585,22 +5585,22 @@ const ROOMS22=[
   hints:["Walk the marble hall to the witness chair and answer the board.","Duty to warn is a legal exception to confidentiality. Malpractice needs all four Ds. Reporting a colleague: informal first, then the board.","Tell the truth."],
   init(){this.th=trig([[60,"A marble hall, white and silent. Cameras behind the glass walls, but no sound from them at all."],[900,"The board. Five members in a row. Celeste. Marcus. Mina. Ingrid. And a small chair for Pip."]])},
   sess:{who:'THE BOARD',rounds:[
-   {say:"Count one. On the night of the 9th, you broke a client's confidentiality.",opts:[
+   {say:"Let's begin gently, Sloane. Count one... on the night of the 9th, you broke a client's confidentiality. Help us understand why that was justified.",opts:[
     {k:'Duty to warn',t:'He made a serious threat against a named person, with a weapon. That\'s a legal exception. I took reasonable steps and documented them.',ok:true,resp:'(Marcus, on the board, nods slowly.) She saved my life too, honestly.',why:'Duty to warn and protect is a recognized exception to confidentiality.'},
     {k:'Apologize',t:'I\'m sorry. It\'ll never happen again.',why:'Don\'t apologize for doing what the law and the Code require.'},
     {k:'Blame',t:'Dr. Vale told me to.',why:'Not true, and not a defense.'},
     {k:'Refuse',t:'I don\'t have to answer that.',why:'Cooperating with the board is an ethical duty (ACA I.3).'}]},
-   {say:"Count two. Malpractice. A client claims your counseling harmed him.",opts:[
+   {say:"Thank you. Count two — malpractice. A client says your counseling harmed him. For the record: what would he have to prove?",opts:[
     {k:'The 4 Ds',t:'Malpractice needs all four Ds: a duty, dereliction of that duty, direct causation, and damages. I owed a duty, but I met the standard of care.',ok:true,resp:'(The board members write something down. Mina smiles.)',why:'Malpractice = Duty, Dereliction (breach of the standard of care), Direct causation, Damages. All four must be proven.'},
     {k:'Insurance',t:'My liability insurance will handle it.',why:'Insurance pays claims; it doesn\'t answer whether malpractice happened.'},
     {k:'Deny',t:'Counselors can\'t be sued for malpractice.',why:'They can.'},
     {k:'Closed question',t:'Which client?',why:'The board wants your understanding of the standard.'}]},
-   {say:"Count three. You knew about Dr. Vale for months and did nothing.",opts:[
+   {say:"Count three. We'll keep this procedural. You knew about Dr. Vale's conduct for months... and what, exactly, did you do about it?",opts:[
     {k:'Proper steps',t:'I tried to resolve it with her directly. When she refused, I reported it to you, with documentation.',ok:true,resp:'(Ingrid raises her glass of water. "See? Tomorrow."',why:'Informal resolution first when appropriate, then a formal report (ACA I.2).'},
     {k:'Press',t:'I told the press instead.',why:'Not a proper channel.'},
     {k:'Excuse',t:'It wasn\'t my business.',why:'Counselors must act on colleagues\' serious violations.'},
     {k:'Fear',t:'I was scared of losing my job.',why:'Understandable, but retaliation fears don\'t remove the duty.'}]},
-   {say:"Last question. Who recorded the sessions?",opts:[
+   {say:"One last question — off the formal record, of course. Who recorded the sessions?",opts:[
     {k:'Veracity',t:'Dr. Vale did. I didn\'t know she was recording.',ok:true,resp:'(The chair\'s nameplate flips around. It never said SLOANE. It says VALE.)',why:'Veracity: tell the truth, even when it\'s hard.'},
     {k:'Protect',t:'I can\'t remember.',why:'Not truthful.'},
     {k:'Take blame',t:'I did.',why:'Not true. False confessions aren\'t noble; they\'re false.'},
@@ -5942,12 +5942,12 @@ const ROOMS25=[
   isles:[[300,FLOOR-80,100],[440,FLOOR-160,100],[600,FLOOR-240,120],[800,FLOOR-170,100],[960,FLOOR-250,120],[1160,FLOOR-180,100],[1330,FLOOR-260,300]],
   ev:[{x:490,fy:FLOOR-160,id:'k_auth',t:'A red dimmer knob: AUTHORITARIAN. The leader decides everything. Fast, but members get dependent or resentful.'},{x:1020,fy:FLOOR-250,id:'k_demo',t:'A gold dimmer knob: DEMOCRATIC. The leader shares decisions with the group. Lewin found it the most satisfying for members.'},{x:850,fy:FLOOR,id:'k_lais',t:'A gray dimmer knob, dropped on the floor: LAISSEZ-FAIRE. Almost no leadership. Groups tend to drift.'}],
   sess:{who:'MARA, CO-LEADER',rounds:[
-   {say:"Members keep coming to me to complain about you. They say I'm the 'nice' leader.",opts:[
+   {say:"Between us? Members keep coming to me to complain about you. Apparently I'm the 'nice' leader. What do you want to do with that?",opts:[
     {k:'Co-lead',t:'That sounds like splitting. Let\'s talk it through together before group, and stay on the same page in front of them.',ok:true,need:'k_demo',resp:'Same page. Okay. I was kind of enjoying being the favorite.',why:'Co-leaders meet before and after sessions, model healthy conflict, and avoid being split into a "good" and "bad" leader.'},
     {k:'Compete',t:'Then I\'ll be nicer than you.',why:'Competing models exactly the wrong thing.'},
     {k:'Avoid',t:'Ignore it. They\'ll get over it.',why:'Unaddressed splitting gets worse.'},
     {k:'Authoritarian',t:'I\'ll just make all the decisions from now on.',why:'An authoritarian swing doesn\'t fix a co-leader problem.'}]},
-   {say:"Okay. Tonight's group is in crisis: someone just stormed out crying. How hands-on should we be?",opts:[
+   {say:"Fine. Different problem. Someone just stormed out of group crying, and every chair is looking at us. How hands-on do we get?",opts:[
     {k:'Flexible',t:'More structure right now, for safety, then back to sharing decisions with the group once things are calm.',ok:true,need:'k_auth',resp:'Lights up, then lights down. Got it.',why:'Leaders adjust: more direction in a crisis or early stage, more shared leadership as the group matures. Laissez-faire in a crisis is risky.'},
     {k:'Laissez-faire',t:'Let the group figure it out.',why:'Too little leadership in a crisis can leave people unsafe.'},
     {k:'Always strict',t:'We should always run things tightly.',why:'Members lose ownership. Groups grow when leadership is shared.'},
@@ -5987,17 +5987,17 @@ const ROOMS25=[
   init(){this.th=trig([[60,"The understudies' attic. Dusty costumes, old scripts. A door marked OPEN swings on its own; people drift in and out of it. A door marked CLOSED has never been opened."],[1100,"A script on the floor. THE ENSEMBLE, 1985. Under STAGE MANAGER, someone has written my name in pencil."]])},
   isles:[[600,FLOOR-85,100],[740,FLOOR-160,100]],
   sess:{who:'THE DIRECTOR',rounds:[
-   {say:"Our grief group starts Monday. Should new people be able to join halfway through?",opts:[
+   {say:"Our grief group opens Monday. The board would love the numbers... so. Should new people be able to join halfway through?",opts:[
     {k:'Closed',t:'For a grief group with a set number of weeks, a closed group helps trust build. An open group works better for ongoing support.',ok:true,resp:'The door that never opens. I see.',why:'Closed groups keep the same members, which builds cohesion. Open groups add members over time; they suit ongoing support but can slow trust.'},
     {k:'Open',t:'Always let anyone join anytime.',why:'Open groups have a place, but constant newcomers can disrupt trust in a short-term grief group.'},
     {k:'Random',t:'Doesn\'t matter.',why:'Group structure affects cohesion and safety.'},
     {k:'Homogeneous',t:'Only people with exactly the same loss.',why:'That\'s homogeneity, a separate decision. Some shared focus helps, but it doesn\'t answer the open/closed question.'}]},
-   {say:"A member says she wants to quit after tonight. Should I just let her vanish?",opts:[
+   {say:"A member says tonight is her last. It would be tidier if she just... vanished. Should I let her?",opts:[
     {k:'Right to leave',t:'She has the right to leave, but we\'d encourage her to talk about it with the group first, so everyone gets closure.',ok:true,resp:'Closure. That\'s what this theater never had.',why:'Members have the right to leave a group (ASGW, ACA). Leaders discuss this in informed consent and encourage members to share their decision with the group.'},
     {k:'Force',t:'She signed up. She has to stay.',why:'Coercing members to stay violates their autonomy.'},
     {k:'Vanish',t:'Yes, no need to mention it.',why:'An unexplained exit can shake the group.'},
     {k:'Shame',t:'Tell the group she gave up.',why:'Never shame a member.'}]},
-   {say:"And confidentiality? Can I promise them nothing leaves the room?",opts:[
+   {say:"Last thing. Confidentiality. It would keep them coming back if I promised nothing ever leaves the room. Can I promise that?",opts:[
     {k:'Honest',t:'I can promise I\'ll keep it confidential, and ask them to. But I can\'t guarantee other members will.',ok:true,resp:'(The CLOSED door clicks, as if something unlocked inside.)',why:'In groups, the leader can\'t guarantee confidentiality because members aren\'t legally bound. Explain this in informed consent and screening.'},
     {k:'Promise',t:'Yes, guarantee it completely.',why:'You can\'t guarantee what other members will do.'},
     {k:'Skip',t:'Don\'t bring it up; it scares people.',why:'Clients have a right to know the limits.'},
@@ -8100,7 +8100,7 @@ const ME={nightdesk:["Referred by me? I never referred myself anywhere.","Why wo
  spiritphone:["That's the first face I remember.","Remy. I don't know a Remy. I know a Remy.","Present. Somewhere.","Waiting for what?"],
  fxresearch:["A study with one participant isn't a study.","Not random. Who assigned me?","That's tomorrow. Isn't it?","...That's my signature."]};
 const REPLYP={'Unknown':["Who is this?","How do you know my name?","Stop. Or don't. Just tell me the truth.","I'm not answering that.","Okay. I'm listening."],'Dr. Marlowe':["You said you'd never text after midnight.","Is that a joke, Doctor?","What aren't you telling me?"],'Dr. Gray':["Please stop measuring me.","I'm not small anymore.","Which mark? Show me."],'Dr. Vane':["I'm fine. Really.","Can we talk about this in session?","Who else is answering my phone?"],'Mom':["I'm okay, Mom.","Don't wait up.","Please don't set a plate for me."],'The Glass Ministry':["Who signs these notices?","I didn't file anything.","Unsubscribe."],'Dr. Vale':["Is this on the record?","I'll testify. All of it."],'The Man in the Coat':["Who are you?","Stop following me.","Same booth. Fine."],'Mara':["Got it. Places.","Who's in the seat?","I'm not looking past the lights."],'Dr. Rook':["Are you watching right now?","I've noticed. I don't like it.","Signing off on what?"],'Dr. Voss':["You're not my supervisor.","Why would he protect me?"]};
-function meReply(who,line){try{if(!line){const p=REPLYP[who]||["...","Who is this?"];save.repI=save.repI||{};const k=save.repI[who]||0;save.repI[who]=k+1;line=p[k%p.length]}setTimeout(()=>{msgLog(who,line,'me');try{slog('You (text): '+NMX(line))}catch(e){}const P2=BACKP[who];if(P2&&Math.random()<.35)quietBack(who,P2[Math.floor(Math.random()*P2.length)],40000+Math.random()*50000)},5000+Math.random()*4000)}catch(e){}}
+function meReply(who,line,nb){try{if(!line){const p=REPLYP[who]||["...","Who is this?"];save.repI=save.repI||{};const k=save.repI[who]||0;save.repI[who]=k+1;line=p[k%p.length]}setTimeout(()=>{msgLog(who,line,'me');try{slog('You (text): '+NMX(line))}catch(e){}const P2=!nb&&BACKP[who];if(P2&&Math.random()<.35)quietBack(who,P2[Math.floor(Math.random()*P2.length)],40000+Math.random()*50000)},5000+Math.random()*4000)}catch(e){}}
 function redact(t){let k=0;return t.split(' ').map(w=>{if(w.length>3&&/[a-z]/i.test(w)&&(++k%3===0))return '█'.repeat(Math.min(8,w.length));return w}).join(' ')}
 
 /* ===================== ASSESSMENT: TWO NEW CHAPTERS ===================== */
@@ -10435,46 +10435,99 @@ addEventListener('resize',()=>{try{TR&&TR.fitc&&TR.fitc()}catch(e){}});
 /* ===================== THE PHONE (messages + call log) =====================
    Story texts and calls are saved here as they happen. AMB = one ambient text per chapter,
    arriving in its second room. To add one: AMB.chapterId=['Sender','Message']. */
-const AMB={ch1:['Unknown',"Welcome to the Institute, June. Try to be average. It's easier."],ch2:['Unknown',"They calibrated every scale on one person. Watch where you step."],ch3:['Unknown',"The archive keeps everything. Even the things you forgot on purpose."],
- as1:['Unknown',"Did you get my texts? I'll keep sending them. Answer when you can."],as2:['Dr. Marlowe',"Your evaluation is scheduled. You already know the evaluator."],ch4:['Unknown',"The elevator only goes down. Count the floors anyway."],ch5:['Unknown',"Numbers don't lie. The people who choose the numbers do."],
- rs1:['Dr. Voss',"Participant, please report to the observation room. Bring nothing."],rs2:['Dr. Voss',"Same study. Different notes. Pay attention to who's holding the pen."],ch6:['Unknown',"Three standard deviations out. It's lonely. It's also the only place you can see the whole curve."],
- d1:['Dr. Gray',"The nursery lights are on a timer. 4:17. Sleep well."],d2:['Dr. Gray',"Class is in session. Don't let the teacher catch you looking back."],d3:['Unknown',"Someone keeps moving the dolls. It isn't me."],dv1:['Dr. Gray',"She's all grown up. Be gentle at the mirror. She remembers everything."],
- g1:['Dr. Vane',"Your first session is today. The extra chair is not for you."],g2:['Dr. Vane',"Thoughts become feelings. Feelings become behavior. Behavior becomes you."],g3:['Unknown',"Don't go into the basement alone. (You won't be alone.)"],g4:['Dr. Vane',"Our last session, Remy. I've been looking forward to it."],
- cn1:['Mom',"Dinner's at 6. Your chair is where it always is."],cn2:['Unknown',"If you're reading this at 3 a.m., someone on the line is too."],
- m1:['The Glass Ministry',"NOTICE: Your neighborhood will rotate tonight. Remain indoors."],m2:['Unknown',"Your reflection is lying to you. Or you're lying to it."],m3:['The Glass Ministry',"You have been summoned. Bring something that proves who you are."],cu1:['Unknown',"I counted the lit windows again. One more than last night."],
- e1:['Dr. Vale',"A file is missing from the board. You have until midnight."],e2:['Unknown',"Gala dress code: no masks. Everyone will be wearing one."],e3:['Dr. Vale',"The hearing starts at 4:17. Please don't be late this time."],
- c1:['Unknown',"Shift starts at midnight. The man in the coat always takes the corner booth."],c2:['Unknown',"Last call is the only call that matters."],cr1:['Unknown',"Your horoscope today: someone familiar is coming. Look up."],
- ens1:['Mara',"Rehearsal tonight. The audience of one is already seated."],ens2:['Mara',"Opening night. Don't look past the lights."],
- dx0:['Dr. Rook',"Your first case, Hale. Read the file twice. Then read it again."],dx2:['Unknown',"Turn the radio down. They can hear you through it."],dx3:['Unknown',"What time is it where you are? Here it's always 4:17."],dx4:['Unknown',"Your tab is still open, detective. It's been open for years."],
- dx5:['Unknown',"Another paper plane landed on your desk. Check the return address."],dx6:['Unknown',"The mirrors in this hall are taking notes. Smile."],dx7:['Dr. Rook',"Last case before zero. Watch your own pulse."],dxz:['{NAME}',"Hi. It's me. Don't worry. You'll understand soon."],fin:['{NAME}',"It's time."]};
-const AMB2={ch1:['Dr. Marlowe',"Your intake photo came out blurry. Third time this week. The camera only blurs you."],ch2:['Dr. Rook',"Hale, the file you asked for is— sorry. Wrong number. Who is this?"],ch3:['Mom',"Found a box of old report cards. Different names on every one. Same handwriting."],
- ch4:['Dr. Marlowe',"The elevator logs show you on every floor at once. Take the stairs."],ch5:['Unknown',"Average is a place. Nobody lives there."],ch6:['Dr. Marlowe',"If you make it out to the tail, wave. I'll be watching from the mean."],
- d1:['Mara',"Someone left a toy on my stage tonight. Is it yours?"],d2:['Dr. Gray',"Report cards go home Friday. Yours already went home. Years ago."],d3:['Dr. Vane',"Remy talked about a nursery in session today. Whose nursery?"],
- g1:['Dr. Marlowe',"Vane's notes say you're a new client. Mine say you've been here for years."],g2:['Unknown',"The machine in the basement is just a filing cabinet. Don't let him tell you otherwise."],g4:['Mom',"Your therapist called the house. I said you were at dinner. You were, weren't you?"],
- m1:['Dr. Vale',"The Ministry requested your file from our board. I told them we don't have one. We do."],m2:['The Man in the Coat',"Street's turning again. Stand still and let it pass. Works for me every night."],m3:['Dr. Rook',"Your reflection testified on your behalf. It was convincing. Too convincing."],
- e1:['The Glass Ministry',"NOTICE: A witness in your case also lives in the Rotating Quarter. Remain impartial."],e2:['Mara',"The gala wants a performer. I gave them your name. Which name? Good question."],e3:['Dr. Marlowe',"I'm on the witness list for your hearing. I don't remember agreeing to that."],
- c1:['Dr. Vane',"A man in a long coat came to my office asking for Remy's file. He knew the session numbers."],c2:['Mara',"Last call at the bar, last call on stage. Same bell. I swear it's the same bell."],
- ens1:['Dr. Gray',"I watched rehearsal. You hit your mark right where an old height mark used to be."],ens2:['Unknown',"Front row, center. I bought that seat for you. No. For me."],
- dx2:['Dr. Vale',"Detective, that radio host lost his licence in '87. So who's broadcasting?"],dx3:['Dr. Marlowe',"Every clock on our floor stopped at 4:17 too. We called it maintenance."],dx4:['The Man in the Coat',"Detective. Your tab's on me tonight. Don't ask why."],
- dx5:['Dr. Gray',"Paper planes. Someone used to fold those in my nursery. Out of test pages."],dx6:['Mara',"Masks are props, Hale. Props belong to the theater. Bring them back."],dx7:['Dr. Vane',"The heart rate on that tape matches yours. Beat for beat. I checked twice."],dxz:['Dr. Rook',"Session zero means before the first session. Think about what came first."],
- rs1:['Dr. Marlowe',"Voss borrowed my scoring room for her study. She never gave back the key."],rs2:['Unknown',"Two studies. One participant. Read the consent forms."],
- as1:['Dr. Marlowe',"Someone is texting you from inside this building. It isn't me. Check the floor plan."],as2:['Dr. Voss',"I've seen the draft of Marlowe's evaluation of you. He's protecting you. Ask yourself why."],
- cn1:['Dr. Vane',"Your mother called my office. She asked for you by a name I've never heard."],cn2:['Mom',"Your line's been busy all night. Who are you saving now?"],
- dv1:['Mara',"The vanity in my dressing room is gone. That mirror was the only thing that knew my face."],cu1:['Dr. Rook',"Count the windows again, Mira. Then count the people behind them."],cr1:['The Glass Ministry',"NOTICE: Your sign has been reassigned. Please update your records."]};
+const AMB={ch1:["Unknown", "Welcome in, June. Off the record: try to be average. Average doesn't get a second file.", "Who is this? How do you have this number?", "Same way they have yours. Delete this."],
+ ch2:["Unknown", "Every scale on this floor was calibrated on one person. Step lightly. They still read her weight.", "Whose weight?", "You already know. Don't say it on this phone."],
+ ch3:["Unknown", "The archive keeps everything. Even the things you forgot on purpose.", "I didn't forget anything.", "That's what the label on your jar says too."],
+ as1:["Unknown", "You haven't answered. That's fine. I'll keep sending until one of us remembers why.", "Which texts? There's nothing before this one.", "Check the 4:17 log. Someone cleared it for you."],
+ as2:["Dr. Marlowe", "Your evaluation is on the calendar, June... purely procedural. You'll find the evaluator very familiar.", "Is it you?", "Let's keep this collegial. Rest before the battery."],
+ ch4:["Unknown", "The elevator only goes down tonight. Count the floors anyway. Out loud, if they're listening.", "Who's listening?", "Count, June."],
+ ch5:["Unknown", "Numbers don't lie. The people who choose the numbers do.", "Who chose mine?", "Ask who signed the norm table. Not on this line."],
+ rs1:["Dr. Voss", "Participant, please report to the observation room. Bring nothing. This is for protocol integrity — not punishment.", "Do I have a choice?", "Participation is voluntary. Attendance is recorded."],
+ rs2:["Dr. Voss", "Same study, second run. A few revisions to the notes... nothing you'd need to see.", "Who's holding the pen?", "Whoever stays calm the longest, June."],
+ ch6:["Unknown", "Three standard deviations out. Lonely. Also the only place you can see the whole curve. Don't come back to the middle just to be liked.", "Is that where you are?", "Where I was. Before they averaged me."],
+ d1:["Dr. Gray", "The nursery lights are on a timer now, dear. 4:17. Routine is so regulating. Sleep well.", "Who set the timer?", "Someone who loves a schedule. Go to sleep."],
+ d2:["Dr. Gray", "Class is in session. Eyes forward, dear... looking back is how children fall behind.", "Why does the teacher never turn around?", "She doesn't need to. I'm the one who takes attendance."],
+ d3:["Unknown", "The dolls moved again. Not me. Not Gray either. Check the window. Then don't.", "Then who?", "Whoever's tall enough to reach the shelf now."],
+ dv1:["Dr. Gray", "She's all grown up. Be gentle at the vanity — she remembers every measurement. Even the ones we didn't chart.", "You measured her?", "I measured everyone, dear. That's what care looks like on paper."],
+ g1:["Dr. Vane", "Remy. First session today. Take whichever chair feels right. The extra one... isn't for you.", "Then who is it for?", "We'll get there. Pacing matters."],
+ g2:["Dr. Vane", "Thoughts become feelings. Feelings become behavior. Behavior becomes the chart. Let's keep the chart kind.", "Who reads the chart?", "Me. Mostly me."],
+ g3:["Unknown", "Don't go into the basement alone, Remy. (You won't be.)", "Who's down there?", "The sessions nobody signed off on."],
+ g4:["Dr. Vane", "Our last session, Remy. I've cleared the afternoon. Termination is a process... not a door slamming.", "Is it your last, or mine?", "Let's not get ahead of the agenda."],
+ cn1:["Mom", "Dinner's at 6. Your chair is where it always is. Nobody's moved it in nine years.", "I'm not coming, Mom.", "I'll set the plate anyway. That's not pressure, sweetheart. It's tradition."],
+ cn2:["Unknown", "If you're reading this at 3 a.m., someone on the line is too.", "Who is this?", "Line 3. Don't log this one."],
+ m1:["The Glass Ministry", "NOTICE: Your neighborhood will rotate tonight for civic continuity. Remain indoors. Residents found outside will be re-registered.", "Re-registered as who?", "NOTICE: As whoever fits the form."],
+ m2:["Unknown", "Your reflection is lying to you. Or you're lying to it.", "Which one of us is texting you?", "Check after midnight. That's the only hour it can't keep a straight face."],
+ m3:["The Glass Ministry", "NOTICE: You have been summoned. Bring one document that proves who you are. Faces are not accepted as proof.", "What else is there?", "NOTICE: Paper."],
+ cu1:["Unknown", "I counted the lit windows again. One more than last night.", "Whose is it?", "You're standing in it."],
+ e1:["Dr. Vale", "Sloane. A file is missing from the board's records. No accusations... I'd simply like it back by midnight. For continuity.", "I don't have it.", "Then you'll want to find who does. Quietly."],
+ e2:["Unknown", "Gala dress code: no masks. Everyone will be wearing one anyway.", "I don't have one.", "That's the most dangerous costume in the room."],
+ e3:["Dr. Vale", "The hearing starts at 4:17. Please don't be late this time. The record... notices patterns.", "This time?", "Read your own attendance log, Sloane."],
+ c1:["Unknown", "Shift starts at midnight. The man in the coat takes the corner booth. Don't refill his cup before he asks.", "What happens if I do?", "He starts talking. You start listening. Bad trade."],
+ c2:["Unknown", "Last call is the only call that matters.", "For who?", "Whoever's still on the stool when the lights come up."],
+ cr1:["Unknown", "Your horoscope today: someone familiar is coming. Look up. Not at the stars.", "At what, then?", "The mirror behind the bar."],
+ ens1:["Mara", "Rehearsal tonight. The audience of one is already seated. Don't ask me since when.", "Since when?", "I said don't ask. Places, Juno."],
+ ens2:["Mara", "Opening night. Don't look past the lights.", "What's past the lights?", "Someone who paid for every seat. Break a leg."],
+ dx0:["Dr. Rook", "Your first case, Hale. Read the file twice — then once more for what's missing. I'll be reviewing your notes... not your nerves.", "Understood.", "Good. The third read is where people stop lying to themselves."],
+ dx2:["Unknown", "Turn the radio down. They can hear you through it. Yes. You.", "Who's on the other end?", "Studio 4. 3 a.m. You've been on air for an hour."],
+ dx3:["Unknown", "What time is it where you are? Here it's always 4:17.", "4:17.", "Then we're closer than you think. Keep working."],
+ dx4:["Unknown", "Your tab is still open, detective. It's been open for years.", "I don't drink.", "Neither did the last one who sat there."],
+ dx5:["Unknown", "Another paper plane landed on your desk. Check the return address before you open it.", "It's my address.", "Then you already know what it says."],
+ dx6:["Unknown", "The mirrors in this hall are taking notes. Smile.", "For whose file?", "Yours. If you don't."],
+ dx7:["Dr. Rook", "Last case before zero. Watch your own pulse, Hale... countertransference never announces itself. It just speeds up.", "My pulse is fine.", "Logged. Check it again in an hour."],
+ dxz:["{NAME}", "Hi. It's me. Don't worry. You'll understand soon.", "Who is this?", "You. Later. Keep going."],
+ fin:["{NAME}", "It's time.", "I know.", null]};
+const AMB2={ch1:["Dr. Marlowe", "Your intake photo came out blurry again. Third time this week. The camera only blurs you, June... I've flagged it as equipment drift.", "Is it the equipment?", "For the record, yes."],
+ ch2:["Dr. Rook", "Hale, the file you asked for is— sorry. Wrong number. Who is this?", "June. Who's Hale?", "Nobody. Forget this thread."],
+ ch3:["Mom", "Found a box of your old report cards. A different name on every one. Same handwriting. I'm not upset. I'd just like an explanation.", "They're not mine.", "They're in your box, sweetheart."],
+ ch4:["Dr. Marlowe", "The elevator logs show you on every floor at once. I'm calling it a sensor fault. Take the stairs — for both our sakes.", "What does the log really say?", "What I signed off on."],
+ ch5:["Unknown", "Average is a place. Nobody lives there.", "Then where does everyone go?", "Out to the tails. Quietly."],
+ ch6:["Dr. Marlowe", "If you make it out to the tail, wave. I'll be watching from the mean. Strictly for data integrity.", "And if I don't wave?", "Then I log you as missing. I'd rather not."],
+ d1:["Mara", "Someone left a toy on my stage tonight. Is it yours? Don't lie, I've got the prop list.", "It's not mine.", "Then it's waiting for whoever it fits."],
+ d2:["Dr. Gray", "Report cards go home Friday. Yours already went home, dear. Years ago. Nobody signed for it.", "Where did it go?", "Somewhere with a doorframe full of pencil marks."],
+ d3:["Dr. Vane", "Remy described a nursery in session today. Very specific. I don't think it was his.", "Whose was it?", "That's a confidentiality question. Ask it better."],
+ g1:["Dr. Marlowe", "Vane's notes say you're a new client. Mine say you've been here for years. One of us has a... documentation problem.", "Which one of you?", "I'll let the records decide."],
+ g2:["Unknown", "The machine in the basement is just a filing cabinet. Don't let him tell you otherwise. Don't let him tell you anything.", "Who's 'him'?", "Whoever's been feeding it your thoughts."],
+ g4:["Mom", "Your therapist called the house. I said you were at dinner. You were, weren't you?", "Mom. I haven't been home for dinner in years.", "Then I covered for you. Again."],
+ m1:["Dr. Vale", "The Ministry requested your file from our board. I told them we don't have one. We do. Consider it a professional courtesy.", "Why cover for me?", "Who said it was for you?"],
+ m2:["The Man in the Coat", "Street's turning again. Stand still and let it pass. Works for me every night.", "Who are you?", "Someone who stood still too long."],
+ m3:["Dr. Rook", "Your reflection testified on your behalf. Very convincing. Too convincing. I've asked for a second opinion.", "From who?", "The one who doesn't move when you do."],
+ e1:["The Glass Ministry", "NOTICE: A witness in your case also resides in the Rotating Quarter. Remain impartial. Impartiality will be monitored.", "Monitored by who?", "NOTICE: By the windows."],
+ e2:["Mara", "The gala wants a performer. I gave them your name. Which name? Good question. Pick one before eight.", "Which one did you give them?", "The one that keeps us both out of trouble."],
+ e3:["Dr. Marlowe", "I'm on the witness list for your hearing, Sloane. I don't remember agreeing to that. I'll be cooperative... I always am.", "What will you say?", "Only what's in the file. That's the frightening part."],
+ c1:["Dr. Vane", "A man in a long coat came to my office asking for Remy's file. He knew the session numbers. I gave him nothing. He didn't seem surprised.", "What did he want?", "What everyone wants. The second color of ink."],
+ c2:["Mara", "Last call at the bar, last call on stage. Same bell. I swear it's the same bell.", "Who rings it?", "Nobody I've ever seen."],
+ ens1:["Dr. Gray", "I watched rehearsal. You hit your mark right where an old height mark used to be. Interesting placement. Was it yours?", "I don't remember.", "That's all right, dear. I do."],
+ ens2:["Unknown", "Front row, center. I bought that seat for you. No. For me.", "Who are you?", "The audience. Of one."],
+ dx2:["Dr. Vale", "Detective, that radio host lost his licence in '87. So who's broadcasting? Asking for the record.", "I'm working on it.", "Work faster. The record doesn't wait."],
+ dx3:["Dr. Marlowe", "Every clock on our floor stopped at 4:17 too. We called it maintenance. It's still called maintenance.", "What was it really?", "Detective. Maintenance."],
+ dx4:["The Man in the Coat", "Detective. Your tab's on me tonight. Don't ask why.", "Why?", "Told you not to ask. Same booth tomorrow."],
+ dx5:["Dr. Gray", "Paper planes. Someone used to fold those in my nursery... out of test pages. I never reported it.", "Who folded them?", "Someone who hated being measured. Most people do."],
+ dx6:["Mara", "Masks are props, Hale. Props belong to the theater. Bring them back and nobody has to write anything down.", "Is that a threat?", "It's an inventory."],
+ dx7:["Dr. Vane", "The heart rate on that tape matches yours. Beat for beat. I checked twice. I'd like to discuss it before anyone else does.", "Who else would?", "Whoever's behind the glass."],
+ dxz:["Dr. Rook", "Session zero means before the first session, Hale. Think about what came first. Then... don't put it in the report.", "What came first?", "Intake. It's always intake."],
+ rs1:["Dr. Marlowe", "Voss borrowed my scoring room for her study and never returned the key. I'm noting it as a resource issue. You'll note it as something else.", "As what?", "Evidence, June. Carefully."],
+ rs2:["Unknown", "Two studies. One participant. Read the consent forms.", "What am I looking for?", "Whose signature is on the line marked 'participant.'"],
+ as1:["Dr. Marlowe", "Someone is texting you from inside this building. It isn't me. I'd prefer it stayed that way. Check the floor plan.", "Who, then?", "The one room without a number."],
+ as2:["Dr. Voss", "I've seen the draft of Marlowe's evaluation of you. He's protecting you. Ask yourself why... and from whom.", "Why are you telling me?", "Research ethics. Someone in this building should practice them."],
+ cn1:["Dr. Vane", "Your mother called my office. She asked for you by a name I've never heard. I didn't confirm you're my client. I can't.", "What name?", "In session. Not here."],
+ cn2:["Mom", "Your line's been busy all night. Who are you saving now?", "Someone who called.", "You always did pick up for strangers first."],
+ dv1:["Mara", "The vanity in my dressing room is gone. That mirror was the only thing that knew my face. If you took it — just put it back.", "I didn't take it.", "Then it went looking for someone."],
+ cu1:["Dr. Rook", "Count the windows again, Mira. Then count the people behind them. Report the difference to me. Not the Ministry.", "Why not the Ministry?", "Because they already know."],
+ cr1:["The Glass Ministry", "NOTICE: Your sign has been reassigned. Please update your records. Your previous sign will be archived for continuity.", "You can't reassign a sign.", "NOTICE: Appeals are processed at 4:17."]};
 function whenFree(f,n){n=n||0;const free=mode==='play'&&!paused&&$('chat').hidden&&$('call').hidden&&!S;if(free)f();else if(n<60&&(mode==='play'||mode==='caught'))setTimeout(()=>whenFree(f,n+1),2500)}
 
 /* Her character texts people on her own: not answers, just how she feels. A '—' draft was never delivered. */
 const HEROW={0:'June',1:'June',2:'Remy',3:'Mira',4:'Sloane',5:'Cole',6:'Juno',7:'Hale'};
 function heroName(){const c=CHAPTERS[chI]||{};return HEROW[c.wing||0]||'June'}
 const OUT={
- ch1:[['Mom',"They took my phone at intake and gave it back an hour later. There are texts on it I didn't send."],['Mom',"I'm okay. The band on my wrist says +3.1. Everyone else's says zero. Is that bad?"]],
- ch2:[['Notes to self',"Things that are real: my name. The cart. The light. Things I'm not sure about: everything they measure."],['Mom',"They keep checking if I'm consistent. I am. That's what scares them."]],
+ ch1:[['Mom',"They took my phone at intake and gave it back an hour later. There are texts on it I didn't send."],['Mom',"I'm okay. The band on my wrist says +3.1. Everyone else's says zero. Don't google it."]],
+ ch2:[['Notes to self',"Real: my name. The cart. The light. Unverified: everything they measure."],['Mom',"They keep checking if I'm consistent. I am. That's what scares them."]],
  ch3:[['Unknown',"Who keeps leaving my file open on the desk?"],['Mom',"There's a jar in the archive with my handwriting on the label. Call me. Please—",1]],
  as1:[['Notes to self',"Don't answer the night phone. Don't answer the night phone. Don't"],['Unknown',"Fine. You were right about the test. Send the next page."]],
  as2:[['Dr. Marlowe',"You looked at me like you knew me in there."],['Notes to self',"He didn't blink once. Not once in forty years."]],
  ch4:[['Mom',"Did I ever sign anything? Consent forms? When I was little?"],['Notes to self',"The elevator only goes down. I'm starting to like it down here. That's the part that worries me."]],
  ch5:[['Notes to self',"If I'm a number, I want to be an honest one."],['Mom',"I'm not average. I'm not crazy either. I'm just far from the middle."]],
- rs1:[['Dr. Voss',"Who is the other participant in your study?"],['Notes to self',"N = 1. I counted. It's me."]],
+ rs1:[['Dr. Voss',"Who is the other participant in your study? And don't say 'confidential.'"],['Notes to self',"N = 1. I counted. It's me."]],
  rs2:[['Unknown',"Stop changing the conditions on me."],['Mom',"I think somebody has been running an experiment on me my whole life. I think it might be—",1]],
  ch6:[['Notes to self',"The outliers aren't dangerous. They're just lonely out here."],['Mom',"Found the edge of the curve. It's quiet. You'd hate it. I don't."]],
  d1:[['Mom',"Did you keep my old crib? Did you ever write my name on it?"],['Notes to self',"The dolls look at the window like they're waiting for someone to come home."]],
@@ -10493,7 +10546,7 @@ const OUT={
  cu1:[['Notes to self',"Every window is awake at 4:17. So am I."],['Mom',"Somebody counted the lit windows and got one too many. It was mine."]],
  e1:[['Dr. Vale',"Is this board real, or am I the only member?"],['Notes to self',"Do no harm. Say it until it's a habit, not a slogan."]],
  e2:[['Notes to self',"Don't go to the party. Don't go to the party. Went to the party."],['Dr. Vale',"I held the line tonight. Nobody clapped. That's how you know."]],
- e3:[['Unknown',"Who filed my name off the witness stand?"],['Dr. Vale',"I'll testify. Even about you. Even about—",1]],
+ e3:[['Unknown',"Who filed my name off the witness stand? Don't say maintenance."],['Dr. Vale',"I'll testify. Even about you. Even about—",1]],
  c1:[['Notes to self',"Graveyard shift. Same booth, same coffee, same man in a coat. I'm not scared. I'm curious."],['Mom',"I think I've been in the wrong job since '87. I wasn't born in '87."]],
  c2:[['The Man in the Coat',"Stop sitting in the corner booth. Please."],['Notes to self',"Last call. I didn't drink. I just listened."]],
  cr1:[['Notes to self',"My horoscope says I'll meet my future tonight. I hope I like him."],['The Man in the Coat',"I think I know who you are. I'm going to keep going anyway."]],
@@ -10509,12 +10562,12 @@ const OUT={
  dxz:[['Dr. Rook',"Case #0 has my address on it."],['Notes to self',"Every case had my handwriting in it. I'm still the one who solves them—",1]]};
 
 /* Sometimes the person she texted writes back. Quietly: no ring, no buzz, just a waiting badge. */
-const OUTBACK={ch10:"Who took it? Call me from a landline. Please.",ch30:"You do. Every night. You just don't remember closing it.",as11:"I know. Look under your pillow.",as20:"I know everyone in there, June. You're the only one who ever knew me back.",
- ch40:"Why are you asking me that?",rs10:"There is no other participant. There's a control.",rs20:"I'm not changing them. You are.",ch61:"I'd come out there if you asked.",d20:"Because the teacher already knows what you'll do, dear.",d30:"Not me. Look up.",
- g10:"Is she nice? Are you eating?",g11:"You don't have to tell me why. You just did.",g21:"I'm proud of you. I don't say it enough.",g40:"Both. Mostly for the version of you who listens later.",cn10:"They stopped when your grandfather did.",cn21:"I know. That's why I call.",
- m11:"NOTICE: Name recorded. Names may be reassigned.",m21:"The one who answers.",m30:"NOTICE: Refusal noted. Refusal is also a checkbox.",e10:"Real enough to cost you your license. So, yes.",e21:"I noticed. Go home, Sloane.",
- c11:"Honey, you weren't even born yet.",c20:"It's the only booth that ever felt like mine.",cr11:"Good. Don't slow down.",ens10:"Someone you haven't met yet.",dx00:"Not wrong. Just loud. Try ten seconds of nothing.",dx20:"Write it down. Don't say it out loud yet.",
- dx31:"Good work. Now find where yours stopped.",dx51:"Put that sentence in the report. Exactly like that.",dx61:"The one that keeps asking.",dx70:"Breathe with him. Slower than him.",dxz0:"I know. I've been waiting for you to notice."};
+const OUTBACK={ch10:"Who took it? Don't answer that on this phone. Call me from a landline.",ch30:"You do. Every night. You just don't remember closing it.",as11:"I know. Next page is under your pillow. Burn this one.",as20:"I know everyone in there, June. You're the only one who ever knew me back. Let's keep that out of the report.",
+ ch40:"Why are you asking me that? Who told you to ask?",rs10:"There is no other participant, June. There's a control. Please don't make this adversarial.",rs20:"I'm not changing them. You are.",ch61:"I'd come out there if you asked.",d20:"Because the teacher already knows what you'll do, dear.",d30:"Not me. Look up.",
+ g10:"Is she nice? Are you eating?",g11:"You don't have to tell me why. You just did.",g21:"I'm proud of you. I don't say it enough.",g40:"Both. Mostly for the version of you who listens later... with supervision.",cn10:"They stopped when your grandfather did.",cn21:"I know. That's why I call.",
+ m11:"NOTICE: Name recorded. Names may be reassigned for continuity.",m21:"The one who answers.",m30:"NOTICE: Refusal noted. Refusal is also a checkbox.",e10:"Real enough to cost you your license, Sloane. So... yes.",e21:"I noticed. Nobody else will. Go home, Sloane.",
+ c11:"Honey, you weren't even born yet.",c20:"It's the only booth that ever felt like mine.",cr11:"Good. Don't slow down.",ens10:"Someone you haven't met yet.",dx00:"Not wrong. Just loud. Silence is an intervention, Hale. Try ten seconds of it.",dx20:"Write it down. Don't say it out loud yet. Not on this line.",
+ dx31:"Good work. Now find where yours stopped.",dx51:"Put that sentence in the report. Exactly like that.",dx61:"The one that keeps asking.",dx70:"Breathe with him. Slower than him.",dxz0:"I know. I've been waiting... for you to notice."};
 const BACKP={'Unknown':["You'll understand soon.","Keep going.","I'm not the one you should be asking."],'Mom':["Love you. Call when you can.","I'm here. I'm always here."],'Dr. Marlowe':["Get some sleep, June."],'Dr. Gray':["Of course, dear."],'Dr. Vane':["We'll talk Thursday."],'Dr. Vale':["Noted."],'The Man in the Coat':["Same booth tomorrow."],'Mara':["Places, Juno."],'Dr. Rook':["Logged."],'Dr. Voss':["Interesting."]};
 /* ===== Behind-the-Glass phone (her btg_phone_data.js). Second viewing only. One message per event.
    AMB = incoming with the normal buzz. OUT = incoming, silent (badge only). OUTBACK = Notes to self, silent. ===== */
@@ -10537,13 +10590,13 @@ function outCheck(){try{const c=CHAPTERS[chI];if(!c||!OUT[c.id]||SV||(c.wing||0)
 function rulesCheck(){try{const c=CHAPTERS[chI];if(save.rules||!c||SV||(c.wing||0)>=8||ri!==0)return;save.rules=1;persist();
   later(()=>whenFree(()=>{["Three rules, {NAME}. Learn them now. They'll keep you alive in here.","One. Gold marks what matters. When two colors split apart around someone, they're lying.","Two. Your reflection is always half a second behind you. Always.","Three. The phone only rings when no one is watching."].forEach(t=>msgLog('Unknown',t,'amb'));meReply('Unknown',"Who made these rules? And why should I trust you?");phoneBadge((save.unread||0)+4);sfx('buzz');const b=$('bPhone');b.classList.remove('buzz');void b.offsetWidth;b.classList.add('buzz');toast('📱 Unknown: Three rules. Learn them now.')}),9000)}catch(e){}}
 function amb2Check(){try{const c=CHAPTERS[chI];if(!c||SV||(c.wing||0)>=8)return;const A=AMB2[c.id];if(!A)return;const at=Math.max(2,Math.floor(ROOMS.length/2));if(ri!==at)return;save.amb2=save.amb2||{};if(save.amb2[c.id])return;save.amb2[c.id]=1;persist();
-  later(()=>whenFree(()=>{msgLog(A[0],A[1],'amb');meReply(A[0]);phoneBadge((save.unread||0)+1);sfx('buzz');const b=$('bPhone');b.classList.remove('buzz');void b.offsetWidth;b.classList.add('buzz');toast('📱 '+NMX(A[0])+': '+NMX(A[1]).slice(0,48)+(A[1].length>48?'…':''))}),7000)}catch(e){}}
+  later(()=>whenFree(()=>{msgLog(A[0],A[1],'amb');if(A[2]){meReply(A[0],A[2],1);if(A[3])quietBack(A[0],A[3],40000+Math.random()*35000)}else meReply(A[0]);phoneBadge((save.unread||0)+1);sfx('buzz');const b=$('bPhone');b.classList.remove('buzz');void b.offsetWidth;b.classList.add('buzz');toast('📱 '+NMX(A[0])+': '+NMX(A[1]).slice(0,48)+(A[1].length>48?'…':''))}),7000)}catch(e){}}
 function phoneStamp(){const d=new Date();return d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}
 function msgLog(from,text,kind){try{save.msgs=save.msgs||[];const c=NMX(from||'Unknown'),t=NMX(text);const L=save.msgs[save.msgs.length-1];if(L&&L.c===c&&L.t===t)return;const o={c,t,k:kind||'text',ts:phoneStamp(),ch:(CHAPTERS[chI]||{}).t||''};if(kind==='me'||kind==='draft')o.n=heroName();save.msgs.push(o);if(save.msgs.length>500)save.msgs.splice(0,save.msgs.length-500);persist()}catch(e){}}
 function callLogAdd(who,tag,lines,vm){try{save.calls2=save.calls2||[];save.calls2.push({c:who,tag,lines:lines.map(NMX),vm:!!vm,ts:phoneStamp(),ch:(CHAPTERS[chI]||{}).t||''});if(save.calls2.length>150)save.calls2.splice(0,save.calls2.length-150);persist()}catch(e){}}
 function phoneBadge(n){const b=$('bPhone');if(!b)return;save.unread=n==null?(save.unread||0):n;b.dataset.n=save.unread>0?save.unread:'';b.classList.toggle('unread',save.unread>0)}
 function ambCheck(){try{const c=CHAPTERS[chI];if(!c||SV||(c.wing||0)>=8||ri!==1)return;const A=AMB[c.id];save.amb=save.amb||{};if(!A||save.amb[c.id])return;save.amb[c.id]=1;persist();
-  later(()=>whenFree(()=>{msgLog(A[0],A[1],'amb');meReply(A[0]);phoneBadge((save.unread||0)+1);sfx('buzz');const b=$('bPhone');b.classList.remove('buzz');void b.offsetWidth;b.classList.add('buzz');toast('📱 '+NMX(A[0])+': '+NMX(A[1]).slice(0,48)+(A[1].length>48?'…':''))}),5000)}catch(e){}}
+  later(()=>whenFree(()=>{msgLog(A[0],A[1],'amb');if(A[2]){meReply(A[0],A[2],1);if(A[3])quietBack(A[0],A[3],40000+Math.random()*35000)}else meReply(A[0]);phoneBadge((save.unread||0)+1);sfx('buzz');const b=$('bPhone');b.classList.remove('buzz');void b.offsetWidth;b.classList.add('buzz');toast('📱 '+NMX(A[0])+': '+NMX(A[1]).slice(0,48)+(A[1].length>48?'…':''))}),5000)}catch(e){}}
 let phTab='msg',phThread=null;
 function phoneOpen(){if(mode!=='play'&&mode!=='caught'&&mode!=='hub')return;const el=$('phone');el.hidden=false;phPrev=paused;paused=true;phoneBadge(0);persist();phRender()}
 let phPrev=false;
