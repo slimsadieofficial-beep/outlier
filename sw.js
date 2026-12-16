@@ -4,14 +4,14 @@
 //   They live in their own cache, so updating the game doesn't re-download them.
 // - Videos answer "range" requests, which iPhones need to play video offline.
 // Nothing is ever sent anywhere.
-const CORE_CACHE = 'outlier-core-v124';
+const CORE_CACHE = 'outlier-core-v125';
 const MEDIA_CACHE = 'outlier-media-v3';
 const CORE = ['./', 'index.html', 'glass_bundle.js', 'ipad_fix.js', 'manifest.webmanifest', 'icon-180.png', 'icon-512.png'];
 const FONTS = ['karla-latin-400-normal', 'karla-latin-600-normal', 'karla-latin-700-normal', 'karla-latin-800-normal',
   'cormorant-garamond-latin-600-normal', 'cormorant-garamond-latin-700-normal',
   'cormorant-garamond-latin-600-italic', 'cormorant-garamond-latin-700-italic'].map(f => 'fonts/' + f + '.woff2');
 // Behind the Glass intro videos (Run 2): saved offline on install.
-const BTG_VIDS = ['bt_g', 'bt_cn1', 'bt_cn2', 'bt_dx0', 'bt_dx2', 'bt_dx3', 'bt_dx5', 'bt_dx6', 'bt_dx7', 'bt_pro', 'bt_w1', 'bt_w2', 'bt_w3', 'bt_w4', 'bt_w5', 'bt_w6', 'bt_w6b', 'bt_w7', 'bt_w8', 'bt_g2', 'bt_g3', 'bt_g4', 'bt_d2', 'bt_d3', 'bt_dv1', 'bt_m2', 'bt_dx4', 'bt_dxz', 'bt_rs1', 'bt_as2', 'bt_c1', 'bt_c2b', 'bt_e1', 'bt_e2', 'bt_e3', 'bt_m3', 'bt_cr1', 'ob_cn', 'ob_dv', 'ob_cu', 'ob_as', 'ob_et', 'ob_rs', 'bt_fin', 'ob_gr'].map(v => 'vid/' + v + '.mp4').concat(['g', 'cn1', 'cn2', 'dx0', 'dx2', 'dx3', 'dx5', 'dx6', 'dx7', 'pro', 'w1', 'w2', 'w3', 'w4', 'w5', 'w6', 'w7', 'w8'].map(v => 'art/btgi_' + v + '.webp'));
+const BTG_VIDS = ['bt_g', 'bt_cn1', 'bt_cn2', 'bt_dx0', 'bt_dx2', 'bt_dx3', 'bt_dx5', 'bt_dx6', 'bt_dx7', 'bt_pro', 'bt_w1', 'bt_w2', 'bt_w3', 'bt_w4', 'bt_w5', 'bt_w6', 'bt_w6b', 'bt_w7', 'bt_w8', 'bt_g2', 'bt_g3', 'bt_g4', 'bt_d2', 'bt_d3', 'bt_dv1', 'bt_m2', 'bt_dx4', 'bt_dxz', 'bt_rs1', 'bt_as2', 'bt_c1', 'bt_c2b', 'bt_e1', 'bt_e2', 'bt_e3', 'bt_m3', 'bt_cr1', 'ob_cn', 'ob_dv', 'ob_cu', 'ob_as', 'ob_et', 'ob_rs', 'bt_fin', 'ob_gr', 'bt_cu1'].map(v => 'vid/' + v + '.mp4').concat(['g', 'cn1', 'cn2', 'dx0', 'dx2', 'dx3', 'dx5', 'dx6', 'dx7', 'pro', 'w1', 'w2', 'w3', 'w4', 'w5', 'w6', 'w7', 'w8'].map(v => 'art/btgi_' + v + '.webp'));
 // The full list of pictures and videos is sent by the game page itself (see mediaSync in index.html),
 // so new files are saved offline automatically once they're listed in the game.
 
