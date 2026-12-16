@@ -373,7 +373,7 @@ details.say{margin-top:8px;border:1px dashed rgba(214,51,108,.6);border-radius:1
 <div id="settings" class="ov" hidden>
   <div class="jtop"><h2>Settings</h2><button class="btn" id="sSkip">Skip this room</button><button class="btn" id="sClose">Done</button></div>
   <div id="slist"></div>
-  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 132</span></div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 133</span></div>
 </div>
 <div id="rotate" class="ov" hidden>
   <svg viewBox="0 0 48 48"><rect x="15" y="6" width="18" height="36" rx="3"/><path d="M22 37h4"/></svg>
@@ -10171,8 +10171,9 @@ function updatePlay(){
   if(ride!=null){const m=room.movers().find(q=>q.id===ride);if(m){P.x+=m.x-rb.x;P.y+=m.y-rb.y}}
   if(mode!=='play')return;
   const ax=room.hiding?0:(key.right-key.left)*(room.mirrorCtl?-1:1);P.vx=ax*3.1;if(room.hiding)jumpQ=false;if(ax){P.face=room.gazeLock?1:ax;if(!save.run.moved){save.run.moved=1}}
-  const JF=SET().jump||'m';if(jumpQ){STK.jt=performance.now();jb={g:1,m:5,f:10}[JF];jumpQ=false}if(P.on)coy={g:3,m:5,f:7}[JF];else if(coy>0)coy--;
+  const JF=SET().jump||'m';let jp=false;if(P.on)P.dj=0;if(jumpQ){jp=true;STK.jt=performance.now();jb={g:1,m:5,f:10}[JF];jumpQ=false}if(P.on)coy={g:3,m:5,f:7}[JF];else if(coy>0)coy--;
   if(jb>0){jb--;if(P.on||coy>0){P.vy={g:-11.6,m:-11.8,f:-12.4}[JF];P.on=false;jb=0;coy=0}}
+  if(jp&&jb>0&&!P.on&&coy<=0&&!P.dj&&!room.hiding){P.vy={g:-11.6,m:-11.8,f:-12.4}[JF]*.9;P.dj=1;jb=0;try{ripple(P.x+11,P.y+58,'200,225,255')}catch(e){}}
   P.vy=Math.min(P.vy+.6,14);
   P.x+=P.vx;if(P.x<0)P.x=0;if(P.x>room.w-22)P.x=room.w-22;
   const boxes=room.boxes||[];
@@ -10729,9 +10730,571 @@ const BTGM={
    const op=this.open(R);this.X.forEach((x,j)=>{rect(x-44,F-140,88,140,'#121518');for(let i=0;i<=j;i++)rect(x-30+i*10,F-156,6,10,R.pal[1]);const g=R.k===j&&op?0:1;rect(x-44,F-140,88,140*g,'rgba(70,76,84,.95)')})},
   front(R,t){this.X.forEach((x,j)=>btgPlate(x,FLOOR-210,190,R.opt(j),R.pal[1],R.k===j?1:.6))}}
 };
+/* ===================== BEHIND THE GLASS · NEW ROOMS (gl_*) · Run 2 only ===================== */
+const GLR={};
+function glR(C){const R={cfg:C,name:C.name,toy:1,w:C.w||1600,c0:C.c0||'#fff5ea',c1:C.c1||'#f3dcc8',spawn:60,card:C.card,hints:C.hints,gl:1,
+ solved(){return !!save.run['pz_'+C.name]},
+ init(){this.th=trig(C.th||[]);this.fin=0;this.vk=0;this.fx=[];this.say=null;C.init.call(this);const me=this;if(C.b4)setTimeout(()=>{if(room===me&&!me.solved())think('BOOTH 4 // '+C.b4,6500)},2600)},
+ solids(){const s=solidsOf([[0,this.w]]);if(!this.solved())s.push({x:this.w-90,y:FLOOR-300,w:26,h:300});return C.solids?[...s,...C.solids.call(this)]:s},
+ items(){if(this.solved())return[];if(this.fin)return[{x:this.w-150,y:FLOOR-110,act:()=>this.check()}];return C.items.call(this)},
+ update(){C.update&&C.update.call(this);if(this.say&&T>this.say.t)this.say=null},
+ far(t){C.far&&C.far.call(this,t)},
+ mid(t){C.mid.call(this,t);spFlakesDraw(this.fx);planks([[0,this.w]],C.pk||'#e9c79a','rgba(150,100,50,.28)');
+  if(this.say)speech(this.say.x,this.say.y,this.say.s,10);
+  if(!this.solved()){rr(this.w-92,FLOOR-302,30,302,5,C.door||'#d8b68a');if(this.fin){glowDot(this.w-150,FLOOR-90,30,'rgba(255,209,102,.55)');tp(this.w-150,FLOOR-150,'QUICK CHECK',9,'#c06a8a')}}},
+ talk(x,y,s,ms){this.say={x,y,s,t:T+Math.round((ms||5000)/16.7)}},
+ finish(){if(this.solved()||this.fin)return;this.fin=1;setTimeout(()=>{if(room===this&&!this.solved())this.check()},C.vqDelay||3200)},
+ check(){if(!C.vq||!C.vq.length){this.seal();return}spSeq(C.vqh||'QUICK CHECK',C.vq,this.vk||0,k=>{this.vk=k+1},()=>this.seal())},
+ seal(){if(this.solved())return;save.run['pz_'+C.name]=1;persist();try{sfx('solved');stamp(C.stamp||'FILED','#e8e0d0',true)}catch(e){}if(C.why)setTimeout(()=>{if(room===this)think(C.why,9000)},900)},
+ pop(x,y,col){ripple(x,y);spFlakes(this.fx,x,y,col||'#ffd166',12)},
+ no(msg,w){missed(w==null?.4:w);try{sfx('rattle')}catch(e){}if(msg)think(msg,6000)},
+ exitOpen(){return this.solved()}};
+ for(const k in C)if(typeof C[k]==='function'&&!(k in R))R[k]=C[k];return R}
+function glBan(t,col,y){tb(cam+W/2,y||46,780,t,10,col||'#b04a7a')}
+function glNear(xs){let b=-1,d=1e9;xs.forEach((x,i)=>{const e=Math.abs(P.x+11-x);if(e<d){d=e;b=i}});return d<60?b:-1}
+function glMeter(x,y,v,lab){rr(x-80,y-14,160,28,8,'rgba(30,20,30,.82)');const c=v>66?'#ff5a6a':v>33?'#ffb347':'#7fe0a0';rr(x-74,y-8,148*Math.max(0,Math.min(1,v/100)),16,5,c);sign(x,y-20,lab||'FEAR',9,'#3b2430');sign(x,y+5,Math.round(v)+'',10,'#fff')}
+
+/* 1 · DESENSITIZATION · The Spotlight Stairs (Gospel · The Basement) */
+GLR.g3=glR({name:'gl_spot',w:1650,c0:'#2a1630',c1:'#120a18',pk:'#3a2a3e',door:'#6a4a70',
+ card:'A practice stage under the basement. Five spotlights in a row, dimmest to brightest. An understudy waits in the wings, shaking.',
+ b4:'She keeps the understudy one step behind her. Protocol says that is correct.',
+ hints:['Walk into the first spotlight and STAY there. Her fear rises, peaks, then falls if you don\'t leave.','When the fear meter drops under 25, that light turns gold. Then the next light comes on. One step at a time, lowest fear first.','Leaving a light early resets that step. Don\'t touch the big ALL LIGHTS switch unless you want to see flooding.'],
+ th:[[60,"A stage nobody uses. The understudy freezes every time she gets near the light."],[300,"Five lights, five steps. Wolpe's systematic desensitization: build a fear hierarchy, then face it one rung at a time while staying relaxed."]],
+ L:[{x:520,f:'PEEK FROM THE WINGS',v:35},{x:720,f:'STAND ON STAGE, LIGHTS LOW',v:50},{x:920,f:'ONE FRIEND WATCHING',v:65},{x:1120,f:'FULL DRESS REHEARSAL',v:80},{x:1320,f:'OPENING NIGHT',v:95}],
+ init(){this.k=0;this.s=0;this.in=-1;this.gold=[0,0,0,0,0];this.dx=200;this.flood=0},
+ items(){return[{x:330,y:FLOOR-110,act:()=>this.floodIt()}]},
+ floodIt(){if(this.flood)return;this.flood=200;this.s=100;this.in=-1;try{sfx('clang')}catch(e){}missed(.3);think("FLOODING: every light at once, full intensity, no ladder. It can work, but it's not systematic desensitization. She's overwhelmed. Back to the first step.",9000);this.k=0;this.gold=[0,0,0,0,0]},
+ update(){const L=this.cfg.L;if(this.flood){this.flood--;if(this.flood===0)this.s=0}
+  const px=P.x+11;this.dx+=(px-34-this.dx)*.08;
+  if(this.k>=5||this.flood)return;const l=L[this.k],inL=Math.abs(px-l.x)<58&&P.on;
+  if(inL){if(this.in!==this.k){this.in=this.k;this.s=l.v;this.t0=T;try{sfx('note')}catch(e){}think(this.k===0?"Her fear spikes. Stay. Let her shoulders drop. Relaxation and fear can't share the same body: that's reciprocal inhibition.":"Next step. It jumps up again. Stay with her.",6500)}
+   else{this.s=Math.max(0,this.s-0.30);if(this.s<25){this.gold[this.k]=1;this.pop(l.x,FLOOR-200,'#ffd166');try{sfx('right')}catch(e){}this.k++;this.in=-1;
+     if(this.k<5)think(['Gold. The wings feel safe now.','Gold. The low lights are okay.','Gold. One face in the seats, and she\'s fine.','Gold. Dress rehearsal, survived.'][this.k-1]+' Next light.',4500);
+     else{think("All five gold. She walks to center stage on opening night like it's her living room. Hierarchy plus relaxation, one rung at a time.",8000);this.finish()}}}}
+  else if(this.in===this.k){this.in=-1;this.s=0;this.no("I stepped out while her fear was still high. Escaping right then teaches her the fear was right (avoidance gets negatively reinforced). Back into the light.",.2)}},
+ mid(t){const L=this.cfg.L;rect(0,0,this.w,FLOOR,'#1a0e20');for(let x=0;x<this.w;x+=90){rect(x,0,46,FLOOR-140,'rgba(120,30,60,.35)')}rect(0,FLOOR-140,this.w,10,'#6a3050');
+  L.forEach((l,i)=>{const on=i<=this.k&&!this.flood||this.flood,g=this.gold[i];rr(l.x-16,40,32,24,6,'#2a2a30');
+   if(on){ctx.save();ctx.globalCompositeOperation='lighter';ctx.fillStyle=g?'rgba(255,210,110,.28)':`rgba(255,245,220,${.10+.05*i})`;ctx.beginPath();ctx.moveTo(l.x-14,64);ctx.lineTo(l.x+14,64);ctx.lineTo(l.x+70,FLOOR);ctx.lineTo(l.x-70,FLOOR);ctx.fill();ctx.restore()}
+   tp(l.x,FLOOR-250,(i+1)+'. '+l.f,8,g?'#c9a040':on?'#a04070':'#4a3a50');sign(l.x,FLOOR-228,'FEAR '+l.v,8,g?'#ffd166':'#c8a0c0')});
+  rr(300,FLOOR-140,60,140,6,'#3a3040');rr(312,FLOOR-120,36,30,4,'#e03a4a');sign(330,FLOOR-150,'ALL LIGHTS',8,'#ff8a9a');
+  const d=Math.max(40,this.dx);drawBallerina(d-11,FLOOR-58,1,t,false,false,false);
+  if(this.k<5||this.flood)glMeter(d,FLOOR-120,this.s,'HER FEAR (SUDS)');
+  tb(860,100,520,'SYSTEMATIC DESENSITIZATION (WOLPE): FEAR HIERARCHY + RELAXATION, LOWEST STEP FIRST',9,'#d070a0')},
+ vq:[{p:'Systematic desensitization works because relaxation and anxiety can\'t happen at once. Wolpe called this ___.',o:[{t:'reciprocal inhibition',ok:1,why:'Pairing a relaxed state with each feared step inhibits the anxiety.'},{t:'stimulus generalization',why:'That spreads a response to similar stimuli.'},{t:'shaping',why:'Shaping reinforces closer and closer steps toward a behavior.'}]},
+  {p:'Flooding done only in the imagination, with scenes made even worse than real life, is ___ therapy.',o:[{t:'implosive',ok:1,why:'Implosive therapy (Stampfl): imagined, exaggerated flooding.'},{t:'aversive',why:'Aversive therapy pairs an unwanted behavior with something unpleasant.'},{t:'rational emotive',why:'REBT disputes irrational beliefs.'}]},
+  {p:'Pairing drinking with a drug that makes you sick, so alcohol becomes unpleasant, is ___ conditioning.',o:[{t:'aversive',ok:1,why:'Aversive conditioning attaches discomfort to the unwanted behavior.'},{t:'implosive',why:'Implosive is imagined flooding.'},{t:'higher-order',why:'Higher-order conditioning chains one conditioned stimulus to another.'}]}],
+ why:'Systematic desensitization (Wolpe): relaxation training, a fear hierarchy, then gradual exposure from lowest to highest while relaxed. Flooding = all at once. Implosive = flooding in imagination. Aversive = pairing a behavior with discomfort.'});
+
+/* 2 · ADLER · The Family Portrait (Gospel · The Family Table) */
+GLR.cn1=glR({name:'gl_adler',w:1700,c0:'#fff1e0',c1:'#f6d8b8',
+ card:'A family dinner, frozen mid-argument. Above the table, an empty portrait frame with four brass nameplates.',
+ b4:'Four place cards. She reads every one before she sits down.',
+ hints:['Tap a person once to hear them. Tap again to change the place card in front of them.','Oldest: dethroned, responsible. Middle: squeezed, the peacemaker. Youngest: babied, wants to beat everyone. Only: center of the grown-ups.','Then the therapist at the end of the table describes three clients. Walk to the prop that matches the Adlerian technique: the soup, the button, or the mask.'],
+ th:[[60,"A family dinner. Adler said where you're born in the family shapes your style of life."],[1000,"A therapist at the end of the table, waiting with three props: a bowl of soup, a big red button, a mask."]],
+ P:[{n:'MARGO',a:'OLDEST',s:"I ruled this house for four years. Then she showed up. I still make sure everyone follows the rules.",dress:'#7a5cc8',hair:'#2a1a14'},
+   {n:'JUNIE',a:'MIDDLE',s:"Nobody remembers my birthday. I'm the one who keeps the peace when they fight.",dress:'#4fae8a',hair:'#8a5a3b'},
+   {n:'BABS',a:'YOUNGEST',s:"Everyone did everything for me. Now I want to beat all of them at everything.",dress:'#ff8fab',hair:'#e0b060'},
+   {n:'COUSIN DEE',a:'ONLY',s:"At my house it's just me and the grown-ups. I'm used to being the center. People say I talk like I'm forty.",dress:'#ffb347',hair:'#1d1418'}],
+ A:['OLDEST','MIDDLE','YOUNGEST','ONLY'],
+ Q:[{s:"A client 'helps' coworkers so they'll owe him. Ruin the hidden payoff, so the behavior isn't as tasty anymore.",k:0,w:"Spitting in the soup: name the secret payoff, and it doesn't taste the same."},
+   {s:"She says her moods just happen to her. Have her picture a happy memory, then a painful one, so she sees she can switch.",k:1,w:"The push-button technique: she creates her own feelings by what she chooses to think about."},
+   {s:"He wants to be confident but doesn't feel it. Have him behave as though he already is, for one week.",k:2,w:"Acting as if: try on the behavior before the feeling arrives."}],
+ init(){this.c=[0,0,0,0];this.h=[0,0,0,0];this.ok=!!0;this.q=0;this.lit=-1},
+ xs:[380,520,660,800],props:[1100,1240,1380],
+ items(){const r=[];if(!this.ok){this.cfg.xs.forEach((x,i)=>r.push({x,y:FLOOR-120,act:()=>this.tapP(i)}))}else if(this.q<3){r.push({x:960,y:FLOOR-120,act:()=>this.ask()});this.cfg.props.forEach((x,k)=>r.push({x,y:FLOOR-110,act:()=>this.prop(k)}))}return r},
+ tapP(i){const p=this.cfg.P[i];if(!this.h[i]){this.h[i]=1;this.talk(this.cfg.xs[i],FLOOR-90,p.s,6500);try{sfx('page')}catch(e){}return}
+  this.c[i]=(this.c[i]+1)%4;try{sfx('tap')}catch(e){}
+  if(this.c.every((v,j)=>this.cfg.A[v]===this.cfg.P[j].a)){this.ok=true;this.pop(590,120,'#ffd166');try{sfx('right')}catch(e){}think("Click. The portrait develops: OLDEST, MIDDLE, YOUNGEST, and the ONLY child. Adler cared less about the number and more about how each kid saw their place.",8000);setTimeout(()=>{if(room===this)this.ask()},4000)}
+  else if(this.h.every(Boolean)&&this.c.filter((v,j)=>this.cfg.A[v]===this.cfg.P[j].a).length===3)think("Three are right. Listen again to the one who's left.",3500)},
+ ask(){if(this.q>=3)return;this.talk(960,FLOOR-95,this.cfg.Q[this.q].s,9000);think('Which prop?',2500)},
+ prop(k){const q=this.cfg.Q[this.q];if(k!==q.k){this.no(['That\'s spitting in the soup: ruining a hidden payoff.','That\'s the push-button: choosing which memory, and feeling, to press.','That\'s acting as if: behaving like the person you want to be.'][k]+' Listen to the therapist again.');return}
+  this.lit=k;this.pop(this.cfg.props[k],FLOOR-110,'#9be7b0');try{sfx('typebell')}catch(e){}think(q.w,7000);this.q++;if(this.q<3)setTimeout(()=>{if(room===this)this.ask()},7500);else{setTimeout(()=>{if(room===this)think("Adler's goal: social interest, a real sense of belonging. Encouragement over shame.",6000)},7300);this.finish()}},
+ mid(t){wallp(0,this.w,0,'#fff3e2','#f8dcc0','stripes');
+  rr(400,60,380,150,8,'#c9a050');rr(412,72,356,126,6,this.ok?'#ffe9c8':'#5a4a3a');
+  this.cfg.xs.forEach((x,i)=>{const p=this.cfg.P[i],px=445+i*95;if(this.ok)doll(px,186,{s:.8,dress:p.dress,hair:p.hair});rr(px-30,192,60,14,3,'#e8d090');sign(px,203,this.cfg.A[i],7,'#5a4020')});
+  rr(320,FLOOR-70,560,14,4,'#8a5a3a');rect(340,FLOOR-56,10,56,'#6a4028');rect(850,FLOOR-56,10,56,'#6a4028');
+  this.cfg.xs.forEach((x,i)=>{const p=this.cfg.P[i];doll(x,FLOOR-14,{s:1,dress:p.dress,hair:p.hair});sign(x,FLOOR-96,p.n,9,'#7a4a3a');const lab=this.cfg.A[this.c[i]];rr(x-36,FLOOR-86,72,18,4,this.h[i]?'#fffaf0':'rgba(255,255,255,.4)');sign(x,FLOOR-73,this.h[i]?lab:'?',8,'#a04060')});
+  doll(960,FLOOR,{s:1.05,dress:'#3a4a6a',hair:'#6a6a6a'});sign(960,FLOOR-80,'THERAPIST',8,'#3a4a6a');
+  const P2=this.cfg.props;ctx.fillStyle='#f4eee0';ctx.beginPath();ctx.ellipse(P2[0],FLOOR-62,34,12,0,0,7);ctx.fill();rr(P2[0]-30,FLOOR-62,60,26,10,'#e8d8c0');ctx.fillStyle='#e0a040';ctx.beginPath();ctx.ellipse(P2[0],FLOOR-62,28,8,0,0,7);ctx.fill();rect(P2[0]-4,FLOOR-36,8,36,'#8a6a4a');tp(P2[0],FLOOR-110,'THE SOUP',8,'#c07040');
+  rr(P2[1]-24,FLOOR-40,48,40,6,'#4a4a52');ctx.fillStyle=this.lit===1?'#ff9aa0':'#e03a4a';ctx.beginPath();ctx.ellipse(P2[1],FLOOR-44,20,9,0,0,7);ctx.fill();tp(P2[1],FLOOR-110,'THE BUTTON',8,'#c03a4a');
+  rect(P2[2]-2,FLOOR-80,4,80,'#8a6a4a');ctx.fillStyle='#f4f0ff';ctx.beginPath();ctx.ellipse(P2[2],FLOOR-90,22,16,0,0,7);ctx.fill();ctx.fillStyle='#2a2030';ctx.beginPath();ctx.ellipse(P2[2]-8,FLOOR-92,5,3,0,0,7);ctx.ellipse(P2[2]+8,FLOOR-92,5,3,0,0,7);ctx.fill();tp(P2[2],FLOOR-125,'THE MASK',8,'#7a60c0');
+  if(this.ok&&this.q<3)glBan('THERAPIST: '+this.cfg.Q[this.q].s,'#3a4a6a',40);
+  tb(1240,250,440,'ADLER: BIRTH ORDER · STYLE OF LIFE · SOCIAL INTEREST · ENCOURAGEMENT',9,'#c07040')},
+ vq:[{p:'Adler\'s term for a sense of belonging and caring about the welfare of others: ___.',o:[{t:'social interest',ok:1,why:'Gemeinschaftsgefühl. For Adler, a mark of mental health.'},{t:'style of life',why:'Style of life is the unique way a person pursues their goals.'},{t:'fictional finalism',why:'That\'s an imagined central goal that guides behavior.'}]},
+  {p:'The oldest child who loses the spotlight when a sibling arrives is described by Adler as ___.',o:[{t:'dethroned',ok:1,why:'The firstborn is "dethroned," often becoming responsible and rule-oriented.'},{t:'pampered',why:'Pampering is linked to the youngest.'},{t:'squeezed',why:'"Squeezed" describes the middle child.'}]},
+  {p:'In Adlerian therapy, a person\'s private logic and mistaken beliefs are explored mainly through ___.',o:[{t:'early recollections',ok:1,why:'Early memories reveal the style of life and private logic.'},{t:'free association',why:'Free association is Freudian.'},{t:'the empty chair',why:'The empty chair is Gestalt.'}]}],
+ why:'Adler (Individual Psychology): birth order, style of life, inferiority feelings, social interest. Techniques: spitting in the soup, push-button, acting as if, encouragement, early recollections.'});
+
+/* 3 · JUNG · The Wig Bar (Gospel · The Last Session) */
+GLR.g4=glR({name:'gl_jung',w:1550,c0:'#fbe8ff',c1:'#e6c8f2',
+ card:'A vanity in the corner of the last session room. A client in the chair, four wigs on stands, and a mirror that answers back.',
+ b4:'The mirror shows the wig a half second before she puts it on.',
+ hints:['Listen to the client, then walk to the wig that matches what she just described and tap it.','PERSONA: the public mask. SHADOW: the hidden part she rejects. ANIMA/ANIMUS: the other-gender side. THE SELF: wholeness.','Four lines, four wigs. A wrong wig flies back to its stand.'],
+ th:[[60,"A wig bar. The client in the chair keeps asking the mirror who she really is."]],
+ Wg:[{x:360,n:'PERSONA',c:'#f6e6a0',w:"PERSONA: the mask we wear for the public. Useful, but not the whole person."},{x:480,n:'SHADOW',c:'#1d1418',w:"SHADOW: the parts we reject and hide. Jung said owning it is part of growing up."},{x:940,n:'ANIMA / ANIMUS',c:'#c0c8d8',w:"ANIMUS: the masculine side inside a woman (ANIMA is the feminine side inside a man)."},{x:1060,n:'THE SELF',c:'#e8a040',w:"THE SELF: the archetype of wholeness. Becoming whole is individuation."}],
+ S:["At work I'm all smiles. The face I show people isn't really me.","There's a part of me I hate seeing. The jealous, angry part I pretend isn't there.","There's a tough, take-charge side of me I never let out. Jung said a woman carries a hidden masculine side.","I want all the pieces to fit. Not perfect. Just whole."],
+ init(){this.k=0;this.on=-1;this.fl=0;this.heard=0},
+ update(){if(!this.heard&&P.x>540){this.heard=1;this.line()}},
+ items(){const r=[{x:720,y:FLOOR-120,act:()=>this.line()}];this.cfg.Wg.forEach((w,i)=>r.push({x:w.x,y:FLOOR-130,act:()=>this.wear(i)}));return r},
+ line(){if(this.k<4){this.talk(720,FLOOR-110,this.cfg.S[this.k],7000);try{sfx('page')}catch(e){}}},
+ wear(i){if(this.k>=4)return;const W2=this.cfg.Wg[i];if(i!==this.k){this.fl=40;this.no('The wig flies back to its stand. '+W2.n+' isn\'t what she described. Tap her again to hear it.');return}
+  this.on=i;this.pop(720,FLOOR-80,W2.c);try{sfx('snip')}catch(e){}think(W2.w,7000);this.k++;if(this.k<4)setTimeout(()=>{if(room===this)this.line()},5600);else{setTimeout(()=>{if(room===this)think("All four are hers. Jung: these archetypes live in the collective unconscious, shared by everyone. Complexes live in the personal unconscious.",8000)},6500);this.finish()}},
+ mid(t){wallp(0,this.w,0,'#fcecff','#f0d6fa','dots');
+  rr(600,90,240,240,120,'#d8b0e8');rr(614,104,212,212,106,'#2a2440');ctx.save();ctx.globalAlpha=.85;const wn=this.on>=0?this.cfg.Wg[this.on]:null;doll(720,300,{s:2.2,dress:'#5a4a80',hair:wn?wn.c:'#8a7a9a',f:-1});ctx.restore();if(wn)tp(720,80,'IN THE MIRROR: '+wn.n,9,'#9a60c0');
+  rr(680,FLOOR-40,80,10,4,'#b08ac8');rect(690,FLOOR-30,6,30,'#9a70b0');rect(744,FLOOR-30,6,30,'#9a70b0');doll(720,FLOOR-40,{s:1.1,dress:'#7a5cc8',hair:wn?wn.c:'#8a5a3b'});
+  this.cfg.Wg.forEach((w,i)=>{const used=i<this.k,sh=this.fl>0&&i!==this.k?Math.sin(T)*3:0;rect(w.x-2,FLOOR-90,4,90,'#9a7a6a');if(!used){ctx.fillStyle='#f4e0d0';ctx.beginPath();ctx.arc(w.x,FLOOR-112,16,0,7);ctx.fill();ctx.fillStyle=w.c;ctx.beginPath();ctx.arc(w.x+sh,FLOOR-116,19,Math.PI,0);ctx.fill();ctx.fillRect(w.x-19+sh,FLOOR-116,8,26);ctx.fillRect(w.x+11+sh,FLOOR-116,8,26)}tp(w.x,FLOOR-150,w.n,8,used?'#b0a0b8':'#9a60c0')});
+  if(this.fl>0)this.fl--;
+  tb(1300,110,420,'JUNG (ANALYTICAL PSYCHOLOGY): ARCHETYPES · COLLECTIVE UNCONSCIOUS · INDIVIDUATION',9,'#9a60c0')},
+ vq:[{p:'Jung\'s lifelong process of becoming a whole, integrated person is called ___.',o:[{t:'individuation',ok:1,why:'Individuation: integrating the conscious and unconscious into the Self.'},{t:'self-actualization',why:'That\'s Maslow (and Rogers\' actualizing tendency).'},{t:'differentiation',why:'Differentiation of self is Bowen.'}]},
+  {p:'The inherited layer of the psyche that every human shares, where archetypes live, is the ___.',o:[{t:'collective unconscious',ok:1,why:'Shared, inherited, universal.'},{t:'personal unconscious',why:'That holds an individual\'s own forgotten or repressed material and complexes.'},{t:'preconscious',why:'That\'s Freud\'s "just below awareness" level.'}]},
+  {p:'Jung\'s ideas about introversion and extraversion led to which assessment?',o:[{t:'Myers-Briggs Type Indicator',ok:1,why:'The MBTI is built on Jung\'s psychological types.'},{t:'MMPI',why:'The MMPI was built empirically for psychopathology.'},{t:'Strong Interest Inventory',why:'The Strong measures interests, organized by Holland codes.'}]}],
+ why:'Jung (analytical psychology): persona, shadow, anima/animus, the Self; the collective unconscious holds archetypes; the personal unconscious holds complexes; growth is individuation.'});
+
+/* 4 · BANDURA · The Dance Studio (Gospel · Intake) */
+GLR.g1=glR({name:'gl_bandura',w:1650,c0:'#fff6dc',c1:'#ffe3a8',
+ card:'A dance studio behind intake. A teacher, a mirror wall, four floor marks, and a TV someone left on.',
+ b4:'She watched the routine once. Then she did it from memory. She did not look at the glass.',
+ hints:['Bandura\'s four steps: ATTENTION, RETENTION, REPRODUCTION, MOTIVATION. Start by switching off the TV so you can pay attention.','Tap the teacher to watch the routine. The pose cards hide once she finishes. Then tap the floor marks in the same order.','After you nail it, tap the tip jar: motivation.'],
+ th:[[60,"A dance studio. You learn a routine by watching someone do it. That's Bandura: observational learning."]],
+ M:['ARMS UP','ARMS OUT','ARMS DOWN','TURN'],mx:[700,820,940,1060],
+ init(){this.tv=1;this.seq=[];this.show=0;this.inp=[];this.st=0;this.round=0;this.pose=-1},
+ items(){const r=[];if(this.tv)r.push({x:300,y:FLOOR-120,act:()=>{this.tv=0;try{sfx('switch')}catch(e){}think("TV off. ATTENTION first: you can't learn what you don't notice. Now watch the teacher.",6000)}});
+  if(this.st<2){r.push({x:480,y:FLOOR-120,act:()=>this.demo()});if(this.seq.length&&!this.show)this.cfg.mx.forEach((x,i)=>r.push({x,y:FLOOR-60,act:()=>this.step(i)}))}
+  if(this.st===2)r.push({x:1260,y:FLOOR-110,act:()=>{this.st=3;this.pop(1260,FLOOR-100,'#ffd166');try{sfx('right')}catch(e){}think("MOTIVATION: applause, tips, a reason to do it again. Reinforcement can be direct, vicarious (seeing someone else rewarded), or self-reinforcement.",8000);this.finish()}});return r},
+ demo(){if(this.tv){think("I can't follow her with that TV flickering. Attention first.",4000);return}if(this.show)return;const n=this.round?5:4;this.seq=Array.from({length:n},()=>Math.random()*4|0);this.inp=[];this.show=1;this.si=0;this.sT=T;try{sfx('note')}catch(e){}think(this.round?'Five moves this time. RETENTION: hold it in memory.':'Watch. Four moves.',3000)},
+ step(i){this.inp.push(i);this.pose=i;this.pT=T;const k=this.inp.length-1;if(this.seq[k]!==i){this.inp=[];this.seq=[];this.no("Wrong move. REPRODUCTION needs a good RETENTION first. Tap the teacher and watch again.",.3);return}try{sfx('tap')}catch(e){}
+  if(this.inp.length===this.seq.length){this.pop(880,FLOOR-80,'#9be7b0');this.round++;this.seq=[];if(this.round<2)think("Nailed it. You watched, remembered, and reproduced it. One more, longer routine.",5000);else{this.st=2;think("Second routine, done. Now: why would she keep doing it? Tap the tip jar.",5000)}}},
+ update(){if(this.show){const e=T-this.sT,i=Math.floor(e/55);if(i<this.seq.length){this.si=i}else this.show=0}},
+ mid(t){wallp(0,this.w,0,'#fff7e0','#ffe9b8','stripes');rr(620,70,560,FLOOR-120,6,'rgba(210,240,255,.55)');ctx.strokeStyle='#fff';ctx.lineWidth=4;ctx.strokeRect(620,70,560,FLOOR-120);rect(620,FLOOR-150,560,6,'#d8b070');
+  rr(250,FLOOR-130,100,74,6,'#3a3a44');rr(258,FLOOR-122,84,56,4,this.tv?`hsl(${(T*7)%360},70%,60%)`:'#1a1a20');rect(296,FLOOR-56,8,56,'#3a3a44');
+  const tp0=this.show&&this.seq.length&&(T-this.sT)%55<42?this.seq[this.si]:-1,po=(m)=>({up:m===0,out:m===1,f:m===3?-1:1});doll(480,FLOOR,Object.assign({s:1.25,dress:'#ff7a9a',hair:'#2a1a14'},po(tp0)));sign(480,FLOOR-96,'TEACHER',9,'#c05a7a');
+  if(this.show&&this.seq.length){this.seq.forEach((m,i)=>tp(560+i*100,100,(i+1)+'. '+this.cfg.M[m],8,i===this.si?'#ff7a9a':'#c8a0b0'))}else if(this.seq.length)sign(880,104,'YOUR TURN: '+this.inp.length+' / '+this.seq.length,10,'#c05a7a');
+  this.cfg.mx.forEach((x,i)=>{rr(x-40,FLOOR-8,80,8,3,'#ffb0c8');tp(x,FLOOR-40,this.cfg.M[i],8,'#e07a9a')});
+  rr(1236,FLOOR-60,48,60,10,'rgba(255,255,255,.7)');ctx.fillStyle='#7fcf8a';for(let i=0;i<this.st*2;i++)ctx.fillRect(1244+i*5,FLOOR-20-i*4,10,6);tp(1260,FLOOR-90,'TIP JAR',8,'#c09040');
+  tb(900,40,620,'BANDURA · OBSERVATIONAL LEARNING: ATTENTION → RETENTION → REPRODUCTION → MOTIVATION',9,'#c05a7a')},
+ vq:[{p:'Bandura\'s strongest source of self-efficacy is ___.',o:[{t:'mastery experiences',ok:1,why:'Succeeding yourself builds the strongest belief you can do it.'},{t:'verbal persuasion',why:'Encouragement helps, but less than doing it yourself.'},{t:'vicarious experiences',why:'Watching someone like you succeed is second strongest.'}]},
+  {p:'Person, behavior, and environment all influence one another. Bandura called this ___.',o:[{t:'reciprocal determinism',ok:1,why:'Triadic reciprocal causation.'},{t:'the law of effect',why:'That\'s Thorndike.'},{t:'learned helplessness',why:'That\'s Seligman.'}]},
+  {p:'Believing your life is shaped mostly by your own actions, not luck, is an internal ___ (Rotter).',o:[{t:'locus of control',ok:1,why:'Rotter: internal vs. external locus of control.'},{t:'self-efficacy',why:'Self-efficacy is confidence for a specific task.'},{t:'social interest',why:'Social interest is Adler.'}]}],
+ why:'Bandura: observational (social) learning through attention, retention, reproduction, motivation. Self-efficacy sources: mastery, vicarious, verbal persuasion, physiological/emotional states. Reciprocal determinism.'});
+
+/* 5 · ATTACHMENT · The Reunion Room (Dollhouse · The Upper Floors) */
+GLR.d3=glR({name:'gl_attach',w:1650,c0:'#ffeef4',c1:'#f7cfe0',
+ card:'Four little rooms in a dollhouse, each with a toy, a small doll, and an empty chair. A lever reads: REUNION.',
+ b4:'Every doll gets its grown-up back. She checks that twice.',
+ hints:['Pull the REUNION lever and watch what each little doll does when its grown-up comes back.','Then tap the ribbon basket to pick a ribbon (tap again to switch), and tap a doll to tie it on.','Secure: calms fast, goes back to playing. Avoidant: ignores the grown-up. Anxious-ambivalent: clings, then pushes away, stays upset. Disorganized: freezes, confused.'],
+ th:[[60,"A dollhouse version of Mary Ainsworth's Strange Situation. The grown-up leaves for a minute, then comes back. The reunion tells you the attachment style."]],
+ S:['SECURE','AVOIDANT','ANXIOUS-AMBIVALENT','DISORGANIZED'],xs:[520,680,840,1000],ord:[2,0,3,1],
+ W:{SECURE:"Secure: a little upset, then calmed fast by the grown-up and back to exploring. Caregiving was sensitive and responsive.",AVOIDANT:"Avoidant: barely reacts, turns away at the reunion. Often comes from caregivers who rejected or dismissed needs.",'ANXIOUS-AMBIVALENT':"Anxious-ambivalent (resistant): clings, then pushes away, hard to soothe. Linked to inconsistent caregiving.",DISORGANIZED:"Disorganized: freezes, approaches then backs away, no clear strategy. Linked to caregivers who were frightening or frightened (Main & Solomon)."},
+ init(){this.run=0;this.rt=0;this.hold=-1;this.tag=[-1,-1,-1,-1]},
+ items(){const r=[{x:330,y:FLOOR-110,act:()=>{this.run=1;this.rt=T;try{sfx('switch')}catch(e){}think("The grown-ups come back in. Watch each little doll.",4000)}}];if(this.run){r.push({x:1200,y:FLOOR-100,act:()=>{this.hold=(this.hold+1)%4;try{sfx('rustle')}catch(e){}think('Holding the '+this.cfg.S[this.hold]+' ribbon.',2500)}});this.cfg.xs.forEach((x,i)=>{if(this.tag[i]<0)r.push({x,y:FLOOR-110,act:()=>this.tie(i)})})}return r},
+ tie(i){if(this.hold<0){think('Pick a ribbon from the basket first.',3000);return}const st=this.cfg.ord[i];if(this.hold!==st){this.no("Watch that doll's reunion again. "+['Secure: calms fast.','Avoidant: ignores.','Anxious-ambivalent: clings and resists.','Disorganized: freezes, confused.'][this.hold]+" Is that what this one did?");return}
+  this.tag[i]=st;this.pop(this.cfg.xs[i],FLOOR-90,'#ff8fab');try{sfx('snip')}catch(e){}think(this.cfg.W[this.cfg.S[st]],8000);if(this.tag.every(v=>v>=0)){setTimeout(()=>{if(room===this)think("Bowlby: the bond builds an internal working model, a template for later relationships. Harlow's monkeys chose the soft mother over the food: contact comfort.",8500)},8200);this.finish()}},
+ mid(t){wallp(0,this.w,0,'#fff0f6','#fbd8e8','check');
+  rr(310,FLOOR-140,40,140,6,'#c08aa0');rect(326,FLOOR-170,8,40,'#8a5a70');rr(316,FLOOR-182,28,16,6,'#ff6f9a');tp(330,FLOOR-200,'REUNION',8,'#c0507a');
+  rr(440,FLOOR-230,640,230,8,'#f6e0c8');rect(440,FLOOR-236,640,10,'#c08a6a');
+  const e=this.run?T-this.rt:0;
+  this.cfg.xs.forEach((x,i)=>{const st=this.cfg.ord[i];rect(x+78,FLOOR-230,4,230,'#d8b8a0');rr(x-60,FLOOR-30,40,24,5,['#8fd3ff','#9be7b0','#ffd166','#ffb3c8'][i]);
+   let cx=x-30,cry=false,fx=1,up=false;const ge=this.run&&e>30;if(ge){const gx=x+50;doll(gx,FLOOR,{s:.9,dress:'#6a5aa0',hair:'#4a3a2a',out:st===0&&e<160});
+    if(st===0){cx=e<120?x-30+Math.min(1,(e-30)/60)*60:x-30;up=e<120}else if(st===1){cx=x-34;fx=-1}else if(st===2){cx=x+10+Math.sin(e*.15)*14;cry=true;up=(e>>4)%2===0}else{cx=x-10+(e<160?Math.sin(e*.05)*8:0);fx=(e>>5)%2?1:-1}}
+   else if(this.run)cry=st!==1;
+   doll(cx,FLOOR,{s:.55,dress:'#ffb3c8',hair:'#8a5a3b',cry,t:T,f:fx,up});if(this.tag[i]>=0){tp(x,FLOOR-120,this.cfg.S[this.tag[i]],8,'#c0507a')}});
+  rr(1170,FLOOR-50,60,50,10,'#c8a070');ctx.fillStyle='#ff8fab';ctx.fillRect(1180,FLOOR-62,40,8);tp(1200,FLOOR-90,this.hold<0?'RIBBONS':this.cfg.S[this.hold],8,'#c0507a');
+  tb(1350,110,420,'AINSWORTH\'S STRANGE SITUATION: WATCH THE REUNION',9,'#c0507a')},
+ vq:[{p:'Mahler\'s object relations theory says a baby moves from symbiosis toward ___.',o:[{t:'separation-individuation',ok:1,why:'Mahler: normal autism, symbiosis, then separation-individuation.'},{t:'formal operations',why:'That\'s Piaget\'s last stage.'},{t:'identity achievement',why:'That\'s Marcia.'}]},
+  {p:'Winnicott said a parent doesn\'t have to be perfect, just a ___ mother. He also named the teddy bear a transitional object.',o:[{t:'good-enough',ok:1,why:'Winnicott\'s "good-enough mother" and the transitional object.'},{t:'secure base',why:'"Secure base" is Bowlby and Ainsworth.'},{t:'self-object',why:'Self-objects are Kohut\'s self psychology.'}]},
+  {p:'Bowlby said early bonds create a mental template for later relationships, called an ___.',o:[{t:'internal working model',ok:1,why:'The internal working model of self and others.'},{t:'introjection',why:'Introjection is taking in others\' values.'},{t:'archetype',why:'Archetypes are Jung.'}]}],
+ why:'Attachment: Bowlby (internal working model), Ainsworth (Strange Situation: secure, avoidant, anxious-ambivalent), Main & Solomon (disorganized), Harlow (contact comfort). Object relations: Mahler, Winnicott, Klein; Kohut\'s self psychology.'});
+
+/* 6 · PIAGET · The Sensorimotor Crib (Dollhouse · The Vanity) */
+GLR.dv1=glR({name:'gl_piaget',w:1650,c0:'#eef6ff',c1:'#cfe4fa',
+ card:'A nursery inside the vanity. Six building blocks on the rug, each with a baby milestone. The crib shelf has room for six, stacked from the bottom.',
+ b4:'Birth to two years, in six blocks. She stacks them without counting on her fingers.',
+ hints:['Piaget\'s sensorimotor stage (birth to about 2) has six substages. Stack the blocks in age order: tap the youngest milestone first.','Reflexes → primary circular (own body) → secondary circular (shake the rattle to hear it) → coordinating schemes (object permanence) → tertiary circular (little scientist) → mental representation (pretend).','Then tap the blanket by the crib to watch object permanence.'],
+ th:[[60,"A nursery. Piaget's first stage: babies learn the world through senses and movement, birth to about age two."]],
+ B:[{a:'0–1 MO',t:'Sucks and grasps anything (reflexes)'},{a:'1–4 MO',t:'Sucks thumb again and again (own body)'},{a:'4–8 MO',t:'Shakes a rattle to hear the sound again'},{a:'8–12 MO',t:'Pushes a pillow aside to get the hidden toy'},{a:'12–18 MO',t:'Drops food from new heights to see what happens'},{a:'18–24 MO',t:'Pretends a block is a phone; copies yesterday\'s tantrum'}],
+ N:['REFLEXES','PRIMARY CIRCULAR REACTIONS','SECONDARY CIRCULAR REACTIONS','COORDINATING SCHEMES · OBJECT PERMANENCE','TERTIARY CIRCULAR REACTIONS · LITTLE SCIENTIST','MENTAL REPRESENTATION · DEFERRED IMITATION'],
+ xs:[380,500,620,740,860,980],
+ init(){this.k=0;this.pos=shuffle([0,1,2,3,4,5]);this.bl=0;this.wb=-1},
+ items(){const r=[];this.pos.forEach((b,i)=>{if(b>=this.k)r.push({x:this.cfg.xs[i],y:FLOOR-110,act:()=>this.pick(i)})});if(this.k>=6&&!this.bl)r.push({x:1300,y:FLOOR-100,act:()=>{this.bl=T;try{sfx('rustle')}catch(e){}think("I hide the toy under the blanket. A 4-month-old stops looking: out of sight, out of mind. A 10-month-old lifts the blanket. Object permanence.",8500);setTimeout(()=>{if(room===this)this.finish()},4000)}});return r},
+ pick(i){const b=this.pos[i];if(b!==this.k){this.wb=i;this.wT=T;this.no('Too old for this spot. The next block is the next youngest milestone.',.3);return}
+  this.pop(this.cfg.xs[i],FLOOR-60,'#8fd3ff');try{sfx('tap')}catch(e){}think('Substage '+(b+1)+' ('+this.cfg.B[b].a.replace('MO','months')+'): '+this.cfg.N[b]+'.',5500);this.k++;if(this.k>=6)setTimeout(()=>{if(room===this)think("All six. Next is preoperational (2–7): symbols and pretend, but egocentric, and no conservation yet. Tap the blanket by the crib.",7000)},5200)},
+ mid(t){wallp(0,this.w,0,'#f0f7ff','#d8e8fa','stars');ctx.fillStyle='#ffe0ec';ctx.beginPath();ctx.ellipse(700,FLOOR+6,420,20,0,0,7);ctx.fill();
+  this.pos.forEach((b,i)=>{if(b<this.k)return;const x=this.cfg.xs[i],sh=this.wb===i&&T-this.wT<30?Math.sin(T)*4:0;ablock(x-36+sh,FLOOR-72,72,['#ff8fab','#8fd3ff','#9be7b0','#ffd166','#c8a0ff','#ffb347'][b],'');sign(x+sh,FLOOR-30,'?',22,'#fff');tb(x,FLOOR-130,118,this.cfg.B[b].t,7,'#5a7aa0')});
+  rr(1150,FLOOR-140,220,8,3,'#c8a080');for(let x=1160;x<1370;x+=20)rect(x,FLOOR-140,4,110,'#d8b090');rr(1150,FLOOR-34,220,10,3,'#c8a080');
+  for(let j=0;j<this.k;j++){ablock(1110,FLOOR-40-j*36,34,['#ff8fab','#8fd3ff','#9be7b0','#ffd166','#c8a0ff','#ffb347'][j],String(j+1))}
+  doll(1260,FLOOR-40,{s:.45,dress:'#fff0a0',hair:'#e0b060',up:this.k>=6});
+  if(this.k>=6){rr(1268,FLOOR-34,60,14,6,this.bl?'#a0c8ff':'#c0d8ff');sign(1300,FLOOR-48,this.bl?'':'BLANKET',8,'#4a6a9a')}
+  tb(1200,90,460,'PIAGET · SENSORIMOTOR STAGE (0–2): SIX SUBSTAGES',9,'#4a7ab0');{const n=glNear(this.cfg.xs);if(n>=0&&this.pos[n]>=this.k)glBan('BLOCK: '+this.cfg.B[this.pos[n]].t,'#4a7ab0',40)}},
+ vq:[{p:'Object permanence first shows up reliably in sensorimotor substage ___ (about 8–12 months).',o:[{t:'4: coordination of secondary schemes',ok:1,why:'Goal-directed behavior and searching for hidden objects.'},{t:'2: primary circular reactions',why:'That\'s repeating actions on the baby\'s own body.'},{t:'6: mental representation',why:'That\'s pretend play and deferred imitation, 18–24 months.'}]},
+  {p:'Searching where a toy was hidden before, not where you just saw it moved, is the ___ error.',o:[{t:'A-not-B',ok:1,why:'Common around 8–12 months; object permanence is still fragile.'},{t:'conservation',why:'Conservation is a concrete operational skill.'},{t:'egocentrism',why:'Egocentrism is preoperational.'}]},
+  {p:'Fitting new information into an existing scheme is ___; changing the scheme to fit is accommodation.',o:[{t:'assimilation',ok:1,why:'Assimilation and accommodation work toward equilibration.'},{t:'scaffolding',why:'Scaffolding is Vygotsky (and Bruner).'},{t:'habituation',why:'Habituation is decreased response to a repeated stimulus.'}]}],
+ why:'Piaget sensorimotor (0–2): reflexes, primary, secondary, coordinating schemes (object permanence), tertiary ("little scientist"), mental representation. Assimilation, accommodation, equilibration.'});
+
+/* 7 · PSYCHOPHARMACOLOGY · The Makeup Bag (Case Files · The Night Radio) */
+GLR.dx2=glR({name:'gl_meds',w:1700,c0:'#ffeef2',c1:'#f5cdd8',
+ card:'A backstage vanity with a giant makeup case: five drawers, labeled by drug class. Every product on the counter is a medication.',
+ b4:'She reads the warning labels out loud. Every single one.',
+ hints:['Tap the counter to pick up the next product. It floats with you. Walk to the right drawer and tap it.','Antidepressants: SSRIs, MAOIs. Mood stabilizers: lithium, lamotrigine. Anti-anxiety: benzodiazepines, buspirone. Antipsychotics: haloperidol, risperidone. Stimulants: methylphenidate.','Counselors don\'t prescribe, but they need to know side effects and when to refer.'],
+ th:[[60,"Every product in this makeup case is a medication. Counselors don't prescribe, but we have to know what our clients take."]],
+ D:['ANTIDEPRESSANTS','MOOD STABILIZERS','ANTI-ANXIETY','ANTIPSYCHOTICS','STIMULANTS'],dx:[640,820,1000,1180,1360],
+ I:[{n:'SERTRALINE (Zoloft)',k:0,w:'SSRI. Takes about 4–6 weeks to work. Black box warning: more suicidal thinking in children, teens, and young adults when starting.',c:'#ff6f9a',sh:'lip'},
+   {n:'LITHIUM',k:1,w:'Lithium: the classic mood stabilizer for bipolar disorder. Narrow therapeutic window, so blood levels get checked. Toxicity: tremor, thirst, confusion.',c:'#c8a0ff',sh:'compact'},
+   {n:'ALPRAZOLAM (Xanax)',k:2,w:'Benzodiazepine: works fast on GABA. Risk of dependence and withdrawal; dangerous with alcohol. Don\'t stop suddenly.',c:'#8fd3ff',sh:'mascara'},
+   {n:'HALOPERIDOL (Haldol)',k:3,w:'Typical (first-generation) antipsychotic: blocks dopamine. Risk: tardive dyskinesia (involuntary face and mouth movements) and other movement side effects.',c:'#9be7b0',sh:'palette'},
+   {n:'PHENELZINE (Nardil)',k:0,w:'MAOI antidepressant. Avoid tyramine (aged cheese, cured meats, tap beer): hypertensive crisis.',c:'#ff9a6a',sh:'lip'},
+   {n:'BUSPIRONE (BuSpar)',k:2,w:'Buspirone: anti-anxiety, not a benzo. Low abuse risk, but takes a few weeks to work.',c:'#7fd0e0',sh:'brush'},
+   {n:'RISPERIDONE (Risperdal)',k:3,w:'Atypical (second-generation) antipsychotic: fewer movement side effects, more weight gain and metabolic changes.',c:'#7fcf8a',sh:'compact'},
+   {n:'METHYLPHENIDATE (Ritalin)',k:4,w:'Stimulant for ADHD. Side effects: appetite loss, trouble sleeping. A controlled substance.',c:'#ffd166',sh:'mascara'},
+   {n:'LAMOTRIGINE (Lamictal)',k:1,w:'Anticonvulsant used as a mood stabilizer. Watch for a serious rash.',c:'#b090e0',sh:'brush'}],
+ init(){this.k=0;this.hold=0;this.fill=[0,0,0,0,0]},
+ items(){const r=[];if(!this.hold&&this.k<this.cfg.I.length)r.push({x:330,y:FLOOR-110,act:()=>{this.hold=1;try{sfx('tap')}catch(e){}think(this.cfg.I[this.k].n+'. Which drawer?',3500)}});
+  if(this.hold)this.cfg.dx.forEach((x,i)=>r.push({x,y:FLOOR-90,act:()=>this.drop(i)}));return r},
+ drop(i){const it=this.cfg.I[this.k];if(i!==it.k){this.no(it.n+' doesn\'t go in '+this.cfg.D[i]+'.',.3);return}this.hold=0;this.fill[i]++;this.pop(this.cfg.dx[i],FLOOR-90,it.c);try{sfx('snip')}catch(e){}think(it.w,8500);this.k++;if(this.k>=this.cfg.I.length)this.finish()},
+ prod(x,y,it,s){s=s||1;ctx.save();ctx.translate(x,y);ctx.scale(s,s);if(it.sh==='lip'){rr(-8,-30,16,30,3,'#2a2a30');rr(-6,-44,12,16,5,it.c)}else if(it.sh==='compact'){ctx.fillStyle='#e8d0b0';ctx.beginPath();ctx.arc(0,-14,16,0,7);ctx.fill();ctx.fillStyle=it.c;ctx.beginPath();ctx.arc(0,-14,11,0,7);ctx.fill()}else if(it.sh==='mascara'){rr(-5,-44,10,44,4,it.c);rect(-6,-30,12,4,'#2a2a30')}else if(it.sh==='palette'){rr(-22,-18,44,18,3,'#2a2a30');for(let k=0;k<4;k++)rr(-19+k*10,-15,8,12,2,['#ff8fab',it.c,'#ffd166','#c8a0ff'][k])}else{rect(-2,-40,4,30,'#c8a070');ctx.fillStyle=it.c;ctx.beginPath();ctx.ellipse(0,-44,6,10,0,0,7);ctx.fill()}ctx.restore()},
+ mid(t){wallp(0,this.w,0,'#fff0f4','#fadbe4','dots');for(let i=0;i<8;i++)glowDot(540+i*120,60,18,'rgba(255,240,200,.6)');
+  rr(240,FLOOR-70,180,70,6,'#d8a8b8');sign(330,FLOOR-80,'COUNTER',8,'#9a5070');if(this.k<this.cfg.I.length&&!this.hold)this.prod(330,FLOOR-72,this.cfg.I[this.k],1.1);
+  rr(550,FLOOR-170,900,170,12,'#3a2a34');rr(560,FLOOR-160,880,8,4,'#c8a070');
+  this.cfg.dx.forEach((x,i)=>{rr(x-80,FLOOR-140,160,120,8,'#5a4050');rr(x-70,FLOOR-128,140,22,4,'#fff0f4');sign(x,FLOOR-112,this.cfg.D[i],7,'#7a3a5a');for(let j=0;j<this.fill[i];j++)rr(x-60+j*28,FLOOR-60,22,34,4,'#ff9ab8')});
+  if(this.hold){const it=this.cfg.I[this.k];this.prod(P.x+11,P.y-10,it,1.2);tp(P.x+11,P.y-70,it.n,8,'#c0507a')}
+  tb(1000,92,620,'PSYCHOPHARMACOLOGY: KNOW THE CLASS, THE BIG SIDE EFFECT, AND WHEN TO REFER',9,'#c0507a')},
+ vq:[{p:'A client on an SSRI says it "isn\'t working" after one week. Most SSRIs take about ___ to reach full effect.',o:[{t:'4–6 weeks',ok:1,why:'Encourage them to keep talking with the prescriber; don\'t stop suddenly.'},{t:'1–2 days',why:'That\'s closer to how fast benzodiazepines act.'},{t:'6 months',why:'Too long.'}]},
+  {p:'Involuntary lip-smacking and tongue movements after years on antipsychotics are called ___.',o:[{t:'tardive dyskinesia',ok:1,why:'Most linked to first-generation antipsychotics; can be permanent.'},{t:'serotonin syndrome',why:'That\'s agitation, fever, and twitching from too much serotonin.'},{t:'lithium toxicity',why:'That brings tremor, vomiting, confusion.'}]},
+  {p:'Benzodiazepines boost the brain\'s main calming (inhibitory) neurotransmitter, ___.',o:[{t:'GABA',ok:1,why:'GABA is inhibitory; alcohol works on it too, which is why mixing them is dangerous.'},{t:'dopamine',why:'Dopamine is reward and movement; antipsychotics block it.'},{t:'acetylcholine',why:'Acetylcholine is memory and muscles; low in Alzheimer\'s.'}]}],
+ why:'Psychopharm for counselors: SSRIs (weeks to work, black box under 25), MAOIs (tyramine), tricyclics (overdose risk), lithium (blood levels), benzodiazepines (dependence), buspirone, typical vs. atypical antipsychotics (TD vs. metabolic), stimulants for ADHD. Refer to the prescriber.'});
+
+/* 8 · THE BRAIN · The Dressing Room Mirror (Case Files · Hall of Masks) */
+GLR.dx6=glR({name:'gl_brain',w:1650,c0:'#2a2030',c1:'#140e18',pk:'#3a2e3e',door:'#6a5470',
+ card:'A dressing room mirror ringed with bulbs. Painted on the glass: a brain, side view, front facing left. Each region has its own bulb underneath.',
+ b4:'Seven bulbs. She doesn\'t need the labels.',
+ hints:['A client describes a problem. Stand under the brain region that\'s involved and tap its bulb.','Front to back: FRONTAL (planning, impulse control), AMYGDALA (fear), PARIETAL (touch, space), HIPPOCAMPUS (new memories), TEMPORAL (hearing, language), OCCIPITAL (vision), CEREBELLUM (balance).','The amygdala and hippocampus are deep limbic structures; they\'re drawn on the glass where they sit inside.'],
+ th:[[60,"A mirror with a brain painted on it. Every symptom lives somewhere."]],
+ Rg:[{x:420,n:'FRONTAL LOBE',c:'#ff8fab',y:200},{x:540,n:'AMYGDALA',c:'#ff5a6a',y:290},{x:660,n:'PARIETAL LOBE',c:'#ffd166',y:170},{x:780,n:'HIPPOCAMPUS',c:'#c8a0ff',y:300},{x:900,n:'TEMPORAL LOBE',c:'#8fd3ff',y:290},{x:1020,n:'OCCIPITAL LOBE',c:'#9be7b0',y:220},{x:1140,n:'CEREBELLUM',c:'#ffb347',y:330}],
+ Q:[{s:"After the accident he got impulsive and rude. His personality changed, like Phineas Gage.",k:0,w:'FRONTAL LOBE: planning, judgment, impulse control, personality (the prefrontal cortex).'},
+   {s:"She can't form any new memories since the surgery. Old ones are fine.",k:3,w:'HIPPOCAMPUS: forming new long-term memories. Damage causes anterograde amnesia.'},
+   {s:"His fear alarm goes off at everything. Even a door closing makes him jump.",k:1,w:'AMYGDALA: fear and threat detection; overactive in anxiety and PTSD.'},
+   {s:"She trips and can't keep her balance. Her movements are jerky.",k:6,w:'CEREBELLUM: balance, coordination, fine motor timing.'},
+   {s:"After the stroke, he hears words but can't understand them (Wernicke's area).",k:4,w:'TEMPORAL LOBE: hearing and understanding language (Wernicke\'s area), plus memory links.'},
+   {s:"Her eyes are fine, but the back of her brain can't make sense of what she sees.",k:5,w:'OCCIPITAL LOBE: vision.'},
+   {s:"He can't feel where his hand is, and he gets lost reaching for things.",k:2,w:'PARIETAL LOBE: touch, body position, spatial awareness.'}],
+ init(){this.q=0;this.lit=[0,0,0,0,0,0,0];this.asked=0},
+ update(){if(!this.asked&&P.x>300){this.asked=1;this.ask()}},
+ ask(){if(this.q<7)this.talk(260,FLOOR-110,this.cfg.Q[this.q].s,9000)},
+ items(){const r=[{x:260,y:FLOOR-120,act:()=>this.ask()}];if(this.asked)this.cfg.Rg.forEach((g,i)=>{if(!this.lit[i])r.push({x:g.x,y:FLOOR-60,act:()=>this.pin(i)})});return r},
+ pin(i){const q=this.cfg.Q[this.q];if(i!==q.k){this.no('That bulb is the '+this.cfg.Rg[i].n+'. Listen to the client again.',.3);return}this.lit[i]=1;this.pop(this.cfg.Rg[i].x,this.cfg.Rg[i].y,this.cfg.Rg[i].c);try{sfx('glasstap')}catch(e){}think(q.w,7500);this.q++;if(this.q<7)setTimeout(()=>{if(room===this)this.ask()},6800);else{setTimeout(()=>{if(room===this)think("Every bulb lit. Brain stem below it all: breathing, heart rate, arousal. Neuroplasticity: the brain keeps rewiring with experience, at any age.",8000)},7000);this.finish()}},
+ mid(t){rect(0,0,this.w,FLOOR,'#1e1622');rr(330,60,900,FLOOR-120,16,'#c8a070');rr(345,75,870,FLOOR-150,12,'#2a3440');
+  for(let x=360;x<1220;x+=60){glowDot(x,68,14,'rgba(255,240,200,.7)')}
+  ctx.fillStyle='#e8c8d8';ctx.beginPath();ctx.ellipse(770,230,370,140,0,0,7);ctx.fill();ctx.fillStyle='#d8b0c8';ctx.beginPath();ctx.ellipse(1120,330,90,45,0,0,7);ctx.fill();rect(940,330,50,70,'#c8a0b8');
+  ctx.strokeStyle='rgba(150,90,120,.5)';ctx.lineWidth=3;for(let k=0;k<7;k++){ctx.beginPath();ctx.arc(500+k*90,200+(k%2)*30,40,0.3,2.6);ctx.stroke()}
+  this.cfg.Rg.forEach((g,i)=>{const on=this.lit[i];ctx.fillStyle=on?g.c:'rgba(255,255,255,.18)';ctx.beginPath();ctx.ellipse(g.x,g.y,i===1||i===3?24:50,i===1||i===3?16:34,0,0,7);ctx.fill();if(on){glowDot(g.x,g.y,60,'rgba(255,240,220,.35)');sign(g.x,g.y+4,g.n,8,'#2a1a24')}
+   ctx.strokeStyle='rgba(255,255,255,.25)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(g.x,g.y+18);ctx.lineTo(g.x,FLOOR-50);ctx.stroke();
+   ctx.fillStyle=on?g.c:'#5a5060';ctx.beginPath();ctx.arc(g.x,FLOOR-42,12,0,7);ctx.fill();if(on)glowDot(g.x,FLOOR-42,30,'rgba(255,240,200,.6)')});
+  sign(420,120,'FRONT',9,'rgba(255,255,255,.5)');sign(1150,120,'BACK',9,'rgba(255,255,255,.5)');
+  doll(260,FLOOR,{s:1.05,dress:'#6a5a90',hair:'#3a2a20'});sign(260,FLOOR-82,'CLIENT',8,'#c8a0c0');if(this.asked&&this.q<7)glBan('CLIENT: '+this.cfg.Q[this.q].s,'#8a5aa0',30)},
+ vq:[{p:'Low ___ is linked to depression, and SSRIs keep more of it available in the synapse.',o:[{t:'serotonin',ok:1,why:'Serotonin: mood, sleep, appetite.'},{t:'dopamine',why:'Dopamine is reward and movement; too much is linked to psychosis, too little to Parkinson\'s.'},{t:'GABA',why:'GABA is the main inhibitory neurotransmitter.'}]},
+  {p:'The dopamine hypothesis is most associated with ___.',o:[{t:'schizophrenia',ok:1,why:'Excess dopamine activity in some pathways; antipsychotics block dopamine receptors.'},{t:'generalized anxiety',why:'Anxiety is linked more to GABA, norepinephrine, and serotonin.'},{t:'Alzheimer\'s disease',why:'Alzheimer\'s is linked to loss of acetylcholine.'}]},
+  {p:'The part of the nervous system that calms you down after stress ("rest and digest") is the ___ nervous system.',o:[{t:'parasympathetic',ok:1,why:'Sympathetic = fight or flight; parasympathetic = rest and digest.'},{t:'sympathetic',why:'Sympathetic speeds you up for fight or flight.'},{t:'somatic',why:'The somatic system controls voluntary muscles.'}]}],
+ why:'Brain basics: frontal (executive function), parietal (touch, space), temporal (hearing, language, memory), occipital (vision), cerebellum (balance), amygdala (fear), hippocampus (new memory). Serotonin, dopamine, GABA, norepinephrine, acetylcholine.'});
+
+/* 9 · SUBSTANCE USE · Last Call (Case Files · Case #4: Last Call) */
+GLR.dx4=glR({name:'gl_lastcall',w:1650,c0:'#1e1a2a',c1:'#0e0c16',pk:'#2a2230',door:'#5a4a6a',
+ card:'Last call at the club. Four regulars at the bar, each with a little card of four answers. Two stacks of coasters: green and red.',
+ b4:'She tallies before she serves. Every time.',
+ hints:['Each regular answered the four CAGE questions: Cut down? Annoyed? Guilty? Eye-opener? Count their YES answers.','Two or more YES = clinically significant: give a RED coaster (assess further, think about referral). Zero or one = GREEN.','Tap a coaster stack to pick one up, then tap the regular.'],
+ th:[[60,"Last call. The CAGE questionnaire is four quick screening questions for alcohol problems."],[400,"C: ever felt you should CUT down? A: ANNOYED when people criticize your drinking? G: GUILTY about it? E: an EYE-opener drink in the morning?"]],
+ Pt:[{n:'ROXY',a:[1,1,0,0],dress:'#ff6f9a',hair:'#f0d060'},{n:'DEX',a:[0,0,0,0],dress:'#6a8ad0',hair:'#2a1a14'},{n:'STARR',a:[1,0,1,1],dress:'#c8a0ff',hair:'#1d1418'},{n:'MOE',a:[0,1,0,0],dress:'#7fcf8a',hair:'#8a5a3b'}],xs:[620,780,940,1100],
+ init(){this.hold=-1;this.g=[-1,-1,-1,-1]},
+ items(){const r=[{x:340,y:FLOOR-110,act:()=>{this.hold=0;try{sfx('tap')}catch(e){}think('Green coaster.',2000)}},{x:460,y:FLOOR-110,act:()=>{this.hold=1;try{sfx('tap')}catch(e){}think('Red coaster.',2000)}}];
+  this.cfg.xs.forEach((x,i)=>{if(this.g[i]<0)r.push({x,y:FLOOR-120,act:()=>this.give(i)})});return r},
+ give(i){if(this.hold<0){think('Pick up a coaster first.',2500);return}const p=this.cfg.Pt[i],n=p.a.reduce((a,b)=>a+b,0),want=n>=2?1:0;
+  if(this.hold!==want){this.no(p.n+' has '+n+' YES answer'+(n===1?'':'s')+'. '+(n>=2?'Two or more is the CAGE cutoff.':'Under two isn\'t the cutoff.'),.3);return}
+  this.g[i]=want;this.pop(this.cfg.xs[i],FLOOR-90,want?'#ff5a6a':'#7fe0a0');try{sfx('pour')}catch(e){}think(want?p.n+': '+n+' YES. Clinically significant. Next step: a full assessment, like the AUDIT (10 items, from the WHO).':p.n+': '+n+' YES. Below the cutoff. Brief education is enough tonight.',6500);this.hold=-1;
+  if(this.g.every(v=>v>=0)){setTimeout(()=>{if(room===this)think("SBIRT: Screening, Brief Intervention, Referral to Treatment. Screen everyone, talk briefly with the risky ones, refer the ones who need more.",8000)},6800);this.finish()}},
+ mid(t){rect(0,0,this.w,FLOOR,'#1a1424');for(let i=0;i<10;i++)glowDot(200+i*150,80,30,`rgba(${i%2?'255,90,160':'120,160,255'},.35)`);sign(860,130,'LAST CALL',30,'rgba(255,120,180,.8)');
+  rr(560,FLOOR-80,640,16,4,'#6a4a3a');rect(580,FLOOR-64,620,64,'#3a2a24');
+  rr(310,FLOOR-40,60,40,6,'#2a6a4a');rr(430,FLOOR-40,60,40,6,'#8a2a3a');for(let k=0;k<4;k++){rr(316,FLOOR-48-k*5,48,6,3,'#7fe0a0');rr(436,FLOOR-48-k*5,48,6,3,'#ff6a7a')}tp(340,FLOOR-80,'GREEN',8,'#3a9a6a');tp(460,FLOOR-80,'RED',8,'#c03a4a');
+  this.cfg.Pt.forEach((p,i)=>{const x=this.cfg.xs[i];rect(x-3,FLOOR-40,6,40,'#8a8a90');rr(x-18,FLOOR-44,36,8,4,'#c03a5a');doll(x,FLOOR-44,{s:.95,dress:p.dress,hair:p.hair});sign(x,FLOOR-124,p.n,9,'#ffb0d0');
+   rr(x-50,FLOOR-200,100,62,6,'rgba(255,250,240,.92)');['C','A','G','E'].forEach((q,j)=>{sign(x-30+j*20,FLOOR-180,q,9,'#5a3a4a');sign(x-30+j*20,FLOOR-158,p.a[j]?'YES':'no',8,p.a[j]?'#c0304a':'#7a8a7a')});
+   if(this.g[i]>=0){rr(x+14,FLOOR-92,30,8,4,this.g[i]?'#ff6a7a':'#7fe0a0')}});
+  if(this.hold>=0)rr(P.x+1,P.y-14,22,6,3,this.hold?'#ff6a7a':'#7fe0a0');
+  tb(1350,110,360,'CAGE: 2+ YES = CLINICALLY SIGNIFICANT',9,'#ff7ab0')},
+ vq:[{p:'A client won\'t quit but wants to be safer: a ride home, water between drinks, a naloxone kit. That approach is ___.',o:[{t:'harm reduction',ok:1,why:'Meet people where they are; reduce damage without requiring abstinence.'},{t:'aversion therapy',why:'Aversion pairs drinking with something unpleasant.'},{t:'a 12-step program',why:'12-step groups aim for abstinence.'}]},
+  {p:'Needing more of a drug to get the same effect is ___; feeling sick when you stop is withdrawal.',o:[{t:'tolerance',ok:1,why:'Both are physical signs of dependence.'},{t:'relapse',why:'Relapse is a return to use after a period of change.'},{t:'cross-addiction',why:'That\'s trading one addiction for another.'}]},
+  {p:'Alcoholics Anonymous is best described as ___.',o:[{t:'a peer-led 12-step mutual-help group',ok:1,why:'Free, peer-run, sponsors, abstinence goal, a "higher power."'},{t:'a licensed treatment program run by counselors',why:'AA isn\'t professional treatment.'},{t:'a harm-reduction program',why:'AA\'s goal is abstinence.'}]}],
+ why:'Substance use: CAGE (4 items, 2+ is significant), AUDIT (WHO, 10 items), SBIRT, tolerance and withdrawal, harm reduction, 12-step groups (AA), stages of change (Prochaska).'});
+
+/* 10 · DIAGNOSES · The Night Ward (Case Files · The Furnace Heart) */
+GLR.dx7=glR({name:'gl_ward',w:1700,c0:'#eef0ea',c1:'#d4d8cc',
+ card:'A quiet ward at night. Five charts at the nurses\' station. Three doors at the end of the hall change their signs for each chart.',
+ b4:'She reads the whole chart before she picks a door.',
+ hints:['Tap the nurses\' station to read the current chart. Then walk to the door with the matching diagnosis and tap it.','Delirium: sudden, fluctuating, attention problems, often a medical cause. Dementia: gradual and steady, memory first.','Anorexia: restricting, low weight, fear of gaining. Bulimia: binge then compensate, often normal weight. Somatic symptom: real symptoms plus excessive worry about them. Illness anxiety: fear of being sick with few or no symptoms.'],
+ th:[[60,"A night ward. Five charts. The doors at the end of the hall relabel themselves for each one."]],
+ dx:[1150,1300,1450],
+ Q:[{s:"Grandpa was fine on Tuesday. Since an infection Thursday he's confused, worse at night, seeing bugs on the wall.",d:['DELIRIUM','DEMENTIA','SCHIZOPHRENIA'],k:0,w:'DELIRIUM: sudden onset, fluctuates, trouble with attention. Usually has a medical cause and is often reversible.'},
+   {s:"Over three years she's been losing words and getting lost on streets she knows. She's alert all day.",d:['DELIRIUM','DEMENTIA','AMNESIA FROM A HEAD INJURY'],k:1,w:'DEMENTIA (major neurocognitive disorder): gradual, steady decline; alert; memory usually goes first.'},
+   {s:"She restricts food, her weight is very low, she's terrified of gaining, and she sees herself as big.",d:['BULIMIA NERVOSA','BINGE-EATING DISORDER','ANOREXIA NERVOSA'],k:2,w:'ANOREXIA NERVOSA: restriction, significantly low weight, intense fear of gaining, distorted body image. Highest death rate of any mental disorder.'},
+   {s:"She binges, then makes up for it by vomiting, several times a week. Her weight is in the normal range.",d:['ANOREXIA NERVOSA','BULIMIA NERVOSA','BINGE-EATING DISORDER'],k:1,w:'BULIMIA NERVOSA: binge eating plus compensating (vomiting, laxatives, over-exercise), often at a normal weight. Binge-eating disorder has no compensating.'},
+   {s:"Real stomach pain. She thinks about it hours a day and has seen six doctors this year.",d:['ILLNESS ANXIETY','SOMATIC SYMPTOM DISORDER','CONVERSION DISORDER'],k:1,w:'SOMATIC SYMPTOM DISORDER: distressing physical symptoms plus excessive thoughts, worry, and time spent on them. Illness anxiety = fear of being sick with few or no symptoms.'}],
+ init(){this.q=0;this.read=0;this.bad=-1},
+ items(){const r=[{x:330,y:FLOOR-110,act:()=>this.chart()}];if(this.read)this.cfg.dx.forEach((x,i)=>r.push({x,y:FLOOR-110,act:()=>this.door(i)}));return r},
+ chart(){if(this.q>=5)return;this.read=1;this.bad=-1;try{sfx('page')}catch(e){}this.talk(330,FLOOR-120,this.cfg.Q[this.q].s,9500)},
+ door(i){const q=this.cfg.Q[this.q];if(i!==q.k){this.bad=i;this.no('That door stays locked. '+q.d[i]+' doesn\'t fit this chart. Read it again.',.3);return}
+  this.pop(this.cfg.dx[i],FLOOR-150,'#9be7b0');try{sfx('lock')}catch(e){}think(q.w,9000);this.q++;this.read=0;if(this.q<5)setTimeout(()=>{if(room===this)this.chart()},8000);else this.finish()},
+ mid(t){wallp(0,this.w,0,'#f0f2ea','#e2e6da','stripes');rect(0,FLOOR-60,this.w,8,'#a8b0a0');
+  for(let i=0;i<4;i++){const x=560+i*140;rr(x-50,FLOOR-40,100,26,6,'#ffffff');rect(x-50,FLOOR-14,6,14,'#8a9090');rect(x+44,FLOOR-14,6,14,'#8a9090');rr(x-50,FLOOR-52,30,14,5,'#e8ecf4');doll(x+10,FLOOR-30,{s:.5,dress:'#c8d8e8',hair:['#3a2a20','#d8d0c0','#8a5a3b','#1d1418'][i],a:.8})}
+  rr(270,FLOOR-80,120,80,6,'#c8d0c0');rr(300,FLOOR-110,60,34,3,'#fffaf0');sign(330,FLOOR-88,'CHART '+Math.min(5,this.q+1)+'/5',8,'#5a6a5a');sign(330,FLOOR-124,'NURSES\' STATION',8,'#5a6a5a');
+  const q=this.cfg.Q[Math.min(this.q,4)];this.cfg.dx.forEach((x,i)=>{rr(x-50,FLOOR-210,100,210,6,this.bad===i?'#a06060':'#8a9a8a');rr(x-42,FLOOR-202,84,194,4,'#a8b8a8');ctx.fillStyle='#e8d070';ctx.beginPath();ctx.arc(x+30,FLOOR-100,5,0,7);ctx.fill();
+   if(this.read&&this.q<5){rr(x-56,FLOOR-246,112,30,6,'#fffaf0');tb(x,FLOOR-231,112,q.d[i],7,'#4a5a4a')}});
+  if(this.read&&this.q<5)glBan('CHART '+(this.q+1)+': '+this.cfg.Q[this.q].s,'#4a6a5a',40);
+  tb(860,140,520,'DIAGNOSIS: ONSET, COURSE, AND THE ONE DETAIL THAT SPLITS LOOK-ALIKES',9,'#5a7a6a')},
+ vq:[{p:'DSM-5 replaced the word "dementia" with ___ neurocognitive disorder.',o:[{t:'major',ok:1,why:'Major vs. mild neurocognitive disorder, depending on how much daily life is affected.'},{t:'chronic',why:'Not the DSM-5 term.'},{t:'organic',why:'"Organic brain syndrome" is an old term.'}]},
+  {p:'A neurological symptom, like sudden paralysis, that medical tests can\'t explain is ___ disorder (functional neurological symptom disorder).',o:[{t:'conversion',ok:1,why:'Symptoms affect movement or senses and don\'t match a known medical condition.'},{t:'factitious',why:'Factitious means faking symptoms for no outside reward.'},{t:'illness anxiety',why:'Illness anxiety has few or no symptoms, just fear of being sick.'}]},
+  {p:'Faking symptoms on purpose to get an outside reward, like avoiding work or getting money, is ___.',o:[{t:'malingering',ok:1,why:'Malingering = outside incentive. Factitious disorder = no outside reward.'},{t:'factitious disorder',why:'Factitious has no outside incentive.'},{t:'somatic symptom disorder',why:'Those symptoms aren\'t faked.'}]}],
+ why:'Look-alikes: delirium (sudden, fluctuating) vs. dementia/major neurocognitive (gradual); anorexia vs. bulimia vs. binge-eating; somatic symptom vs. illness anxiety vs. conversion; malingering vs. factitious.'});
+
+/* 11 · SOCIAL PSYCHOLOGY · The Experiment Hall (Mirror District · The Rotating Quarter) */
+GLR.m1=glR({name:'gl_expt',w:1700,c0:'#f4fbff',c1:'#d6ecf6',
+ card:'A bright hall that looks like a waiting room for the afterlife. A long floor gauge from 0 to 100. Four famous studies on the wall.',
+ b4:'She stood where she guessed. She did not move until the number came back.',
+ hints:['Read the study on the wall, then stand on the floor gauge where you think the answer is and tap. A marker follows you.','Milgram: about two-thirds went all the way. Asch: about three-quarters conformed at least once.','Bystander: help drops a lot when others are around. Stanford Prison: planned for two weeks, stopped after six days.'],
+ th:[[60,"Everything is fine here. Everything is very, very fine. Four studies about how ordinary people act in groups."]],
+ G0:420,G1:1320,
+ Q:[{s:'MILGRAM (1963): What percent kept obeying all the way to the highest shock?',a:65,lo:55,hi:75,u:'%',w:'About 65%. Ordinary people obeyed an authority figure all the way. Obedience is about the situation, not monsters.'},
+   {s:'ASCH (1951): What percent went along with the group\'s obviously wrong answer at least once?',a:75,lo:65,hi:85,u:'%',w:'About 75% conformed at least once (about a third of all answers). Conformity to group pressure.'},
+   {s:'DARLEY & LATANÉ (1968): Alone, 85% helped a person having a seizure. With four other people present, what percent helped quickly?',a:31,lo:20,hi:42,u:'%',w:'About 31%. The bystander effect: diffusion of responsibility. More people, less help.'},
+   {s:'ZIMBARDO (1971): The prison study was planned for 14 days. How many days until it was stopped?',a:6,lo:5,hi:7,u:' days',max:14,w:'Day 6. Guards became cruel fast. It\'s now criticized for poor methods, and it\'s a key example of why IRBs exist.'}],
+ init(){this.q=0},
+ val(){const q=this.cfg.Q[this.q]||{},m=q.max||100,f=Math.max(0,Math.min(1,(P.x+11-this.cfg.G0)/(this.cfg.G1-this.cfg.G0)));return Math.round(f*m)},
+ items(){const px=P.x+11;if(this.q>=4||px<this.cfg.G0-10||px>this.cfg.G1+10)return[];return[{x:px,y:FLOOR-80,act:()=>this.lock()}]},
+ lock(){const q=this.cfg.Q[this.q],v=this.val();if(v<q.lo||v>q.hi){this.no('You guessed '+v+q.u+'. '+(v<q.lo?'Higher.':'Lower.')+' People are '+(v<q.lo?'more':'less')+' swayed than that.',.2);return}
+  this.pop(P.x+11,FLOOR-60,'#7fd0ff');try{sfx('typebell')}catch(e){}think('Close: '+v+q.u+'. '+q.w,9000);this.q++;if(this.q>=4){setTimeout(()=>{if(room===this)think("Cognitive dissonance (Festinger): when actions and beliefs clash, we often change the belief to feel okay.",7000)},9200);this.finish()}},
+ mid(t){wallp(0,this.w,0,'#f6fcff','#e4f2fa','dots');for(let i=0;i<4;i++){const x=420+i*300;rr(x-110,70,220,120,10,i===this.q?'#fff':'rgba(255,255,255,.6)');sign(x,96,['MILGRAM','ASCH','BYSTANDER','STANFORD PRISON'][i],10,i<this.q?'#3a9a7a':'#4a7a9a');if(i<this.q)sign(x,130,this.cfg.Q[i].a+this.cfg.Q[i].u.trim(),20,'#3a9a7a')}
+  if(this.q<4){const q=this.cfg.Q[this.q];glBan(q.s,'#3a7aa0',236);const m=q.max||100;
+   rr(this.cfg.G0-20,FLOOR-24,this.cfg.G1-this.cfg.G0+40,24,10,'#fffaf0');for(let k=0;k<=10;k++){const x=this.cfg.G0+k*(this.cfg.G1-this.cfg.G0)/10;rect(x-1,FLOOR-24,2,12,'#7aa0c0');sign(x,FLOOR-30,String(Math.round(m*k/10)),8,'#4a7a9a')}
+   const px=P.x+11;if(px>=this.cfg.G0-10&&px<=this.cfg.G1+10)tp(px,P.y-24,'GUESS: '+this.val()+q.u,9,'#4a9ac0')}
+  doll(260,FLOOR,{s:1,dress:'#7fb0e0',hair:'#3a2a20'});sign(260,FLOOR-80,'GUIDE',8,'#4a7a9a')},
+ vq:[{p:'A tight group so eager to agree that nobody challenges a bad plan is showing ___ (Janis).',o:[{t:'groupthink',ok:1,why:'Groupthink: pressure for unanimity overrides critical thinking.'},{t:'social loafing',why:'Social loafing is people working less hard in a group.'},{t:'group polarization',why:'Polarization is a group drifting to a more extreme view.'}]},
+  {p:'In a group project, members slack because their effort is hidden in the total. That\'s ___ (the Ringelmann effect).',o:[{t:'social loafing',ok:1,why:'Fix it by making each person\'s contribution visible.'},{t:'social facilitation',why:'Social facilitation is doing easy tasks better with an audience.'},{t:'deindividuation',why:'Deindividuation is losing self-awareness in a crowd.'}]},
+  {p:'A committee that meets to finish a job, like planning a fundraiser, is a ___ group (ASGW).',o:[{t:'task/work',ok:1,why:'ASGW group types: task/work, psychoeducational, counseling, psychotherapy.'},{t:'psychoeducational',why:'Psychoeducational groups teach skills or information.'},{t:'psychotherapy',why:'Psychotherapy groups treat more serious problems in depth.'}]}],
+ why:'Social psychology: Milgram (obedience), Asch (conformity), bystander effect (diffusion of responsibility), Stanford Prison (roles, ethics), cognitive dissonance. In groups: groupthink, social loafing, ASGW group types.'});
+
+/* 12 · LEARNING THEORY · The Blob Lab (Case Files · Paper Planes) */
+GLR.dx5=glR({name:'gl_learn',w:1650,c0:'#eafff0',c1:'#c8f0d4',
+ card:'A lab with a tank. In the tank, a friendly green blob. A bell on one side, a feeder on the other.',
+ b4:'Bell, then food. She never got the order wrong.',
+ hints:['Ring the BELL, then hit the FEEDER within about two seconds. Bell first, always. Do it three times.','Then ring the bell with no food. If the blob drools, it learned. Keep ringing with no food to watch extinction.','After it stops drooling, wait a few seconds and ring once more: spontaneous recovery.'],
+ th:[[60,"A blob in a tank. Pavlov's classical conditioning: pair a neutral bell with food until the bell alone makes it drool."]],
+ init(){this.n=0;this.bt=-999;this.ph=0;this.dr=0;this.ext=0;this.wait=0},
+ items(){return[{x:500,y:FLOOR-110,act:()=>this.bell()},{x:660,y:FLOOR-110,act:()=>this.food()}]},
+ bell(){try{sfx('typebell')}catch(e){}this.bt=T;if(this.ph===1){this.dr=1;this.ext++;if(this.ext===1){this.pop(920,FLOOR-120,'#9be7b0');think("Bell alone, and it drools. Bell = conditioned stimulus (CS). Drooling to the bell = conditioned response (CR). Keep ringing with NO food.",7500)}else if(this.ext<5){this.dr=1-this.ext*.2;think('Ring '+this.ext+' with no food. Less drool each time.',2500)}else{this.dr=0;this.ph=2;this.wait=T;think("No drool at all. Extinction: the CS without the UCS fades the response. Now walk away for a few seconds, then ring once more.",7000)}}
+  else if(this.ph===2){if(T-this.wait<300){think('Give it a few more seconds first.',2000);return}this.dr=.5;this.ph=3;this.pop(920,FLOOR-120,'#ffd166');think("A little drool comes back! Spontaneous recovery: an extinguished response can return after a rest.",7000);this.finish()}},
+ food(){if(this.ph>0)return;if(T-this.bt>130){this.dr=1;this.no(T-this.bt>1000?"Food first, and no bell... it drools at the food (UCS → UCR), but it learns nothing about the bell.":"Too slow. The bell and food need to be close together in time (contiguity).",.2);return}
+  this.dr=1;this.n++;this.bt=-999;try{sfx('pour')}catch(e){}this.pop(920,FLOOR-140,'#9be7b0');if(this.n<3)think('Pairing '+this.n+': bell (neutral stimulus) → food (unconditioned stimulus) → drool (unconditioned response).',5000);else{this.ph=1;think('Three pairings. Now ring the bell with NO food.',4000)}},
+ update(){if(this.dr>0&&this.ph===0)this.dr=Math.max(0,this.dr-.01)},
+ mid(t){wallp(0,this.w,0,'#effff4','#d8f6e2','check');rr(780,FLOOR-230,280,230,14,'rgba(200,240,255,.5)');ctx.strokeStyle='#fff';ctx.lineWidth=5;ctx.strokeRect(780,FLOOR-230,280,230);
+  const b=Math.sin(t*.08)*6;ctx.fillStyle='#7fe08a';ctx.beginPath();ctx.ellipse(920,FLOOR-60+b/2,80,60-b,0,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(895,FLOOR-80,12,0,7);ctx.arc(945,FLOOR-80,12,0,7);ctx.fill();ctx.fillStyle='#1d1418';ctx.beginPath();ctx.arc(897,FLOOR-80,5,0,7);ctx.arc(947,FLOOR-80,5,0,7);ctx.fill();
+  if(this.dr>.05){ctx.fillStyle=`rgba(140,210,255,${this.dr})`;for(let k=0;k<3;k++){ctx.beginPath();ctx.ellipse(910+k*10,FLOOR-40+((T+k*9)%30)*this.dr,3,6,0,0,7);ctx.fill()}}
+  rect(498,FLOOR-80,4,80,'#8a6a4a');ctx.fillStyle='#ffd166';ctx.beginPath();ctx.arc(500,FLOOR-90,18,Math.PI,0);ctx.fill();rect(482,FLOOR-92,36,6,'#e0b040');tp(500,FLOOR-130,'BELL',8,'#c09030');
+  rr(636,FLOOR-90,48,90,6,'#5a8a6a');rr(644,FLOOR-80,32,20,4,'#ffb347');tp(660,FLOOR-130,'FEEDER',8,'#3a7a5a');
+  sign(920,FLOOR-250,['TRAINING '+this.n+'/3','BELL ONLY · EXTINCTION','WAIT, THEN RING','SPONTANEOUS RECOVERY'][this.ph],10,'#3a7a5a');
+  tb(1300,110,440,'NS + UCS → UCR · AFTER PAIRING: CS → CR',9,'#3a7a5a')},
+ vq:[{p:'Thorndike\'s cats escaped puzzle boxes faster over time. Behaviors followed by satisfying results get stronger. That\'s the ___.',o:[{t:'law of effect',ok:1,why:'Thorndike\'s law of effect, the root of Skinner\'s operant conditioning.'},{t:'Premack principle',why:'Premack: a preferred activity can reinforce a less preferred one.'},{t:'Yerkes-Dodson law',why:'That\'s about arousal and performance.'}]},
+  {p:'"Finish your homework, then you can play video games" uses the ___.',o:[{t:'Premack principle',ok:1,why:'"Grandma\'s rule": a high-frequency behavior reinforces a low-frequency one.'},{t:'token economy',why:'A token economy pays tokens that are traded for rewards later.'},{t:'negative punishment',why:'Negative punishment removes something pleasant.'}]},
+  {p:'Dogs that couldn\'t escape shocks later stopped trying, even when escape was easy. Seligman called this ___.',o:[{t:'learned helplessness',ok:1,why:'A model for depression; linked to an external, stable, global explanatory style.'},{t:'extinction',why:'Extinction is a response fading without reinforcement.'},{t:'stimulus generalization',why:'Generalization is like Little Albert fearing other white furry things (Watson).'}]}],
+ why:'Classical conditioning (Pavlov, Watson\'s Little Albert): NS + UCS → UCR, then CS → CR; extinction and spontaneous recovery. Operant: Thorndike\'s law of effect, Skinner, Premack, token economies, learned helplessness (Seligman).'});
+
+/* 13 · INTELLIGENCE · The Twelve Houses (Assessment · The Mean Engine) */
+GLR.ch5=glR({name:'gl_houses',w:1750,c0:'#1a1840',c1:'#0a0a20',pk:'#2a2850',door:'#5a5890',
+ card:'An observatory ceiling painted with the twelve houses of the zodiac. In each house hangs a star with a name. Jump to touch the right one.',
+ b4:'She jumps for the star before the clue finishes. She is usually right.',
+ hints:['Read the clue at the top, then JUMP to touch the star with the matching name. Stars only count when you touch them.','Spearman: g. Thurstone: primary mental abilities. Cattell-Horn: fluid vs. crystallized. Sternberg: triarchic. Gardner: multiple intelligences.','Binet: first practical test, mental age. Wechsler: verbal and performance scales, deviation IQ. Flynn: IQ scores rising over generations. Goleman: emotional intelligence.'],
+ th:[[60,"Twelve houses, twelve stars. Each one is a theory of intelligence. The clue tells you which one to touch."]],
+ St:['SPEARMAN','THURSTONE','CATTELL-HORN','STERNBERG','GARDNER','BINET','WECHSLER','FLYNN','GOLEMAN','GUILFORD','TERMAN','CARROLL'],
+ Q:[{s:'One general ability, g, under everything, plus specific s factors.',k:0,w:'SPEARMAN: the two-factor theory, g + s.'},
+   {s:'Seven primary mental abilities, with no single g on top.',k:1,w:'THURSTONE: primary mental abilities (verbal comprehension, number, space, memory, and more).'},
+   {s:'Fluid intelligence (solving new problems) vs. crystallized (what you\'ve learned). One declines with age, one holds.',k:2,w:'CATTELL-HORN: fluid peaks early and declines; crystallized holds or grows.'},
+   {s:'Three parts: analytical, creative, practical.',k:3,w:'STERNBERG: the triarchic theory ("street smarts" = practical).'},
+   {s:'Eight or more separate intelligences, like musical, naturalist, and interpersonal.',k:4,w:'GARDNER: multiple intelligences: linguistic, logical-mathematical, spatial, musical, bodily-kinesthetic, interpersonal, intrapersonal, naturalist.'},
+   {s:'The first practical intelligence test, for French schoolchildren. Introduced mental age.',k:5,w:'BINET (with Simon). Terman revised it into the Stanford-Binet and the ratio IQ.'},
+   {s:'IQ scores rose about 3 points per decade across the 1900s.',k:7,w:'The FLYNN EFFECT. Tests have to be re-normed, or old norms inflate scores.'},
+   {s:'Adult, child, and preschool scales built on a deviation IQ (mean 100, SD 15).',k:6,w:'WECHSLER: WAIS, WISC, WPPSI. Deviation IQ compares you to your age group.'}],
+ init(){this.q=0;this.cd=0;this.hit=-1},
+ sx(i){return 380+i*100},sy(i){return FLOOR-128-(i%3)*10},
+ items(){return[]},
+ update(){if(this.cd>0){this.cd--;return}if(this.q>=8||this.fin)return;for(let i=0;i<12;i++){const x=this.sx(i),y=this.sy(i);if(P.x+P.w>x-18&&P.x<x+18&&P.y<y+18&&P.y+P.h>y-18){this.cd=50;this.touch(i);break}}},
+ touch(i){const q=this.cfg.Q[this.q];if(i!==q.k){this.hit=i;this.no(this.cfg.St[i]+' isn\'t it. Read the clue again.',.25);return}this.pop(this.sx(i),this.sy(i),'#ffd166');try{sfx('glasstap')}catch(e){}think(q.w,7500);this.q++;if(this.q>=8){setTimeout(()=>{if(room===this)think("Guilford: structure of intellect, divergent vs. convergent thinking. Carroll: a three-stratum model, g at the top. Goleman: emotional intelligence.",8000)},7700);this.finish()}},
+ mid(t){rect(0,0,this.w,FLOOR,'#14143a');for(let i=0;i<60;i++){ctx.fillStyle='rgba(255,255,255,.5)';ctx.fillRect((i*137)%this.w,(i*71)%(FLOOR-200),2,2)}
+  ctx.strokeStyle='rgba(200,190,255,.25)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(930,FLOOR+200,700,Math.PI,0);ctx.stroke();ctx.beginPath();ctx.arc(930,FLOOR+200,520,Math.PI,0);ctx.stroke();
+  for(let i=0;i<12;i++){const x=this.sx(i),y=this.sy(i),done=this.cfg.Q.slice(0,this.q).some(q=>q.k===i);sign(x,y-62,(i+1)+(i===0?'ST':i===1?'ND':i===2?'RD':'TH')+' HOUSE',7,'rgba(200,190,255,.5)');
+   ctx.fillStyle=done?'#ffd166':this.hit===i&&this.cd>0?'#ff7a8a':'#e8e0ff';star(x,y,18);ctx.fill();if(done)glowDot(x,y,40,'rgba(255,210,110,.5)');tp(x,y-36,this.cfg.St[i],7,done?'#b08a30':'#6a60b0')}
+  if(this.q<8)glBan('CLUE '+(this.q+1)+'/8: '+this.cfg.Q[this.q].s,'#8a80e0',40)},
+ vq:[{p:'On a Wechsler test, a deviation IQ of 115 is ___ standard deviation(s) above the mean.',o:[{t:'one',ok:1,why:'Mean 100, SD 15. 115 = +1 SD, about the 84th percentile.'},{t:'two',why:'Two SDs above would be 130.'},{t:'fifteen',why:'15 is the size of one SD, not the count.'}]},
+  {p:'Ratio IQ (Terman) was figured as ___.',o:[{t:'mental age ÷ chronological age × 100',ok:1,why:'Replaced by the deviation IQ because it breaks down for adults.'},{t:'raw score ÷ number of items × 100',why:'That\'s a percent correct.'},{t:'(score − mean) ÷ SD',why:'That\'s a z-score.'}]},
+  {p:'Guilford\'s divergent thinking (many possible answers) is closest to ___.',o:[{t:'creativity',ok:1,why:'Convergent thinking finds the one right answer; divergent generates many.'},{t:'crystallized intelligence',why:'Crystallized is learned knowledge.'},{t:'processing speed',why:'Processing speed is how fast you do simple tasks.'}]}],
+ why:'Intelligence theories: Spearman (g), Thurstone (primary abilities), Cattell-Horn (fluid/crystallized), Guilford (structure of intellect), Sternberg (triarchic), Gardner (multiple), Carroll (three-stratum), Goleman (EQ). Binet, Terman, Wechsler; Flynn effect.'});
+
+/* 14 · CAREER · The Night Shift Career Office (Night Shift · Last Call) */
+GLR.c2=glR({name:'gl_career',w:1600,c0:'#202a3a',c1:'#0e1420',pk:'#2a3446',door:'#4a5a7a',
+ card:'The career office on the night shift. A client\'s story on the desk, a yellow highlighter, a parachute hanging from the ceiling.',
+ b4:'She highlighted the client\'s story. Then she read it again without the highlights.',
+ hints:['Tap the desk to open the client\'s story. Each prompt asks you to highlight one sentence. Tap the sentence.','Savickas\'s 4 Cs of career adaptability: CONCERN (thinking about the future), CONTROL (owning the decision), CURIOSITY (exploring), CONFIDENCE (believing you can).','Constructivist career counseling looks for life themes in a client\'s own stories.'],
+ th:[[60,"Night shift career office. Savickas: careers are stories we build, not just traits we match."]],
+ S:["I used to dance at the club four nights a week.","I keep wondering where I'll be in five years.","Lately I've been shadowing the stage manager to see how lighting works.","My mom wants me to do nursing, but this is my call to make.","I taught myself the light board in a week, so I know I can learn the rest.","Since I was a kid I've been the one who sets the mood for everyone."],
+ Pq:[{p:'Highlight CONCERN: thinking about and planning for the future.',k:1},{p:'Highlight CURIOSITY: exploring options.',k:2},{p:'Highlight CONTROL: owning the decision.',k:3},{p:'Highlight CONFIDENCE: believing she can succeed.',k:4},{p:'Highlight a LIFE THEME: a thread running from childhood to now.',k:5}],
+ init(){this.q=0;this.hl={}},
+ items(){return this.q<5?[{x:700,y:FLOOR-110,act:()=>this.open()}]:[]},
+ open(){const el=$('spq');if(!el)return;paused=true;$('pad').hidden=true;el.hidden=false;const me=this;
+  const close=()=>{el.hidden=true;el.innerHTML='';$('pad').hidden=false;paused=false};
+  const ren=(fb)=>{const q=me.cfg.Pq[Math.min(me.q,4)];el.innerHTML=`<button class="btn mgx" id="spqX">Done</button><div class="spqbox"><p class="spqk">CLIENT STORY · ${Math.min(me.q+1,5)} OF 5</p><p class="spqp">${q.p}</p><div style="text-align:left;line-height:1.5">${me.cfg.S.map((s,i)=>`<button class="btn glhl" data-i="${i}" style="display:block;width:100%;text-align:left;margin:4px 0;white-space:normal;${me.hl[i]?'background:#ffe066;color:#2a2000':''}">${s}</button>`).join('')}</div><p class="spqf">${fb||''}</p></div>`;
+   $('spqX').onclick=close;el.querySelectorAll('.glhl').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,q=me.cfg.Pq[me.q];if(i!==q.k){try{missed(.3);sfx('rattle')}catch(e){}ren('<b style="color:#ff8f8f">✗</b> Not that sentence. Read the prompt again.');return}
+    me.hl[i]=1;try{sfx('snip')}catch(e){}me.q++;if(me.q>=5){ren('<b style="color:#9be7b0">✓</b> Concern, curiosity, control, confidence, and a life theme: setting the mood. That points straight at stage lighting.');setTimeout(()=>{close();me.pop(700,FLOOR-110,'#ffe066');me.finish()},3000)}else{ren('<b style="color:#9be7b0">✓</b> Highlighted.')}})};ren('')},
+ mid(t){rect(0,0,this.w,FLOOR,'#1a2232');for(let i=0;i<6;i++)rr(140+i*240,70,120,80,6,'rgba(120,160,220,.15)');
+  ctx.fillStyle='#e8a0c0';ctx.beginPath();ctx.arc(1120,150,110,Math.PI,0);ctx.fill();ctx.fillStyle='#a0c8e8';ctx.beginPath();ctx.arc(1120,150,110,Math.PI,Math.PI*1.33);ctx.lineTo(1120,150);ctx.fill();ctx.strokeStyle='rgba(255,255,255,.5)';ctx.lineWidth=1;for(let k=0;k<5;k++)line(1010+k*55,150,1120,290);tp(1120,30,'WHAT COLOR IS YOUR PARACHUTE? (BOLLES)',8,'#a06a8a');
+  rr(600,FLOOR-80,220,14,4,'#7a6a5a');rect(620,FLOOR-66,8,66,'#5a4a3a');rect(792,FLOOR-66,8,66,'#5a4a3a');rr(650,FLOOR-96,90,16,2,'#fffaf0');rr(760,FLOOR-100,8,22,3,'#ffe066');
+  doll(880,FLOOR,{s:1.05,dress:'#ff7ab0',hair:'#f0d060'});sign(880,FLOOR-82,'CLIENT',8,'#ffa0c8');sign(710,FLOOR-112,this.q<5?'HIGHLIGHT '+this.q+'/5':'DONE',8,'#ffe066');
+  tb(330,110,400,'SAVICKAS: CAREER CONSTRUCTION · LIFE THEMES · THE 4 Cs OF ADAPTABILITY',9,'#80a0e0')},
+ vq:[{p:'Parsons\' "true reasoning" between knowing yourself and knowing the world of work is the core of ___ theory.',o:[{t:'trait-and-factor',ok:1,why:'Parsons (1909): know yourself, know the jobs, match them. Father of vocational guidance.'},{t:'social cognitive career',why:'SCCT (Lent, Brown, Hackett) focuses on self-efficacy and outcome expectations.'},{t:'happenstance',why:'Krumboltz\'s planned happenstance is about using chance events.'}]},
+  {p:'Cognitive Information Processing (Peterson, Sampson) uses the CASVE cycle: Communication, Analysis, Synthesis, Valuing, ___.',o:[{t:'Execution',ok:1,why:'The pyramid: self-knowledge and occupational knowledge at the base, decision-making (CASVE) in the middle, executive processing on top.'},{t:'Evaluation',why:'Close, but the E is Execution.'},{t:'Exploration',why:'Not part of CASVE.'}]},
+  {p:'Dawis and Lofquist\'s Theory of Work Adjustment says job tenure depends on the worker\'s satisfaction and the employer\'s ___.',o:[{t:'satisfactoriness',ok:1,why:'Satisfaction (worker happy) + satisfactoriness (employer happy) = tenure.'},{t:'loyalty',why:'Not the TWA term.'},{t:'self-efficacy',why:'That\'s Bandura and SCCT.'}]}],
+ why:'Career: Parsons (trait-and-factor), Dawis & Lofquist (TWA), Savickas (career construction, 4 Cs, life themes), Peterson & Sampson (CIP, CASVE), Bolles (What Color Is Your Parachute?).'});
+
+/* 15 · SCHOOLS & CONSULTATION · The Principal's Office (The Hearing · The Hearing) */
+GLR.e3=glR({name:'gl_office',w:1650,c0:'#fff4e8',c1:'#f2dcc4',
+ card:'A school counselor\'s desk outside the principal\'s office. A tray of requests. Three rubber stamps: SHARE, KEEP CONFIDENTIAL, MUST BREAK CONFIDENTIALITY.',
+ b4:'Six slips. She didn\'t ask anyone in the hallway for a second opinion.',
+ hints:['Tap the in-tray to read the next slip. Then walk to the right stamp and tap it.','FERPA: parents have rights to a student\'s education records until 18 or college; then the rights move to the student. Directory info can be shared unless parents opted out.','Suspected child abuse must be reported; you don\'t need proof. A student at risk of harming themselves means the parents are told.'],
+ th:[[60,"A school counselor's desk. Every slip is a request for information."]],
+ sx:[760,960,1160],St:['SHARE','KEEP CONFIDENTIAL','MUST BREAK CONFIDENTIALITY'],
+ Q:[{s:"The parent of a 15-year-old asks to see her school records.",k:0,w:'SHARE. FERPA gives parents access to education records until the student turns 18 or goes to college.'},
+   {s:"A 19-year-old college student's mom wants his grades. He hasn't signed a release.",k:1,w:'KEEP. At 18 or college, FERPA rights move to the student.'},
+   {s:"A teacher in the lounge asks what a student talks about in counseling, \"just curious.\"",k:1,w:'KEEP. No need to know, no consent. Sharing would break trust.'},
+   {s:"A 9-year-old says an adult at home hurts her and shows you bruises.",k:2,w:'MUST BREAK. Counselors are mandated reporters. Report suspected abuse to child protective services; you don\'t need proof.'},
+   {s:"The yearbook wants students' names and sports teams. No parent opted out.",k:0,w:'SHARE. That\'s directory information under FERPA, unless a parent opted out.'},
+   {s:"A 14-year-old says she wants to die and has thought about how.",k:2,w:'MUST BREAK. Risk of serious harm: stay with her, follow the school\'s safety protocol, and notify her parents.'}],
+ init(){this.q=0;this.rd=0},
+ items(){const r=[{x:420,y:FLOOR-110,act:()=>this.slip()}];if(this.rd)this.cfg.sx.forEach((x,i)=>r.push({x,y:FLOOR-110,act:()=>this.stampIt(i)}));return r},
+ slip(){if(this.q>=6)return;this.rd=1;try{sfx('page')}catch(e){}this.talk(420,FLOOR-130,this.cfg.Q[this.q].s,9000)},
+ stampIt(i){const q=this.cfg.Q[this.q];if(i!==q.k){this.no('Not '+this.cfg.St[i]+'. Read the slip again.',.3);return}this.rd=0;this.pop(this.cfg.sx[i],FLOOR-110,['#7fe0a0','#8fd3ff','#ff6a7a'][i]);try{sfx('paperthump')}catch(e){}think(q.w,8500);this.q++;if(this.q<6)setTimeout(()=>{if(room===this)this.slip()},8200);else this.finish()},
+ mid(t){wallp(0,this.w,0,'#fff6ea','#f6e2cc','check');rr(320,60,340,120,8,'#3a5a4a');sign(490,100,'PRINCIPAL',14,'#f4eee0');sign(490,140,'(THE DOOR IS ALWAYS CLOSED)',8,'#c8d8c0');
+  rr(360,FLOOR-60,120,60,6,'#c8a070');rr(380,FLOOR-80,80,20,3,'#fffaf0');sign(420,FLOOR-90,'IN-TRAY '+Math.min(6,this.q+1)+'/6',8,'#8a5a3a');
+  this.cfg.sx.forEach((x,i)=>{rr(x-60,FLOOR-70,120,70,8,'#e8d0b0');rr(x-16,FLOOR-120,32,50,6,'#5a4a3a');rr(x-34,FLOOR-80,68,14,4,['#3aa070','#3a80c0','#c03a4a'][i]);tb(x,FLOOR-150,140,this.cfg.St[i],8,['#3aa070','#3a80c0','#c03a4a'][i])});
+  doll(240,FLOOR,{s:1.05,dress:'#e070a0',hair:'#f0d060'});sign(240,FLOOR-82,'SCHOOL COUNSELOR',8,'#c05080');
+  if(this.rd&&this.q<6)glBan('SLIP: '+this.cfg.Q[this.q].s,'#c05080',210);
+  tb(1350,110,420,'FERPA · MANDATED REPORTING · DUTY TO PROTECT · CONSULTATION',9,'#c05080')},
+ vq:[{p:'A teacher asks how to handle one difficult student in her class. In Caplan\'s model, that\'s ___ consultation.',o:[{t:'client-centered case',ok:1,why:'The focus is helping one client (student) through the consultee (teacher).'},{t:'consultee-centered administrative',why:'That focuses on the administrators\' own skills with program problems.'},{t:'program-centered administrative',why:'That\'s helping fix a whole program.'}]},
+  {p:'Schein\'s ___ consultation helps an organization see and fix its own processes, instead of the expert fixing it for them.',o:[{t:'process',ok:1,why:'Schein: purchase-of-expertise, doctor-patient, and process consultation (the collaborative one).'},{t:'purchase-of-expertise',why:'That\'s hiring an expert to solve a known problem.'},{t:'doctor-patient',why:'That\'s the expert diagnosing and prescribing.'}]},
+  {p:'The ASCA National Model has four parts: Define, Manage, Deliver, and ___.',o:[{t:'Assess',ok:1,why:'Define, Manage, Deliver, Assess.'},{t:'Advocate',why:'Advocacy runs through the model, but the fourth part is Assess.'},{t:'Accommodate',why:'Not part of the model.'}]}],
+ why:'School counseling: FERPA (parents until 18/college; directory info), mandated reporting of suspected child abuse, notifying parents about safety risk, ASCA National Model. Consultation: Caplan\'s four types; Schein\'s three models.'});
+
+/* 16 · STATISTICS · The Rating Floor (Research · The Second Study) */
+GLR.rs2=glR({name:'gl_rating',w:1600,c0:'#fff0f6',c1:'#f6d0e2',
+ card:'Everyone here rates everyone. A wall screen shows how much the average rating jumps around. Two buttons: FEWER raters, MORE raters. A SUBMIT lever.',
+ b4:'Every number in this room is someone\'s rating. She stopped checking her own.',
+ hints:['Tap MORE or FEWER to change the sample size (n). Watch the spread of the average shrink as n grows. Then pull SUBMIT.','Standard error of the mean = SD ÷ √n. With SD = 1 star, n = 25 gives SE = 0.2.','For the second task, the central limit theorem kicks in around n = 30.'],
+ th:[[60,"A world where everyone is rated, all the time. How many ratings do you need before the average means something?"]],
+ N:[1,2,4,9,16,25,36,49,64,100],
+ Q:[{s:'Get the standard error of the average rating down to 0.2 stars or less (SD = 1 star). Use the smallest n that works.',ok:v=>v===25,w:'n = 25. SE = 1 ÷ √25 = 0.2. Quadruple the sample to cut the standard error in half.'},
+   {s:'The ratings themselves are lopsided (most give 5 stars). Make the distribution of AVERAGES look normal. Pick the smallest n here that\'s at least 30.',ok:v=>v===36,w:'n = 36. Central limit theorem: with samples of about 30 or more, sample means are normally distributed, even if the population isn\'t.'}],
+ init(){this.i=0;this.q=0;this.dots=[]},
+ n(){return this.cfg.N[this.i]},
+ items(){if(this.q>=2)return[];return[{x:520,y:FLOOR-100,act:()=>{this.i=Math.max(0,this.i-1);try{sfx('tap')}catch(e){}}},{x:660,y:FLOOR-100,act:()=>{this.i=Math.min(this.cfg.N.length-1,this.i+1);try{sfx('tap')}catch(e){}}},{x:1300,y:FLOOR-110,act:()=>this.sub()}]},
+ sub(){const q=this.cfg.Q[this.q],v=this.n();if(!q.ok(v)){this.no('n = '+v+' doesn\'t fit. '+(this.q===0?'SE = 1 ÷ √'+v+' = '+(1/Math.sqrt(v)).toFixed(2)+'.':'Look for the smallest n that\'s 30 or more.'),.3);return}this.pop(1300,FLOOR-110,'#ff8fab');try{sfx('typebell')}catch(e){}think(q.w,8500);this.q++;if(this.q>=2){setTimeout(()=>{if(room===this)think("Degrees of freedom for a one-sample t-test: n − 1. A sample of 25 has 24.",6500)},8600);this.finish()}},
+ update(){if(T%6===0){const se=1/Math.sqrt(this.n());let z=0;for(let k=0;k<6;k++)z+=Math.random();z=(z-3)/Math.sqrt(.5);this.dots.push({v:Math.max(-3,Math.min(3,z*se/.5)),t:120});if(this.dots.length>60)this.dots.shift()}this.dots.forEach(d=>d.t--)},
+ mid(t){wallp(0,this.w,0,'#fff2f8','#fbdce8','dots');
+  rr(760,60,460,240,12,'#2a2030');const cx=990,sc=60;rect(cx-1,80,2,200,'rgba(255,255,255,.4)');rr(cx-.2*sc*2,90,.2*sc*4,180,6,'rgba(127,224,160,.18)');sign(cx,286,'TARGET ±0.2',8,'#7fe0a0');
+  const se=1/Math.sqrt(this.n());this.dots.forEach((d,k)=>{ctx.fillStyle=`rgba(255,140,180,${Math.max(0,d.t/120)})`;ctx.beginPath();ctx.arc(cx+d.v*sc*.5*2,100+(k*13)%160,4,0,7);ctx.fill()});
+  sign(cx,74,'n = '+this.n()+' · SE = '+se.toFixed(2)+' STARS',10,'#ffd0e0');
+  rr(490,FLOOR-60,60,60,8,'#c05080');sign(520,FLOOR-24,'−',30,'#fff');tp(520,FLOOR-90,'FEWER',8,'#c05080');rr(630,FLOOR-60,60,60,8,'#3aa070');sign(660,FLOOR-24,'+',30,'#fff');tp(660,FLOOR-90,'MORE',8,'#3aa070');
+  rect(1296,FLOOR-90,8,90,'#5a4a5a');rr(1284,FLOOR-112,32,24,10,this.q>=2?'#3aa070':'#e05a8a');tp(1300,FLOOR-130,'SUBMIT',8,'#c05080');
+  if(this.q<2)glBan('TASK '+(this.q+1)+'/2: '+this.cfg.Q[this.q].s,'#c05080',345);
+  for(let k=0;k<5;k++){ctx.fillStyle='#ffd166';star(200+k*26,FLOOR-170,10);ctx.fill()}doll(260,FLOOR,{s:1,dress:'#ff8fab',hair:'#f0d060'});sign(260,FLOOR-82,'4.2 ★',9,'#c05080')},
+ vq:[{p:'The standard error of measurement (SEM) for a test depends on the SD and the test\'s ___.',o:[{t:'reliability',ok:1,why:'SEM = SD × √(1 − r). Higher reliability, smaller SEM.'},{t:'sample size',why:'Sample size drives the standard error of the MEAN, not the SEM.'},{t:'validity',why:'Validity isn\'t in the SEM formula.'}]},
+  {p:'A tall, skinny, peaked distribution with heavy tails is ___.',o:[{t:'leptokurtic',ok:1,why:'Lepto = peaked. Platykurtic = flat. Mesokurtic = normal.'},{t:'platykurtic',why:'Platykurtic is flat, like a plateau.'},{t:'positively skewed',why:'Skew is about which side the tail is on, not peakedness.'}]},
+  {p:'Rejecting a true null hypothesis is a Type ___ error.',o:[{t:'I',ok:1,why:'Type I = false alarm (probability = alpha). Type II = missing a real effect.'},{t:'II',why:'Type II is failing to reject a false null.'},{t:'III',why:'Not a standard term on the CPCE.'}]}],
+ why:'Statistics: standard error of the mean = SD ÷ √n; central limit theorem (n ≈ 30+); degrees of freedom; SEM = SD√(1 − r); kurtosis (lepto, platy, meso); Type I and II errors.'});
+
+/* 17 · TESTING · The Basal & Ceiling Room (Assessment · The Instrument Room) */
+GLR.as1=glR({name:'gl_tests',w:1750,c0:'#f2f6ee',c1:'#d8e4cc',
+ card:'A testing room. Twelve test items pinned along the wall, each marked right or wrong. Two flags: BASAL and CEILING.',
+ b4:'She counted the run of misses on her fingers. Three.',
+ hints:['Rule on this test: BASAL = three correct in a row. CEILING = three wrong in a row (then you stop testing).','The examinee started at item 3. Find the item where three correct in a row is first reached, and plant the BASAL flag there.','Then find where three misses in a row is first reached, and plant the CEILING flag there.'],
+ th:[[60,"Individually given tests (like the Woodcock-Johnson or KeyMath) don't make you take every item. Basal and ceiling rules decide where to start and stop."]],
+ R:[null,null,1,1,1,0,1,0,1,0,0,0],
+ init(){this.ph=0;this.bf=-1;this.cf=-1},
+ x(i){return 360+i*100},
+ items(){if(this.ph>=2)return[];const r=[];for(let i=0;i<12;i++)r.push({x:this.x(i),y:FLOOR-110,act:()=>this.plant(i)});return r},
+ plant(i){if(this.ph===0){if(i!==4){this.no(i<2?'The examinee started at item 3. Items before that weren\'t given.':'Count from item 3: three correct in a row first happens on item 5.',.3);return}this.bf=i;this.ph=1;this.pop(this.x(i),FLOOR-160,'#7fe0a0');try{sfx('paperthump')}catch(e){}think("BASAL on item 5 (items 3, 4, 5 correct). Items below the basal are counted as correct, even items 1 and 2 that were never given.",8000)}
+  else{if(i!==11){this.no('Look for three misses IN A ROW. Items 10, 11, 12.',.3);return}this.cf=i;this.ph=2;this.pop(this.x(i),FLOOR-160,'#ff8a9a');try{sfx('paperthump')}catch(e){}think("CEILING on item 12 (10, 11, 12 wrong). Stop testing. Raw score: items 1–2 credited + 3, 4, 5, 7, 9 correct = 7.",8500);this.finish()}},
+ mid(t){wallp(0,this.w,0,'#f4f8f0','#e4ecdc','stripes');rect(320,FLOOR-210,1240,6,'#a0a890');
+  for(let i=0;i<12;i++){const x=this.x(i),r=this.cfg.R[i];rect(x-1,FLOOR-210,2,30,'#8a9080');rr(x-36,FLOOR-180,72,80,6,r==null?'#e8ece4':'#fffef8');sign(x,FLOOR-150,'ITEM '+(i+1),9,'#5a6a5a');sign(x,FLOOR-118,r==null?'not given':r?'✓':'✗',r==null?8:22,r==null?'#a0a8a0':r?'#3a9a6a':'#c03a4a');
+   if(this.bf===i){rect(x-2,FLOOR-90,4,90,'#5a4a3a');ctx.fillStyle='#7fe0a0';ctx.beginPath();ctx.moveTo(x+2,FLOOR-90);ctx.lineTo(x+40,FLOOR-78);ctx.lineTo(x+2,FLOOR-66);ctx.fill();sign(x+20,FLOOR-96,'BASAL',8,'#3a9a6a')}
+   if(this.cf===i){rect(x-2,FLOOR-90,4,90,'#5a4a3a');ctx.fillStyle='#ff8a9a';ctx.beginPath();ctx.moveTo(x+2,FLOOR-90);ctx.lineTo(x+40,FLOOR-78);ctx.lineTo(x+2,FLOOR-66);ctx.fill();sign(x+20,FLOOR-96,'CEILING',8,'#c03a4a')}}
+  glBan(this.ph===0?'PLANT THE BASAL FLAG: WHERE IS 3 CORRECT IN A ROW FIRST REACHED?':this.ph===1?'PLANT THE CEILING FLAG: WHERE IS 3 WRONG IN A ROW FIRST REACHED?':'BASAL AND CEILING SET.','#5a8a6a',80);
+  doll(220,FLOOR,{s:1,dress:'#6a9a7a',hair:'#3a2a20'});sign(220,FLOOR-82,'EXAMINER',8,'#5a8a6a')},
+ vq:[{p:'A test of what you have ALREADY learned, like reading or math skills, is an ___ test. A test that predicts future learning is an aptitude test.',o:[{t:'achievement',ok:1,why:'WRAT, Woodcock-Johnson Achievement, KeyMath, Iowa Tests, the GED.'},{t:'aptitude',why:'Aptitude predicts future performance (SAT, GRE, DAT).'},{t:'projective',why:'Projective tests use ambiguous stimuli to reveal personality.'}]},
+  {p:'The Bender-Gestalt has people copy designs. It mainly screens ___.',o:[{t:'visual-motor integration',ok:1,why:'Bender Visual-Motor Gestalt Test: copying figures; used for neurological or developmental screening.'},{t:'personality',why:'That\'s tests like the MMPI or Rorschach.'},{t:'vocational interests',why:'That\'s the Strong or SDS.'}]},
+  {p:'A quick 30-point bedside screen for cognitive problems like dementia is the ___.',o:[{t:'Mini-Mental State Exam (MMSE)',ok:1,why:'Orientation, recall, attention, language. Screens, doesn\'t diagnose.'},{t:'WAIS',why:'The WAIS is a full intelligence test, about an hour or more.'},{t:'Beck Depression Inventory',why:'The BDI measures depression symptoms.'}]}],
+ why:'Individual tests use basal (start) and ceiling (stop) rules; items below the basal are credited. Achievement vs. aptitude. Woodcock-Johnson, KeyMath, WRAT, Bender-Gestalt (visual-motor), MMSE (cognitive screen), sentence completion (projective).'});
+
+/* 18 · STRESS & COPING · The Lenticular Gallery (Case Files · The Quiet Man) */
+GLR.dx0=glR({name:'gl_gallery',w:1800,c0:'#f8f2ea',c1:'#e8dccc',
+ card:'A small gallery with three lenticular paintings. Each one shows a different picture depending on where you stand: left, middle, or right.',
+ b4:'She walked the length of each painting twice before she chose.',
+ hints:['Walk slowly in front of a painting. It changes as you move: LEFT, MIDDLE, RIGHT. When it shows what the plaque asks for, tap.','Selye: ALARM → RESISTANCE → EXHAUSTION. Meichenbaum: CONCEPTUALIZATION → SKILL ACQUISITION & REHEARSAL → APPLICATION & FOLLOW-THROUGH.','Frankl: PARADOXICAL INTENTION (wish for the feared thing), DEREFLECTION (turn attention away from yourself), SOCRATIC DIALOGUE (questions that uncover meaning).'],
+ th:[[60,"Three paintings that change as you walk past. Stand where the picture matches the plaque."]],
+ Pn:[{cx:520,t:'SELYE · GENERAL ADAPTATION SYNDROME',v:['ALARM','RESISTANCE','EXHAUSTION'],c:['#ff6a6a','#ffb347','#8a8aa0']},
+     {cx:960,t:'MEICHENBAUM · STRESS INOCULATION',v:['CONCEPTUALIZATION','SKILL ACQUISITION & REHEARSAL','APPLICATION & FOLLOW-THROUGH'],c:['#8fd3ff','#9be7b0','#ffd166']},
+     {cx:1400,t:'FRANKL · LOGOTHERAPY',v:['PARADOXICAL INTENTION','DEREFLECTION','SOCRATIC DIALOGUE'],c:['#c8a0ff','#ff8fab','#7fd0c0']}],
+ Q:[{p:0,k:1,s:'Weeks into a hostile job, her body is coping, but stress hormones stay high.',w:'RESISTANCE: the body adapts and stays on alert. Coping, but running hot.'},
+    {p:0,k:2,s:'Months later her defenses are worn out. She keeps getting sick.',w:'EXHAUSTION: resources run out; illness becomes more likely.'},
+    {p:1,k:0,s:'First, the client learns how stress works and how her own thoughts make it worse.',w:'CONCEPTUALIZATION: understanding stress and self-talk.'},
+    {p:1,k:1,s:'Next, she practices coping self-statements and relaxation, a little at a time.',w:'SKILL ACQUISITION & REHEARSAL: building coping skills (Meichenbaum\'s self-instructional training).'},
+    {p:2,k:0,s:'He\'s terrified of blushing on stage. The therapist tells him: try to blush as hard as you can.',w:'PARADOXICAL INTENTION: wishing for the feared thing takes away its power.'},
+    {p:2,k:1,s:'She can\'t stop watching herself for signs of panic. The therapist turns her attention to the people she\'s helping.',w:'DEREFLECTION: shift attention off yourself and onto meaning or others.'}],
+ init(){this.q=0},
+ view(p){const d=P.x+11-p.cx;if(Math.abs(d)>150)return -1;return d<-50?0:d>50?2:1},
+ items(){if(this.q>=6)return[];const q=this.cfg.Q[this.q],p=this.cfg.Pn[q.p];if(this.view(p)<0)return[];return[{x:P.x+11,y:FLOOR-80,act:()=>this.snap()}]},
+ snap(){const q=this.cfg.Q[this.q],p=this.cfg.Pn[q.p],v=this.view(p);if(v!==q.k){this.no('The painting shows '+p.v[v]+'. Keep walking in front of it.',.25);return}this.pop(p.cx,180,p.c[v]);try{sfx('glasstap')}catch(e){}think(q.w,7000);this.q++;if(this.q>=6){setTimeout(()=>{if(room===this)think("Lazarus\'s multimodal therapy checks seven areas, BASIC I.D.: Behavior, Affect, Sensation, Imagery, Cognition, Interpersonal, Drugs/biology.",8500)},7300);this.finish()}},
+ mid(t){wallp(0,this.w,0,'#fbf6ee','#efe4d4','leaves');
+  this.cfg.Pn.forEach((p,j)=>{const v=this.view(p);rr(p.cx-160,70,320,230,6,'#8a6a40');rr(p.cx-148,82,296,206,4,'#2a2420');
+   if(v>=0){const c=p.c[v];ctx.fillStyle=c;ctx.globalAlpha=.85;for(let k=0;k<7;k++){ctx.beginPath();ctx.arc(p.cx-120+k*40,120+((k*53+v*30)%140),26+((k+v)%3)*8,0,7);ctx.fill()}ctx.globalAlpha=1;tb(p.cx,250,280,p.v[v],9,c)}
+   else{ctx.fillStyle='rgba(200,190,170,.3)';for(let k=0;k<30;k++)ctx.fillRect(p.cx-148+k*10,82,4,206)}
+   rr(p.cx-120,310,240,30,4,'#e8dcc0');sign(p.cx,330,p.t,7,'#6a5030');
+   for(let k=0;k<3;k++){rr(p.cx-110+k*100,FLOOR-10,20,10,3,v===k?p.c[k]:'#d8ccb8')}});
+  if(this.q<6){const q=this.cfg.Q[this.q];glBan('PLAQUE ('+this.cfg.Pn[q.p].t.split(' · ')[0]+'): '+q.s,'#8a6a40',380)}
+  doll(200,FLOOR,{s:1,dress:'#8a6a9a',hair:'#3a2a20'});sign(200,FLOOR-82,'DOCENT',8,'#8a6a9a')},
+ vq:[{p:'Lazarus\'s multimodal therapy assesses seven modalities, abbreviated ___.',o:[{t:'BASIC I.D.',ok:1,why:'Behavior, Affect, Sensation, Imagery, Cognition, Interpersonal, Drugs/biology.'},{t:'WDEP',why:'WDEP is Wubbolding\'s reality therapy (Wants, Doing, Evaluation, Planning).'},{t:'SOLER',why:'SOLER is Egan\'s attending behaviors.'}]},
+  {p:'Frankl believed our main drive is the will to ___.',o:[{t:'meaning',ok:1,why:'Logotherapy: meaning can be found even in suffering (Man\'s Search for Meaning).'},{t:'power',why:'That\'s closer to Adler (striving for superiority) and Nietzsche.'},{t:'pleasure',why:'That\'s Freud\'s pleasure principle.'}]},
+  {p:'Lazarus and Folkman: deciding whether something is a threat, then whether you can handle it, is ___ appraisal.',o:[{t:'primary, then secondary',ok:1,why:'Primary appraisal: is this a threat? Secondary: what can I do about it?'},{t:'conditioned, then unconditioned',why:'Those are classical conditioning terms.'},{t:'formative, then summative',why:'Those are program evaluation terms.'}]}],
+ why:'Stress: Selye\'s GAS (alarm, resistance, exhaustion); Lazarus & Folkman (primary and secondary appraisal). Meichenbaum\'s stress inoculation and self-instructional training. Lazarus\'s BASIC I.D. Frankl\'s logotherapy: paradoxical intention, dereflection.'});
+
+/* 19 · THE COUNSELOR\'S OWN ROOM · The Dressing Room After Close (The Hearing · The Lines) */
+GLR.e2=glR({name:'gl_locker',w:1600,c0:'#2a1e2a',c1:'#140e16',pk:'#2e2230',door:'#6a5070',
+ card:'A dressing room after close. A duffel bag on the bench, five cards on the vanity. The bag only zips if you pack exactly the true ones.',
+ b4:'She packed light. Only what was true.',
+ hints:['Tap a card on the vanity to put it in the bag (tap again to take it out). Then tap the BAG to zip it.','Each round has exactly three true cards. The bag won\'t zip with a false one inside.','Round 3: Atkinson\'s minority identity model has five stages ending in integrative awareness. Parsons is the father of VOCATIONAL guidance.'],
+ th:[[60,"End of the night. Before I go home, I pack only what's true about taking care of the person who does the caring."]],
+ Rd:[{h:'ROUND 1 · CARING FOR THE COUNSELOR',c:[['Vicarious trauma: hearing clients\' trauma slowly changes how I see the world.',1],['Burnout comes from the workload and the system, not from the trauma content itself.',1],['Compassion fatigue: worn down from caring, with empathy running low.',1],['Self-care is optional for a really good counselor.',0],['Vicarious trauma only happens after one terrible session.',0]]},
+     {h:'ROUND 2 · ETHICS IN HARD CONVERSATIONS',c:[['Use a trained interpreter, not the client\'s child.',1],['Talk to the client, not to the interpreter.',1],['ACA Code: with end-of-life decisions, a counselor may choose whether to keep confidentiality, after consulting.',1],['A bilingual family member is the best interpreter.',0],['Clients talking about end-of-life choices must always be reported.',0]]},
+     {h:'ROUND 3 · IDENTITY AND HISTORY',c:[['Atkinson\'s minority identity model: conformity, dissonance, resistance and immersion, introspection, integrative awareness.',1],['D\'Augelli: LGB identity develops through six lifelong processes, not fixed stages.',1],['Clifford Beers wrote A Mind That Found Itself and started the mental hygiene movement.',1],['Frank Parsons is the father of school psychology.',0],['Jesse B. Davis created the first counseling licensure law.',0]]}],
+ xs:[460,580,700,820,940],
+ init(){this.r=0;this.in=[0,0,0,0,0]},
+ items(){if(this.r>=3)return[];const r=this.cfg.xs.map((x,i)=>({x,y:FLOOR-110,act:()=>{this.in[i]^=1;try{sfx('rustle')}catch(e){}}}));r.push({x:1140,y:FLOOR-80,act:()=>this.zip()});return r},
+ zip(){const R=this.cfg.Rd[this.r],bad=R.c.filter((c,i)=>this.in[i]&&!c[1]).length,miss=R.c.filter((c,i)=>!this.in[i]&&c[1]).length;
+  if(bad||miss){this.no(bad?'The zipper sticks. Something false is in the bag.':'The bag zips, but it\'s missing something true. Three true cards each round.',.3);return}
+  this.pop(1140,FLOOR-80,'#ffd166');try{sfx('snip')}catch(e){}think(['Packed. Watch for vicarious trauma, burnout, and compassion fatigue in yourself. Supervision and self-care are ethical duties, not extras.','Packed. Trained interpreters, eyes on the client. End-of-life: the ACA Code lets you choose about confidentiality, after consulting.','Packed. Davis started systematic school guidance. Parsons fathered vocational guidance. Beers started mental hygiene.'][this.r],8500);this.r++;this.in=[0,0,0,0,0];if(this.r>=3)this.finish()},
+ mid(t){rect(0,0,this.w,FLOOR,'#1e1622');rr(400,60,620,240,10,'#c8a070');rr(414,74,592,212,6,'#2a3040');for(let x=420;x<1010;x+=46)glowDot(x,66,12,'rgba(255,240,200,.7)');
+  rr(400,FLOOR-80,620,14,4,'#6a4a3a');
+  if(this.r<3){const R=this.cfg.Rd[this.r];sign(710,100,R.h,10,'#ffd0e0');this.cfg.xs.forEach((x,i)=>{if(this.in[i])return;rr(x-54,FLOOR-196,108,110,6,'#fff6ea');tb(x,FLOOR-141,108,R.c[i][0],6,'#7a4a5a')})}
+  rr(1080,FLOOR-56,120,56,18,'#8a3a5a');rect(1090,FLOOR-56,100,4,'#ffd166');ctx.strokeStyle='#5a2a3a';ctx.lineWidth=4;ctx.beginPath();ctx.arc(1140,FLOOR-56,30,Math.PI,0);ctx.stroke();
+  const n=this.in.reduce((a,b)=>a+b,0);tp(1140,FLOOR-110,'BAG: '+n+' CARD'+(n===1?'':'S')+' · TAP TO ZIP',8,'#c05080');
+  if(this.r<3)this.in.forEach((v,i)=>{if(v)rr(1096+i*18,FLOOR-70,14,20,3,'#fff6ea')});
+  if(this.r<3){const n=glNear(this.cfg.xs);if(n>=0)glBan((this.in[n]?'IN THE BAG: ':'CARD: ')+this.cfg.Rd[this.r].c[n][0],'#c05080',36)}
+  doll(300,FLOOR,{s:1.05,dress:'#ff6f9a',hair:'#f0d060'});sign(300,FLOOR-82,'ROUND '+Math.min(3,this.r+1)+'/3',8,'#ffa0c8')},
+ why:'Counselor wellness: vicarious trauma, burnout, compassion fatigue; supervision and self-care. Interpreters: trained, speak to the client. ACA end-of-life confidentiality option. Atkinson\'s minority identity development; D\'Augelli; Beers, Davis, Parsons.'});
+
 function startChapter(c,roomI,freshRun){
   $('thought').classList.remove('on');thoughtPin=false;
-  chI=c;{const bt=SV&&BTG[CHAPTERS[c].id]&&btgFor(c);ROOMS=bt?[bt,...CHAPTERS[c].rooms]:CHAPTERS[c].rooms;if(SV&&window.SVR)ROOMS=ROOMS.map(r=>r&&!r.btg&&SVR.has(r.name,CHAPTERS[c].id)?SVR.build(r,CHAPTERS[c].wing||0,CHAPTERS[c].id):r);if(SV&&window.B4R&&B4R[CHAPTERS[c].id]){const m=Math.max(1,Math.floor(ROOMS.length/2));ROOMS=[...ROOMS.slice(0,m),B4R[CHAPTERS[c].id],...ROOMS.slice(m)]}}try{box.dataset.wing=String(CHAPTERS[c].wing||0)}catch(e){}
+  chI=c;{const bt=SV&&BTG[CHAPTERS[c].id]&&btgFor(c);ROOMS=bt?[bt,...CHAPTERS[c].rooms]:CHAPTERS[c].rooms;if(SV&&window.SVR)ROOMS=ROOMS.map(r=>r&&!r.btg&&SVR.has(r.name,CHAPTERS[c].id)?SVR.build(r,CHAPTERS[c].wing||0,CHAPTERS[c].id):r);if(SV&&window.B4R&&B4R[CHAPTERS[c].id]){const m=Math.max(1,Math.floor(ROOMS.length/2));ROOMS=[...ROOMS.slice(0,m),B4R[CHAPTERS[c].id],...ROOMS.slice(m)]}if(SV&&GLR[CHAPTERS[c].id]){const L=ROOMS.length;ROOMS=[...ROOMS.slice(0,Math.max(1,L-1)),GLR[CHAPTERS[c].id],...ROOMS.slice(Math.max(1,L-1))]}}try{box.dataset.wing=String(CHAPTERS[c].wing||0)}catch(e){}
   if(freshRun)save.run={};save.active=true;save.ch=c;save.chId=CHAPTERS[c].id;persist();
   $('hub').hidden=true;$('hud').hidden=false;$('pad').hidden=false;$('notebook').hidden=true;
   if(SV)setTimeout(()=>btgPhone('wing_enter'),6000);document.body.classList.toggle('sv',!!SV);cv.style.filter=SV?'hue-rotate(165deg) saturate(.8) contrast(1.06)':'';
