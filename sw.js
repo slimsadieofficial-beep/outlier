@@ -4,7 +4,7 @@
 //   They live in their own cache, so updating the game doesn't re-download them.
 // - Videos answer "range" requests, which iPhones need to play video offline.
 // Nothing is ever sent anywhere.
-const CORE_CACHE = 'outlier-core-v129';
+const CORE_CACHE = 'outlier-core-v130';
 const MEDIA_CACHE = 'outlier-media-v3';
 const CORE = ['./', 'index.html', 'glass_bundle.js', 'ipad_fix.js', 'manifest.webmanifest', 'icon-180.png', 'icon-512.png'];
 const FONTS = ['karla-latin-400-normal', 'karla-latin-600-normal', 'karla-latin-700-normal', 'karla-latin-800-normal',
@@ -73,7 +73,7 @@ self.addEventListener('fetch', e => {
 
   // Game page and small files: newest version when online, saved copy when offline.
   e.respondWith(
-    Promise.race([fetch(req), timeout(3500)])
+    Promise.race([fetch(req, { cache: 'no-store' }), timeout(3500)])
       .then(res => {
         if (res && res.ok && res.status === 200) { const copy = res.clone(); caches.open(CORE_CACHE).then(c => c.put(req, copy)); }
         return res;

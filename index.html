@@ -373,6 +373,7 @@ details.say{margin-top:8px;border:1px dashed rgba(214,51,108,.6);border-radius:1
 <div id="settings" class="ov" hidden>
   <div class="jtop"><h2>Settings</h2><button class="btn" id="sSkip">Skip this room</button><button class="btn" id="sClose">Done</button></div>
   <div id="slist"></div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 130</span></div>
 </div>
 <div id="rotate" class="ov" hidden>
   <svg viewBox="0 0 48 48"><rect x="15" y="6" width="18" height="36" rx="3"/><path d="M22 37h4"/></svg>
@@ -385,6 +386,9 @@ details.say{margin-top:8px;border:1px dashed rgba(214,51,108,.6);border-radius:1
 {
 /* ================= setup ================= */
 const $=id=>document.getElementById(id);
+/* Settings: show the game version and force-load the newest copy (keeps progress; only the saved page copy is refreshed) */
+try{$('sUpd').onclick=async()=>{const b=$('sUpd');b.textContent='Updating…';b.disabled=true;try{const ks=await caches.keys();await Promise.all(ks.filter(k=>/^outlier-core/.test(k)).map(k=>caches.delete(k)));const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()}}catch(e){}
+
 const box=$('box'),cv=$('c'),ctx=cv.getContext('2d');
 const W=960,H=540,FLOOR=452;
 let R=1;
