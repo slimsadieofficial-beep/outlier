@@ -117,7 +117,7 @@ h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;margin:0
 <div id="cold" hidden><div id="cdimg"></div><div class="cdbar t"></div><div class="cdbar b"></div><div class="cdtxt"><p id="cdprev"></p><p id="cdn"></p><h2 id="cdt"></h2><p id="cdl"></p><p id="cdgo">tap to begin</p><button id="cdclip" hidden>▶ watch the story so far</button></div></div>
 <div id="clip" hidden><video id="clipv" playsinline preload="none"></video><div id="clipcap"></div><p id="clipskip">tap to skip</p></div>
 <div id="cine" hidden><div class="cnbar t"></div><div class="cnbar b"></div><div class="cntxt"><p id="cnroom"></p><p id="cntext"></p><p id="cngo">tap to continue</p></div></div>
-<div id="pm" hidden><div class="pmbox"><h2 id="pmt">Paused</h2><p class="pmg" id="pmg"></p><div class="pmgrid"><button class="btn main" id="pmRes">Resume</button><button class="btn" id="pmLog">Story so far</button><button class="btn" id="pmCard">This room's intro</button><button class="btn" id="pmHint">Hint</button><button class="btn" id="pmFiles">Case files</button><button class="btn" id="pmRestart">Restart this room</button><button class="btn" id="pmSkip">Skip this room</button><button class="btn" id="pmSave">Back up my save</button></div><div id="pmlog"></div></div></div>
+<div id="pm" hidden><div class="pmbox"><h2 id="pmt">Paused</h2><p class="pmg" id="pmg"></p><div class="pmgrid"><button class="btn main" id="pmRes">Resume</button><button class="btn" id="pmLog">Story so far</button><button class="btn" id="pmCard">This room's intro</button><button class="btn" id="pmHint">Hint</button><button class="btn" id="pmFiles">Case files</button><button class="btn" id="pmStuck">I'm stuck, move me</button><button class="btn" id="pmRestart">Restart this room</button><button class="btn" id="pmSkip">Skip this room</button><button class="btn" id="pmSave">Back up my save</button></div><div id="pmlog"></div></div></div>
 <div id="card"></div>
 <div id="nameask" hidden><div class="nmbox"><p class="nmq">Before the Institute opens its doors: what's your name?</p><p class="nmh">It stays only on this phone. The story will use it.</p><input id="nmIn" maxlength="24" autocomplete="off" placeholder="Your first name"><div class="nmrow"><button class="btn main" id="nmGo">Enter</button><button class="btn" id="nmSkip">Leave it blank</button></div></div></div>
 <div id="zoom" hidden><div id="zim"></div><div class="zpanel"><p id="zcap"></p><p id="zq"></p><div id="zo"></div><p id="zfb"></p></div><button class="btn" id="zX">Step back</button></div>
@@ -373,7 +373,7 @@ details.say{margin-top:8px;border:1px dashed rgba(214,51,108,.6);border-radius:1
 <div id="settings" class="ov" hidden>
   <div class="jtop"><h2>Settings</h2><button class="btn" id="sSkip">Skip this room</button><button class="btn" id="sClose">Done</button></div>
   <div id="slist"></div>
-  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 131</span></div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 132</span></div>
 </div>
 <div id="rotate" class="ov" hidden>
   <svg viewBox="0 0 48 48"><rect x="15" y="6" width="18" height="36" rx="3"/><path d="M22 37h4"/></svg>
@@ -10103,7 +10103,27 @@ const P={x:110,y:FLOOR-58,w:22,h:58,vx:0,vy:0,on:false,face:1,step:0,carry:null}
 const fade={a:0,dir:0,cb:null};
 function fadeTo(cb){if(fade.dir)return;fade.dir=1;fade.cb=cb}
 function driftSet(i){try{const d=$('drift');const c=CHAPTERS[chI]||{};if(mode==='hub'||!c||(c.wing||0)>=8||ROOMS.length<2){d.style.background='none';return}const f=Math.max(0,Math.min(1,i/(ROOMS.length-1)));const r=Math.round(255-185*f),g=Math.round(165-35*f),b=Math.round(90+165*f),a=(.06+.06*f).toFixed(3);d.style.background=`radial-gradient(ellipse at 50% 45%,rgba(${r},${g},${b},${(a*.4).toFixed(3)}),rgba(${r},${g},${b},${a}))`}catch(e){}}
-function loadRoom(i){try{anomArm()}catch(e){}closeSession&&closeSession();npcReset();setTimeout(()=>{lblPick();foldPick()},0);setTimeout(()=>driftSet(i),0);artTrim();rareSpot=null;setTimeout(()=>{try{rulesCheck();ambCheck();amb2Check();outCheck()}catch(e){}},80);setTimeout(()=>{try{rareSpawn()}catch(e){}},50);typeTok++;for(const id of ['chat','call','zoom','grid','cine','skip','pm','brew','trk','phone']){const c=document.getElementById(id);if(c&&!c.hidden){c.hidden=true;if(chatRun.tok)chatRun.tok.dead=true}}paused=false;$('pad').hidden=false;lastF=null;trail=[];if(SV&&i>0)btgPhone('room_clear');ri=i;room=ROOMS[i];P.carry=null;room.init();evInit();{const ct=room.card||DCARDS[room.name];if(ct&&!save.run['c_'+room.name]){save.run['c_'+room.name]=1;setTimeout(()=>SV?card('SECOND VIEWING. Something here has changed. '+ct):cine(ct),700)}}$('pad').classList.toggle('onlight',!!room.toy);$('skipPill').hidden=true;applySettings();P.x=room.spawn;P.y=FLOOR-58;P.vx=P.vy=0;save.ch=chI;save.room=(ROOMS[0]&&ROOMS[0].btg)?Math.max(0,i-1):i;persist();cam=Math.max(0,Math.min(room.w-W,P.x+11-W*.45));roomT=0;hintLvl=0;$('bHint').classList.remove('pulse')}
+function loadRoom(i){STK.t=0;STK.x=-999;try{anomArm()}catch(e){}closeSession&&closeSession();npcReset();setTimeout(()=>{lblPick();foldPick()},0);setTimeout(()=>driftSet(i),0);artTrim();rareSpot=null;setTimeout(()=>{try{rulesCheck();ambCheck();amb2Check();outCheck()}catch(e){}},80);setTimeout(()=>{try{rareSpawn()}catch(e){}},50);typeTok++;for(const id of ['chat','call','zoom','grid','cine','skip','pm','brew','trk','phone']){const c=document.getElementById(id);if(c&&!c.hidden){c.hidden=true;if(chatRun.tok)chatRun.tok.dead=true}}paused=false;$('pad').hidden=false;lastF=null;trail=[];if(SV&&i>0)btgPhone('room_clear');ri=i;room=ROOMS[i];P.carry=null;room.init();evInit();{const ct=room.card||DCARDS[room.name];if(ct&&!save.run['c_'+room.name]){save.run['c_'+room.name]=1;setTimeout(()=>SV?card('SECOND VIEWING. Something here has changed. '+ct):cine(ct),700)}}$('pad').classList.toggle('onlight',!!room.toy);$('skipPill').hidden=true;applySettings();P.x=room.spawn;P.y=FLOOR-58;P.vx=P.vy=0;save.ch=chI;save.room=(ROOMS[0]&&ROOMS[0].btg)?Math.max(0,i-1):i;persist();cam=Math.max(0,Math.min(room.w-W,P.x+11-W*.45));roomT=0;hintLvl=0;$('bHint').classList.remove('pulse')}
+/* Stuck rescue: if she keeps trying to move but is pinned (inside something, under a ceiling she can't jump past, or boxed in) for ~2s, move her to the nearest open spot. */
+var STK={t:0,x:0,y:0,jt:-99,f:0};
+function stuckFree(x,y,sol){const b={x,y,w:P.w,h:P.h};if(x<0||x>room.w-P.w)return false;if(sol.some(s=>overlap(b,s)))return false;const wide={x:x-8,y:y+4,w:P.w+16,h:P.h-8};if(sol.some(s=>overlap(wide,s)))return false;const hd={x,y:y-70,w:P.w,h:70};if(sol.some(s=>overlap(hd,s)))return false;return true}
+function stuckSpot(sol){const cx=P.x;const tops=[...new Set(sol.map(s=>s.y))];let best=null,bd=1e9;
+  for(let d=0;d<=Math.max(room.w,1200);d+=12)for(const sg of [1,-1]){const x=cx+d*sg;if(x<0||x>room.w-P.w)continue;
+    for(const ty of tops){const y=ty-P.h;const under={x:x+3,y:ty,w:P.w-6,h:4};if(!sol.some(s=>overlap(under,s)&&s.y===ty))continue;if(!stuckFree(x,y,sol))continue;
+      const sc=d+Math.abs(ty-FLOOR)*0.5;if(sc<bd){bd=sc;best={x,y}}}
+    if(best&&d>bd)return best}
+  return best}
+function stuckRescue(sol){const sp=stuckSpot(sol)||{x:room.spawn||60,y:FLOOR-P.h};P.x=sp.x;P.y=sp.y;P.vx=0;P.vy=0;P.on=true;STK.n=(STK.n||0)+1;STK.t=0;STK.x=P.x;STK.y=P.y;STK.f=24;try{ripple(P.x+11,P.y+20)}catch(e){}}
+function stuckCheck(sol){if(mode!=='play'||paused||room.hiding||fade.dir){STK.t=0;STK.s=0;return}
+  if(STK.f>0)STK.f--;
+  if(Math.abs(P.x-STK.x)>8||Math.abs(P.y-STK.y)>8){STK.x=P.x;STK.y=P.y;STK.t=0;STK.s=0;return}
+  const now=performance.now();const jt=key.jump||(now-STK.jt<500);const trying=key.left||key.right||jt;if(!trying){STK.s=STK.s?STK.s+16:0;return}
+  const emb=sol.some(s=>overlap(P,s));
+  const ceil=sol.some(s=>s.y+s.h<=P.y+2&&s.y+s.h>=P.y-16&&s.x<P.x+P.w&&s.x+s.w>P.x);
+  const sideL=P.x<=1||sol.some(s=>Math.abs(s.x+s.w-P.x)<=2&&s.y<P.y+P.h-2&&s.y+s.h>P.y+2);
+  const sideR=P.x>=room.w-P.w-1||sol.some(s=>Math.abs(s.x-(P.x+P.w))<=2&&s.y<P.y+P.h-2&&s.y+s.h>P.y+2);
+  if(emb||(ceil&&jt)||(sideL&&sideR)){if(!STK.s)STK.s=now;STK.t++;if(STK.t>20&&now-STK.s>2000){STK.s=0;stuckRescue(sol)}}else{STK.t=0;STK.s=0}}
+function stuckNow(){const sol=[...room.solids(),...(room.boxes||[])];stuckRescue(sol)}
 function respawn(x){P.x=x;P.y=FLOOR-58;P.vx=P.vy=0;if(P.carry){P.carry.held=false;P.carry.x=x+40;P.carry.fy=FLOOR;P.carry=null}}
 function caught(){if(mode!=='play')return;mode='caught';caughtT=55}
 const overlap=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
@@ -10142,7 +10162,7 @@ $('bPause').onclick=pmOpen;$('pmRes').onclick=pmClose;
 $('pmLog').onclick=()=>{const L=(save.slog||[]).slice().reverse();const el=$('pmlog');el.style.display=el.style.display==='block'?'none':'block';el.innerHTML=L.length?L.map(x=>`<p class="${x.c}">${String(x.t).replace(/</g,'&lt;')}</p>`).join(''):'<p>Nothing yet.</p>'};
 $('pmCard').onclick=()=>{const ct=room&&(room.card||DCARDS[room.name]);pmClose();if(ct)card(NMX(ct))};
 $('pmRestart').onclick=()=>{pmClose();try{delete save.run['ev_'+room.name]}catch(e){}P.carry=null;respawn(room.spawn);fadeTo(()=>loadRoom(ri))};
-$('pmHint').onclick=()=>{pmClose();hint()};$('pmFiles').onclick=()=>{$('pm').hidden=true;toggleJournal(true)};$('pmSkip').onclick=()=>{$('pm').hidden=true;$('skip').hidden=false;paused=true};
+$('pmStuck').onclick=()=>{pmClose();try{stuckNow()}catch(e){}};$('pmHint').onclick=()=>{pmClose();hint()};$('pmFiles').onclick=()=>{$('pm').hidden=true;toggleJournal(true)};$('pmSkip').onclick=()=>{$('pm').hidden=true;$('skip').hidden=false;paused=true};
 
 function updatePlay(){
   roomT++;if(roomT===60*45){$('bHint').classList.add('pulse');if(SET().autoHint&&hintLvl===0)hint()}
@@ -10151,7 +10171,7 @@ function updatePlay(){
   if(ride!=null){const m=room.movers().find(q=>q.id===ride);if(m){P.x+=m.x-rb.x;P.y+=m.y-rb.y}}
   if(mode!=='play')return;
   const ax=room.hiding?0:(key.right-key.left)*(room.mirrorCtl?-1:1);P.vx=ax*3.1;if(room.hiding)jumpQ=false;if(ax){P.face=room.gazeLock?1:ax;if(!save.run.moved){save.run.moved=1}}
-  const JF=SET().jump||'m';if(jumpQ){jb={g:1,m:5,f:10}[JF];jumpQ=false}if(P.on)coy={g:3,m:5,f:7}[JF];else if(coy>0)coy--;
+  const JF=SET().jump||'m';if(jumpQ){STK.jt=performance.now();jb={g:1,m:5,f:10}[JF];jumpQ=false}if(P.on)coy={g:3,m:5,f:7}[JF];else if(coy>0)coy--;
   if(jb>0){jb--;if(P.on||coy>0){P.vy={g:-11.6,m:-11.8,f:-12.4}[JF];P.on=false;jb=0;coy=0}}
   P.vy=Math.min(P.vy+.6,14);
   P.x+=P.vx;if(P.x<0)P.x=0;if(P.x>room.w-22)P.x=room.w-22;
@@ -10163,6 +10183,7 @@ function updatePlay(){
   for(const s of solids)if(overlap(P,s)){if(P.vy>0){P.y=s.y-P.h;P.on=true}else if(P.vy<0)P.y=s.y+s.h;P.vy=0}
   if(P.on&&P.vx)P.step++;
   if(P.y>H+60){if(room.end&&P.x>room.end-20){startEnd();return}respawn(room.fallX||room.spawn)}
+  try{stuckCheck(solids)}catch(e){}
   const its=(room.items?room.items():[]).slice();{const sv=svItem();if(sv)its.push(sv);const ev=evItem();if(ev)its.push(ev);const ra=rareItem();if(ra)its.push(ra);const fo=foldItem();if(fo)its.push(fo);const tc=touchItem();if(tc)its.push(tc)}hot=null;let best=46;
   for(const it of its){if(it.fy!=null&&Math.abs(P.y+P.h-it.fy)>30)continue;if(it.fy==null&&P.y+P.h<FLOOR-30&&it.floorOnly)continue;const d=Math.abs(P.x+11-it.x);if(d<best){best=d;hot=it}}
   $('bAct').classList.toggle('hot',!!hot);
