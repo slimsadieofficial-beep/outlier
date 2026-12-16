@@ -373,7 +373,7 @@ details.say{margin-top:8px;border:1px dashed rgba(214,51,108,.6);border-radius:1
 <div id="settings" class="ov" hidden>
   <div class="jtop"><h2>Settings</h2><button class="btn" id="sSkip">Skip this room</button><button class="btn" id="sClose">Done</button></div>
   <div id="slist"></div>
-  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 133</span></div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 134</span></div>
 </div>
 <div id="rotate" class="ov" hidden>
   <svg viewBox="0 0 48 48"><rect x="15" y="6" width="18" height="36" rx="3"/><path d="M22 37h4"/></svg>
@@ -3966,7 +3966,7 @@ const ROOMS11=[
 { feat:[['ladder',1250,{p:.2}]],name:'ladder',toy:1,gospel:1,w:1950,c0:'#c4ccd0',c1:'#7c8a92',spawn:60,card:'Otto built the elevator shaft himself, out of every time he ran away.',
   hints:["Build Otto's fear hierarchy: carry the five cards to the ladder, least scary at the bottom. Then climb: on each rung, tap the green RELAX button (or stand still for a breath) before going up.","At the top, step into the elevator and STAY. The fear meter (SUDS) above the elevator rises, peaks and falls. Stepping out early resets it, because escaping teaches the fear it was right.","Card order: photo, stand near, press button, step in, ride one floor."],
   init(){this.th=trig([[60,"An elevator shaft that goes up forever. Otto stands at the bottom, shaking."],[1220,"The elevator. Fear rises, peaks, then falls, but only if you stay."]]);const xs=[120,190,260,330,400],ord=shuffle([0,1,2,3,4]);this.cd=ord.map((k,i)=>Object.assign({},HIER[k],{x:xs[i],fy:FLOOR}));this.n=save.run.behavioral?5:0;if(this.n>=5)this.cd.forEach(c=>c.placed=true);this.rel=save.run.behavioral?[1,1,1,1,1]:[0,0,0,0,0];this.suds=0;this.ride=save.run.ex_ride?2:0;this.rt=0;this.bloom=save.run.behavioral?1:0},
-  rx:i=>620+i*70,ry:i=>FLOOR-40-i*45,
+  rx:i=>610+i*95,ry:i=>FLOOR-40-i*45,
   sess:{who:'OTTO',rounds:[
    {say:"I rode it. My heart nearly exploded, and then... it just stopped.",opts:[
     {k:'Question',t:'That\'s habituation: fear peaks, then falls if you stay. What did you learn that running never taught you?',ok:true,need:'stayed',resp:'That it ends. The fear ends on its own.',why:'Exposure works when the person stays until anxiety drops. Escape is negatively reinforced, so it keeps the fear alive.'},
@@ -3984,20 +3984,20 @@ const ROOMS11=[
     {k:'Interpret',t:'You want her approval.',why:'Off theory.'},
     {k:'Closed question',t:'Does she cook well?',why:'Ha. No.'}]}],
    done(){save.run.behavioral=1;persist();unlock('behavioral');think("The shaft stops stretching. It's just an elevator now. Learned fears can be unlearned, one rung at a time.",7000)}},
-  solids(){const s=solidsOf([[0,1950]]);for(let i=0;i<this.n;i++)s.push({x:this.rx(i)-30,y:this.ry(i),w:60,h:10});if(!this.rel[4])s.push({x:1000,y:FLOOR-300,w:26,h:300});if(this.ride<2)s.push({x:1500,y:FLOOR-300,w:26,h:300});return s},
-  items(){if(save.run.behavioral)return[];if(this.n<5){if(P.carry){const px=P.x+11,near=px>560&&px<960;return[{x:near?px:this.rx(this.n),y:near?P.y+10:FLOOR-150,act:()=>{const c=P.carry;P.carry=null;c.held=false;if(c.k===this.n){c.placed=true;this.n++;think(this.n<5?'Rung '+this.n+'. Fear rating: '+c.s+'.':'The hierarchy is built. Now climb it, relaxing on every rung.',5000)}else{homeOf(c);missed();think(`That step rates ${c.s} on the fear scale. This rung needs the next-least-scary step.`,6000)}}}]}return pickables(this.cd,c=>holdItem(c))}
+  solids(){const s=solidsOf([[0,1950]]);for(let i=0;i<this.n;i++)s.push({x:this.rx(i)-40,y:this.ry(i),w:80,h:10});if(!this.rel[4])s.push({x:1060,y:FLOOR-300,w:26,h:300});if(this.ride<2)s.push({x:1500,y:FLOOR-300,w:26,h:300});return s},
+  items(){if(save.run.behavioral)return[];if(this.n<5){if(P.carry){const px=P.x+11,near=px>540&&px<1050;return[{x:near?px:this.rx(this.n),y:near?P.y+10:FLOOR-150,act:()=>{const c=P.carry;P.carry=null;c.held=false;if(c.k===this.n){c.placed=true;this.n++;think(this.n<5?'Rung '+this.n+'. Fear rating: '+c.s+'.':'The hierarchy is built. Now climb it, relaxing on every rung.',5000)}else{homeOf(c);missed();think(`That step rates ${c.s} on the fear scale. This rung needs the next-least-scary step.`,6000)}}}]}return pickables(this.cd,c=>holdItem(c))}
     const it=[];for(let i=0;i<5;i++)if(!this.rel[i])it.push({x:this.rx(i),y:this.ry(i)-40,fy:this.ry(i),act:()=>{this.rel[i]=1;this.suds=Math.max(0,this.suds-40);this.bloom=Math.max(this.bloom,.05*(i+1));think('Breathe in. Breathe out. Rung '+(i+1)+' feels safe now.',2500)}});
     if(this.ride>=2)it.push(sessItem(1700,this.sess));return it},
   drop(){dropHome()},
-  update(){for(let i=1;i<5;i++){if(this.n>=5&&!this.rel[i-1]&&P.on&&Math.abs(P.y+P.h-this.ry(i))<4&&Math.abs(P.x+11-this.rx(i))<34){this.suds=Math.max(this.suds,70);missed(.3);think("Too fast. Rung "+i+" isn't calm yet. Stand on it and breathe first.",4500);P.x=this.rx(i-1)-11;P.y=this.ry(i-1)-58;P.vy=0}}
-    if(this.n>=5){let on=-1;for(let i=0;i<5;i++)if(P.on&&Math.abs(P.y+P.h-this.ry(i))<4&&Math.abs(P.x+11-this.rx(i))<34)on=i;if(on>=0&&!this.rel[on]&&(on===0||this.rel[on-1])){this.calmT=(this.calmT||0)+1;if(this.calmT>95){this.calmT=0;this.rel[on]=1;this.suds=Math.max(0,this.suds-40);this.bloom=Math.max(this.bloom,.05*(on+1));think('Breathe in. Breathe out. Rung '+(on+1)+' feels safe now.',2500)}}else this.calmT=0}
+  update(){for(let i=1;i<5;i++){if(this.n>=5&&!this.rel[i-1]&&P.on&&Math.abs(P.y+P.h-this.ry(i))<4&&Math.abs(P.x+11-this.rx(i))<44){this.suds=Math.max(this.suds,70);missed(.3);think("Too fast. Rung "+i+" isn't calm yet. Stand on it and breathe first.",4500);P.x=this.rx(i-1)-11;P.y=this.ry(i-1)-58;P.vy=0}}
+    if(this.n>=5){let on=-1;for(let i=0;i<5;i++)if(P.on&&Math.abs(P.y+P.h-this.ry(i))<4&&Math.abs(P.x+11-this.rx(i))<44)on=i;if(on>=0&&!this.rel[on]&&(on===0||this.rel[on-1])){this.calmT=(this.calmT||0)+1;if(this.calmT>95){this.calmT=0;this.rel[on]=1;this.suds=Math.max(0,this.suds-40);this.bloom=Math.max(this.bloom,.05*(on+1));think('Breathe in. Breathe out. Rung '+(on+1)+' feels safe now.',2500)}}else this.calmT=0}
     const inE=P.on&&P.x+11>1310&&P.x+11<1430;if(this.ride<2){if(inE){this.ride=1;this.rt++;this.suds=this.rt<200?Math.min(95,this.rt*.48):Math.max(25,95-(this.rt-200)*.3);if(this.suds<=30&&this.rt>200){this.ride=2;save.run.ex_ride=1;save.run.clue_stayed=1;persist();this.bloom=Math.max(this.bloom,.35);think("It peaked... and then it fell. On its own. I didn't run.",5000)}}else if(this.ride===1){this.ride=0;this.rt=0;missed(.3);think("I stepped out while it was high. Relief, instantly, and that relief is exactly what teaches the fear to come back. Negative reinforcement.",7000)}}
     if(this.ride!==1&&this.suds>0)this.suds-=.3},
   far(t){for(let i=0;i<9;i++)rect(i*220+40,50,16,330,'rgba(60,70,80,.3)')},
   mid(t){prism(1950,t,'#d2d9dc','#86949c');
     tb(250,140,330,'SYSTEMATIC DESENSITIZATION (WOLPE): A FEAR HIERARCHY + RELAXATION. EXPOSURE: STAY UNTIL THE FEAR FALLS.',9,'#7ab0a0');
-    for(let i=0;i<5;i++){const x=this.rx(i),y=this.ry(i),c=this.cd.find(c=>c.placed&&c.k===i);if(c){rr(x-30,y,60,10,3,this.rel[i]?'#7ab0a0':'#c9d6dc');sign(x,y+24,String(HIER[i].s),9,'#3a5a6a');if(!this.rel[i]&&this.n>=5&&(i===0||this.rel[i-1]))tp(x,y-18,'RELAX',8,'#7ab0a0')}else{ctx.strokeStyle='rgba(60,90,110,.35)';ctx.setLineDash([5,5]);ctx.strokeRect(x-30,y,60,10);ctx.setLineDash([])}}
-    rect(588,FLOOR-260,4,260,'#6a7a84');rect(938,FLOOR-260,4,260,'#6a7a84');if(!this.rel[4])rr(1000,FLOOR-300,26,300,6,'#7a8a94');
+    for(let i=0;i<5;i++){const x=this.rx(i),y=this.ry(i),c=this.cd.find(c=>c.placed&&c.k===i);if(c){rr(x-40,y,80,10,3,this.rel[i]?'#7ab0a0':'#c9d6dc');sign(x,y+24,String(HIER[i].s),9,'#3a5a6a');if(!this.rel[i]&&this.n>=5&&(i===0||this.rel[i-1]))tp(x,y-18,'RELAX',8,'#7ab0a0')}else{ctx.strokeStyle='rgba(60,90,110,.35)';ctx.setLineDash([5,5]);ctx.strokeRect(x-40,y,80,10);ctx.setLineDash([])}}
+    rect(566,FLOOR-260,4,260,'#6a7a84');rect(1032,FLOOR-260,4,260,'#6a7a84');if(!this.rel[4])rr(1060,FLOOR-300,26,300,6,'#7a8a94');
     rr(1300,FLOOR-180,140,180,6,'#9aa6ac');rr(1310,FLOOR-170,120,170,4,'rgba(255,255,255,.25)');tp(1370,FLOOR-200,'THE ELEVATOR · STAY',9,'#5a7a8a');
     {const mx=cam+W/2,my=112,hi=this.suds>60;rr(mx-150,my-34,300,80,8,'rgba(255,250,242,.95)');ctx.strokeStyle=hi?'#b8323f':'#5a7a8a';ctx.lineWidth=2;ctx.strokeRect(mx-149.5,my-33.5,299,79);sign(mx,my-14,'FEAR METER (SUDS) · '+Math.round(this.suds),10,hi?'#b8323f':'#3a5a6a');rr(mx-95,my,190,14,4,'#e6e0d6');rr(mx-95,my,190*Math.min(1,this.suds/100),14,4,hi?'#b8323f':'#7ab0a0');for(let k=0;k<=4;k++)rect(mx-95+k*47.5,my+14,1,5,'#8a8a8a');sign(mx,my+32,this.ride>=2?'IT FELL ON ITS OWN':this.ride===1?(this.rt<200?'RISING · STAY IN':'FALLING · STAY UNTIL 30'):this.n<5?'BUILD IT: LEAST SCARY AT THE BOTTOM':!this.rel.every(Boolean)?'TAP RELAX ON EACH RUNG · '+this.rel.filter(Boolean).length+'/5 CALM':'STEP INTO THE ELEVATOR AND STAY',8,this.ride>=2?'#2f8a4a':'#3a5a6a');if(this.n>=5&&this.calmT>0){rr(mx-95,my+42,190*Math.min(1,this.calmT/95),4,2,'#7ab0a0')}}
     if(this.ride<2)rr(1500,FLOOR-300,26,300,6,'#7a8a94');
@@ -9263,7 +9263,7 @@ function S_open(){return typeof S!=='undefined'&&!!S}
 
 /* Otto's ladder: an on-screen RELAX button for the rung you're standing on */
 setInterval(()=>{try{const b=$('relaxBtn');if(!b)return;const R=room,on=mode==='play'&&R&&R.name==='ladder'&&!SV&&!paused&&R.n>=5&&R.rel&&!R.rel.every(Boolean)&&!save.run.behavioral;if(b.hidden===!!on)b.hidden=!on;
- if(!b.onclick)b.onclick=()=>{const R=room;if(!R||R.name!=='ladder')return;let at=-1;for(let i=0;i<5;i++)if(P.on&&Math.abs(P.y+P.h-R.ry(i))<6&&Math.abs(P.x+11-R.rx(i))<40)at=i;
+ if(!b.onclick)b.onclick=()=>{const R=room;if(!R||R.name!=='ladder')return;let at=-1;for(let i=0;i<5;i++)if(P.on&&Math.abs(P.y+P.h-R.ry(i))<6&&Math.abs(P.x+11-R.rx(i))<46)at=i;
   if(at<0){const nx=R.rel.indexOf(0);think('Stand on rung '+(nx+1)+' first, then breathe.',3000);return}
   if(R.rel[at]){think('Rung '+(at+1)+' is already calm. Climb to the next one.',2500);return}
   if(at>0&&!R.rel[at-1]){think('Rung '+at+' isn\'t calm yet. Go back down and breathe there first.',3500);return}
@@ -11292,7 +11292,7 @@ GLR.e2=glR({name:'gl_locker',w:1600,c0:'#2a1e2a',c1:'#140e16',pk:'#2e2230',door:
   doll(300,FLOOR,{s:1.05,dress:'#ff6f9a',hair:'#f0d060'});sign(300,FLOOR-82,'ROUND '+Math.min(3,this.r+1)+'/3',8,'#ffa0c8')},
  why:'Counselor wellness: vicarious trauma, burnout, compassion fatigue; supervision and self-care. Interpreters: trained, speak to the client. ACA end-of-life confidentiality option. Atkinson\'s minority identity development; D\'Augelli; Beers, Davis, Parsons.'});
 
-function startChapter(c,roomI,freshRun){
+function startChapter(c,roomI,freshRun){try{if(sealOpen){const se=$('seal');se.hidden=true;se.innerHTML='';delete se.dataset.done;sealOpen=false}}catch(e){}
   $('thought').classList.remove('on');thoughtPin=false;
   chI=c;{const bt=SV&&BTG[CHAPTERS[c].id]&&btgFor(c);ROOMS=bt?[bt,...CHAPTERS[c].rooms]:CHAPTERS[c].rooms;if(SV&&window.SVR)ROOMS=ROOMS.map(r=>r&&!r.btg&&SVR.has(r.name,CHAPTERS[c].id)?SVR.build(r,CHAPTERS[c].wing||0,CHAPTERS[c].id):r);if(SV&&window.B4R&&B4R[CHAPTERS[c].id]){const m=Math.max(1,Math.floor(ROOMS.length/2));ROOMS=[...ROOMS.slice(0,m),B4R[CHAPTERS[c].id],...ROOMS.slice(m)]}if(SV&&GLR[CHAPTERS[c].id]){const L=ROOMS.length;ROOMS=[...ROOMS.slice(0,Math.max(1,L-1)),GLR[CHAPTERS[c].id],...ROOMS.slice(Math.max(1,L-1))]}}try{box.dataset.wing=String(CHAPTERS[c].wing||0)}catch(e){}
   if(freshRun)save.run={};save.active=true;save.ch=c;save.chId=CHAPTERS[c].id;persist();
