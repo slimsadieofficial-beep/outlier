@@ -373,7 +373,7 @@ details.say{margin-top:8px;border:1px dashed rgba(214,51,108,.6);border-radius:1
 <div id="settings" class="ov" hidden>
   <div class="jtop"><h2>Settings</h2><button class="btn" id="sSkip">Skip this room</button><button class="btn" id="sClose">Done</button></div>
   <div id="slist"></div>
-  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 130</span></div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 131</span></div>
 </div>
 <div id="rotate" class="ov" hidden>
   <svg viewBox="0 0 48 48"><rect x="15" y="6" width="18" height="36" rx="3"/><path d="M22 37h4"/></svg>
@@ -3985,11 +3985,11 @@ const ROOMS11=[
     {k:'Closed question',t:'Does she cook well?',why:'Ha. No.'}]}],
    done(){save.run.behavioral=1;persist();unlock('behavioral');think("The shaft stops stretching. It's just an elevator now. Learned fears can be unlearned, one rung at a time.",7000)}},
   solids(){const s=solidsOf([[0,1950]]);for(let i=0;i<this.n;i++)s.push({x:this.rx(i)-30,y:this.ry(i),w:60,h:10});if(!this.rel[4])s.push({x:1000,y:FLOOR-300,w:26,h:300});if(this.ride<2)s.push({x:1500,y:FLOOR-300,w:26,h:300});return s},
-  items(){if(save.run.behavioral)return[];if(this.n<5){if(P.carry)return[{x:this.rx(this.n),y:FLOOR-150,act:()=>{const c=P.carry;P.carry=null;c.held=false;if(c.k===this.n){c.placed=true;this.n++;think(this.n<5?'Rung '+this.n+'. Fear rating: '+c.s+'.':'The hierarchy is built. Now climb it, relaxing on every rung.',5000)}else{homeOf(c);missed();think(`That step rates ${c.s} on the fear scale. This rung needs the next-least-scary step.`,6000)}}}];return pickables(this.cd,c=>holdItem(c))}
+  items(){if(save.run.behavioral)return[];if(this.n<5){if(P.carry){const px=P.x+11,near=px>560&&px<960;return[{x:near?px:this.rx(this.n),y:near?P.y+10:FLOOR-150,act:()=>{const c=P.carry;P.carry=null;c.held=false;if(c.k===this.n){c.placed=true;this.n++;think(this.n<5?'Rung '+this.n+'. Fear rating: '+c.s+'.':'The hierarchy is built. Now climb it, relaxing on every rung.',5000)}else{homeOf(c);missed();think(`That step rates ${c.s} on the fear scale. This rung needs the next-least-scary step.`,6000)}}}]}return pickables(this.cd,c=>holdItem(c))}
     const it=[];for(let i=0;i<5;i++)if(!this.rel[i])it.push({x:this.rx(i),y:this.ry(i)-40,fy:this.ry(i),act:()=>{this.rel[i]=1;this.suds=Math.max(0,this.suds-40);this.bloom=Math.max(this.bloom,.05*(i+1));think('Breathe in. Breathe out. Rung '+(i+1)+' feels safe now.',2500)}});
     if(this.ride>=2)it.push(sessItem(1700,this.sess));return it},
   drop(){dropHome()},
-  update(){for(let i=1;i<5;i++){if(!this.rel[i-1]&&P.on&&Math.abs(P.y+P.h-this.ry(i))<4&&Math.abs(P.x+11-this.rx(i))<34){this.suds=Math.max(this.suds,70);missed(.3);think("Too fast. Rung "+i+" isn't calm yet. Stand on it and breathe first.",4500);P.x=this.rx(i-1)-11;P.y=this.ry(i-1)-58;P.vy=0}}
+  update(){for(let i=1;i<5;i++){if(this.n>=5&&!this.rel[i-1]&&P.on&&Math.abs(P.y+P.h-this.ry(i))<4&&Math.abs(P.x+11-this.rx(i))<34){this.suds=Math.max(this.suds,70);missed(.3);think("Too fast. Rung "+i+" isn't calm yet. Stand on it and breathe first.",4500);P.x=this.rx(i-1)-11;P.y=this.ry(i-1)-58;P.vy=0}}
     if(this.n>=5){let on=-1;for(let i=0;i<5;i++)if(P.on&&Math.abs(P.y+P.h-this.ry(i))<4&&Math.abs(P.x+11-this.rx(i))<34)on=i;if(on>=0&&!this.rel[on]&&(on===0||this.rel[on-1])){this.calmT=(this.calmT||0)+1;if(this.calmT>95){this.calmT=0;this.rel[on]=1;this.suds=Math.max(0,this.suds-40);this.bloom=Math.max(this.bloom,.05*(on+1));think('Breathe in. Breathe out. Rung '+(on+1)+' feels safe now.',2500)}}else this.calmT=0}
     const inE=P.on&&P.x+11>1310&&P.x+11<1430;if(this.ride<2){if(inE){this.ride=1;this.rt++;this.suds=this.rt<200?Math.min(95,this.rt*.48):Math.max(25,95-(this.rt-200)*.3);if(this.suds<=30&&this.rt>200){this.ride=2;save.run.ex_ride=1;save.run.clue_stayed=1;persist();this.bloom=Math.max(this.bloom,.35);think("It peaked... and then it fell. On its own. I didn't run.",5000)}}else if(this.ride===1){this.ride=0;this.rt=0;missed(.3);think("I stepped out while it was high. Relief, instantly, and that relief is exactly what teaches the fear to come back. Negative reinforcement.",7000)}}
     if(this.ride!==1&&this.suds>0)this.suds-=.3},
