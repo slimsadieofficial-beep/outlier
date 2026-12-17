@@ -373,7 +373,7 @@ details.say{margin-top:8px;border:1px dashed rgba(214,51,108,.6);border-radius:1
 <div id="settings" class="ov" hidden>
   <div class="jtop"><h2>Settings</h2><button class="btn" id="sSkip">Skip this room</button><button class="btn" id="sClose">Done</button></div>
   <div id="slist"></div>
-  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 149</span></div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 150</span></div>
 </div>
 <div id="rotate" class="ov" hidden>
   <svg viewBox="0 0 48 48"><rect x="15" y="6" width="18" height="36" rx="3"/><path d="M22 37h4"/></svg>
@@ -12643,6 +12643,223 @@ GKEND.e2={title:'Suite 4D · Recess',scene(t,e){const g=ctx.createLinearGradient
  lines:["For one second, the clock tower says 4:17.","Down in the street, someone is standing under a streetlight, looking up at the courthouse roof.","4:17: She's been out there for hours. She'll wait as long as it takes."]};
 GKEND.e3={title:'Suite 4D · Verdict',scene(t,e){gkCourtBg(t);rr(W/2-200,180,400,120,8,'#1a2a6a');rect(W/2-200,176,400,8,'#d8b04a');rr(W/2-150,80,300,80,4,'#fffdf4');sign(W/2,112,'CASE 00',20,'#d8243a');sign(W/2,140,'SET FOR APRIL 17',10,'#1a2a6a');const gy=e%120<10?20:0;ctx.save();ctx.translate(W/2+120,230-gy);ctx.rotate(-.4);rr(-6,0,12,50,4,'#6a4a2a');rr(-26,-14,52,24,6,'#8a5a3a');ctx.restore();if(e>200)gkHester(W/2-140,t)},
  lines:["Crane walks out of the courthouse a free man and doesn't look back.","The Institute is cited for recording sessions without consent. Every tape. Every booth.","HESTER: \"Case 00. April 17. Bring your ID, darling. They check it at the door.\""]};
+
+/* ===================== WING 5 · THE STARLIGHT (career development) ===================== */
+/* Color psychology: mint (calm, fresh starts), bubblegum pink (warmth, play), butter yellow (optimism, hope),
+   chrome and baby blue (open sky, possibility), all under a flickering 3 a.m. neon. Keeper: Dolores Vance, night waitress at the
+   Starlight Diner and amateur astrologer. On the tape: Teddy "Velvet" Ruiz, 41, headliner at the Starlight Lounge next door, planning her next act. */
+GKBG.diner=function(R,t,v){const w=R.w,F=FLOOR;const P0=[['#bff3e4','#ffd6e8'],['#f4d8e8','#c8b8e8'],['#2a1a3a','#5a2a5a'],['#0e1a3a','#3a2a5a'],['#cfe8f4','#f4e8c8'],['#1a1a4a','#4a3a8a'],['#d8f4ff','#ffe8f4']][v%7];const g=ctx.createLinearGradient(0,0,0,F);g.addColorStop(0,P0[0]);g.addColorStop(1,P0[1]);ctx.fillStyle=g;ctx.fillRect(0,0,w,F);
+ const flick=(Math.floor(t/5)%37)===0;
+ if(v===0||v===6){for(let x=0;x<w;x+=40)for(let y=F-110;y<F;y+=20)rect(x+((y/20|0)%2?20:0),y,20,20,v===6?'#bfe8ff':'#ffffff');rect(0,F-114,w,6,'#c8d0d8');rect(0,F-120,w,6,'#ff8ac0')}
+ if(v===0){rr(80,F-160,w-160,26,8,'#e8eef2');rect(80,F-138,w-160,6,'#ff8ac0');for(let x=120;x<w-100;x+=90){rect(x-2,F-134,4,30,'#c8d0d8');ctx.fillStyle='#ff6a9a';ctx.beginPath();ctx.ellipse(x,F-106,18,8,0,0,7);ctx.fill()}rr(w*.15,70,240,90,8,'#2a2a3a');['PIE ........ 3','COFFEE .... 1','HOPE ...... ?'].forEach((s,i)=>sign(w*.15+120,100+i*22,s,9,'#ffe07a'));rr(w*.62,F-230,110,70,8,'rgba(255,255,255,.5)');for(let k=0;k<3;k++){ctx.fillStyle=['#ffe07a','#ff8ac0','#7ae8c8'][k];ctx.beginPath();ctx.arc(w*.62+25+k*30,F-196,14,Math.PI,0);ctx.fill()}}
+ if(v===1){for(let x=0;x<w;x+=30)for(let y=F-30;y<F;y+=15)rect(x,y,30,15,((x/30|0)+(y/15|0))%2?'#c86a9a':'#e8a0c8');for(let x=120;x<w;x+=210){rr(x,F-230,90,200,4,'#7ae8c8');rr(x+70,F-140,8,8,4,'#ffe07a');sign(x+45,F-200,String(400+(x/210|0)+1),12,'#2a2a3a')}rr(w-160,F-150,70,120,6,'#d8e0e8');sign(w-125,F-90,'ICE',10,'#4ac8ff')}
+ if(v===2){for(let k=0;k<8;k++){ctx.save();ctx.globalAlpha=.25;ctx.fillStyle=['#ff8ac0','#7ae8c8','#ffe07a','#9ab8ff'][k%4];ctx.beginPath();ctx.moveTo(100+k*160,0);ctx.lineTo(140+k*160,0);ctx.lineTo(200+k*160+Math.sin(t*.02+k)*60,F);ctx.lineTo(40+k*160+Math.sin(t*.02+k)*60,F);ctx.fill();ctx.restore()}rr(w*.3,F-60,w*.4,60,6,'#ff8ac0');rect(w*.5-2,40,4,F-100,'#e8c060');const mb=w*.5;ctx.fillStyle='#d8d8e8';ctx.beginPath();ctx.arc(mb,40,22,0,7);ctx.fill();for(let k=0;k<10;k++)glowDot(mb+Math.cos(t*.05+k)*200,120+Math.sin(t*.04+k*2)*80,10,'rgba(255,255,255,.7)');[-1,1].forEach(sd=>{ctx.fillStyle='#c84a8a';ctx.fillRect(sd<0?0:w-120,0,120,F)})}
+ if(v===3||v===5){for(let i=0;i<70;i++){ctx.fillStyle=`rgba(255,255,255,${.3+.6*Math.abs(Math.sin(t*.02+i))})`;ctx.fillRect((i*173)%w,(i*59)%(F*.6),2,2)}}
+ if(v===3){rr(w*.7,40,160,260,8,'#2a2a3a');const on=!flick;sign(w*.7+80,90,'STARLIGHT',16,on?'#ff8ac0':'#5a3a4a');sign(w*.7+80,130,'MOTEL',14,on?'#7ae8c8':'#3a5a4a');sign(w*.7+80,170,'VACANCY',11,on?'#ffe07a':'#5a5a3a');sign(w*.7+80,200,'ROOM 4 · OCCUPIED',8,'#ff6a6a');for(let x=80;x<w*.6;x+=220){rr(x,F-60,150,44,14,['#7ae8c8','#ff8ac0','#ffe07a'][(x/220|0)%3]);ctx.fillStyle='#1a1a2a';ctx.beginPath();ctx.arc(x+30,F-14,12,0,7);ctx.arc(x+120,F-14,12,0,7);ctx.fill()}}
+ if(v===4){for(let x=60;x<w;x+=180){rr(x,F-80,90,80,4,'#c8a070');rect(x,F-60,90,4,'#8a6a4a');rect(x+40,F-80,4,80,'#8a6a4a')}rr(w-260,F-200,240,180,10,'#ffe07a');rr(w-250,F-190,220,120,6,'#f4f0e8');sign(w-140,F-130,'STARLIGHT FREIGHT',10,'#c84a8a')}
+ if(v===5){ctx.fillStyle='#2a2a6a';ctx.beginPath();ctx.arc(w/2,F+200,w*.7,Math.PI,0);ctx.fill();const Z=['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'];Z.forEach((z,i)=>{const a=Math.PI+(i+.5)/12*Math.PI;sign(w/2+Math.cos(a)*w*.6,F+200+Math.sin(a)*w*.55,z,18,'rgba(255,224,122,.6)')})}
+ if(v===6){for(let x=80;x<w;x+=150){rr(x,F-200,110,110,10,'#f4f8fc');ctx.fillStyle='#bfe8ff';ctx.beginPath();ctx.arc(x+55,F-145,36,0,7);ctx.fill();ctx.save();ctx.translate(x+55,F-145);ctx.rotate(t*.1);for(let k=0;k<4;k++){ctx.fillStyle=['#ff8ac0','#ffe07a','#7ae8c8','#9ab8ff'][k];ctx.fillRect(-20+k*6,-6,8,14)}ctx.restore()}}
+ /* neon EAT / DANCERS sign */
+ if(v===0||v===2){const on=!flick;sign(w*.85,70,v===2?'LIVE · DANCERS':'EAT',22,on?'#ff4a8a':'#5a2a3a');if(on)glowDot(w*.85,62,80,'rgba(255,74,138,.35)')}
+ /* the pass-through window: one-way glass in the diner kitchen */
+ const ox=R.D.ow!=null?R.D.ow:w*.5-80;rr(ox-10,F-328,180,120,10,'#c8d0d8');rr(ox-4,F-322,168,108,8,'#ff8ac0');rr(ox,F-316,160,100,5,'rgba(14,12,30,.94)');
+ {const PP=typeof GKPROPS!=='undefined'&&GKPROPS[R.name];if(PP&&PP.win){ctx.save();ctx.beginPath();ctx.rect(ox,F-316,160,100);ctx.clip();ctx.globalAlpha=.8;try{PP.win(R,t,ox,F-316)}catch(e){}ctx.fillStyle='rgba(20,10,40,.28)';ctx.fillRect(ox,F-316,160,100);ctx.restore()}}
+ ctx.fillStyle='rgba(255,255,255,.12)';ctx.beginPath();ctx.moveTo(ox+20,F-316);ctx.lineTo(ox+60,F-316);ctx.lineTo(ox+10,F-216);ctx.lineTo(ox,F-216);ctx.fill();sign(ox+80,F-338,'SUITE 4E · NO PHONES AT THE COUNTER',7,v===2||v===3||v===5?'rgba(255,224,122,.7)':'rgba(90,40,90,.7)')};
+
+function gkDolores(x,t){gkFig(x,FLOOR,{s:1.02,c:'#7ae8c8',h:'#c8582a',hs:'bun',skin:'#f0d4c0',eye:'#4a2a6a',rim:'rgba(255,138,192,.7)'});ctx.fillStyle='#c8582a';ctx.beginPath();ctx.ellipse(x,FLOOR-104,13,12,0,0,7);ctx.fill();ctx.strokeStyle='#ff4a8a';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(x-10,FLOOR-87);ctx.lineTo(x-1,FLOOR-85);ctx.moveTo(x+1,FLOOR-85);ctx.lineTo(x+10,FLOOR-87);ctx.stroke();rr(x-10,FLOOR-48,20,14,3,'#ffffff');rr(x+12,FLOOR-70,12,16,2,'#ffe07a')}
+const TEDDY={s:1.06,c:'#ff8ac0',h:'#f4e0a0',hs:'long',skin:'#c89a7a',eye:'#3a2a1a',rim:'rgba(255,224,122,.8)'};
+const DV_MISS=["Dolores: \"Oh, sugar. No. Bless your heart.\"","Dolores: \"Wrong order, honey. Send it back.\"","Dolores: \"Mercury must be in retrograde, because that was a mess.\"","Dolores: \"Nope. Try again before the coffee gets cold.\""];
+
+/* ---------- Wing 5 mechanics ---------- */
+/* DANCE FLOOR · the rainbow tiles light up one at a time. Be standing on the true tile when it lights; dodge the false ones. */
+GKM.dancefloor={round(R){R.tx=gkXs(R.opts.length,440,R.w-230);R.lit=-1;R.tm=40;R.on=0},
+ update(R){if(--R.tm<=0){const av=R.opts.map((o,i)=>i).filter(i=>!R.opts[i].gone&&!R.opts[i].bad);if(av.length){R.lit=av[(av.indexOf(R.lit)+1)%av.length];R.tm=110}R.on=0}const px=gkPx(),i=P.on&&Math.abs(P.y+58-(FLOOR-10))<5?R.tx.findIndex(x=>Math.abs(px-x)<56):-1;if(i>=0&&i===R.lit){R.on++;if(R.on===34){try{sfx('note')}catch(e){}gkPick(R,R.opts[i],R.tx[i],FLOOR-140);R.tm=20}}else R.on=0},
+ solids(R){return R.tx.map(x=>({x:x-56,y:FLOOR-10,w:112,h:10}))},items(){return[]},
+ draw(R,t){const C=['#ff4a6a','#ffa04a','#ffe07a','#7ae8a8','#6ac8ff','#a87aff'];R.tx.forEach((x,i)=>{const o=R.opts[i],lit=i===R.lit;rr(x-56,FLOOR-10,112,10,3,o.bad?'#4a4048':lit?C[i%6]:'#3a2a4a');if(lit&&!o.bad){glowDot(x,FLOOR-10,90,C[i%6]+'99');ctx.save();ctx.globalAlpha=.25;ctx.fillStyle=C[i%6];ctx.beginPath();ctx.moveTo(x-20,0);ctx.lineTo(x+20,0);ctx.lineTo(x+70,FLOOR-10);ctx.lineTo(x-70,FLOOR-10);ctx.fill();ctx.restore()}
+   gkCard(x,FLOOR-150,130,o.t,gkSt(R,o,lit),{bg:'#fff8fc',fg:'#3a1040',edge:C[i%6],glow:C[i%6]+'88'});if(lit&&R.on>0){ctx.strokeStyle='#fff';ctx.lineWidth=4;ctx.beginPath();ctx.arc(x,FLOOR-60,18,-1.57,-1.57+R.on/34*6.28);ctx.stroke()}});
+  if(R.k===0&&!R.misses)sign(R.w/2,FLOOR+22,'stand on the true tile when it lights up · step off the false ones',8,'rgba(255,240,250,.85)')}};
+
+/* KEYS · take a key off the motel rack, then try it in Room 4 */
+GKM.keys={round(R){R.kx=gkXs(R.opts.length,420,R.w-430);R.door=R.w-260;R.hold=-1},
+ items(R){const L=R.opts.map((o,i)=>o.gone||o.bad?null:{x:R.kx[i],y:FLOOR-80,act:()=>{R.hold=i;try{sfx('lock')}catch(e){}}}).filter(Boolean);L.push({x:R.door,y:FLOOR-80,act:()=>{if(R.hold<0){think("You need a key from the rack first.",1800);return}const o=R.opts[R.hold];R.hold=-1;try{sfx('door')}catch(e){}gkPick(R,o,R.door,FLOOR-230)}});return L},
+ draw(R,t){rr(R.kx[0]-60,FLOOR-300,R.kx[R.kx.length-1]-R.kx[0]+120,60,6,'#c8a070');R.kx.forEach((x,i)=>{const o=R.opts[i];rect(x-2,FLOOR-290,4,14,'#8a6a4a');if(R.hold!==i&&!o.gone&&!o.bad){ctx.fillStyle='#e8c060';ctx.beginPath();ctx.arc(x,FLOOR-266,8,0,7);ctx.fill();rect(x-2,FLOOR-260,4,22,'#e8c060');rr(x-12,FLOOR-240,24,30,8,['#ff8ac0','#7ae8c8','#ffe07a','#9ab8ff','#ffa04a'][i%5])}gkCard(x,FLOOR-170,128,o.t,gkSt(R,o,R.hold===i||Math.abs(gkPx()-x)<50),{bg:'#fffaf0',fg:'#3a1a3a',edge:'#ff8ac0'})});
+  const d=R.door;rr(d-50,FLOOR-230,100,230,4,'#7ae8c8');rr(d-44,FLOOR-224,88,218,3,'#5ac8a8');sign(d,FLOOR-190,'4',30,'#2a2a3a');rr(d+30,FLOOR-120,10,16,4,'#ffe07a');sign(d,FLOOR-250,'ROOM 4 · DO NOT DISTURB',7,'#c84a8a');
+  if(R.hold>=0){ctx.fillStyle='#e8c060';ctx.beginPath();ctx.arc(P.x+26,P.y+20,6,0,7);ctx.fill();rect(P.x+24,P.y+24,4,14,'#e8c060')}
+  if(R.k===0&&!R.misses)sign(R.w/2,FLOOR+20,'take a key off the rack · try it in the Room 4 door',8,'rgba(60,20,60,.8)')}};
+
+/* CRANE · the dock crane rides above you. Stand by the true crate and tap to hook it. */
+GKM.crane={round(R){R.cx=gkXs(R.opts.length,440,R.w-240);R.tx=P.x;R.lift=0;R.li=-1},
+ update(R){R.tx+=((P.x+11)-R.tx)*.12;if(R.lift>0){R.lift--;if(R.lift===30&&R.li>=0){gkPick(R,R.opts[R.li],R.cx[R.li],FLOOR-200)}}},
+ items(R){if(R.lift)return[];return R.opts.map((o,i)=>o.gone||o.bad?null:{x:R.cx[i],y:FLOOR-70,act:()=>{R.li=i;R.lift=60;R.tx=R.cx[i];try{sfx('cable')}catch(e){}}}).filter(Boolean)},
+ draw(R,t){rect(300,60,R.w-460,10,'#ffe07a');for(let x=300;x<R.w-160;x+=40){ctx.strokeStyle='#e8c040';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,60);ctx.lineTo(x+20,70);ctx.lineTo(x+40,60);ctx.stroke()}const tx=R.tx;rr(tx-24,56,48,22,4,'#ff8ac0');const down=R.lift?Math.sin((60-R.lift)/60*Math.PI):0,hy=110+down*(FLOOR-250);rect(tx-1,78,2,hy-78,'#5a5a6a');ctx.strokeStyle='#5a5a6a';ctx.lineWidth=4;ctx.beginPath();ctx.arc(tx,hy+8,8,0,Math.PI);ctx.stroke();
+  R.cx.forEach((x,i)=>{const o=R.opts[i],up=R.li===i&&R.lift>0&&R.lift<30;const y=up?hy+16:FLOOR-80;if(o.gone&&!up)return;rr(x-44,y,88,80,4,o.bad?'#8a7a6a':'#c8a070');rect(x-44,y+20,88,4,'#8a6a4a');rect(x-2,y,4,80,'#8a6a4a');gkCard(x,y-40,128,o.t,gkSt(R,o,Math.abs(gkPx()-x)<50),{bg:'#fffaf0',fg:'#2a2a3a',edge:'#ffe07a'})});
+  if(R.k===0&&!R.misses)sign(R.w/2,FLOOR+20,'the crane follows you · stand by the true crate and tap to hook it',8,'rgba(60,40,20,.8)')}};
+
+/* PIE CASE · the dessert carousel turns. Open the door when the true slice comes around to the front. */
+GKM.pie={round(R){R.cx=R.w/2+60;R.a=0;R.n=R.opts.length},
+ front(R){let b=-1,bd=9;R.opts.forEach((o,i)=>{if(o.gone||o.bad)return;let a=((R.a+i/R.n*6.283)%6.283+6.283)%6.283;const d=Math.min(Math.abs(a-1.5708),6.283-Math.abs(a-1.5708));if(d<bd){bd=d;b=i}});return bd<.3?b:-1},
+ update(R){R.a+=.011},
+ items(R){return[{x:R.cx,y:FLOOR-70,act:()=>{const i=GKM.pie.front(R);try{sfx('drawer')}catch(e){}if(i<0){think("Nothing at the front yet. Wait for a slice.",1600);return}gkPick(R,R.opts[i],R.cx,FLOOR-260)}}]},
+ draw(R,t){const cx=R.cx,cy=FLOOR-190;rr(cx-200,FLOOR-330,400,330,20,'rgba(220,240,255,.35)');ctx.strokeStyle='#c8d0d8';ctx.lineWidth=6;ctx.strokeRect(cx-200,FLOOR-330,400,330);rect(cx-4,FLOOR-330,8,330,'#c8d0d8');
+  const its=R.opts.map((o,i)=>{const a=R.a+i/R.n*6.283;return{o,i,a,z:Math.sin(a)}}).sort((p,q)=>p.z-q.z);its.forEach(({o,i,a,z})=>{const x=cx+Math.cos(a)*150,y=cy+z*30,s=.75+.25*(z+1)/2;if(o.bad)return;ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.fillStyle=['#ffe07a','#ff8ac0','#7ae8c8','#c8a0ff','#ffa04a'][i%5];ctx.beginPath();ctx.moveTo(-30,10);ctx.lineTo(30,10);ctx.lineTo(0,-20);ctx.fill();rect(-30,10,60,12,'#e8b870');if(o.gone){glowDot(0,0,40,'rgba(255,224,122,.7)')}ctx.restore();if(z>.6)gkCard(x,y-70,130,o.t,gkSt(R,o,true),{bg:'#fffaf4',fg:'#3a1a2a',edge:'#ff8ac0'})});
+  rr(cx-30,FLOOR-40,60,40,6,'#ff8ac0');tp(cx,FLOOR-56,'OPEN',7,'#c84a8a');if(R.k===0&&!R.misses)sign(cx,FLOOR+20,'the case turns · tap OPEN when the true slice is right at the front',8,'rgba(60,20,40,.8)')}};
+
+/* CORRIDOR · the hallway closes in behind you. Reach the true door and knock before it catches you. */
+GKM.corridor={round(R){R.dx=gkXs(R.opts.length,560,R.w-200);R.wall=R.wall==null?-40:R.wall;R.go=0},
+ update(R){if(P.x>300)R.go=1;if(R.go)R.wall+=.9;if(R.wall>P.x-6){R.wall=-40;R.go=0;try{sfx('figure')}catch(e){}respawn(140);think("The hallway swallowed you. Back to the start. Faster this time.",2200)}},
+ items(R){return R.opts.map((o,i)=>o.gone||o.bad?null:{x:R.dx[i],y:FLOOR-80,act:()=>{try{sfx('knock')}catch(e){try{sfx('door')}catch(_){}}if(gkPick(R,o,R.dx[i],FLOOR-240)){R.wall=-40;R.go=0}}}).filter(Boolean)},
+ draw(R,t){R.dx.forEach((x,i)=>{const o=R.opts[i];rr(x-42,FLOOR-200,84,200,4,o.gone?'#ffe07a':o.bad?'#5a5058':'#9ab8ff');rr(x+24,FLOOR-110,8,8,4,'#e8c060');sign(x,FLOOR-180,String(i+1),12,'#2a2a3a');gkCard(x,FLOOR-236,124,o.t,gkSt(R,o,Math.abs(gkPx()-x)<45),{bg:'#fffaf4',fg:'#1a1a3a',edge:'#9ab8ff'})});
+  if(R.wall>-40){const g=ctx.createLinearGradient(R.wall-120,0,R.wall+30,0);g.addColorStop(0,'rgba(10,6,20,.98)');g.addColorStop(1,'rgba(10,6,20,0)');ctx.fillStyle=g;ctx.fillRect(R.wall-120,0,150,FLOOR);ctx.fillStyle='rgba(10,6,20,.98)';ctx.fillRect(-10,0,Math.max(0,R.wall-110),FLOOR);for(let k=0;k<3;k++)glowDot(R.wall-30,120+k*90,8,'rgba(255,80,120,.8)')}
+  if(R.k===0&&!R.misses)sign(R.w/2,FLOOR+20,'once you start down the hall, the dark follows · knock on the true door',8,'rgba(60,20,60,.85)')}};
+
+/* ORRERY · stand on the brass pedal to turn the planets. Step off to stop, then look through the telescope. */
+GKM.orrery={round(R){R.cx=R.w/2+80;R.a=R.a||0;R.n=R.opts.length},
+ top(R){let b=-1,bd=9;R.opts.forEach((o,i)=>{if(o.gone||o.bad)return;let a=((R.a+i/R.n*6.283)%6.283+6.283)%6.283;const d=Math.min(Math.abs(a-4.712),6.283-Math.abs(a-4.712));if(d<bd){bd=d;b=i}});return bd<.25?b:-1},
+ update(R){const px=gkPx();R.ped=P.on&&Math.abs(px-330)<40;if(R.ped)R.a+=.02},
+ items(R){return[{x:R.cx,y:FLOOR-70,act:()=>{const i=GKM.orrery.top(R);try{sfx('dial')}catch(e){}if(i<0){think("No planet under the telescope. Turn them with the pedal.",2000);return}gkPick(R,R.opts[i],R.cx,FLOOR-330)}}]},
+ draw(R,t){const cx=R.cx,cy=FLOOR-210,r=140;glowDot(cx,cy,60,'rgba(255,224,122,.7)');ctx.fillStyle='#ffe07a';ctx.beginPath();ctx.arc(cx,cy,22,0,7);ctx.fill();ctx.strokeStyle='rgba(255,224,122,.4)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.stroke();const ti=GKM.orrery.top(R);
+  R.opts.forEach((o,i)=>{if(o.bad)return;const a=R.a+i/R.n*6.283,x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r*.8;ctx.strokeStyle='rgba(200,180,120,.5)';ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(x,y);ctx.stroke();const c=o.gone?'#ffe07a':['#ff8ac0','#7ae8c8','#9ab8ff','#ffa04a','#c8a0ff'][i%5];glowDot(x,y,20,c+'88');ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,12,0,7);ctx.fill();if(i===ti||o.gone)gkCard(x,y-40,124,o.t,gkSt(R,o,i===ti),{bg:'#fffaf0',fg:'#1a1a4a',edge:c});else{ctx.save();ctx.globalAlpha=.55;gkCard(x,y-34,100,o.t,'idle',{bg:'#f4f0ff',fg:'#3a3a6a'});ctx.restore()}});
+  rect(cx-3,cy-r*.8-50,6,40,'#c8a060');rr(cx-20,cy-r*.8-56,40,14,6,'#c8a060');ctx.strokeStyle='rgba(255,255,200,.4)';ctx.setLineDash([4,6]);ctx.beginPath();ctx.moveTo(cx,cy-r*.8-20);ctx.lineTo(cx,cy);ctx.stroke();ctx.setLineDash([]);rr(cx-16,FLOOR-60,32,60,6,'#c8a060');tp(cx,FLOOR-80,'LOOK',7,'#5a3a8a');
+  rr(300,FLOOR-10,60,10,4,R.ped?'#ffe07a':'#c8a060');tp(330,FLOOR-34,'PEDAL',7,'#5a3a8a');
+  if(R.k===0&&!R.misses)sign(R.w/2,FLOOR+20,'stand on the pedal to turn the planets · step off, then tap LOOK when the true one is under the telescope',7,'rgba(255,240,200,.85)')}};
+
+/* set dressing */
+GKPROPS.gk_n0a={props(R,t){gkDolores(250,t);gkFig(1150,FLOOR,TEDDY);rr(1180,FLOOR-90,30,10,3,'#f4f0e8');ctx.fillStyle='#6a3a1a';ctx.beginPath();ctx.ellipse(1195,FLOOR-92,10,3,0,0,7);ctx.fill()},win(R,t,x,y){gkFig(x+60,y+98,{s:.7,c:'#7ae8c8',h:'#c8582a',hs:'bun'});for(let k=0;k<3;k++){rr(x+90+k*20,y+50,16,24,2,'#3a1450');glowDot(x+98+k*20,y+62,8,'rgba(255,224,122,.6)')}}};
+GKPROPS.gk_n0b={props(R,t){gkFig(260,FLOOR,Object.assign({},TEDDY,{up:1}));gkDolores(1170,t)},win(R,t,x,y){const C=['#ff4a6a','#ffa04a','#ffe07a','#7ae8a8','#6ac8ff','#a87aff'];C.forEach((c,i)=>{ctx.strokeStyle=c;ctx.lineWidth=5;ctx.beginPath();ctx.arc(x+80,y+100,70-i*7,Math.PI,0);ctx.stroke()})}};
+GKPROPS.gk_c1a={props(R,t){gkDolores(250,t);rr(1100,FLOOR-140,80,100,6,'#d8e0e8');sign(1140,FLOOR-110,'GUEST',8,'#2a2a3a');sign(1140,FLOOR-94,'REGISTER',8,'#2a2a3a');rect(1110,FLOOR-80,60,2,'#c84a8a');sign(1140,FLOOR-60,'RM 4 · 3 YRS',6,'#c84a8a')},win(R,t,x,y){gkFig(x+50,y+98,Object.assign({},TEDDY,{s:.7}));for(let k=0;k<4;k++)rr(x+90+k*14,y+40+(k%2)*8,10,20,2,'#e8c060')}};
+GKPROPS.gk_c1b={props(R,t){gkDolores(250,t);for(let k=0;k<5;k++){rr(1060+k*30,FLOOR-170,24,40,2,'#fffaf0');rect(1062+k*30,FLOOR-164,20,2,'#2a2a3a')}rect(1050,FLOOR-176,170,4,'#c8d0d8');sign(1135,FLOOR-110,'C · A · S · V · E',8,'#c84a8a')},win(R,t,x,y){gkFig(x+40,y+98,{s:.7,c:'#ffffff',h:'#2a2a2a',hs:'short'});rr(x+70,y+60,60,10,2,'#c8d0d8');const k=(t>>6)%5;rr(x+72+k*11,y+44,10,16,2,'#fffaf0')}};
+GKPROPS.gk_c1c={props(R,t){gkFig(250,FLOOR,Object.assign({},TEDDY,{sad:1}));gkDolores(1170,t)},win(R,t,x,y){gkFig(x+50,y+98,Object.assign({},TEDDY,{s:.7}));gkFig(x+110,y+98,{s:.6,c:'#c8a0ff',h:'#2a1a1a',hs:'bun',a:.5})}};
+GKPROPS.gk_c2a={props(R,t){gkFig(1170,FLOOR,Object.assign({},TEDDY,{out:1}));rr(200,FLOOR-40,60,40,6,'#ffe07a');sign(230,FLOOR-16,'TO GO',7,'#c84a8a')},win(R,t,x,y){const bx=x+((t*.6)%180)-10;gkFig(bx,y+98,{s:.6,c:'#7ae8c8',h:'#2a2a2a',hs:'bob'});rr(bx+8,y+60,14,12,2,'#ffe07a')}};
+GKPROPS.gk_c2b={props(R,t){gkDolores(250,t);rr(1090,FLOOR-230,120,150,4,'#c8a070');for(let k=0;k<6;k++)rr(1096+(k%3)*38,FLOOR-222+(k>>1|0)*44,34,40,2,['#fffaf0','#ffe07a','#ff8ac0'][k%3]);sign(1150,FLOOR-66,'80% NEVER POSTED',6,'#c84a8a')},win(R,t,x,y){gkFig(x+50,y+98,Object.assign({},TEDDY,{s:.7}));gkFig(x+100,y+98,{s:.7,c:'#9ab8ff',h:'#3a2a1a',hs:'short',out:1})}};
+GKPROPS.gk_c2c={props(R,t){gkFig(250,FLOOR,Object.assign({},TEDDY,{out:1}));gkFig(310,FLOOR,{s:1.04,c:'#5a6a8a',h:'#2a2a2a',hs:'short',skin:'#e0b898'})},win(R,t,x,y){gkFig(x+50,y+98,{s:.6,c:'#ff8ac0',h:'#f4e0a0',hs:'long'});gkFig(x+110,y+98,{s:.6,c:'#5a6a8a',h:'#2a2a2a',hs:'short'});rect(x+75,y+60,10,38,'#c8a070')}};
+GKPROPS.gk_cr1a={props(R,t){gkDolores(220,t);gkFig(1180,FLOOR,TEDDY)},win(R,t,x,y){for(let k=0;k<6;k++){const a=k/6*6.28+t*.01;ctx.fillStyle=['#ff8ac0','#7ae8c8','#ffe07a','#9ab8ff','#ffa04a','#c8a0ff'][k];ctx.beginPath();ctx.arc(x+80+Math.cos(a)*40,y+50+Math.sin(a)*30,6,0,7);ctx.fill()}sign(x+80,y+54,'RIASEC',7,'#ffe07a')}};
+GKPROPS.gk_cr1b={props(R,t){gkDolores(250,t);for(let k=0;k<9;k++)rect(1060+(k%3)*40,FLOOR-200+(k/3|0)*40,38,38,['#ff8ac0','#7ae8c8','#ffe07a','#9ab8ff','#ffa04a','#c8a0ff','#ff6a6a','#6ae8ff','#fff0a0'][k]);sign(1120,FLOOR-70,"TEDDY'S QUILT",7,'#3a1a3a')},win(R,t,x,y){sign(x+80,y+50,['E · I','S · N','T · F','J · P'][(t>>7)%4],14,'#ffe07a')}};
+GKPROPS.gk_cr1c={props(R,t){gkFig(1170,FLOOR,Object.assign({},TEDDY,{sad:1}));gkDolores(230,t)},win(R,t,x,y){const n=Math.max(1,6-((t>>6)%6));for(let k=0;k<n;k++)rr(x+20+k*22,y+50,16,40,2,'#9ab8ff');gkFig(x+20+n*22,y+98,{s:.5,c:'#ff8ac0',h:'#f4e0a0',hs:'long'})}};
+
+function w5(ch,o){return Object.assign({ch,bg:'diner',w:1300,c0:'#bff3e4',c1:'#ffd6e8',pk:'#3a2a4a',door:'#ff8ac0',ban:'#c84a8a',miss:DV_MISS},o)}
+GKR.n0=[
+ gkRoom(w5('n0',{name:'gk_n0a',v:5,mech:'tarot',src:['riasec','spices'],title:'The Zodiac Booth',
+  card:"Suite 4E, the Starlight Diner. Dolores Vance reads charts at the corner booth on her break. Tonight Teddy \"Velvet\" Ruiz wants to know what comes after dancing.",
+  hints:["Tap a card to turn it over; tap it again to draw it.","Holland's hexagon order goes R, I, A, S, E, C."],
+  th:[[140,"Pastel booths, chrome stools, a pie case that hums. And a pass-through window to the kitchen that's way too dark."],[720,"Dolores's tab book is open on the counter. One page says ARCHIVIST: 1,095 COFFEES. UNPAID."]],
+  greet:[300,0,"Dolores: \"Sit down, sugar. Holland's hexagon is just a zodiac wheel for people with student loans.\""],
+  learn:"Holland's RIASEC hexagon (Realistic, Investigative, Artistic, Social, Enterprising, Conventional): neighbors are similar, opposites differ. The Self-Directed Search is self-scored. Anne Roe: early parenting shapes orientation toward or away from people; field-by-level classification.",
+  xq:[{q:"Teddy scores highest on Artistic and Social. Which code would be MOST consistent?",o:["AS (adjacent on the hexagon)","AC (opposite on the hexagon)","RE (neither type)","IC (neither type)"],w:"Consistency: adjacent types (like A and S) share the most."},
+   {q:"On Holland's hexagon, which pair sits directly OPPOSITE each other?",o:["Realistic and Social","Realistic and Investigative","Artistic and Social","Enterprising and Conventional"],w:"Opposites: R and S, I and E, A and C."}],
+  close:"Dolores flips the last card face up. It's not tarot. It's a diner receipt: ONE BLACK COFFEE · 4:17 A.M. · BOOTH 4.",
+  end:"Dolores: \"Artistic and Social, sugar. You were always going to end up in front of people. Question is which people.\""})),
+ gkRoom(w5('n0',{name:'gk_n0b',v:2,mech:'dancefloor',src:['rainbow'],title:'The Rainbow Floor',
+  card:"The Starlight Lounge next door, before opening. Teddy rehearses on a light-up dance floor she paid for herself. Every color is a role she's played.",
+  hints:["Each tile lights up in turn. Stand on the true tile when it lights, and stay put for a second.","If you're standing on a false tile when it lights, nothing happens. Just move."],
+  th:[[150,"A brass pole, a mirror ball, and a stage lit like a sherbet. Teddy is stretching. Her knees crack like gunshots."],[720,"Teddy: \"Twenty years. Daughter, worker, leisurite, citizen. And the stage. Always the stage.\""]],
+  greet:[300,0,"Teddy: \"Honey, this floor cost more than my car. Don't scuff it. Stand on the truth.\""],
+  learn:"Super's life-career rainbow: life roles (child, student, leisurite, citizen, worker, homemaker) across the life span. Super's stages: growth, exploration (crystallization, specification, implementation), establishment, maintenance, disengagement.",
+  xq:[{q:"Super's 'self-concept' idea says career choice is mostly...",o:["Implementing your self-concept through work","Picking the highest-paying option","Matching parents' wishes","Random chance"],w:"Super: occupational choice puts the self-concept into action."},
+   {q:"In Super's model, career maturity means...",o:["Readiness to handle the career tasks of your life stage","Having one job for life","Reaching retirement","High pay"],w:"Career maturity (adaptability in adults) is readiness for stage-appropriate tasks."},
+   {q:"A 45-year-old reevaluating her career is in Super's...",o:["Maintenance stage, possibly recycling","Growth stage","Disengagement stage","Fantasy stage"],w:"Adults can recycle through earlier stages during transitions."}],
+  close:"The last tile goes dark and the mirror ball keeps turning. In every little square of mirror, there's someone standing by the bar. In the room itself, the bar is empty.",
+  end:"Teddy: \"I've been a lot of things on this floor, sugar. I'd like to be one more before my knees quit.\""}))];
+GKR.c1=[
+ gkRoom(w5('c1',{name:'gk_c1a',v:1,mech:'keys',src:['clawmachine','dishpit'],title:'The Motel Hallway',
+  card:"The Starlight Motel, upstairs. Teddy has the keys to a dozen futures and no idea which door to try. Dolores says that's what Krumboltz called a feature, not a bug.",
+  hints:["Take a key off the rack, then try it in the Room 4 door.","A wrong key just jams. Take another."],
+  th:[[150,"Patterned carpet in pink and plum. An ice machine that hasn't stopped humming since 1987."],[720,"The guest register by the stairs: ROOM 4 · CHECKED IN 3 YEARS AGO · CHECKED OUT: ---"]],
+  greet:[300,0,"Dolores: \"Planned happenstance, sugar. You don't find the right door. You stay curious enough to try a few.\""],
+  learn:"Krumboltz: planned happenstance (turning chance events into opportunities), social learning theory of career decision making, the Career Beliefs Inventory. Aptitude tests show what you could learn to do. SIGI 3 and DISCOVER are computer-assisted guidance systems. Crites's diagnosis: differential, dynamic, decisional.",
+  close:"The last key turns in Room 4's lock, but the door won't open. From the other side, very quietly, someone turns the deadbolt back.",
+  end:"Dolores: \"Room 4's been occupied for three years, sugar. Nobody's ever seen who's in it. Housekeeping just leaves the towels outside.\""})),
+ gkRoom(w5('c1',{name:'gk_c1b',v:0,mech:'stamp',src:['pyramid','seesaw'],title:'The Order Rail',
+  card:"The diner kitchen's order rail. Tickets slide past the window, and Dolores stamps them in the right order. She calls it the CASVE cycle, because she's insufferable.",
+  hints:["Tap the stamp lever when the true ticket slides under it.","IN ORDER rounds: stamp the first step first."],
+  th:[[160,"The cook, Elio, hasn't said a word in two years. He communicates entirely in spatulas."]],
+  greet:[300,0,"Dolores: \"Communication, Analysis, Synthesis, Valuing, Execution. That's how you decide on a career, and that's how you run a lunch rush.\""],
+  learn:"Cognitive information processing (CIP): the pyramid has a knowledge base (self and occupations), decision-making skills (CASVE: communication, analysis, synthesis, valuing, execution), and executive processing at the top. Theory of Work Adjustment: satisfaction (worker) and satisfactoriness (employer) predict tenure. Gelatt's positive uncertainty. Tiedeman's decision stages.",
+  close:"The last ticket isn't an order. It's in your handwriting: 'Executive processing: stop thinking about thinking about it. Just go.'",
+  end:"Elio, the silent cook, says his first words in two years: \"Order up. Booth four.\""})),
+ gkRoom(w5('c1',{name:'gk_c1c',v:0,mech:'pie',src:['jukebox'],title:'The Pie Case',
+  card:"The rotating dessert case. Teddy says every slice is a woman she could have been. Savickas would ask her to tell the story of each one.",
+  hints:["The case turns. Tap OPEN when the true slice is right at the front.","If nothing's at the front, wait."],
+  th:[[160,"Lemon meringue, cherry, key lime, coconut cream. One slice in the back is labeled ARCHIVIST and nobody will touch it."]],
+  greet:[300,0,"Teddy: \"My mom wanted me to be a nurse. My grandma wanted me to be a nun. I chose glitter. Tell me that's not a story.\""],
+  learn:"Savickas's career construction: clients tell life stories; role models reveal the ideal self; career adaptability has four dimensions: concern, control, curiosity, confidence. Life themes connect past, present and future.",
+  xq:[{q:"In career construction, a client's favorite magazines, shows and websites reveal...",o:["Preferred work environments","Their aptitudes","Their salary needs","Their personality disorder"],w:"Savickas's Career Construction Interview uses favorite media to reveal preferred settings."},
+   {q:"Savickas's 'concern' dimension of adaptability means...",o:["Looking ahead and preparing for the future","Worrying about failure","Caring about coworkers","Following the rules"],w:"Concern: future orientation. Control: ownership. Curiosity: exploration. Confidence: self-efficacy."},
+   {q:"Narrative career counseling mainly helps clients...",o:["Find meaning and themes in their career story","Pick the highest-scoring occupation on a test","Avoid change","Memorize the labor market"],w:"Narrative approaches build meaning from the client's own story."}],
+  close:"The case stops turning on its own. The ARCHIVIST slice is at the front now. There's a fork stuck in it, and a note: EAT SOMETHING. — S.",
+  end:"Dolores: \"Sam leaves you a slice every night, sugar. Every night for three years. I throw it out every morning. Hurts my heart.\""}))];
+GKR.c2=[
+ gkRoom(w5('c2',{name:'gk_c2a',v:1,mech:'corridor',src:['deliveryrun'],title:'The Night Delivery',
+  card:"A to-go order for Room 4, and a hallway that hates you. Teddy has never once believed she could do something before she tried it. That's the whole problem.",
+  hints:["Once you start down the hall, the dark follows. Walk to the door with the true answer and knock.","If the dark catches you, you just start over at the beginning."],
+  th:[[160,"The order slip: ONE GRILLED CHEESE, NO CRUST. ROOM 4. SAME AS ALWAYS."]],
+  greet:[300,0,"Dolores: \"Self-efficacy, sugar. You can't want a job you don't believe you could do. Now run, the cheese is getting cold.\""],
+  learn:"Social cognitive career theory (Lent, Brown, Hackett): self-efficacy, outcome expectations and personal goals shape interests and choices. Krumboltz is matched with learning experiences; Holland with personality types; Super with self-concept.",
+  xq:[{q:"In SCCT, 'outcome expectations' are...",o:["Beliefs about what will happen if you do something","Your actual results","Your boss's goals","Test scores"],w:"Self-efficacy is 'can I do it'; outcome expectations are 'what happens if I do'."},
+   {q:"In SCCT, contextual barriers and supports...",o:["Affect how interests turn into goals and actions","Don't matter once interest exists","Only matter in childhood","Replace self-efficacy"],w:"SCCT adds the environment: barriers and supports moderate choice."},
+   {q:"The main source of self-efficacy, according to Bandura, is...",o:["Mastery experiences","Verbal persuasion","Physiological states","Watching TV"],w:"Mastery, vicarious experience, verbal persuasion, physiological states. Mastery is strongest."}],
+  close:"You knock on the last door with the bag of food. It's taken from your hands through a gap in the door. A voice that sounds like yours says: \"Thanks. Tell Sam I'm almost done.\"",
+  end:"Dolores: \"Almost done with what, sugar? Three years and she's never said what she's working on in there.\""})),
+ gkRoom(w5('c2',{name:'gk_c2b',v:6,mech:'uv',src:['corkboard'],title:'The Laundromat Board',
+  card:"The 24-hour laundromat next to the motel. The job board here has jobs written in invisible ink. Teddy says that's how the real hiring works anyway.",
+  hints:["Your black light shows the writing near you. Walk along the board to read each line.","Tap the true line when you can read it."],
+  th:[[160,"Washers turning in pastel rows. One machine has been running the same load for three years."]],
+  greet:[300,0,"Teddy: \"Eighty percent of jobs are never posted, babe. You find them through people. I found mine through a drunk bachelorette party.\""],
+  learn:"The hidden job market (most openings are never advertised) is reached mainly through networking. O*NET is the free federal database of occupations and worker attributes (it replaced the DOT). The Occupational Outlook Handbook projects job growth.",
+  xq:[{q:"Which resource replaced the Dictionary of Occupational Titles?",o:["O*NET","The Occupational Outlook Handbook","The SII","The MBTI"],w:"O*NET replaced the DOT; the OOH gives outlook and pay."},
+   {q:"An informational interview is mainly for...",o:["Learning about a career from someone in it","Getting hired that day","Testing aptitude","Negotiating salary"],w:"Informational interviews build knowledge and networks."},
+   {q:"The Occupational Outlook Handbook is published by...",o:["The Bureau of Labor Statistics","The APA","NBCC","CACREP"],w:"The BLS publishes the OOH."}],
+  close:"Your black light catches one more line on the board, at the very bottom, in letters an inch tall: THE JOB YOU'RE STUDYING FOR IS ON APRIL 17.",
+  end:"Teddy: \"Who writes on a laundromat board in invisible ink? Psychopaths and career counselors, that's who.\""})),
+ gkRoom(w5('c2',{name:'gk_c2c',v:4,mech:'crane',src:['loadingdock','sunrise'],title:'The Loading Dock',
+  card:"Behind the diner, the Starlight Freight dock. Teddy's husband Ray drives trucks overnight. They both work nights, and they haven't eaten dinner together in a year.",
+  hints:["The crane rides above you. Stand by the true crate and tap to hook it.","A wrong crate just thuds back down."],
+  th:[[160,"Crates stamped with a sunrise. Ray's truck idles under a sky going from navy to pink."]],
+  greet:[300,0,"Ray: \"Two careers, one kitchen, zero sleep. That's not a marriage, that's a shift schedule.\""],
+  learn:"Dual-career couples balance two demanding careers (role conflict, asymmetry of roles). Super's life-career rainbow shows life roles across the lifespan. Ginzberg's stages: fantasy (to 11), tentative (11–17), realistic (17+); he later called choice lifelong and open. Super's five stages end with disengagement.",
+  close:"The crane lifts the last crate and swings it toward the truck, then stops in midair, pointing straight up at the motel. At one window on the second floor, a curtain moves.",
+  end:"Ray and Teddy eat breakfast together for the first time in a year, at 6 a.m., in a booth at the Starlight. Dolores doesn't charge them."}))];
+GKR.cr1=[
+ gkRoom(w5('cr1',{name:'gk_cr1a',v:5,mech:'orrery',src:['zodiacdome','parsonsdesk'],title:'The Zodiac Dome',
+  card:"The motel's rooftop dome, where Dolores keeps a brass orrery she swears came from a carnival psychic in 1962. Teddy's chart, Holland's types, and Parsons, all spinning.",
+  hints:["Stand on the brass pedal to turn the planets. Step off to stop them.","When the true planet is under the telescope, tap LOOK."],
+  th:[[160,"A painted ceiling of zodiac signs. Teddy's a Leo. Dolores says that explains the glitter."]],
+  greet:[300,0,"Dolores: \"Parsons said know yourself, know the work, and reason it out. Astrology says the same thing with prettier pictures.\""],
+  learn:"Congruence: personality type matches work environment. The Strong Interest Inventory compares interests to people in occupations; the Kuder compares your preferences to people in occupations. Parsons's trait-and-factor model: know yourself, know the world of work, apply true reasoning. It depends on assessment and occupational information.",
+  close:"You step off the pedal. The planets keep turning without you, faster and faster, until they line up in a row pointing at the fourth floor of the building across the street.",
+  end:"Dolores: \"That's never happened, sugar. The orrery only ever pointed at the motel before. Now it's pointing at the Institute.\""})),
+ gkRoom(w5('cr1',{name:'gk_cr1b',v:6,mech:'match',table:'THE QUILT',src:['mbtiwire','quiltloop'],cues:["How you take in information","Groups workplace styles into four quadrants","The MBTI is built on...","Hobbies that make up for what work lacks","Super's Archway: one pillar is...","Hobbies that mirror your work"],title:"Teddy's Quilt",
+  card:"Teddy quilts between shows. Every patch is a type or a hobby she's tried. Match the patches before the laundromat dryers finish.",
+  hints:["Tap a red clue tile, then the jade answer tile that matches it.","Clear three pairs to move on."],
+  th:[[160,"Patches cut from old costumes. Sequins, satin, one square of hospital scrubs."]],
+  greet:[300,0,"Teddy: \"I'm an ENFP, a Leo, and a Scorpio rising. I'm a lot, sugar. Match the patches.\""],
+  learn:"MBTI (from Jung's types): E/I (energy), S/N (taking in information), T/F (deciding), J/P (outer world). DiSC: dominance, influence, steadiness, conscientiousness. Leisure: compensatory (makes up for what work lacks) vs. spillover (mirrors work). Super's Archway: the person's biology and psychology on one pillar, society on the other, with the self in the keystone.",
+  close:"The last patch is sewn in. Teddy holds the quilt up to the light. The pattern of the patches, all together, spells out a single number. 4.",
+  end:"Teddy: \"I've been sewing this for six years. I never noticed. Why would it say four?\""})),
+ gkRoom(w5('cr1',{name:'gk_cr1c',v:1,mech:'corridor',src:['careerfile'],title:'The Narrowing Hall',
+  card:"The motel's back hallway, where every door is a job Teddy crossed off by sixteen because she thought it wasn't for girls like her. The hall gets narrower the longer you stay.",
+  hints:["Walk down the hall; the dark follows once you start. Knock on the true door.","If it catches you, you'll start again."],
+  th:[[160,"Doors labeled ASTRONAUT. SURGEON. PILOT. Each one has a little pink sticky note on it in a girl's handwriting: NOT FOR ME."]],
+  greet:[300,0,"Dolores: \"Gottfredson, sugar. Kids cross off jobs by size and power first, then by gender, then by prestige. By the time they're grown, the hallway's tiny.\""],
+  learn:"Gottfredson's circumscription and compromise: orientation to size and power (3–5), to sex roles (6–8), to social valuation (9–13), to the internal unique self (14+). When forced to compromise, people give up interest first, then prestige, then sex-type.",
+  xq:[{q:"In Gottfredson's theory, 'circumscription' means...",o:["Narrowing the range of acceptable careers","Expanding career options","Choosing a career at random","Retiring early"],w:"Circumscription narrows options; compromise is giving up preferred options for accessible ones."},
+   {q:"At ages 9–13, Gottfredson says children start ruling out jobs based on...",o:["Social valuation (prestige and class)","Size and power","Unique internal self","Pay alone"],w:"Social valuation comes after sex roles."},
+   {q:"When compromising, people give up which aspect LAST?",o:["Sex-type","Interests","Prestige","Location"],w:"Order given up: interest first, then prestige, then sex-type."}],
+  close:"At the very end of the hall, a door with no job on it. Just a name card, typed: LICENSED PROFESSIONAL COUNSELOR. Under it, a sticky note in your handwriting: NOT FOR ME?",
+  end:"Dolores: \"You crossed that one off yourself, sugar. Three years ago. Maybe it's time to peel the note off.\""}))];
+
+GK_CALLERS[5]={who:'Dolores Vance',tag:'THE STARLIGHT DINER · 4TH STREET',open:["Starlight Diner, Dolores speaking. You want the usual, sugar?","Sugar, it's Dolores. Quick one, I've got a booth full of truckers.","Dolores here. Mercury's in retrograde, so answer carefully."],
+ arc:["Hey, sugar. Dolores, from the diner. You left your pencil on the counter again. Third one this week.","Your usual's ready. Black coffee, 4:17. You never come down to drink it. I just keep pouring.","Teddy asked about you. Said you look like someone she used to dance with. I said you look like someone who needs a nap.","There's a woman named Sam who sits in your booth some nights. She orders two coffees and drinks one. She cries a little. Don't tell her I told you.","I read your chart last night. Saturn's been sitting on your career house for three years, sugar. That's a long time to sit anywhere.","Sugar, listen. The diner closes April 17. If you're going to come down, come down before then. I'll have the coffee hot."]};
+
+/* Starlight chapter endings */
+function gkDinerBg(t){const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#bff3e4');g.addColorStop(1,'#ffd6e8');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);for(let x=0;x<W;x+=40)for(let y=H-120;y<H;y+=20)rect(x+((y/20|0)%2?20:0),y,20,20,'#ffffff')}
+GKEND.n0={title:'Suite 4E · Opening shift',scene(t,e){gkDinerBg(t);rr(W/2-200,200,400,180,20,'#ff8ac0');rr(W/2-190,210,380,60,14,'#ffb0d0');rr(W/2-60,290,120,8,3,'#c8d0d8');const steam=Math.min(1,e/100);for(let k=0;k<3;k++){ctx.strokeStyle=`rgba(255,255,255,${.6*steam})`;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(W/2-10+k*10,270);ctx.quadraticCurveTo(W/2-20+k*10+Math.sin(t*.05+k)*8,240,W/2-10+k*10,200-k*6);ctx.stroke()}rr(W/2-16,272,32,22,5,'#f4f0e8');ctx.fillStyle='#3a1a0a';ctx.beginPath();ctx.ellipse(W/2,274,13,4,0,0,7);ctx.fill();if(e>220)sign(W/2,170,'4:17',22,'#c84a8a')},
+ lines:["A cup of black coffee on the counter of the Starlight, steaming. Booth 4.","Dolores pours it at 4:17 every night. Nobody drinks it. It's always gone by morning.","DOLORES: \"Maybe it's a ghost, sugar. Ghosts gotta stay awake too.\""]};
+GKEND.c1={title:'Suite 4E · Night shift',scene(t,e){const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#f4d8e8');g.addColorStop(1,'#c8b8e8');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);for(let x=0;x<W;x+=30)for(let y=H-40;y<H;y+=15)rect(x,y,30,15,((x/30|0)+(y/15|0))%2?'#c86a9a':'#e8a0c8');rr(W/2-90,100,180,H-140,4,'#7ae8c8');sign(W/2,160,'4',60,'#2a2a3a');const open=Math.min(1,Math.max(0,(e-200)/100));if(open>0){rr(W/2-90,100,180*open*.3,H-140,2,'#0a0614');glowDot(W/2-90+30*open,H/2,60,'rgba(255,240,200,.3)')}rr(W/2+60,280,12,20,4,'#ffe07a')},
+ lines:["Room 4. The deadbolt turns from the inside.","The door opens an inch, and a lamp's glow spills across the carpet. Just an ordinary desk lamp.","4:17: That's the lamp from Booth 4. You've been sitting under it for a very long time."]};
+GKEND.c2={title:'Suite 4E · Last call',scene(t,e){const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1a2a5a');g.addColorStop(.6,'#ff8ac0');g.addColorStop(1,'#ffe07a');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);const sy=H-Math.min(140,e*.5);glowDot(W/2,sy,160,'rgba(255,224,122,.6)');ctx.fillStyle='#ffe07a';ctx.beginPath();ctx.arc(W/2,sy,60,Math.PI,0);ctx.fill();rr(W/2-260,H-180,180,120,8,'#7ae8c8');rr(W/2-250,H-170,160,40,4,'#bff3e4');gkFig(W/2+200,H-40,{s:1,c:'#5a6a8a',h:'#2a2a2a',hs:'short'});gkFig(W/2+150,H-40,TEDDY)},
+ lines:["Sunrise over 4th Street. Teddy and Ray sit on the tailgate of his truck with two coffees.","Up on the fourth floor of the Institute, a lamp is still on. It's always on.","DOLORES: \"Every sunrise, that light's on. Somebody up there is working too hard, sugar.\""]};
+GKEND.cr1={title:'Suite 4E · Closing time',scene(t,e){gkDinerBg(t);rr(W/2-180,90,360,240,6,'#fffaf0');sign(W/2,130,'STARLIGHT DINER',14,'#c84a8a');sign(W/2,160,'TAB · ARCHIVIST',10,'#2a2a3a');const n=Math.min(8,Math.floor(e/30));for(let k=0;k<n;k++)sign(W/2,190+k*16,'COFFEE · 4:17 · BOOTH 4',8,'#5a5a6a');if(e>300){ctx.save();ctx.translate(W/2,250);ctx.rotate(-.2);ctx.strokeStyle='#ff4a6a';ctx.lineWidth=4;ctx.strokeRect(-110,-24,220,48);sign(0,8,'PAID IN FULL',16,'#ff4a6a');ctx.restore()}},
+ lines:["Dolores tears your page out of the tab book.","Someone paid it. Every coffee for three years. The receipt is signed in handwriting Dolores doesn't recognize. You do. It's Sam's.","DOLORES: \"You've got somebody who loves you waiting downstairs, sugar. That's more than most of us get.\""]};
 
 for(const k in GK_CALLERS)ARC[GK_CALLERS[k].who]=GK_CALLERS[k].arc;
 /*GK-END*/
