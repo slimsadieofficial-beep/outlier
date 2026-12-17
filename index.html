@@ -373,7 +373,7 @@ details.say{margin-top:8px;border:1px dashed rgba(214,51,108,.6);border-radius:1
 <div id="settings" class="ov" hidden>
   <div class="jtop"><h2>Settings</h2><button class="btn" id="sSkip">Skip this room</button><button class="btn" id="sClose">Done</button></div>
   <div id="slist"></div>
-  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 153</span></div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 154</span></div>
 </div>
 <div id="rotate" class="ov" hidden>
   <svg viewBox="0 0 48 48"><rect x="15" y="6" width="18" height="36" rx="3"/><path d="M22 37h4"/></svg>
@@ -7146,7 +7146,7 @@ function betrayReady(){const d=save.done||{};return !save.betray&&save.rules&&Ob
 const EVFIT={0:['static','note','dark'],1:['dark','coat','note'],2:['phone','dark','static'],3:['mirror','coat','static'],4:['note','phone','static'],5:['dark','coat','phone'],6:['mirror','static','dark'],7:['note','phone','static','mirror']};
 const WHISPW=[1,2,6];
 function evInit(){room.warp=0;halluc=null;room._ev=null;if(SV===undefined)return;if((CHAPTERS[chI]||{}).id==='fin')return;if(room.noplayer||room.name==='caseboard'||(CHAPTERS[chI]&&(CHAPTERS[chI].wing||0)>=8))return;if(betrayReady()&&(save.files||[]).length>=3&&(((CHAPTERS[chI]||{}).id==='dx6'&&ri===0)||Math.random()<.12)){room._ev={k:'mirror',t:T+240,on:false,life:0,betray:1};return}if(save.run['ev_'+room.name])return;{const cw=(CHAPTERS[chI]||{}),cid=cw.id||'';save.run.evc=save.run.evc||{};if((save.run.evc[cid]||0)>=2)return;if(Math.random()>((cw.wing||0)===7?.2:(wkCount()?.36:.3)))return}
-  let ks=['dark','static','coat'];if((save.files||[]).length>=3){ks.push('phone','note','mirror');if(wkCount())ks.push('phone','note','phone','note','mirror')}{const fit=EVFIT[(CHAPTERS[chI]||{}).wing||0];if(fit){const f=ks.filter(k=>fit.includes(k));if(f.length)ks=f}}if(SV&&typeof GK_CALLERS!=='undefined'&&GK_CALLERS[(CHAPTERS[chI]||{}).wing||0]&&Math.random()<.6)ks=['phone'];room._ev={k:ks[Math.floor(Math.random()*ks.length)],t:T+300+Math.floor(Math.random()*600),on:false,life:0}}
+  let ks=['dark','static','coat'];if((save.files||[]).length>=3){ks.push('phone','note','mirror');if(wkCount())ks.push('phone','note','phone','note','mirror')}{const fit=EVFIT[(CHAPTERS[chI]||{}).wing||0];if(fit){const f=ks.filter(k=>fit.includes(k));if(f.length)ks=f}}if(SV&&typeof GK_CALLERS!=='undefined'&&GK_CALLERS[gkWingOf(CHAPTERS[chI])]&&Math.random()<.6)ks=['phone'];room._ev={k:ks[Math.floor(Math.random()*ks.length)],t:T+300+Math.floor(Math.random()*600),on:false,life:0}}
 function evFreeX(pref){const its=(room.items?room.items():[]);const cl=x=>Math.max(80,Math.min(room.w-120,x));for(const d of [0,70,-70,140,-140,210,-210,300,-300,400]){const x=cl(pref+d);if(its.every(it=>Math.abs(it.x-x)>85))return x}return cl(pref)}
 function evTick(){const e=room&&room._ev;if(!e||e.done)return;if(!e.on){if(T<e.t)return;if(e.k==='phone'&&npcList.some(n=>n.x>cam-40&&n.x<cam+W+40)){e.t=T+90;return}e.on=true;e.life=0;save.run['ev_'+room.name]=1;try{const cid=(CHAPTERS[chI]||{}).id||'';save.run.evc=save.run.evc||{};save.run.evc[cid]=(save.run.evc[cid]||0)+1}catch(x){}
     if(e.k==='phone'){cue('stinger');e.x=evFreeX(P.x+11+P.face*240);think('A phone starts ringing somewhere in the room.',4000)}
@@ -8869,7 +8869,7 @@ const ARC={
  'Mara':["Juno, it's Mara. Fifteen minutes to places. Don't tell the director I called.","The audience of one buys every seat. Every night. Same seat. Row nothing.","You dropped a line yesterday and the audience smiled. I've never seen them smile.","I used to be on that stage. Before I was Mara. Before I was anyone.","The director asked me to replace you. I said there's no understudy for you. There isn't.","Do one thing for me tonight: look past the lights. Just once. Then tell me what you saw.","That's a wrap, Juno. Strike the set. Leave the ghost light on."],
  'Dr. Rook':["Hale. Supervision. Tell me about the case. Then tell me about you.","I watch your sessions through the glass. You keep glancing at it. You can't see me. Can you?","Every detective I train ends up investigating themselves. You're right on schedule.","I'm not your boss, Hale. I'm the one who signs off. There's a difference.","Your case notes are written in eight different hands. Have you noticed?","Trust the process for one more case. After that, trust yourself.","Last check-in. The glass comes down soon. Don't be scared of who's on the other side."]};
 const ARCBACK={ok:["You got the last one right. I wrote that down.","Last time you knew it cold. I noticed."],no:["You missed the last one. I didn't tell anyone.","Last time you hesitated. I heard it."]};
-function callerFor(){const w=((CHAPTERS[chI]||{}).wing)||0;if(SV&&typeof GK_CALLERS!=='undefined'&&GK_CALLERS[w])return GK_CALLERS[w];return CALLERS[Math.min(w,7)]}
+function callerFor(){const w=((CHAPTERS[chI]||{}).wing)||0;if(SV&&typeof GK_CALLERS!=='undefined'){const gw=gkWingOf(CHAPTERS[chI]);if(GK_CALLERS[gw])return GK_CALLERS[gw]}return CALLERS[Math.min(w,7)]}
 function callRun(vm,done){const CL=callerFor(),r=evRound();paused=true;$('pad').hidden=true;const el=$('call');el.hidden=false;el.classList.toggle('vm',!!vm);
   sfxStop('ring');sfx('pickup');if(vm&&sndHas('fx-dreamcall.mp3'))setTimeout(()=>sndPlay('fx-dreamcall.mp3',AU.call,.7),300);setTimeout(()=>voiceTell(CL.who),vm?1800:700);$('clwho').textContent=CL.who.toUpperCase();$('cltag').textContent=vm?'1 NEW VOICEMAIL':'INCOMING CALL · '+CL.tag;const p=portraitFor(CL.who);$('climg').style.backgroundImage=p?`url(${p})`:'none';
   const L=$('clline'),O=$('clo'),F=$('clfb');O.innerHTML='';F.textContent='';
@@ -11615,6 +11615,8 @@ function gkFig(x,fy,o){o=o||{};const s=o.s||1,c=o.c||o.dress||'#6a4a9a',h=o.h||o
  const e=o.eye||'#2a6a8a';[-4.5,4.5].forEach(dx=>{ctx.fillStyle='#fffaf4';ctx.beginPath();ctx.ellipse(dx,-84,3.6,4.6,0,0,7);ctx.fill();ctx.fillStyle=e;ctx.beginPath();ctx.arc(dx+(o.look||0),-83.5,2.4,0,7);ctx.fill();ctx.fillStyle='#0a0a10';ctx.beginPath();ctx.arc(dx+(o.look||0),-83.5,1.2,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.fillRect(dx+(o.look||0)-1.6,-86,1.2,1.2)});
  ctx.strokeStyle='rgba(120,40,60,.6)';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(-2.5,-76);ctx.quadraticCurveTo(0,o.sad?-77.5:-74.8,2.5,-76);ctx.stroke();
  ctx.restore()}
+/* which Glass keeper owns a chapter (chapter wing numbers don't line up with the Glass suites for research, diagnosis and the prologue) */
+function gkWingOf(c){c=c||{};const id=c.id||'';if(/^(rs|as)\d/.test(id))return 7;if(/^dx/.test(id))return 8;if(/^ch\d/.test(id))return 0;return c.wing||0}
 
 /* ---------- Glass Kit mechanics. Every one is easy to work; the questions carry the difficulty. ---------- */
 function gkXs(n,a,b){if(n<=1)return[(a+b)/2];return Array.from({length:n},(_,i)=>a+(b-a)*i/(n-1))}
@@ -13514,6 +13516,231 @@ GKEND.dx7={title:'Ward 4 · Dot',scene(t,e){gkWardBg(t);rr(W/2-160,100,320,260,6
  lines:["Every result comes back normal. Dot reads them twice, then a third time.","Then she folds the papers in half and puts them in her pocket, and doesn't read them again.","BOOTH 3: \"Ready isn't a feeling. It's a fact. You can be ready and still be scared.\""]};
 GKEND.dxz={title:'Ward 4 · Booth 3',scene(t,e){ctx.fillStyle='#14202a';ctx.fillRect(0,0,W,H);rr(W/2-260,90,520,300,6,'rgba(150,200,210,.12)');ctx.strokeStyle='#4a6a7a';ctx.lineWidth=6;ctx.strokeRect(W/2-260,90,520,300);const m=Math.min(1,e/260);gkFig(W/2-90-60*(1-m),380,{s:1.4,c:'#4a4a5a',h:'#2a2a2a',hs:'bob',eye:'#9af0d0'});gkFig(W/2+90+60*(1-m),380,{s:1.4,c:'#4a4a5a',h:'#2a2a2a',hs:'bob',f:-1,a:.5,eye:'#9af0d0'});glowDot(W/2,330,60,'rgba(255,220,150,.4)')},
  lines:["Two women on either side of one-way glass, with the same face.","One of them stayed behind three years ago. The other one came back.","BOOTH 3: \"Booth 4 is the last room, Archivist. When you're done, put your pencil down. Then go downstairs.\""]};
+
+/* ===================== PROLOGUE · SHIFT 04 (the Institute at night: assessment, statistics, research) ===================== */
+/* Color psychology: charcoal (night, institution), monitor cyan (surveillance, cold attention), sodium orange (the lone warm lamp),
+   EXIT green (the way out that's always lit). Keeper: Ozzie Brandt, night guard at the Hollow Glass Institute for forty years. */
+GKBG.inst=function(R,t,v){const w=R.w,F=FLOOR;const g=ctx.createLinearGradient(0,0,0,F);g.addColorStop(0,['#2a3a5a','#3a2a4a','#1e3a4a','#14283a','#2e3a3a','#323a4a','#2a2a4a'][v%7]);g.addColorStop(1,['#5a6a8a','#6a5a7a','#4a6a7a','#2e4a5a','#5a6a6a','#5a6272','#4a4a6a'][v%7]);for(let i=0;i<6;i++)glowDot((i*263+40)%w,60+(i%3)*90,140,i%2?'rgba(58,232,240,.10)':'rgba(255,154,58,.10)');ctx.fillStyle=g;ctx.fillRect(0,0,w,F);
+ const lamp=(x,y,r)=>{glowDot(x,y,r||120,'rgba(255,154,58,.32)');rr(x-14,y-8,28,10,4,'#ff9a3a')};
+ if(v===0){for(let x=0;x<w;x+=80)rr(x+4,F-130,72,120,2,(x/80|0)%2?'#2a2e3a':'#323644');rr(w*.4,60,260,70,6,'#1a1c24');sign(w*.4+130,90,'HOLLOW GLASS INSTITUTE',13,'#d8dce8');sign(w*.4+130,112,'EST. 1962 · WE ARE ALWAYS WATCHING OVER YOU',7,'#3ae8f0');rr(w*.7,F-140,220,40,6,'#3a2a20');rect(w*.7,F-144,220,6,'#ff9a3a');rr(w*.7+170,F-170,40,30,3,'#0a1a20');glowDot(w*.7+190,F-156,30,'rgba(58,232,240,.4)');ctx.strokeStyle='rgba(200,220,240,.4)';ctx.lineWidth=3;ctx.beginPath();ctx.arc(150,F-110,70,Math.PI,0);ctx.stroke();for(let k=0;k<4;k++){const a=t*.01+k*1.57;ctx.beginPath();ctx.moveTo(150,F-110);ctx.lineTo(150+Math.cos(a)*70,F-110-Math.abs(Math.sin(a))*70);ctx.stroke()}lamp(w*.7+40,F-180)}
+ if(v===1){for(let x=20;x<w;x+=120){rr(x,40,100,F-160,4,'#2a2430');for(let y=56;y<F-130;y+=34)for(let k=0;k<5;k++){ctx.fillStyle=['#5a5a6a','#6a5a4a','#4a5a6a'][(k+y)%3];ctx.beginPath();ctx.arc(x+14+k*18,y+14,9,0,7);ctx.fill();rect(x+12+k*18,y+12,4,4,'#1a1a1a')}}lamp(w*.5,30)}
+ if(v===2){for(let x=60;x<w;x+=200){rr(x,70,120,90,4,'#e8e4dc');ctx.fillStyle='#1a1a2a';const s=x%3;ctx.beginPath();ctx.ellipse(x+60-12,115,14+s*4,24,-.3,0,7);ctx.ellipse(x+60+12,115,14+s*4,24,.3,0,7);ctx.fill()}rr(80,F-130,w-160,14,4,'#4a3a2a');for(let k=0;k<12;k++){const c=k%2?'#c83a3a':'#f4f0e8';rr(120+k*80,F-150,20,20,2,c);rr(140+k*80,F-150,20,20,2,k%2?'#f4f0e8':'#c83a3a')}lamp(w*.3,30);lamp(w*.7,30)}
+ if(v===3){for(let r=0;r<3;r++)for(let k=0;k<Math.floor(w/120);k++){const x=40+k*120,y=50+r*80;rr(x,y,100,70,6,'#1a1a1a');rr(x+6,y+6,88,58,4,'#0a2a30');ctx.fillStyle='rgba(58,232,240,.25)';for(let s=0;s<6;s++)ctx.fillRect(x+6,y+6+((s*10+t)%58),88,1);if((k+r)%5===((t>>6)%5))gkFig(x+50,y+58,{s:.35,c:'#4a4a5a',h:'#2a2a2a',hs:'bob'});sign(x+50,y+76,'CAM '+(r*10+k+1),6,'#3ae8f0')}lamp(w*.85,30)}
+ if(v===4){for(let x=40;x<w;x+=300){rr(x,60,240,150,6,'#1e2a22');['x̄ = Σx/n','SEM = SD√(1−r)','z = (X−M)/SD','r² = shared'][(x/300|0)%4].split('').length;sign(x+120,110,['x̄ = Σx / n','SEM = SD √(1 − r)','z = (X − M) / SD','r² = variance shared'][(x/300|0)%4],12,'#e8f0e8');sign(x+120,150,['p < .05','α = .05 · β','d = 0.8 → large','df = n − 1'][(x/300|0)%4],10,'#c8d8c8')}lamp(w*.5,30)}
+ if(v===5){for(let k=0;k<12;k++){rect(80+k*40,F-k*20-20,40,6,'#3a3a40')}ctx.strokeStyle='#5a5a62';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(80,F-60);ctx.lineTo(560,F-300);ctx.stroke();[1,2,3,4].forEach((n,i)=>{rr(w*.6+i*140,90,80,60,4,n===4?'#3a1a1a':'#2a2a30');sign(w*.6+i*140+40,130,String(n),28,n===4?'#ff3a3a':'#8a8a92');if(n===4)sign(w*.6+i*140+40,160,'SEALED',8,'#ff3a3a')})}
+ if(v===6){const L='ABCDEFGH';for(let k=0;k<8;k++){const x=60+k*(w-120)/8;rr(x,F-230,90,210,4,'#2a2a3a');rr(x+15,F-210,60,40,3,'rgba(58,232,240,.25)');sign(x+45,F-240,'4'+L[k],12,['#7affd0','#ff6ab0','#ff4ab8','#3a6aff','#ff8ac0','#c8c8d8','#ffb04a','#9af0d0'][k]);rr(x+70,F-120,8,12,3,'#8a8a92')}}
+ /* EXIT sign: always lit */
+ const ex=w-120;rr(ex-30,20,60,24,4,'#0a2a14');sign(ex,38,'EXIT',12,'#3aff7a');glowDot(ex,32,50,'rgba(58,255,122,.25)');
+ /* observation glass */
+ const ox=R.D.ow!=null?R.D.ow:w*.5-80;rr(ox-10,F-328,180,120,4,'#3a3e4a');rr(ox-4,F-322,168,108,3,'#1a1c24');rr(ox,F-316,160,100,2,'rgba(4,8,14,.95)');
+ {const PP=typeof GKPROPS!=='undefined'&&GKPROPS[R.name];if(PP&&PP.win){ctx.save();ctx.beginPath();ctx.rect(ox,F-316,160,100);ctx.clip();ctx.globalAlpha=.8;try{PP.win(R,t,ox,F-316)}catch(e){}ctx.fillStyle='rgba(10,20,40,.3)';ctx.fillRect(ox,F-316,160,100);ctx.restore()}}
+ ctx.fillStyle='rgba(255,255,255,.1)';ctx.beginPath();ctx.moveTo(ox+20,F-316);ctx.lineTo(ox+60,F-316);ctx.lineTo(ox+10,F-216);ctx.lineTo(ox,F-216);ctx.fill();sign(ox+80,F-338,'NO PHONES · NO NOTES · EYES ON YOUR OWN WORK',6,'rgba(58,232,240,.6)')};
+
+function gkOzzie(x,t){gkFig(x,FLOOR,{s:1.04,c:'#2a3a5a',h:'#d8d8d8',hs:'short',skin:'#c89a78',eye:'#4a3a2a',rim:'rgba(58,232,240,.6)'});rr(x-16,FLOOR-100,32,8,3,'#1a2a4a');rect(x-10,FLOOR-104,20,4,'#2a3a5a');rr(x-8,FLOOR-62,10,8,2,'#d8b04a');rr(x+12,FLOOR-56,8,22,3,'#5a3a2a');if((t>>6)%5===0){ctx.fillStyle='rgba(255,255,255,.5)';ctx.beginPath();ctx.arc(x+16,FLOOR-62-((t%64)/4),3,0,7);ctx.fill()}}
+const OZ_MISS=["Ozzie: \"Nah, kid. Try again.\"","Ozzie: \"Wrong one. Don't sweat it. Nobody's grading you. Yet.\"","Ozzie: \"Forty years on this desk, I've seen worse guesses. Not many.\"","Ozzie: \"Eyes on the question, kid. Read it twice.\""];
+
+/* ---------- Prologue mechanics ---------- */
+/* SEESAW · the balance beam tips with your weight. Stand where you balance a box, and tap to take its reading. */
+GKM.seesaw={round(R){R.cx=R.w/2+40;R.bd=gkShuf(R.opts.map((o,i)=>70+i*(320/Math.max(1,R.opts.length-1||1))))},
+ hot(R){const px=gkPx(),d=R.cx-px;if(d<20)return -1;let b=-1,bd=99;R.bd.forEach((q,i)=>{const o=R.opts[i];if(o.gone||o.bad)return;const e=Math.abs(q-d);if(e<bd){bd=e;b=i}});return bd<18?b:-1},
+ items(R){const i=GKM.seesaw.hot(R);if(i<0)return[];return[{x:gkPx(),y:FLOOR-70,act:()=>{try{sfx('lever')}catch(e){}gkPick(R,R.opts[i],R.cx+R.bd[i],FLOOR-200)}}]},
+ draw(R,t){const cx=R.cx,px=gkPx(),d=cx-px;let tq=0;R.opts.forEach((o,i)=>{if(!o.gone&&!o.bad)tq+=R.bd[i]*.25});const pt=d>0?d:0,ang=Math.max(-.18,Math.min(.18,(tq-pt*1.0)/600)),hi=GKM.seesaw.hot(R);
+  ctx.fillStyle='#5a5a62';ctx.beginPath();ctx.moveTo(cx-30,FLOOR);ctx.lineTo(cx+30,FLOOR);ctx.lineTo(cx,FLOOR-50);ctx.fill();ctx.save();ctx.translate(cx,FLOOR-54);ctx.rotate(hi>=0?0:ang);rr(-360,-6,720,12,4,'#d8b04a');for(let k=-300;k<=300;k+=60)rect(k,-10,2,8,'#5a4a2a');
+  R.opts.forEach((o,i)=>{if(o.bad)return;const x=R.bd[i];rr(x-22,-50,44,44,4,o.gone?'#ffe07a':'#3ae8f0');sign(x,-22,String(i+1),12,'#0a1a20');ctx.save();ctx.rotate(-(hi>=0?0:ang));gkCard(x,-96-(i%2)*58,104,o.t,gkSt(R,o,i===hi),{bg:'#f4fbff',fg:'#0a1a24',edge:'#3ae8f0'});ctx.restore()});ctx.restore();
+  if(hi>=0){ctx.save();ctx.globalAlpha=.6+.4*Math.sin(t*.3);sign(cx,FLOOR-140,'BALANCED',12,'#3aff7a');ctx.restore()}
+  if(R.k===0&&!R.misses)sign(R.w/2,FLOOR+20,'walk along the left side · when the beam balances against a box, tap to read it',8,'rgba(200,240,255,.8)')}};
+
+/* BREAKERS · the atrium is dark. Flip a breaker to light one sign, read it, then throw the main switch to keep the true one lit. */
+GKM.breaker={round(R){R.bx=gkXs(R.opts.length,280,480);R.lit=-1;R.sx=gkXs(R.opts.length,620,R.w-220);R.main=R.w/2+60},
+ items(R){const L=R.opts.map((o,i)=>o.gone||o.bad?null:{x:R.bx[i],y:FLOOR-80,act:()=>{R.lit=i;try{sfx('switch')}catch(e){}}}).filter(Boolean);if(R.lit>=0)L.push({x:R.main,y:FLOOR-60,act:()=>{const o=R.opts[R.lit];try{sfx('lever')}catch(e){}gkPick(R,o,R.sx[R.lit],FLOOR-220);R.lit=-1}});return L},
+ draw(R,t){rr(250,FLOOR-230,R.bx[R.bx.length-1]-250+60,170,6,'#3a3e4a');R.bx.forEach((x,i)=>{const o=R.opts[i],on=R.lit===i||o.gone;rr(x-14,FLOOR-200,28,60,4,'#1a1c24');rr(x-8,on?FLOOR-196:FLOOR-168,16,24,3,o.bad?'#5a5a62':on?'#3aff7a':'#ff3a3a');sign(x,FLOOR-124,String(i+1),9,'#d8dce8')});
+  ctx.fillStyle='rgba(4,6,12,.78)';ctx.fillRect(560,40,R.w-740,FLOOR-110);R.sx.forEach((x,i)=>{const o=R.opts[i],on=R.lit===i||o.gone;rect(x-1,40,2,90,'#5a5a62');if(on){glowDot(x,170,120,o.gone?'rgba(255,224,122,.45)':'rgba(255,154,58,.5)');gkCard(x,170,150,o.t,o.gone?'ok':'hot',{bg:'#fff8ee',fg:'#1a1a24',edge:'#ff9a3a'})}else{rr(x-70,140,140,60,4,'rgba(40,44,56,.8)');sign(x,176,'· · ·',12,'rgba(200,200,220,.3)')}});
+  rr(R.main-22,FLOOR-80,44,80,6,'#3a3e4a');ctx.strokeStyle=R.lit>=0?'#3aff7a':'#8a8a92';ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(R.main,FLOOR-60);ctx.lineTo(R.main+(R.lit>=0?18:-18),FLOOR-96);ctx.stroke();tp(R.main,FLOOR-112,'MAIN · KEEP IT LIT',7,'#ff9a3a');
+  if(R.k===0&&!R.misses)sign(R.w/2,FLOOR+20,'flip a breaker to light its sign · throw the main switch to keep the true one on',8,'rgba(255,220,180,.85)')}};
+
+/* set dressing */
+GKPROPS.gk_ch1a={props(R,t){gkOzzie(1100,t);rr(1150,FLOOR-100,40,10,3,'#f4f0e8');sign(1170,FLOOR-104,'CROSSWORD',6,'#3a3a3a')},win(R,t,x,y){gkFig(x+80,y+98,{s:.7,c:'#4a4a5a',h:'#2a2a2a',hs:'bob'});rr(x+20,y+20,30,40,3,'#f4f0e8')}};
+GKPROPS.gk_ch1b={props(R,t){gkOzzie(240,t)},win(R,t,x,y){ctx.fillStyle='#d8dce8';ctx.beginPath();ctx.moveTo(x,y+100);for(let k=0;k<=160;k+=8)ctx.lineTo(x+k,y+100-70*Math.exp(-Math.pow((k-80)/30,2)/2));ctx.lineTo(x+160,y+100);ctx.fill()}};
+GKPROPS.gk_ch1c={props(R,t){gkOzzie(240,t);rr(1150,FLOOR-60,50,60,4,'#3a3a40');sign(1175,FLOOR-30,'LOST',6,'#d8dce8');sign(1175,FLOOR-20,'& FOUND',6,'#d8dce8')},win(R,t,x,y){for(let k=0;k<5;k++)rect(x+20+k*28,y+90-20-((t>>4)+k*13)%40,16,20+((t>>4)+k*13)%40,'#3ae8f0')}};
+GKPROPS.gk_ch2a={props(R,t){gkOzzie(240,t)},win(R,t,x,y){for(let k=0;k<8;k++){ctx.fillStyle=['#7affd0','#ff6ab0','#ff4ab8','#3a6aff','#ff8ac0','#c8c8d8','#ffb04a','#9af0d0'][k];ctx.beginPath();ctx.arc(x+16+k*18,y+60,8,0,7);ctx.fill()}sign(x+80,y+30,'8 SEALED TAPES',8,'#d8dce8')}};
+GKPROPS.gk_ch2b={props(R,t){gkOzzie(1180,t)},win(R,t,x,y){rr(x+30,y+20,100,70,3,'#e8e4dc');sign(x+80,y+44,'INTAKE #00',9,'#c83a3a');sign(x+80,y+64,'CLASSIFIED',7,'#3a3a3a')}};
+GKPROPS.gk_ch2c={props(R,t){gkOzzie(240,t)},win(R,t,x,y){gkFig(x+60,y+98,{s:.7,c:'#2a3a5a',h:'#d8d8d8',hs:'short'});rr(x+90,y+60,40,20,2,'#d8b04a')}};
+GKPROPS.gk_ch3a={props(R,t){gkOzzie(240,t)},win(R,t,x,y){ctx.fillStyle='#1a1a2a';ctx.beginPath();ctx.ellipse(x+65,y+50,18,30,-.3,0,7);ctx.ellipse(x+95,y+50,18,30,.3,0,7);ctx.fill()}};
+GKPROPS.gk_ch3b={props(R,t){gkOzzie(1180,t)},win(R,t,x,y){for(let k=0;k<10;k++){const h=20+((k*29)%50);rect(x+14+k*13,y+90-h,9,h,h>55?'#ff3a3a':'#3ae8f0')}}};
+GKPROPS.gk_ch3c={props(R,t){gkOzzie(240,t);rr(1100,FLOOR-140,100,80,4,'#e8e4dc');sign(1150,FLOOR-112,'SAFETY PLAN',8,'#1a1a24');for(let k=0;k<3;k++)rect(1110,FLOOR-96+k*12,80,2,'#8a8a92')},win(R,t,x,y){gkFig(x+50,y+98,{s:.7,c:'#4a4a5a',h:'#2a2a2a',hs:'bob',sad:1});gkFig(x+110,y+98,{s:.7,c:'#2a3a5a',h:'#d8d8d8',hs:'short',out:1})}};
+GKPROPS.gk_ch4a={props(R,t){gkOzzie(1180,t)},win(R,t,x,y){for(let k=0;k<12;k++){ctx.fillStyle=['#3ae8f0','#ff9a3a','#3aff7a'][k%3];ctx.beginPath();ctx.arc(x+20+(k%6)*24,y+40+(k/6|0)*30,7,0,7);ctx.fill()}}};
+GKPROPS.gk_ch4b={props(R,t){},win(R,t,x,y){gkFig(x+80,y+98,{s:.7,c:'#4a4a5a',h:'#2a2a2a',hs:'bob'});if((t>>5)%2){ctx.fillStyle='#ff3a3a';ctx.beginPath();ctx.arc(x+148,y+12,4,0,7);ctx.fill()}sign(x+30,y+16,'CAM 4',7,'#3ae8f0')}};
+GKPROPS.gk_ch5a={props(R,t){gkOzzie(240,t)},win(R,t,x,y){ctx.fillStyle='#3ae8f0';for(let k=0;k<14;k++){ctx.beginPath();ctx.arc(x+15+k*10,y+80-k*4-((k*7)%12),3,0,7);ctx.fill()}}};
+GKPROPS.gk_ch5b={props(R,t){gkOzzie(1180,t)},win(R,t,x,y){rr(x+20,y+30,120,50,4,'#1e2a22');sign(x+80,y+60,'p = .03',12,'#e8f0e8')}};
+GKPROPS.gk_ch5c={props(R,t){gkOzzie(240,t)},win(R,t,x,y){ctx.fillStyle='#d8dce8';ctx.beginPath();ctx.moveTo(x,y+100);for(let k=0;k<=160;k+=8)ctx.lineTo(x+k,y+100-70*Math.exp(-Math.pow((k-80)/30,2)/2));ctx.lineTo(x+160,y+100);ctx.fill();const sx=x+20+((t*.4)%60);ctx.fillStyle='#ff9a3a';ctx.beginPath();ctx.arc(sx,y+92,4,0,7);ctx.fill()}};
+GKPROPS.gk_ch6a={props(R,t){gkOzzie(240,t)},win(R,t,x,y){gkFig(x+80,y+98,{s:.7,c:'#4a4a5a',h:'#2a2a2a',hs:'bob'});rr(x+100,y+50,30,40,2,'#e8e4dc')}};
+GKPROPS.gk_ch6b={props(R,t){gkOzzie(1180,t)},win(R,t,x,y){rr(x+60,y+30,40,60,3,'#3a1a1a');sign(x+80,y+66,'4',22,'#ff3a3a')}};
+
+function w9(ch,o){return Object.assign({ch,bg:'inst',w:1300,c0:'#14161e',c1:'#0a0c12',pk:'#2a2e3a',door:'#3aff7a',ban:'#1a4a5a',miss:OZ_MISS},o)}
+GKR.ch1=[
+ gkRoom(w9('ch1',{name:'gk_ch1a',v:0,mech:'dancefloor',src:['sorting','normline'],title:'The Lobby',
+  card:"The Hollow Glass Institute, 4th Street, 11:58 p.m. Night shift. Ozzie the guard hands you a badge that says ARCHIVIST. Your job: score eight sealed observation tapes before the building closes on April 17.",
+  hints:["The mosaic tiles in the lobby floor light up one at a time. Stand on the true tile when it lights.","If a false tile lights under you, just step off."],
+  th:[[120,"A revolving door that only turns one way. A front desk with a thermos and a crossword. And a carved motto: WE ARE ALWAYS WATCHING OVER YOU."],[700,"Ozzie: \"Rules are simple, kid. No phones out. No notes. You don't leave your booth without telling me. And whatever you hear on Floor 4, it's the pipes.\""]],
+  greet:[300,0,"Ozzie: \"New Archivist, huh? Haven't had one of those in three years. Badge goes facing out. Always facing out.\""],
+  learn:"Scales of measurement: nominal (categories), ordinal (rank order), interval (equal units, no true zero, like Celsius or IQ), ratio (equal units and a true zero, like weight). Norm-referenced scores compare you to others; criterion-referenced scores compare you to a standard.",
+  close:"The last tile lights up under your feet and stays on. It's shaped like a number. 4. Ozzie doesn't look up from his crossword. \"Floor's been doing that for three years.\"",
+  end:"Ozzie: \"Elevator's that way. Booth 4's on the fourth floor. The tapes are on the desk. Don't let the door close behind you. It sticks.\""})),
+ gkRoom(w9('ch1',{name:'gk_ch1b',v:4,mech:'curvehill',src:['balance','bell'],title:"The Statistician's Office",
+  card:"The Institute's old statistics office, chalkboards still covered in formulas. The floor here was built in a curve by a man who thought it was funny. It's shaped exactly like a normal distribution.",
+  hints:["Climb the curve and tap the flag with the true answer.","The SD marks at the bottom help."],
+  th:[[150,"A note on the chalkboard in faded yellow: 'The mean is safe. The mean is where they put you if they don't know where else to put you.'"]],
+  greet:[300,0,"Ozzie, over the radio: \"That room gives me the creeps, kid. Everything in there is average. Except whoever keeps writing on the boards at night.\""],
+  learn:"Mean, median, mode. The mean is pulled by extreme scores; the median resists them. Positive skew (tail to the right): mode < median < mean. Negative skew: an easy test, scores pile up high. Normal curve: about 68% within 1 SD. Leptokurtic: tall and narrow; platykurtic: flat.",
+  close:"At the top of the curve, chalked on the floor: YOU ARE NOT AVERAGE. YOU'RE JUST TIRED. It's in your handwriting. You don't remember writing it.",
+  end:"Ozzie: \"Somebody writes on those boards every night. I check the cameras. Nobody's ever in the room.\""})),
+ gkRoom(w9('ch1',{name:'gk_ch1c',v:3,mech:'seesaw',src:['error'],title:'The Security Desk',
+  card:"Ozzie's security office, a wall of monitors. He weighs packages for the mailroom on an old balance beam, and he lets you play with it while he does his rounds.",
+  hints:["Walk along the left side of the beam. When it balances against one of the boxes, tap to read it.","The beam goes level and says BALANCED when you're in the right spot."],
+  th:[[160,"CAM 4: an empty booth, a lamp, a chair. The chair is turned slightly, like somebody just got up."]],
+  greet:[300,0,"Ozzie: \"Every measurement's got a little error in it, kid. Even my scale. Even my eyes. Even those cameras.\""],
+  learn:"Standard error of measurement (SEM): how much a score would vary on retesting. SEM = SD × √(1 − reliability). ±1 SEM is about a 68% band; ±2 SEM about 95%. As reliability rises, SEM shrinks.",
+  xq:[{q:"Score 100, SEM 5. The 95% confidence band is about...",o:["90 to 110","95 to 105","85 to 115","98 to 102"],w:"±2 SEM ≈ 95%: 100 ± 10."},
+   {q:"SD = 15 and reliability = .91. The SEM is...",o:["4.5","1.35","13.65","15"],w:"SEM = 15 × √(1 − .91) = 15 × .3 = 4.5."},
+   {q:"A test with perfect reliability (r = 1.0) has an SEM of...",o:["0","1","Equal to the SD","Undefined"],w:"√(1 − 1) = 0: no measurement error."}],
+  close:"You take the last reading. Behind you, every monitor on the wall switches to CAM 4 at once. The booth is still empty. The lamp is on.",
+  end:"Ozzie, coming back from rounds: \"Huh. Cameras do that sometimes. Don't worry about it, kid. Go on up. Booth's ready for you.\""}))];
+GKR.ch2=[
+ gkRoom(w9('ch2',{name:'gk_ch2a',v:1,mech:'crane',src:['relbay','length'],title:'The Tape Archive',
+  card:"The tape archive, floor to ceiling. A retrieval crane rides the rail overhead. Eight crates, eight sealed tapes, one for every suite on Floor 4.",
+  hints:["The crane follows you along the rail. Stand by the true crate and tap to hook it.","A wrong crate just thuds back down."],
+  th:[[160,"Each tape canister is labeled in marker: 4A HOTHOUSE. 4B PARLOR. 4C MARKET. 4D COURT. 4E STARLIGHT. 4F LYRIC. 4G TAMARACK. 4H WARD."],[720,"A ninth canister on the bottom shelf, unlabeled. Heavier than the others."]],
+  greet:[300,0,"Ozzie: \"Eight tapes. Score 'em consistent, kid. Same rules every time. That's what reliability means, right?\""],
+  learn:"Reliability: test-retest (stability), alternate forms, internal consistency (split-half corrected with Spearman-Brown; KR-20 for right/wrong items; Cronbach's alpha), inter-rater. Longer tests with good items are more reliable; a narrow, similar group lowers reliability. Reliability is necessary but not sufficient for validity.",
+  close:"The crane lifts the last crate. Taped to the bottom: the ninth canister. Its label has been scratched off, but you can read it by tilting it in the light. 4: ARCHIVIST.",
+  end:"Ozzie: \"There's only eight suites up there, kid. 4A through 4H. There's no ninth tape. Put it back.\""})),
+ gkRoom(w9('ch2',{name:'gk_ch2b',v:0,mech:'breaker',src:['vault','screen'],title:'The Dark Atrium',
+  card:"The atrium goes dark at 1 a.m. on a timer. The breaker panel lights one hanging sign at a time. Ozzie says the Institute used to screen every patient through here.",
+  hints:["Flip a breaker to light its sign. Read it.","If it's the true answer, throw the main switch to keep it lit."],
+  th:[[160,"A screening poster: '95% of patients caught. 40% of the healthy flagged anyway.' Someone circled FLAGGED ANYWAY."]],
+  greet:[300,0,"Ozzie: \"Validity, kid. A test that measures what it says it measures. Took me forty years to figure out this building doesn't.\""],
+  learn:"Validity: face (looks right), content (covers the domain), criterion-related (concurrent, predictive), construct (convergent and discriminant). Sensitivity: catches true cases (few false negatives). Specificity: clears non-cases (few false positives). Raising a cutoff gives fewer false positives and more false negatives.",
+  close:"You throw the main switch. Every sign in the atrium lights at once, and they all say the same thing: INTAKE #00 · SCREENED · ADMITTED · NOT DISCHARGED.",
+  end:"Ozzie: \"Intake #00. That file's been sealed since before I started. Don't go looking for it, kid. Some files look back.\""})),
+ gkRoom(w9('ch2',{name:'gk_ch2c',v:1,mech:'press',src:['fair'],title:'The Ledger Room',
+  card:"The Institute's testing ledgers, pressed between heavy boards. Every score anyone ever got in this building. Ozzie says some of them weren't fair, and the ledger knows which.",
+  hints:["Hop up onto the true ledger, then tap to press it shut.","Hop across the others to reach it."],
+  th:[[160,"One ledger has a red ribbon: ITEMS THAT FAILED ONE GROUP. Inside, a list of questions nobody should have been asked."]],
+  greet:[300,0,"Ozzie: \"A test can be accurate and still unfair, kid. Ask anybody who took one in this building before 1975.\""],
+  learn:"Test bias: predictive bias (predicts differently for different groups); differential item functioning (an item is harder for one group at equal ability). IDEA guarantees students with disabilities a free, appropriate public education. Section 504 and the ADA prohibit disability discrimination.",
+  xq:[{q:"Under IDEA, a student's special education services are written in...",o:["An IEP (Individualized Education Program)","A 504 plan","A FERPA release","A behavior contract"],w:"IEPs come from IDEA; 504 plans come from the Rehabilitation Act."},
+   {q:"Testing accommodations for a student with a documented disability are meant to...",o:["Remove barriers without changing what the test measures","Lower the passing score","Give extra points","Exempt the student from testing"],w:"Accommodations change how a test is given, not the construct."},
+   {q:"A culture-fair test tries to...",o:["Reduce the influence of culture-specific knowledge on scores","Eliminate all group differences","Only test minority groups","Use only verbal items"],w:"Nonverbal, reduced-language items try to cut cultural loading (e.g., Raven's)."}],
+  close:"The last ledger presses shut. A page flutters out. Your name, a date three years ago, a test booth number, 4, and a single line: SESSION INCOMPLETE. CANDIDATE LEFT EARLY.",
+  end:"Ozzie: \"Left early. Happens more than you'd think, kid. Most of 'em come back eventually.\""}))];
+GKR.ch3=[
+ gkRoom(w9('ch3',{name:'gk_ch3a',v:2,mech:'mural',src:['helmet','inkblot'],title:'The Instrument Room',
+  card:"The instrument room: IQ test kits, block designs, framed inkblots. The Institute's last psychometrician painted her own Rorschach cards on the wall. Some of them aren't finished.",
+  hints:["Stand at a panel and tap four times to paint it in.","A wrong panel runs. Move on."],
+  th:[[160,"Inkblots on the wall. A bat. A butterfly. Two women facing each other through glass."]],
+  greet:[300,0,"Ozzie: \"Everybody sees something different in those blots. I see my ex-wife. Every single one.\""],
+  learn:"Wechsler scales: mean 100, SD 15 (FSIQ 130 = 2 SD above, about the 98th percentile). Cattell-Horn: fluid intelligence declines with age, crystallized holds. Projective tests (Rorschach, TAT) have subjective scoring and weaker reliability; the MMPI is objective.",
+  close:"You finish the last blot. Stepping back, the whole wall is one big inkblot: two booths facing each other through glass, and in each booth, the same girl.",
+  end:"Ozzie: \"What do you see, kid?\" You tell him. He's quiet for a long time. \"Yeah. That's what she saw too.\""})),
+ gkRoom(w9('ch3',{name:'gk_ch3b',v:3,mech:'seesaw',src:['truefalse','mindwin'],title:'The Intake Office',
+  card:"The intake office, where every patient's mental status was taken. Ozzie keeps the old balance beam in here too: he says intake is all about balance, what they say versus what you see.",
+  hints:["Walk along the beam until it balances against a box, then tap to read it.","BALANCED means you're in the right spot."],
+  th:[[160,"An intake form on the desk, filled out in pencil. Appearance: tired. Orientation: x2. Not oriented to time. Mood: 'fine.' Affect: not fine."]],
+  greet:[300,0,"Ozzie: \"Mood is what they tell you, kid. Affect is what you see. Took me a while to learn the difference.\""],
+  learn:"MMPI: built by empirical criterion keying. High F suggests overreporting or random responding; high L suggests presenting too favorably. The mental status exam covers appearance, behavior, speech, mood (reported), affect (observed), thought process and content, perception, cognition, orientation (person, place, time), insight, judgment.",
+  close:"The intake form's name line is blank. At the bottom, someone's written: ORIENTED TO PERSON AND PLACE. NOT TO TIME. PATIENT BELIEVES IT IS STILL THE NIGHT BEFORE THE EXAM.",
+  end:"Ozzie: \"Not oriented to time. Kid, what day do you think it is?\" You open your mouth to answer and realize you're not sure."})),
+ gkRoom(w9('ch3',{name:'gk_ch3c',v:4,mech:'flyrail',src:['dsm','net'],title:'The Lecture Hall',
+  card:"The Institute's lecture hall, projector screens on pulleys. The last lecture ever given here was on suicide assessment. The slides are still loaded.",
+  hints:["Pull a line to lower its screen. Read it.","Tap LOCK IT under the true screen before it rolls back up."],
+  th:[[160,"A sign on the lectern: ASK DIRECTLY. IT DOESN'T PLANT THE IDEA. IT OPENS THE DOOR."]],
+  greet:[300,0,"Ozzie: \"I sat in on that lecture once. The doc said asking somebody straight out saves lives. I've asked a few people since. You'd be surprised.\""],
+  learn:"DSM-5 dropped the five axes; 'NOS' became 'other specified' and 'unspecified'. ICD-10-CM codes are used for billing in the US. Suicide risk: ask directly (it doesn't increase risk); warning signs include giving away possessions, a plan, means; respond with a safety plan, means restriction and a higher level of care when needed.",
+  close:"The last screen rolls up and the projector keeps running, throwing one final slide onto the bare wall: a phone number for a crisis line, and under it, in your handwriting, ASK FOR HELP. YOU'RE ALLOWED.",
+  end:"Ozzie: \"Good slide. Somebody should've shown it to that lecturer. Might still be teaching.\""}))];
+GKR.ch4=[
+ gkRoom(w9('ch4',{name:'gk_ch4a',v:4,mech:'breaker',src:['sampling','wheel'],title:'The Research Wing',
+  card:"The research wing, where the Institute designed its studies. The breaker panel here lights the whole research process, one step at a time.",
+  hints:["Flip a breaker to light its sign, then throw the main switch if it's true.","IN ORDER rounds: light the first step first."],
+  th:[[160,"A coin taped to a clipboard. 'Heads: treatment. Tails: control.' Someone's written underneath, 'Tails: watched.'"]],
+  greet:[300,0,"Ozzie: \"Random assignment, kid. Flip a coin, put people in groups. Only way to know it's the treatment and not the people.\""],
+  learn:"Stratified random sampling: divide the population into strata, then randomly sample each. Research process: question, review, hypothesis, design, collect, analyze, report. Levels of measurement: nominal, ordinal, interval, ratio. Random assignment protects internal validity; placebos control expectation; ecological validity is about real-world fit.",
+  close:"The last sign stays lit: CONTROL GROUP: OBSERVED ONLY. NO TREATMENT. DURATION: INDEFINITE. SUBJECT: 4.",
+  end:"Ozzie: \"Control group. They watch 'em and don't help 'em. That's the job of a control group, kid. Somebody has to just sit there.\""})),
+ gkRoom(w9('ch4',{name:'gk_ch4b',v:3,mech:'stealth',src:['watched','jfile'],title:'The Night Rounds',
+  card:"Ozzie's rounds, 2 a.m. He walks the hallway with a flashlight. He told you to stay in your booth. You didn't. Get to the true door before he sees you.",
+  hints:["Stay out of the flashlight beam. Move when he's facing away or pausing.","If he catches you, you go back to the start."],
+  th:[[160,"People act different when they know they're watched. Ozzie's said that four times tonight."]],
+  greet:[300,0,"Booth 3, faintly, from somewhere: \"He's not trying to catch you. He's trying to keep you in your seat. Same thing, from where he stands.\""],
+  learn:"Hawthorne effect: behavior changes because people know they're observed. Halo effect: one good impression colors other ratings. Observer bias. Designs: one-group pretest-posttest (weak), ex post facto (causal-comparative), Solomon four-group (tests whether the pretest itself affects results).",
+  close:"You make it to the last door. Ozzie's flashlight finds you anyway. He doesn't yell. He just says, gently: \"Back to your seat, kid. You've still got time.\"",
+  end:"Ozzie: \"I've been walking these halls forty years. Always someone up past their bedtime. Always someone who won't sit down and finish.\""}))];
+GKR.ch5=[
+ gkRoom(w9('ch5',{name:'gk_ch5a',v:1,mech:'keys',doorLabel:'4',doorSign:'BOOTH 4 · OBSERVER ONLY',src:['sea','corr'],title:"Ozzie's Key Ring",
+  card:"Ozzie left his key ring on the hook while he gets coffee. Every key is tagged with a number. One of them opens Booth 4 from the outside.",
+  hints:["Take a key off the rack, then try it in the Booth 4 door.","A wrong key jams. Take another."],
+  th:[[160,"Scatterplots taped to the wall. One is labeled 'hours studied vs. hours slept'. The line goes straight down."]],
+  greet:[300,0,"Ozzie: \"Correlation isn't causation, kid. I've been drinking coffee and getting older at the same rate for forty years. Coffee didn't do it.\""],
+  learn:"Descriptive statistics summarize a sample; inferential statistics generalize to a population. Wilcoxon signed-rank: nonparametric paired test. r = .70 means r² = 49% shared variance. Spearman's rho for ranks; biserial and point-biserial for one dichotomous variable.",
+  close:"The last key turns in Booth 4's lock, from the outside. Click. You've been locked in there before. You remember now. Somebody always unlocked it in the morning.",
+  end:"Ozzie: \"I lock it at night, kid. For your own good. Unlock it at six. Every day. Three years.\""})),
+ gkRoom(w9('ch5',{name:'gk_ch5b',v:4,mech:'crane',src:['court','power'],title:'The Mailroom',
+  card:"The mailroom, crates of letters that were never sent. The crane sorts them. Every letter is addressed to someone on Floor 4. Most of them are from Sam.",
+  hints:["The crane follows you. Stand by the true crate and tap to hook it.","Wrong crates thud back down."],
+  th:[[160,"A letter on top, unopened: 'I know you think you're not ready. You were ready three years ago. Come home. — S.'"]],
+  greet:[300,0,"Ozzie: \"Alpha, beta, power. Kid, I don't know what any of it means. I just know you need a big enough sample to be sure of anything.\""],
+  learn:"If p < alpha, reject the null. Type I error: rejecting a true null (false alarm, alpha). Type II: missing a real effect (beta). Power = 1 − beta; it rises with larger samples, larger effects and higher alpha. MANOVA handles multiple dependent variables; chi-square compares frequencies.",
+  close:"The last crate is all letters from Sam, three years of them. The newest one is postmarked today. 4TH STREET. HAND DELIVERED.",
+  end:"Ozzie: \"She brings one every night. I put it in the crate. You never come down to get them. That's the deal, right?\""})),
+ gkRoom(w9('ch5',{name:'gk_ch5c',v:4,mech:'curvehill',src:['core'],title:'The Regression Ramp',
+  card:"The old statistics lab, the floor curved like a bell. The students who scored lowest on the first test always did better on the second. Ozzie thought it was the coffee.",
+  hints:["Climb the curve and tap the flag with the true answer."],
+  th:[[160,"A poster: 'Extreme scores drift toward the middle when you test again.' Someone's added: 'So do extreme people.'"]],
+  greet:[300,0,"Ozzie: \"Lowest scores go up, highest scores come down. Everybody ends up in the middle eventually, kid. Even me.\""],
+  learn:"Regression toward the mean: extreme scores tend to move toward the average on retest. Heteroscedasticity: uneven spread (fan shape) around the regression line. Cohen's d: 0.2 small, 0.5 medium, 0.8 large.",
+  xq:[{q:"A study finds a significant result with a tiny effect size. The best interpretation is...",o:["It's statistically significant but may not be practically important","It's both significant and large","The study is invalid","It disproves the hypothesis"],w:"Large samples can make tiny effects significant; effect size tells you how much it matters."},
+   {q:"In regression, the predictor is the...",o:["Independent variable","Dependent variable","Error term","Effect size"],w:"The predictor (X) predicts the criterion (Y)."},
+   {q:"An r of −.85 means...",o:["A strong negative relationship","A weak relationship","No relationship","An error in calculation"],w:"Sign is direction; magnitude is strength."}],
+  close:"From the top of the ramp, you can see out the lab's window to the street. A car with its hazards on. Someone sitting on the hood. Not moving. Waiting.",
+  end:"Ozzie: \"Same car every night for three years. Same spot. Lady sleeps in it sometimes. I bring her coffee.\""}))];
+GKR.ch6=[
+ gkRoom(w9('ch6',{name:'gk_ch6a',v:5,mech:'press',src:['listen','bridge'],title:'The Stairwell',
+  card:"The stairwell to Floor 4. Interview transcripts are stacked on every landing, pressed under boards. The Institute's qualitative researchers lived with their subjects for years. One of them never left.",
+  hints:["Hop up onto the true ledger and tap to press it.","Hop over the others."],
+  th:[[160,"FLOOR 4 · SEALED, painted on the door at the top. Someone's scratched under it: NOT FOR YOU. And under that, in different handwriting: YES IT IS."]],
+  greet:[300,0,"Ozzie, at the bottom of the stairs: \"I don't go up there, kid. Haven't in three years. Not since the last Archivist.\""],
+  learn:"Qualitative designs: ethnography (immersion in a culture), phenomenology (the essence of an experience; bracketing your assumptions), grounded theory (building theory from data), case study, narrative. Trustworthiness (Lincoln and Guba): credibility, transferability, dependability, confirmability; strengthened by member checking, triangulation, thick description, audit trails.",
+  close:"The last transcript presses shut. The final page is an interview with the last Archivist, three years ago. Interviewer: Ozzie Brandt. Subject: you.",
+  end:"Ozzie: \"I interviewed her before she went up. She said she'd be down in four hours. I told her to take her time. She did.\""})),
+ gkRoom(w9('ch6',{name:'gk_ch6b',v:6,mech:'flyrail',src:['streams'],title:'Floor 4',
+  card:"Floor 4. Eight doors, 4A to 4H, each one a suite behind glass. At the end of the hall, a ninth door with no letter. Booth 4. The projector screens hang from the ceiling like laundry.",
+  hints:["Pull a line to lower its screen; read it.","LOCK IT when the true one is showing."],
+  th:[[160,"Every door has a light on behind the glass. A greenhouse. A séance. A market. A courtroom. A diner. A theater. A snowy lake. A ward."],[720,"The ninth door is open an inch. A lamp is on. A chair. A pencil."]],
+  greet:[300,0,"Ozzie, over the radio, very quiet: \"Kid. Whatever's on those tapes, it's just tape. You hear me? It can't hurt you. You can only hurt yourself by never finishing it.\""],
+  learn:"Program evaluation: formative (ongoing, to improve) vs. summative (end, to judge). Needs assessment comes first. Mixed methods: explanatory sequential (quantitative, then qualitative to explain), exploratory sequential (qualitative first), convergent (both at once).",
+  xq:[{q:"A needs assessment is usually done...",o:["Before a program is designed","After a program ends","Only by outside auditors","Instead of an evaluation"],w:"It identifies the gap between what is and what should be."},
+   {q:"An evaluation done during a program to improve it is...",o:["Formative","Summative","Ex post facto","Meta-analytic"],w:"Formative improves; summative judges at the end."},
+   {q:"A study collects survey data first, then interviews to explain surprising results. This is...",o:["Explanatory sequential mixed methods","Exploratory sequential mixed methods","Convergent parallel","A pure qualitative design"],w:"Quantitative, then qualitative to explain: explanatory sequential."}],
+  close:"The last screen locks. All eight suite doors swing open at once. Down the hall, Booth 4's lamp flickers, like it's saying: whenever you're ready.",
+  end:"Ozzie: \"Eight tapes, kid. One at a time. Then come back to Booth 4. I'll be at my desk the whole time. I always am.\""}))];
+
+GK_CALLERS[0]={who:'Ozzie Brandt',tag:'SECURITY DESK · LOBBY',open:["Security desk. Ozzie. Quick question for you, kid.","It's Ozzie. I'm on rounds. Humor me.","Ozzie here. Crossword's got me stumped. Help me out."],
+ arc:["Ozzie, security desk. Just checking you found the booth okay. People get lost on four.","Forty years on this desk. You know how many people I've seen walk into this building scared? All of 'em. Every one.","You've been up there a while, kid. Want a coffee? I can leave it outside the door. Black, right? I remember.","There's a lady out front in a car. Comes every night. Asks if you've finished yet. I tell her not yet.","I'm not supposed to say this, but you're doing fine. I can see your booth from my desk. You've hardly looked up in hours.","When you're done, put your pencil down and raise your hand. I'll come get you. That's the rule. That's always been the rule."]};
+
+/* Prologue chapter endings */
+function gkInstBg(t){const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#14161e');g.addColorStop(1,'#2a2e3a');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);rr(W-150,20,60,24,4,'#0a2a14');sign(W-120,38,'EXIT',12,'#3aff7a');glowDot(W-120,32,50,'rgba(58,255,122,.25)')}
+GKEND.ch1={title:'Shift 04 · Orientation',scene(t,e){gkInstBg(t);rr(W/2-120,150,240,160,8,'#e8e4dc');rect(W/2-120,150,240,30,'#2a3a5a');sign(W/2,172,'HOLLOW GLASS INSTITUTE',10,'#d8dce8');gkFig(W/2-60,290,{s:.9,c:'#4a4a5a',h:'#2a2a2a',hs:'bob'});sign(W/2+40,230,'ARCHIVIST',13,'#1a1a24');sign(W/2+40,252,'FLOOR 4',9,'#5a5a62');if(e>240){ctx.save();ctx.globalAlpha=Math.min(1,(e-240)/80);sign(W/2,340,'ISSUED: 3 YEARS AGO',10,'#ff3a3a');ctx.restore()}},
+ lines:["Your badge. Your photo. ARCHIVIST, FLOOR 4.","The issue date on the back is three years old.","OZZIE: \"Keep it facing out, kid. Always facing out. That's how I know it's you.\""]};
+GKEND.ch2={title:'Shift 04 · The archive',scene(t,e){gkInstBg(t);for(let k=0;k<9;k++){const x=W/2-260+k*65,c=k<8?['#7affd0','#ff6ab0','#ff4ab8','#3a6aff','#ff8ac0','#c8c8d8','#ffb04a','#9af0d0'][k]:'#1a1a1a';ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,240,26,0,7);ctx.fill();rect(x-4,236,8,8,'#0a0a0a');sign(x,290,k<8?'4'+'ABCDEFGH'[k]:'?',10,k<8?c:'#ff3a3a')}if(e>220)glowDot(W/2+260,240,60,'rgba(255,58,58,.4)')},
+ lines:["Eight sealed tapes, one for each suite on Floor 4.","And a ninth one, heavier, that isn't on any inventory.","DISPATCH: Score the eight. Do not play the ninth. That is not a request."]};
+GKEND.ch3={title:'Shift 04 · Intake',scene(t,e){gkInstBg(t);rr(W/2-150,90,300,250,4,'#e8e4dc');sign(W/2,124,'INTAKE #00',16,'#c83a3a');const L=['NAME: [REDACTED]','ADMITTED: APRIL','ORIENTED: PERSON, PLACE','NOT ORIENTED: TIME','STATUS: STILL HERE'];L.forEach((s,i)=>{if(e>40+i*50)sign(W/2,160+i*30,s,10,i===4?'#c83a3a':'#3a3a3a')})},
+ lines:["The Intake #00 file, finally open on the desk in front of you.","Every line describes someone tired, sharp, frightened, and very good at this.","4:17: Read it again. You wrote half of it yourself."]};
+GKEND.ch4={title:'Shift 04 · Rounds',scene(t,e){gkInstBg(t);ctx.save();ctx.globalAlpha=.3;ctx.fillStyle='#fff8c0';const fx=W/2-300+Math.min(500,e*1.6);ctx.beginPath();ctx.moveTo(fx,300);ctx.lineTo(fx+260,220);ctx.lineTo(fx+260,380);ctx.fill();ctx.restore();gkOzzie(fx,t)},
+ lines:["Ozzie's flashlight sweeps the hallway, slow and patient.","He's not looking for an intruder. He never was. He's making sure one particular person stays in her seat until she's done.","OZZIE: \"Almost there, kid. Almost there.\""]};
+GKEND.ch5={title:'Shift 04 · The mailroom',scene(t,e){gkInstBg(t);for(let k=0;k<Math.min(40,Math.floor(e/6));k++){const x=W/2-220+(k%10)*44,y=300-(k/10|0)*34;rr(x,y,40,28,2,'#f4f0e8');ctx.strokeStyle='#c8a070';ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+20,y+14);ctx.lineTo(x+40,y);ctx.stroke()}sign(W/2,130,'FROM: SAM · TO: FLOOR 4',12,'#ff9a3a')},
+ lines:["Three years of letters from Sam, never opened.","Every single one ends the same way: I'll wait.","OZZIE: \"Some people wait for you, kid. Don't make 'em wait forever.\""]};
+GKEND.ch6={title:'Shift 04 · Floor 4',scene(t,e){gkInstBg(t);const L='ABCDEFGH',C=['#7affd0','#ff6ab0','#ff4ab8','#3a6aff','#ff8ac0','#c8c8d8','#ffb04a','#9af0d0'];for(let k=0;k<8;k++){const x=60+k*105,op=e>40+k*20;rr(x,170,80,200,4,'#2a2a3a');if(op){glowDot(x+40,260,60,C[k]+'66');rr(x+10,190,60,40,3,C[k]+'88')}sign(x+40,160,'4'+L[k],12,C[k])}if(e>260){rr(W-80,170,60,200,4,'#3a2a1a');glowDot(W-50,260,50,'rgba(255,200,120,.5)');sign(W-50,160,'4',14,'#ff9a3a')}},
+ lines:["Eight doors open on Floor 4, every suite lit and waiting.","At the end of the hall, Booth 4's lamp is still on.","DISPATCH: Begin the audit. Do not leave Booth 4 until Shift Control unlocks the outer door."]};
 
 for(const k in GK_CALLERS)ARC[GK_CALLERS[k].who]=GK_CALLERS[k].arc;
 /*GK-END*/
