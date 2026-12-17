@@ -373,7 +373,7 @@ details.say{margin-top:8px;border:1px dashed rgba(214,51,108,.6);border-radius:1
 <div id="settings" class="ov" hidden>
   <div class="jtop"><h2>Settings</h2><button class="btn" id="sSkip">Skip this room</button><button class="btn" id="sClose">Done</button></div>
   <div id="slist"></div>
-  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 139</span></div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 140</span></div>
 </div>
 <div id="rotate" class="ov" hidden>
   <svg viewBox="0 0 48 48"><rect x="15" y="6" width="18" height="36" rx="3"/><path d="M22 37h4"/></svg>
@@ -10570,7 +10570,7 @@ function btgFor(c){const C=CHAPTERS[c],cfg=BTG[C.id];if(!cfg)return null;const w
   take(j){if(this.solved||this.lock)return false;const q=this.Q();if(this.prog.includes(j)){think('Already there.',2000);return false}if(this.isOk(j)){this.prog.push(j);sfx('lock');if(this.prog.length>=q.k)this.win();return true}this.lose();this.prog=[];return false},
   step(j){if(this.solved||this.lock)return false;if(this.prog.includes(j))return false;if(this.ord[j]===this.prog.length){this.prog.push(j);sfx('lever');if(this.prog.length>=this.Q().o.length)this.win();return true}this.lose();this.prog=[];return false},
   win(qi){const q=this.Q(qi);sfx('lock');this.flash=40;think(q.w,9500);this.r=qi==null?this.r+1:Math.max(this.r,qi+1);if(this.r>=cfg.q.length)this.solve();else{this.lock=70}},
-  lose(qi,txt){missed(.6);sfx('buzz');this.fb=40;think(txt||('Defensible. Not the best. '+(this.Q(qi).n||'')),7000)},
+  lose(qi,txt){missed(.6);sfx('wrong');this.fb=40;think(txt||('Defensible. Not the best. '+(this.Q(qi).n||'')),7000)},
   solve(){this.solved=true;this.lock=0;save.run['btg_'+C.id]=1;persist();setTimeout(()=>sfx('intercomclick'),1200);M.onSolve&&M.onSolve(this);setTimeout(()=>{if(room===this)card('ECHO · '+cfg.e[0]+', 04:17: “'+cfg.e[1]+'”')},2600)},
   takeRed(){save.sv=save.sv||{found:{},gate:{}};save.sv.btg=save.sv.btg||{};if(save.sv.btg[C.id])return;save.sv.btg[C.id]=1;this.red=false;const n=Object.keys(save.sv.btg).length,log=BTG_LOGS[Math.min(n,BTG_LOGS.length)-1];persist();sfx('page');setTimeout(()=>sfx('glasstap'),900);msgLog('Booth 4',log,'frag');try{flagOffer(C.id,log)}catch(e){}btgPhone('red_object');think(cfg.red?(cfg.red.name+', still warm. A slip of paper is folded around it. '+cfg.red.log):('A red '+BTGRED[(n-1)%BTGRED.length]+', still warm. A slip of paper is folded around it. '+log),14000)},
   exitOpen(){return this.solved},
