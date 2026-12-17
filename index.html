@@ -373,7 +373,7 @@ details.say{margin-top:8px;border:1px dashed rgba(214,51,108,.6);border-radius:1
 <div id="settings" class="ov" hidden>
   <div class="jtop"><h2>Settings</h2><button class="btn" id="sSkip">Skip this room</button><button class="btn" id="sClose">Done</button></div>
   <div id="slist"></div>
-  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 151</span></div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 152</span></div>
 </div>
 <div id="rotate" class="ov" hidden>
   <svg viewBox="0 0 48 48"><rect x="15" y="6" width="18" height="36" rx="3"/><path d="M22 37h4"/></svg>
@@ -13047,6 +13047,186 @@ GKEND.ens1={title:'Suite 4F · Dress rehearsal',scene(t,e){ctx.fillStyle='#0c0c1
  lines:["The house is empty. Every seat in the Lyric is empty except one.","Row nothing, seat nothing. RESERVED. Someone is sitting there, very still, watching the stage.","4:17: That's the seat you're in right now. Look down. You're holding a pencil."]};
 GKEND.ens2={title:'Suite 4F · Closing night',scene(t,e){ctx.fillStyle='#04040a';ctx.fillRect(0,0,W,H);rect(W/2-2,H-260,4,220,'#8a8a9a');const fl=(e%140)<4?0:1;glowDot(W/2,H-270,fl?140:40,'rgba(255,240,200,.55)');ctx.fillStyle=fl?'#fff8e0':'#5a5a4a';ctx.beginPath();ctx.arc(W/2,H-270,14,0,7);ctx.fill();if(!fl){for(let k=0;k<8;k++){gkFig(W/2-280+k*80,H-40,{s:.9,c:k===7?'#5a5a6a':TG[k%7].c,h:k===7?'#2a2a2a':TG[k%7].h,hs:k===7?'bob':TG[k%7].hs,a:.8})}}rect(0,H-40,W,40,'#e4e4ee')},
  lines:["The ghost light flickers. For one frame there are eight dancers on the stage.","Margaux doesn't turn the light off. She never will.","MARGAUX: \"Take your bow, darling. Then walk out the stage door. Sam is waiting in the alley. She's been waiting a long time.\""]};
+
+/* ===================== WING 7 · CAMP TAMARACK, 1996 (research & assessment) ===================== */
+/* Color psychology: night navy (isolation, the unknown), snow white (exposure, clean data), amber firelight (warmth, survival),
+   rust orange (warning), aurora green and magenta (wonder, dread). Keeper: Mare Calder, who radios in from the old ranger station.
+   She was one of nine girls in the Institute's 1996 wilderness study. Nineteen days snowed in. Nine went in, nine came out, and the records only show eight. */
+GKBG.camp=function(R,t,v){const w=R.w,F=FLOOR;const g=ctx.createLinearGradient(0,0,0,F);g.addColorStop(0,['#0c1a3a','#2a1a10','#081430','#0e1a30','#2a1c14','#0c1838','#24180e'][v%7]);g.addColorStop(1,['#2a4a7a','#5a3a20','#2a5a8a','#2a3a5a','#5a3a24','#3a5a8a','#4a3020'][v%7]);ctx.fillStyle=g;ctx.fillRect(0,0,w,F);
+ const outside=v===0||v===2||v===3||v===5;
+ if(outside){for(let i=0;i<60;i++){ctx.fillStyle=`rgba(255,255,255,${.3+.5*Math.abs(Math.sin(t*.02+i))})`;ctx.fillRect((i*197)%w,(i*67)%(F*.45),2,2)}for(let k=0;k<3;k++){ctx.save();ctx.globalAlpha=.22;ctx.strokeStyle=k%2?'#ff4ac8':'#4aff9a';ctx.lineWidth=26;ctx.beginPath();for(let x=0;x<=w;x+=30)ctx.lineTo(x,60+k*30+Math.sin(x*.006+t*.01+k)*26);ctx.stroke();ctx.restore()}
+  ctx.fillStyle='#1a2a3a';ctx.beginPath();ctx.moveTo(0,F-150);for(let x=0;x<=w;x+=120)ctx.lineTo(x,F-180-((x*7)%90));ctx.lineTo(w,F);ctx.lineTo(0,F);ctx.fill();ctx.fillStyle='#e8f0ff';ctx.beginPath();ctx.moveTo(0,F-150);for(let x=0;x<=w;x+=120){const y=F-180-((x*7)%90);ctx.lineTo(x,y);ctx.lineTo(x+20,y+16)}ctx.lineTo(w,F-150);ctx.fill();
+  for(let x=10;x<w;x+=70){const h=90+((x*13)%70);ctx.fillStyle='#0e2a20';ctx.beginPath();ctx.moveTo(x,F-40-h);ctx.lineTo(x+26,F-40);ctx.lineTo(x-26,F-40);ctx.fill();ctx.fillStyle='rgba(240,248,255,.85)';ctx.beginPath();ctx.moveTo(x,F-40-h);ctx.lineTo(x+8,F-40-h+24);ctx.lineTo(x-8,F-40-h+24);ctx.fill()}}
+ if(v===2){ctx.fillStyle='rgba(200,230,255,.55)';ctx.fillRect(0,F-60,w,60);for(let k=0;k<10;k++){ctx.strokeStyle='rgba(255,255,255,.5)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo((k*157)%w,F-50);ctx.lineTo((k*157)%w+60,F-30);ctx.lineTo((k*157)%w+30,F-10);ctx.stroke()}}
+ if(v===0){rr(w*.68,F-180,220,140,6,'#4a2a18');ctx.fillStyle='#3a2010';ctx.beginPath();ctx.moveTo(w*.68-20,F-180);ctx.lineTo(w*.68+110,F-260);ctx.lineTo(w*.68+240,F-180);ctx.fill();ctx.fillStyle='#eef6ff';ctx.beginPath();ctx.moveTo(w*.68-20,F-182);ctx.lineTo(w*.68+110,F-262);ctx.lineTo(w*.68+240,F-182);ctx.lineTo(w*.68+110,F-246);ctx.fill();[30,150].forEach(dx=>{rr(w*.68+dx,F-150,40,36,3,'#ffb04a');glowDot(w*.68+dx+20,F-132,50,'rgba(255,176,74,.4)')});sign(w*.68+110,F-196,'CABIN 9',9,'#ffb04a');const fx=w*.4;for(let k=0;k<6;k++){ctx.fillStyle=['#ff6a2a','#ffb04a','#ffe07a'][k%3];ctx.beginPath();ctx.ellipse(fx+Math.sin(t*.2+k)*6,F-26-k*6,14-k*2,20-k*2,0,0,7);ctx.fill()}glowDot(fx,F-30,110,'rgba(255,140,60,.35)')}
+ if(v===1||v===4||v===6){for(let x=0;x<w;x+=44)rect(x,0,42,F,(x/44|0)%2?'#4a2c18':'#3e2414');for(let x=0;x<w;x+=300){glowDot(x+150,90,90,'rgba(255,176,74,.35)');rect(x+148,40,4,40,'#2a1a10');rr(x+138,80,24,26,6,'#ffb04a')}}
+ if(v===1){rr(w*.12,F-230,280,150,6,'#2a2a2a');for(let k=0;k<6;k++){ctx.fillStyle='#d8d8d8';ctx.beginPath();ctx.arc(w*.12+40+k*42,F-170,12,0,7);ctx.fill()}for(let k=0;k<12;k++)rect(w*.12+30+k*20,F-120,8,8,(t>>3)%12===k?'#4aff9a':'#1a3a2a');rr(w*.55,80,300,180,4,'#d8c8a0');ctx.strokeStyle='#8a6a3a';ctx.lineWidth=2;for(let k=0;k<6;k++){ctx.beginPath();ctx.moveTo(w*.55+20,100+k*28);ctx.bezierCurveTo(w*.55+100,90+k*30,w*.55+200,120+k*20,w*.55+280,100+k*28);ctx.stroke()}sign(w*.55+150,250,'TAMARACK LAKE · 1996',8,'#5a3a1a')}
+ if(v===4){for(let r=0;r<3;r++)for(let k=0;k<12;k++)rect(w*.2+k*14,90+r*40,3,24,'#e8d8c0');sign(w*.2+90,230,'DAY 19',10,'#e8642a');rr(80,F-90,w-160,14,4,'#5a3a24');const cx=w*.6;for(let k=0;k<8;k++){ctx.strokeStyle='#e8d8c0';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(cx,70);ctx.quadraticCurveTo(cx+(k-3.5)*30,40,cx+(k-3.5)*40,60);ctx.stroke()}}
+ if(v===6){for(let x=60;x<w;x+=280){rr(x,F-200,160,10,3,'#6a4a2a');rr(x,F-110,160,10,3,'#6a4a2a');rect(x,F-210,8,210,'#6a4a2a');rect(x+152,F-210,8,210,'#6a4a2a');rr(x+10,F-124,140,14,6,'#c8582a')}for(let k=0;k<9;k++){rr(w*.4+k*44,110,36,44,2,'#f4f0e8');rr(w*.4+k*44+3,113,30,30,2,k===8?'#1a1a1a':'#8aa0b8');if(k===8){ctx.strokeStyle='#e8642a';ctx.lineWidth=2;for(let s=0;s<5;s++){ctx.beginPath();ctx.moveTo(w*.4+k*44+4,114+s*6);ctx.lineTo(w*.4+k*44+32,120+s*6);ctx.stroke()}}}}
+ if(v===3){for(let x=100;x<w;x+=260){rr(x-12,F-260,24,220,4,'#3a2414');rr(x-10,F-180,20,14,2,'#e8642a')}}
+ if(v===5){ctx.fillStyle='#eef6ff';ctx.beginPath();ctx.moveTo(0,F);for(let x=0;x<=w;x+=20)ctx.lineTo(x,F-40-140*Math.exp(-Math.pow((x-w/2)/220,2)/2));ctx.lineTo(w,F);ctx.fill()}
+ for(let i=0;i<30;i++){const sx=(i*91+t*.5)%w,sy=(i*53+t*1.3)%F;ctx.fillStyle='rgba(255,255,255,.75)';ctx.fillRect(sx,sy,2,2)}
+ /* the observation window: the field station's one-way glass */
+ const ox=R.D.ow!=null?R.D.ow:w*.5-80;rr(ox-10,F-328,180,120,6,'#6a4a2a');rr(ox-4,F-322,168,108,4,'#2a1a10');rr(ox,F-316,160,100,3,'rgba(6,10,20,.94)');
+ {const PP=typeof GKPROPS!=='undefined'&&GKPROPS[R.name];if(PP&&PP.win){ctx.save();ctx.beginPath();ctx.rect(ox,F-316,160,100);ctx.clip();ctx.globalAlpha=.8;try{PP.win(R,t,ox,F-316)}catch(e){}ctx.fillStyle='rgba(10,20,40,.3)';ctx.fillRect(ox,F-316,160,100);ctx.restore()}}
+ ctx.fillStyle='rgba(255,255,255,.1)';ctx.beginPath();ctx.moveTo(ox+20,F-316);ctx.lineTo(ox+60,F-316);ctx.lineTo(ox+10,F-216);ctx.lineTo(ox,F-216);ctx.fill();sign(ox+80,F-338,'SUITE 4G · FIELD STATION · PENCILS ONLY',7,'rgba(255,200,140,.7)')};
+
+function gkMare(x,t){gkFig(x,FLOOR,{s:1.04,c:'#e8642a',h:'#5a4a3a',hs:'short',skin:'#e8c8b0',eye:'#4a6a8a',rim:'rgba(74,255,154,.6)'});rect(x-14,FLOOR-96,28,4,'#e8e8e8');rr(x+14,FLOOR-74,12,20,3,'#2a2a2a');rect(x+19,FLOOR-88,2,14,'#8a8a8a')}
+const GIRLS=['#7a1a2a','#f4f0e8','#7a1a2a','#f4f0e8','#7a1a2a','#f4f0e8','#7a1a2a','#f4f0e8','#2a2a2a'];
+function gkGirl(i,x,y,s,a){gkFig(x,y,{s:s||.7,c:GIRLS[i%9],h:['#c8582a','#1a1a1a','#e8c060','#5a3a2a','#1a1a1a','#c8a060','#3a2a1a','#e8d8a8','#2a2a2a'][i%9],hs:['long','bob','long','short','curls','bun','long','bob','long'][i%9],a:a==null?1:a,rim:'rgba(255,176,74,.6)'})}
+const MC_MISS=["Mare: \"Wrong. In the woods that gets you killed. Here it just gets you embarrassed.\"","Mare: \"Nope. Count again.\"","Mare: \"Jesus, Archivist. That's not even close.\"","Mare: \"We had a girl who guessed like that. She's fine. She doesn't do statistics anymore.\""];
+
+/* ---------- Wing 7 mechanics ---------- */
+/* RADIO · walk the long tuning dial. The meter climbs near a station; when it comes in clear, transmit the true one. */
+GKM.radio={round(R){R.fq=gkShuf(gkXs(R.opts.length,430,R.w-230))},
+ near(R){const px=gkPx();let b=-1,bd=999;R.fq.forEach((f,i)=>{const o=R.opts[i];if(o.gone||o.bad)return;const d=Math.abs(px-f);if(d<bd){bd=d;b=i}});return{b,bd}},
+ items(R){const{b,bd}=GKM.radio.near(R);if(b<0||bd>34)return[];return[{x:R.fq[b],y:FLOOR-70,act:()=>{try{sfx('dial')}catch(e){}gkPick(R,R.opts[b],R.fq[b],FLOOR-220)}}]},
+ draw(R,t){const{b,bd}=GKM.radio.near(R),sig=b<0?0:Math.max(0,1-bd/160);rr(380,FLOOR-30,R.w-560,16,6,'#2a2a2a');for(let x=400;x<R.w-200;x+=30){rect(x,FLOOR-30,2,(x/30|0)%5===0?14:7,'#e8d8c0')}sign(R.w/2,FLOOR-36,'MHz',8,'#e8d8c0');rr(gkPx()-4,FLOOR-40,8,30,3,'#e8642a');
+  rr(R.w/2-140,110,280,70,8,'#2a2a2a');for(let k=0;k<20;k++)rect(R.w/2-120+k*12,160-(k<sig*20?20:4),8,k<sig*20?20:4,k<sig*20?(k>15?'#e8642a':'#4aff9a'):'#3a3a3a');sign(R.w/2,132,'SIGNAL',9,'#e8d8c0');
+  if(sig<.8){for(let k=0;k<20*(1-sig);k++){ctx.fillStyle=`rgba(255,255,255,${Math.random()*.4})`;ctx.fillRect(R.w/2-130+Math.random()*260,190+Math.random()*60,Math.random()*30,2)}}
+  R.opts.forEach((o,i)=>{if(o.gone){gkCard(R.fq[i],FLOOR-120,120,o.t,'ok',{});return}if(o.bad)return;const d=Math.abs(gkPx()-R.fq[i]);if(d<60){ctx.save();ctx.globalAlpha=Math.max(0,1-d/60);gkCard(R.fq[i],FLOOR-120,130,o.t,d<34?'hot':'idle',{bg:'#f4fff8',fg:'#1a2a1a',edge:'#4aff9a'});ctx.restore()}});
+  if(R.k===0&&!R.misses)sign(R.w/2,FLOOR+20,'walk the dial · when the signal maxes out, the station comes in · tap to transmit the true one',7,'rgba(255,220,180,.85)')}};
+
+/* ICE FISHING · drop your line in a hole, wait for the bite, then reel it in fast */
+GKM.icefish={round(R){R.hx=gkXs(R.opts.length,440,R.w-230);R.line=-1;R.bite=0;R.wt=0},
+ update(R){if(R.line<0)return;if(R.bite>0){R.bite--;if(R.bite===0){R.line=-1;think("It got away. Drop the line again.",1500)}return}if(--R.wt<=0){R.bite=44;try{sfx('tap')}catch(e){}}},
+ items(R){return R.opts.map((o,i)=>o.gone||o.bad?null:{x:R.hx[i],y:FLOOR-60,act:()=>{if(R.line!==i){R.line=i;R.bite=0;R.wt=60+Math.floor(Math.random()*90);try{sfx('spill')}catch(e){}return}if(R.bite<=0){R.line=-1;think("Too soon. You spooked it. Drop the line again.",1600);return}R.line=-1;R.bite=0;try{sfx('cable')}catch(e){}gkPick(R,o,R.hx[i],FLOOR-200)}}).filter(Boolean)},
+ draw(R,t){R.hx.forEach((x,i)=>{const o=R.opts[i];ctx.fillStyle='#0a2a4a';ctx.beginPath();ctx.ellipse(x,FLOOR-4,30,8,0,0,7);ctx.fill();ctx.strokeStyle='#eef6ff';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(x,FLOOR-4,32,9,0,0,7);ctx.stroke();if(o.gone){ctx.fillStyle='#ff9a4a';ctx.beginPath();ctx.ellipse(x+40,FLOOR-10,16,7,0,0,7);ctx.fill()}
+   if(R.line===i){ctx.strokeStyle='#e8e8e8';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(P.x+30,P.y+10);ctx.lineTo(x,FLOOR-6+(R.bite?6:0));ctx.stroke();ctx.fillStyle='#e8642a';ctx.beginPath();ctx.arc(x,FLOOR-8+(R.bite?Math.sin(t*1.2)*5+6:0),4,0,7);ctx.fill();if(R.bite){ctx.save();ctx.globalAlpha=.6+.4*Math.sin(t*.6);sign(x,FLOOR-40,'BITE! TAP!',11,'#e8642a');ctx.restore()}}
+   gkCard(x,FLOOR-150,124,o.t,gkSt(R,o,Math.abs(gkPx()-x)<40),{bg:'#f4faff',fg:'#0a2a4a',edge:'#4ac8ff'})});rect(P.x+20,P.y-10,3,40,'#8a6a4a');
+  if(R.k===0&&!R.misses)sign(R.w/2,FLOOR+22,'tap a hole to drop your line · when it says BITE, tap again fast to reel it in',8,'rgba(255,230,200,.9)')}};
+
+/* CURVE HILL · the snowfield is shaped like a normal curve. Plant your flag at the true answer. */
+GKM.curvehill={round(R){R.mu=R.w/2+40;R.sd=170;R.H=160;R.fx=gkXs(R.opts.length,R.mu-2*R.sd,R.mu+2*R.sd)},
+ h(R,x){return R.H*Math.exp(-Math.pow((x-R.mu)/R.sd,2)/2)},
+ solids(R){const s=[];for(let x=R.mu-3*R.sd;x<R.mu+3*R.sd;x+=10){const h=GKM.curvehill.h(R,x+5);if(h>2)s.push({x,y:FLOOR-h,w:10,h})}return s},
+ items(R){return R.opts.map((o,i)=>o.gone||o.bad?null:{x:R.fx[i],y:FLOOR-GKM.curvehill.h(R,R.fx[i])-40,act:()=>{try{sfx('door')}catch(e){}gkPick(R,o,R.fx[i],FLOOR-GKM.curvehill.h(R,R.fx[i])-120)}}).filter(Boolean)},
+ draw(R,t){ctx.fillStyle='#eef6ff';ctx.beginPath();ctx.moveTo(R.mu-3*R.sd,FLOOR);for(let x=R.mu-3*R.sd;x<=R.mu+3*R.sd;x+=8)ctx.lineTo(x,FLOOR-GKM.curvehill.h(R,x));ctx.lineTo(R.mu+3*R.sd,FLOOR);ctx.fill();ctx.strokeStyle='#bcd8f0';ctx.lineWidth=2;ctx.stroke();
+  [-2,-1,0,1,2].forEach(z=>{const x=R.mu+z*R.sd;rect(x-1,FLOOR-GKM.curvehill.h(R,x),2,GKM.curvehill.h(R,x),'rgba(74,140,200,.35)');sign(x,FLOOR-4,(z>0?'+':'')+z+' SD',7,'#2a5a8a')});sign(R.mu-R.sd*.5,FLOOR-30,'34%',8,'#4a8ac8');sign(R.mu+R.sd*.5,FLOOR-30,'34%',8,'#4a8ac8');sign(R.mu-R.sd*1.5,FLOOR-14,'13.5%',7,'#4a8ac8');sign(R.mu+R.sd*1.5,FLOOR-14,'13.5%',7,'#4a8ac8');
+  R.fx.forEach((x,i)=>{const o=R.opts[i],y=FLOOR-GKM.curvehill.h(R,x);rect(x-1,y-60,3,60,'#5a3a24');ctx.fillStyle=o.gone?'#ffe07a':o.bad?'#5a5a6a':'#e8642a';ctx.beginPath();ctx.moveTo(x+2,y-60);ctx.lineTo(x+30,y-50);ctx.lineTo(x+2,y-40);ctx.fill();gkCard(x,y-90,118,o.t,gkSt(R,o,Math.abs(gkPx()-x)<40),{bg:'#fff8f0',fg:'#2a1a10',edge:'#e8642a'})});
+  if(R.k===0&&!R.misses)sign(R.w/2,FLOOR+22,'climb the curve · plant your flag at the true answer',8,'rgba(255,230,200,.9)')}};
+
+/* reused mechanics get local labels */
+(function(){const d0=GKM.boat.draw;GKM.boat.draw=function(R,t){d0(R,t);if(R.D.boat){rect(R.bx+20,FLOOR-24,70,12,'#c8483a');sign(R.bx+55,FLOOR-14,R.D.boat,7,'#fff4e8')}}})();
+(function(){const d0=GKM.keys.draw;GKM.keys.draw=function(R,t){d0(R,t);if(R.D.doorLabel){const d=R.door;rr(d-44,FLOOR-224,88,60,3,'#5a3a24');sign(d,FLOOR-190,R.D.doorLabel,22,'#ffb04a');rr(d-60,FLOOR-262,120,18,3,'#2a1a10');sign(d,FLOOR-250,R.D.doorSign||'',7,'#ffb04a')}}})();
+
+/* set dressing */
+GKPROPS.gk_rs1a={props(R,t){gkMare(250,t);rr(1100,FLOOR-110,90,70,6,'#2a2a2a');for(let k=0;k<4;k++){ctx.fillStyle='#d8d8d8';ctx.beginPath();ctx.arc(1115+k*20,FLOOR-80,6,0,7);ctx.fill()}},win(R,t,x,y){for(let k=0;k<3;k++){rr(x+20+k*44,y+40,36,50,2,'#e8d8c0');for(let b=0;b<3;b++)rect(x+24+k*44,y+80-b*12-((k+b)%3)*4,8,b*12+((k+b)%3)*4+4,['#e8642a','#4ac8ff','#4aff9a'][b])}}};
+GKPROPS.gk_rs1b={props(R,t){gkMare(250,t);for(let k=0;k<5;k++)gkGirl(k,1040+k*36,FLOOR,.62,.5)},win(R,t,x,y){for(let k=0;k<10;k++){const h=20+((k*37+(k>4?20:0))%30);rect(x+14+k*13,y+90-h,9,h,k<5?'#4ac8ff':'#e8642a')}rect(x+78,y+20,2,70,'#ffe07a')}};
+GKPROPS.gk_rs1c={props(R,t){gkMare(240,t);rr(1100,FLOOR-80,80,10,3,'#5a3a24');rr(1120,FLOOR-100,40,20,3,'#2a2a2a');ctx.fillStyle='#e8642a';ctx.beginPath();ctx.arc(1150,FLOOR-92,3,0,7);ctx.fill();sign(1140,FLOOR-110,'HIDDEN RECORDER',6,'#e8642a')},win(R,t,x,y){gkGirl(1,x+50,y+98,.6);gkGirl(3,x+110,y+98,.6);if((t>>5)%2){ctx.fillStyle='#e8642a';ctx.beginPath();ctx.arc(x+148,y+12,4,0,7);ctx.fill()}}};
+GKPROPS.gk_rs2a={props(R,t){gkMare(250,t);for(let k=0;k<3;k++){rr(1090+k*36,FLOOR-30,30,30,3,'#c8a070')}rr(1180,FLOOR-80,30,80,3,'#e8642a');sign(1195,FLOOR-90,'OUTLIER',6,'#e8642a')},win(R,t,x,y){for(let k=0;k<9;k++){const h=k===8?80:20+(k%3)*8;rect(x+12+k*16,y+92-h,10,h,k===8?'#e8642a':'#4ac8ff')}}};
+GKPROPS.gk_as1a={props(R,t){gkMare(230,t);rr(1160,FLOOR-200,24,160,10,'#f4f0e8');rr(1166,FLOOR-110,12,70,6,'#e8642a');ctx.fillStyle='#e8642a';ctx.beginPath();ctx.arc(1172,FLOOR-40,14,0,7);ctx.fill();for(let k=0;k<8;k++)rect(1186,FLOOR-190+k*18,8,2,'#2a2a2a')},win(R,t,x,y){ctx.fillStyle='#eef6ff';ctx.beginPath();ctx.moveTo(x,y+100);for(let k=0;k<=160;k+=8)ctx.lineTo(x+k,y+100-70*Math.exp(-Math.pow((k-80)/30,2)/2));ctx.lineTo(x+160,y+100);ctx.fill();const sx=x+((t*.6)%160);ctx.fillStyle='#e8642a';ctx.fillRect(sx-4,y+100-70*Math.exp(-Math.pow((sx-x-80)/30,2)/2)-8,8,8)}};
+GKPROPS.gk_as1b={props(R,t){gkMare(240,t);for(let k=0;k<9;k++){rr(1030+k*20,FLOOR-30-k%3*6,16,30+k%3*6,2,'#f4f0e8');sign(1038+k*20,FLOOR-36-k%3*6,String(k+1),6,'#2a2a2a')}sign(1110,FLOOR-70,'STANINES',7,'#ffb04a')},win(R,t,x,y){gkGirl(5,x+80,y+98,.6);rr(x+100,y+60,20,26,2,'#f4f0e8')}};
+GKPROPS.gk_as2a={props(R,t){gkMare(240,t);for(let k=0;k<9;k++)rr(1000+k*22,FLOOR-120,18,24,2,k===8?'#1a1a1a':'#f4f0e8')},win(R,t,x,y){for(let k=0;k<9;k++)gkGirl(k,x+10+k*17,y+98,.32,k===8?.3:1)}};
+GKPROPS.gk_as2b={props(R,t){gkMare(250,t);rr(1080,FLOOR-160,140,100,4,'#f4f0e8');ctx.strokeStyle='#e8642a';ctx.lineWidth=2;ctx.beginPath();for(let k=0;k<=130;k+=5)ctx.lineTo(1085+k,FLOOR-70-80/(1+Math.exp(-(k-65)/12)));ctx.stroke();sign(1150,FLOOR-168,'ITEM CURVE · ITEM 9',6,'#2a2a2a')},win(R,t,x,y){ctx.fillStyle='#0a2a4a';ctx.fillRect(x,y+70,160,30);for(let k=0;k<3;k++){ctx.fillStyle='#eef6ff';ctx.beginPath();ctx.ellipse(x+30+k*50,y+80,14,4,0,0,7);ctx.fill()}gkGirl(8,x+130,y+70,.4,.5)}};
+
+function w7(ch,o){return Object.assign({ch,bg:'camp',w:1300,c0:'#0c1a3a',c1:'#081020',pk:'#e8f0ff',door:'#e8642a',ban:'#8a3a1a',miss:MC_MISS},o)}
+GKR.rs1=[
+ gkRoom(w7('rs1',{name:'gk_rs1a',v:1,mech:'radio',src:['patchbay'],title:'The Ranger Station',
+  card:"Suite 4G, the field station. Camp Tamarack, 1996: nine girls, three days of wilderness research, and a blizzard that made it nineteen. Mare Calder was one of them. She still runs the old ham radio.",
+  hints:["Walk along the long tuning dial on the floor. The signal meter climbs as you get close to a station.","When a station comes in clear, read it and tap to transmit if it's the true answer."],
+  th:[[140,"Static, then a voice: \"Tamarack base. If anyone's still listening, it's day nineteen.\" The tape is from 1996."],[720,"A topographic map of Tamarack Lake. Someone circled a cabin in red and wrote NINE in the margin."]],
+  greet:[300,0,"Mare, over the radio: \"You're the Archivist? Great. You're the first person in thirty years to actually look at our data. Tune in. Don't fuck it up.\""],
+  learn:"ANOVA compares 3+ group means (one-way: one factor; two-way: two factors plus their interaction, where one factor's effect depends on the other). Chi-square compares observed vs. expected frequencies in categories (nominal data). t-tests compare two means.",
+  xq:[{q:"The Institute compared resilience scores across four cabins. Which test?",o:["One-way ANOVA","Independent t-test","Chi-square","Pearson r"],w:"Three or more group means on one factor: one-way ANOVA. Two groups: t-test."},
+   {q:"An ANOVA is significant across four cabins. What tells you WHICH cabins differ?",o:["A post hoc test, like Tukey's HSD","A second ANOVA","Chi-square","Cronbach's alpha"],w:"ANOVA says somewhere there's a difference; post hoc tests find where."},
+   {q:"Researchers count how many girls chose each of three shelters. Which test fits?",o:["Chi-square goodness of fit","Paired t-test","ANCOVA","Regression"],w:"Counts in categories (nominal): chi-square."}],
+  close:"The last station comes in. It's not 1996. It's a woman's voice, now, saying: \"Tell the Archivist I'm parked outside. Tell her I'll wait.\"",
+  end:"Mare: \"That's not one of ours. Our radios don't pick up 2026. I don't know whose voice that was. You do, though. Don't you.\""})),
+ gkRoom(w7('rs1',{name:'gk_rs1b',v:3,mech:'rings',src:['fourrooms'],title:'The Felled Pine',
+  card:"On day eleven the girls cut down a pine for firewood. The Institute's researchers counted its rings and logged them with the data, because they logged everything.",
+  hints:["Crank the beetle to a ring with the lever, then tap the stump to count it.","IN ORDER rounds count the first one first."],
+  th:[[150,"A trail blaze on every tree, rust orange. The Institute painted them. One tree has nine blazes instead of one."]],
+  greet:[300,0,"Mare: \"Same girls, measured every day for nineteen days. Then every year for thirty. Guess what kind of study that is, Archivist.\""],
+  learn:"Longitudinal: same people over time. Cross-sectional: different ages at one time. Interrupted time-series: many measurements before and after an intervention. Single-case designs: AB, ABAB (reversal/withdrawal), multiple baseline.",
+  xq:[{q:"Researchers compare 10-, 15- and 20-year-olds at the same moment. This is...",o:["Cross-sectional","Longitudinal","Time-series","Single-case"],w:"Different people of different ages at one point in time: cross-sectional."},
+   {q:"A major threat to longitudinal studies is...",o:["Attrition (participants dropping out)","Regression to the mean only","Too few measurements","Random assignment"],w:"Attrition: people move, quit, or can't be found."},
+   {q:"In a multiple-baseline design, the treatment is...",o:["Introduced at different times across behaviors, settings or people","Withdrawn and reintroduced","Never introduced","Given to everyone at once"],w:"Staggered starts show it's the treatment causing change, without withdrawal."}],
+  close:"The beetle stops on the outermost ring. The bark is carved: NINE OF US. EIGHT IN THE REPORT.",
+  end:"Mare: \"Thirty years, every single one of us measured every single year. Except one. She just stopped coming back.\""})),
+ gkRoom(w7('rs1',{name:'gk_rs1c',v:2,mech:'icefish',src:['signaldesk'],title:'The Frozen Lake',
+  card:"Tamarack Lake, frozen solid by day seven. The girls ice-fished to eat, and the researchers watched from a blind on the shore, hiding the recorder so the girls wouldn't act differently.",
+  hints:["Tap a hole to drop your line. When it says BITE, tap the same hole again quickly.","Too early and the fish gets spooked. Too late and it swims off."],
+  th:[[150,"The aurora over the ice. Green, then magenta, then green. One of the girls said it looked like a camera flash going off in slow motion."]],
+  greet:[300,0,"Mare: \"We knew they were watching. Of course we did. You act different when you know. We all acted like heroes for the cameras.\""],
+  learn:"Reactivity (the Hawthorne effect): people change when they know they're observed, so researchers use unobtrusive measures. Demand characteristics: participants guess the purpose and act accordingly. Double-blind designs stop experimenter expectancy effects.",
+  xq:[{q:"The researchers expected the girls from Cabin 1 to cope better, and rated them higher. This is...",o:["Experimenter expectancy (Rosenthal) effect","The Hawthorne effect","Regression to the mean","Attrition"],w:"Researcher expectations bias results; double-blind designs control it."},
+   {q:"A placebo group mainly controls for...",o:["Participants' expectations of improvement","Researcher bias only","Attrition","History effects"],w:"Placebo controls for the belief that you're being treated."},
+   {q:"The John Henry effect is when...",o:["The control group works harder to outperform the treatment group","Participants improve because they're observed","Scores drift toward the mean","Treatment spreads to the control group"],w:"Control participants try harder to compete (compensatory rivalry)."}],
+  close:"The last fish comes up on your line. Tied to its tail with fishing wire: a laminated test booklet cover. PARTICIPANT 9. The name field has been scratched out.",
+  end:"Mare: \"Participant nine. She caught more fish than any of us. That's not in the report either.\""}))];
+GKR.rs2=[
+ gkRoom(w7('rs2',{name:'gk_rs2a',v:2,mech:'boat',boat:'CANOE',src:['voshearing'],title:'The Canoe Crossing',
+  card:"Day nineteen. The thaw. The girls paddled across Tamarack Lake to the ranger station to get help. One girl did most of the paddling. Her heart rate is so high in the data that the researchers called it an outlier and threw it out.",
+  hints:["Wait at the dock for the canoe, hop in, and ride it out. Tap the true lantern buoy from the boat.","Falling in just puts you back on the dock."],
+  th:[[160,"The data from day nineteen: eight normal heart rates and one off the charts. The researchers drew a red line through it."]],
+  greet:[300,0,"Mare: \"They deleted her heart rate because it messed up their average. That's what you do with outliers, right? You just make them disappear?\""],
+  learn:"With outliers or skew, report the median and IQR (they resist extreme scores). With normal data, report the mean and SD. Spearman's rho correlates ordinal (ranked) data; Pearson's r correlates interval/ratio data.",
+  xq:[{q:"Heart rates: 70, 72, 74, 75, 190. Which value is pulled most by the 190?",o:["The mean","The median","The mode","The interquartile range"],w:"The mean is sensitive to extreme scores; the median is resistant."},
+   {q:"The range of a distribution is...",o:["Highest score minus lowest score","The middle score","Average distance from the mean","The most frequent score"],w:"Range is crude because one outlier changes it completely."},
+   {q:"Variance is...",o:["The standard deviation squared","The square root of the SD","The mean of the scores","The difference between the median and mode"],w:"SD is the square root of the variance."}],
+  close:"You reach the far shore. The ranger station's logbook is open on a stump. Day nineteen, rescue time 4:17 a.m. Rescued by: one name, written in a girl's careful handwriting. SAM.",
+  end:"Mare: \"Sam got us out. Sam always gets people out. She paddled until her hands bled, and they called her an outlier.\""}))];
+GKR.as1=[
+ gkRoom(w7('as1',{name:'gk_as1a',v:5,mech:'curvehill',src:['report9'],title:'The Bell Curve Hill',
+  card:"The sledding hill behind Cabin 9, shaped by thirty years of wind into an almost perfect normal curve. The researchers liked it so much they used it to teach the girls their test scores.",
+  hints:["Climb the curve and tap the flag with the true answer.","The SD marks at the bottom of the hill help."],
+  th:[[150,"Flags in the snow at every standard deviation. Someone's planted a ninth flag way out at +3, alone."]],
+  greet:[300,0,"Mare: \"Sixty-eight percent of us stood in the middle, Archivist. One of us was out on the tail by herself. Guess who.\""],
+  learn:"Normal curve: about 68% within ±1 SD, 95% within ±2, 99.7% within ±3. z = (X − M) / SD. T-scores have a mean of 50 and SD of 10. A percentile rank of 84 is about +1 SD. SEM bands: ±1 SEM is about 68%, ±2 SEM about 95% confidence.",
+  xq:[{q:"Mean 80, SD 5. Participant 9 scored 95. What's her z-score?",o:["+3.0","+1.5","+2.0","+15"],w:"z = (95 − 80) / 5 = 3. She's three SDs above the mean."},
+   {q:"A T-score of 40 is how far from the mean?",o:["1 SD below","1 SD above","2 SDs below","At the mean"],w:"T: mean 50, SD 10. 40 is one SD below."},
+   {q:"About what percentile is a z-score of −1?",o:["16th","34th","50th","2nd"],w:"−1 SD sits at about the 16th percentile (50 − 34)."}],
+  close:"You plant the last flag. From the top of the hill you can see the whole lake, the cabins, and far off past the trees, a city. A building on 4th Street with one lit window on the fourth floor.",
+  end:"Mare: \"You can see the Institute from up there. We used to stand on that hill and wave at it. We never knew who was waving back.\""})),
+ gkRoom(w7('as1',{name:'gk_as1b',v:1,mech:'radio',src:['curvegarden'],title:'The Night Frequency',
+  card:"The ranger station at midnight. Mare tunes in to the old research frequency. The girls' scores are still being read out, on a loop, in a researcher's flat voice.",
+  hints:["Walk the dial until the signal maxes out. Read the station and transmit the true one.","Stations are hidden. Follow the meter."],
+  th:[[160,"\"Participant three, stanine five. Participant four, stanine six. Participant nine...\" Static every time."]],
+  greet:[300,0,"Mare: \"They read our scores on the radio like a weather report. Stanines. Like we were snow.\""],
+  learn:"Stanines run 1 to 9 with a mean of 5 (SD about 2). z-scores: mean 0, SD 1. As the predictor-criterion correlation rises, the standard error of estimate shrinks (narrower prediction band).",
+  xq:[{q:"Which standard score has a mean of 100 and an SD of 15?",o:["Deviation IQ","T-score","Stanine","z-score"],w:"Deviation IQ: 100/15. T: 50/10. Stanine: 5/2. z: 0/1."},
+   {q:"A stanine of 9 means the score is...",o:["In the top 4% or so","Exactly average","Below the mean","At the 50th percentile"],w:"Stanine 9 covers roughly the top 4%."},
+   {q:"Normal curve equivalents (NCEs) have a mean of...",o:["50, with an SD of 21.06","100, with an SD of 15","5, with an SD of 2","0, with an SD of 1"],w:"NCEs stretch 1 to 99 with mean 50 and SD 21.06."}],
+  close:"The loop reaches participant nine and, for the first time in thirty years, the static clears. \"Participant nine: stanine nine. Recommend: continued observation. Indefinitely.\"",
+  end:"Mare: \"Indefinitely. They kept observing her. Is that what you're doing up there, Archivist? Observing? Indefinitely?\""}))];
+GKR.as2=[
+ gkRoom(w7('as2',{name:'gk_as2a',v:6,mech:'keys',doorLabel:'9',doorSign:'CABIN 9 · RESEARCHERS ONLY',src:['historyhall'],title:'Cabin 9',
+  card:"Cabin 9, where two researchers rated the girls' behavior every night and argued about the scores. Nine polaroids over the bunk. One face is scratched out with a key.",
+  hints:["Take a key off the rack and try it in the Cabin 9 door.","A wrong key jams. Take another."],
+  th:[[160,"Two rating sheets for the same girl, the same night. One says 'withdrawn'. One says 'focused'. They agreed less than half the time."]],
+  greet:[300,0,"Mare: \"Two researchers watched us every night. They never once agreed. One of them thought participant nine was the healthiest of us. The other one thought she should never leave.\""],
+  learn:"Inter-rater reliability: agreement between observers. Cohen's kappa corrects agreement for chance with categorical ratings. A ceiling effect means a test is too easy (scores bunch at the top); a floor effect means it's too hard.",
+  xq:[{q:"A test-retest reliability of .90 means...",o:["Scores are very stable over time","90% of items are valid","The test is 90% accurate","90% of people pass"],w:"Reliability coefficients range 0 to 1; .90 is high stability."},
+   {q:"Internal consistency for a test with right/wrong items is often measured with...",o:["KR-20","Cohen's kappa","Test-retest","Spearman's rho"],w:"KR-20 for dichotomous items; Cronbach's alpha for multi-point items."},
+   {q:"Reliability is necessary for validity, but...",o:["Not sufficient","Not related","The same thing","Only for norm-referenced tests"],w:"A test can be consistent but measure the wrong thing."}],
+  close:"The last key opens Cabin 9. Inside, on the researchers' desk: a stack of rating sheets, thirty years tall. The top one is dated tonight. Subject: ARCHIVIST.",
+  end:"Mare: \"They're still rating someone, Archivist. Tonight. Right now. Two observers. Guess who.\""})),
+ gkRoom(w7('as2',{name:'gk_as2b',v:2,mech:'icefish',src:['courtwall'],title:'The Last Hole in the Ice',
+  card:"The lake, thirty years later. Mare comes out here every winter and fishes the same hole. She says the test the Institute gave them was built wrong, and she can prove it item by item.",
+  hints:["Drop your line in a hole, wait for BITE, then tap again fast.","Each hole has its own answer."],
+  th:[[160,"Item 9 on the Tamarack resilience test: 100% of the girls answered it 'correctly'. Mare says that's not a good item. That's a gift."]],
+  greet:[300,0,"Mare: \"Item difficulty, item discrimination, Archivist. A good test tells people apart. Theirs was rigged to say we were fine.\""],
+  learn:"Item response theory: on an item characteristic curve, 'a' is discrimination (slope) and 'b' is difficulty (location). Content validity: items match the domain. Item difficulty p = proportion correct (p = .90 is easy). Discrimination index: high scorers get it right more than low scorers.",
+  xq:[{q:"An item that high scorers miss MORE often than low scorers has...",o:["Negative discrimination","High difficulty","Perfect content validity","A ceiling effect"],w:"Negative discrimination flags a flawed item."},
+   {q:"The ideal item difficulty for telling people apart is around...",o:["p = .50","p = .95","p = .05","p = 1.00"],w:"Middle-difficulty items discriminate best (adjusted upward for guessing)."},
+   {q:"Construct validity is shown when a test...",o:["Correlates with related measures and not with unrelated ones","Looks right to test-takers","Covers all the content","Predicts a future criterion only"],w:"Convergent and discriminant evidence (multitrait-multimethod) support construct validity."}],
+  close:"Your last catch isn't a fish. It's a waterproof bag. Inside: participant nine's real scores, never filed. And a photo of nine girls, every face visible. The ninth one is Sam, sixteen years old, grinning.",
+  end:"Mare: \"Sam. She's been looking for you for three years, Archivist. She found all of us in nineteen days. Let her find you.\""}))];
+
+GK_CALLERS[7]={who:'Mare Calder',tag:'TAMARACK BASE · 146.52 MHz',open:["Tamarack base to Archivist. Over.","It's Mare. Radio's acting up, so talk fast. Over.","Archivist, come in. One question. Over."],
+ arc:["Tamarack base to the Archivist. This is Mare Calder. Somebody finally pulled our tapes. Took you long enough. Over.","We were sixteen. They told us three days. It snowed for nineteen. Nobody came. Nobody but the people with clipboards. Over.","There's a ninth girl in my memories and an eighth girl in their report. One of those is lying. Over.","I dream about the lake every night. In the dream someone's on the far shore, waving a flashlight. Same person every time. Over.","Your friend Sam called the station. She's looking for you. She said you'd stopped answering everyone. That's how it starts, Archivist. That's exactly how it starts. Over.","Listen to me. We got out because someone paddled until her hands bled. Someone's paddling for you right now. Get in the boat. Over and out."]};
+
+/* Tamarack chapter endings */
+function gkCampBg(t){const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0c1a3a');g.addColorStop(1,'#2a4a7a');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);for(let k=0;k<3;k++){ctx.save();ctx.globalAlpha=.25;ctx.strokeStyle=k%2?'#ff4ac8':'#4aff9a';ctx.lineWidth=30;ctx.beginPath();for(let x=0;x<=W;x+=30)ctx.lineTo(x,70+k*34+Math.sin(x*.006+t*.01+k)*30);ctx.stroke();ctx.restore()}ctx.fillStyle='#eef6ff';ctx.fillRect(0,H-90,W,90)}
+GKEND.rs1={title:'Suite 4G · Day nineteen',scene(t,e){gkCampBg(t);for(let k=0;k<9;k++){const show=e>40+k*24;if(!show)continue;gkGirl(k,W/2-240+k*60,H-90,.9,k===8?Math.max(.15,1-(e-260)/120):1)}},
+ lines:["Nine girls stand on the shore of Tamarack Lake on day nineteen, waiting for the boat.","The researchers' photo shows eight. They cropped the ninth.","MARE: \"We were all there, Archivist. Every one of us. Don't let them tell you who counts.\""]};
+GKEND.rs2={title:'Suite 4G · The thaw',scene(t,e){gkCampBg(t);ctx.fillStyle='#1a5a8a';ctx.fillRect(0,H-90,W,90);const bx=80+Math.min(W-260,e*1.6);ctx.fillStyle='#c8483a';ctx.beginPath();ctx.moveTo(bx-70,H-90);ctx.lineTo(bx+70,H-90);ctx.lineTo(bx+50,H-70);ctx.lineTo(bx-50,H-70);ctx.fill();gkGirl(8,bx,H-90,.8);ctx.strokeStyle='#8a6a4a';ctx.lineWidth=4;const pa=Math.sin(e*.2);ctx.beginPath();ctx.moveTo(bx+10,H-130);ctx.lineTo(bx+40+pa*20,H-70);ctx.stroke()},
+ lines:["Sam paddles the canoe across the thawing lake alone, at 4:17 in the morning, to get help.","The data calls her heart rate an outlier and deletes it.","4:17: Some things are supposed to be off the charts. Like how hard someone tries to reach you."]};
+GKEND.as1={title:'Suite 4G · The hill',scene(t,e){gkCampBg(t);ctx.fillStyle='#eef6ff';ctx.beginPath();ctx.moveTo(0,H);for(let x=0;x<=W;x+=10)ctx.lineTo(x,H-80-180*Math.exp(-Math.pow((x-W/2)/170,2)/2));ctx.lineTo(W,H);ctx.fill();const fx=W/2+3*170;if(e>120){rect(fx-1,H-150,3,70,'#5a3a24');ctx.fillStyle='#e8642a';ctx.beginPath();ctx.moveTo(fx+2,H-150);ctx.lineTo(fx+30,H-140);ctx.lineTo(fx+2,H-130);ctx.fill()}if(e>220){rr(W-120,120,60,90,3,'#2a2a3a');rr(W-110,130,14,14,2,'#ffb04a')}},
+ lines:["One flag stands alone far out on the right tail of the curve. Plus three.","Past it, over the trees, the lit window of the Institute.","MARE: \"Plus three is rare, Archivist. It's not broken. It's just rare. There's a difference.\""]};
+GKEND.as2={title:'Suite 4G · The ninth girl',scene(t,e){gkCampBg(t);rr(W/2-260,110,520,250,4,'#f4f0e8');for(let k=0;k<9;k++){const x=W/2-220+k*55;rr(x-22,140,44,60,2,'#8aa0b8');gkGirl(k,x,196,.42)}sign(W/2,240,'TAMARACK 1996 · ALL NINE',12,'#2a2a3a');if(e>200)sign(W/2,290,'#9: SAM',16,'#e8642a')},
+ lines:["The real photo. Nine girls on the dock, arms around each other.","The ninth girl is Sam. She's been finding people her whole life.","MARE: \"She's in the lobby downstairs, Archivist. She's been there all night. Go.\""]};
 
 for(const k in GK_CALLERS)ARC[GK_CALLERS[k].who]=GK_CALLERS[k].arc;
 /*GK-END*/
