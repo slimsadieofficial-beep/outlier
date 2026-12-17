@@ -103,7 +103,7 @@ gazeStealth:{w:1700,tip:'Something watches from the ceiling. In its light, stand
   beam(R){const a=Math.sin(R.tk*(R.p.speed||.012))*0.95,F=K().FLOOR;return{a,c:R.ex+Math.tan(a)*(F-60),hw:90+Math.abs(Math.tan(a))*40}},
   lit(R,x){const b=this.beam(R);return Math.abs(x-b.c)<b.hw},
   items(R){return Array.from({length:R.n},(_,j)=>({x:lay(R,j),y:K().FLOOR-110,act:()=>{if(this.lit(R,lay(R,j))){this.catch(R);return}R.choose(j)}}))},
-  catch(R){const k=K();R.seen=70;k.sfx('wrong');k.think('Seen. It pushed you back. Freeze while the light is on you.',2600);k.P.x=Math.max(R.spawn,k.P.x-240);k.P.vx=0},
+  catch(R){const k=K();R.seen=70;k.sfx('rattle');k.think('Seen. It pushed you back. Freeze while the light is on you.',2600);k.P.x=Math.max(R.spawn,k.P.x-240);k.P.vx=0},
   update(R){const P=K().P;R.tk=(R.tk||0)+1;if(R.seen>0){R.seen--;return}if(P.vx&&this.lit(R,P.x+11))this.catch(R)},
   mid(R,t){const F=K().FLOOR,b=this.beam(R),ctx=K().ctx;
     for(let j=0;j<R.n;j++){const x=lay(R,j);fillR(x-30,F-70,60,70,'#3b3f48');fillR(x-38,F-78,76,10,'#565c68');ctx.fillStyle=R.got(j)?'rgba(255,255,255,.1)':hex(R.acc,.5);ctx.beginPath();ctx.moveTo(x-26,F-78);ctx.lineTo(x,F-150);ctx.lineTo(x+26,F-78);ctx.fill()}
@@ -139,7 +139,7 @@ mirrorStep:{w:1600,tip:"The answers are on the other side of the glass. You can'
 cadenceKnock:{w:1600,tip:'A pulse moves through the floor. Knock on a door three times, each on the pulse, to open it.',
   init(R){R.bt=0;R.kc=Array(R.n).fill(0);R.last=-1},
   items(R){return Array.from({length:R.n},(_,j)=>({x:lay(R,j),y:K().FLOOR-90,act:()=>{const per=R.p.beat||64,ph=R.bt%per,on=ph<12||ph>per-12;
-    if(R.last!==j){R.kc.fill(0);R.last=j}if(!on){R.kc[j]=0;K().sfx('wrong');K().think('Off the pulse. Listen, then knock.',1800);return}
+    if(R.last!==j){R.kc.fill(0);R.last=j}if(!on){R.kc[j]=0;K().sfx('rattle');K().think('Off the pulse. Listen, then knock.',1800);return}
     R.kc[j]++;K().sfx('knock');if(R.kc[j]>=3){R.kc.fill(0);R.choose(j)}}}))},
   update(R){R.bt++},
   mid(R,t){const F=K().FLOOR,per=R.p.beat||64,ph=(R.bt%per)/per,ctx=K().ctx;
@@ -386,7 +386,7 @@ function build(orig,wing,ch){const SK=KEY(orig.name,ch),cfg=DATA[SK],M=B[cfg.beh
       if(this.mode==='multi'){if(p.ok){this.prog.push(j);k.sfx('lock');k.think(p.why||'Yes. Keep going.',2600);if(this.prog.length>=this.k)this.win();return true}this.lose(p);this.prog=[];return false}
       if(p.n===this.prog.length){this.prog.push(j);k.sfx('lever');if(this.prog.length>=this.n)this.win();return true}this.lose(p,'Out of order. '+(this.Q().n||'Start again from the first.'));this.prog=[];return false},
     win(){const q=this.Q();k.sfx('lock');this.r++;if(this.r>=cfg.rounds.length)this.solve();else{k.think(q.w||'Yes.',7000);this.lock=80}},
-    lose(p,txt){k.missed(.6);k.sfx('wrong');k.think(txt||((p&&p.why?p.why+' ':'Defensible. Not the best. ')+(this.Q().n||'')),7000)},
+    lose(p,txt){k.missed(.6);k.sfx('rattle');k.think(txt||((p&&p.why?p.why+' ':'Defensible. Not the best. ')+(this.Q().n||'')),7000)},
     solve(){this.solved=true;this.lock=0;k.save.run['svr_'+SK]=1;k.persist();(k.SKIPFILES[this.name]||[]).forEach(id=>{try{k.unlock(id)}catch(e){}});
       M.onSolve&&M.onSolve(this);const w=cfg.w||this.Q().w;k.think(w||'The room settles. The door is open.',9500)},
     exitOpen(){return this.solved},
