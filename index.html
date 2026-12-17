@@ -373,7 +373,7 @@ details.say{margin-top:8px;border:1px dashed rgba(214,51,108,.6);border-radius:1
 <div id="settings" class="ov" hidden>
   <div class="jtop"><h2>Settings</h2><button class="btn" id="sSkip">Skip this room</button><button class="btn" id="sClose">Done</button></div>
   <div id="slist"></div>
-  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 135</span></div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 136</span></div>
 </div>
 <div id="rotate" class="ov" hidden>
   <svg viewBox="0 0 48 48"><rect x="15" y="6" width="18" height="36" rx="3"/><path d="M22 37h4"/></svg>
@@ -6964,14 +6964,21 @@ const PINS=[
   q:{say:"Eight chairs, stacked. The group's last stage in Tuckman's 1977 update?",opts:[{k:'Recall',t:"Adjourning",ok:1,resp:"The string pulls tight.",why:"Forming, storming, norming, performing, adjourning."},{k:'Recall',t:"Performing",why:"Performing is the working stage, before the ending."},{k:'Recall',t:"Norming",why:"Norming is when cohesion and norms form."}]}},
  {k:'case',w:'The Case Files',ids:['dx7'],x:640,y:455,c:"Seven case files. Under PATIENT, every one says HALE.",
   q:{say:"Which diagnosis needs only one manic episode?",opts:[{k:'Recall',t:"Bipolar I disorder",ok:1,resp:"The string pulls tight.",why:"One manic episode is enough. Depression isn't required."},{k:'Recall',t:"Bipolar II disorder",why:"Bipolar II never has a full manic episode."},{k:'Recall',t:"Cyclothymic disorder",why:"Cyclothymia never reaches a full episode."}]}}];
+const BOARDSCENE=["Eight strings. Eight cases. Every one of them runs to the same file in the center.","The name on Case #0 was never a patient's. HALE. Move the letters around and it reads HEAL.","The one-way glass was never hiding a stranger. It was supervision. Every case was practice. Every client was a piece of what you'll carry into that exam.","And every stopped clock in the Institute reads the same time. 4:17. Four. Seventeen. April 17. It was never a time. It was a date."];
+function boardScene(){try{if(mode!=='play')return;const el=$('spq');if(!el||!el.hidden)return;paused=true;$('pad').hidden=true;el.hidden=false;let k=0;
+ const show=()=>{el.innerHTML=`<div class="spqbox" style="background:#120c08;border-color:#c0203f"><p class="spqk" style="color:#ff8a9a">CASE #0 · THE CENTER FILE</p><p class="spqp" style="font-size:1.15em;line-height:1.5;min-height:5em">${BOARDSCENE[k]}</p><div style="text-align:center"><button class="btn main" id="bsGo">${k<BOARDSCENE.length-1?'Keep reading':'Close the file'}</button></div></div>`;try{sfx(k===BOARDSCENE.length-1?'stinger':'page')}catch(e){}
+  $('bsGo').onclick=()=>{k++;if(k<BOARDSCENE.length)show();else{el.hidden=true;el.innerHTML='';save.boardSeen=1;persist();paused=false;$('pad').hidden=false;setTimeout(boardNext,400)}}};show()}catch(e){boardNext()}}
+function boardNext(){try{if(mode!=='play')return;const d=daysLeft(),el=$('spq');if(!el||!el.hidden)return;paused=true;$('pad').hidden=true;el.hidden=false;
+ el.innerHTML=`<div class="spqbox"><p class="spqk">CASE #0 · THE CASE BOARD</p><p class="spqp">${d>0?`Every string is tied. What they point to is waiting in the Exam Room, and it only opens on April 17, once every chapter is finished.<br><br><b>${d} chapter${d===1?'':'s'} still open.</b> Finish ${d===1?'it':'them'} from the map and the Exam Room opens.`:`Every string is tied and every chapter is closed. It's April 17.`}</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px"><button class="btn main" id="bnGo">${d>0?'Back to the map':'Enter the Exam Room'}</button><button class="btn" id="bnStay">Stay at the board</button></div></div>`;
+ const close=()=>{el.hidden=true;el.innerHTML='';paused=false;$('pad').hidden=false};$('bnStay').onclick=close;$('bnGo').onclick=()=>{close();if(d>0)showHub();else{const i=CHAPTERS.findIndex(c=>c.id==='fin');fadeTo(()=>startChapter(i,0,true))}}}catch(e){}}
 const BOARDDONE="Every string runs to the same place: not a person, a room. The one behind the one-way glass. Case #0 isn't about a patient. It's about the room itself.";
 const ROOMSB=[{ name:'caseboard',noplayer:1,w:960,c0:'#2a1e14',c1:'#120c08',spawn:60,card:"THE CASE BOARD. Every wing leaves a pin. Tap a pin, prove you remember, and the red string ties it to the center.",
   hints:["Tap a pin (or use left/right and the hand button). Answer its question to tie it to the center.","Pins unlock when you finish that wing's last chapter.","When every pin is tied, read the center file again."],
-  init(){save.board=save.board||{};this.sel=0},
+  init(){save.board=save.board||{};this.sel=0;if(PINS.every(q=>save.board[q.k])){const me=this;setTimeout(()=>{if(room===me)(save.boardSeen?boardNext:boardScene)()},2500)}},
   open(p){return !!save.boardTest||p.ids.some(id=>save.done&&save.done[id])},
-  tap(gx,gy){if(gx>730&&gy>490){save.boardTest=1;persist();think("Test mode: every pin is unlocked.",3000);return}if(Math.abs(gx-480)<80&&Math.abs(gy-285)<70){const n=PINS.filter(p=>save.board[p.k]).length;think(n>=8?BOARDDONE:"The center file. Case #0. "+n+" of 8 strings tied.",7000);return}PINS.forEach((p,i)=>{if(Math.abs(gx-p.x)<80&&Math.abs(gy-p.y)<45){this.sel=i;this.use(i)}})},
+  tap(gx,gy){if(gx>730&&gy>490){save.boardTest=1;persist();think("Test mode: every pin is unlocked.",3000);return}if(Math.abs(gx-480)<80&&Math.abs(gy-285)<70){const n=PINS.filter(p=>save.board[p.k]).length;think(n>=8?BOARDDONE:"The center file. Case #0. "+n+" of 8 strings tied.",7000);if(n>=8)setTimeout(save.boardSeen?boardNext:boardScene,6000);return}PINS.forEach((p,i)=>{if(Math.abs(gx-p.x)<80&&Math.abs(gy-p.y)<45){this.sel=i;this.use(i)}})},
   use(i){const p=PINS[i];if(!this.open(p)){think("Locked. Finish "+p.w+" to pin this one.",3500);return}if(save.board[p.k]){think(p.c,7000);return}
-    openSession({who:p.w+": "+p.c,rounds:[p.q],done:()=>{save.board[p.k]=1;persist();setTimeout(()=>think(PINS.every(q=>save.board[q.k])?BOARDDONE:p.c,8000),300)}})},
+    openSession({who:p.w+": "+p.c,rounds:[p.q],done:()=>{save.board[p.k]=1;persist();setTimeout(()=>think(PINS.every(q=>save.board[q.k])?BOARDDONE:p.c,8000),300);if(PINS.every(q=>save.board[q.k]))setTimeout(boardScene,8800)}})},
   items(){return[{x:P.x+11,y:FLOOR-100,act:()=>this.use(this.sel)}]},
   update(){arcadeFreeze();if(keyEdge(this,'left'))this.sel=(this.sel+7)%8;if(keyEdge(this,'right'))this.sel=(this.sel+1)%8},
   solids(){return solidsOf([[0,960]])},
@@ -7045,6 +7052,19 @@ const MIRROR_RIDDLES={
 };
 function svSpot(){const h=svHash(room.name);return{x:Math.min(room.w-120,140+h%Math.max(200,room.w-320)),k:h%4}}
 function svItem(){if(!SV||room.noplayer||room.btg)return null;save.sv=save.sv||{found:{},gate:{}};if(save.sv.found[room.name])return null;const s=svSpot();return{x:s.x,y:FLOOR-40,act:()=>{save.sv.found[room.name]=1;persist();btgPhone('mirror_complete');const ro=window.SVR&&SVR.cfgFor(room)&&SVR.cfgFor(room).redObject,rr=[].concat(ro||[],MIRROR_RIDDLES[room.name]||(window.SVR&&SVR.riddles(room.name))||[]);if(rr&&rr.length){let d=0;rr.forEach((r,i)=>{const t=(i?(ro&&i===1?"Then, from the glass: ":""):"Something that wasn't here last time. "+(ro?"":"It speaks backwards from the glass: "))+r,rn=room.name;setTimeout(()=>{if(room&&room.name===rn)think(t,8000)},d);d+=Math.max(8000,2800+t.length*62)+500})}else think("Something that wasn't here last time. "+SVLINES[svHash(room.name+'l')%SVLINES.length],8000)}}}
+/* Glass: bring back the end-of-room talk (second viewing) where Outlier had one */
+function svOrigSess(R){try{if(!SV||!R||R.btg||R.gl||R.noplayer)return null;const C=CHAPTERS[chI];if(!C||!C.rooms)return null;const o=C.rooms.find(r=>r&&r.name===R.name);if(!o||o===R)return null;
+  if(o.sess&&o.sess.rounds&&o.sess.rounds.length)return{who:o.sess.who,rounds:o.sess.rounds};
+  if(o.dsm){const K=CASES.find(c=>c.rooms[2]===o.name);const L=K&&K.line;if(L&&L.final&&L.final.length)return{who:L.who,rounds:L.final}}}catch(e){}return null}
+function svSessWrap(R){if(!SV||!R||R._sw!==undefined)return;R._sw=svOrigSess(R);if(!R._sw)return;const io=R.items.bind(R),eo=R.exitOpen?R.exitOpen.bind(R):()=>true,K='svs_'+R.name;
+  const sol=()=>{try{return typeof R.solved==='function'?R.solved():!!R.solved}catch(e){return false}};
+  R._swObj={who:R._sw.who,rounds:R._sw.rounds.map(rd=>Object.assign({},rd,{ord:null,opts:rd.opts.map(o=>{const c=Object.assign({},o);delete c.need;return c})})),done:()=>{save.run[K]=1;persist();try{sfx('solved')}catch(e){}think('Second viewing logged. The door unlocks.',4500)}};
+  R.items=function(){const r=io()||[];if(sol()&&!save.run[K])return r.concat([sessItem(this.w-200,R._swObj)]);return r};
+  R.exitOpen=function(){return eo()&&(!sol()||!!save.run[K])};
+  R._swHint=0}
+function svSessDraw(t){const R=room;if(!SV||!R||!R._sw)return;const sol=typeof R.solved==='function'?R.solved():!!R.solved;if(!sol||save.run['svs_'+R.name])return;const x=R.w-200;
+  doll(x,FLOOR,{s:1.05,dress:'#4a5a7a',hair:'#2a1a14'});glowDot(x,FLOOR-60,40,'rgba(255,209,102,.35)');tp(x,FLOOR-104,'TALK · '+R._sw.who,8,'#ffd166');
+  if(!R._swHint&&P.x>R.w-330){R._swHint=1;think('Someone is waiting by the door. Talk to them before you go.',4500)}}
 function svDraw(t){if(!SV||room.noplayer||room.btg||(save.sv&&save.sv.found[room.name]))return;const s=svSpot(),x=s.x,y=FLOOR-22+Math.sin(t*.05)*3;glowDot(x,y,24,'rgba(255,60,80,.4)');ctx.save();ctx.translate(x,y);ctx.strokeStyle='#ffd166';ctx.lineWidth=2;
   if(s.k===0){ctx.beginPath();ctx.arc(0,0,9,0,7);ctx.stroke();ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,-6);ctx.moveTo(0,0);ctx.lineTo(4,2);ctx.stroke()}
   else if(s.k===1){ctx.strokeStyle='#ff4a5a';ctx.beginPath();ctx.moveTo(-12,4);ctx.bezierCurveTo(-4,-10,4,14,12,-4);ctx.stroke()}
@@ -7114,10 +7134,13 @@ function evRound(){const strip=x=>String(x||'').replace(/<[^>]+>/g,'');const poo
   const ok=g=>g!==f&&g.t&&g.what&&g.t!==f.t&&!/demo/i.test(g.t+(g.w||''));let ds=shuffle(FILES.filter(g=>ok(g)&&g.ch===f.ch)).slice(0,2);if(ds.length<2)ds=ds.concat(shuffle(FILES.filter(g=>ok(g)&&g.ch!==f.ch&&Math.abs((g.ch||0)-(f.ch||0))<=2))).slice(0,2);if(ds.length<2)return null;
   const useTrap=!!f.trap&&Math.random()<.6;return{evF:f.id,say:(useTrap?'Which idea is this warning about? ':'Which idea is this an example of? ')+strip(useTrap?f.trap:f.ex),opts:shuffle([{k:'Recall',t:f.t,ok:1,resp:'The line clears.',why:strip(f.why)},...ds.map(g=>({k:'Recall',t:g.t,why:"That's "+g.t+": "+strip(g.what).split('. ')[0]+'.'}))])}}
 function betrayReady(){const d=save.done||{};return !save.betray&&save.rules&&Object.keys(d).filter(k=>d[k]).length>=14}
-function evInit(){room.warp=0;halluc=null;room._ev=null;if(SV===undefined)return;if((CHAPTERS[chI]||{}).id==='fin')return;if(room.noplayer||room.name==='caseboard'||(CHAPTERS[chI]&&(CHAPTERS[chI].wing||0)>=8))return;if(betrayReady()&&(save.files||[]).length>=3&&(((CHAPTERS[chI]||{}).id==='dx6'&&ri===0)||Math.random()<.12)){room._ev={k:'mirror',t:T+240,on:false,life:0,betray:1};return}if(save.run['ev_'+room.name]||Math.random()>(wkCount()?.38:.3))return;
-  const ks=['dark','static','coat'];if((save.files||[]).length>=3){ks.push('phone','note','mirror');if(wkCount())ks.push('phone','note','phone','note','mirror')}room._ev={k:ks[Math.floor(Math.random()*ks.length)],t:T+300+Math.floor(Math.random()*600),on:false,life:0}}
+/* which random events fit each wing's story; whispers only where the dark fits */
+const EVFIT={0:['static','note','dark'],1:['dark','coat','note'],2:['phone','dark','static'],3:['mirror','coat','static'],4:['note','phone','static'],5:['dark','coat','phone'],6:['mirror','static','dark'],7:['note','phone','static','mirror']};
+const WHISPW=[1,2,6];
+function evInit(){room.warp=0;halluc=null;room._ev=null;if(SV===undefined)return;if((CHAPTERS[chI]||{}).id==='fin')return;if(room.noplayer||room.name==='caseboard'||(CHAPTERS[chI]&&(CHAPTERS[chI].wing||0)>=8))return;if(betrayReady()&&(save.files||[]).length>=3&&(((CHAPTERS[chI]||{}).id==='dx6'&&ri===0)||Math.random()<.12)){room._ev={k:'mirror',t:T+240,on:false,life:0,betray:1};return}if(save.run['ev_'+room.name])return;{const cw=(CHAPTERS[chI]||{}),cid=cw.id||'';save.run.evc=save.run.evc||{};if((save.run.evc[cid]||0)>=2)return;if(Math.random()>((cw.wing||0)===7?.2:(wkCount()?.36:.3)))return}
+  let ks=['dark','static','coat'];if((save.files||[]).length>=3){ks.push('phone','note','mirror');if(wkCount())ks.push('phone','note','phone','note','mirror')}{const fit=EVFIT[(CHAPTERS[chI]||{}).wing||0];if(fit){const f=ks.filter(k=>fit.includes(k));if(f.length)ks=f}}room._ev={k:ks[Math.floor(Math.random()*ks.length)],t:T+300+Math.floor(Math.random()*600),on:false,life:0}}
 function evFreeX(pref){const its=(room.items?room.items():[]);const cl=x=>Math.max(80,Math.min(room.w-120,x));for(const d of [0,70,-70,140,-140,210,-210,300,-300,400]){const x=cl(pref+d);if(its.every(it=>Math.abs(it.x-x)>85))return x}return cl(pref)}
-function evTick(){const e=room&&room._ev;if(!e||e.done)return;if(!e.on){if(T<e.t)return;if(e.k==='phone'&&npcList.some(n=>n.x>cam-40&&n.x<cam+W+40)){e.t=T+90;return}e.on=true;e.life=0;save.run['ev_'+room.name]=1;
+function evTick(){const e=room&&room._ev;if(!e||e.done)return;if(!e.on){if(T<e.t)return;if(e.k==='phone'&&npcList.some(n=>n.x>cam-40&&n.x<cam+W+40)){e.t=T+90;return}e.on=true;e.life=0;save.run['ev_'+room.name]=1;try{const cid=(CHAPTERS[chI]||{}).id||'';save.run.evc=save.run.evc||{};save.run.evc[cid]=(save.run.evc[cid]||0)+1}catch(x){}
     if(e.k==='phone'){cue('stinger');e.x=evFreeX(P.x+11+P.face*240);think('A phone starts ringing somewhere in the room.',4000)}
     else if(e.k==='note'){sfx('note');e.x=evFreeX(P.x+11+P.face*90);e.sx=e.x+160;think('Something slides across the floor. A folded note.',4000)}
     else if(e.k==='dark'){cue('dark');think('The lights cut out.',2500)}
@@ -7733,7 +7756,7 @@ function pzLens(C){return pzBase(C,{w:C.w||1900,
  px(i){return 330+i*((this.w-700)/Math.max(1,C.fields.length-1))},by(){return FLOOR-210},
  items(){if(this.solved()||this.shot)return[];const it=C.fields.map((f,i)=>({x:this.px(i),y:FLOOR-90,act:()=>{this.in[i]=!this.in[i];try{sfx('lever')}catch(e){}}}));it.unshift({x:170,y:FLOOR-90,act:()=>this.fire()});return it},
  fire(){let stop=null,weak=false;for(let i=0;i<C.fields.length;i++){const f=C.fields[i];if(this.in[i]&&f.bad){stop=i;break}if(!this.in[i]&&!f.bad)weak=true}
-   const endX=stop!=null?this.px(stop):this.w-220;this.shot={x:180,end:endX,stop,weak,t:0};try{sfx('figure')}catch(e){}},
+   const endX=stop!=null?this.px(stop):this.w-220;this.shot={x:180,end:endX,stop,weak,t:0};try{sndPlay('fx-swell.mp3',AU.fx,.55)}catch(e){}},
  update(){const s=this.shot;if(!s)return;s.t++;s.x=Math.min(s.end,s.x+14);if(s.x>=s.end&&s.t>90){const f=s.stop!=null?C.fields[s.stop]:null;this.shot=null;
    if(f){missed(.7);think('The beam shatters on warped glass. "'+f.t+'" is false. '+f.why,7500)}else if(s.weak){missed(.6);think('The beam reaches the lock, too weak to burn it. A true lens is missing from the bench.',6000)}else{this.win(C.done)}}},
  mid(t){this.bg(t);const y=this.by();rr(130,FLOOR-130,70,130,4,'#3a3a40');rr(140,y-24,60,48,10,'#8a7a5a');glowDot(200,y,40,'rgba(255,240,200,.35)');sign(170,FLOOR-140,'LAMP',8,'#e8c060');
@@ -7857,7 +7880,7 @@ function pzChange(C){C=mx(C);const N=C.dials.length;return pzBase(C,{w:Math.max(
   px(i){return 380+i*230},
   items(){if(this.solved())return[];const it=[];if(!this.armed)it.push({x:200,y:FLOOR-110,act:()=>{this.armed=true;this.blink()}});
     if(this.bad>=0&&this.dark<=0)C.dials.forEach((d,i)=>it.push({x:this.px(i),y:FLOOR-100,act:()=>this.tap(i)}));return it},
-  blink(){this.dark=40;this.pend=this.order[this.r];try{sfx('lightsout')}catch(e){}},
+  blink(){this.dark=40;this.pend=this.order[this.r];try{sndPlay('fx-powerdown.mp3',AU.fx,.55)}catch(e){}},
   update(){if(this.dark>0){this.dark--;if(this.dark===20){const d=C.dials[this.pend],w=d.o.map((_,k)=>k).filter(k=>k!==d.a);this.bad=this.pend;this.badV=w[Math.floor(Math.random()*w.length)]}if(this.dark===0)think(this.r===0?"The lights are back. Something on this wall is different now. Find it.":"Again. Something else changed in the dark.",4500)}},
   tap(i){if(i===this.bad){const d=C.dials[i];this.bad=-1;this.r++;sfx('lever');think('Found it. The plate burns back to the truth: '+NMX(d.q)+' → '+d.o[d.a]+'.',6500);if(this.r>=N)setTimeout(()=>this.win(C.done),1500);else setTimeout(()=>{if(room===this&&!this.solved())this.blink()},3800)}else{missed(.6);think("That one is still true. Look again. What's different?",4000)}},
   mid(t){this.bg(t);if(!this.armed){ctx.strokeStyle='rgba(232,192,96,.7)';ctx.lineWidth=2;line(200,0,200,FLOOR-112);ctx.fillStyle='#e8c060';ctx.beginPath();ctx.arc(200,FLOOR-106,7,0,7);ctx.fill();sign(200,FLOOR-130,'LIGHT CORD',8,'#e8c060')}
@@ -9173,10 +9196,37 @@ const RARES=[...ZOD.map(z=>({id:'z_'+z[0],k:'Zodiac charm',i:z[1],n:z[0]+' charm
  {id:'c_mand',k:'Conspiracy pin',i:'🧠',n:'Pin: The Mandela Effect',d:"Memory is reconstructive (Loftus). Many people can share the same false memory."},
  {id:'c_flat',k:'Conspiracy pin',i:'🌍',n:'Pin: Flat Earth',d:"Cognitive dissonance (Festinger): changing the facts is easier than changing the belief."},
  {id:'c_matrix',k:'Conspiracy pin',i:'🕶️',n:'Pin: We Live in a Simulation',d:"Derealization: the world feels unreal or dreamlike. Here, it might just be the Institute."}];
+
+/* Behind the Glass collectibles (Run 2 only) */
+RARES.push(
+ {g:1,id:'h_pre',k:'Stage heels',i:'👟',n:'Precontemplation (house slippers)',d:"Prochaska: not even thinking about changing. \"What problem?\" Comfy. Going nowhere."},
+ {g:1,id:'h_con',k:'Stage heels',i:'👡',n:'Contemplation (kitten heels)',d:"Thinking about it, maybe in six months. Torn both ways: ambivalence is the whole stage."},
+ {g:1,id:'h_prep',k:'Stage heels',i:'👠',n:'Preparation (practice pumps)',d:"Planning to act within a month. Small steps, a plan, telling people."},
+ {g:1,id:'h_act',k:'Stage heels',i:'🩰',n:'Action (pointe shoes)',d:"Actually changing, for under six months. The most visible stage, and the most work."},
+ {g:1,id:'h_main',k:'Stage heels',i:'👢',n:'Maintenance (broken-in boots)',d:"Six months and counting. Preventing relapse, which is part of the cycle, not failure."},
+ {g:1,id:'h_term',k:'Stage heels',i:'🥿',n:'Termination (flats, finally)',d:"No temptation, total confidence. Rare. Most people live in maintenance."},
+ {g:1,id:'p_den',k:'Paint tube',i:'🎨',n:'Denial (titanium white)',d:"Kübler-Ross, stage one: \"This isn't happening.\" Paints over everything."},
+ {g:1,id:'p_ang',k:'Paint tube',i:'🟥',n:'Anger (cadmium red)',d:"\"Why me?\" Stains whatever it touches. A normal part of grief."},
+ {g:1,id:'p_bar',k:'Paint tube',i:'🟨',n:'Bargaining (Naples yellow)',d:"\"If only...\" Deals made with God, fate, or the doctor."},
+ {g:1,id:'p_dep',k:'Paint tube',i:'🟦',n:'Depression (Prussian blue)',d:"The weight of the loss settles in. Not a disorder here: grief."},
+ {g:1,id:'p_acc',k:'Paint tube',i:'🟩',n:'Acceptance (sap green)',d:"Not okay, but real. The stages aren't a straight line; people loop back."},
+ {g:1,id:'p_wor',k:'Paint tube',i:'🖌️',n:'Worden\'s Tasks (the brush)',d:"Worden: accept the reality, work through the pain, adjust to a world without them, find an enduring connection. Tasks you do, not stages you wait out."},
+ {g:1,id:'n_mon',k:'Gossip note',i:'💬',n:'"She talks the WHOLE time"',d:"The monopolizer. The leader gently cuts off and links others in."},
+ {g:1,id:'n_sil',k:'Gossip note',i:'🤐',n:'"She never says a word"',d:"The silent member. Not always resistant; might be processing. Invite, don't force."},
+ {g:1,id:'n_hrc',k:'Gossip note',i:'🙄',n:'"Nothing ever works for her"',d:"The help-rejecting complainer (Yalom): asks for help, then rejects every idea."},
+ {g:1,id:'n_scp',k:'Gossip note',i:'🎯',n:'"It\'s always HER fault"',d:"The scapegoat. The group dumps its tension on one person. The leader blocks it."},
+ {g:1,id:'n_res',k:'Gossip note',i:'🩹',n:'"She rescues everyone"',d:"The rescuer: band-aiding someone's pain too early, so they never get to feel it."},
+ {g:1,id:'n_jok',k:'Gossip note',i:'🃏',n:'"She jokes when it gets real"',d:"Humor as a defense: deflecting whenever the group gets close to something painful."},
+ {g:1,id:'r_haw',k:'Booth 4 reel',i:'🎞️',n:'Reel 1: The Hawthorne Effect',d:"People change their behavior because they know they're being watched. Check which side of the glass is lit."},
+ {g:1,id:'r_dem',k:'Booth 4 reel',i:'🎞️',n:'Reel 2: Demand Characteristics',d:"Subjects guess what the study wants and give it to them."},
+ {g:1,id:'r_exp',k:'Booth 4 reel',i:'🎞️',n:'Reel 3: Experimenter Bias',d:"The observer's expectations leak into the results (the Rosenthal effect). Double-blind designs block it."},
+ {g:1,id:'r_irr',k:'Booth 4 reel',i:'🎞️',n:'Reel 4: Inter-rater Reliability',d:"Two observers, same tape, same scores? If not, the measure isn't reliable."},
+ {g:1,id:'r_jhn',k:'Booth 4 reel',i:'🎞️',n:'Reel 5: The John Henry Effect',d:"The control group works extra hard to beat the treatment group. Compensatory rivalry."},
+ {g:1,id:'r_pla',k:'Booth 4 reel',i:'🎞️',n:'Reel 6: The Placebo Effect',d:"Improvement because you believe you got treatment. The reason placebo controls exist."});
 function rareGive(r,how){save.alb=save.alb||{};if(save.alb[r.id])return false;save.alb[r.id]=Date.now();persist();if(rareBusy()){rareQ.push(r);return true}rareShow(r);return true}
 function rareShow(r){const el=$('rare');el.hidden=false;$('rrI').textContent=r.i;$('rrK').textContent='✦ RARE FIND · '+r.k.toUpperCase();$('rrN').textContent=r.n;$('rrD').textContent=r.d;$('rrC').textContent=Object.keys(save.alb).length+' of '+RARES.length+' in your collection';
   el.classList.remove('go');void el.offsetWidth;el.classList.add('go');burst(50,40,'#ffd166',26);clearTimeout(rareShow.t);rareShow.t=setTimeout(()=>el.hidden=true,4800);el.onclick=()=>el.hidden=true}
-function rareLeft(){save.alb=save.alb||{};return RARES.filter(r=>!save.alb[r.id])}
+function rareLeft(){save.alb=save.alb||{};const L=RARES.filter(r=>!save.alb[r.id]);return SV?L.filter(r=>r.g):L.filter(r=>!r.g)}
 function rareRoll(c){if(c<5||c%5)return;const L=rareLeft();if(L.length&&Math.random()<.3)rareGive(L[Math.floor(Math.random()*L.length)]);if(c%10===0)burnBonus()}
 const rareQ=[];function rareBusy(){return (BR&&!BR.over)||(TR&&!TR.over)}
 function rareFlush(){if(rareQ.length&&!rareBusy()){const r=rareQ.shift();rareShow(r);if(rareQ.length)setTimeout(rareFlush,5200)}}
@@ -9185,7 +9235,7 @@ function rareSpawn(){rareSpot=null;if(!room||room.noplayer||mode!=='play')return
 function rareItem(){if(!rareSpot)return null;return{x:rareSpot.x,y:FLOOR-40,act:()=>{const r=rareSpot.r;rareSpot=null;if(!rareGive(r,'room'))think('It crumbles to glitter when you touch it.',2500)}}}
 function rareDraw(t){if(!rareSpot)return;const x=rareSpot.x,y=FLOOR-18+Math.sin(t*.08)*4;glowDot(x,y,26+Math.sin(t*.15)*6,'rgba(255,209,102,.45)');ctx.fillStyle='#fff6d8';ctx.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4+t*.03,r=i%2?4:11;ctx.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r)}ctx.closePath();ctx.fill()}
 function albumOpen(){save.alb=save.alb||{};const el=$('album');el.hidden=false;const kinds=[...new Set(RARES.map(r=>r.k))];
-  $('alList').innerHTML=`<p class="alc">${Object.keys(save.alb).length} of ${RARES.length} found. Rare finds turn up on long streaks, and sometimes glinting on the floor.</p>`+kinds.map(k=>`<h3>${k}s</h3><div class="algrid">`+RARES.filter(r=>r.k===k).map((r,i)=>save.alb[r.id]?`<div class="alit${save.alb[r.id]>(save.albSeen||0)?' new':''}" style="--i:${i}"><b>${r.i}</b><span><i>${r.n}</i>${r.d}</span></div>`:`<div class="alit lk"><b>?</b><span><i>Not found yet</i></span></div>`).join('')+'</div>').join('');
+  $('alList').innerHTML=`<p class="alc">${Object.keys(save.alb).length} of ${RARES.length} found. Rare finds turn up on long streaks, and sometimes glinting on the floor.</p>`+kinds.map(k=>`<h3>${k}s${RARES.some(r=>r.k===k&&r.g)?' · BEHIND THE GLASS':''}</h3><div class="algrid">`+RARES.filter(r=>r.k===k).map((r,i)=>save.alb[r.id]?`<div class="alit${save.alb[r.id]>(save.albSeen||0)?' new':''}" style="--i:${i}"><b>${r.i}</b><span><i>${r.n}</i>${r.d}</span></div>`:`<div class="alit lk"><b>?</b><span><i>Not found yet</i></span></div>`).join('')+'</div>').join('');
   $('alX').onclick=()=>{el.hidden=true};save.albSeen=Date.now();persist()}
 
 /* ===================== THE BURN BOOK =====================
@@ -10103,7 +10153,7 @@ const P={x:110,y:FLOOR-58,w:22,h:58,vx:0,vy:0,on:false,face:1,step:0,carry:null}
 const fade={a:0,dir:0,cb:null};
 function fadeTo(cb){if(fade.dir)return;fade.dir=1;fade.cb=cb}
 function driftSet(i){try{const d=$('drift');const c=CHAPTERS[chI]||{};if(mode==='hub'||!c||(c.wing||0)>=8||ROOMS.length<2){d.style.background='none';return}const f=Math.max(0,Math.min(1,i/(ROOMS.length-1)));const r=Math.round(255-185*f),g=Math.round(165-35*f),b=Math.round(90+165*f),a=(.06+.06*f).toFixed(3);d.style.background=`radial-gradient(ellipse at 50% 45%,rgba(${r},${g},${b},${(a*.4).toFixed(3)}),rgba(${r},${g},${b},${a}))`}catch(e){}}
-function loadRoom(i){STK.t=0;STK.x=-999;try{anomArm()}catch(e){}closeSession&&closeSession();npcReset();setTimeout(()=>{lblPick();foldPick()},0);setTimeout(()=>driftSet(i),0);artTrim();rareSpot=null;setTimeout(()=>{try{rulesCheck();ambCheck();amb2Check();outCheck()}catch(e){}},80);setTimeout(()=>{try{rareSpawn()}catch(e){}},50);typeTok++;for(const id of ['chat','call','zoom','grid','cine','skip','pm','brew','trk','phone']){const c=document.getElementById(id);if(c&&!c.hidden){c.hidden=true;if(chatRun.tok)chatRun.tok.dead=true}}paused=false;$('pad').hidden=false;lastF=null;trail=[];if(SV&&i>0)btgPhone('room_clear');ri=i;room=ROOMS[i];P.carry=null;room.init();evInit();{const ct=room.card||DCARDS[room.name];if(ct&&!save.run['c_'+room.name]){save.run['c_'+room.name]=1;setTimeout(()=>SV?card('SECOND VIEWING. Something here has changed. '+ct):cine(ct),700)}}$('pad').classList.toggle('onlight',!!room.toy);$('skipPill').hidden=true;applySettings();P.x=room.spawn;P.y=FLOOR-58;P.vx=P.vy=0;save.ch=chI;save.room=(ROOMS[0]&&ROOMS[0].btg)?Math.max(0,i-1):i;persist();cam=Math.max(0,Math.min(room.w-W,P.x+11-W*.45));roomT=0;hintLvl=0;$('bHint').classList.remove('pulse')}
+function loadRoom(i){STK.t=0;STK.x=-999;try{anomArm()}catch(e){}closeSession&&closeSession();npcReset();setTimeout(()=>{lblPick();foldPick()},0);setTimeout(()=>driftSet(i),0);artTrim();rareSpot=null;setTimeout(()=>{try{rulesCheck();ambCheck();amb2Check();outCheck()}catch(e){}},80);setTimeout(()=>{try{rareSpawn()}catch(e){}},50);typeTok++;for(const id of ['chat','call','zoom','grid','cine','skip','pm','brew','trk','phone']){const c=document.getElementById(id);if(c&&!c.hidden){c.hidden=true;if(chatRun.tok)chatRun.tok.dead=true}}paused=false;$('pad').hidden=false;lastF=null;trail=[];if(SV&&i>0)btgPhone('room_clear');ri=i;room=ROOMS[i];P.carry=null;room.init();evInit();try{svSessWrap(room)}catch(e){}{const ct=room.card||DCARDS[room.name];if(ct&&!save.run['c_'+room.name]){save.run['c_'+room.name]=1;setTimeout(()=>SV?card('SECOND VIEWING. Something here has changed. '+ct):cine(ct),700)}}$('pad').classList.toggle('onlight',!!room.toy);$('skipPill').hidden=true;applySettings();P.x=room.spawn;P.y=FLOOR-58;P.vx=P.vy=0;save.ch=chI;save.room=(ROOMS[0]&&ROOMS[0].btg)?Math.max(0,i-1):i;persist();cam=Math.max(0,Math.min(room.w-W,P.x+11-W*.45));roomT=0;hintLvl=0;$('bHint').classList.remove('pulse')}
 /* Stuck rescue: if she keeps trying to move but is pinned (inside something, under a ceiling she can't jump past, or boxed in) for ~2s, move her to the nearest open spot. */
 var STK={t:0,x:0,y:0,jt:-99,f:0};
 function stuckFree(x,y,sol){const b={x,y,w:P.w,h:P.h};if(x<0||x>room.w-P.w)return false;if(sol.some(s=>overlap(b,s)))return false;const wide={x:x-8,y:y+4,w:P.w+16,h:P.h-8};if(sol.some(s=>overlap(wide,s)))return false;const hd={x,y:y-70,w:P.w,h:70};if(sol.some(s=>overlap(hd,s)))return false;return true}
@@ -10204,7 +10254,7 @@ function drawRoom(t){
   if(room.pflip){ctx.save();ctx.translate(0,2*P.y+58);ctx.scale(1,-1)}if(room.noplayer){}else if(room.colef){if(P.on){ctx.fillStyle='rgba(0,0,0,.4)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawCole(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.mira){if(P.on){ctx.fillStyle='rgba(30,20,40,.25)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawMira(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.balle){if(P.on){ctx.fillStyle='rgba(30,12,24,.28)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawBallerina(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.remy){if(P.on){ctx.fillStyle='rgba(30,12,24,.25)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawRemy(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.dsm){if(P.on){ctx.fillStyle='rgba(0,0,0,.4)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawHale(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.possess){drawJune(room.jx-11,FLOOR-58,1,0,false,false);drawHelmet(room.jx+1,FLOOR-62);drawSpec(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.ens){if(P.on){ctx.fillStyle='rgba(0,0,0,.4)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawJuno(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.nite){if(P.on){ctx.fillStyle='rgba(0,0,0,.4)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawCole(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.eth){if(P.on){ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawSloane(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.mv){if(P.on){ctx.fillStyle='rgba(30,20,40,.25)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawMira(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.gospel){if(P.on){ctx.fillStyle='rgba(30,12,24,.25)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawRemy(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.toy){if(P.on){ctx.fillStyle='rgba(30,12,24,.28)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawBallerina(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else drawJune(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on);if(room.pflip)ctx.restore();
   if(trail.length>10&&((chI===3&&save.run.jFree&&room.name!=='blind')||(chI===4&&!(room.name==='core'&&P.x>950))||(chI===5&&(save.jSaved||save.run.jFound)))){const q=trail[0];drawJ41(q.x-38*q.f,q.y,q.f,q.s,q.m,q.a,.7)}
   if(P.carry){if(P.carry.label)drawTag(P.x+11,P.y-12,P.carry.label,'rgba(255,232,180,.97)')}
-  room.front&&room.front(t);if(npcRec){npcList=npcRec;npcRec=null}try{npcTick();npcDraw()}catch(e){}svDraw(t);evDraw(t);rareDraw(t);ripDraw();
+  room.front&&room.front(t);if(npcRec){npcList=npcRec;npcRec=null}try{npcTick();npcDraw()}catch(e){}svDraw(t);try{svSessDraw(t)}catch(e){}evDraw(t);rareDraw(t);ripDraw();
   if(hot&&mode==='play'){const y=(hot.y||FLOOR-120)-12+Math.sin(t*.12)*4;ctx.fillStyle=room.toy?'#b0306a':'#e8c060';ctx.beginPath();ctx.moveTo(hot.x,y-10);ctx.lineTo(hot.x+9,y);ctx.lineTo(hot.x,y+10);ctx.lineTo(hot.x-9,y);ctx.closePath();ctx.fill();if(room.toy){ctx.strokeStyle='#fff';ctx.lineWidth=2.5;ctx.stroke()}}
   ctx.restore();
   if(!room.toy)fog(.2);
@@ -11295,9 +11345,63 @@ GLR.e2=glR({name:'gl_locker',greet:[300, 352, "Shift's over. The booth light is 
   doll(300,FLOOR,{s:1.05,dress:'#ff6f9a',hair:'#f0d060'});sign(300,FLOOR-82,'ROUND '+Math.min(3,this.r+1)+'/3',8,'#ffa0c8')},
  why:'Counselor wellness: vicarious trauma, burnout, compassion fatigue; supervision and self-care. Interpreters: trained, speak to the client. ACA end-of-life confidentiality option. Atkinson\'s minority identity development; D\'Augelli; Beers, Davis, Parsons.'});
 
+
+/* ===================== BEHIND THE GLASS · FINAL ROOM: BOOTH 4 (Run 2 'fin' only, after the Exam Room) ===================== */
+function glFinScene(lines,head,done){try{const el=$('spq');paused=true;$('pad').hidden=true;el.hidden=false;let k=0;
+ const show=()=>{el.innerHTML=`<div class="spqbox" style="background:#0a0d12;border-color:#ff4a5a"><p class="spqk" style="color:#ff8a9a">${head}</p><p class="spqp" style="font-size:1.15em;line-height:1.55;min-height:5.5em">${NMX(lines[k])}</p><div style="text-align:center"><button class="btn main" id="gfGo">${k<lines.length-1?'Keep going':'Continue'}</button></div></div>`;
+  $('gfGo').onclick=()=>{k++;if(k<lines.length){try{sfx('page')}catch(e){}show()}else{el.hidden=true;el.innerHTML='';paused=false;$('pad').hidden=false;done&&done()}}};show()}catch(e){done&&done()}}
+const GLFIN_A=["4:17.","The breaker throws. For the first time, the light is on YOUR side of the glass, and you can see the booth for what it is.","Dust on every surface. Flashcards in drifts against the wall. A coffee gone cold days ago. The guard was right: nobody has signed into this floor in three years. Nobody except you.","Dispatch never had a voice of its own. Read the log again. Every message is in your handwriting. The part of you that kept saying: stay, study more, you're not ready, don't come out.","Intake #00 was never a stranger. June, Remy, Mira, Sloane, Cole, Juno, Hale. Every fear you studied wore someone else's face, so you could watch it from behind glass instead of feeling it.","And 4:17 was never a time. It's a date. April 17. The voice on the 4:17 line was you, the one who stayed in the chair on the other side, waiting for you to stop watching.","Lost days. A badge you don't remember pinning on. A location pin that hasn't moved since Tuesday. You know the term. You'd catch it in a client in a heartbeat."];
+const GLFIN_B=["The chair is empty now. It was always going to be.","Down on 4th Street, the lobby doors open. Sam: \"I see you on the stairs. Don't you dare go back up there.\"","You turn off the booth lamp. This time nothing on the other side is watching. There's nothing left there to watch.","Second viewing complete. Observer and subject: {NAME}.","April 17. You already know this material. Go."];
+const GLFIN={name:'gl_booth4',w:1600,c0:'#0c0f14',c1:'#05070a',spawn:60,gl:1,
+ card:"Booth 4. The last shift. The wall clock reads 4:16 and hasn't moved all night.",
+ hints:["Tap the badge on the desk, then File 00, then the master breaker.","After the breaker, the glass opens. Walk into the room and sit in the chair.","The last session is with the person in the chair. Answer the way you'd end therapy with a client."],
+ init(){this.th=trig([[60,"Booth 4. Two chairs, a reel still turning, a window that only works one way. Dispatch's last message is still on the screen: remain in Booth 4."],[400,"Note to Self said: check whose name is on your badge. Don't trust Dispatch."]]);this.st=0;this.fl=0;this.fx=[];this.sess=null},
+ solids(){const s=solidsOf([[0,this.w]]);if(this.st<3)s.push({x:1060,y:FLOOR-320,w:20,h:320});return s},
+ items(){const r=[];if(this.st===0)r.push({x:320,y:FLOOR-100,act:()=>{this.st=1;try{sfx('page')}catch(e){}think(NMX("The badge says OBSERVER: {NAME}. I turn it over. The back says SUBJECT: {NAME}. Same photo."),8000)}});
+  if(this.st===1)r.push({x:560,y:FLOOR-100,act:()=>{this.st=2;try{sfx('rustle')}catch(e){}think("File 00. The intake photo is seven photos taped on top of each other. I peel them back one at a time. June. Remy. Mira. Sloane. Cole. Juno. Hale. Under the last one is me.",10000)}});
+  if(this.st===2)r.push({x:820,y:FLOOR-110,act:()=>this.flip()});
+  if(this.st===3)r.push({x:1360,y:FLOOR-110,act:()=>openSession(this.sessObj())});
+  return r},
+ flip(){this.st=3;this.fl=60;try{sndPlay('fx-powerdown.mp3',AU.fx,.8);setTimeout(()=>sfx('stinger'),700)}catch(e){}ripple(820,FLOOR-110);glFinScene(GLFIN_A,'BOOTH 4 · 4:17',()=>think("The glass isn't glass anymore. It's a door. On the other side, a chair, and someone sitting in it, waiting.",8000))},
+ sessObj(){if(this.sess)return this.sess;const me=this;this.sess={who:'YOU · 4:17',rounds:[
+  {say:"So this is the last session. Funny. I've been sitting on this side of the glass the whole time.",opts:[
+   {k:'Reflect',t:"You've been waiting for me to stop watching and actually show up.",ok:1,resp:"For three years of practice and three days of this. Yes.",why:"In termination, name what the work has meant and reflect the feeling in the room."},
+   {k:'Reassure',t:"Don't worry, I'll come back and visit.",why:"Dodges the ending. Feelings about ending should be talked about, not avoided."},
+   {k:'Advice',t:"Let's just keep studying a little longer.",why:"Putting off termination out of fear keeps the dependence going."},
+   {k:'Interpret',t:"You're just projecting your fear onto me.",why:"Deflects instead of meeting her."}]},
+  {say:"What if I walk out that door and I still don't feel ready?",opts:[
+   {k:'Summarize',t:"Look at everything in here: every wing, every case, every theory. Readiness isn't a feeling you wait for. It's what you already did.",ok:1,resp:"...I did do all of it.",why:"Termination reviews progress and consolidates what was learned."},
+   {k:'Reassure',t:"You'll feel ready eventually.",why:"Vague, and it keeps her waiting."},
+   {k:'Judge',t:"Then you're not ready.",why:"Undoes her progress."},
+   {k:'Closed question',t:"Do you want to stay?",why:"Invites her back into avoidance."}]},
+  {say:"So what happens after the door?",opts:[
+   {k:'Plan',t:"Sleep. Eat Sam's soup. Then April 17. And if the fear comes back, that's a normal part of ending, not a sign to come back here.",ok:1,resp:"Okay. Turn the lamp off on your way out.",why:"Plan for after termination, normalize setbacks, and support independence. The goal is that she doesn't need the booth."},
+   {k:'Advice',t:"Come back to the booth whenever you get stressed.",why:"Builds dependence instead of independence."},
+   {k:'Reassure',t:"Nothing will ever scare you again.",why:"A promise no one can keep."},
+   {k:'Interpret',t:"The exam is really about your parents.",why:"An unfounded interpretation at the worst moment."}]}],
+  done:()=>{me.st=4;save.run.glfin=1;persist();try{sfx('solved')}catch(e){}setTimeout(()=>glFinScene(GLFIN_B,'SECOND VIEWING · COMPLETE',()=>{try{startEnd()}catch(e){}}),1200)}};return this.sess},
+ update(){if(this.fl>0)this.fl--},
+ exitOpen(){return false},
+ mid(t){const lit=this.st>=3;rect(0,0,this.w,FLOOR,lit?'#2a2620':'#0e1118');
+  if(lit){ctx.fillStyle='rgba(210,200,170,.08)';for(let i=0;i<40;i++)ctx.fillRect((i*97)%1040,(i*53)%(FLOOR-40),2,2);for(let i=0;i<14;i++)rr(80+i*68,FLOOR-14-(i%3)*6,44,28,3,'rgba(255,250,235,.55)')}
+  rr(260,FLOOR-70,640,14,4,lit?'#6a5a48':'#2a2a32');rect(280,FLOOR-56,8,56,'#1a1a20');rect(872,FLOOR-56,8,56,'#1a1a20');
+  ctx.strokeStyle='#8a8a96';ctx.lineWidth=3;for(const cx of [420,500]){ctx.beginPath();ctx.arc(cx,FLOOR-104,24,0,7);ctx.stroke();ctx.beginPath();ctx.moveTo(cx,FLOOR-104);ctx.lineTo(cx+Math.cos(t*.05)*20,FLOOR-104+Math.sin(t*.05)*20);ctx.stroke()}
+  if(this.st===0){rr(300,FLOOR-84,40,26,3,'#e8e0d0');tp(320,FLOOR-120,'BADGE',8,'#ffd166')}
+  if(this.st<=1){rr(536,FLOOR-80,48,12,2,'#c8b890');tp(560,FLOOR-110,'FILE 00',8,this.st===1?'#ffd166':'#8a8a96')}
+  rr(790,FLOOR-190,60,110,6,'#3a3a44');rr(810,FLOOR-168,20,40,4,lit?'#7fe0a0':'#e03a4a');tp(820,FLOOR-210,'MASTER BREAKER',8,this.st===2?'#ffd166':'#8a8a96');
+  rr(560,90,110,44,6,'#1a1a20');sign(615,120,lit?'4:17':'4:16',18,lit?'#ff5a6a':'#c8c8d0');
+  if(this.st>=1){glowDot(260,120,20,'rgba(255,60,80,.5)');sign(260,124,'●REC',8,'#ff5a6a')}
+  rr(1060,60,520,FLOOR-60,6,lit?'rgba(20,24,30,.92)':'rgba(140,170,190,.18)');ctx.strokeStyle=lit?'#3a3a44':'rgba(220,240,250,.5)';ctx.lineWidth=4;ctx.strokeRect(1060,60,520,FLOOR-60);
+  rr(1330,FLOOR-60,70,60,8,'#5a4a6a');rr(1336,FLOOR-110,58,54,8,'#6a5a7a');
+  if(this.st===3)doll(1365,FLOOR-56,{s:1,dress:'#c8a0c0',hair:'#3a2a20',a:.85});
+  if(!lit){ctx.fillStyle='rgba(255,255,255,.06)';ctx.beginPath();ctx.moveTo(1080,80);ctx.lineTo(1160,80);ctx.lineTo(1100,FLOOR-20);ctx.lineTo(1080,FLOOR-20);ctx.fill();tp(1320,40,'ONE-WAY GLASS',8,'#8ab0c0')}
+  else if(this.st===3){tp(1365,FLOOR-140,'TALK · 4:17',8,'#ffd166');glowDot(1365,FLOOR-80,50,'rgba(255,209,102,.25)')}
+  if(this.fl>0){ctx.fillStyle=`rgba(255,255,255,${this.fl/90})`;ctx.fillRect(cam,0,W,H)}
+  spFlakesDraw(this.fx)}};
+
 function startChapter(c,roomI,freshRun){try{if(sealOpen){const se=$('seal');se.hidden=true;se.innerHTML='';delete se.dataset.done;sealOpen=false}}catch(e){}
   $('thought').classList.remove('on');thoughtPin=false;
-  chI=c;{const bt=SV&&BTG[CHAPTERS[c].id]&&btgFor(c);ROOMS=bt?[bt,...CHAPTERS[c].rooms]:CHAPTERS[c].rooms;if(SV&&window.SVR)ROOMS=ROOMS.map(r=>r&&!r.btg&&SVR.has(r.name,CHAPTERS[c].id)?SVR.build(r,CHAPTERS[c].wing||0,CHAPTERS[c].id):r);if(SV&&window.B4R&&B4R[CHAPTERS[c].id]){const m=Math.max(1,Math.floor(ROOMS.length/2));ROOMS=[...ROOMS.slice(0,m),B4R[CHAPTERS[c].id],...ROOMS.slice(m)]}if(SV&&GLR[CHAPTERS[c].id]){const L=ROOMS.length;ROOMS=[...ROOMS.slice(0,Math.max(1,L-1)),GLR[CHAPTERS[c].id],...ROOMS.slice(Math.max(1,L-1))]}}try{box.dataset.wing=String(CHAPTERS[c].wing||0)}catch(e){}
+  chI=c;{const bt=SV&&BTG[CHAPTERS[c].id]&&btgFor(c);ROOMS=bt?[bt,...CHAPTERS[c].rooms]:CHAPTERS[c].rooms;if(SV&&window.SVR)ROOMS=ROOMS.map(r=>r&&!r.btg&&SVR.has(r.name,CHAPTERS[c].id)?SVR.build(r,CHAPTERS[c].wing||0,CHAPTERS[c].id):r);if(SV&&window.B4R&&B4R[CHAPTERS[c].id]){const m=Math.max(1,Math.floor(ROOMS.length/2));ROOMS=[...ROOMS.slice(0,m),B4R[CHAPTERS[c].id],...ROOMS.slice(m)]}if(SV&&CHAPTERS[c].id==='fin')ROOMS=[...ROOMS,GLFIN];if(SV&&GLR[CHAPTERS[c].id]){const L=ROOMS.length;ROOMS=[...ROOMS.slice(0,Math.max(1,L-1)),GLR[CHAPTERS[c].id],...ROOMS.slice(Math.max(1,L-1))]}}try{box.dataset.wing=String(CHAPTERS[c].wing||0)}catch(e){}
   if(freshRun)save.run={};save.active=true;save.ch=c;save.chId=CHAPTERS[c].id;persist();
   $('hub').hidden=true;$('hud').hidden=false;$('pad').hidden=false;$('notebook').hidden=true;
   if(SV)setTimeout(()=>btgPhone('wing_enter'),6000);document.body.classList.toggle('sv',!!SV);cv.style.filter=SV?'hue-rotate(165deg) saturate(.8) contrast(1.06)':'';
@@ -11438,7 +11542,7 @@ const SYN={
 /* Run 2 only: muffle ambient room tone through the two-way glass inside Behind the Glass booths */
 setInterval(()=>{try{if(!AU.ctx||!AU.ambLP)return;const on=mode==='play'&&room&&room.btg;const f=on?550:Math.min(20000,AU.ctx.sampleRate/2-100);if(Math.abs(AU.ambLP.frequency.value-f)>5)AU.ambLP.frequency.setTargetAtTime(f,AU.ctx.currentTime,.25)}catch(e){}},400);
 function sfx(n,o){try{if(!sndOn())return;const c=auInit();if(!c||c.state!=='running')return;const now=c.currentTime;if(AU.last[n]&&now-AU.last[n]<({right:1.2,streak:.8,wrong:1.2,switch:.3,pour:.4}[n]||.05))return;AU.last[n]=now;
-  if(n==='ring'){if(o&&o.loop)ringStart();return}if(n==='dark')n='lightsout';let FF=(FXFILES[n]||[]).filter(sndHas);try{if(n==='stinger'&&((CHAPTERS[chI]||{}).wing||0)===1&&sndHas('fx-musicbox.mp3'))FF=FF.concat(['fx-musicbox.mp3','fx-musicbox.mp3'])}catch(e){}const sc=SET().scare||'full';
+  if(n==='ring'){if(o&&o.loop)ringStart();return}if(n==='dark')n='lightsout';let FF=(FXFILES[n]||[]).filter(sndHas);try{if(n==='lightsout'&&!WHISPW.includes((CHAPTERS[chI]||{}).wing||0))FF=FF.filter(f=>!/whisp/.test(f))}catch(e){}try{if(n==='stinger'&&((CHAPTERS[chI]||{}).wing||0)===1&&sndHas('fx-musicbox.mp3'))FF=FF.concat(['fx-musicbox.mp3','fx-musicbox.mp3'])}catch(e){}const sc=SET().scare||'full';
   if(n==='stinger'){if(sc==='off')return;if(FF.length&&Math.random()<.5){sndPlay(FF[Math.floor(Math.random()*FF.length)],AU.fx,sc==='gentle'?.45:1);return}SYN.stinger(now,o&&o.n);return}
   if(FF.length){const f0=FF[Math.floor(Math.random()*FF.length)];if(n==='mirror'){sndPlay(f0,AU.fx,.8);return}if(n==='figure'){if(sc!=='off')sndPlay(f0,AU.fx,sc==='gentle'?.4:.8)}if(n==='lightsout'){SYN.lightsout(now);setTimeout(()=>{if(sc!=='off')sndPlay(f0,AU.fx,.7)},700);return}
    if(n==='glitch'){if(Math.random()<.4)sndPlay(f0,AU.fx,.6)}else if(n==='orderup'){sndPlay('fx-clink.mp3',AU.fx,.8);setTimeout(()=>sndPlay(f0,AU.fx,.8),180);return}else if(n==='hangup'){sndPlay(f0,AU.fx,.9);setTimeout(()=>sndPlay('fx-busy.mp3',AU.call,.5),700);return}else if(n==='figure'){if(Math.random()<.5)sndPlay('fx-deepdrone.mp3',AU.fx,.6)}else{sndPlay(f0,AU.fx,n==='heartbeat'?.9:n==='wrong'?.45:.8);return}}
