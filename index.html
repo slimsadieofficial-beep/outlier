@@ -373,7 +373,7 @@ details.say{margin-top:8px;border:1px dashed rgba(214,51,108,.6);border-radius:1
 <div id="settings" class="ov" hidden>
   <div class="jtop"><h2>Settings</h2><button class="btn" id="sSkip">Skip this room</button><button class="btn" id="sClose">Done</button></div>
   <div id="slist"></div>
-  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 156</span></div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 157</span></div>
 </div>
 <div id="rotate" class="ov" hidden>
   <svg viewBox="0 0 48 48"><rect x="15" y="6" width="18" height="36" rx="3"/><path d="M22 37h4"/></svg>
@@ -12709,7 +12709,7 @@ GKM.pie={round(R){R.cx=R.w/2+60;R.a=0;R.n=R.opts.length},
 /* CORRIDOR · the hallway closes in behind you. Reach the true door and knock before it catches you. */
 GKM.corridor={round(R){R.dx=gkXs(R.opts.length,560,R.w-200);R.wall=R.wall==null?-40:R.wall;R.go=0},
  update(R){if(P.x>300)R.go=1;if(R.go)R.wall+=.9;if(R.wall>P.x-6){R.wall=-40;R.go=0;try{sfx('figure')}catch(e){}respawn(140);think("The hallway swallowed you. Back to the start. Faster this time.",2200)}},
- items(R){return R.opts.map((o,i)=>o.gone||o.bad?null:{x:R.dx[i],y:FLOOR-80,act:()=>{try{sfx('knock')}catch(e){try{sfx('door')}catch(_){}}if(gkPick(R,o,R.dx[i],FLOOR-240)){R.wall=-40;R.go=0}}}).filter(Boolean)},
+ items(R){return R.opts.map((o,i)=>o.gone||o.bad?null:{x:R.dx[i],y:FLOOR-80,act:()=>{try{sfx('door')}catch(e){}if(gkPick(R,o,R.dx[i],FLOOR-240)){R.wall=-40;R.go=0}}}).filter(Boolean)},
  draw(R,t){R.dx.forEach((x,i)=>{const o=R.opts[i];rr(x-42,FLOOR-200,84,200,4,o.gone?'#ffe07a':o.bad?'#5a5058':'#9ab8ff');rr(x+24,FLOOR-110,8,8,4,'#e8c060');sign(x,FLOOR-180,String(i+1),12,'#2a2a3a');gkCard(x,FLOOR-236,124,o.t,gkSt(R,o,Math.abs(gkPx()-x)<45),{bg:'#fffaf4',fg:'#1a1a3a',edge:'#9ab8ff'})});
   if(R.wall>-40){const g=ctx.createLinearGradient(R.wall-120,0,R.wall+30,0);g.addColorStop(0,'rgba(10,6,20,.98)');g.addColorStop(1,'rgba(10,6,20,0)');ctx.fillStyle=g;ctx.fillRect(R.wall-120,0,150,FLOOR);ctx.fillStyle='rgba(10,6,20,.98)';ctx.fillRect(-10,0,Math.max(0,R.wall-110),FLOOR);for(let k=0;k<3;k++)glowDot(R.wall-30,120+k*90,8,'rgba(255,80,120,.8)')}
   if(R.k===0&&!R.misses)sign(R.w/2,FLOOR+20,'once you start down the hall, the dark follows · knock on the true door',8,'rgba(60,20,60,.85)')}};
