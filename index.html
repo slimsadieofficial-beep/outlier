@@ -373,7 +373,7 @@ details.say{margin-top:8px;border:1px dashed rgba(214,51,108,.6);border-radius:1
 <div id="settings" class="ov" hidden>
   <div class="jtop"><h2>Settings</h2><button class="btn" id="sSkip">Skip this room</button><button class="btn" id="sClose">Done</button></div>
   <div id="slist"></div>
-  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 152</span></div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 153</span></div>
 </div>
 <div id="rotate" class="ov" hidden>
   <svg viewBox="0 0 48 48"><rect x="15" y="6" width="18" height="36" rx="3"/><path d="M22 37h4"/></svg>
@@ -13227,6 +13227,293 @@ GKEND.as1={title:'Suite 4G · The hill',scene(t,e){gkCampBg(t);ctx.fillStyle='#e
  lines:["One flag stands alone far out on the right tail of the curve. Plus three.","Past it, over the trees, the lit window of the Institute.","MARE: \"Plus three is rare, Archivist. It's not broken. It's just rare. There's a difference.\""]};
 GKEND.as2={title:'Suite 4G · The ninth girl',scene(t,e){gkCampBg(t);rr(W/2-260,110,520,250,4,'#f4f0e8');for(let k=0;k<9;k++){const x=W/2-220+k*55;rr(x-22,140,44,60,2,'#8aa0b8');gkGirl(k,x,196,.42)}sign(W/2,240,'TAMARACK 1996 · ALL NINE',12,'#2a2a3a');if(e>200)sign(W/2,290,'#9: SAM',16,'#e8642a')},
  lines:["The real photo. Nine girls on the dock, arms around each other.","The ninth girl is Sam. She's been finding people her whole life.","MARE: \"She's in the lobby downstairs, Archivist. She's been there all night. Go.\""]};
+
+/* ===================== WING 8 · WARD 4 (diagnosis) ===================== */
+/* Color psychology: mint and white (clinical calm, sterility), chartreuse (sickly unease), alarm red (danger, the one thing you notice),
+   candy pill colors (false comfort). Keeper: the Woman in Booth 3, who talks over the intercom and sounds exactly like you.
+   Ward 4 patients each carry a different diagnosis, and each one is a little like you. */
+GKBG.ward=function(R,t,v){const w=R.w,F=FLOOR;const g=ctx.createLinearGradient(0,0,0,F);g.addColorStop(0,['#d8fff0','#e8fff6','#f0fff8','#d0f4e8','#e8f8ff','#c8f0f0','#14202a'][v%7]);g.addColorStop(1,['#9af0d0','#bff5e0','#c8f8e0','#9ae8cc','#bfe8f4','#8ad8d8','#0a141c'][v%7]);ctx.fillStyle=g;ctx.fillRect(0,0,w,F);
+ if(v!==6){rect(0,F-120,w,10,'#d8f04a');for(let x=0;x<w;x+=40)for(let y=F-110;y<F;y+=40)rr(x+2,y+2,36,36,2,'#f4fffa');for(let x=0;x<w;x+=40)rect(x,F-110,1,110,'rgba(120,180,160,.4)')}
+ const al=(Math.floor(t/30)%2)===0;
+ if(v===0||v===3){for(let x=120;x<w;x+=300){rr(x,60,120,100,4,'#f4fffa');rr(x+8,68,104,84,3,'#14284a');for(let k=0;k<5;k++)rect(x+16+k*22,68,4,84,'#c8d8d8');for(let i=0;i<5;i++){ctx.fillStyle='rgba(255,255,255,.8)';ctx.fillRect(x+20+((i*29)%90),78+((i*41)%60),2,2)}}}
+ if(v===0){for(let x=60;x<w;x+=260){rr(x,F-240,90,220,4,'#bfe8d8');rr(x+6,F-234,78,208,3,'#9ad8c4');rr(x+64,F-130,8,14,3,'#8a9a9a');rr(x+20,F-200,50,40,3,'#e8fff4')}}
+ if(v===1){rr(w*.25,F-170,w*.5,60,6,'#f4fffa');rect(w*.25,F-176,w*.5,8,'#d8f04a');for(let k=0;k<4;k++){rr(w*.3+k*120,F-230,60,40,3,'#1a2a2a');ctx.strokeStyle='#4aff9a';ctx.lineWidth=1.5;ctx.beginPath();for(let x=0;x<56;x+=2){const s=((x+t)%40<4)?-14:0;ctx.lineTo(w*.3+k*120+2+x,F-210+s)}ctx.stroke()}rr(w*.8,60,140,180,4,'#f4fffa');for(let r=0;r<6;r++)rect(w*.8+10,76+r*26,120,4,'#9ad8c4');sign(w*.8+70,70,'PATIENTS',8,'#2a4a4a')}
+ if(v===2){rr(w*.15,F-220,140,100,6,'#3a3a3a');rr(w*.15+8,F-212,124,76,4,'#9ac8b8');ctx.fillStyle='rgba(255,255,255,.3)';for(let k=0;k<8;k++)ctx.fillRect(w*.15+10,F-210+k*10,120,1);for(let x=w*.4;x<w-120;x+=180){rr(x,F-80,120,12,4,'#f4fffa');rect(x+8,F-68,6,68,'#c8d8d8');rect(x+106,F-68,6,68,'#c8d8d8')}rr(w*.75,F-150,60,40,4,'#ff8ac0');ctx.fillStyle='#1a1a1a';ctx.beginPath();ctx.arc(w*.75+30,F-130,14,0,7);ctx.fill()}
+ if(v===3){for(let x=60;x<w;x+=200){rr(x,F-60,150,28,6,'#f4fffa');rr(x,F-80,30,50,4,'#e8f8f4');rect(x+4,F-32,6,32,'#c8d8d8');rect(x+140,F-32,6,32,'#c8d8d8');rect(x+150,F-200,3,170,'#c8d8d8');rr(x+138,F-210,26,30,10,'rgba(200,240,255,.6)')}}
+ if(v===4){for(let x=40;x<w;x+=110){rr(x,80,90,F-200,4,'#f4fffa');for(let r=0;r<6;r++)for(let k=0;k<4;k++){rr(x+8+k*20,96+r*40,14,26,4,['#ff8ac0','#6ac8ff','#ffe07a','#9aff6a','#ff6a6a','#c8a0ff'][(r+k+x/110|0)%6]);rect(x+8+k*20,96+r*40,14,6,'#f4f4f4')}}}
+ if(v===5){for(let x=100;x<w;x+=300){rr(x,F-90,200,70,30,'#f4fffa');ctx.fillStyle='rgba(120,220,255,.6)';ctx.beginPath();ctx.ellipse(x+100,F-70,86,16,0,0,7);ctx.fill()}for(let k=0;k<6;k++){glowDot((k*231+t*.3)%w,F-200-(k%3)*40,40,'rgba(220,255,250,.25)')}}
+ if(v===6){for(let x=0;x<w;x+=60)rect(x,0,58,F,(x/60|0)%2?'#1a2630':'#16222c');rr(w*.5-200,F-260,400,180,6,'rgba(150,200,210,.12)');ctx.strokeStyle='#4a6a7a';ctx.lineWidth=6;ctx.strokeRect(w*.5-200,F-260,400,180);sign(w*.5,F-270,'BOOTH 3',12,'#9af0d0');gkFig(w*.5+120,F-80,{s:1.1,c:'#4a4a5a',h:'#2a2a2a',hs:'bob',a:.35+.1*Math.sin(t*.02),eye:'#9af0d0',rim:'rgba(154,240,208,.5)'});rr(w*.5-60,F-120,120,40,4,'#2a3a44');glowDot(w*.5,F-130,50,'rgba(255,220,150,.35)')}
+ /* alarm light: the one red thing you always notice */
+ const ax=w*.88;rr(ax-14,24,28,18,6,al?'#ff3a3a':'#7a1a1a');if(al)glowDot(ax,34,90,'rgba(255,58,58,.35)');
+ /* observation glass */
+ const ox=R.D.ow!=null?R.D.ow:w*.5-80;if(v!==6){rr(ox-10,F-328,180,120,4,'#f4fffa');rr(ox-4,F-322,168,108,3,'#8ab8b0');rr(ox,F-316,160,100,2,'rgba(8,16,20,.94)');
+ {const PP=typeof GKPROPS!=='undefined'&&GKPROPS[R.name];if(PP&&PP.win){ctx.save();ctx.beginPath();ctx.rect(ox,F-316,160,100);ctx.clip();ctx.globalAlpha=.8;try{PP.win(R,t,ox,F-316)}catch(e){}ctx.fillStyle='rgba(10,30,30,.3)';ctx.fillRect(ox,F-316,160,100);ctx.restore()}}
+ ctx.fillStyle='rgba(255,255,255,.12)';ctx.beginPath();ctx.moveTo(ox+20,F-316);ctx.lineTo(ox+60,F-316);ctx.lineTo(ox+10,F-216);ctx.lineTo(ox,F-216);ctx.fill();sign(ox+80,F-338,'WARD 4 · REMAIN SEATED UNTIL STAFF COLLECT YOUR MATERIALS',6,'rgba(40,90,80,.7)')}};
+
+function gkB3(x,t,a){gkFig(x,FLOOR,{s:1.02,c:'#4a4a5a',h:'#2a2a2a',hs:'bob',a:a==null?.5:a,eye:'#9af0d0',rim:'rgba(154,240,208,.6)'})}
+function gkNurse(x,f,t){gkFig(x,FLOOR,{s:1.05,c:'#f4fffa',h:'#3a2a1a',hs:'bun',skin:'#e8c8b0',f:f,eye:'#2a2a2a',rim:'rgba(255,58,58,.5)'});rr(x-8,FLOOR-106,16,6,2,'#f4fffa');rect(x-2,FLOOR-106,4,6,'#ff3a3a')}
+const PAT={ruth:{c:'#c8e8ff',h:'#e8e0d0',hs:'bun',skin:'#f0d8c8'},felix:{c:'#ffe07a',h:'#3a2a1a',hs:'short',skin:'#e8c4a0'},mona:{c:'#d8c8ff',h:'#1a1a1a',hs:'long',skin:'#f0dcd0'},gus:{c:'#9aff6a',h:'#8a8a8a',hs:'short',skin:'#c89a78'},albrecht:{c:'#f4f0e8',h:'#f4f4f4',hs:'short',skin:'#f0d8c8'},tilly:{c:'#ff8ac0',h:'#c8582a',hs:'curls',skin:'#f4dcd0'},dot:{c:'#6ac8ff',h:'#5a3a2a',hs:'bob',skin:'#d8a888'}};
+function gkPat(k,x,o){gkFig(x,FLOOR,Object.assign({s:.98,rim:'rgba(216,240,74,.6)'},PAT[k],o||{}))}
+const B3_MISS=["Booth 3: \"No. You know that one. You knew it three years ago.\"","Booth 3: \"Wrong. Breathe. Read it again.\"","Booth 3: \"That's the panic talking, not you.\"","Booth 3: \"Don't guess. You never had to guess.\""];
+
+/* ---------- Wing 8 mechanics ---------- */
+/* NIGHT NURSE · sneak down the ward. Stay out of the nurse's flashlight beam and slip into the true door. */
+GKM.stealth={round(R){R.dx=gkXs(R.opts.length,480,R.w-220);R.nx=R.nx||R.w-300;R.nf=R.nf||-1;R.pause=0},
+ update(R){if(R.pause>0){R.pause--;if(R.pause===0)R.nf*=-1}else{R.nx+=R.nf*1.1;if(R.nx<460||R.nx>R.w-200){R.pause=90}}const px=gkPx(),d=(px-R.nx)*R.nf;if(R.pause<70&&d>0&&d<230&&P.y>FLOOR-140){try{sfx('figure')}catch(e){}respawn(140);think("Nurse Hollis: \"Back to bed. Now.\" She walks you back to the start.",2200)}},
+ items(R){return R.opts.map((o,i)=>o.gone||o.bad?null:{x:R.dx[i],y:FLOOR-80,act:()=>{try{sfx('door')}catch(e){}gkPick(R,o,R.dx[i],FLOOR-230)}}).filter(Boolean)},
+ draw(R,t){R.dx.forEach((x,i)=>{const o=R.opts[i];rr(x-40,FLOOR-210,80,210,4,o.gone?'#ffe07a':o.bad?'#8a9a9a':'#bfe8d8');rr(x-20,FLOOR-190,40,30,3,'#14284a');rr(x+24,FLOOR-110,8,12,3,'#8a9a9a');gkCard(x,FLOOR-240,124,o.t,gkSt(R,o,Math.abs(gkPx()-x)<40),{bg:'#f4fffa',fg:'#14284a',edge:'#d8f04a'})});
+  ctx.save();ctx.globalAlpha=R.pause>70?.12:.28;ctx.fillStyle='#fff8c0';ctx.beginPath();ctx.moveTo(R.nx+R.nf*12,FLOOR-70);ctx.lineTo(R.nx+R.nf*240,FLOOR-150);ctx.lineTo(R.nx+R.nf*240,FLOOR);ctx.closePath();ctx.fill();ctx.restore();gkNurse(R.nx,R.nf,t);rr(R.nx+R.nf*14-4,FLOOR-74,8,8,2,'#f4f4f4');
+  if(R.k===0&&!R.misses)sign(R.w/2,FLOOR+20,'stay out of the flashlight · move while the nurse looks away · tap the true door',8,'rgba(20,60,60,.85)')}};
+
+/* EKG · the heart monitor scrolls. Each spike carries an answer. Hit the button when the true spike crosses the line. */
+GKM.ekg={round(R){R.sp=R.opts.map((o,i)=>({o,x:i*190}));R.L=Math.max(R.opts.length*190,760);R.cx=R.w/2+40;R.fl=0},
+ update(R){R.sp.forEach(s=>{s.x=(s.x+1.2)%R.L});if(R.fl>0)R.fl--},
+ cur(R){const x0=R.cx+R.L/2;return R.sp.find(s=>!s.o.gone&&!s.o.bad&&Math.abs(x0-s.x-R.cx)<36)},
+ items(R){return[{x:R.cx,y:FLOOR-70,act:()=>{R.fl=14;try{sfx('switch')}catch(e){}const s=GKM.ekg.cur(R);if(!s){think("No spike on the line. Wait for one.",1500);return}gkPick(R,s.o,R.cx,FLOOR-280)}}]},
+ draw(R,t){const x0=R.cx-R.L/2;rr(x0-20,FLOOR-330,R.L+40,190,10,'#0a1a1a');ctx.save();ctx.beginPath();ctx.rect(x0,FLOOR-320,R.L,170);ctx.clip();for(let x=x0;x<x0+R.L;x+=20){rect(x,FLOOR-320,1,170,'rgba(74,255,154,.08)')}ctx.strokeStyle='#4aff9a';ctx.lineWidth=2;ctx.beginPath();for(let x=0;x<R.L;x+=3){let y=FLOOR-220;R.sp.forEach(s=>{const sx=R.L-s.x;const d=x-sx;if(Math.abs(d)<14&&!s.o.bad)y-=(14-Math.abs(d))*(d<0?5:-2)})
+   ctx.lineTo(x0+x,y)}ctx.stroke();R.sp.forEach(s=>{const sx=x0+R.L-s.x;if(s.o.bad)return;gkCard(sx,FLOOR-290,118,s.o.t,s.o.gone?'ok':Math.abs(sx-R.cx)<36?'hot':'idle',{bg:'#eafff2',fg:'#0a2a1a',edge:'#4aff9a'})});ctx.restore();rect(R.cx-1,FLOOR-320,2,170,'#ff3a3a');
+  rr(R.cx-24,FLOOR-60,48,60,8,R.fl?'#ff6a6a':'#ff3a3a');tp(R.cx,FLOOR-80,'MARK',7,'#7a1a1a');sign(x0+R.L-30,FLOOR-306,'♥ '+(70+Math.floor(10*Math.sin(t*.02))),9,'#4aff9a');
+  if(R.k===0&&!R.misses)sign(R.w/2,FLOOR+20,'tap MARK when the true spike crosses the red line',8,'rgba(20,60,60,.85)')}};
+
+/* SLOTS · pull the lever. When the reel stops on the true answer, cash out. */
+GKM.slots={round(R){R.sx=R.w/2+40;R.spin=0;R.at=R.opts.findIndex(o=>!o.gone&&!o.bad);R.v=0},
+ update(R){if(R.spin>0){R.spin--;R.v=Math.max(.02,R.spin/90);R.pos=(R.pos||0)+R.v;if(R.spin===0){const av=R.opts.map((o,i)=>i).filter(i=>!R.opts[i].gone&&!R.opts[i].bad);R.at=av[Math.floor(Math.random()*av.length)];try{sfx('orderup')}catch(e){}}}},
+ items(R){const L=[{x:R.sx-150,y:FLOOR-70,act:()=>{if(R.spin)return;R.spin=90;try{sfx('lever')}catch(e){}}}];if(!R.spin)L.push({x:R.sx+150,y:FLOOR-70,act:()=>{const o=R.opts[R.at];if(!o||o.gone||o.bad)return;try{sfx('drawer')}catch(e){}gkPick(R,o,R.sx,FLOOR-280)}});return L},
+ draw(R,t){const x=R.sx;rr(x-130,FLOOR-330,260,300,24,'#d8f04a');rr(x-120,FLOOR-320,240,280,20,'#ff3a6a');for(let k=0;k<14;k++)glowDot(x-110+k*17,FLOOR-326,6,(t>>3)%2===k%2?'rgba(255,240,150,.9)':'rgba(255,240,150,.3)');rr(x-100,FLOOR-280,200,110,8,'#f4f4f4');
+  if(R.spin){for(let k=0;k<4;k++){const y=FLOOR-280+((R.pos*200+k*55)%220)-40;ctx.save();ctx.beginPath();ctx.rect(x-100,FLOOR-280,200,110);ctx.clip();rr(x-90,y,180,40,4,['#ff8ac0','#6ac8ff','#ffe07a','#9aff6a'][k]);ctx.restore()}}else{const o=R.opts[R.at];if(o)gkCard(x,FLOOR-225,180,o.t,gkSt(R,o,true),{bg:'#fffaf0',fg:'#3a0a1a',edge:'#ff3a6a'})}
+  sign(x,FLOOR-140,'LUCKY 4',14,'#ffe07a');rect(x-160,FLOOR-260,10,160,'#c8c8c8');ctx.fillStyle='#ff3a3a';ctx.beginPath();ctx.arc(x-155,FLOOR-262+(R.spin?60:0),14,0,7);ctx.fill();tp(x-150,FLOOR-90,'PULL',7,'#7a1a1a');rr(x+130,FLOOR-110,40,40,8,'#ffe07a');tp(x+150,FLOOR-130,'CASH OUT',7,'#7a5a1a');
+  if(R.k===0&&!R.misses)sign(R.w/2,FLOOR+20,'pull the lever · when the reel stops on the true answer, tap CASH OUT · otherwise spin again',7,'rgba(60,10,30,.85)')}};
+
+/* the pie case becomes the med carousel */
+(function(){const d0=GKM.pie.draw;GKM.pie.draw=function(R,t){if(R.D.skin!=='pills')return d0(R,t);const cx=R.cx,cy=FLOOR-190;rr(cx-200,FLOOR-330,400,330,10,'rgba(230,255,250,.5)');ctx.strokeStyle='#9ad8c4';ctx.lineWidth=6;ctx.strokeRect(cx-200,FLOOR-330,400,330);sign(cx,FLOOR-340,'MED CAROUSEL · ONE CUP PER PATIENT',8,'#2a4a4a');
+  const its=R.opts.map((o,i)=>{const a=R.a+i/R.n*6.283;return{o,i,a,z:Math.sin(a)}}).sort((p,q)=>p.z-q.z);its.forEach(({o,i,a,z})=>{const x=cx+Math.cos(a)*150,y=cy+z*30,s=.75+.25*(z+1)/2;if(o.bad)return;ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.fillStyle='#f4fffa';ctx.beginPath();ctx.moveTo(-20,-24);ctx.lineTo(20,-24);ctx.lineTo(14,14);ctx.lineTo(-14,14);ctx.fill();for(let k=0;k<3;k++){ctx.fillStyle=['#ff8ac0','#6ac8ff','#ffe07a','#9aff6a','#c8a0ff'][(i+k)%5];ctx.beginPath();ctx.ellipse(-8+k*8,-6,5,3,k,0,7);ctx.fill()}if(o.gone)glowDot(0,0,40,'rgba(216,240,74,.7)');ctx.restore();if(z>.6)gkCard(x,y-70,130,o.t,gkSt(R,o,true),{bg:'#f4fffa',fg:'#14284a',edge:'#d8f04a'})});
+  rr(cx-30,FLOOR-40,60,40,6,'#d8f04a');tp(cx,FLOOR-56,'DISPENSE',7,'#2a4a1a');if(R.k===0&&!R.misses)sign(cx,FLOOR+20,'the carousel turns · tap DISPENSE when the true cup is right at the front',8,'rgba(20,60,60,.85)')}})();
+
+/* set dressing */
+GKPROPS.gk_dx0a={props(R,t){gkPat('ruth',260,{sad:1});rr(1100,FLOOR-60,90,28,6,'#f4fffa');gkB3(1180,t,.35)},win(R,t,x,y){gkFig(x+80,y+98,Object.assign({},PAT.ruth,{s:.7,sad:1}));rr(x+20,y+30,30,50,2,'#14284a');sign(x+35,y+50,'EXIT',6,'#ff3a3a')}};
+GKPROPS.gk_dx0b={props(R,t){gkPat('ruth',260);gkNurse(1170,-1,t)},win(R,t,x,y){gkFig(x+60,y+98,Object.assign({},PAT.ruth,{s:.7}));const b=Math.abs(Math.sin(t*.1));glowDot(x+60,y+40,20+b*20,'rgba(255,58,58,.5)')}};
+GKPROPS.gk_dx2a={props(R,t){gkPat('felix',260,{out:1});for(let k=0;k<5;k++){rr(1080+k*24,FLOOR-160,18,26,4,'#8a9a9a');rect(1086+k*24,FLOOR-150,6,8,'#3a3a3a')}sign(1130,FLOOR-176,'CHECKED: 412',7,'#ff3a3a')},win(R,t,x,y){gkFig(x+60,y+98,Object.assign({},PAT.felix,{s:.7,out:1}));rr(x+100,y+50,20,30,3,'#8a9a9a');sign(x+130,y+40,String(400+((t>>3)%60)),8,'#ff3a3a')}};
+GKPROPS.gk_dx2b={props(R,t){gkPat('felix',250);for(let k=0;k<6;k++)rr(1060+k*26,FLOOR-30-(k%3)*20,22,30+(k%3)*20,3,['#c8a070','#e8d8c0','#a88a6a'][k%3]);sign(1135,FLOOR-110,"FELIX'S BOXES",7,'#2a4a4a')},win(R,t,x,y){rr(x+40,y+20,60,70,3,'#c8d8e0');gkFig(x+70,y+90,Object.assign({},PAT.felix,{s:.55}));gkFig(x+120,y+98,Object.assign({},PAT.felix,{s:.7}))}};
+GKPROPS.gk_dx3a={props(R,t){gkPat('mona',250,{look:3});gkPat('mona',320,{look:-3,a:.35})},win(R,t,x,y){gkFig(x+60,y+98,Object.assign({},PAT.mona,{s:.7}));gkFig(x+60+Math.sin(t*.02)*6,y+92,Object.assign({},PAT.mona,{s:.7,a:.4}))}};
+GKPROPS.gk_dx3b={props(R,t){gkPat('mona',250,{sad:1});gkNurse(1150,-1,t);rr(1080,FLOOR-160,50,60,2,'#f4f0e8');sign(1105,FLOOR-136,'?? DAYS',7,'#ff3a3a')},win(R,t,x,y){for(let k=0;k<7;k++)rr(x+14+k*20,y+40,16,20,2,k===3?'#ff3a3a':'#f4f0e8');sign(x+80,y+80,'TUE · TUE · TUE',7,'#d8f04a')}};
+GKPROPS.gk_dx4a={props(R,t){gkPat('gus',250,{out:1});for(let k=0;k<5;k++){rr(1080+k*16,FLOOR-40-k*4,30,40,3,k%2?'#f4f4f4':'#ff3a6a')}sign(1120,FLOOR-70,'IOU · IOU · IOU',7,'#ff3a3a')},win(R,t,x,y){gkFig(x+60,y+98,Object.assign({},PAT.gus,{s:.7,out:1}));for(let k=0;k<3;k++)rr(x+90+k*14,y+60,12,18,2,'#f4f4f4')}};
+GKPROPS.gk_dx4b={props(R,t){gkPat('gus',250,{sad:1});rr(1090,FLOOR-140,60,60,30,'#f4fffa');ctx.strokeStyle='#2a2a2a';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(1120,FLOOR-110);ctx.lineTo(1120,FLOOR-128);ctx.moveTo(1120,FLOOR-110);ctx.lineTo(1132,FLOOR-104);ctx.stroke();sign(1120,FLOOR-66,'4:16 AM',8,'#ff3a3a')},win(R,t,x,y){rr(x+20,y+70,120,16,4,'#f4fffa');gkFig(x+80,y+70,Object.assign({},PAT.gus,{s:.5}));sign(x+130,y+30,'z z z',8,(t>>6)%2?'#d8f04a':'rgba(0,0,0,0)')}};
+GKPROPS.gk_dx5a={props(R,t){gkPat('albrecht',250);for(let k=0;k<4;k++){rr(1070+k*36,FLOOR-170,30,38,2,'#f4f0e8');rr(1073+k*36,FLOOR-167,24,24,1,'#8aa0b8')}sign(1140,FLOOR-114,'WHO ARE THESE PEOPLE',6,'#2a4a4a')},win(R,t,x,y){gkFig(x+60,y+98,Object.assign({},PAT.albrecht,{s:.7}));sign(x+120,y+40,['1962','1987','2023','????'][(t>>7)%4],9,'#d8f04a')}};
+GKPROPS.gk_dx5b={props(R,t){gkPat('albrecht',250,{sad:1});gkNurse(1150,-1,t)},win(R,t,x,y){rr(x+30,y+20,100,60,3,'#f4f0e8');sign(x+80,y+44,'INSTITUTE',7,'#2a4a4a');sign(x+80,y+60,'FOUNDER',7,'#2a4a4a')}};
+GKPROPS.gk_dx6a={props(R,t){gkPat('tilly',250);rr(1080,FLOOR-200,140,120,4,'#f4f0e8');ctx.fillStyle='#9ac8ff';ctx.fillRect(1090,FLOOR-190,120,100);for(let k=0;k<4;k++)rect(1090+k*40,FLOOR-190,3,100,'#c8d8d8');sign(1150,FLOOR-70,'THE SAME WINDOW · #212',6,'#c8582a')},win(R,t,x,y){gkFig(x+60,y+98,Object.assign({},PAT.tilly,{s:.7,up:1}));rr(x+90,y+30,50,40,2,'#9ac8ff')}};
+GKPROPS.gk_dx6b={props(R,t){gkPat('tilly',250,{out:1});for(let k=0;k<5;k++)rr(1060+k*20,FLOOR-20,14,20,3,['#ff8ac0','#6ac8ff','#ffe07a','#9aff6a','#c8a0ff'][k])},win(R,t,x,y){gkFig(x+60,y+98,Object.assign({},PAT.tilly,{s:.7}));gkFig(x+110,y+98,{s:.7,c:'#4a4a5a',h:'#2a2a2a',hs:'bob',a:.5})}};
+GKPROPS.gk_dx7a={props(R,t){gkPat('dot',250,{out:1});for(let k=0;k<4;k++)rr(1070+k*30,FLOOR-80,26,60,3,'#f4f0e8');sign(1130,FLOOR-96,'ALL NORMAL',8,'#2a8a4a')},win(R,t,x,y){gkFig(x+60,y+98,Object.assign({},PAT.dot,{s:.7,out:1}));rr(x+100,y+40,40,50,3,'#2a3a3a');ctx.fillStyle='#f4f4f4';ctx.beginPath();ctx.arc(x+120,y+60,12,0,7);ctx.fill()}};
+GKPROPS.gk_dx7b={props(R,t){gkPat('dot',250,{sad:1});gkNurse(1160,-1,t)},win(R,t,x,y){gkFig(x+60,y+98,Object.assign({},PAT.dot,{s:.7}));rr(x+100,y+60,40,6,2,'#ff3a3a')}};
+GKPROPS.gk_dxza={props(R,t){gkB3(280,t,.6);for(let k=0;k<7;k++)gkPat(Object.keys(PAT)[k],980+k*36,{s:.6})},win(R,t,x,y){gkFig(x+60,y+98,{s:.7,c:'#4a4a5a',h:'#2a2a2a',hs:'bob'});drawBallerina(x+100,y+40,-1,t,false,false,false)}};
+GKPROPS.gk_dxzb={props(R,t){gkB3(260,t,.8);gkNurse(1180,-1,t)},win(R,t,x,y){gkFig(x+80,y+98,{s:.7,c:'#4a4a5a',h:'#2a2a2a',hs:'bob',up:1})}};
+
+function w8(ch,o){return Object.assign({ch,bg:'ward',w:1300,c0:'#d8fff0',c1:'#9af0d0',pk:'#c8d8d8',door:'#ff3a3a',ban:'#2a6a5a',miss:B3_MISS},o)}
+GKR.dx0=[
+ gkRoom(w8('dx0',{name:'gk_dx0a',v:0,mech:'stealth',src:['interviewroom','durationhall'],title:'The Night Hall',
+  card:"Ward 4. The Institute's old inpatient floor, mint walls and chartreuse trim and one red light that never stops turning. Ruth hasn't set foot outside it in three years. Tonight she wants to try.",
+  hints:["Nurse Hollis patrols with a flashlight. Move while she's facing away, or while she pauses to turn.","Get to the door with the true answer and tap it. If she catches you, you start back at the beginning."],
+  th:[[140,"A voice on the intercom, warm and tired and familiar: \"Welcome to Ward 4. I'm in Booth 3. I'll be watching. I always am.\""],[740,"Ruth's chart: 'Pt has not left unit in 3 yrs. Pt says the door is fine. Pt says she's fine.'"]],
+  greet:[300,0,"Booth 3: \"Ruth wants to walk out tonight. So do you, I think. Stay out of the light. I'll talk you through it.\""],
+  learn:"Major depressive episode: 5 of 9 symptoms for 2 weeks, including depressed mood or anhedonia. Manic episode: 1 week (any length if hospitalized). Persistent depressive disorder: 2 years (1 for kids). Panic disorder: recurrent unexpected panic attacks plus a month of worry or behavior change. Agoraphobia: fear in 2+ of 5 situations.",
+  xq:[{q:"Ruth has sudden surges of terror that peak within minutes, then a month of dreading the next one. Diagnosis?",o:["Panic disorder","Generalized anxiety disorder","Agoraphobia","Specific phobia"],w:"Recurrent unexpected attacks plus persistent worry or behavior change = panic disorder."},
+   {q:"Agoraphobia requires fear or avoidance in at least how many of its five situation types?",o:["Two","One","Three","All five"],w:"Public transport, open spaces, enclosed places, lines/crowds, outside home alone: 2 or more."},
+   {q:"GAD requires excessive worry, more days than not, for at least...",o:["6 months","1 month","2 weeks","2 years"],w:"GAD: 6 months, hard to control, 3+ symptoms (1 in children)."}],
+  close:"You reach the last door. Ruth is standing behind you in her robe, shaking, holding her slippers. \"I made it,\" she whispers. \"Three years. I made it to the door.\"",
+  end:"Booth 3: \"She made it to the door. That's the hardest part. Ask me how I know.\""})),
+ gkRoom(w8('dx0',{name:'gk_dx0b',v:4,mech:'pie',skin:'pills',src:['lineup'],title:'The Med Room',
+  card:"The med room, shelves of pill bottles in candy colors. Nurse Hollis spins the med carousel at 4 a.m. Ruth's cup has never once had the right pills in it, and nobody noticed but her.",
+  hints:["The carousel turns. Tap DISPENSE when the true cup is right at the front.","Wait if nothing's at the front."],
+  th:[[160,"Bottles labeled in a tidy hand: RUTH, FELIX, MONA, GUS, ALBRECHT, TILLY, DOT. And one bottle with no name, just a number. 4."]],
+  greet:[300,0,"Booth 3: \"Anxiety's sneaky. It looks like a hundred different things. Read every cup before you pick.\""],
+  learn:"Prolonged grief disorder (added in DSM-5-TR): intense yearning or preoccupation 12+ months after a death (6 for children). Comorbidity: more than one diagnosis. Social anxiety: fear of scrutiny. Separation anxiety can be diagnosed in adults (6+ months). CBT with interoceptive exposure is first-line for panic.",
+  xq:[{q:"Social anxiety disorder centers on fear of...",o:["Scrutiny or negative judgment by others","Having a panic attack anywhere","Specific objects like spiders","Being away from attachment figures"],w:"Social anxiety: fear of being evaluated or embarrassed in social situations."},
+   {q:"First-line psychotherapy for panic disorder is...",o:["CBT with interoceptive exposure","Long-term psychoanalysis","Hypnosis","Supportive listening only"],w:"Interoceptive exposure deliberately provokes body sensations (like dizziness) so they stop triggering panic."},
+   {q:"Separation anxiety disorder in adults...",o:["Can be diagnosed when symptoms last 6 months or more","Can't be diagnosed after 18","Requires onset before age 6","Is a personality disorder"],w:"DSM-5 allows adult diagnosis; the duration is 4 weeks for kids, typically 6+ months for adults."}],
+  close:"The carousel stops on the unnamed cup. 4. Inside it, instead of pills: a folded slip of paper. TIME REMAINING: 0:41.",
+  end:"Booth 3: \"Forty-one minutes. Don't look at the clock. Looking at the clock never helped anyone. Trust me.\""}))];
+GKR.dx2=[
+ gkRoom(w8('dx2',{name:'gk_dx2a',v:1,mech:'ekg',src:['radiovoices','tapedial'],title:'The Nurse Station',
+  card:"The nurse station, monitors beeping in green. Felix checks the ward locks every night: 400 times, 412 on a bad night. If he stops, he's sure someone will die.",
+  hints:["Each spike on the heart monitor carries an answer. Tap MARK when the true spike crosses the red line.","Spikes loop around. Wait for the true one."],
+  th:[[160,"Felix whispers numbers under his breath. 409. 410. 411. He looks at you. \"You count too. I can tell.\""],[720,"A chart on the counter: 'Pt states the checking keeps everyone alive. Pt knows this makes no sense. Pt does it anyway.'"]],
+  greet:[300,0,"Booth 3: \"Felix knows it's irrational. That's the difference between an obsession and a delusion. Insight. Remember that.\""],
+  learn:"Schizophrenia: 2+ symptoms (at least one of delusions, hallucinations, disorganized speech) for 6 months with 1 month active. Negative symptoms: flat affect, avolition, alogia. Schizophreniform: 1–6 months. Delusional disorder: delusions 1+ month without other psychotic features. OCD: obsessions and/or compulsions; compulsions neutralize anxiety.",
+  xq:[{q:"Felix checks the lock 40 times to stop a thought that someone will die. The checking is a...",o:["Compulsion meant to reduce anxiety","Obsession","Delusion","Tic"],w:"Obsessions are intrusive thoughts; compulsions are the repetitive acts done to neutralize them."},
+   {q:"The treatment of choice for OCD is...",o:["Exposure and response prevention (ERP)","Systematic desensitization alone","Free association","Benzodiazepines"],w:"ERP: face the trigger and refrain from the compulsion. SSRIs (often higher doses) help too."},
+   {q:"DSM-5 OCD insight specifiers are good/fair, poor, and...",o:["Absent insight/delusional beliefs","In partial remission","With catatonia","Severe"],w:"Even with absent insight, it's still OCD, not a psychotic disorder."}],
+  close:"The monitor flatlines for a second, and Felix gasps. Then it picks back up. On the screen, in green letters: PATIENT 4 · VITALS STABLE · STILL WATCHING.",
+  end:"Felix: \"413. I'm going to go to bed at 413. I'm going to try.\" He makes it to 414. It's still progress."})),
+ gkRoom(w8('dx2',{name:'gk_dx2b',v:2,mech:'chairs',src:['radiolineup'],title:'The Dayroom',
+  card:"The dayroom, after lights-out. Felix keeps every newspaper since 1994 in boxes by the TV. The others play musical chairs on the old record player to keep from sleeping.",
+  hints:["When the music stops, tap the chair with the true answer before it starts again.","Read while the music plays. Move when it stops."],
+  th:[[160,"Felix's boxes are labeled by year. One box is labeled with today's date. It's empty, waiting."]],
+  greet:[300,0,"Booth 3: \"Hoarding, body dysmorphia, hair pulling, skin picking. They're cousins of OCD. Same family, different faces.\""],
+  learn:"Schizoaffective disorder: psychosis plus a major mood episode, with psychosis alone 2+ weeks. Tardive dyskinesia: involuntary movements after long-term antipsychotics. Neuroleptic malignant syndrome: fever, rigidity, confusion (emergency). OCD-related: body dysmorphic, hoarding, trichotillomania, excoriation.",
+  xq:[{q:"Preoccupation with a flaw others can't see, with mirror checking and comparing, is...",o:["Body dysmorphic disorder","Obsessive-compulsive personality disorder","Illness anxiety disorder","Anorexia nervosa"],w:"BDD sits in the OCD and related disorders chapter."},
+   {q:"Persistent difficulty discarding possessions, whatever their value, with clutter that blocks living spaces, is...",o:["Hoarding disorder","OCPD","Schizotypal personality disorder","OCD with poor insight"],w:"Hoarding became its own diagnosis in DSM-5."},
+   {q:"Recurrent hair pulling causing hair loss, with repeated attempts to stop, is...",o:["Trichotillomania","Excoriation disorder","Tourette's disorder","Stereotypic movement disorder"],w:"Trichotillomania = hair pulling; excoriation = skin picking."}],
+  close:"The music stops on the last song. The record keeps spinning silently, and the needle drifts to the label in the center. Someone has written on it in pen: FOR BOOTH 4. PLAY WHEN DONE.",
+  end:"Booth 3: \"Felix saves everything because he's afraid to lose it. You save everything too. Every flashcard. Every note. For three years.\""}))];
+GKR.dx3=[
+ gkRoom(w8('dx3',{name:'gk_dx3a',v:3,mech:'stealth',src:['clockwitness','stoppedtime'],title:'The Dormitory',
+  card:"The women's dormitory, beds in white rows under barred windows. Mona says she watches herself sleep from the corner of the room. She says it's like watching a tape of someone else.",
+  hints:["Stay out of the night nurse's flashlight beam. Move when she looks away.","Tap the door with the true answer."],
+  th:[[160,"Two Monas, for a second. One in bed, one standing in the corner, watching. Then just one."],[720,"Mona's chart: 'Pt describes feeling detached from her body. Reality testing intact. Pt knows it isn't real. Pt says that makes it worse.'"]],
+  greet:[300,0,"Booth 3: \"Mona watches her own life from behind glass. Does that sound familiar? It should.\""],
+  learn:"PTSD's four clusters: intrusion, avoidance, negative changes in cognition and mood, arousal and reactivity; symptoms last 1+ month. Acute stress disorder: 3 days to 1 month. Adjustment disorder: within 3 months of a stressor. Children 6 and under have separate criteria. Depersonalization: detached from yourself; derealization: the world feels unreal; reality testing stays intact.",
+  xq:[{q:"Mona feels like she's watching herself from outside her body, but knows it isn't real. This is...",o:["Depersonalization","Derealization","Psychosis","Dissociative identity disorder"],w:"Depersonalization = detachment from self. Derealization = the world feels unreal."},
+   {q:"The world feels foggy, dreamlike, or like a movie set. This is...",o:["Derealization","Depersonalization","A hallucination","A delusion"],w:"Derealization concerns surroundings; depersonalization concerns the self."},
+   {q:"In depersonalization/derealization disorder, reality testing is...",o:["Intact","Impaired","Absent","Delusional"],w:"Intact reality testing separates it from psychosis."}],
+  close:"At the last door, Mona is waiting for you, both of her: the one in the robe, and the one watching. \"You do it too,\" they say together. \"You've been watching yourself for three years.\"",
+  end:"Booth 3: \"That's the expected answer, isn't it? You're the patient. You're the one in the fugue. Keep going. It's not the whole answer.\""})),
+ gkRoom(w8('dx3',{name:'gk_dx3b',v:1,mech:'keys',doorLabel:'B3',doorSign:'BOOTH 3 · STAFF ONLY',src:['clocklineup'],title:'The Key Ring',
+  card:"Nurse Hollis's key ring, left on the counter for once. Every key is labeled with a treatment. One door down the hall is labeled BOOTH 3. Mona says the woman inside has your face.",
+  hints:["Take a key off the rack and try it in the Booth 3 door.","A wrong key jams. Take another."],
+  th:[[160,"Mona's calendar: every day crossed out says TUESDAY. She lost a week once. She found herself in a different city with a different name."]],
+  greet:[300,0,"Booth 3: \"Lost days. Waking up somewhere you don't remember going. DSM calls it a specifier now. You'll want to know which one.\""],
+  learn:"Evidence-based PTSD treatments: prolonged exposure, cognitive processing therapy (stuck points), EMDR (memory processing with bilateral stimulation), trauma-focused CBT. DID: 2+ distinct personality states plus amnesia gaps. Dissociative fugue is a specifier of dissociative amnesia.",
+  xq:[{q:"DID requires two or more distinct personality states, plus...",o:["Recurrent gaps in recall of everyday events or personal information","Hallucinations","Onset before age 10","A manic episode"],w:"Amnesia gaps are required for DID."},
+   {q:"In DSM-5, dissociative fugue is...",o:["A specifier of dissociative amnesia","Its own separate disorder","A subtype of DID","A psychotic disorder"],w:"Purposeful travel or bewildered wandering with amnesia: dissociative amnesia, with dissociative fugue."},
+   {q:"Dissociative amnesia is most often linked to...",o:["Traumatic or overwhelming stress","Normal aging","Alcohol use","Head injury"],w:"It's psychological, not neurological or substance-related."}],
+  close:"The last key fits Booth 3. You don't open it. You hear someone on the other side take a breath, the same breath you just took.",
+  end:"Booth 3: \"Not yet. You're not ready to see me yet. Two more patients. Then come find me.\""}))];
+GKR.dx4=[
+ gkRoom(w8('dx4',{name:'gk_dx4a',v:2,mech:'slots',src:['lanternbar','dryout'],title:"Gus's Machine",
+  card:"Gus smuggled a slot machine onto Ward 4 in 1999 and nobody has ever been able to get it out. He plays it all night. He's sure the next pull wins back everything.",
+  hints:["Pull the lever to spin. When the reel stops on the true answer, tap CASH OUT.","If it stops on a wrong one, just spin again."],
+  th:[[160,"IOUs taped to the machine. Gus owes the ward cat four hundred dollars."],[720,"Gus: \"One more night. I always say one more night. I've been saying it for three years.\""]],
+  greet:[300,0,"Booth 3: \"Gambling is in the same chapter as alcohol now. Same brain, same chase. Gus chases the loss. You chase being ready.\""],
+  learn:"Substance use disorder severity: 2–3 criteria mild, 4–5 moderate, 6+ severe (11 criteria). Tolerance and withdrawal. Substance-induced disorders clear with abstinence. Alcohol and benzodiazepine withdrawal can kill (delirium tremens 2–3 days after stopping). Gambling disorder: 4+ of 9 criteria in 12 months.",
+  xq:[{q:"In DSM-5, gambling disorder is classified under...",o:["Substance-related and addictive disorders","Impulse-control disorders","OCD and related disorders","Personality disorders"],w:"It's the only behavioral addiction in that chapter."},
+   {q:"Gus keeps gambling to win back what he's lost. This is called...",o:["Chasing losses","Tolerance","Withdrawal","Remission"],w:"Chasing is one of the nine gambling disorder criteria."},
+   {q:"Gambling disorder requires how many of its nine criteria within 12 months?",o:["Four","Two","Six","Nine"],w:"4–5 mild, 6–7 moderate, 8–9 severe."}],
+  close:"The reel stops on LUCKY 4 for the first time ever. The machine pays out, not coins: a stack of exam answer sheets, all blank, all with your name on them.",
+  end:"Gus: \"I won. I actually won. Now what do I do?\" Booth 3: \"Now you stop playing, Gus. That's the whole trick.\""})),
+ gkRoom(w8('dx4',{name:'gk_dx4b',v:3,mech:'ghosts',src:['barlineup'],title:'The Sleepwalkers',
+  card:"3 a.m. on Ward 4. Half the patients are sleepwalking down the hall, and the other half haven't slept in days. Gus hasn't slept properly since 1999.",
+  hints:["The sleepwalkers drift away from you. Corner the true one against a wall and tap.","They can't pass the walls."],
+  th:[[160,"Every clock on the ward says 4:16. Gus says they've said 4:16 since he got here."]],
+  greet:[300,0,"Booth 3: \"Insomnia, narcolepsy, nightmares, sleepwalking. The ward never sleeps. Neither do you. When did you last sleep?\""],
+  learn:"Remission: early (3–12 months with no criteria except craving), sustained (12+ months). Disulfiram (Antabuse) causes sickness with alcohol; naltrexone reduces craving; naloxone reverses opioid overdose. Insomnia disorder: 3 nights a week for 3 months; CBT-I is first-line. Narcolepsy: sleep attacks, often with cataplexy.",
+  xq:[{q:"Insomnia disorder requires sleep trouble at least 3 nights a week for at least...",o:["3 months","1 month","2 weeks","6 months"],w:"DSM-5: 3 nights a week, 3 months, with distress or impairment."},
+   {q:"The first-line treatment for chronic insomnia is...",o:["CBT for insomnia (CBT-I)","Long-term benzodiazepines","Daytime naps","A drink before bed"],w:"CBT-I: sleep restriction, stimulus control, sleep hygiene, cognitive work."},
+   {q:"Sudden irresistible sleep attacks with episodes of losing muscle tone suggest...",o:["Narcolepsy","Obstructive sleep apnea","Insomnia disorder","Nightmare disorder"],w:"Cataplexy is the hallmark of narcolepsy."}],
+  close:"The last sleepwalker turns around. It's Gus, eyes closed, holding a cup of black coffee. He hands it to you. It's still warm. Same as the one at the Starlight.",
+  end:"Booth 3: \"Coffee at 4:17. Every night. You thought that was a ritual. It's how you stayed awake for three years.\""}))];
+GKR.dx5=[
+ gkRoom(w8('dx5',{name:'gk_dx5a',v:2,mech:'tarot',src:['paperplanes','pageflood'],title:"The Professor's Memories",
+  card:"Professor Albrecht founded the Hollow Glass Institute in 1962. Now he lives on its fourth floor and doesn't know what year it is. He keeps his memories on cards, face down, so they don't fade.",
+  hints:["Tap a card to turn it over; tap it again to draw it.","Read every card. Only one stays face up at a time."],
+  th:[[160,"Photos on his wall. He points at each one: 'My wife. My daughter. The night nurse. A stranger.' The stranger is you."],[720,"\"I built this building so people could watch each other heal. I never thought about who would watch the watchers.\""]],
+  greet:[300,0,"Albrecht: \"Ah. Are you here for the tour? It's 1962. The glass is brand new. Don't tap it.\""],
+  learn:"ADHD: 6+ symptoms (5 for 17 and older), several before age 12, in 2+ settings; inattentive, hyperactive-impulsive or combined. Autism: social communication deficits plus restricted, repetitive behaviors. Intellectual disability severity is based on adaptive functioning. Delirium: acute, fluctuating attention. Major vs. mild NCD: independence in daily activities.",
+  xq:[{q:"Albrecht suddenly becomes confused, his attention flickers through the day, and it started yesterday after an infection. Most likely?",o:["Delirium","Major neurocognitive disorder","Schizophrenia","Dissociative amnesia"],w:"Delirium: sudden onset, fluctuating attention, a medical cause. NCD is gradual."},
+   {q:"Major vs. mild neurocognitive disorder is distinguished mainly by...",o:["Whether decline interferes with independence in daily activities","The person's age","Brain imaging results","The cause"],w:"Mild NCD: modest decline, independence preserved."},
+   {q:"The most common cause of major neurocognitive disorder is...",o:["Alzheimer's disease","Vascular disease","Lewy body disease","Frontotemporal degeneration"],w:"Alzheimer's is most common; vascular is second."}],
+  close:"Albrecht turns the last card himself. It's a photo of the Institute's opening day, 1962. In the crowd, standing at the edge, a young woman in your coat, holding a pencil.",
+  end:"Albrecht: \"I remember her. She asked me when the exam started. I told her it already had.\""})),
+ gkRoom(w8('dx5',{name:'gk_dx5b',v:1,mech:'ekg',src:['planelineup'],title:'The Last Rounds',
+  card:"The professor's last rounds of the night, tracked on the heart monitor. He walks the ward checking on patients who left decades ago.",
+  hints:["Tap MARK when the true spike crosses the red line.","Wait for it to come around."],
+  th:[[160,"He stops at every bed and says goodnight to it. Some are empty. He says goodnight anyway."]],
+  greet:[300,0,"Booth 3: \"Different dementias look different early. Hallucinations, personality change, a staircase decline. Learn the faces.\""],
+  learn:"Oppositional defiant disorder: angry, argumentative, vindictive for 6+ months. DMDD: severe temper outbursts 3+ times a week with irritable mood between (diagnose ages 6–18, onset before 10). Conduct disorder: violates others' rights. NCD types: Alzheimer's, vascular (stepwise), Lewy body (hallucinations, parkinsonism), frontotemporal (personality change, disinhibition).",
+  xq:[{q:"Visual hallucinations, fluctuating cognition and parkinsonism suggest neurocognitive disorder due to...",o:["Lewy body disease","Alzheimer's disease","Frontotemporal degeneration","Huntington's disease"],w:"Lewy body: hallucinations, fluctuations, parkinsonian movement, REM sleep behavior problems."},
+   {q:"Early personality change and disinhibition with memory mostly spared suggest...",o:["Frontotemporal neurocognitive disorder","Alzheimer's disease","Vascular NCD","Delirium"],w:"Frontotemporal often starts younger, with behavior or language changes first."},
+   {q:"A stepwise decline after a series of small strokes suggests...",o:["Vascular neurocognitive disorder","Alzheimer's disease","Lewy body disease","Prion disease"],w:"Vascular NCD often shows step-like drops tied to strokes."}],
+  close:"The monitor beeps a steady rhythm. Albrecht sits down on the edge of an empty bed. \"Tell the girl in Booth 4 the building closes on the seventeenth. Tell her she passed the tour.\"",
+  end:"Booth 3: \"He thinks you're giving a tour. In a way you are. You've walked every inch of this floor.\""}))];
+GKR.dx6=[
+ gkRoom(w8('dx6',{name:'gk_dx6a',v:5,mech:'pie',skin:'pills',src:['maskhall','mirrorgallery'],title:'The Hydrotherapy Room',
+  card:"The old hydrotherapy room, white tubs and steam. Tilly paints here, the same window over and over, two hundred and twelve times. She's on Ward 4 for an eating disorder, and she'll tell you she's fine.",
+  hints:["Tap DISPENSE when the true cup is at the front of the carousel.","IN ORDER rounds: dispense the first one first."],
+  th:[[160,"Tilly's paintings: the same barred window, the same view. In the newest ones, there's a light on in a building across the street."],[720,"Tilly: \"I'm not sick. I'm disciplined. There's a difference.\" There isn't, and she knows it."]],
+  greet:[300,0,"Booth 3: \"Personality disorders are patterns that run your whole life. Eating disorders can run it too. Be gentle with Tilly. She's harder on herself than anyone.\""],
+  learn:"Personality clusters: A odd (paranoid, schizoid, schizotypal), B dramatic (antisocial, borderline, histrionic, narcissistic), C anxious (avoidant, dependent, obsessive-compulsive). Anorexia: restriction to low weight, fear of gain, body image disturbance. Bulimia: binges plus compensatory behaviors. ARFID: avoidance without body image concerns.",
+  xq:[{q:"Anorexia nervosa's features are restriction leading to significantly low weight, intense fear of weight gain, and...",o:["Disturbance in how body weight or shape is experienced","Weekly binge eating","Daily purging","Missed periods (required)"],w:"DSM-5 removed amenorrhea as a requirement."},
+   {q:"Bulimia nervosa differs from binge-eating disorder mainly because bulimia includes...",o:["Recurrent compensatory behaviors, like purging","Binge eating","Distress about eating","Low body weight"],w:"BED has binges without regular compensatory behaviors."},
+   {q:"ARFID differs from anorexia because in ARFID...",o:["There's no fear of weight gain or body image disturbance","Weight is always normal","It only affects adults","Purging is required"],w:"ARFID avoidance comes from sensory issues, fear of choking, or low interest in food."}],
+  close:"Tilly holds up painting two hundred and thirteen. Same window. But this time she's painted the light in the building across the street going out, and someone stepping onto the street below.",
+  end:"Tilly: \"I've never painted anyone leaving before. I don't know why I did that.\" Booth 3: \"Because somebody's about to.\""})),
+ gkRoom(w8('dx6',{name:'gk_dx6b',v:0,mech:'mural',src:['masklineup'],title:"Tilly's Wall",
+  card:"The hallway wall Tilly's allowed to paint, as long as she eats lunch. Today she ate lunch. Today she wants help painting the truth.",
+  hints:["Stand at a panel and tap four times to paint it in.","The wrong panel runs. Move on."],
+  th:[[160,"Tilly paints with her left hand because her right one shakes. She says that's just the cold."]],
+  greet:[300,0,"Booth 3: \"Recovery isn't a straight line. It's a wall you paint over and over until one day the picture is yours.\""],
+  learn:"DBT was built for borderline personality disorder. Antisocial personality disorder: age 18+ with conduct disorder before 15. OCPD: perfectionism and rigid control that hurt flexibility. Binge-eating disorder is the most common eating disorder; anorexia has the highest mortality; pica is eating non-food substances.",
+  xq:[{q:"The most common eating disorder among US adults is...",o:["Binge-eating disorder","Anorexia nervosa","Bulimia nervosa","Pica"],w:"BED is most common; anorexia has the highest mortality of any psychiatric disorder."},
+   {q:"Persistent eating of non-nutritive, non-food substances for a month or more is...",o:["Pica","Rumination disorder","ARFID","Binge-eating disorder"],w:"Pica: inappropriate to developmental level, not a cultural practice."},
+   {q:"OCPD differs from OCD mainly because OCPD...",o:["Is a pervasive personality pattern without true obsessions and compulsions","Always involves rituals","Is a psychotic disorder","Begins after age 40"],w:"OCPD is ego-syntonic perfectionism and control; OCD has obsessions and compulsions."}],
+  close:"The wall is finished. It's the window again, but painted from the outside looking in. Someone inside at a desk, under a lamp, finally standing up.",
+  end:"Tilly: \"That's you, isn't it?\" You don't answer. You don't have to."}))];
+GKR.dx7=[
+ gkRoom(w8('dx7',{name:'gk_dx7a',v:4,mech:'slots',src:['furnaceheart','prismdays'],title:'The Test Results',
+  card:"Dot has had every test the Institute could run. All normal, every one. She's certain something is terribly wrong with her. Tonight she wants to gamble on one more scan.",
+  hints:["Pull the lever. When the reel stops on the true answer, cash out.","Spin again if it's wrong."],
+  th:[[160,"Dot's file is six inches thick. Every page says NORMAL. She's highlighted every 'probably' in yellow."],[720,"Dot: \"What if they missed something? What if everyone missed something?\" It sounds a lot like 'What if I'm not ready?'"]],
+  greet:[300,0,"Booth 3: \"Mania runs fast and high. Dot runs scared. Both of them are sure they're right. Read the reel.\""],
+  learn:"Manic episode: elevated or irritable mood plus increased energy for 1 week (any length if hospitalized), with 3+ symptoms (4 if only irritable), like decreased need for sleep. Hypomania: 4 days, no marked impairment. Bipolar I needs a manic episode; Bipolar II needs hypomania plus major depression. Rapid cycling: 4+ episodes a year.",
+  xq:[{q:"Dot has persistent stomach pain with excessive thoughts and anxiety about it for over 6 months. Diagnosis?",o:["Somatic symptom disorder","Illness anxiety disorder","Conversion disorder","Factitious disorder"],w:"SSD: real distressing symptoms plus excessive thoughts, feelings or behaviors about them."},
+   {q:"Preoccupation with having a serious illness when symptoms are absent or mild is...",o:["Illness anxiety disorder","Somatic symptom disorder","Hypochondriacal personality","Delusional disorder"],w:"Illness anxiety: the worry is the problem, not a symptom."},
+   {q:"Neurological symptoms, like paralysis or seizures, inconsistent with medical findings suggest...",o:["Functional neurological symptom (conversion) disorder","Malingering","Factitious disorder","Somatic symptom disorder"],w:"Conversion: symptoms aren't feigned, but they don't fit neurological disease."}],
+  close:"The reel stops on LUCKY 4 and the machine prints a scan result. Patient: Archivist. Findings: NONE. Impression: READY.",
+  end:"Dot: \"All normal. Huh. I don't know what to do when it's all normal.\" Booth 3: \"You go home, Dot. That's what you do.\""})),
+ gkRoom(w8('dx7',{name:'gk_dx7b',v:2,mech:'chairs',src:['heartlineup'],title:'The Last Group',
+  card:"The dayroom, the last group session ever held on Ward 4. All seven patients, all seven chairs, and the record player. Dot's chair is the closest to the nurse station, in case.",
+  hints:["When the music stops, tap the chair with the true answer.","Wait for the music. Then move."],
+  th:[[160,"Seven patients. Ruth, Felix, Mona, Gus, Albrecht, Tilly, Dot. Each of them a little bit you."]],
+  greet:[300,0,"Booth 3: \"Factitious disorder fakes illness for the sick role. Malingering fakes it for a payoff. Dot isn't faking either. Dot is scared. So were you.\""],
+  learn:"Lithium is the classic mood stabilizer (narrow therapeutic window; toxicity: tremor, vomiting, confusion). Valproate and lamotrigine are anticonvulsants used as mood stabilizers. Factitious disorder: deception without external reward. Malingering: deception for external gain; it's a 'condition that may be a focus of clinical attention', not a mental disorder.",
+  xq:[{q:"Faking or inducing illness to take on the sick role, with no external reward, is...",o:["Factitious disorder","Malingering","Somatic symptom disorder","Conversion disorder"],w:"Factitious: internal motive (the patient role). Malingering: external gain."},
+   {q:"Faking symptoms to avoid work or win a lawsuit is...",o:["Malingering","Factitious disorder","Illness anxiety disorder","Conversion disorder"],w:"Malingering is coded as a condition that may be a focus of attention."},
+   {q:"Which medication requires regular blood-level monitoring because of a narrow therapeutic range?",o:["Lithium","Sertraline","Bupropion","Buspirone"],w:"Lithium toxicity can come from dehydration or drug interactions."}],
+  close:"The music stops one last time. Seven patients sit down. One chair is left, and every one of them looks at it, then at the glass, then at you.",
+  end:"Booth 3: \"Last stop. Come find me. Booth 3. I've been waiting three years to meet you properly.\""}))];
+GKR.dxz=[
+ gkRoom(w8('dxz',{name:'gk_dxza',v:6,mech:'musicbox',src:['halesroom','zeroelevator'],title:'Booth 3',
+  card:"Booth 3. A chair, a lamp, a music box, and a one-way window looking into Booth 4. The woman inside has your haircut, your coat, your hands. She's been watching you the whole time.",
+  hints:["Tap the music box to stop it when the dancer points at the true answer.","If she stops between answers, let her spin again."],
+  th:[[160,"She doesn't turn around. She says: \"Three years ago, I walked out of a room very much like Booth 4. I didn't finish. I've been sitting here ever since, watching you try.\""],[720,"\"Eight content areas. Eight wings. Did you really not notice?\""]],
+  greet:[300,0,"Booth 3: \"Hi. Sit down. I'd hug you but I'm not sure which of us would be hugging who.\""],
+  learn:"The CPCE covers 8 CACREP content areas: human growth and development; social and cultural diversity; counseling and helping relationships; group counseling; career development; assessment and testing; research and program evaluation; professional counseling orientation and ethics.",
+  xq:[{q:"Mania vs. hypomania: which feature means it's MANIA?",o:["Marked impairment, hospitalization, or psychotic features","Elevated mood","Decreased need for sleep","Lasting more than one day"],w:"Hypomania lasts 4+ days without marked impairment or psychosis."},
+   {q:"Adjustment disorder symptoms must begin within ___ of the stressor.",o:["3 months","1 month","6 months","1 year"],w:"And they resolve within 6 months after the stressor ends."},
+   {q:"PTSD (vs. acute stress disorder) requires symptoms lasting more than...",o:["1 month","3 days","2 weeks","6 months"],w:"ASD: 3 days to 1 month. PTSD: over 1 month."}],
+  close:"The dancer stops. Booth 3 finally turns around, and she is you, exactly, except she looks rested. \"I'm the part of you that stayed behind when you walked out three years ago. I kept your seat warm.\"",
+  end:"Booth 3: \"There's one more room, Archivist. Booth 4. The one you've been sitting in all night. I can't go in with you. That one's yours.\""})),
+ gkRoom(w8('dxz',{name:'gk_dxzb',v:3,mech:'vines',src:['observation'],title:'The Window',
+  card:"The dormitory window at the end of Ward 4. Ivy has grown through the bars for decades. Every patient on the ward has tried to climb it. Tonight, it's your turn.",
+  hints:["Jump onto the low board, then the high one. Tap the blossom with the true answer.","Double jump if you need it."],
+  th:[[160,"From the top of the ivy you can see down into the street. A car, hazard lights blinking. Someone leaning on it, looking up."]],
+  greet:[300,0,"Booth 3: \"Supervision is evaluative. That's what makes it different from therapy. Someone's grading you. Someone always was.\""],
+  learn:"Stoltenberg's IDM: Level 1 anxious and dependent, Level 2 dependence-autonomy conflict, Level 3 autonomous. Bernard's Discrimination Model: teacher, counselor, consultant roles across intervention, conceptualization and personalization skills. Supervision is evaluative and gatekeeping, unlike counseling.",
+  xq:[{q:"In DSM-5-TR and ICD-10-CM, Z codes are used for...",o:["Other conditions that may be a focus of clinical attention","Personality disorders","Medical diagnoses only","Childhood disorders"],w:"Z codes cover things like relational problems, abuse history, housing problems, nonadherence."},
+   {q:"DSM-5 dropped the multiaxial system and the GAF, and suggested instead...",o:["The WHODAS 2.0","The MMPI-3","Axis V","The Beck Depression Inventory"],w:"WHODAS 2.0 measures disability across six domains."},
+   {q:"The 'provisional' specifier is used when...",o:["Full criteria are strongly expected to be met, but information is incomplete","The client disagrees with the diagnosis","Symptoms are mild","The diagnosis is for insurance only"],w:"Provisional: e.g., schizophreniform before 6 months is reached."}],
+  close:"At the top of the ivy, through the window, you can see the street. Sam is leaning on her car with two coffees on the hood. She sees you. She raises one.",
+  end:"Booth 3, very quietly: \"Go. I'll be fine. I was only ever here because you were.\""}))];
+
+GK_CALLERS[8]={who:'Booth 3',tag:'WARD 4 · INTERCOM',open:["It's me. Booth 3. You know who I am. Sort of.","Booth 3. I'm watching. One question.","Hi. It's you. I mean me. One question."],
+ arc:["Hi. It's Booth 3. I'm on the other side of the glass from you. I've been here a while.","You hold your pencil too tight. You always did. Loosen your grip. It helps.","Three years ago I sat in a room like yours and stood up halfway through and walked out. I've thought about it every day since.","I know you're tired. I know you think you're not ready. I thought that too. I was wrong. You're more ready than I was.","Sam's been calling me too, you know. She calls us both. She doesn't care which one of us picks up.","When you get to Booth 4, don't look at the clock. Look at the question in front of you. Just that one. Then the next."]};
+
+/* Ward 4 chapter endings */
+function gkWardBg(t){const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#d8fff0');g.addColorStop(1,'#9af0d0');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);rect(0,H-130,W,10,'#d8f04a');for(let x=0;x<W;x+=40)for(let y=H-120;y<H;y+=40)rr(x+2,y+2,36,36,2,'#f4fffa');const al=(Math.floor(t/30)%2)===0;rr(W-80,24,28,18,6,al?'#ff3a3a':'#7a1a1a');if(al)glowDot(W-66,34,80,'rgba(255,58,58,.35)')}
+GKEND.dx0={title:'Ward 4 · Ruth',scene(t,e){gkWardBg(t);rr(W/2-70,120,140,H-250,4,'#bfe8d8');rr(W/2-30,150,60,40,3,'#14284a');const op=Math.min(1,Math.max(0,(e-120)/120));if(op>0){rr(W/2-70,120,140*op*.4,H-250,2,'#f4fff0');glowDot(W/2-50,H/2,80*op,'rgba(255,255,220,.6)')}gkPat('ruth',W/2-130,{s:1.2})},
+ lines:["Ruth puts her hand on the door for the first time in three years.","She doesn't walk through it tonight. But she opens it, and lets the hallway light in.","BOOTH 3: \"Opening the door counts. I wish someone had told me that.\""]};
+GKEND.dx2={title:'Ward 4 · Felix',scene(t,e){gkWardBg(t);for(let k=0;k<5;k++){rr(W/2-160+k*70,180,50,70,6,'#8a9a9a');rect(W/2-145+k*70,200,20,20,'#3a3a3a')}const n=409+Math.min(5,Math.floor(e/60));sign(W/2,320,'CHECKED: '+n,20,'#ff3a3a');if(e>320)sign(W/2,360,'AND THEN HE STOPPED',12,'#2a6a5a')},
+ lines:["Felix counts to 414 and stops. His hand hovers over the lock.","He doesn't check it again. He goes to bed. Everyone lives.","BOOTH 3: \"Response prevention. The hardest part of ERP is the part where you don't do anything.\""]};
+GKEND.dx3={title:'Ward 4 · Mona',scene(t,e){gkWardBg(t);gkPat('mona',W/2-60,{s:1.4});const s=Math.min(1,e/300);gkPat('mona',W/2-60+(1-s)*200,{s:1.4,a:.4*(1-s)+.05})},
+ lines:["The Mona watching from the corner walks back across the room and steps into the Mona in bed.","For the first time in years, there's only one of her.","4:17: There are two of you tonight too. One watching, one taking the test. You're almost back together."]};
+GKEND.dx4={title:'Ward 4 · Gus',scene(t,e){gkWardBg(t);rr(W/2-120,110,240,260,20,'#d8f04a');rr(W/2-110,120,220,240,16,'#ff3a6a');rr(W/2-90,160,180,90,8,'#f4f4f4');sign(W/2,216,e>200?'CLOSED':'LUCKY 4',22,'#3a0a1a');if(e>200){ctx.save();ctx.translate(W/2,300);ctx.rotate(-.15);rr(-90,-20,180,40,4,'#f4fffa');sign(0,8,'OUT OF ORDER',14,'#ff3a3a');ctx.restore()}},
+ lines:["Gus unplugs his slot machine for the first time since 1999.","The room is so quiet he can hear the clock tick. 4:16. 4:16. 4:17.","GUS: \"Huh. The clocks are working again.\""]};
+GKEND.dx5={title:'Ward 4 · The Professor',scene(t,e){gkWardBg(t);rr(W/2-200,100,400,240,4,'#f4f0e8');rr(W/2-190,110,380,180,2,'#8aa0b8');for(let k=0;k<9;k++)gkFig(W/2-160+k*40,280,{s:.7,c:['#5a5a6a','#3a3a4a','#6a6a7a'][k%3],hs:['short','bun','short'][k%3],h:'#2a2a2a',a:k===8&&e>200?1:.7});if(e>200)gkFig(W/2+180,280,{s:.7,c:'#4a4a5a',h:'#2a2a2a',hs:'bob'});sign(W/2,320,'OPENING DAY · 1962',12,'#2a4a4a')},
+ lines:["The professor's opening-day photo, 1962. A crowd outside the brand-new glass doors.","At the edge of the crowd, a woman in your coat, holding a pencil, waiting to go in.","ALBRECHT: \"I told her the exam had already started. She smiled like she knew.\""]};
+GKEND.dx6={title:'Ward 4 · Tilly',scene(t,e){gkWardBg(t);rr(W/2-180,90,360,270,4,'#f4f0e8');ctx.fillStyle='#14284a';ctx.fillRect(W/2-170,100,340,250);for(let k=0;k<5;k++)rect(W/2-170+k*85,100,4,250,'#c8d8d8');rr(W/2+60,150,60,90,3,'#2a2a3a');rr(W/2+80,170,20,20,2,e<260?'#ffe07a':'#2a2a3a');if(e>260){gkFig(W/2+90,350,{s:.6,c:'#4a4a5a',h:'#2a2a2a',hs:'bob'})}},
+ lines:["Painting number two hundred and thirteen.","The light in the building across the street goes out, and a woman steps onto the sidewalk.","TILLY: \"I'm going to keep that one. I think I'll keep that one.\""]};
+GKEND.dx7={title:'Ward 4 · Dot',scene(t,e){gkWardBg(t);rr(W/2-160,100,320,260,6,'#f4fffa');sign(W/2,140,'FINAL RESULTS',16,'#2a4a4a');const L=['VITALS · NORMAL','SCANS · NORMAL','BLOODWORK · NORMAL','FINDINGS · NONE','IMPRESSION · READY'];L.forEach((s,i)=>{if(e>60+i*50)sign(W/2,180+i*34,s,12,i===4?'#2a8a4a':'#2a4a4a')})},
+ lines:["Every result comes back normal. Dot reads them twice, then a third time.","Then she folds the papers in half and puts them in her pocket, and doesn't read them again.","BOOTH 3: \"Ready isn't a feeling. It's a fact. You can be ready and still be scared.\""]};
+GKEND.dxz={title:'Ward 4 · Booth 3',scene(t,e){ctx.fillStyle='#14202a';ctx.fillRect(0,0,W,H);rr(W/2-260,90,520,300,6,'rgba(150,200,210,.12)');ctx.strokeStyle='#4a6a7a';ctx.lineWidth=6;ctx.strokeRect(W/2-260,90,520,300);const m=Math.min(1,e/260);gkFig(W/2-90-60*(1-m),380,{s:1.4,c:'#4a4a5a',h:'#2a2a2a',hs:'bob',eye:'#9af0d0'});gkFig(W/2+90+60*(1-m),380,{s:1.4,c:'#4a4a5a',h:'#2a2a2a',hs:'bob',f:-1,a:.5,eye:'#9af0d0'});glowDot(W/2,330,60,'rgba(255,220,150,.4)')},
+ lines:["Two women on either side of one-way glass, with the same face.","One of them stayed behind three years ago. The other one came back.","BOOTH 3: \"Booth 4 is the last room, Archivist. When you're done, put your pencil down. Then go downstairs.\""]};
 
 for(const k in GK_CALLERS)ARC[GK_CALLERS[k].who]=GK_CALLERS[k].arc;
 /*GK-END*/
