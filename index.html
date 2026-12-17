@@ -373,7 +373,7 @@ details.say{margin-top:8px;border:1px dashed rgba(214,51,108,.6);border-radius:1
 <div id="settings" class="ov" hidden>
   <div class="jtop"><h2>Settings</h2><button class="btn" id="sSkip">Skip this room</button><button class="btn" id="sClose">Done</button></div>
   <div id="slist"></div>
-  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 148</span></div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 149</span></div>
 </div>
 <div id="rotate" class="ov" hidden>
   <svg viewBox="0 0 48 48"><rect x="15" y="6" width="18" height="36" rx="3"/><path d="M22 37h4"/></svg>
@@ -12442,6 +12442,207 @@ GKEND.m3={title:'Suite 4C · Third broadcast',scene(t,e){gkMarketBg(t);rr(W/2-10
  lines:["Ximena signs off, but the ON AIR light stays on.","Someone is still broadcasting from WGLS. Just breathing. Four minutes and seventeen seconds, then static.","XIMENA: \"That's not my booth. My booth's dark. Whose booth is that?\""]};
 GKEND.cu1={title:'Suite 4C · Last broadcast',scene(t,e){gkMarketBg(t);rr(W/2-60,130,120,300,12,'#ff4ab8');rr(W/2-52,140,104,200,8,'#1a0e2a');for(let k=0;k<4;k++){const on=e>80+k*70;rr(W/2-46,146+k*48,92,42,2,on?'#2a1a3a':'#120a1a');if(on){gkFig(W/2-14,186+k*48,Object.assign({},KD.bea,{s:.36}));if(k===3)gkFig(W/2+18,186+k*48,{s:.36,c:'#5a5a6a',h:'#2a2a2a',hs:'bob'})}}},
  lines:["The photo booth prints a strip on its own after the market closes.","Four frames: Bea, Bea, Bea. In the last one, Bea and a girl with your face, both looking straight at the camera.","4:17: You've been in every photo in this market. Look at the backgrounds."]};
+
+/* ===================== WING 4 · THE GLASS COURTHOUSE (professional orientation & ethics) ===================== */
+/* Color psychology: white marble (scrutiny, exposure), cobalt (authority, judgment, trust), gold (law, value),
+   one blood-red accent for violations (it pops against the cool palette). Keeper: Hester Vey, the Institute's
+   ethics auditor. The case on the tape: Board v. Crane. Dr. Silas Crane is accused of crossing lines with a client, Nadia Bell. */
+GKBG.court=function(R,t,v){const w=R.w,F=FLOOR;const top=['#e8eef8','#dfe6f2','#eef2fa','#1a2a6a','#0a1430','#c8d0dc','#f2f4f8'][v%7],bot=['#c8d4ea','#b8c6e0','#d0dcf0','#0e1a4a','#1a2a5a','#9aa6b8','#d4dcea'][v%7];const g=ctx.createLinearGradient(0,0,0,F);g.addColorStop(0,top);g.addColorStop(1,bot);ctx.fillStyle=g;ctx.fillRect(0,0,w,F);
+ if(v!==3&&v!==4){ctx.strokeStyle='rgba(120,130,160,.18)';ctx.lineWidth=1;for(let i=0;i<24;i++){ctx.beginPath();let x=(i*173)%w,y=(i*61)%F;ctx.moveTo(x,y);for(let k=0;k<5;k++){x+=30+(i%3)*10;y+=((i+k)%2?14:-10);ctx.lineTo(x,y)}ctx.stroke()}}
+ if(v===4){for(let i=0;i<50;i++){ctx.fillStyle=`rgba(255,255,255,${.3+.5*Math.abs(Math.sin(t*.02+i))})`;ctx.fillRect((i*197)%w,(i*71)%(F*.5),2,2)}ctx.fillStyle='#08102a';for(let x=0;x<w;x+=60){const h=60+((x*31)%140);ctx.fillRect(x,F-120-h,54,h+120);for(let y=F-110-h;y<F-80;y+=14)if((x+y)%3===0){ctx.fillStyle='#ffe08a';ctx.fillRect(x+10,y,6,6);ctx.fillStyle='#08102a'}}rr(w*.7,60,90,260,6,'#d8dce8');ctx.fillStyle='#f4f0e0';ctx.beginPath();ctx.arc(w*.7+45,110,30,0,7);ctx.fill();ctx.strokeStyle='#1a2a6a';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(w*.7+45,110);ctx.lineTo(w*.7+45,88);ctx.moveTo(w*.7+45,110);ctx.lineTo(w*.7+60,114);ctx.stroke()}
+ /* columns */
+ if(v===0||v===6||v===3){for(let x=60;x<w;x+=260){rr(x-22,50,44,F-50,4,v===3?'#d8b04a':'#f8faff');for(let k=0;k<5;k++)rect(x-18+k*9,60,3,F-70,'rgba(120,130,160,.18)');rr(x-30,40,60,18,4,v===3?'#e8c060':'#e4e8f0');rr(x-30,F-30,60,30,4,v===3?'#e8c060':'#e4e8f0')}}
+ /* cobalt drapes */
+ if(v===0||v===2||v===3){for(let x=190;x<w;x+=520){[-1,1].forEach(sd=>{ctx.fillStyle='#1a3a9a';ctx.beginPath();ctx.moveTo(x+sd*20,20);ctx.quadraticCurveTo(x+sd*70,F/2,x+sd*50,F-120);ctx.lineTo(x+sd*90,F-120);ctx.lineTo(x+sd*90,20);ctx.fill();ctx.fillStyle='rgba(255,255,255,.12)';ctx.fillRect(x+sd*62,26,4,F-150)});rect(x-96,16,192,8,'#d8b04a')}}
+ if(v===0){rr(w*.5-200,F-180,400,70,6,'#1a2a6a');rect(w*.5-200,F-184,400,8,'#d8b04a');ctx.fillStyle='#d8b04a';ctx.beginPath();ctx.arc(w*.5,F-210,20,0,7);ctx.fill();sign(w*.5,F-204,'⚖',18,'#1a2a6a');for(let k=0;k<6;k++)rr(80+k*34,F-140,28,40,4,'#2a3a7a')}
+ if(v===1){for(let x=40;x<w;x+=110){rr(x,F-300,90,190,4,'#2a3a7a');for(let k=0;k<4;k++){rr(x+6,F-292+k*46,78,38,3,'#3a4a9a');rr(x+36,F-276+k*46,18,6,3,'#d8b04a')}}for(let x=120;x<w;x+=400){ctx.strokeStyle='#b8c0d0';ctx.lineWidth=10;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,80);ctx.quadraticCurveTo(x,120,x+60,120);ctx.lineTo(x+180,120);ctx.stroke();const cx=x+((t*2)%180);rr(x+cx%180,113,20,14,6,'#d8b04a')}}
+ if(v===2){for(let k=0;k<8;k++){const x=100+k*140,fl=(t+k*37)%90<4;rect(x,F-170,3,60,'#2a2a3a');rr(x-14,F-190,30,22,4,'#2a2a3a');if(fl)glowDot(x,F-180,140,'rgba(255,255,255,.8)')}for(let k=0;k<6;k++){rect(w*.5-100+k*40,F-150,3,40,'#3a3a4a');ctx.fillStyle='#1a1a2a';ctx.beginPath();ctx.ellipse(w*.5-99+k*40,F-154,6,10,0,0,7);ctx.fill()}}
+ if(v===3){const cx=w*.4;for(let k=0;k<12;k++){const a=k/12*6.28;glowDot(cx+Math.cos(a)*90,80+Math.sin(a)*16,22,'rgba(255,220,140,.6)')}for(let r=0;r<4;r++)for(let k=0;k<=r;k++){ctx.strokeStyle='rgba(255,240,200,.7)';ctx.lineWidth=2;ctx.beginPath();const gx=w*.75-r*16+k*32,gy=F-110-(3-r)*24;ctx.moveTo(gx-8,gy);ctx.lineTo(gx+8,gy);ctx.lineTo(gx,gy+14);ctx.closePath();ctx.stroke()}}
+ if(v===5){ctx.fillStyle='#8a94a6';for(let x=0;x<w;x+=50)for(let y=40;y<F-120;y+=40){rr(x+4,y,42,34,3,'#a8b0c0');ctx.fillStyle='#5a6476';ctx.beginPath();ctx.arc(x+25,y+17,4,0,7);ctx.fill()}const vx=w*.72;ctx.fillStyle='#6a7488';ctx.beginPath();ctx.arc(vx,F-190,110,0,7);ctx.fill();ctx.fillStyle='#8a94a6';ctx.beginPath();ctx.arc(vx,F-190,92,0,7);ctx.fill();ctx.strokeStyle='#d8b04a';ctx.lineWidth=6;for(let k=0;k<6;k++){const a=k/6*6.28+t*.005;ctx.beginPath();ctx.moveTo(vx,F-190);ctx.lineTo(vx+Math.cos(a)*60,F-190+Math.sin(a)*60);ctx.stroke()}}
+ if(v===6){[['AUTONOMY',200],['BENEFICENCE',460],['JUSTICE',720],['FIDELITY',980],['VERACITY',1240]].forEach(([n,x])=>{if(x>w-60)return;rr(x-30,F-60,60,60,4,'#e4e8f0');gkFig(x,F-60,{s:1.15,c:'#f4f6fa',h:'#e8ecf4',hs:'long',skin:'#f4f6fa',eye:'#c8d0dc',rim:'rgba(60,90,200,.4)'});sign(x,F-24,n,7,'#1a2a6a')})}
+ /* the gallery glass */
+ const ox=R.D.ow!=null?R.D.ow:w*.5-80;rr(ox-10,F-328,180,120,6,'#d8b04a');rr(ox-4,F-322,168,108,4,'#1a2a6a');rr(ox,F-316,160,100,3,'rgba(8,12,30,.94)');
+ {const PP=typeof GKPROPS!=='undefined'&&GKPROPS[R.name];if(PP&&PP.win){ctx.save();ctx.beginPath();ctx.rect(ox,F-316,160,100);ctx.clip();ctx.globalAlpha=.78;try{PP.win(R,t,ox,F-316)}catch(e){}ctx.fillStyle='rgba(10,20,60,.3)';ctx.fillRect(ox,F-316,160,100);ctx.restore()}}
+ ctx.fillStyle='rgba(255,255,255,.1)';ctx.beginPath();ctx.moveTo(ox+20,F-316);ctx.lineTo(ox+60,F-316);ctx.lineTo(ox+10,F-216);ctx.lineTo(ox,F-216);ctx.fill();sign(ox+80,F-338,'SUITE 4D · SILENCE DURING PROCEEDINGS',7,v===3||v===4?'rgba(255,230,160,.7)':'rgba(26,42,106,.7)')};
+
+function gkHester(x,t){gkFig(x,FLOOR,{s:1.08,c:'#1a3a9a',h:'#d8dce8',hs:'bob',skin:'#f0dcd0',eye:'#4a6aa8',rim:'rgba(255,60,80,.6)'});ctx.fillStyle='#d8243a';ctx.beginPath();ctx.ellipse(x,FLOOR-80,2.6,1.3,0,0,7);ctx.fill();rr(x+12,FLOOR-70,14,18,2,'#f4f0e8');rect(x+14,FLOOR-66,10,2,'#1a2a6a')}
+const CRANE={s:1.12,c:'#4a4a5a',h:'#1a1a1a',hs:'short',skin:'#e8c8b0',eye:'#6a8a4a',rim:'rgba(216,176,74,.6)'},NADIA={s:.98,c:'#e8a8c8',h:'#3a1a1a',hs:'long',skin:'#c89a7a',rim:'rgba(140,200,255,.6)'};
+const HV_MISS=["Hester: \"Objection sustained. That answer's garbage.\"","Hester: \"Wrong. Write that down so you remember how it felt.\"","Hester: \"Jesus. Read the question again.\"","Hester: \"That's how people lose licenses, sweetheart.\""];
+
+/* ---------- Wing 4 mechanics ---------- */
+/* GAVEL · jurors pop up from the box holding placards. Strike the gavel when the true one is standing. */
+GKM.gavel={round(R){R.jx=gkXs(Math.max(4,R.opts.length+1),420,R.w-220);R.up=-1;R.seat=0;R.tm=30},
+ update(R){if(--R.tm<=0){if(R.up>=0){R.up=-1;R.tm=30}else{const av=R.opts.map((o,i)=>i).filter(i=>!R.opts[i].gone&&!R.opts[i].bad);if(av.length){R.up=av[Math.floor(Math.random()*av.length)];let s;do{s=Math.floor(Math.random()*R.jx.length)}while(s===R.seat&&R.jx.length>1);R.seat=s;R.tm=150}}}if(R.hit>0)R.hit--},
+ items(R){if(R.up<0)return[];const x=R.jx[R.seat];return[{x,y:FLOOR-80,act:()=>{const o=R.opts[R.up];R.hit=16;try{sfx('door')}catch(e){}if(gkPick(R,o,x,FLOOR-220)){}R.up=-1;R.tm=40}}]},
+ draw(R,t){rr(380,FLOOR-110,R.w-560,110,8,'#1a2a6a');rect(380,FLOOR-114,R.w-560,8,'#d8b04a');R.jx.forEach((x,s)=>{rr(x-30,FLOOR-104,60,30,4,'#2a3a8a');if(s===R.seat&&R.up>=0){const o=R.opts[R.up],rise=Math.min(1,(150-R.tm)/14);gkFig(x,FLOOR-74+(1-rise)*60,{s:.9,c:['#f4f0e8','#d8b04a','#8a94a6','#e8a8c8','#6a8aca'][R.up%5],h:['#1a1a1a','#c8c8c8','#8a5a3a','#e8d8a8'][R.up%4],hs:['short','bob','bun','long'][R.up%4],up:1});gkCard(x,FLOOR-240+(1-rise)*60,130,o.t,gkSt(R,o,Math.abs(gkPx()-x)<50),{bg:'#ffffff',fg:'#1a2a6a',edge:'#d8b04a'})}else{ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.arc(x,FLOOR-96,6,0,7);ctx.fill()}});
+  const gx=P.x+28,gy=P.y+14-(R.hit?10:0);ctx.save();ctx.translate(gx,gy);ctx.rotate(R.hit?-.6:.2);rr(-3,0,6,24,2,'#6a4a2a');rr(-12,-8,24,12,4,'#8a5a3a');ctx.restore();
+  if(R.k===0&&!R.misses)sign(R.w/2,FLOOR+20,'jurors stand up with an answer · walk over and strike the gavel when the true one is up',8,'rgba(26,42,106,.8)')}};
+
+/* STAMP · case files ride the conveyor under the big rubber stamp. Slam it on the true one. */
+GKM.stamp={round(R){const n=R.opts.length;R.sx=R.w/2+60;R.L=R.w-640;R.dc=R.opts.map((o,i)=>({o,x:i*R.L/n}));R.sl=0},
+ update(R){R.dc.forEach(d=>{d.x=(d.x+1.1)%R.L});if(R.sl>0)R.sl--},
+ under(R){const x0=380;return R.dc.find(d=>!d.o.gone&&!d.o.bad&&Math.abs(x0+d.x-R.sx)<48)},
+ items(R){return[{x:R.sx,y:FLOOR-70,act:()=>{if(R.sl)return;R.sl=22;try{sfx('door')}catch(e){}const d=GKM.stamp.under(R);if(!d){think("Nothing under the stamp. Wait for a file.",1600);return}gkPick(R,d.o,R.sx,FLOOR-200)}}]},
+ draw(R,t){const x0=380;rr(x0-20,FLOOR-130,R.L+40,26,8,'#3a3a4a');for(let k=0;k<R.L;k+=24)rect(x0+((k+t*1.1)%R.L),FLOOR-126,3,18,'#5a5a6a');ctx.save();ctx.beginPath();ctx.rect(x0-10,0,R.L+20,FLOOR);ctx.clip();
+  R.dc.forEach(d=>{const x=x0+d.x;rr(x-46,FLOOR-210,92,80,3,d.o.gone?'#fff8e0':d.o.bad?'#c8c8d0':'#f8f4ea');rect(x-46,FLOOR-210,92,10,'#1a3a9a');ctx.save();ctx.translate(x,FLOOR-168);gkCard(0,0,86,d.o.t,'idle',{bg:'#fffdf8',fg:'#1a2a6a'});ctx.restore();if(d.o.gone){ctx.save();ctx.translate(x,FLOOR-170);ctx.rotate(-.25);ctx.strokeStyle='#d8243a';ctx.lineWidth=3;ctx.strokeRect(-40,-12,80,24);sign(0,6,'APPROVED',10,'#d8243a');ctx.restore()}if(d.o.bad){ctx.save();ctx.translate(x,FLOOR-170);ctx.rotate(.2);sign(0,6,'VOID',16,'#5a5a6a');ctx.restore()}});ctx.restore();
+  const sx=R.sx,dy=R.sl?Math.sin(R.sl/22*Math.PI)*70:0;rect(sx-4,40,8,FLOOR-280+dy,'#8a94a6');rr(sx-40,FLOOR-250+dy,80,40,6,'#d8b04a');rr(sx-48,FLOOR-214+dy,96,12,3,'#d8243a');rr(sx-14,FLOOR-80,28,80,6,'#1a2a6a');tp(sx,FLOOR-96,'SLAM',7,'#d8243a');
+  if(R.k===0&&!R.misses)sign(R.w/2,FLOOR+20,'tap the stamp lever when the true file passes under it',8,'rgba(26,42,106,.8)')}};
+
+/* GLIDE · bounce off the spring, open your umbrella, and drift down onto the true podium */
+GKM.glide={round(R){R.px=gkXs(R.opts.length,560,R.w-230);R.ph=R.opts.map((o,i)=>[56,90,70,110,64][i%5]);R.last=-1},
+ solids(R){return R.px.map((x,i)=>({x:x-44,y:FLOOR-R.ph[i],w:88,h:R.ph[i]}))},
+ update(R){const px=gkPx(),feet=P.y+58;if(P.on&&feet>=FLOOR-2&&Math.abs(px-330)<28){P.vy=-17.6;P.on=false;try{sfx('roomintro')}catch(e){}}if(!P.on&&P.vy>1.6)P.vy=1.6;let i=-1;if(P.on)i=R.px.findIndex((x,j)=>Math.abs(px-x)<44&&Math.abs(feet-(FLOOR-R.ph[j]))<5);if(i>=0&&i!==R.last){R.last=i;const o=R.opts[i];if(!o.gone&&!o.bad)gkPick(R,o,R.px[i],FLOOR-R.ph[i]-100)}if(i<0&&P.on)R.last=-1},items(){return[]},
+ draw(R,t){ctx.fillStyle='#d8243a';ctx.beginPath();ctx.ellipse(330,FLOOR-6,30,8,0,0,7);ctx.fill();for(let k=0;k<4;k++){ctx.strokeStyle='#8a94a6';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(310+k*12,FLOOR-14);ctx.lineTo(316+k*12,FLOOR-2);ctx.stroke()}tp(330,FLOOR-40,'SPRING',7,'#d8243a');
+  R.px.forEach((x,i)=>{const o=R.opts[i],h=R.ph[i];rr(x-44,FLOOR-h,88,h,6,o.gone?'#d8b04a':o.bad?'#8a94a6':'#f8faff');rect(x-44,FLOOR-h,88,8,'#1a3a9a');gkCard(x,FLOOR-h-60,132,o.t,gkSt(R,o,Math.abs(gkPx()-x)<44),{bg:'#ffffff',fg:'#1a2a6a',edge:'#d8b04a'})});
+  if(!P.on){const ux=P.x+11,uy=P.y-30;ctx.fillStyle='#1a3a9a';ctx.beginPath();ctx.arc(ux,uy,34,Math.PI,0);ctx.fill();ctx.fillStyle='#d8243a';ctx.beginPath();ctx.arc(ux,uy,34,Math.PI*1.35,Math.PI*1.65);ctx.lineTo(ux,uy);ctx.fill();rect(ux-1,uy,2,30,'#2a2a3a')}
+  if(R.k===0&&!R.misses)sign(R.w/2,FLOOR+20,'step on the red spring · steer your umbrella down onto the true podium',8,'rgba(255,240,200,.85)')}};
+
+/* UV · the answers are written in invisible ink. Your black-light lamp reveals only what's near you. */
+GKM.uv={round(R){R.ux=gkXs(R.opts.length,420,R.w-230)},
+ items(R){return R.opts.map((o,i)=>o.gone||o.bad?null:{x:R.ux[i],y:FLOOR-80,act:()=>{if(Math.abs(gkPx()-R.ux[i])>130)return;try{sfx('switch')}catch(e){}gkPick(R,o,R.ux[i],FLOOR-200)}}).filter(Boolean)},
+ draw(R,t){ctx.fillStyle='rgba(10,8,40,.55)';ctx.fillRect(360,FLOOR-300,R.w-540,300);const px=gkPx();glowDot(px,FLOOR-150,170,'rgba(150,80,255,.45)');
+  R.opts.forEach((o,i)=>{const x=R.ux[i],d=Math.abs(px-x),a=o.gone?1:Math.max(0,1-d/150);rr(x-66,FLOOR-230,132,90,4,'rgba(40,30,80,.6)');ctx.save();ctx.globalAlpha=Math.max(.06,a);gkCard(x,FLOOR-186,124,o.t,gkSt(R,o,d<70),{bg:'#eaffea',fg:'#2a1a6a',edge:'#b89aff',glow:'rgba(180,120,255,.6)'});ctx.restore();if(a<.15&&!o.bad)sign(x,FLOOR-180,'?',18,'rgba(180,140,255,.4)')});
+  rr(P.x+18,P.y+16,16,10,3,'#2a1a4a');glowDot(P.x+34,P.y+20,16,'rgba(170,100,255,.8)');
+  if(R.k===0&&!R.misses)sign(R.w/2,FLOOR+20,'your black light shows the ink near you · walk along the wall and tap the true line',8,'rgba(220,200,255,.85)')}};
+
+/* the match tables get an evidence-board skin: index cards and red string */
+(function(){const d0=GKM.match.draw,l0=GKM.match.label;GKM.match.label=function(R){if(R.D.skin!=='cork')return l0(R);const left=(R.tiles||[]).filter(q=>!q.gone&&q.side===0).length;return `EVIDENCE BOARD · PIN EACH BLUE CLUE TO ITS RED ANSWER · ${left} LEFT`};
+ GKM.match.draw=function(R,t){if(R.D.skin!=='cork')return d0(R,t);rr(360,FLOOR-310,R.w-540,250,6,'#b8864a');for(let k=0;k<40;k++){ctx.fillStyle='rgba(90,60,30,.25)';ctx.beginPath();ctx.arc(370+((k*97)%(R.w-560)),FLOOR-300+((k*53)%230),3,0,7);ctx.fill()}rr(360,FLOOR-310,R.w-540,250,6,'rgba(0,0,0,0)');
+  (R.tiles||[]).forEach(q=>{if(q.gone)return;const sel=R.sel===q,c=q.side===0?'#1a3a9a':'#d8243a',hot=Math.abs(gkPx()-q.x)<50,y=FLOOR-190+(q.side?30:-20);ctx.save();ctx.translate(q.x,y);ctx.rotate((q.id%2?.04:-.05)*(q.side?1:-1));rr(-58,-46,116,92,2,'#fffdf4');for(let l=0;l<5;l++)rect(-54,-30+l*14,108,1,'rgba(100,140,200,.4)');rect(-54,-42,108,3,c);ctx.restore();if(sel||hot)glowDot(q.x,y,64,sel?'rgba(255,220,120,.6)':c+'44');gkCard(q.x,y,100,q.t,sel?'hot':'idle',{bg:'#fffdf4',fg:'#1a1a2a',edge:c});ctx.fillStyle='#d8243a';ctx.beginPath();ctx.arc(q.x,y-46,5,0,7);ctx.fill()});
+  if(R.sel){ctx.strokeStyle='#d8243a';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(R.sel.x,FLOOR-236);ctx.quadraticCurveTo((R.sel.x+P.x)/2,FLOOR-120,P.x+11,P.y+16);ctx.stroke()}
+  if(R.k===0&&!R.misses)sign(R.w/2,FLOOR+20,'tap a blue clue card, then the red answer card it belongs to',8,'rgba(26,42,106,.8)')}})();
+
+/* set dressing */
+GKPROPS.gk_e0a={props(R,t){gkHester(250,t);gkFig(1150,FLOOR,CRANE);rr(1080,FLOOR-60,40,60,4,'#1a2a6a');sign(1100,FLOOR-30,'DEFENSE',6,'#f4f0e8')},win(R,t,x,y){gkFig(x+50,y+98,Object.assign({},CRANE,{s:.7}));gkFig(x+110,y+98,Object.assign({},NADIA,{s:.7}));rr(x+70,y+60,20,6,2,'#d8b04a')}};
+GKPROPS.gk_e1a={props(R,t){gkHester(240,t);rr(1100,FLOOR-170,100,130,4,'#f4f0e8');sign(1150,FLOOR-150,'THREAT LOG',7,'#d8243a');for(let k=0;k<6;k++)rect(1110,FLOOR-136+k*14,80,2,'#8a94a6');rect(1110,FLOOR-80,60,3,'#d8243a')},win(R,t,x,y){gkFig(x+50,y+98,{s:.7,c:'#3a3a3a',h:'#1a1a1a',hs:'short',out:1});gkFig(x+120,y+98,{s:.7,c:'#e8a8c8',h:'#8a5a3a',hs:'long',a:.5})}};
+GKPROPS.gk_e1b={props(R,t){gkHester(240,t);for(let k=0;k<4;k++){rr(1060+k*40,FLOOR-40-k*8,36,40+k*8,3,'#c8a070');sign(1078+k*40,FLOOR-20,'B-'+(k+1),6,'#3a2a1a')}rr(1100,FLOOR-200,80,40,3,'#f4f0e8');sign(1140,FLOOR-176,'SUBPOENA',7,'#1a2a6a')},win(R,t,x,y){for(let k=0;k<4;k++)rr(x+20+k*32,y+50+((t>>4)+k)%3*4,24,40,2,'#f4f0e8')}};
+GKPROPS.gk_e1c={props(R,t){gkHester(250,t);gkFig(1160,FLOOR,{s:1,c:'#8a94a6',h:'#c8a060',hs:'short',skin:'#f0d4c0'});rr(1180,FLOOR-80,24,18,3,'#2a2a3a')},win(R,t,x,y){for(let k=0;k<5;k++){const fl=(t+k*23)%60<4;rr(x+16+k*28,y+60,20,14,3,'#2a2a3a');if(fl)glowDot(x+26+k*28,y+66,50,'rgba(255,255,255,.9)')}}};
+GKPROPS.gk_e2a={props(R,t){gkHester(240,t);gkFig(1150,FLOOR,Object.assign({},NADIA,{sad:1}));rr(1060,FLOOR-130,40,60,3,'#d8b04a');rect(1078,FLOOR-160,4,34,'#d8b04a');rect(1066,FLOOR-150,28,4,'#d8b04a')},win(R,t,x,y){gkFig(x+60,y+98,{s:.7,c:'#2a2a3a',h:'#1a1a1a',hs:'bun'});gkFig(x+110,y+98,{s:.7,c:'#e8a8c8',h:'#3a1a1a',hs:'long',sad:1})}};
+GKPROPS.gk_e2b={props(R,t){gkHester(250,t);gkFig(1100,FLOOR,CRANE);gkFig(1160,FLOOR,{s:1,c:'#d8b04a',h:'#f4e0b0',hs:'long',skin:'#f0d4c0'});glowDot(1130,FLOOR-140,60,'rgba(255,220,140,.4)')},win(R,t,x,y){for(let k=0;k<5;k++)gkFig(x+20+k*30,y+98,{s:.5,c:['#d8b04a','#1a3a9a','#f4f0e8','#d8243a','#4a4a5a'][k],hs:['bun','short','long','bob','short'][k],out:(t>>5)%2})}};
+GKPROPS.gk_e2c={props(R,t){gkHester(240,t);rr(1100,FLOOR-110,90,70,6,'#2a2a3a');rr(1106,FLOOR-104,78,50,4,'#4ac8ff');gkFig(1145,FLOOR-60,{s:.4,c:'#e8a8c8',h:'#3a1a1a',hs:'long'});sign(1145,FLOOR-30,'OUT OF STATE',6,'#d8243a')},win(R,t,x,y){rr(x+30,y+30,100,60,4,'#2a2a3a');rr(x+36,y+36,88,48,3,'#4ac8ff');gkFig(x+80,y+84,{s:.4,c:'#e8a8c8',h:'#3a1a1a',hs:'long'})}};
+GKPROPS.gk_e3a={props(R,t){gkHester(240,t);gkFig(1150,FLOOR,{s:1.04,c:'#6a5a4a',h:'#8a8a8a',hs:'short',sad:1});rr(1180,FLOOR-60,14,22,3,'#d8b04a');sign(1150,FLOOR-112,'DR. ALDOUS · SUPERVISOR',6,'#1a2a6a')},win(R,t,x,y){gkFig(x+50,y+98,{s:.7,c:'#6a5a4a',h:'#8a8a8a',hs:'short'});gkFig(x+110,y+98,{s:.7,c:'#1a3a9a',h:'#d8dce8',hs:'bob',out:1})}};
+GKPROPS.gk_e3b={props(R,t){gkHester(250,t);for(let k=0;k<6;k++){rr(1060+k*26,FLOOR-20-k*16,26,20+k*16,2,'#e4e8f0');sign(1073+k*26,FLOOR-26-k*16,String(k+1),7,'#1a2a6a')}},win(R,t,x,y){for(let k=0;k<6;k++)rect(x+20+k*20,y+90-k*10,20,4,'#f4f0e8');gkFig(x+20+((t>>6)%6)*20+10,y+86-((t>>6)%6)*10,{s:.4,c:'#1a3a9a',hs:'bob',h:'#d8dce8'})}};
+GKPROPS.gk_e3c={props(R,t){gkHester(240,t);gkFig(1120,FLOOR,CRANE);gkFig(1180,FLOOR,NADIA)},win(R,t,x,y){rr(x+30,y+30,100,30,4,'#1a2a6a');sign(x+80,y+50,'CASE 00',9,'#d8243a');gkFig(x+80,y+98,{s:.6,c:'#5a5a6a',h:'#2a2a2a',hs:'bob'})}};
+
+function w4(ch,o){return Object.assign({ch,bg:'court',w:1300,c0:'#e8eef8',c1:'#c8d4ea',pk:'#2a3a7a',door:'#d8b04a',ban:'#1a3a9a',miss:HV_MISS},o)}
+GKR.e0=[gkRoom(w4('e0',{name:'gk_e0a',v:0,mech:'gavel',src:['greenroom','afterparty'],title:'The Jury Box',
+ card:"Suite 4D, the Glass Courthouse. White marble, cobalt velvet, and a jury box full of strangers. Board v. Crane is in session. You're in the gallery. Or you're supposed to be.",
+ hints:["Jurors stand up one at a time holding an answer. Walk to the one who's standing and tap to strike the gavel.","Strike when the TRUE answer is up. They sit back down fast."],
+ th:[[140,"A sign over the doors: SILENCE DURING PROCEEDINGS. KEEP YOUR EYES ON YOUR OWN PAPER."],[740,"Dr. Silas Crane at the defense table. Handsome, tired, and very, very calm."]],
+ greet:[300,0,"Hester Vey: \"I'm the auditor. That means I'm the only person in this building who doesn't lie for a living. Sit. Strike when the truth stands up.\""],
+ learn:"ACA Section B: confidentiality and privacy. In an emergency, share only what's needed. Privileged communication is a legal right held by the client. Gifts and invitations: weigh the relationship, the client's motive and your own, and discuss them. NBCC: keep records for at least 5 years after closing.",
+ xq:[{q:"A client's adult daughter calls asking whether her mother came to session today. There's no release on file. You...",o:["Neither confirm nor deny without a signed release","Confirm attendance only, nothing else","Share, since she's family","Confirm, then tell the client afterward"],w:"No release, no disclosure. Even confirming someone is a client breaks confidentiality."},
+  {q:"Which is a boundary CROSSING rather than a boundary VIOLATION?",o:["Attending a client's graduation after discussing it together","Going into business with a current client","Dating a client's sister","Borrowing money from a client"],w:"A crossing can be harmless or helpful if it's discussed and documented. Violations exploit the client."},
+  {q:"Under ACA (2014), a counselor deciding whether to accept a small gift should consider...",o:["The relationship, the gift's value, and both people's motives","Only the dollar value","Nothing: gifts are always prohibited","Only the agency's written policy"],w:"ACA A.10.f: weigh the therapeutic relationship, monetary value, the client's motivation, and the counselor's motivation."}],
+ close:"The last juror sits down and doesn't stand back up. None of them do. Every face in the jury box has turned toward the gallery glass.",
+ end:"Hester: \"Twelve jurors. I only summoned eleven. Count them again, Archivist.\""}))];
+GKR.e1=[
+ gkRoom(w4('e1',{name:'gk_e1a',v:2,mech:'stamp',src:['alley'],title:'The Threat Log',
+  card:"The press room, where the Board stamps every file before it goes public. Crane's client made a threat in session once. What Crane did next is the whole case.",
+  hints:["Case files ride the conveyor. Tap the stamp lever when the TRUE file is right under the stamp.","Stamping the wrong file voids it."],
+  th:[[140,"Flashbulbs going off with nobody holding the cameras."],[700,"Exhibit 4: Crane's note. 'Client named her ex. Specific. Has a gun. Called him that night.'"]],
+  greet:[300,0,"Hester: \"Tarasoff, sweetheart. When a client names a victim, your precious confidentiality has a hole in it the size of a coffin.\""],
+  learn:"Tarasoff (1976): a serious threat against an identifiable victim creates a duty to protect (warn, notify police, hospitalize). Jaffee v. Redmond (1996) established psychotherapist-patient privilege in federal court.",
+  xq:[{q:"A client with HIV says he won't tell his partner. ACA says a counselor MAY disclose when...",o:["The partner is identifiable and at high risk, and the client refuses to tell","The client misses two sessions in a row","HIV is mentioned in any session","A court orders it, and only then"],w:"ACA B.2.c: justified disclosure of contagious, life-threatening disease to identifiable third parties at high risk, if the client won't."},
+   {q:"Duty-to-warn laws across US states...",o:["Vary: some mandate it, some permit it, a few have none","Are identical in all fifty states","Apply only to psychiatrists","Were struck down by Jaffee v. Redmond"],w:"Know your state's law. It's mandatory in some states and permissive in others."},
+   {q:"A 15-year-old discloses ongoing abuse at home. The counselor must...",o:["Report to child protective services as the law requires","Wait until the client agrees to a report","Tell the parents first and let them handle it","Keep it confidential to protect trust"],w:"Suspected child abuse is a mandated report. Tell the client about limits of confidentiality up front."}],
+  close:"The stamp comes down one last time on its own. APPROVED, across a file you didn't stamp. The name on the tab is yours.",
+  end:"Hester: \"Crane warned the victim. That's not why he's on trial. Keep watching.\""})),
+ gkRoom(w4('e1',{name:'gk_e1b',v:1,mech:'push',src:['records'],title:'The Records Room',
+  card:"The Board's records room, pneumatic tubes screaming overhead. Opposing counsel wants Crane's notes. Push the evidence cart where it belongs.",
+  hints:["Push the cart from either side and park it over the true slot. Wait a moment and it files.","Hop over the cart to push it back the other way."],
+  th:[[140,"A subpoena on the cart, signed by a lawyer. Not a judge. Hester laughs out loud."]],
+  greet:[300,0,"Hester: \"A subpoena from some divorce lawyer isn't a court order, darling. It's a strongly worded wish.\""],
+  learn:"A court order signed by a judge compels release; an attorney's subpoena alone doesn't. Release the minimum necessary. Consult a supervisor or attorney before responding.",
+  xq:[{q:"An attorney's subpoena (not signed by a judge) arrives for a client's file. First step?",o:["Contact the client and get legal advice before releasing anything","Release the full file immediately","Shred the psychotherapy notes","Ignore it until a second request comes"],w:"Don't release automatically, and never destroy records. Talk to the client, assert privilege, get legal advice."},
+   {q:"Under HIPAA, clients generally have the right to...",o:["Access their records and request amendments","Have their records deleted on request","Read psychotherapy notes in every case","Edit the counselor's notes themselves"],w:"HIPAA gives access and amendment requests. Psychotherapy notes kept separately get extra protection."},
+   {q:"FERPA protects...",o:["Student education records","Substance-use treatment records","Hospital billing records","Employee personnel files"],w:"FERPA covers education records; 42 CFR Part 2 covers federally funded substance-use treatment records."}],
+  close:"The cart files itself into the last slot. A capsule drops out of the tube overhead. Inside: an observation log from Booth 4. Every entry ends the same way: SUBJECT STILL WATCHING.",
+  end:"Hester: \"Minimum necessary. Crane gave them everything. Every tape. Even the ones from behind the glass.\""})),
+ gkRoom(w4('e1',{name:'gk_e1c',v:2,mech:'match',skin:'cork',src:['tapes','presses'],cues:["Who needs the smallest circle of disclosure?","Federal shield for substance-use records","Research and Publication is ACA...","A reporter asks if a celebrity is your client","Evaluation, Assessment & Interpretation is ACA...","HIPAA's extra protection goes to..."],title:'The Evidence Board',
+  card:"Hester's evidence board: index cards, pushpins, and a lot of red string. She swears it isn't a conspiracy board. It's absolutely a conspiracy board.",
+  hints:["Tap a blue clue card, then the red answer card it belongs to.","Clear three pairs to move on."],
+  th:[[140,"Red string runs from Crane's photo to a card that just says GALLERY GLASS. Then from there to a card with no name. Then to you."],[720,"\"I can neither confirm nor deny.\" Hester has that sentence embroidered on a pillow."]],
+  greet:[300,0,"Hester: \"Everyone thinks red string means you're crazy. Red string means you're paying attention.\""],
+  learn:"Minors and certain settings require the narrowest disclosure. 42 CFR Part 2 protects federally funded substance-use records. ACA sections: A relationship, B confidentiality, C professional responsibility, D colleagues, E assessment, F supervision, G research, H distance counseling, I resolving ethical issues. Psychotherapy notes kept separately get extra HIPAA protection.",
+  close:"You pin the last card. Every string on the board now runs to the same spot: a photo of the gallery glass. Somebody drew a little stick figure behind it.",
+  end:"Hester: \"Now you see it. The case isn't Board v. Crane. It never was.\""}))];
+GKR.e2=[
+ gkRoom(w4('e2',{name:'gk_e2a',v:6,mech:'uv',src:['servers'],title:'The Hall of Statues',
+  card:"Marble statues of the ethical principles line the hall. Nadia Bell said Crane told her what to believe. The truth is written on the walls in invisible ink.",
+  hints:["Your black light only reveals the ink close to you. Walk along the wall to read each line.","Tap the true line when you can read it."],
+  th:[[160,"The statues have no pupils. They follow you anyway."]],
+  greet:[300,0,"Hester: \"Your values are yours, honey. Shove them down a client's throat and they become evidence.\""],
+  learn:"Counselors set their personal values aside and don't impose them. Ward v. Wilbanks: a student can't refuse or refer clients just because of personal values. ASERVIC competencies cover spiritual and religious issues.",
+  xq:[{q:"A counselor refers a gay client solely because of her own religious beliefs. This is...",o:["A values-based referral, which ACA prohibits","Appropriate self-care","Required by the ASERVIC competencies","A competence-based referral"],w:"ACA A.11.b: don't refer based solely on personal values, attitudes, beliefs or behaviors."},
+   {q:"Keeton v. Anderson-Wiley (2011) upheld...",o:["A program requiring remediation for a student unwilling to counsel LGBT clients","A student's right to refuse LGBT clients","Dropping ethics from counseling programs","Mandatory religious counseling"],w:"Like Ward, Keeton backed programs enforcing the duty not to impose values."},
+   {q:"A client wants to bring prayer into session. The counselor, who isn't religious, should...",o:["Explore what it means to the client and respect it","Refuse, since counseling is secular","Refer immediately","Pray with the client to build rapport, whatever she believes"],w:"Spirituality is part of a client's culture. Respect and explore it without imposing your own views."}],
+  close:"Your lamp passes the last statue and its face changes. For a second it's not Autonomy or Justice. It's you, in marble, behind glass.",
+  end:"Hester: \"Nadia believed what she wanted. Crane didn't impose a thing. Someone else wrote on those walls.\""})),
+ gkRoom(w4('e2',{name:'gk_e2b',v:3,mech:'glide',src:['gala'],title:'The Gala',
+  card:"The Board's annual gala in the cobalt ballroom. Crane is the guest of honor and the defendant. Everybody's drunk, and nobody's talking about it.",
+  hints:["Step on the red spring to bounce up high. Your umbrella opens on the way down.","Steer left or right and land on the podium with the true answer."],
+  th:[[160,"A champagne tower. Somebody stacked it in the shape of a Booth 4 floor plan."]],
+  greet:[300,0,"Hester: \"Look at them. Two hundred licensed professionals and not one of them knows what 'competence' means. Bounce. Land on the truth.\""],
+  learn:"Competence: practice only within your education, training and supervised experience; get training and supervision before branching out. ACA Section C covers professional responsibility. In small communities, some dual relationships are unavoidable: manage them carefully.",
+  xq:[{q:"A counselor is exhausted, irritable and making mistakes. ACA expects her to...",o:["Monitor for impairment, seek help, and limit practice if needed","Push through until her vacation","Hide it so clients don't worry","Ask clients to rate her mood each session"],w:"ACA C.2.g: counselors watch for signs of impairment and refrain from practicing when impaired."},
+   {q:"ACA allows bartering with a client when...",o:["It isn't exploitative, the client asks, and it's a community norm","The counselor needs the goods","The client has no insurance","It's under fifty dollars"],w:"ACA A.10.e: bartering only if not exploitative or harmful, requested by the client, and accepted locally. Document it."},
+   {q:"Practicing outside your scope of training violates the principle of...",o:["Competence","Fidelity","Veracity","Justice"],w:"Competence: boundaries of education, training and supervised experience."}],
+  close:"You land on the last podium as the band stops. Two hundred guests turn and look up at the gallery glass at the same moment, champagne glasses raised.",
+  end:"Hester: \"They toast the Archivist every year. You didn't know that? Every year, Booth 4. They raise a glass to the girl who never leaves.\""})),
+ gkRoom(w4('e2',{name:'gk_e2c',v:4,mech:'sundial',src:['videocall','rooftop'],title:'The Clock Tower',
+  card:"The courthouse roof, under the clock tower. Crane did his last sessions by video from up here, with a client three states away.",
+  hints:["Walk left and right to swing the clock's shadow.","When it points at the true answer, tap to read it."],
+  th:[[160,"The clock tower reads 4:16. It's read 4:16 since you got here."]],
+  greet:[300,0,"Hester: \"He crossed state lines on a laptop and thought the law stops at the screen. It doesn't, darling. It follows you home.\""],
+  learn:"Distance counseling (ACA Section H): follow licensure laws where the client is located; inform clients of risks, benefits and technology limits; verify identity. Abandonment means ending services without arranging care. Keep records as long as laws require.",
+  close:"The minute hand moves for the first time. One minute. 4:17. Then it slides back to 4:16, like someone pushed it.",
+  end:"Hester: \"Abandonment, Section A. Crane left his clients without a word. So did someone else in this building. Three years ago.\""}))];
+GKR.e3=[
+ gkRoom(w4('e3',{name:'gk_e3a',v:5,mech:'dumbwaiter',src:['vvault'],title:'The Vault',
+  card:"The Board's vault. Crane's supervisor, Dr. Aldous, kept the real tapes down here. Files come up the records lift one at a time.",
+  hints:["Pull KEEP IT for the true file and SEND IT DOWN for the rest.","One file per trip."],
+  th:[[160,"Dr. Aldous looks like a man who's been carrying something heavy for a very long time."]],
+  greet:[300,0,"Aldous: \"I signed off on everything. I never watched a single tape. That's the part they'll hang me for.\""],
+  learn:"Address a colleague's ethical lapse informally first when it's appropriate, then report if unresolved. ACA Section F covers supervision. Stoltenberg's IDM: level 1 dependent and anxious, level 2 conflicted between dependence and autonomy, level 3 autonomous and stable.",
+  xq:[{q:"A supervisor's primary obligation is to...",o:["Protect client welfare","Advance the supervisee's career","Protect the agency's budget","Limit their own liability"],w:"Supervisors monitor services so clients are protected first."},
+   {q:"A Stoltenberg IDM level 3 supervisee...",o:["Works autonomously with a stable professional identity","Is anxious and highly dependent","Swings between confidence and confusion","Needs strict structure every session"],w:"Level 1 dependent, level 2 conflicted, level 3 autonomous and integrated."},
+   {q:"Your colleague comes to work clearly intoxicated. You first...",o:["Address it with the colleague if safe and feasible, then report if unresolved","Post about it anonymously online","Cover their caseload and say nothing","Call the client to warn them"],w:"ACA I.2: informal resolution first when appropriate; report if it doesn't work or clients are at risk."}],
+  close:"The last file up the lift is a supervision log. Supervisor: Aldous. Supervisee: Crane. Observer: the space is blank, but someone has pressed so hard writing in it that the paper tore.",
+  end:"Aldous: \"Somebody was watching all those sessions, Archivist. Every one. It wasn't me.\""})),
+ gkRoom(w4('e3',{name:'gk_e3b',v:0,mech:'stamp',src:['fogstairs'],title:'The Decision Line',
+  card:"The courtroom, rearranged into a decision line: every step of an ethical decision, one file at a time down the conveyor.",
+  hints:["Stamp the true file as it passes under the stamp.","IN ORDER rounds: stamp the first step first."],
+  th:[[160,"Hester's notes in the margin: 'Identify the problem. You'd be amazed how many people skip that.'"]],
+  greet:[300,0,"Hester: \"Ethics isn't a feeling, darling. It's a procedure. Step one, step two. Stamp it.\""],
+  learn:"Forester-Miller and Davis: identify the problem, apply the code, determine the dilemma's nature, generate actions, consider consequences, evaluate, implement. Bernard's Discrimination Model: intervention, conceptualization and personalization skills, with teacher, counselor and consultant roles.",
+  xq:[{q:"Kitchener's five moral principles are autonomy, beneficence, nonmaleficence, justice and...",o:["Fidelity","Confidentiality","Competence","Loyalty"],w:"Fidelity: honoring commitments. Veracity (truthfulness) was added later by others."},
+   {q:"Justice as an ethical principle means...",o:["Treating people fairly and equitably","Keeping your promises","Doing no harm","Telling the truth"],w:"Justice is fairness; fidelity is promises; nonmaleficence is no harm; veracity is truth."},
+   {q:"Nonmaleficence means...",o:["Avoiding actions that cause harm","Promoting the client's good","Respecting the client's choices","Being honest"],w:"Nonmaleficence: do no harm. Beneficence: do good. Autonomy: self-determination."}],
+  close:"The conveyor stops. One file left on the belt, unstamped. CASE 00. The stamp swings over it, and waits for you.",
+  end:"Hester: \"You didn't stamp it. Good. Not yet.\""})),
+ gkRoom(w4('e3',{name:'gk_e3c',v:0,mech:'gavel',src:['statues','hearing'],title:'The Hearing',
+  card:"The final hearing. Crane, Nadia, Aldous, and a jury that won't stop looking at the gallery glass. Hester calls her last witness.",
+  hints:["Jurors stand one at a time with an answer. Strike the gavel when the true one is standing.","They sit back down quickly. Be ready."],
+  th:[[160,"Hester: \"The Board calls the Archivist.\" Nobody moves. Everybody looks at the glass."]],
+  greet:[300,0,"Hester: \"Order. ORDER. This is a hearing, not a goddamn séance. Wrong wing.\""],
+  learn:"Kitchener's principles: autonomy, beneficence, nonmaleficence, justice, fidelity, plus veracity. Overriding autonomy requires a strong reason. The Community Mental Health Act (1963) moved care from institutions to communities. CACREP was founded in 1981. Licensure is a state legal credential; certification is voluntary and professional.",
+  close:"The verdict on the card reads: CRANE: NOT GUILTY. THE INSTITUTE: RECORDED WITHOUT CONSENT. OBSERVER: SEE CASE 00.",
+  end:"Hester: \"Crane walks. The Institute burns. And Case 00 is set for April 17. Bring a pencil, sweetheart. You'll need it.\""}))];
+
+GK_CALLERS[4]={who:'Hester Vey',tag:'ETHICS AUDIT · SUITE 4D',open:["Hester Vey. This call is being recorded. Everything in this building is.","Ethics audit. One question, and I'll know if you're lying.","Vey here. Make it quick, I'm deposing a ghost."],
+ arc:["Hester Vey, ethics audit. Don't hang up. People who hang up on me end up as case studies.","Crane's file is three inches thick. Yours is thicker. Funny, since you don't technically work here.","Every tape you watch was recorded without consent. You know what Section B calls that. Say it out loud.","I've sat through four hundred hearings. I've never had a defendant who was also the stenographer.","Your hearing's on the docket. Case 00. I tried to move it. Somebody keeps moving it back to April 17.","Off the record? I hope you walk. I hope you walk right out the front door and never come back to this floor."]};
+
+/* Courthouse chapter endings */
+function gkCourtBg(t){const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#eef2fa');g.addColorStop(1,'#b8c6e0');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);for(let x=60;x<W;x+=220){rr(x-20,40,40,H-40,4,'#f8faff');rect(x-28,32,56,14,'#e4e8f0')}}
+GKEND.e0={title:'Suite 4D · Opening statements',scene(t,e){gkCourtBg(t);rr(W/2-300,260,600,120,8,'#1a2a6a');rect(W/2-300,256,600,8,'#d8b04a');for(let k=0;k<12;k++){const x=W/2-270+k*49;gkFig(x,280,{s:.55,c:['#f4f0e8','#d8b04a','#8a94a6','#e8a8c8'][k%4],hs:['short','bob','bun','long'][k%4],h:'#3a2a1a',look:e>140?3:0})}if(e>220){ctx.globalAlpha=Math.min(1,(e-220)/80);rr(W-200,80,160,110,6,'#1a2a6a');rr(W-194,86,148,98,4,'#08102a');gkFig(W-120,180,{s:.55,c:'#5a5a6a',h:'#2a2a2a',hs:'bob'});ctx.globalAlpha=1}},
+ lines:["Twelve jurors. Hester summoned eleven.","The twelfth juror has no file, no name, and your exact posture.","HESTER: \"Somebody get that woman out of my jury box. And somebody tell me why she's also in the gallery.\""]};
+GKEND.e1={title:'Suite 4D · Discovery',scene(t,e){gkCourtBg(t);rr(W/2-320,90,640,300,6,'#b8864a');const pins=[[W/2-240,140,'CRANE'],[W/2+200,150,'NADIA'],[W/2-80,300,'GALLERY GLASS'],[W/2+120,320,'?']];const n=Math.min(4,Math.floor(e/70)+1);ctx.strokeStyle='#d8243a';ctx.lineWidth=2;ctx.beginPath();for(let i=0;i<n;i++){const[a,b]=pins[i];i?ctx.lineTo(a,b):ctx.moveTo(a,b)}ctx.stroke();pins.slice(0,n).forEach(([x,y,l],i)=>{rr(x-60,y-30,120,60,2,'#fffdf4');sign(x,y+6,i===3&&e>320?'YOU':l,10,i===3?'#d8243a':'#1a2a6a');ctx.fillStyle='#d8243a';ctx.beginPath();ctx.arc(x,y-30,5,0,7);ctx.fill()})},
+ lines:["The red string ends on a card with a question mark.","Hester takes the card down, writes something on the back, and pins it face down.","HESTER: \"I'll turn it over at the hearing. I want to see your face when I do.\""]};
+GKEND.e2={title:'Suite 4D · Recess',scene(t,e){const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0a1430');g.addColorStop(1,'#1a2a5a');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);for(let i=0;i<60;i++){ctx.fillStyle=`rgba(255,255,255,${.3+.5*Math.abs(Math.sin(t*.02+i))})`;ctx.fillRect((i*197)%W,(i*71)%300,2,2)}rr(W/2-60,60,120,380,8,'#d8dce8');const cx=W/2,cy=140;ctx.fillStyle='#f4f0e0';ctx.beginPath();ctx.arc(cx,cy,44,0,7);ctx.fill();const m=e<300?16:17;ctx.strokeStyle='#1a2a6a';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.cos(-Math.PI/2+m/60*6.28)*34,cy+Math.sin(-Math.PI/2+m/60*6.28)*34);ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.cos(-Math.PI/2+4/12*6.28)*22,cy+Math.sin(-Math.PI/2+4/12*6.28)*22);ctx.stroke();sign(cx,cy+70,'4:'+m,16,m===17?'#d8243a':'#f4f0e0')},
+ lines:["For one second, the clock tower says 4:17.","Down in the street, someone is standing under a streetlight, looking up at the courthouse roof.","4:17: She's been out there for hours. She'll wait as long as it takes."]};
+GKEND.e3={title:'Suite 4D · Verdict',scene(t,e){gkCourtBg(t);rr(W/2-200,180,400,120,8,'#1a2a6a');rect(W/2-200,176,400,8,'#d8b04a');rr(W/2-150,80,300,80,4,'#fffdf4');sign(W/2,112,'CASE 00',20,'#d8243a');sign(W/2,140,'SET FOR APRIL 17',10,'#1a2a6a');const gy=e%120<10?20:0;ctx.save();ctx.translate(W/2+120,230-gy);ctx.rotate(-.4);rr(-6,0,12,50,4,'#6a4a2a');rr(-26,-14,52,24,6,'#8a5a3a');ctx.restore();if(e>200)gkHester(W/2-140,t)},
+ lines:["Crane walks out of the courthouse a free man and doesn't look back.","The Institute is cited for recording sessions without consent. Every tape. Every booth.","HESTER: \"Case 00. April 17. Bring your ID, darling. They check it at the door.\""]};
 
 for(const k in GK_CALLERS)ARC[GK_CALLERS[k].who]=GK_CALLERS[k].arc;
 /*GK-END*/
