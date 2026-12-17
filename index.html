@@ -373,7 +373,7 @@ details.say{margin-top:8px;border:1px dashed rgba(214,51,108,.6);border-radius:1
 <div id="settings" class="ov" hidden>
   <div class="jtop"><h2>Settings</h2><button class="btn" id="sSkip">Skip this room</button><button class="btn" id="sClose">Done</button></div>
   <div id="slist"></div>
-  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 143</span></div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 144</span></div>
 </div>
 <div id="rotate" class="ov" hidden>
   <svg viewBox="0 0 48 48"><rect x="15" y="6" width="18" height="36" rx="3"/><path d="M22 37h4"/></svg>
@@ -10165,7 +10165,7 @@ const P={x:110,y:FLOOR-58,w:22,h:58,vx:0,vy:0,on:false,face:1,step:0,carry:null}
 const fade={a:0,dir:0,cb:null};
 function fadeTo(cb){if(fade.dir)return;fade.dir=1;fade.cb=cb}
 function driftSet(i){try{const d=$('drift');const c=CHAPTERS[chI]||{};if(mode==='hub'||!c||(c.wing||0)>=8||ROOMS.length<2){d.style.background='none';return}const f=Math.max(0,Math.min(1,i/(ROOMS.length-1)));const r=Math.round(255-185*f),g=Math.round(165-35*f),b=Math.round(90+165*f),a=(.06+.06*f).toFixed(3);d.style.background=`radial-gradient(ellipse at 50% 45%,rgba(${r},${g},${b},${(a*.4).toFixed(3)}),rgba(${r},${g},${b},${a}))`}catch(e){}}
-function loadRoom(i){STK.t=0;STK.x=-999;try{anomArm()}catch(e){}closeSession&&closeSession();npcReset();setTimeout(()=>{lblPick();foldPick()},0);setTimeout(()=>driftSet(i),0);artTrim();rareSpot=null;setTimeout(()=>{try{rulesCheck();ambCheck();amb2Check();outCheck()}catch(e){}},80);setTimeout(()=>{try{rareSpawn()}catch(e){}},50);typeTok++;for(const id of ['chat','call','zoom','grid','cine','skip','pm','brew','trk','phone']){const c=document.getElementById(id);if(c&&!c.hidden){c.hidden=true;if(chatRun.tok)chatRun.tok.dead=true}}paused=false;$('pad').hidden=false;lastF=null;trail=[];if(SV&&i>0)btgPhone('room_clear');ri=i;room=ROOMS[i];P.carry=null;room.init();evInit();try{svSessWrap(room)}catch(e){}try{svPropsWrap(room)}catch(e){}{const ct=room.card||DCARDS[room.name];if(ct&&!save.run['c_'+room.name]){save.run['c_'+room.name]=1;setTimeout(()=>SV?card('SECOND VIEWING. Something here has changed. '+ct):cine(ct),700)}}$('pad').classList.toggle('onlight',!!room.toy);$('skipPill').hidden=true;applySettings();P.x=room.spawn;P.y=FLOOR-58;P.vx=P.vy=0;save.ch=chI;save.room=(ROOMS[0]&&ROOMS[0].btg)?Math.max(0,i-1):i;persist();cam=Math.max(0,Math.min(room.w-W,P.x+11-W*.45));roomT=0;hintLvl=0;$('bHint').classList.remove('pulse')}
+function loadRoom(i){STK.t=0;STK.x=-999;try{anomArm()}catch(e){}closeSession&&closeSession();npcReset();setTimeout(()=>{lblPick();foldPick()},0);setTimeout(()=>driftSet(i),0);artTrim();rareSpot=null;setTimeout(()=>{try{rulesCheck();ambCheck();amb2Check();outCheck()}catch(e){}},80);setTimeout(()=>{try{rareSpawn()}catch(e){}},50);typeTok++;for(const id of ['chat','call','zoom','grid','cine','skip','pm','brew','trk','phone']){const c=document.getElementById(id);if(c&&!c.hidden){c.hidden=true;if(chatRun.tok)chatRun.tok.dead=true}}paused=false;$('pad').hidden=false;lastF=null;trail=[];if(SV&&i>0)btgPhone('room_clear');ri=i;room=ROOMS[i];P.carry=null;room.init();evInit();try{svSessWrap(room)}catch(e){}try{svPropsWrap(room)}catch(e){}try{gstxCheck(room)}catch(e){}{const ct=room.card||DCARDS[room.name];if(ct&&!save.run['c_'+room.name]){save.run['c_'+room.name]=1;setTimeout(()=>SV?card('SECOND VIEWING. Something here has changed. '+ct):cine(ct),700)}}$('pad').classList.toggle('onlight',!!room.toy);$('skipPill').hidden=true;applySettings();P.x=room.spawn;P.y=FLOOR-58;P.vx=P.vy=0;save.ch=chI;save.room=(ROOMS[0]&&ROOMS[0].btg)?Math.max(0,i-1):i;persist();cam=Math.max(0,Math.min(room.w-W,P.x+11-W*.45));roomT=0;hintLvl=0;$('bHint').classList.remove('pulse')}
 /* Stuck rescue: if she keeps trying to move but is pinned (inside something, under a ceiling she can't jump past, or boxed in) for ~2s, move her to the nearest open spot. */
 var STK={t:0,x:0,y:0,jt:-99,f:0};
 function stuckFree(x,y,sol){const b={x,y,w:P.w,h:P.h};if(x<0||x>room.w-P.w)return false;if(sol.some(s=>overlap(b,s)))return false;const wide={x:x-8,y:y+4,w:P.w+16,h:P.h-8};if(sol.some(s=>overlap(wide,s)))return false;const hd={x,y:y-70,w:P.w,h:70};if(sol.some(s=>overlap(hd,s)))return false;return true}
@@ -12273,6 +12273,35 @@ function btgPhoneSend(m){try{const who=btgpWho(m.contact),t=btgpClean(m.text);
   else if(m.tier==='OUT'){msgLog(who,t,'text');phoneBadge((save.unread||0)+1)}
   else{msgLog(who,t,'amb');phoneBadge((save.unread||0)+1);sfx('buzz');const b=$('bPhone');b.classList.remove('buzz');void b.offsetWidth;b.classList.add('buzz');toast('📱 '+NMX(who)+': '+NMX(t).slice(0,48)+(t.length>48?'…':''))}
   if(m.replies&&m.replies.length){save.sv.phR=save.sv.phR||{};save.sv.phR[who]={id:m.id,r:m.replies};persist()}}catch(e){}}
+/* ===== Glass story texts tied to the new rooms. One per room, once. Silent (badge only) except three finale texts that buzz. ===== */
+const GSTX={
+ gs_badges:['dispatch','OUT',"Badge issued. Please wear it facing out. Facing in is for subjects.",[["What's the difference?","Depends which side of the glass you're standing on."]]],
+ gs_cctv:['note_to_self','OUTBACK',"Ozzie waved at Camera 2 tonight. Camera 2 has been unplugged since spring. Ask him who he was waving at."],
+ gs_calibrate:['unknown_417','OUT',"They time you because they're scared of what you'd do with the time.",[["Who's they?","Ask the speaker grille why it clears its throat before it talks. Speakers don't have throats."]]],
+ gs_frost:['dispatch','OUT',"Frost cleared. Please don't write on the glass with your finger. We can read it from this side."],
+ gs_signin:['note_to_self','OUTBACK',"The last name in the sign-in book was mine. The ink was still wet. I don't remember holding the pen."],
+ gs_wake:['sam','OUT',"Are you sleeping at all? Your light's on every time I drive past. Floor 4. Same window.",[["I'm fine. Just studying.","You said that Tuesday. And Monday."],["Which window?","Fourth from the left. You're always standing in it."]]],
+ gs_shadows:['unknown_417','OUT',"The doll's shadow is taller than the doll. Yours has been too, lately."],
+ gs_3am:['dispatch','OUT',"3 a.m. line recorded. Reminder: callers can't hear you. Please stop answering them."],
+ gs_lift:['note_to_self','OUTBACK',"Peeled the tape off the Floor 4 button. Under it, another strip of tape. Under that one, my initials."],
+ gs_tape:['unknown_417','OUT',"You spliced Remy back together so neatly. Who's going to splice you?"],
+ gs_ministry:['dispatch','OUT',"The frost grows back because you breathe on the glass. Please breathe less."],
+ gs_typewriter:['sam','OUT',"Found your old flashcards in my trunk. Every one has 'you know this' on the back, in your writing. You did know it.",[["I don't remember writing that.","You wrote it last April. You said you'd need it this April."]]],
+ gs_evidence:['note_to_self','OUTBACK',"Three entries in the evidence log were added after the hearing. Same pen as my sign-in."],
+ gs_open:['unknown_417','OUT',"Four red files. You've opened all four before. You keep leaving them where you'll find them again."],
+ gs_jukebox:['sam','OUT',"The diner on 4th still has your song on the jukebox. I play it while I wait for you to come down."],
+ gs_loftlift:['dispatch','OUT',"Floor 4 is taped over for your protection. Please don't ask whose protection."],
+ gs_spotlight:['note_to_self','OUTBACK',"The stand-in doll moved to its mark before I touched it. Logging it. Not explaining it."],
+ gs_stagecams:['unknown_417','OUT',"Count the chairs again. Seven people. Eight chairs. The eighth is always pulled out a little, like someone's about to sit."],
+ gs_clockkeys:['dispatch','OUT',"All clocks on Floor 4 are correct. 4:16 is correct. Please stop resetting them."],
+ gs_gate:['sam','OUT',"Signed the visitor log downstairs. The guard says nobody's been up to Floor 4 in three years. I told him you're up there right now. He didn't say anything.",[["Ozzie's lying.","He showed me the book. Come down and show me I'm wrong."]]],
+ gf_loop:['dispatch','AMB',"You are on Floor 4. You have always been on Floor 4. Please stop climbing."],
+ gf_vault:['unknown_417','AMB',"Don't watch the tape alone. Watch it with me. I'm on it."],
+ gf_mirror:['note_to_self','OUTBACK',"She blinked before I did."],
+ gf_stairs:['sam','AMB',"I'm at the bottom of the stairs. I can hear you running. Keep coming. Don't look back at it.",[["It looks like me.","It's a coat, love. It's just your coat. Keep coming."]]]};
+function gstxCheck(R){try{if(!SV||!R||!GSTX[R.name])return;save.sv=save.sv||{found:{},gate:{}};const sent=save.sv.ph=save.sv.ph||{},id='gstx_'+R.name;if(sent[id])return;sent[id]=1;persist();
+ const [c,tier,text,rep]=GSTX[R.name],m={id,contact:c,tier,text,replies:rep?rep.map(([l,r])=>({label:l,response:r})):null};
+ later(()=>whenFree(()=>btgPhoneSend(m)),R.name==='gf_stairs'?9000:14000)}catch(e){}}
 function btgReply(who,k){try{const P=save.sv&&save.sv.phR&&save.sv.phR[who];if(!P||!P.r[k])return;const o=P.r[k];delete save.sv.phR[who];
   msgLog(who,String(o.label).replace(/^\[[^\]]*\]\s*/,''),'me');persist();quietBack(who,btgpClean(o.response),4000+Math.random()*4000)}catch(e){}}
 function quietBack(who,t,ms){setTimeout(()=>{try{msgLog(who,t,'text');phoneBadge((save.unread||0)+1)}catch(e){}},ms)}
