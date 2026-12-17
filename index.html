@@ -373,7 +373,7 @@ details.say{margin-top:8px;border:1px dashed rgba(214,51,108,.6);border-radius:1
 <div id="settings" class="ov" hidden>
   <div class="jtop"><h2>Settings</h2><button class="btn" id="sSkip">Skip this room</button><button class="btn" id="sClose">Done</button></div>
   <div id="slist"></div>
-  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 150</span></div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 151</span></div>
 </div>
 <div id="rotate" class="ov" hidden>
   <svg viewBox="0 0 48 48"><rect x="15" y="6" width="18" height="36" rx="3"/><path d="M22 37h4"/></svg>
@@ -12860,6 +12860,193 @@ GKEND.c2={title:'Suite 4E · Last call',scene(t,e){const g=ctx.createLinearGradi
  lines:["Sunrise over 4th Street. Teddy and Ray sit on the tailgate of his truck with two coffees.","Up on the fourth floor of the Institute, a lamp is still on. It's always on.","DOLORES: \"Every sunrise, that light's on. Somebody up there is working too hard, sugar.\""]};
 GKEND.cr1={title:'Suite 4E · Closing time',scene(t,e){gkDinerBg(t);rr(W/2-180,90,360,240,6,'#fffaf0');sign(W/2,130,'STARLIGHT DINER',14,'#c84a8a');sign(W/2,160,'TAB · ARCHIVIST',10,'#2a2a3a');const n=Math.min(8,Math.floor(e/30));for(let k=0;k<n;k++)sign(W/2,190+k*16,'COFFEE · 4:17 · BOOTH 4',8,'#5a5a6a');if(e>300){ctx.save();ctx.translate(W/2,250);ctx.rotate(-.2);ctx.strokeStyle='#ff4a6a';ctx.lineWidth=4;ctx.strokeRect(-110,-24,220,48);sign(0,8,'PAID IN FULL',16,'#ff4a6a');ctx.restore()}},
  lines:["Dolores tears your page out of the tab book.","Someone paid it. Every coffee for three years. The receipt is signed in handwriting Dolores doesn't recognize. You do. It's Sam's.","DOLORES: \"You've got somebody who loves you waiting downstairs, sugar. That's more than most of us get.\""]};
+
+/* ===================== WING 6 · THE LYRIC (group counseling) ===================== */
+/* Color psychology: black and white (duality, perfectionism, the mask and the face), ice blue (control, coldness),
+   magenta (passion, breakdown, transformation), silver (the mirror). Keeper: Margaux Thorne, former prima ballerina,
+   now the Institute's psychodrama director. On the tape: the Thursday Group, seven members and an eighth chair. */
+GKBG.stage=function(R,t,v){const w=R.w,F=FLOOR;ctx.fillStyle=['#0a0a10','#14101a','#121018','#06060c','#101014','#16141c','#0c0c18'][v%7];ctx.fillRect(0,0,w,F);
+ const beam=(x,c,sw)=>{ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.16;ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(x-14,0);ctx.lineTo(x+14,0);ctx.lineTo(x+sw,F);ctx.lineTo(x-sw,F);ctx.fill();ctx.restore()};
+ if(v===0||v===6){for(let k=0;k<6;k++)beam(120+k*230+Math.sin(t*.01+k)*40,k%2?'#ff3ac8':'#7ad8ff',90);rect(0,0,w,40,'#1a1a24');for(let x=0;x<w;x+=36)ctx.fillStyle='#2a2a36',ctx.fillRect(x,0,18,40);[-1,1].forEach(sd=>{for(let k=0;k<6;k++){ctx.fillStyle=k%2?'#14141c':'#1c1c26';const x0=sd<0?k*22:w-(k+1)*22;ctx.fillRect(x0,40,22,F-40)}});rect(0,F-6,w,6,'#c8c8d8');for(let x=40;x<w;x+=70){glowDot(x,F-4,18,'rgba(255,240,200,.6)')}}
+ if(v===6){for(let r=0;r<5;r++)for(let x=60;x<w;x+=44){rr(x,F-120+r*22,36,18,6,'#1a2a5a')}}
+ if(v===1){for(let x=60;x<w;x+=260){rr(x,90,200,170,8,'#d8d8e0');rr(x+10,100,180,150,6,'#9aaec4');for(let b=0;b<12;b++){const a=b/12*6.28;glowDot(x+100+Math.cos(a)*108,175+Math.sin(a)*92,10,'rgba(255,240,210,.9)')}rr(x-10,F-140,220,20,4,'#2a2a34');for(let k=0;k<5;k++){rr(x+10+k*38,F-160,10,22,3,['#ff3ac8','#e8e8f0','#1a1a1a','#c84a6a','#7ad8ff'][k])}ctx.fillStyle='#e8e8f0';ctx.beginPath();ctx.ellipse(x+170,F-154,14,8,0,0,7);ctx.fill()}}
+ if(v===2){for(let x=40;x<w;x+=170){rect(x,80,130,4,'#8a8a9a');for(let k=0;k<5;k++){const c=['#f4f4fa','#1a1a20','#ff3ac8','#e8e8f0','#7ad8ff'][(k+x)%5];ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(x+10+k*24,84);ctx.lineTo(x+20+k*24,84);ctx.lineTo(x+28+k*24,200);ctx.lineTo(x+2+k*24,200);ctx.fill()}}for(let x=160;x<w;x+=340){rr(x-12,F-200,24,40,10,'#e8e0d8');ctx.fillStyle=(x/340|0)%2?'#1a1a20':'#f4f4fa';ctx.beginPath();ctx.ellipse(x,F-150,48,14,0,0,7);ctx.fill();rect(x-2,F-150,4,150,'#5a5a6a')}}
+ if(v===3){rr(80,F-200,w-160,90,8,'#1a1a24');for(let k=0;k<24;k++){rect(110+k*((w-220)/24),F-190,6,60,'#3a3a4a');rr(108+k*((w-220)/24),F-170+Math.sin(t*.02+k)*20,10,8,2,k%3?'#7ad8ff':'#ff3ac8')}for(let k=0;k<4;k++){rr(140+k*260,60,200,110,6,'#0a1a2a');sign(240+k*260,120,['CUE 41','CUE 42','CUE 43','CUE 44'][k],12,'#7ad8ff')}}
+ if(v===4){for(let x=0;x<w;x+=120){rect(x,0,10,F,'#2a2a34');ctx.strokeStyle='#3a3a48';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+120,F);ctx.stroke()}rect(0,60,w,12,'#3a3a48');for(let k=0;k<6;k++){ctx.strokeStyle='#5a5a6a';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(100+k*200,72);ctx.lineTo(100+k*200,F-100);ctx.stroke()}}
+ if(v===5){rect(0,F-150,w,6,'#c8c8d8');for(let x=0;x<w;x+=200){rr(x+10,70,180,F-170,4,'#2a3448');ctx.fillStyle='rgba(200,220,255,.12)';ctx.fillRect(x+20,80,40,F-190)}rr(w-260,F-130,200,100,8,'#0a0a10');for(let k=0;k<14;k++)rect(w-252+k*13.5,F-60,12,24,k%3===2?'#0a0a10':'#f4f4fa')}
+ /* drifting feathers, white and black */
+ for(let i=0;i<10;i++){const fx=(i*197+t*.4)%w,fy=(i*83+t*.6)%F,a=Math.sin(t*.03+i)*.8;ctx.save();ctx.translate(fx,fy);ctx.rotate(a);ctx.fillStyle=i%3?'rgba(244,244,250,.7)':'rgba(10,10,14,.85)';ctx.beginPath();ctx.ellipse(0,0,3,11,0,0,7);ctx.fill();ctx.restore()}
+ /* the booth window at the back of the house: one-way glass */
+ const ox=R.D.ow!=null?R.D.ow:w*.5-80;rr(ox-10,F-328,180,120,4,'#c8c8d8');rr(ox-4,F-322,168,108,3,'#1a1a24');rr(ox,F-316,160,100,2,'rgba(4,4,10,.95)');
+ {const PP=typeof GKPROPS!=='undefined'&&GKPROPS[R.name];if(PP&&PP.win){ctx.save();ctx.beginPath();ctx.rect(ox,F-316,160,100);ctx.clip();ctx.globalAlpha=.8;try{PP.win(R,t,ox,F-316)}catch(e){}ctx.fillStyle='rgba(10,10,30,.3)';ctx.fillRect(ox,F-316,160,100);ctx.restore()}}
+ ctx.fillStyle='rgba(255,255,255,.1)';ctx.beginPath();ctx.moveTo(ox+20,F-316);ctx.lineTo(ox+60,F-316);ctx.lineTo(ox+10,F-216);ctx.lineTo(ox,F-216);ctx.fill();sign(ox+80,F-338,'SUITE 4F · BOOTH · AUDIENCE OF ONE',7,'rgba(200,220,255,.6)')};
+
+function gkTutu(x,fy,o){gkFig(x,fy,o);ctx.save();ctx.translate(x,fy);ctx.scale((o.s||1)*(o.f||1),o.s||1);ctx.fillStyle=o.tutu||'rgba(244,244,250,.9)';ctx.beginPath();ctx.ellipse(0,-30,26,6,0,0,7);ctx.fill();ctx.strokeStyle='rgba(255,255,255,.5)';ctx.lineWidth=1;for(let k=0;k<7;k++){ctx.beginPath();ctx.moveTo(-24+k*8,-30);ctx.lineTo(-26+k*8.6,-24);ctx.stroke()}ctx.restore()}
+function gkMargaux(x,t){gkTutu(x,FLOOR,{s:1.12,c:'#0a0a10',h:'#0a0a10',hs:'bun',skin:'#f4ece8',eye:'#7ad8ff',rim:'rgba(255,58,200,.8)',tutu:'rgba(10,10,16,.95)'});ctx.fillStyle='#c81a4a';ctx.beginPath();ctx.ellipse(x,FLOOR-87,2.6,1.2,0,0,7);ctx.fill();if((t>>6)%4===0){ctx.fillStyle='rgba(220,220,230,.5)';ctx.beginPath();ctx.arc(x+20,FLOOR-96-((t%64)/3),4,0,7);ctx.fill()}rect(x+14,FLOOR-80,10,2,'#f4f4fa')}
+const TG=[{n:'INES',c:'#e8e8f0',h:'#1a1a1a',hs:'long',skin:'#c89a7a'},{n:'RAFE',c:'#ff3ac8',h:'#c8582a',hs:'curls',skin:'#f0d4c0'},{n:'TONI',c:'#7ad8ff',h:'#2a2a2a',hs:'short',skin:'#8a5a3a'},{n:'BRAM',c:'#3a3a4a',h:'#c8c8c8',hs:'short',skin:'#f0d4c0'},{n:'KIKI',c:'#f4f4fa',h:'#ff3ac8',hs:'bob',skin:'#e8c4a8'},{n:'OSEI',c:'#1a1a2a',h:'#1a1a1a',hs:'short',skin:'#6a4a2a'},{n:'WEN',c:'#c8c8d8',h:'#1a1a1a',hs:'bun',skin:'#f0d8c0'}];
+function gkMember(i,x,o){const m=TG[i%7];gkFig(x,FLOOR,Object.assign({s:.98,c:m.c,h:m.h,hs:m.hs,skin:m.skin,rim:i%2?'rgba(255,58,200,.6)':'rgba(122,216,255,.6)'},o||{}))}
+const MT_MISS=["Margaux: \"No. Again. From the top.\"","Margaux: \"That was a fucking disaster. Again.\"","Margaux: \"Wrong mark. You're standing in someone else's light.\"","Margaux: \"Perfect is the minimum, darling. That wasn't perfect.\""];
+
+/* ---------- Wing 6 mechanics ---------- */
+/* MASKS · try a mask from the wall, then check it in the audition mirror */
+GKM.masks={round(R){R.mx=gkXs(R.opts.length,400,R.w-420);R.mir=R.w-250;R.wear=-1},
+ items(R){const L=R.opts.map((o,i)=>o.gone||o.bad?null:{x:R.mx[i],y:FLOOR-80,act:()=>{R.wear=i;try{sfx('tap')}catch(e){}}}).filter(Boolean);L.push({x:R.mir,y:FLOOR-80,act:()=>{if(R.wear<0){think("Put a mask on first. Then face the mirror.",1800);return}const o=R.opts[R.wear];R.wear=-1;try{sfx('mirror')}catch(e){}gkPick(R,o,R.mir,FLOOR-230)}});return L},
+ mask(x,y,i,s){s=s||1;ctx.save();ctx.translate(x,y);ctx.scale(s,s);const c=i%2?'#0a0a10':'#f4f4fa',e=i%2?'#ff3ac8':'#7ad8ff';ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(-20,-2);ctx.quadraticCurveTo(0,-16,20,-2);ctx.quadraticCurveTo(14,12,0,6);ctx.quadraticCurveTo(-14,12,-20,-2);ctx.fill();ctx.fillStyle=e;ctx.beginPath();ctx.ellipse(-8,0,5,3,-.3,0,7);ctx.ellipse(8,0,5,3,.3,0,7);ctx.fill();ctx.strokeStyle=e;ctx.lineWidth=1.5;for(let k=0;k<5;k++){ctx.beginPath();ctx.moveTo(-14+k*7,-8);ctx.quadraticCurveTo(-22+k*11,-26-(k%2)*6,-18+k*9,-30);ctx.stroke()}ctx.restore()},
+ draw(R,t){R.mx.forEach((x,i)=>{const o=R.opts[i];rect(x-2,FLOOR-280,4,20,'#8a8a9a');if(R.wear!==i&&!o.gone)GKM.masks.mask(x,FLOOR-246,i,1.4);gkCard(x,FLOOR-180,124,o.t,gkSt(R,o,R.wear===i),{bg:'#f8f8ff',fg:'#0a0a1a',edge:i%2?'#ff3ac8':'#7ad8ff'})});
+  const m=R.mir;rr(m-70,FLOOR-260,140,220,8,'#c8c8d8');rr(m-62,FLOOR-252,124,204,6,'#9aaec4');for(let b=0;b<10;b++){const a=b/10*6.28;glowDot(m+Math.cos(a)*74,FLOOR-150+Math.sin(a)*114,10,'rgba(255,240,210,.9)')}ctx.save();ctx.beginPath();ctx.rect(m-62,FLOOR-252,124,204);ctx.clip();drawBallerina(m-11,FLOOR-130,-1,t,false,false,false);if(R.wear>=0)GKM.masks.mask(m,FLOOR-118,R.wear,.7);ctx.restore();tp(m,FLOOR-278,'AUDITION MIRROR',7,'#ff3ac8');
+  if(R.wear>=0)GKM.masks.mask(P.x+11,P.y+12,R.wear,.55);
+  if(R.k===0&&!R.misses)sign(R.w/2,FLOOR+20,'put on a mask from the wall · face the audition mirror to check it',8,'rgba(220,230,255,.8)')}};
+
+/* FEATHERS · feathers drift down from the flies. Catch the white one that carries the truth. */
+GKM.feathers={round(R){R.fs=[];R.sp=20;R.rr=0},items(){return[]},
+ update(R){if(--R.sp<=0&&R.fs.length<3){const av=R.opts.filter(o=>!o.gone&&!o.bad);if(av.length){const o=av[R.rr++%av.length];let x;for(let k=0;k<8;k++){x=360+Math.random()*(R.w-560);if(R.fs.every(f=>Math.abs(f.bx-x)>170))break}R.fs.push({o,bx:x,x,y:70,ph:Math.random()*6})}R.sp=90}
+  const px=gkPx();R.fs=R.fs.filter(f=>{f.y+=.8;f.x=f.bx+Math.sin(T*.025+f.ph)*40;if(Math.abs(f.x-px)<30&&f.y>P.y-14&&f.y<P.y+60){try{sfx('note')}catch(e){}gkPick(R,f.o,f.x,f.y-30);return false}return f.y<FLOOR-6&&!f.o.gone&&!f.o.bad})},
+ draw(R,t){rect(360,30,R.w-560,8,'#3a3a48');R.fs.forEach((f,i)=>{ctx.save();ctx.translate(f.x,f.y);ctx.rotate(Math.sin(T*.03+f.ph)*.6);ctx.fillStyle='#f4f4fa';ctx.beginPath();ctx.ellipse(0,0,6,22,0,0,7);ctx.fill();ctx.strokeStyle='#c8c8d8';ctx.beginPath();ctx.moveTo(0,-22);ctx.lineTo(0,24);ctx.stroke();ctx.restore();glowDot(f.x,f.y,26,'rgba(200,230,255,.35)');gkCard(f.x,f.y-50,124,f.o.t,'idle',{bg:'#f8f8ff',fg:'#0a0a1a',edge:'#7ad8ff'})});
+  if(R.k===0&&!R.misses)sign(R.w/2,FLOOR+20,'walk under a falling feather to catch it · catch the true one',8,'rgba(220,230,255,.8)')}};
+
+/* MUSICAL CHAIRS · the music plays, then stops. When it stops, sit in the true chair before it starts again. */
+GKM.chairs={round(R){R.cx=gkXs(R.opts.length,430,R.w-230);R.mus=160;R.stop=0},
+ update(R){if(R.mus>0){R.mus--;if(R.mus===0){R.stop=170;try{sfx('switch')}catch(e){}}}else if(R.stop>0){R.stop--;if(R.stop===0)R.mus=140+Math.floor(Math.random()*120)}},
+ items(R){return R.opts.map((o,i)=>o.gone||o.bad?null:{x:R.cx[i],y:FLOOR-60,act:()=>{if(R.mus>0){think("Wait for the music to stop.",1400);return}try{sfx('door')}catch(e){}if(gkPick(R,o,R.cx[i],FLOOR-200)){R.stop=0;R.mus=120}}}).filter(Boolean)},
+ draw(R,t){R.cx.forEach((x,i)=>{const o=R.opts[i];ctx.fillStyle=o.bad?'#3a3a44':o.gone?'#ffe07a':'#e8e8f0';rr(x-20,FLOOR-56,40,8,3,ctx.fillStyle);rect(x-18,FLOOR-48,4,48,'#8a8a9a');rect(x+14,FLOOR-48,4,48,'#8a8a9a');rr(x-20,FLOOR-110,40,56,6,o.bad?'#3a3a44':'#1a1a24');rect(x-20,FLOOR-110,40,6,i%2?'#ff3ac8':'#7ad8ff');gkCard(x,FLOOR-160,124,o.t,gkSt(R,o,R.mus===0&&Math.abs(gkPx()-x)<44),{bg:'#f8f8ff',fg:'#0a0a1a',edge:i%2?'#ff3ac8':'#7ad8ff'})});
+  if(R.mus>0){for(let k=0;k<4;k++){const nx=R.w/2-120+((t*1.2+k*60)%240),ny=110-Math.sin((t*.05+k))*14;sign(nx,ny,'♪',16,k%2?'#ff3ac8':'#7ad8ff')}sign(R.w/2,150,'THE MUSIC IS PLAYING',10,'rgba(220,230,255,.75)')}else{ctx.save();ctx.globalAlpha=.6+.4*Math.sin(t*.3);sign(R.w/2,150,'THE MUSIC STOPPED · SIT!',13,'#ff3ac8');ctx.restore();rect(R.w/2-100,160,200*R.stop/170,4,'#ff3ac8')}
+  if(R.k===0&&!R.misses)sign(R.w/2,FLOOR+20,'when the music stops, tap the chair with the true answer before it starts again',8,'rgba(220,230,255,.8)')}};
+
+/* FOLLOW SPOT · the actors keep moving. Keep your spotlight on the true one until the cue lands. */
+GKM.spot={round(R){R.ac=R.opts.map((o,i)=>({x:gkXs(R.opts.length,440,R.w-240)[i],ph:Math.random()*6,sp:.6+Math.random()*.4}));R.sx=P.x;R.hold=0;R.on=-1},
+ update(R){R.ac.forEach(a=>{a.x+=Math.sin(T*.006*a.sp+a.ph)*.9;a.x=Math.max(400,Math.min(R.w-200,a.x))});R.sx+=((P.x+11)-R.sx)*.08;const i=R.ac.findIndex((a,j)=>!R.opts[j].gone&&!R.opts[j].bad&&Math.abs(a.x-R.sx)<34);if(i>=0&&i===R.on)R.hold++;else{R.on=i;R.hold=0}if(i>=0&&R.hold===80){try{sfx('switch')}catch(e){}gkPick(R,R.opts[i],R.ac[i].x,FLOOR-220);R.hold=0}},items(){return[]},
+ draw(R,t){ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.32;ctx.fillStyle='#fff8e8';ctx.beginPath();ctx.moveTo(R.w-80,20);ctx.lineTo(R.w-60,20);ctx.lineTo(R.sx+44,FLOOR);ctx.lineTo(R.sx-44,FLOOR);ctx.fill();ctx.restore();ctx.fillStyle='rgba(255,248,232,.35)';ctx.beginPath();ctx.ellipse(R.sx,FLOOR-4,48,10,0,0,7);ctx.fill();rr(R.w-100,10,60,30,6,'#3a3a48');
+  R.ac.forEach((a,i)=>{const o=R.opts[i];if(o.bad)return;gkMember(i,a.x,{look:Math.sign(R.sx-a.x)*2});gkCard(a.x,FLOOR-150,124,o.t,gkSt(R,o,R.on===i),{bg:'#f8f8ff',fg:'#0a0a1a',edge:i%2?'#ff3ac8':'#7ad8ff'});if(R.on===i&&R.hold>0){ctx.strokeStyle='#ffe07a';ctx.lineWidth=4;ctx.beginPath();ctx.arc(a.x,FLOOR-120,18,-1.57,-1.57+R.hold/80*6.28);ctx.stroke()}});
+  if(R.k===0&&!R.misses)sign(R.w/2,FLOOR+20,'the spotlight follows you · keep it on the true actor until the ring fills',8,'rgba(255,248,232,.85)')}};
+
+/* FLY RAIL · each line flies a painted backdrop in from above. Fly one in, read it, and lock the true one. */
+GKM.flyrail={round(R){R.lx=gkXs(R.opts.length,300,520);R.in=-1;R.tm=0;R.cx=R.w/2+180},
+ update(R){if(R.tm>0){R.tm--;if(R.tm===0)R.in=-1}},
+ items(R){const L=R.opts.map((o,i)=>o.gone||o.bad?null:{x:R.lx[i],y:FLOOR-80,act:()=>{R.in=i;R.tm=300;try{sfx('cable')}catch(e){}}}).filter(Boolean);if(R.in>=0)L.push({x:R.cx,y:FLOOR-60,act:()=>{const o=R.opts[R.in];try{sfx('lock')}catch(e){}R.tm=1;gkPick(R,o,R.cx,FLOOR-280)}});return L},
+ draw(R,t){rect(260,FLOOR-260,300,8,'#5a5a6a');R.lx.forEach((x,i)=>{const o=R.opts[i];ctx.strokeStyle=o.bad?'#3a3a44':'#c8c8d8';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,FLOOR-120);ctx.stroke();rr(x-10,FLOOR-130,20,26,4,o.gone?'#ffe07a':o.bad?'#3a3a44':i%2?'#ff3ac8':'#7ad8ff');sign(x,FLOOR-140,'LINE '+(i+1),6,'#c8c8d8')});
+  const cx=R.cx;if(R.in>=0){const o=R.opts[R.in],drop=Math.min(1,(300-R.tm)/30),y=-260+drop*320;rr(cx-180,y,360,240,4,R.in%2?'#2a0a24':'#0a1a2a');ctx.save();ctx.globalAlpha=.5;for(let k=0;k<8;k++){ctx.fillStyle=R.in%2?'#ff3ac8':'#7ad8ff';ctx.beginPath();ctx.arc(cx-150+k*42,y+200,20,0,7);ctx.fill()}ctx.restore();rect(cx-182,y-6,364,6,'#c8c8d8');gkCard(cx,y+110,240,o.t,'hot',{bg:'#f8f8ff',fg:'#0a0a1a',edge:'#ffe07a'});rr(cx-20,FLOOR-40,40,40,6,'#ffe07a');tp(cx,FLOOR-60,'LOCK IT',7,'#c81a4a')}
+  else sign(cx,FLOOR-200,'fly a backdrop in from the rail',10,'rgba(220,230,255,.5)');R.opts.filter(o=>o.gone).forEach((o,i)=>gkCard(R.w-150,120+i*44,140,o.t,'ok',{}));
+  if(R.k===0&&!R.misses)sign(R.w/2,FLOOR+20,'pull a line on the fly rail to bring its backdrop in · lock in the true one',8,'rgba(220,230,255,.8)')}};
+
+/* STAGE LIFT · the stage floor has lifts. Stand on one and tap to ride it up. Only the true lift stays up. */
+GKM.stagelift={round(R){R.lx=gkXs(R.opts.length,450,R.w-240);R.ly=R.opts.map(()=>0);R.go=-1;R.gt=0},
+ movers(R){return R.lx.map((x,i)=>({id:'lift'+i,x:x-50,y:FLOOR-12-R.ly[i],w:100,h:12}))},
+ solids(R){return R.lx.map((x,i)=>({x:x-50,y:FLOOR-12-R.ly[i],w:100,h:12+R.ly[i]}))},
+ update(R){if(R.go>=0){R.gt++;const o=R.opts[R.go];if(R.gt<=60)R.ly[R.go]=R.gt*2;if(R.gt===62){if(!gkPick(R,o,R.lx[R.go],FLOOR-260)){}}if(R.gt>90&&(o.bad||!o.gone)){R.ly[R.go]=Math.max(0,R.ly[R.go]-4);if(R.ly[R.go]===0)R.go=-1}if(R.gt>90&&o.gone&&R.wait===0){R.ly[R.go]=Math.max(0,R.ly[R.go]-4);if(R.ly[R.go]===0)R.go=-1}}},
+ items(R){if(R.go>=0)return[];return R.opts.map((o,i)=>o.gone||o.bad?null:{x:R.lx[i],y:FLOOR-80,act:()=>{if(Math.abs(P.y+58-(FLOOR-12))>6){think("Stand on the lift first.",1500);return}R.go=i;R.gt=0;try{sfx('lever')}catch(e){}}}).filter(Boolean)},
+ draw(R,t){R.lx.forEach((x,i)=>{const o=R.opts[i],h=R.ly[i];rr(x-50,FLOOR-12-h,100,12+h,3,o.bad?'#2a2a34':'#3a3a48');rect(x-50,FLOOR-12-h,100,4,o.gone?'#ffe07a':i%2?'#ff3ac8':'#7ad8ff');for(let k=0;k<h;k+=16)rect(x-46,FLOOR-h+k,92,2,'#2a2a34');gkCard(x,FLOOR-120-h,124,o.t,gkSt(R,o,Math.abs(gkPx()-x)<50),{bg:'#f8f8ff',fg:'#0a0a1a',edge:i%2?'#ff3ac8':'#7ad8ff'})});
+  if(R.k===0&&!R.misses)sign(R.w/2,FLOOR+20,'step onto a lift and tap to ride it up · the true lift stays up',8,'rgba(220,230,255,.8)')}};
+
+/* set dressing */
+GKPROPS.gk_en0a={props(R,t){gkMargaux(240,t);gkMember(0,1120,{sad:1});gkMember(3,1180)},win(R,t,x,y){gkTutu(x+80,y+98,{s:.7,c:'#0a0a10',h:'#0a0a10',hs:'bun',tutu:'rgba(10,10,16,.95)',up:(t>>6)%2})}};
+GKPROPS.gk_en0b={props(R,t){gkMargaux(240,t);for(let k=0;k<4;k++)gkMember(k,1060+k*45,{s:.85})},win(R,t,x,y){for(let k=0;k<7;k++){const a=k/7*6.28;gkFig(x+80+Math.cos(a)*50,y+92+Math.sin(a)*6,{s:.4,c:TG[k].c,h:TG[k].h,hs:TG[k].hs})}}};
+GKPROPS.gk_ens1a={props(R,t){gkMargaux(240,t);rr(1120,FLOOR-60,60,60,4,'#2a2a34');sign(1150,FLOOR-30,'PROPS',7,'#c8c8d8');gkMember(1,1180,{out:1})},win(R,t,x,y){for(let k=0;k<5;k++)gkFig(x+20+k*30,y+98,{s:.45,c:TG[k].c,h:TG[k].h,hs:TG[k].hs,up:k===((t>>6)%5)})}};
+GKPROPS.gk_ens1b={props(R,t){gkMargaux(240,t);rr(1080,FLOOR-180,140,60,6,'#1a1a24');for(let k=0;k<10;k++)rect(1088+k*13,FLOOR-170,6,40,k%2?'#7ad8ff':'#ff3ac8')},win(R,t,x,y){gkFig(x+40,y+98,{s:.6,c:'#3a3a4a',h:'#c8c8c8',hs:'short',out:1});gkFig(x+120,y+98,{s:.6,c:'#e8e8f0',h:'#1a1a1a',hs:'long',sad:1})}};
+GKPROPS.gk_ens1c={props(R,t){gkMargaux(1180,t);rr(220,FLOOR-160,90,90,4,'#c8c8d8');[['OPEN','#f4f4fa'],['BLIND','#7ad8ff'],['HIDDEN','#ff3ac8'],['UNKNOWN','#0a0a10']].forEach(([n,c],i)=>{rect(222+(i%2)*44,FLOOR-158+(i>>1)*44,42,42,c);sign(243+(i%2)*44,FLOOR-132+(i>>1)*44,n,5,i===3?'#c8c8d8':'#0a0a1a')})},win(R,t,x,y){rect(x+40,y+20,80,70,'#c8c8d8');const q=(t>>7)%4;rect(x+42+(q%2)*39,y+22+(q>>1)*34,37,32,['#f4f4fa','#7ad8ff','#ff3ac8','#0a0a10'][q])}};
+GKPROPS.gk_ens1d={props(R,t){gkMargaux(240,t);for(let k=0;k<8;k++){rr(1040+k*22,FLOOR-40,18,8,3,k===7?'#ff3ac8':'#e8e8f0');rect(1041+k*22,FLOOR-32,3,32,'#8a8a9a')}sign(1120,FLOOR-56,'8 CHAIRS · 7 MEMBERS',6,'#ff3ac8')},win(R,t,x,y){for(let k=0;k<8;k++)rr(x+12+k*18,y+80,14,8,2,k===7?'#ff3ac8':'#e8e8f0');for(let k=0;k<7;k++)gkFig(x+19+k*18,y+80,{s:.35,c:TG[k].c,h:TG[k].h,hs:TG[k].hs})}};
+GKPROPS.gk_ens2a={props(R,t){gkMargaux(240,t);gkMember(0,1110,{sad:1});gkMember(4,1170,{out:1})},win(R,t,x,y){const sw=(t>>7)%2;gkFig(x+(sw?110:50),y+98,{s:.6,c:TG[0].c,h:TG[0].h,hs:TG[0].hs});gkFig(x+(sw?50:110),y+98,{s:.6,c:TG[4].c,h:TG[4].h,hs:TG[4].hs})}};
+GKPROPS.gk_ens2b={props(R,t){gkMargaux(240,t);gkMember(5,1180,{look:-2})},win(R,t,x,y){for(let k=0;k<3;k++)gkFig(x+30+k*50,y+98,{s:.55,c:TG[k+2].c,h:TG[k+2].h,hs:TG[k+2].hs,out:k===1})}};
+GKPROPS.gk_ens2c={props(R,t){gkMargaux(240,t);rect(1150,FLOOR-160,4,160,'#8a8a9a');glowDot(1152,FLOOR-170,60,'rgba(255,240,200,.7)');ctx.fillStyle='#fff8e0';ctx.beginPath();ctx.arc(1152,FLOOR-170,10,0,7);ctx.fill();sign(1152,FLOOR-196,'GHOST LIGHT',7,'#c8c8d8')},win(R,t,x,y){rect(x+80,y+40,2,58,'#8a8a9a');glowDot(x+81,y+40,30,'rgba(255,240,200,.8)');gkFig(x+120,y+98,{s:.55,c:'#5a5a6a',h:'#2a2a2a',hs:'bob',a:.6})}};
+
+function w6(ch,o){return Object.assign({ch,bg:'stage',w:1300,c0:'#0a0a10',c1:'#06060a',pk:'#e4e4ee',door:'#c8c8d8',ban:'#5a1a5a',miss:MT_MISS},o)}
+GKR.en0=[
+ gkRoom(w6('en0',{name:'gk_en0a',v:1,mech:'masks',src:['casting','storm'],title:'The Audition',
+  card:"Suite 4F, the Lyric. Margaux Thorne, once the greatest Odette of her generation, casts the Thursday Group like a ballet. Everyone auditions. Everyone wears a mask first.",
+  hints:["Take a mask off the wall, then face the audition mirror to check it.","A wrong mask just doesn't fit. Try another."],
+  th:[[140,"Dressing room mirrors ringed with bulbs. Lipstick, pancake makeup, a hairpin stuck in a cork like a tiny dagger."],[720,"The casting sheet: seven names, and an eighth line someone left blank on purpose."]],
+  greet:[300,0,"Margaux: \"Screening is casting, darling. You don't put just anyone onstage. Some people would burn the whole production down.\""],
+  learn:"Pregroup screening: readiness, fit with goals, and whether the member could harm the group. Tuckman: forming, storming, norming, performing, adjourning. Corey's transition stage brings resistance and conflict: name it and explore it. In a challenge to the leader, respond without defensiveness.",
+  close:"You take off the last mask and the mirror keeps it on your reflection. Margaux, very softly: \"Oh. There she is. The understudy.\"",
+  end:"Margaux: \"Storming, darling. Every group fights before it bonds. If they don't fight, they don't trust you yet.\""})),
+ gkRoom(w6('en0',{name:'gk_en0b',v:0,mech:'feathers',src:['curtain'],title:'The Feather Fall',
+  card:"The main stage. Margaux drops a thousand feathers from the flies for the finale, white and black. Ines lost her brother last spring. The group is learning to hold her.",
+  hints:["Walk under a falling feather to catch it. Catch the one with the true answer.","False feathers just pass through you."],
+  th:[[160,"White feathers and black ones. Margaux insists on both. 'Grief isn't one color, darling.'"],[700,"Seven members in a circle. Ines in the middle, crying for the first time in eight weeks."]],
+  greet:[300,0,"Margaux: \"Cohesiveness, darling. When they finally feel like one body, the stage gets warmer. You can feel it from the booth.\""],
+  learn:"Yalom's therapeutic factors: cohesiveness (the group version of the therapeutic alliance), universality, instillation of hope, altruism, catharsis, interpersonal learning, imitative behavior, corrective recapitulation of the family group, existential factors, imparting information, socializing techniques.",
+  xq:[{q:"Which Yalom factor is the group version of the therapeutic relationship?",o:["Cohesiveness","Catharsis","Imparting information","Altruism"],w:"Cohesiveness: belonging and acceptance, the group's working alliance."},
+   {q:"A member learns how she comes across by hearing feedback from others. Which factor?",o:["Interpersonal learning","Universality","Instillation of hope","Existential factors"],w:"Interpersonal learning: the group as a social microcosm."},
+   {q:"Members accept that some things in life are unfair and that they are responsible for how they live. Which factor?",o:["Existential factors","Catharsis","Imitative behavior","Socializing techniques"],w:"Existential factors: responsibility, mortality, life's unfairness."}],
+  close:"One black feather lands on your shoulder and stays. Margaux, from the wings: \"Every company has one dancer who never leaves the stage. Even after the lights go out.\"",
+  end:"Ines: \"I thought I was the only one.\" Seven voices answer at once: \"You're not.\" An eighth voice, from the booth, says it too. Nobody can explain the recording."}))];
+GKR.ens1=[
+ gkRoom(w6('ens1',{name:'gk_ens1a',v:2,mech:'chairs',src:['costumeshop','propsroom'],title:'The Costume Shop',
+  card:"The costume shop under the stage, racks of tutus and wigs. Margaux runs the group's warm-up here: musical chairs. She says it reveals who fights for a seat and who lets others have it.",
+  hints:["When the music stops, tap the chair with the true answer before it starts again.","Tapping while the music plays does nothing. Read while it plays, move when it stops."],
+  th:[[160,"A rack of swan costumes, half white, half black. One costume has your measurements pinned to it."]],
+  greet:[300,0,"Margaux: \"Musical chairs, darling. Rafe always takes the last seat. Kiki always gives hers away. Watch, and learn the techniques.\""],
+  learn:"ASGW group types: task/work, psychoeducational, counseling, psychotherapy. Techniques: go-around (each member responds in turn), drawing out quiet members, blocking harmful behavior, cutting off rambling, linking members' experiences.",
+  close:"The music stops, and every chair is taken except one. It's against the wall, with masking tape on the seat. Your name is written on the tape.",
+  end:"Margaux: \"Blocking, darling. When Rafe started on Ines, I stopped him cold. A leader protects the room. Even from the people in it.\""})),
+ gkRoom(w6('ens1',{name:'gk_ens1b',v:3,mech:'spot',src:['lightbooth'],title:'The Light Booth',
+  card:"The light booth at the back of the house. Margaux makes you run the follow-spot while the group rehearses. Every leader has a style, she says, and the light shows it.",
+  hints:["The spotlight follows you. Keep it on the actor holding the true answer until the ring fills.","The actors wander. Stay with them."],
+  th:[[160,"A cue sheet taped to the console. CUE 44: SPOT ON THE OBSERVER. HOLD UNTIL SHE LOOKS UP."]],
+  greet:[300,0,"Margaux: \"A laissez-faire leader lets the dancers wander until someone falls into the pit. I'm not that kind of leader, darling.\""],
+  learn:"Lewin's leadership styles: authoritarian (directive), democratic (shared decisions), laissez-faire (hands off). Co-leaders can split tasks during a crisis: one tends the agitated member while the other holds the group. Detachment keeps focus on the group rather than one member's story.",
+  xq:[{q:"A leader makes all the decisions and gives orders with little input. Which style?",o:["Authoritarian","Democratic","Laissez-faire","Transformational"],w:"Lewin: authoritarian leaders direct; democratic share; laissez-faire step back."},
+   {q:"A democratic group leader typically...",o:["Shares decisions and invites member input","Stays silent and lets members run everything","Lectures and assigns tasks","Ends the group early"],w:"Democratic leaders share responsibility with members."},
+   {q:"One advantage of co-leading a group is...",o:["One leader can attend to a struggling member while the other leads","Twice the fee for the client","No need for supervision","Members never conflict"],w:"Co-leaders share load, model healthy relating, and cover each other."}],
+  close:"Cue 44 fires on its own. The spotlight swings off the stage and points straight back at the booth window. At you.",
+  end:"Margaux: \"Lighting cue 44, darling. I didn't write it. It's been in the cue sheet for three years.\""})),
+ gkRoom(w6('ens1',{name:'gk_ens1c',v:0,mech:'flyrail',src:['johari','greenroom'],title:'The Fly Rail',
+  card:"The fly rail, where painted backdrops hang in the dark above the stage. Margaux calls it the Johari window: some panels the audience sees, some only you see, some nobody's flown in yet.",
+  hints:["Pull a line on the rail to fly its backdrop in. Read it.","If it's the true answer, tap LOCK IT under the stage before it flies back out."],
+  th:[[160,"Four-paned window painted on a backdrop: OPEN, BLIND, HIDDEN, UNKNOWN. The UNKNOWN pane is painted black. Someone's scratched a face into the paint."]],
+  greet:[300,0,"Margaux: \"Feedback flies in what you can't see about yourself, darling. Self-disclosure flies in what you hide. The rest stays up in the dark.\""],
+  learn:"Johari window: open (known to self and others), blind (others see it, you don't), hidden (you know, others don't), unknown. Feedback shrinks the blind area; self-disclosure shrinks the hidden area. Leaders explain limits of confidentiality in groups (harm to self or others) and that they can't guarantee members will keep it.",
+  close:"You lock in the last backdrop, and a fifth one you never pulled flies in on its own. It's a painting of a booth behind glass. The paint is still wet.",
+  end:"Margaux: \"The unknown pane, darling. Nobody knows what's in it. Not you. Not the group. Not even me. That's what scares me.\""})),
+ gkRoom(w6('ens1',{name:'gk_ens1d',v:6,mech:'feathers',src:['understudy'],title:'The Empty House',
+  card:"The auditorium, after the group goes home. Eight chairs on the stage for seven members. Margaux sits in the house and smokes, which she's not allowed to do.",
+  hints:["Catch the falling feather that carries the true answer.","Walk under it and let it land on you."],
+  th:[[160,"Rows of blue velvet seats, all empty. Row nothing, seat nothing: a small brass plate that says RESERVED."]],
+  greet:[300,0,"Margaux: \"Six to ten members, darling. Fewer and it's therapy with an audience. More and it's a cocktail party.\""],
+  learn:"Typical adult counseling groups run about 6 to 10 members. Open groups admit new members over time; closed groups keep the same members. Homogeneous groups share a concern; heterogeneous groups mix. Drop-in grief groups are usually open and homogeneous.",
+  xq:[{q:"A closed group means...",o:["The same members start and finish together","Anyone can drop in any week","The leader never speaks","It meets outdoors"],w:"Closed groups build cohesion; open groups allow flexibility."},
+   {q:"Groups for children usually...",o:["Are smaller and meet for shorter sessions","Have 15 to 20 members","Run two hours a session","Never use activities"],w:"Kids need smaller groups, shorter sessions, and more activities."},
+   {q:"A heterogeneous group is one where members...",o:["Differ in background or concerns","All share the same diagnosis","All are the same age","Have known each other for years"],w:"Heterogeneous groups mix; homogeneous groups share a concern or trait."}],
+  close:"The last feather lands in the eighth chair onstage. The chair creaks, like someone just sat down.",
+  end:"Margaux: \"Seven members. Eight chairs. I keep telling them to take that chair away. Every Thursday it's back.\""}))];
+GKR.ens2=[
+ gkRoom(w6('ens2',{name:'gk_ens2a',v:1,mech:'masks',src:['rolecall','psychodrama'],title:'The Role Reversal',
+  card:"Psychodrama night. Ines plays her brother; Kiki plays Ines. Margaux hands out masks for every role, and some members are already wearing ones nobody gave them.",
+  hints:["Take a mask off the wall, then face the audition mirror.","IN ORDER rounds: check the first one first."],
+  th:[[160,"Rafe cracks a joke every time someone cries. Margaux has a name for that, and it isn't kind."]],
+  greet:[300,0,"Margaux: \"Warm-up, action, sharing, darling. That's psychodrama. And when Ines finally says goodbye to her brother, nobody breathe.\""],
+  learn:"Benne and Sheats roles: task roles (initiator, summarizer), maintenance roles (encourager, harmonizer), and individual/self-centered roles (joker, dominator, blocker). Psychodrama (Moreno): warm-up, action, sharing; role reversal, doubling. Corrective recapitulation re-works family patterns in the group.",
+  close:"Ines takes her mask off and says goodbye to her brother. Then Kiki, still in the Ines mask, turns to the booth and says goodbye to someone else, by your name.",
+  end:"Margaux: \"Role reversal, darling. You become the other person. Kiki swears she doesn't know why she said your name. I believe her.\""})),
+ gkRoom(w6('ens2',{name:'gk_ens2b',v:4,mech:'stagelift',src:['stagelift','curtain'],title:'Understage',
+  card:"Under the stage: lifts, traps, and the machinery that makes people appear and vanish. Margaux uses the lifts to show the group how it rises and falls together.",
+  hints:["Step onto a lift and tap to ride it up.","The true lift stays up. A false one sinks back down."],
+  th:[[160,"Bion wrote that groups slip into fantasies to avoid real work: fight, flight, a savior. Down here, the savior is an old hydraulic pump."]],
+  greet:[300,0,"Margaux: \"When a group is scared, darling, it fights, runs, or waits for a messiah. I refuse to be the messiah. The pay is terrible.\""],
+  learn:"Bion's basic assumptions: dependency, fight-flight, pairing. Linking connects one member's experience to another's. Subgroups can make excluded members feel shut out. Therapeutic factors: instillation of hope, altruism, catharsis.",
+  close:"You ride the last true lift all the way up and come out through the stage floor. The house lights are up. One seat is filled: row nothing, seat nothing. It's empty before you can blink.",
+  end:"Margaux: \"Altruism, catharsis, hope. They learned all three tonight. And someone in the house learned something too, darling. I could hear her crying.\""})),
+ gkRoom(w6('ens2',{name:'gk_ens2c',v:0,mech:'spot',src:['ghostlight'],title:'The Ghost Light',
+  card:"Closing night. The group's last session. Margaux turns off every light in the Lyric except the ghost light, a single bare bulb on a stand that theaters leave on so the ghosts can perform.",
+  hints:["Keep your spotlight on the actor with the true answer until the ring fills.","They move. Follow them."],
+  th:[[160,"Theater superstition: leave one light on, so the ghosts can do their shows when everyone's gone. Margaux has never once turned it off."]],
+  greet:[300,0,"Margaux: \"Termination, darling. The most important stage, and the one everyone rushes. Help them take it with them. Then let them go.\""],
+  learn:"Termination tasks: review progress, deal with feelings about ending, help members carry learning outside, unfinished business, referrals. When a member leaves suddenly, ask the group how it affects them. Altruism: helping others and feeling valued.",
+  xq:[{q:"In the final stage of a group, a key leader task is to...",o:["Help members apply what they learned outside the group","Add new members","Begin deeper confrontation","Avoid talking about the ending"],w:"Termination: consolidate learning and plan for transfer."},
+   {q:"A member drops out suddenly. The leader should...",o:["Invite the group to talk about how the absence affects them","Ignore it and continue","Ask members to call the person","Blame the member who left"],w:"Process the loss in the group; it affects cohesion."},
+   {q:"Follow-up sessions after a group ends help...",o:["Assess lasting change and support members","Recruit new members only","Collect fees","Rewrite the group rules"],w:"Follow-up checks maintenance of gains and offers support."}],
+  close:"Every actor bows. The ghost light flickers, once, and in that blink there are eight people on the stage instead of seven. The eighth one is wearing your coat, and she bows last.",
+  end:"Margaux: \"Curtain, darling. You can come down from the booth now. Everyone else has gone home. You're the only one still watching.\""}))];
+
+GK_CALLERS[6]={who:'Margaux Thorne',tag:'THE LYRIC · SUITE 4F',open:["Margaux. Places, darling. One question, then curtain.","It's Margaux. I'm in the wings. Be quick and be brilliant.","Darling. Don't speak until you're sure. Then speak."],
+ arc:["Darling, it's Margaux Thorne. I direct the Lyric. You've been sitting in my booth every night for weeks. Don't deny it. The seat is warm.","I danced Odette four hundred times. I danced Odile once. Guess which one they remember.","The group asked who's in the booth. I told them it's the lighting tech. We don't have a lighting tech.","I made a dancer perfect once. It took me three years. She stopped eating, stopped sleeping, stopped leaving the studio. I'll never forgive myself.","You remind me of her, darling. You haven't left that booth in a very long time.","Perfect isn't the goal. I was wrong about that my whole life. Done is the goal. Finish the show. Take your bow. Go home."]};
+
+/* Lyric chapter endings */
+GKEND.en0={title:'Suite 4F · First rehearsal',scene(t,e){ctx.fillStyle='#08080e';ctx.fillRect(0,0,W,H);for(let i=0;i<Math.min(120,e);i++){const fx=(i*137)%W,fy=((i*61)+e*1.2)%H;ctx.save();ctx.translate(fx,fy);ctx.rotate(Math.sin(i+e*.02));ctx.fillStyle=i%3?'#f4f4fa':'#0a0a10';ctx.strokeStyle='#5a5a6a';ctx.beginPath();ctx.ellipse(0,0,4,14,0,0,7);ctx.fill();ctx.stroke();ctx.restore()}ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.3;ctx.fillStyle='#fff8e8';ctx.beginPath();ctx.moveTo(W/2-20,0);ctx.lineTo(W/2+20,0);ctx.lineTo(W/2+100,H-80);ctx.lineTo(W/2-100,H-80);ctx.fill();ctx.restore();gkTutu(W/2,H-80,{s:1.6,c:'#f4f4fa',h:'#0a0a10',hs:'bun',tutu:'rgba(244,244,250,.95)',up:1})},
+ lines:["A thousand feathers fall on an empty stage, white and black.","When they settle, they've landed in the shape of eight chairs.","MARGAUX: \"Again. From the top. And this time, darling, come down from the booth and dance it yourself.\""]};
+GKEND.ens1={title:'Suite 4F · Dress rehearsal',scene(t,e){ctx.fillStyle='#0c0c18';ctx.fillRect(0,0,W,H);for(let r=0;r<6;r++)for(let x=40;x<W;x+=44)rr(x,200+r*44,36,30,8,'#1a2a5a');if(e>140){const a=Math.min(1,(e-140)/80);ctx.save();ctx.globalAlpha=a;rr(W/2-18,200+3*44,36,30,8,'#ff3ac8');gkFig(W/2,200+3*44+20,{s:.55,c:'#5a5a6a',h:'#2a2a2a',hs:'bob'});ctx.restore()}glowDot(W/2,60,120,'rgba(255,240,200,.25)')},
+ lines:["The house is empty. Every seat in the Lyric is empty except one.","Row nothing, seat nothing. RESERVED. Someone is sitting there, very still, watching the stage.","4:17: That's the seat you're in right now. Look down. You're holding a pencil."]};
+GKEND.ens2={title:'Suite 4F · Closing night',scene(t,e){ctx.fillStyle='#04040a';ctx.fillRect(0,0,W,H);rect(W/2-2,H-260,4,220,'#8a8a9a');const fl=(e%140)<4?0:1;glowDot(W/2,H-270,fl?140:40,'rgba(255,240,200,.55)');ctx.fillStyle=fl?'#fff8e0':'#5a5a4a';ctx.beginPath();ctx.arc(W/2,H-270,14,0,7);ctx.fill();if(!fl){for(let k=0;k<8;k++){gkFig(W/2-280+k*80,H-40,{s:.9,c:k===7?'#5a5a6a':TG[k%7].c,h:k===7?'#2a2a2a':TG[k%7].h,hs:k===7?'bob':TG[k%7].hs,a:.8})}}rect(0,H-40,W,40,'#e4e4ee')},
+ lines:["The ghost light flickers. For one frame there are eight dancers on the stage.","Margaux doesn't turn the light off. She never will.","MARGAUX: \"Take your bow, darling. Then walk out the stage door. Sam is waiting in the alley. She's been waiting a long time.\""]};
 
 for(const k in GK_CALLERS)ARC[GK_CALLERS[k].who]=GK_CALLERS[k].arc;
 /*GK-END*/
