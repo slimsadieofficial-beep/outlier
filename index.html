@@ -373,7 +373,7 @@ details.say{margin-top:8px;border:1px dashed rgba(214,51,108,.6);border-radius:1
 <div id="settings" class="ov" hidden>
   <div class="jtop"><h2>Settings</h2><button class="btn" id="sSkip">Skip this room</button><button class="btn" id="sClose">Done</button></div>
   <div id="slist"></div>
-  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 146</span></div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 147</span></div>
 </div>
 <div id="rotate" class="ov" hidden>
   <svg viewBox="0 0 48 48"><rect x="15" y="6" width="18" height="36" rx="3"/><path d="M22 37h4"/></svg>
@@ -11599,6 +11599,21 @@ function drawGkEnd(t){const c=CHAPTERS[chI],E=GKEND[c.id];save.sv=save.sv||{foun
  const L=E.lines||[],col=s=>/^DISPATCH/.test(s)?'#8fd3ff':/^4:17/.test(s)?'#ff8aa0':/^[A-Z][A-Z .']+:/.test(s)?'#ffd9a0':'#f4ecff';
  L.forEach((s,i)=>{const st=110+i*80;if(endT<st)return;const n=Math.min(s.length,Math.floor((endT-st)*1.9));tb(W/2,H-148+i*38-(L.length-3)*19,860,s.slice(0,n),10,col(s))});
  if(endT>40){ctx.save();ctx.globalAlpha=Math.min(1,(endT-40)/40);sign(W/2,52,(E.title||'').toUpperCase(),12,'rgba(255,240,250,.85)');ctx.restore()}vignette(.45);grain(.05)}
+/* Glass characters have their own look: tall, long-necked figures with big glassy eyes and a colored rim of light */
+function gkFig(x,fy,o){o=o||{};const s=o.s||1,c=o.c||o.dress||'#6a4a9a',h=o.h||o.hair||'#2a1a14',sk=o.skin||'#f2dcd0',hs=o.hs||'bob',rim=o.rim||'rgba(140,255,230,.55)';ctx.save();ctx.globalAlpha=o.a==null?1:o.a;ctx.translate(x,fy);ctx.scale(s*(o.f||1),s);
+ ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(0,0,16,4,0,0,7);ctx.fill();
+ ctx.strokeStyle='#1a1420';ctx.lineWidth=3;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-5,-16);ctx.lineTo(-6,-2);ctx.moveTo(5,-16);ctx.lineTo(6,-2);ctx.stroke();ctx.fillStyle='#1a1420';ctx.beginPath();ctx.ellipse(-8,-1,6,2.5,0,0,7);ctx.ellipse(8,-1,6,2.5,0,0,7);ctx.fill();
+ const body=()=>{ctx.beginPath();ctx.moveTo(-9,-66);ctx.quadraticCurveTo(-14,-40,-18,-14);ctx.lineTo(18,-14);ctx.quadraticCurveTo(14,-40,9,-66);ctx.closePath()};
+ body();ctx.fillStyle=c;ctx.fill();ctx.save();body();ctx.clip();ctx.fillStyle='rgba(255,255,255,.14)';ctx.fillRect(-18,-66,9,52);ctx.fillStyle='rgba(0,0,0,.22)';ctx.fillRect(6,-66,14,52);ctx.restore();ctx.strokeStyle=rim;ctx.lineWidth=1.5;body();ctx.stroke();
+ ctx.fillStyle='rgba(255,255,255,.75)';ctx.beginPath();ctx.moveTo(-6,-66);ctx.lineTo(0,-58);ctx.lineTo(6,-66);ctx.fill();
+ ctx.strokeStyle=sk;ctx.lineWidth=2.6;ctx.beginPath();if(o.up){ctx.moveTo(-8,-62);ctx.lineTo(-17,-84);ctx.moveTo(8,-62);ctx.lineTo(17,-84)}else if(o.out){ctx.moveTo(-8,-62);ctx.lineTo(-24,-56);ctx.moveTo(8,-62);ctx.lineTo(24,-56)}else{ctx.moveTo(-8,-62);ctx.lineTo(-13,-36);ctx.moveTo(8,-62);ctx.lineTo(13,-36)}ctx.stroke();
+ rect(-2,-74,4,9,sk);
+ if(hs==='long'||hs==='curls'){ctx.fillStyle=h;ctx.beginPath();ctx.ellipse(0,-80,15,18,0,Math.PI*.9,Math.PI*2.1);ctx.lineTo(14,-58);ctx.lineTo(-14,-58);ctx.fill()}
+ ctx.fillStyle=sk;ctx.beginPath();ctx.ellipse(0,-84,11.5,14,0,0,7);ctx.fill();ctx.strokeStyle=rim;ctx.lineWidth=1.2;ctx.stroke();
+ ctx.fillStyle=h;if(hs==='bob'){ctx.beginPath();ctx.ellipse(0,-90,13,10,0,Math.PI,0);ctx.fill();ctx.fillRect(-13,-90,5,16);ctx.fillRect(8,-90,5,16)}else if(hs==='bun'){ctx.beginPath();ctx.ellipse(0,-92,12,8,0,Math.PI,0);ctx.fill();ctx.beginPath();ctx.arc(0,-101,6,0,7);ctx.fill()}else if(hs==='short'){ctx.beginPath();ctx.ellipse(0,-92,12,7,0,Math.PI,0);ctx.fill()}else if(hs==='turban'){ctx.beginPath();ctx.ellipse(0,-94,14,10,0,Math.PI,0);ctx.fill();ctx.fillStyle='#ff4a6a';ctx.beginPath();ctx.arc(0,-96,3,0,7);ctx.fill()}else if(hs==='curls'){for(let k=0;k<6;k++){ctx.beginPath();ctx.arc(-11+k*4.4,-95+Math.abs(k-2.5)*1.5,4.5,0,7);ctx.fill()}}else if(hs==='long'){ctx.beginPath();ctx.ellipse(0,-91,13,9,0,Math.PI,0);ctx.fill()}
+ const e=o.eye||'#2a6a8a';[-4.5,4.5].forEach(dx=>{ctx.fillStyle='#fffaf4';ctx.beginPath();ctx.ellipse(dx,-84,3.6,4.6,0,0,7);ctx.fill();ctx.fillStyle=e;ctx.beginPath();ctx.arc(dx+(o.look||0),-83.5,2.4,0,7);ctx.fill();ctx.fillStyle='#0a0a10';ctx.beginPath();ctx.arc(dx+(o.look||0),-83.5,1.2,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.fillRect(dx+(o.look||0)-1.6,-86,1.2,1.2)});
+ ctx.strokeStyle='rgba(120,40,60,.6)';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(-2.5,-76);ctx.quadraticCurveTo(0,o.sad?-77.5:-74.8,2.5,-76);ctx.stroke();
+ ctx.restore()}
 
 /* ---------- Glass Kit mechanics. Every one is easy to work; the questions carry the difficulty. ---------- */
 function gkXs(n,a,b){if(n<=1)return[(a+b)/2];return Array.from({length:n},(_,i)=>a+(b-a)*i/(n-1))}
@@ -11698,7 +11713,7 @@ GKM.valves={setup(R){R.va=0;R.vb=0},round(R){R.va=0;R.vb=0;R.flow=0;R.ox=gkXs(4,
  items(R){const vl=R.D.vl||['VALVE A','VALVE B'];return[{x:320,y:FLOOR-60,act:()=>{R.va^=1;try{sfx('lever')}catch(e){}}},{x:410,y:FLOOR-60,act:()=>{R.vb^=1;try{sfx('lever')}catch(e){}}},{x:520,y:FLOOR-60,act:()=>{const k=R.va*2+R.vb;R.flow=50;try{sfx('pour')}catch(e){}if(k>=R.opts.length){think("That pipe runs to the compost heap. Nothing there.",2200);return}gkPick(R,R.opts[k],R.ox[k],FLOOR-120)}}]},
  update(R){if(R.flow>0)R.flow--},
  draw(R,t){const vl=R.D.vl||['VALVE A','VALVE B'],k=R.va*2+R.vb,tx=(R.ox[0]+R.ox[3])/2,ty=112,mA=[(R.ox[0]+R.ox[1])/2,(R.ox[2]+R.ox[3])/2];
-  rr(tx-70,ty-50,140,50,10,'#4a8ab8');glowDot(tx,ty-24,60,'rgba(120,200,255,.35)');sign(tx,ty-20,'RAIN TANK',8,'#eaf6ff');
+  rr(tx-70,ty-50,140,50,10,'#4a8ab8');glowDot(tx,ty-24,60,'rgba(120,200,255,.35)');sign(tx,ty-20,R.D.tank||'RAIN TANK',8,'#eaf6ff');
   const pipe=(x1,y1,x2,y2,on)=>{ctx.strokeStyle=on?'#6ad0ff':'#5a5a6a';ctx.lineWidth=on?10:8;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x1,(y1+y2)/2);ctx.lineTo(x2,(y1+y2)/2);ctx.lineTo(x2,y2);ctx.stroke();if(on)glowDot(x2,y2,14,'rgba(120,220,255,.5)')};
   pipe(tx,ty,mA[0],170,R.va===0);pipe(tx,ty,mA[1],170,R.va===1);[0,1,2,3].forEach(j=>pipe(mA[j>>1],170,R.ox[j],FLOOR-228,(j>>1)===R.va&&(j&1)===R.vb));
   [[tx,ty+6,'A'],[mA[R.va],176,'B']].forEach(([x,y,l])=>{ctx.fillStyle='#d8b060';ctx.beginPath();ctx.arc(x,y,12,0,7);ctx.fill();sign(x,y+4,l,8,'#3a2a10')});
@@ -11923,9 +11938,9 @@ function gkPot(x,y,s,c){s=s||1;ctx.fillStyle=c||'#c8643a';ctx.beginPath();ctx.mo
 function gkTable(x,w,h,c){rr(x-w/2,FLOOR-h,w,10,3,c||'#6a4a2e');rect(x-w/2+6,FLOOR-h+10,6,h-10,c||'#5a3a24');rect(x+w/2-12,FLOOR-h+10,6,h-10,c||'#5a3a24')}
 function gkTv(x,y,t,fn){rr(x-46,y-60,92,66,8,'#3a2a2a');rr(x-38,y-54,76,48,4,'#0a1a1a');ctx.save();ctx.beginPath();ctx.rect(x-38,y-54,76,48);ctx.clip();fn(x,y-30,t);ctx.restore();rect(x-30,y+6,6,14,'#3a2a2a');rect(x+24,y+6,6,14,'#3a2a2a')}
 function gkOd(x,t){gkOdile(x,t);if((t>>6)%5===0){ctx.fillStyle='rgba(255,255,255,.6)';ctx.beginPath();ctx.arc(x+16,FLOOR-96-((t%64)/4),3,0,7);ctx.fill()}}
-const DELLA={dress:'#7a5ac8',hair:'#8a5a3b'};
+const DELLA={dress:'#7a5ac8',hair:'#c8582a',hs:'curls',rim:'rgba(255,170,230,.6)'};
 /* window scenes: drawn inside the dark observation glass (x,y = top-left, 160x100) */
-const gkMini=(x,fy,s,o)=>doll(x,fy,Object.assign({s},o||{}));
+const gkMini=(x,fy,s,o)=>gkFig(x,fy,Object.assign({s:s*.75},o||{}));
 GKPROPS.gk_d1a={props(R,t){gkTable(1040,150,70,'#5a3a24');rr(990,FLOOR-104,100,34,10,'#b8e0c0');gkBaby(1040,FLOOR-74,t);for(let k=0;k<5;k++){const a=t*.01+k*1.26;ctx.strokeStyle='rgba(255,255,255,.4)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(1040,FLOOR-200);ctx.lineTo(1040+Math.cos(a)*40,FLOOR-170);ctx.stroke();ctx.fillStyle=['#ffd166','#ff7ac8','#7affd0','#c86aff','#ffa04a'][k];ctx.beginPath();ctx.ellipse(1040+Math.cos(a)*40,FLOOR-164,6,9,0,0,7);ctx.fill()}
   rr(880,FLOOR-150,70,150,6,'#e8e4dc');ctx.fillStyle='rgba(0,0,0,.15)';ctx.beginPath();ctx.moveTo(880,FLOOR-150);ctx.quadraticCurveTo(915,FLOOR-110,950,FLOOR-150);ctx.fill();sign(915,FLOOR-160,'HOPPER 2',7,'#ff6a8a');gkOd(1180,t);rr(400,FLOOR-48,60,40,4,'#d8b060');sign(430,FLOOR-24,'D.C. 0–2',7,'#3a2a10')},
  win(R,t,x,y){rr(x+40,y+70,80,10,3,'#4a4a6a');const k=(t>>7)%2;if(k){rr(x+70,y+56,24,14,4,'#ffd166')}ctx.fillStyle='#8a6a9a';ctx.beginPath();ctx.ellipse(x+82,y+66,26,10,0,Math.PI,0);ctx.fill();gkMini(x+40,y+90,.45,DELLA)}};
@@ -11939,33 +11954,294 @@ GKPROPS.gk_d1c={props(R,t){gkTable(1080,170,80);rr(1020,FLOOR-140,22,60,3,'rgba(
   ctx.fillStyle='#a87a4a';ctx.beginPath();ctx.arc(980,FLOOR-30,14,0,7);ctx.arc(980,FLOOR-52,10,0,7);ctx.arc(972,FLOOR-60,4,0,7);ctx.arc(988,FLOOR-60,4,0,7);ctx.fill();rr(990,FLOOR-40,18,12,2,'#fff8e8');gkMini(940,FLOOR,.68,DELLA)},
  win(R,t,x,y){ctx.fillStyle='#f4f0d8';ctx.beginPath();ctx.arc(x+40+((t*.3)%80),y+24,8,0,7);ctx.fill();gkMini(x+40+((t*.3)%80),y+94,.5,DELLA)}};
 GKPROPS.gk_d1d={props(R,t){rr(240,FLOOR-210,120,80,6,'#2a3a2a');ctx.strokeStyle='#e8f0e8';ctx.lineWidth=2;[18,30,40].forEach((r,i)=>{ctx.beginPath();ctx.arc(300,FLOOR-170,r,0,7);ctx.stroke()});sign(300,FLOOR-166,'ZPD',8,'#ffd166');sign(300,FLOOR-218,'ALONE · WITH HELP · NOT YET',6,'#e8f0e8');gkOd(1170,t);gkMini(1130,FLOOR,.7,Object.assign({},DELLA,{up:1}))},
- win(R,t,x,y){const f=(t%500)/500;gkMini(x+70,y+92,.5,Object.assign({},DELLA,{up:1}));doll(x+100,y+94,{s:.8,dress:'#6a8a5a',hair:'#e8e8f0',a:1-f})}};
-GKPROPS.gk_d2a={props(R,t){gkBobo(1150,FLOOR,t,(t%240)<60);gkMini(1080,FLOOR,.62,Object.assign({},DELLA,{out:(t%240)<60}));gkTv(1000,FLOOR-110,t,(x,y,tt)=>{doll(x-10,y+24,{s:.5,dress:'#3a3a6a',hair:'#2a1a14',out:(tt%120)<30});gkBobo(x+18,y+24,tt,(tt%120)<30)});gkTable(1000,90,50,'#4a3a3a')},
- win(R,t,x,y){ctx.save();ctx.translate(x+40,y+100);ctx.scale(.6,.6);gkBobo(0,0,t,(t%200)<50);ctx.restore();doll(x+90,y+96,{s:.7,dress:'#3a3a6a',hair:'#2a1a14',out:(t%200)<50})}};
+ win(R,t,x,y){const f=(t%500)/500;gkMini(x+70,y+92,.5,Object.assign({},DELLA,{up:1}));gkFig(x+100,y+94,{s:.8,dress:'#6a8a5a',hair:'#e8e8f0',a:1-f})}};
+GKPROPS.gk_d2a={props(R,t){gkBobo(1150,FLOOR,t,(t%240)<60);gkMini(1080,FLOOR,.62,Object.assign({},DELLA,{out:(t%240)<60}));gkTv(1000,FLOOR-110,t,(x,y,tt)=>{gkFig(x-10,y+24,{s:.5,dress:'#3a3a6a',hair:'#2a1a14',out:(tt%120)<30});gkBobo(x+18,y+24,tt,(tt%120)<30)});gkTable(1000,90,50,'#4a3a3a')},
+ win(R,t,x,y){ctx.save();ctx.translate(x+40,y+100);ctx.scale(.6,.6);gkBobo(0,0,t,(t%200)<50);ctx.restore();gkFig(x+90,y+96,{s:.7,dress:'#3a3a6a',hair:'#2a1a14',out:(t%200)<50})}};
 GKPROPS.gk_d2b={props(R,t){gkTable(240,130,70);for(let k=0;k<6;k++)rect(190+k*18,FLOOR-70-10-k*6,6,10+k*6,'#d8b060');[['#ff6ab0',0],['#6ad0ff',1],['#ffd166',2]].forEach(([c,i])=>{gkJar(560+i*30,FLOOR,c+'aa')});
   const a=Math.sin(t*.04)*.5;ctx.strokeStyle='#c8c8d0';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(640,FLOOR-230);ctx.lineTo(640+Math.sin(a)*120,FLOOR-230+Math.cos(a)*120);ctx.stroke();ctx.fillStyle='#d8b060';ctx.beginPath();ctx.arc(640+Math.sin(a)*120,FLOOR-230+Math.cos(a)*120,10,0,7);ctx.fill();gkMini(720,FLOOR,.82,DELLA)},
  win(R,t,x,y){const a=Math.sin(t*.05)*.6;ctx.strokeStyle='#ddd';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x+80,y+10);ctx.lineTo(x+80+Math.sin(a)*50,y+10+Math.cos(a)*50);ctx.stroke();ctx.fillStyle='#ffd166';ctx.beginPath();ctx.arc(x+80+Math.sin(a)*50,y+10+Math.cos(a)*50,5,0,7);ctx.fill();gkMini(x+30,y+96,.6,DELLA)}};
-GKPROPS.gk_d2c={props(R,t){gkTable(1130,120,70,'#6a3a4a');rr(1100,FLOOR-84,44,12,2,'#f4ecd8');doll(1170,FLOOR-12,{s:.92,dress:'#c86a9a',hair:'#8a5a3b'});glowDot(1170,FLOOR-80,70,'rgba(255,240,200,.25)');
+GKPROPS.gk_d2c={props(R,t){gkTable(1130,120,70,'#6a3a4a');rr(1100,FLOOR-84,44,12,2,'#f4ecd8');gkFig(1170,FLOOR-12,{s:.92,dress:'#c86a9a',hair:'#8a5a3b'});glowDot(1170,FLOOR-80,70,'rgba(255,240,200,.25)');
   rr(240,FLOOR-170,110,100,4,'#e8e4dc');sign(295,FLOOR-150,'HEINZ & SON',7,'#3a2a1a');rr(270,FLOOR-130,16,26,3,'#ff6a8a');sign(295,FLOOR-86,'$2,000',9,'#c82a3a')},
  win(R,t,x,y){for(let k=0;k<6;k++){const ex=x+16+k*26,ey=y+30+(k%2)*24;ctx.fillStyle='#f4f4f4';ctx.beginPath();ctx.ellipse(ex,ey,9,6,0,0,7);ctx.fill();ctx.fillStyle='#1a1a1a';ctx.beginPath();ctx.arc(ex+Math.sin(t*.03)*3,ey,3,0,7);ctx.fill()}gkMini(x+80,y+98,.45,{dress:'#c86a9a',hair:'#8a5a3b'})}};
 GKPROPS.gk_d2d={props(R,t){[['#8a8a8a',260],['#6a4a2a',300],['#8a6a4a',340]].forEach(([c,x])=>{rect(x,FLOOR-240,4,60,c);rr(x-8,FLOOR-186,20,10,3,c)});rr(1020,FLOOR-36,70,30,4,'#e8e0d0');sign(1055,FLOOR-16,'COLLEGES',6,'#3a2a1a');rr(1100,FLOOR-210,40,26,6,'#f4f4f4');rect(1112,FLOOR-206,16,4,'#ff4a5a');sign(1120,FLOOR-168,"MOM'S CAP",6,'#e8d8c8')},
- win(R,t,x,y){const C=['#ff7ac8','#6ad0ff','#ffd166','#c86aff'];doll(x+80,y+96,{s:.8,dress:C[(t>>7)%4],hair:C[((t>>7)+1)%4]})}};
-GKPROPS.gk_d3a={props(R,t){ctx.strokeStyle='#e8f0e8';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(1120,FLOOR);ctx.lineTo(1120,FLOOR-150);ctx.quadraticCurveTo(1170,FLOOR-200,1220,FLOOR-150);ctx.lineTo(1220,FLOOR);ctx.stroke();for(let k=0;k<8;k++){ctx.fillStyle=k%2?'#ff9ac8':'#fff0f8';ctx.beginPath();ctx.arc(1130+k*12,FLOOR-170+Math.abs(k-3.5)*6,5,0,7);ctx.fill()}doll(1150,FLOOR,{s:1,dress:'#f4f0ff',hair:'#8a5a3b'});doll(1190,FLOOR,{s:1.05,dress:'#2a2a3a',hair:'#3a2a1a'});
+ win(R,t,x,y){const C=['#ff7ac8','#6ad0ff','#ffd166','#c86aff'];gkFig(x+80,y+96,{s:.8,dress:C[(t>>7)%4],hair:C[((t>>7)+1)%4]})}};
+GKPROPS.gk_d3a={props(R,t){ctx.strokeStyle='#e8f0e8';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(1120,FLOOR);ctx.lineTo(1120,FLOOR-150);ctx.quadraticCurveTo(1170,FLOOR-200,1220,FLOOR-150);ctx.lineTo(1220,FLOOR);ctx.stroke();for(let k=0;k<8;k++){ctx.fillStyle=k%2?'#ff9ac8':'#fff0f8';ctx.beginPath();ctx.arc(1130+k*12,FLOOR-170+Math.abs(k-3.5)*6,5,0,7);ctx.fill()}gkFig(1150,FLOOR,{s:1,dress:'#f4f0ff',hair:'#8a5a3b'});gkFig(1190,FLOOR,{s:1.05,dress:'#2a2a3a',hair:'#3a2a1a'});
   [[260,44],[260,32],[260,20],[260,10]].forEach(([x,r],i)=>{ctx.strokeStyle=['#ff6ab0','#ffa04a','#6ad0ff','#9aff6a'][i];ctx.lineWidth=4;ctx.beginPath();ctx.arc(x,FLOOR-60,r,Math.PI,0);ctx.stroke()});sign(260,FLOOR-110,'MACRO · EXO · MESO · MICRO',6,'#f4f0ff')},
- win(R,t,x,y){rr(x+10,y+60,60,30,3,'#4a4a5a');doll(x+40,y+90,{s:.6,dress:'#3a5a8a',hair:'#8a5a3b'});gkMini(x+120,y+94,.45,{dress:'#ffd166'});sign(x+120,y+40,'zzz',7,'rgba(255,255,255,.6)')}};
-GKPROPS.gk_d3b={props(R,t){const rk=Math.sin(t*.03)*.06;ctx.save();ctx.translate(1140,FLOOR);ctx.rotate(rk);rr(-26,-60,52,8,3,'#6a4a2e');rect(-26,-110,6,56,'#6a4a2e');ctx.strokeStyle='#6a4a2e';ctx.lineWidth=4;ctx.beginPath();ctx.arc(0,0,30,Math.PI*1.1,Math.PI*1.9);ctx.stroke();doll(0,-8,{s:1,dress:'#8a7aa8',hair:'#e8e8f0'});ctx.restore();for(let k=0;k<6;k++)gkJar(240+k*24,FLOOR-150+(k%2)*0,'rgba(220,255,120,.5)');rect(228,FLOOR-150,150,4,'#6a4a2e');rr(1060,FLOOR-30,40,8,2,'#f4ecd8');sign(1080,FLOOR-34,'CROSSWORD',6,'#3a2a1a')},
- win(R,t,x,y){doll(x+60,y+96,{s:.85,dress:'#8a7aa8',hair:'#e8e8f0',out:1});gkMini(x+100,y+96,.5,{dress:'#9aff6a',out:1})}};
+ win(R,t,x,y){rr(x+10,y+60,60,30,3,'#4a4a5a');gkFig(x+40,y+90,{s:.6,dress:'#3a5a8a',hair:'#8a5a3b'});gkMini(x+120,y+94,.45,{dress:'#ffd166'});sign(x+120,y+40,'zzz',7,'rgba(255,255,255,.6)')}};
+GKPROPS.gk_d3b={props(R,t){const rk=Math.sin(t*.03)*.06;ctx.save();ctx.translate(1140,FLOOR);ctx.rotate(rk);rr(-26,-60,52,8,3,'#6a4a2e');rect(-26,-110,6,56,'#6a4a2e');ctx.strokeStyle='#6a4a2e';ctx.lineWidth=4;ctx.beginPath();ctx.arc(0,0,30,Math.PI*1.1,Math.PI*1.9);ctx.stroke();gkFig(0,-8,{s:1,dress:'#8a7aa8',hair:'#e8e8f0'});ctx.restore();for(let k=0;k<6;k++)gkJar(240+k*24,FLOOR-150+(k%2)*0,'rgba(220,255,120,.5)');rect(228,FLOOR-150,150,4,'#6a4a2e');rr(1060,FLOOR-30,40,8,2,'#f4ecd8');sign(1080,FLOOR-34,'CROSSWORD',6,'#3a2a1a')},
+ win(R,t,x,y){gkFig(x+60,y+96,{s:.85,dress:'#8a7aa8',hair:'#e8e8f0',out:1});gkMini(x+100,y+96,.5,{dress:'#9aff6a',out:1})}};
 GKPROPS.gk_d3c={props(R,t){rr(300,FLOOR-56,30,44,10,'#6a6a7a');rect(296,FLOOR-60,38,8,'#8a8a9a');sign(315,FLOOR-30,'D.C.',7,'#e8e8f0');for(let k=0;k<5;k++){ctx.fillStyle=['#ff9ac8','#fff','#ffd166'][k%3];ctx.beginPath();ctx.arc(286+k*10,FLOOR-64,4,0,7);ctx.fill()}gkOd(250,t);
   for(let k=0;k<3;k++){const bx=480+((t*.25+k*300)%600);ctx.fillStyle='#f4f0e8';ctx.beginPath();ctx.moveTo(bx-12,FLOOR-22);ctx.lineTo(bx+12,FLOOR-22);ctx.lineTo(bx+6,FLOOR-14);ctx.lineTo(bx-6,FLOOR-14);ctx.fill();ctx.beginPath();ctx.moveTo(bx,FLOOR-22);ctx.lineTo(bx,FLOOR-36);ctx.lineTo(bx+9,FLOOR-24);ctx.fill()}},
  win(R,t,x,y){for(let k=0;k<5;k++){const ux=x+((t*.4+k*36)%180)-10;ctx.fillStyle='#1a1a2a';ctx.beginPath();ctx.arc(ux,y+60,12,Math.PI,0);ctx.fill();rect(ux-1,y+60,2,30,'#1a1a2a')}}};
-GKPROPS.gk_dv1a={props(R,t){gkTable(270,150,80,'#8a4a6a');rr(210,FLOOR-190,120,100,10,'#d8b060');rr(218,FLOOR-182,104,84,8,'#9ab0c8');for(let k=0;k<5;k++)doll(220+k*26,FLOOR-80,{s:.38,f:-1,dress:['#ff6ab0','#6ad0ff','#ffd166','#c86aff','#9aff6a'][k],hair:'#5a3a2a'});
+GKPROPS.gk_dv1a={props(R,t){gkTable(270,150,80,'#8a4a6a');rr(210,FLOOR-190,120,100,10,'#d8b060');rr(218,FLOOR-182,104,84,8,'#9ab0c8');for(let k=0;k<5;k++)gkFig(220+k*26,FLOOR-80,{s:.38,f:-1,dress:['#ff6ab0','#6ad0ff','#ffd166','#c86aff','#9aff6a'][k],hair:'#5a3a2a'});
   rr(1100,FLOOR-40,40,30,4,'#c8a060');rr(1160,FLOOR-36,36,26,6,'#8a5a3a');ctx.fillStyle='#4ab0ff';ctx.beginPath();ctx.arc(1118,FLOOR-46,5,0,7);ctx.fill();sign(1150,FLOOR-56,'SALLY · ANNE',6,'#f4f0ff')},
  win(R,t,x,y){const ph=(t>>7)%3;gkMini(x+40,y+96,.5,{dress:'#ff9ac8'});if(ph!==1)gkMini(x+120,y+96,.5,{dress:'#6ad0ff'});rr(x+70,y+80,16,14,2,'#c8a060');rr(x+92,y+82,14,12,3,'#8a5a3a');ctx.fillStyle='#4ab0ff';ctx.beginPath();ctx.arc(ph===2?x+99:x+78,y+78,3,0,7);ctx.fill()}};
-GKPROPS.gk_dv1b={props(R,t){const C=['#c8643a','#e88a4a','#ffd166','#6ac88a','#c86aff'];for(let r=0;r<5;r++)for(let k=0;k<5-r;k++)gkPot(1020+r*14+k*28,FLOOR-r*26,1,C[r]);sign(1080,FLOOR-150,'SELF-ACTUALIZATION',6,'#c86aff');gkTable(300,130,70);rr(260,FLOOR-96,60,22,3,'#e8e0d0');doll(300,FLOOR-22,{s:.9,dress:'#7a5ac8',hair:'#8a5a3b'});ctx.fillStyle='#d88a4a';ctx.beginPath();ctx.ellipse(345,FLOOR-74,14,5,0,0,7);ctx.fill();sign(300,FLOOR-130,'4:12 AM',8,'#ff6a8a')},
- win(R,t,x,y){rr(x+20,y+66,70,10,2,'#6a4a2e');doll(x+54,y+96,{s:.6,dress:'#7a5ac8',hair:'#8a5a3b'});sign(x+130,y+30,String(1+((t>>6)%5))+':'+String(10+(t>>4)%49),8,'#ff6a8a')}};
+GKPROPS.gk_dv1b={props(R,t){const C=['#c8643a','#e88a4a','#ffd166','#6ac88a','#c86aff'];for(let r=0;r<5;r++)for(let k=0;k<5-r;k++)gkPot(1020+r*14+k*28,FLOOR-r*26,1,C[r]);sign(1080,FLOOR-150,'SELF-ACTUALIZATION',6,'#c86aff');gkTable(300,130,70);rr(260,FLOOR-96,60,22,3,'#e8e0d0');gkFig(300,FLOOR-22,{s:.9,dress:'#7a5ac8',hair:'#8a5a3b'});ctx.fillStyle='#d88a4a';ctx.beginPath();ctx.ellipse(345,FLOOR-74,14,5,0,0,7);ctx.fill();sign(300,FLOOR-130,'4:12 AM',8,'#ff6a8a')},
+ win(R,t,x,y){rr(x+20,y+66,70,10,2,'#6a4a2e');gkFig(x+54,y+96,{s:.6,dress:'#7a5ac8',hair:'#8a5a3b'});sign(x+130,y+30,String(1+((t>>6)%5))+':'+String(10+(t>>4)%49),8,'#ff6a8a')}};
 GKPROPS.gk_dv1c={props(R,t){ctx.strokeStyle='#d8b060';ctx.lineWidth=2;for(let k=0;k<9;k++){ctx.beginPath();ctx.moveTo(1080+k*10,FLOOR-40);ctx.lineTo(1120,FLOOR-140);ctx.stroke()}ctx.beginPath();ctx.ellipse(1120,FLOOR-40,44,8,0,0,7);ctx.stroke();ctx.save();ctx.translate(1160,FLOOR-80);ctx.rotate(.5);rr(-2,-30,4,40,2,'#d8b060');ctx.restore();
-  const ph=Math.sin(t*.015);doll(300,FLOOR,{s:1,dress:'#c86a8a',hair:'#3a2a1a',out:1});gkMini(340+Math.max(0,ph)*160,FLOOR,.48,Object.assign({},DELLA,{up:ph<0}));glowDot(250,FLOOR-170,60,'rgba(255,220,150,.4)');rr(240,FLOOR-180,20,14,4,'#ffcf6a');rect(248,FLOOR-166,4,166,'#5a4a3a')},
- win(R,t,x,y){doll(x+60,y+96,{s:.85,dress:'#3a6a5a',hair:'#3a2a1a',out:1});gkMini(x+82,y+96,.5,Object.assign({},DELLA,{up:1}))}};
+  const ph=Math.sin(t*.015);gkFig(300,FLOOR,{s:1,dress:'#c86a8a',hair:'#3a2a1a',out:1});gkMini(340+Math.max(0,ph)*160,FLOOR,.48,Object.assign({},DELLA,{up:ph<0}));glowDot(250,FLOOR-170,60,'rgba(255,220,150,.4)');rr(240,FLOOR-180,20,14,4,'#ffcf6a');rect(248,FLOOR-166,4,166,'#5a4a3a')},
+ win(R,t,x,y){gkFig(x+60,y+96,{s:.85,dress:'#3a6a5a',hair:'#3a2a1a',out:1});gkMini(x+82,y+96,.5,Object.assign({},DELLA,{up:1}))}};
+
+/* ===================== WING 2 · THE PARLOR (counseling theories) ===================== */
+/* Keeper: Madame Ilse Corvina, a medium who "channels" dead theorists in séances, the Institute's strangest suite.
+   The client on the tape: Abel Marsh, a widower who still sets a place for his wife, Rosalind. */
+GKBG.parlor=function(R,t,v){const w=R.w,F=FLOOR;const P0=[['#3a0a1a','#5a1428','#c8a04a'],['#14202a','#1e3a2a','#c8a04a'],['#2a0a22','#4a1438','#d8b060'],['#1a1418','#2e2420','#a8885a'],['#121416','#24262a','#8a7a6a'],['#1a0e2a','#30184a','#d8b060'],['#2a0a10','#481420','#e8c070']][v%7];
+ const g=ctx.createLinearGradient(0,0,0,F);g.addColorStop(0,P0[0]);g.addColorStop(1,P0[1]);ctx.fillStyle=g;ctx.fillRect(0,0,w,F);
+ /* damask wallpaper */
+ if(v!==3&&v!==4){ctx.fillStyle='rgba(216,176,96,.10)';for(let x=20;x<w;x+=70)for(let y=40;y<F-110;y+=80){const ox=((y/80)|0)%2?35:0;ctx.beginPath();ctx.ellipse(x+ox,y,7,14,0,0,7);ctx.ellipse(x+ox-9,y+6,5,8,-.6,0,7);ctx.ellipse(x+ox+9,y+6,5,8,.6,0,7);ctx.fill()}}
+ if(v===3){for(let x=0;x<w;x+=120){ctx.fillStyle='#3a2a20';ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+60,0);ctx.lineTo(x+20,F);ctx.lineTo(x-20,F);ctx.fill()}rect(0,60,w,14,'#3a2a20');for(let x=140;x<w;x+=330){rr(x,F-70,90,60,6,'#5a3a24');rect(x,F-50,90,4,'#c8a04a');rr(x+130,F-150,40,90,14,'#e8e0d0');rect(x+148,F-60,4,60,'#5a4a3a')}}
+ if(v===4){for(let x=0;x<w;x+=60)for(let y=0;y<F;y+=34)rr(x+((y/34|0)%2)*30,y,56,30,4,(x+y)%3?'#2a2a2e':'#323238');rr(w*.75,F-200,140,200,10,'#3a2418');glowDot(w*.75+70,F-80,90,'rgba(255,120,40,.4)');rr(w*.75+30,F-120,80,60,30,'#ff7a2a')}
+ if(v===1){for(let x=0;x<w;x+=150){rr(x+10,60,130,F-170,4,'#2a1a10');for(let y=80;y<F-120;y+=46)for(let b=0;b<9;b++)rr(x+18+b*13,y,11,38-(b%3)*4,2,['#6a1a2a','#1a4a3a','#2a2a5a','#6a4a1a','#4a1a4a'][(b+y)%5])}}
+ if(v===2){rr(w*.2,F-90,w*.6,12,4,'#4a2a1a');for(let k=0;k<6;k++){rect(w*.2+30+k*(w*.6-60)/5,F-78,8,78,'#3a2010');}for(let k=0;k<7;k++){const x=w*.22+k*(w*.56/6);rr(x-14,F-104,28,6,3,'#f4f0e8');glowDot(x,F-120,18,'rgba(255,200,120,.5)');rect(x-1,F-126,3,20,'#f4ecd8')}}
+ if(v===5){rr(w*.7,F-150,220,100,8,'#141018');rect(w*.7,F-60,220,6,'#2a2230');for(let k=0;k<20;k++)rect(w*.7+6+k*10.5,F-74,9,16,k%3===1?'#141018':'#f4f0e8')}
+ if(v===6){ctx.fillStyle='#3a1418';ctx.beginPath();ctx.moveTo(w*.6,F);for(let k=0;k<12;k++){ctx.lineTo(w*.6+k*40,F-k*24);ctx.lineTo(w*.6+(k+1)*40,F-k*24)}ctx.lineTo(w*.6+480,F);ctx.fill();ctx.strokeStyle='#c8a04a';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(w*.6,F-40);ctx.lineTo(w*.6+480,F-330);ctx.stroke()}
+ /* drapes and tall windows */
+ if(v===0||v===2||v===6){for(let x=170;x<w;x+=420){rr(x-50,40,100,F-160,6,'#0e0a18');for(let i=0;i<14;i++){ctx.strokeStyle='rgba(180,200,255,.25)';ctx.lineWidth=1;const rx=x-44+((i*23+t*1.5)%88),ry=(i*37+t*4)%(F-170)+40;ctx.beginPath();ctx.moveTo(rx,ry);ctx.lineTo(rx-2,ry+12);ctx.stroke()}ctx.fillStyle='#f4f0d8';ctx.beginPath();ctx.arc(x+18,90,12,0,7);ctx.fill();
+  [-1,1].forEach(sd=>{ctx.fillStyle='#8a1428';ctx.beginPath();ctx.moveTo(x+sd*44,20);ctx.quadraticCurveTo(x+sd*84,F/2,x+sd*60,F-110);ctx.lineTo(x+sd*92,F-110);ctx.lineTo(x+sd*92,20);ctx.fill();ctx.fillStyle='rgba(255,255,255,.08)';ctx.fillRect(x+sd*70,30,4,F-150)});rect(x-100,16,200,8,P0[2])}}
+ /* wainscot */
+ rect(0,F-110,w,110,'#2a1610');for(let x=0;x<w;x+=90)rr(x+8,F-100,74,90,4,'#3a2018');rect(0,F-114,w,6,P0[2]);
+ /* sconces */
+ for(let x=60;x<w;x+=260){rect(x-2,F-200,4,26,P0[2]);const fl=.8+.2*Math.sin(t*.3+x);glowDot(x,F-210,60*fl,'rgba(255,190,110,.35)');rr(x-3,F-214,6,12,2,'#f4ecd8');ctx.fillStyle='#ffd27a';ctx.beginPath();ctx.ellipse(x,F-220,3,6*fl,0,0,7);ctx.fill()}
+ /* chandelier */
+ if(v===0||v===2||v===5){const cx=w*.33;rect(cx-1,0,2,50,'#a8885a');for(let k=0;k<8;k++){const a=k/8*6.28;const lx=cx+Math.cos(a)*60,ly=70+Math.sin(a)*12;glowDot(lx,ly,24,'rgba(255,210,140,.5)');rect(lx-1,ly,2,10,'#f4ecd8')}ctx.strokeStyle='rgba(220,230,255,.5)';ctx.beginPath();ctx.ellipse(cx,76,64,14,0,0,7);ctx.stroke()}
+ /* portraits of theorists, eyes that move */
+ if(v===0||v===1||v===6){for(let x=420;x<w-200;x+=360){rr(x-34,90,68,84,4,P0[2]);rr(x-28,96,56,72,3,'#2a2030');ctx.fillStyle='#d8c8b8';ctx.beginPath();ctx.arc(x,124,14,0,7);ctx.fill();rr(x-18,140,36,28,8,'#1a1420');const ex=Math.max(-2,Math.min(2,(P.x-x)/200));ctx.fillStyle='#1a1418';ctx.beginPath();ctx.arc(x-5+ex,122,2,0,7);ctx.arc(x+5+ex,122,2,0,7);ctx.fill()}}
+ /* ectoplasm wisps */
+ for(let i=0;i<5;i++){const wx=(i*277+t*.5)%w,wy=F-160+Math.sin(t*.02+i)*60;glowDot(wx,wy,30,'rgba(140,255,200,.12)')}
+ /* the observation mirror: a gilt frame that is really one-way glass */
+ const ox=R.D.ow!=null?R.D.ow:w*.5-80;rr(ox-12,F-330,184,124,10,P0[2]);rr(ox-6,F-324,172,112,8,'#6a4a1a');rr(ox,F-316,160,100,4,'rgba(16,14,26,.94)');
+ {const PP=typeof GKPROPS!=='undefined'&&GKPROPS[R.name];if(PP&&PP.win){ctx.save();ctx.beginPath();ctx.rect(ox,F-316,160,100);ctx.clip();ctx.globalAlpha=.75;try{PP.win(R,t,ox,F-316)}catch(e){}ctx.fillStyle='rgba(20,10,30,.35)';ctx.fillRect(ox,F-316,160,100);ctx.restore()}}
+ ctx.fillStyle='rgba(255,255,255,.07)';ctx.beginPath();ctx.moveTo(ox+20,F-316);ctx.lineTo(ox+60,F-316);ctx.lineTo(ox+10,F-216);ctx.lineTo(ox,F-216);ctx.fill();sign(ox+80,F-338,'SUITE 4B · DO NOT TAP THE GLASS',7,'rgba(255,230,200,.55)');
+ const fg=ctx.createLinearGradient(0,F-50,0,F);fg.addColorStop(0,'rgba(180,140,220,0)');fg.addColorStop(1,'rgba(180,140,220,.18)');ctx.fillStyle=fg;ctx.fillRect(0,F-50,w,50)};
+
+/* characters */
+function gkCorvina(x,t){const y=FLOOR,b=Math.sin(t*.05)*2;ctx.fillStyle='#5a1a6a';ctx.beginPath();ctx.moveTo(x-20,y);ctx.lineTo(x+20,y);ctx.lineTo(x+12,y-56);ctx.lineTo(x-12,y-56);ctx.fill();rr(x-24,y-58,48,12,6,'#8a2a7a');ctx.fillStyle='#d8b8a8';ctx.beginPath();ctx.arc(x,y-68+b,11,0,7);ctx.fill();ctx.fillStyle='#2a6a6a';ctx.beginPath();ctx.ellipse(x,y-78+b,14,9,0,Math.PI,0);ctx.fill();ctx.fillStyle='#ff4a6a';ctx.beginPath();ctx.arc(x,y-80+b,3,0,7);ctx.fill();glowDot(x+18,y-46,20,'rgba(160,220,255,.6)');ctx.fillStyle='rgba(200,230,255,.8)';ctx.beginPath();ctx.arc(x+18,y-46,7,0,7);ctx.fill()}
+function gkAbel(x,t){gkFig(x,FLOOR,{s:1.02,c:'#5a4a3a',h:'#c8c8c8',hs:'short',skin:'#f0d4c0',sad:1,rim:'rgba(255,200,140,.5)'})}
+function gkRos(x,t,a){gkFig(x,FLOOR-6+Math.sin(t*.04)*4,{s:1,c:'#a8c8e8',h:'#e8e8f0',hs:'long',a:a==null?.45:a,eye:'#a8d8ff',rim:'rgba(180,220,255,.8)'})}
+const CV_MISS=["Corvina: \"The spirits say no, darling. Quite rudely.\"","Corvina: \"Wrong ghost.\"","Corvina: \"Perls would have laughed at that. Try again.\"","Corvina: \"The candle went out. That means no.\""];
+
+/* ---------- Wing 2 mechanics ---------- */
+/* TAROT · cards lie face down. Tap one to turn it over; tap a face-up card again to draw it. */
+GKM.tarot={round(R){R.tx=gkXs(R.opts.length,430,R.w-240);R.up=-1},
+ items(R){return R.opts.map((o,i)=>o.gone||o.bad?null:{x:R.tx[i],y:FLOOR-80,act:()=>{if(R.up!==i){R.up=i;try{sfx('page')}catch(e){}return}try{sfx('note')}catch(e){}R.up=-1;gkPick(R,o,R.tx[i],FLOOR-200)}}).filter(Boolean)},
+ draw(R,t){rr(370,FLOOR-74,R.w-560,14,6,'#7a1428');rect(370,FLOOR-62,R.w-560,4,'#c8a04a');rect(390,FLOOR-60,8,60,'#3a1a10');rect(R.w-218,FLOOR-60,8,60,'#3a1a10');
+  R.tx.forEach((x,i)=>{const o=R.opts[i],up=R.up===i||o.gone;if(o.bad){rr(x-30,FLOOR-130,60,54,4,'#3a2a30');return}
+   if(!up){rr(x-30,FLOOR-180,60,100,6,'#c8a04a');rr(x-26,FLOOR-176,52,92,5,'#3a1450');ctx.strokeStyle='#d8b060';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(x,FLOOR-130,14,8,0,0,7);ctx.stroke();ctx.fillStyle='#d8b060';ctx.beginPath();ctx.arc(x,FLOOR-130,4,0,7);ctx.fill();for(let s=0;s<4;s++){ctx.fillStyle='#d8b060';ctx.fillRect(x-20+s*13,FLOOR-170,2,2)}}
+   else{rr(x-34,FLOOR-190,68,110,6,'#f8f0dc');rr(x-30,FLOOR-186,60,102,5,o.gone?'#ffe9a8':'#fff8ee');glowDot(x,FLOOR-140,50,'rgba(255,220,160,.4)');gkCard(x,FLOOR-140,64,o.t,o.gone?'ok':'hot',{bg:'#fff8ee',fg:'#3a1450',edge:'#c8a04a'})}});
+  if(R.k===0&&!R.misses)sign(R.w/2,FLOOR+20,'tap a card to turn it over · tap it again to draw it',8,'rgba(255,230,240,.7)')}};
+
+/* DUMBWAITER · thoughts come up the shaft one at a time. Keep the true one, send the rest back down. */
+GKM.dumbwaiter={round(R){R.dx=R.w/2+60;R.cur=R.opts.findIndex(o=>!o.gone&&!o.bad);R.rise=40},
+ next(R){const n=R.opts.length;for(let k=1;k<=n;k++){const j=(R.cur+k)%n;if(!R.opts[j].gone&&!R.opts[j].bad){R.cur=j;break}}R.rise=40},
+ items(R){if(R.rise>0)return[];return[{x:R.dx-120,y:FLOOR-60,act:()=>{const o=R.opts[R.cur];try{sfx('lever')}catch(e){}const ok=gkPick(R,o,R.dx,FLOOR-200);if(!ok||R.r.mode!=='pick')GKM.dumbwaiter.next(R)}},{x:R.dx+120,y:FLOOR-60,act:()=>{try{sfx('drawer')}catch(e){}GKM.dumbwaiter.next(R)}}]},
+ update(R){if(R.rise>0)R.rise--;if(R.opts[R.cur]&&(R.opts[R.cur].gone||R.opts[R.cur].bad)&&!R.wait)GKM.dumbwaiter.next(R)},
+ draw(R,t){const x=R.dx;rr(x-80,60,160,FLOOR-60,6,'#2a1a10');rr(x-70,70,140,FLOOR-80,4,'#0e0a08');rect(x-1,70,2,FLOOR-200,'#a8885a');const y=FLOOR-170+R.rise*3;rr(x-60,y,120,90,4,'#6a4a2e');rect(x-60,y+70,120,6,'#4a2a18');ctx.fillStyle='#d8d8e0';ctx.beginPath();ctx.ellipse(x,y+66,40,8,0,0,7);ctx.fill();
+  const o=R.opts[R.cur];if(o&&!R.rise)gkCard(x,y+34,124,o.t,gkSt(R,o,true),{bg:'#fff8ee',fg:'#3a1a10',edge:'#ffd166'});
+  [[x-120,'KEEP IT','#2a8a5a'],[x+120,'SEND IT DOWN','#8a2a3a']].forEach(([lx,l,c])=>{rr(lx-16,FLOOR-80,32,80,6,'#3a2a20');ctx.strokeStyle='#d8b060';ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(lx,FLOOR-60);ctx.lineTo(lx,FLOOR-100);ctx.stroke();rr(lx-10,FLOOR-110,20,14,6,c);tp(lx,FLOOR-130,l,7,c)});
+  const kept=R.opts.filter(q=>q.gone);kept.forEach((q,i)=>gkCard(x-260,170+i*48,150,q.t,'ok',{}));
+  if(R.k===0&&!R.misses)sign(R.w/2,FLOOR+20,'one thought per trip · keep the true one, send the rest back down',8,'rgba(255,230,240,.7)')}};
+
+/* LEVITATE · séance tables rise and fall on their own. Ride one up to reach its spirit orb. */
+GKM.levitate={round(R){R.lx=gkXs(R.opts.length,450,R.w-240);R.ph=R.opts.map((o,i)=>i*1.7)},
+ ty(R,i){return FLOOR-26-(Math.sin(T*.011+R.ph[i])+1)/2*150},
+ solids(R){return R.lx.map((x,i)=>({x:x-46,y:GKM.levitate.ty(R,i),w:92,h:12}))},
+ items(R){return R.opts.map((o,i)=>o.gone||o.bad?null:{x:R.lx[i],y:FLOOR-250,act:()=>{if(P.y+58>FLOOR-140){think("Too high to reach. Ride the table up.",2000);return}try{sfx('mirror')}catch(e){}gkPick(R,o,R.lx[i],FLOOR-250)}}).filter(Boolean)},
+ draw(R,t){R.lx.forEach((x,i)=>{const o=R.opts[i],y=GKM.levitate.ty(R,i);ctx.save();ctx.globalAlpha=.9;rr(x-46,y,92,12,4,'#5a2a1a');rr(x-48,y-4,96,8,4,'#7a1428');rect(x-40,y+12,6,26,'#5a2a1a');rect(x+34,y+12,6,26,'#5a2a1a');ctx.restore();glowDot(x,y+40,40,'rgba(140,255,200,.18)');
+   if(!o.bad){const c=o.gone?'rgba(255,209,102,.8)':'rgba(170,230,255,.7)';glowDot(x,FLOOR-250,34,c);ctx.fillStyle=o.gone?'#ffe9a8':'#e8f6ff';ctx.beginPath();ctx.arc(x,FLOOR-250,9,0,7);ctx.fill()}gkCard(x,FLOOR-300,132,o.t,gkSt(R,o,Math.abs(gkPx()-x)<46&&P.y+58<=FLOOR-140),{bg:'#f0f8ff',fg:'#1a2a40',edge:'#8fd3ff'})});
+  if(R.k===0&&!R.misses)sign(R.w/2,FLOOR+20,'hop on a floating table and ride it up · tap the spirit orb',8,'rgba(230,245,255,.75)')}};
+
+/* STAIRS · climb the staircase. Every landing is a step higher up the hierarchy. */
+GKM.stairs={round(R){const n=R.opts.length;R.st=[];R.ld=[];let x=440,y=0;for(let i=0;i<n;i++){for(let s=0;s<5;s++){y+=10;R.st.push({x,y:FLOOR-y,w:26});x+=26}R.ld.push({x,y:FLOOR-y,w:90});x+=90}R.top=x},
+ solids(R){return[...R.st.map(s=>({x:s.x,y:s.y,w:s.w,h:FLOOR-s.y})),...R.ld.map(l=>({x:l.x,y:l.y,w:l.w,h:FLOOR-l.y}))]},
+ items(R){return R.ld.map((l,i)=>{const o=R.opts[i];return o.gone||o.bad?null:{x:l.x+45,y:l.y-40,act:()=>{if(Math.abs(P.y+58-l.y)>6){think("Climb up to that landing.",1800);return}try{sfx('door')}catch(e){}gkPick(R,o,l.x+45,l.y-90)}}}).filter(Boolean)},
+ draw(R,t){R.st.forEach(s=>{rr(s.x,s.y,s.w,FLOOR-s.y,1,'#4a1a20');rect(s.x,s.y,s.w,4,'#8a1428')});R.ld.forEach((l,i)=>{const o=R.opts[i];rr(l.x,l.y,l.w,FLOOR-l.y,2,'#3a1418');rect(l.x,l.y,l.w,5,'#a81a34');rect(l.x+l.w-4,l.y-70,4,70,'#c8a04a');glowDot(l.x+l.w-2,l.y-74,20,'rgba(255,200,120,.6)');gkCard(l.x+45,l.y-104,124,o.t,gkSt(R,o,Math.abs(gkPx()-(l.x+45))<45&&Math.abs(P.y+58-l.y)<6),{bg:'#fff4ec',fg:'#4a1020',edge:'#ffd166'});sign(l.x+45,l.y+20,'STEP '+(i+1),7,'rgba(255,220,200,.5)')});
+  ctx.strokeStyle='#c8a04a';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(440,FLOOR-40);R.ld.forEach(l=>ctx.lineTo(l.x+l.w,l.y-40));ctx.stroke();
+  if(R.k===0&&!R.misses)sign(300,FLOOR-24,'walk up the stairs · tap the landing that holds the answer',7,'rgba(255,230,230,.7)')}};
+
+/* ROPES · bell pulls hang from the ceiling. Jump and tug the one under the true bell. */
+GKM.ropes={round(R){R.rx=gkXs(R.opts.length,430,R.w-230);R.cd=0;R.sw=R.opts.map(()=>0)},items(){return[]},
+ update(R){if(R.cd>0){R.cd--}R.sw=R.sw.map(v=>v*.95);if(R.cd>0||P.on)return;const px=gkPx();R.rx.forEach((x,i)=>{const o=R.opts[i];if(o.gone||o.bad)return;if(Math.abs(px-x)<20&&P.y<FLOOR-110){R.cd=50;R.sw[i]=1;try{sfx('orderup')}catch(e){}gkPick(R,o,x,170)}})},
+ draw(R,t){rr(R.w/2-330,120,660,24,6,'#3a2010');R.rx.forEach((x,i)=>{const o=R.opts[i],a=Math.sin(t*.2)*R.sw[i]*.3;ctx.save();ctx.translate(x,150);ctx.rotate(a);ctx.fillStyle=o.gone?'#ffd166':o.bad?'#5a5058':'#c8a04a';ctx.beginPath();ctx.moveTo(-14,0);ctx.quadraticCurveTo(-16,-26,0,-28);ctx.quadraticCurveTo(16,-26,14,0);ctx.fill();ctx.restore();
+   const by=FLOOR-108,sx=x+Math.sin(t*.05+i)*3;ctx.strokeStyle=R.D.skin==='puppets'?'rgba(230,230,230,.6)':'#a81a34';ctx.lineWidth=R.D.skin==='puppets'?1:4;ctx.beginPath();ctx.moveTo(x,160);ctx.lineTo(sx,by);ctx.stroke();
+   if(R.D.skin==='puppets'){rect(sx-16,by-6,32,4,'#8a6a3a');gkFig(sx,by+70,{s:.8,dress:['#ff6ab0','#6ad0ff','#ffd166','#9aff6a','#c86aff'][i%5],hair:'#3a2a1a',up:R.sw[i]>.3,out:i%2})}else{rr(sx-7,by,14,22,6,'#ffd166');rect(sx-9,by+20,18,6,'#c8a04a')}
+   gkCard(x,220,130,o.t,gkSt(R,o,Math.abs(gkPx()-x)<24),{bg:'#fff8ee',fg:'#3a1020',edge:'#ffd166'})});
+  if(R.k===0&&!R.misses)sign(R.w/2,FLOOR+20,R.D.skin==='puppets'?'jump up and tug the true puppet':'jump up and tug the bell pull under the true bell',8,'rgba(255,230,240,.7)')}};
+
+/* GHOSTS · each ghost carries an answer and drifts away when you come close. Corner the true one. */
+GKM.ghosts={round(R){R.gh=R.opts.map((o,i)=>({x:gkXs(R.opts.length,450,R.w-260)[i],y:FLOOR-110-(i%2)*50,ph:Math.random()*6}))},
+ update(R){const px=gkPx();R.gh.forEach((g,i)=>{const d=g.x-px;if(Math.abs(d)<130)g.x+=Math.sign(d||1)*1.9;g.x+=Math.sin(T*.01+g.ph)*.4;g.x=Math.max(260,Math.min(R.w-170,g.x));g.yy=g.y+Math.sin(T*.03+g.ph)*14})},
+ items(R){return R.gh.map((g,i)=>{const o=R.opts[i];return o.gone||o.bad?null:{x:g.x,y:g.yy,act:()=>{try{sfx('mirror')}catch(e){}gkPick(R,o,g.x,g.yy)}}}).filter(Boolean)},
+ draw(R,t){R.gh.forEach((g,i)=>{const o=R.opts[i];if(o.bad)return;const y=g.yy||g.y,c=o.gone?'rgba(255,220,140,':'rgba(210,235,255,';glowDot(g.x,y,44,c+'.35)');ctx.fillStyle=c+'.85)';ctx.beginPath();ctx.arc(g.x,y-10,18,Math.PI,0);ctx.lineTo(g.x+18,y+16);for(let k=0;k<4;k++)ctx.lineTo(g.x+18-(k+.5)*9,y+16+(k%2?-6:4));ctx.lineTo(g.x-18,y+16);ctx.fill();ctx.fillStyle='#1a1a2a';ctx.beginPath();ctx.arc(g.x-6,y-12,3,0,7);ctx.arc(g.x+6,y-12,3,0,7);ctx.fill();
+   gkCard(g.x,y-56,124,o.t,gkSt(R,o,Math.abs(gkPx()-g.x)<40),{bg:'#f4faff',fg:'#1a2a40',edge:'#bfe6ff'})});
+  if(R.k===0&&!R.misses)sign(R.w/2,FLOOR+20,'ghosts drift away from you · corner the true one against a wall and tap',8,'rgba(230,245,255,.75)')}};
+
+/* MUSIC BOX · the little dancer spins. Stop the music when she points at the truth. */
+GKM.musicbox={round(R){const n=R.opts.length;R.cx=R.w/2;R.ang=R.opts.map((o,i)=>Math.PI+(.12+.76*(n===1?.5:i/(n-1)))*Math.PI);R.a=Math.PI;R.stop=0},
+ hot(R){let b=-1,bd=9;R.ang.forEach((g,i)=>{const o=R.opts[i];if(o.gone||o.bad)return;const d=Math.abs(g-R.a);if(d<bd){bd=d;b=i}});return bd<.2?b:-1},
+ update(R){if(R.stop>0){R.stop--;return}R.a+=.012;if(R.a>2*Math.PI-.1)R.a=Math.PI+.1},
+ items(R){return[{x:R.cx,y:FLOOR-60,act:()=>{R.stop=50;const i=GKM.musicbox.hot(R);if(i<0){think("She was between answers. Wait for her to point at one.",2000);return}try{sfx('note')}catch(e){}gkPick(R,R.opts[i],R.cx+Math.cos(R.ang[i])*250,FLOOR-110+Math.sin(R.ang[i])*240)}}]},
+ draw(R,t){const cx=R.cx,cy=FLOOR-110,hi=GKM.musicbox.hot(R);rr(cx-80,FLOOR-80,160,80,10,'#6a1a3a');rect(cx-80,FLOOR-80,160,8,'#c8a04a');for(let k=0;k<6;k++){ctx.fillStyle='#c8a04a';ctx.beginPath();ctx.arc(cx-60+k*24,FLOOR-40,4,0,7);ctx.fill()}rr(cx-40,FLOOR-96,80,16,8,'#f4d8e8');
+  ctx.save();ctx.translate(cx,FLOOR-96);const f=Math.cos(R.a)>0?1:-1;ctx.scale(1.1,1.1);drawBallerina(-11,-58,f,t,false,false,false);ctx.restore();ctx.strokeStyle='rgba(255,220,150,.5)';ctx.lineWidth=2;ctx.setLineDash([4,6]);ctx.beginPath();ctx.moveTo(cx,FLOOR-130);ctx.lineTo(cx+Math.cos(R.a)*220,cy-20+Math.sin(R.a)*200);ctx.stroke();ctx.setLineDash([]);
+  if(!R.stop)for(let k=0;k<3;k++){const nx=cx+40+((t*.8+k*30)%90),ny=FLOOR-120-((t*.8+k*30)%90)*.8;sign(nx,ny,'♪',12,'rgba(255,220,240,.7)')}
+  R.ang.forEach((g,i)=>gkCard(cx+Math.cos(g)*250,cy-20+Math.sin(g)*215,140,R.opts[i].t,gkSt(R,R.opts[i],i===hi),{bg:'#fff0f8',fg:'#4a1030',edge:'#ff9ac8',glow:'rgba(255,160,210,.5)'}));
+  if(R.k===0&&!R.misses)sign(cx,FLOOR+20,'tap the music box to stop it when she points at the true answer',8,'rgba(255,230,240,.7)')}};
+
+/* the Parlor's set dressing and window tapes */
+GKPROPS.gk_g1a={props(R,t){gkCorvina(260,t);rr(1120,FLOOR-130,90,100,6,'#c8a04a');rr(1126,FLOOR-124,78,88,4,'#9ab0c8');gkFig(1165,FLOOR-40,{s:.7,dress:'#5a4a3a',hair:'#c8c8c8',a:.6})},win(R,t,x,y){gkFig(x+50,y+96,{s:.8,dress:'#5a4a3a',hair:'#c8c8c8'});gkFig(x+110,y+96,{s:.8,dress:'#5a1a6a',hair:'#2a6a6a'})}};
+GKPROPS.gk_g1b={props(R,t){gkCorvina(250,t);rr(1100,FLOOR-70,50,70,6,'#5a2a1a');rr(1096,FLOOR-100,58,10,4,'#7a1428');gkRos(1125,t,.35);sign(1125,FLOOR-120,'THE EMPTY CHAIR',7,'#bfe6ff')},win(R,t,x,y){gkFig(x+50,y+96,{s:.8,dress:'#5a4a3a',hair:'#c8c8c8',out:1});rr(x+96,y+70,26,26,3,'#5a2a1a');gkFig(x+110,y+96-Math.abs(Math.sin(t*.05))*20,{s:.8,dress:'#a8c8e8',hair:'#e8e8f0',a:.4})}};
+GKPROPS.gk_g2a={props(R,t){gkCorvina(250,t);gkAbel(1150,t);for(let k=0;k<4;k++){rr(1040+k*12,FLOOR-30-k*6,40,8,2,'#f4ecd8')}sign(1080,FLOOR-60,'"I SHOULD HAVE KNOWN"',6,'#ffd166')},win(R,t,x,y){rr(x+20,y+20,120,50,3,'#2a2a2a');sign(x+80,y+40,['A · EVENT','B · BELIEF','C · FEELING','D · DISPUTE'][(t>>7)%4],8,'#f4f0e8')}};
+GKPROPS.gk_g2b={props(R,t){gkCorvina(230,t);ctx.fillStyle='#1a1a1a';const sx=330,sy=FLOOR-40;ctx.beginPath();ctx.arc(sx,sy,8,0,7);ctx.fill();for(let k=0;k<4;k++){ctx.strokeStyle='#1a1a1a';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(sx-14,sy-8+k*5);ctx.moveTo(sx,sy);ctx.lineTo(sx+14,sy-8+k*5);ctx.stroke()}rr(310,FLOOR-24,40,24,4,'rgba(200,240,255,.4)');sign(330,FLOOR-60,'FEAR 10/10',7,'#ff6a8a')},win(R,t,x,y){const d=40+((t*.2)%60);gkFig(x+30+d,y+96,{s:.7,dress:'#5a4a3a',hair:'#c8c8c8'});ctx.fillStyle='#000';ctx.beginPath();ctx.arc(x+140,y+90,5,0,7);ctx.fill()}};
+GKPROPS.gk_g3a={props(R,t){gkCorvina(240,t);for(let k=0;k<3;k++){rr(1060+k*50,FLOOR-160+k*10,40,52,3,'#f4ecd8');rr(1064+k*50,FLOOR-156+k*10,32,36,2,'#8a9aa8');gkFig(1080+k*50,FLOOR-122+k*10,{s:.3+k*.05,dress:['#ff6ab0','#6ad0ff','#ffd166'][k]})}sign(1110,FLOOR-176,'FIRST · MIDDLE · BABY',6,'#ffd166')},win(R,t,x,y){[0,1,2].forEach(k=>gkFig(x+40+k*40,y+96,{s:.45+k*.12,dress:['#ff6ab0','#6ad0ff','#ffd166'][k],up:((t>>6)%3)===k}))}};
+GKPROPS.gk_g3b={props(R,t){gkCorvina(250,t);[['MOM',1060],['DAD',1110],['ABEL',1160]].forEach(([n,x],i)=>{gkFig(x,FLOOR,{s:i===2?.6:1,dress:['#c86a8a','#3a5a8a','#5a4a3a'][i],hair:'#3a2a1a'});sign(x,FLOOR-80,n,6,'#f4ecd8')});sign(1110,FLOOR-100,'THE IDENTIFIED PATIENT',6,'#ff8aa0')},win(R,t,x,y){[0,1,2].forEach(k=>gkFig(x+40+k*40,y+96,{s:k===1?.5:.8,dress:['#c86a8a','#5a4a3a','#3a5a8a'][k]}));ctx.strokeStyle='#ff6a8a';ctx.beginPath();ctx.moveTo(x+40,y+40);ctx.lineTo(x+80,y+60);ctx.lineTo(x+120,y+40);ctx.closePath();ctx.stroke()}};
+GKPROPS.gk_g4a={props(R,t){gkCorvina(240,t);gkAbel(1150,t);rr(1060,FLOOR-190,60,60,30,'rgba(200,230,255,.3)');glowDot(1090,FLOOR-160,40,'rgba(170,220,255,.5)');sign(1090,FLOOR-110,'1 · · · · 10',7,'#bfe6ff')},win(R,t,x,y){gkFig(x+60,y+96,{s:.8,dress:'#5a4a3a',hair:'#c8c8c8'});for(let k=0;k<10;k++)rect(x+100,y+90-k*8,20,6,k<(3+((t>>7)%4))?'#ffd166':'#3a3a4a')}};
+GKPROPS.gk_g4b={props(R,t){gkCorvina(240,t);for(let k=0;k<3;k++){rr(1040+k*60,FLOOR-170,50,130,8,'#c8a04a');rr(1044+k*60,FLOOR-166,42,122,6,'#9ab0c8');gkFig(1065+k*60,FLOOR-50,{s:.6,dress:['#5a1a6a','#5a4a3a','#7a5ac8'][k],a:.7})}sign(1100,FLOOR-186,'EXPERT · ATTRACTIVE · TRUSTWORTHY',6,'#ffd166')},win(R,t,x,y){gkFig(x+60,y+96,{s:.8,dress:'#5a1a6a',hair:'#2a6a6a',out:1});gkFig(x+110,y+96,{s:.8,dress:'#5a4a3a',hair:'#c8c8c8'})}};
+GKPROPS.gk_cn1a={props(R,t){gkCorvina(250,t);rr(1060,FLOOR-74,160,10,3,'#4a2a1a');[['#c86a8a',1080],['#5a4a3a',1120],['#3a5a8a',1200]].forEach(([c,x])=>gkFig(x,FLOOR-64,{s:.6,dress:c}));ctx.strokeStyle='#ffd166';ctx.setLineDash([3,4]);ctx.beginPath();ctx.moveTo(1160,FLOOR-150);ctx.lineTo(1160,FLOOR-70);ctx.stroke();ctx.setLineDash([]);sign(1140,FLOOR-160,'WHO SITS WHERE',6,'#ffd166')},win(R,t,x,y){rr(x+20,y+70,120,8,2,'#4a2a1a');[30,60,120].forEach((dx,i)=>gkFig(x+dx,y+70,{s:.5,dress:['#c86a8a','#ffd166','#3a5a8a'][i]}))}};
+GKPROPS.gk_cn1b={props(R,t){gkCorvina(240,t);rr(1060,FLOOR-160,150,120,4,'#4a1a2a');rect(1060,FLOOR-44,150,6,'#c8a04a');sign(1135,FLOOR-170,'PLACATE · BLAME · COMPUTE · DISTRACT',5,'#ffd166')},win(R,t,x,y){['#ff6ab0','#6ad0ff','#ffd166','#9aff6a'].forEach((c,i)=>gkFig(x+24+i*36,y+96,{s:.55,dress:c,up:i===1,out:i===3}))}};
+GKPROPS.gk_cn1c={props(R,t){gkCorvina(240,t);rr(1080,FLOOR-130,50,70,6,'#1a1a1a');ctx.strokeStyle='#1a1a1a';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(1130,FLOOR-110);ctx.quadraticCurveTo(1170,FLOOR-40,1210,FLOOR-80);ctx.stroke();rr(1196,FLOOR-90,16,8,2,'#1a1a1a');sign(1105,FLOOR-146,'NO ONE ANSWERS',6,'#ff8aa0')},win(R,t,x,y){gkFig(x+40,y+96,{s:.8,dress:'#5a4a3a',hair:'#c8c8c8'});gkFig(x+40+((t*.3)%120),y+96,{s:.7,dress:'#3a5a8a',a:.6})}};
+GKPROPS.gk_cn2a={props(R,t){gkCorvina(230,t);gkAbel(330,t);rr(1180,FLOOR-30,30,30,4,'#a8c8e8');sign(1195,FLOOR-40,'ROSALIND',5,'#1a2a40')},win(R,t,x,y){const st=(t>>7)%5;gkFig(x+30+st*24,y+96-st*10,{s:.7,dress:'#5a4a3a',hair:'#c8c8c8'});for(let k=0;k<5;k++)rect(x+20+k*24,y+96-k*10,24,4,'#c8a04a')}};
+GKPROPS.gk_cn2b={props(R,t){gkCorvina(240,t);[['PARENT','#c86a8a'],['ADULT','#3a5a8a'],['CHILD','#ffd166']].forEach(([n,c],i)=>{rr(1060+i*55,FLOOR-150,46,46,23,c);sign(1083+i*55,FLOOR-122,n,5,'#1a1020')});sign(1140,FLOOR-170,'P · A · C',8,'#ffd166')},win(R,t,x,y){gkFig(x+50,y+96,{s:.8,dress:'#5a1a6a',out:1});gkFig(x+110,y+96,{s:.8,dress:'#5a4a3a',hair:'#c8c8c8'});ctx.strokeStyle='#ffd166';ctx.beginPath();ctx.moveTo(x+60,y+40);ctx.lineTo(x+100,y+40+((t>>5)%2)*20);ctx.stroke()}};
+GKPROPS.gk_cn2c={props(R,t){gkCorvina(230,t);gkRos(1160,t,.3);for(let k=0;k<4;k++){const lx=480+((t*.35+k*180)%640);ctx.fillStyle=['#ffa04a','#ff6a5a','#ffd166','#c86a3a'][k];ctx.beginPath();ctx.ellipse(lx,FLOOR-14,10,4,.3,0,7);ctx.fill()}},win(R,t,x,y){for(let k=0;k<4;k++){ctx.fillStyle='#ffa04a';ctx.beginPath();ctx.ellipse(x+((t*.5+k*45)%180),y+80,8,3,0,0,7);ctx.fill()}rect(x,y+84,160,16,'#2a5a7a')}};
+
+function w2(ch,o){return Object.assign({ch,bg:'parlor',w:1300,c0:'#2a0a1a',c1:'#10060c',pk:'#3a1a14',door:'#6a1a2a',ban:'#6a1a4a',miss:CV_MISS},o)}
+GKR.g1=[
+ gkRoom(w2('g1',{name:'gk_g1a',v:0,mech:'musicbox',ow:60,src:['clinic','glass'],title:'The Music Room',
+  card:"Suite 4B, the Parlor. Madame Corvina keeps a music box that plays Carl Rogers's favorite waltz. The dancer on top only stops on what's genuine.",
+  hints:["The little dancer spins. Tap the music box to stop it when she's pointing at the true answer.","If she stops between answers, nothing happens. Just let her spin again."],
+  th:[[120,"Velvet, candle smoke, and a gilt mirror that isn't a mirror. Somebody is sitting behind it."],[700,"A portrait of Carl Rogers. His eyes follow you. Kindly."]],
+  greet:[300,0,"Corvina: \"Welcome to the Parlor, darling. Tonight we contact Carl Rogers. He'll only answer if you're genuine.\""],
+  learn:"Rogers's core conditions: unconditional positive regard, congruence (genuineness) and accurate empathy. Empathy is not sympathy. Carkhuff's empathy scale: level 3 is interchangeable. Restatement, concreteness and reflection are core microskills.",
+  close:"The music box winds down. Inside the lid, someone has scratched: GENUINE. Then, smaller: ARE YOU?",
+  end:"Corvina: \"Rogers came through beautifully. He asked who was watching from behind the glass. I told him no one. He didn't believe me either.\""})),
+ gkRoom(w2('g1',{name:'gk_g1b',v:2,mech:'levitate',src:['opera','desert'],title:'The Séance Table',
+  card:"The dining room, set for two. Abel Marsh lays a plate for his wife Rosalind every night. Tonight the tables lift off the floor on their own.",
+  hints:["Hop onto a floating table and ride it up. Tap the spirit orb above it when you can reach.","Each table rises and falls on its own rhythm. Wait for one to come down, then hop on."],
+  th:[[150,"Rosalind's place setting. Her napkin is folded into a swan. Her chair is pulled out an inch."],[760,"Perls would make Abel talk to that chair. Corvina is about to."]],
+  greet:[300,0,"Corvina: \"Abel, darling, talk to the empty chair. Tell Rosalind what you never said. The spirits will lift what's true.\""],
+  learn:"Gestalt (Perls): here-and-now awareness, figure/ground, the empty chair for unfinished business, top dog vs. underdog. Existential (Frankl, Yalom): meaning, logotherapy, paradoxical intention; Yalom's ultimate concerns are death, freedom, isolation and meaninglessness.",
+  close:"Every table settles back to the floor at once. Rosalind's chair has turned all the way around. It's facing the mirror. It's facing you.",
+  end:"Abel, very quietly: \"She said thank you. Then she said someone else's name.\""}))];
+GKR.g2=[
+ gkRoom(w2('g2',{name:'gk_g2a',v:4,mech:'dumbwaiter',src:['factory','abc'],title:'The Dumbwaiter',
+  card:"The kitchen cellar. Abel's thoughts come up the dumbwaiter on silver trays, one at a time. Corvina says most of them should go straight back down.",
+  hints:["Each trip brings up one thought. Pull KEEP IT for the true one, SEND IT DOWN for the rest.","In IN ORDER rounds, keep them in the right order."],
+  th:[[150,"A tray comes up: I SHOULD HAVE KNOWN SHE WAS SICK. Corvina sends it right back down."],[700,"Ellis would call that a musturbation. Corvina calls it 'kitchen garbage, darling'."]],
+  greet:[300,0,"Corvina: \"Thoughts are like dinner, darling. You don't have to eat everything that's served.\""],
+  learn:"Beck: automatic thoughts, cognitive distortions (overgeneralization, catastrophizing, personalization) and the cognitive triad (self, world, future). Ellis's REBT: A (activating event), B (belief), C (consequence), D (dispute), E (effective new belief).",
+  close:"The dumbwaiter rope goes slack. The last tray comes up by itself. On it, in Abel's handwriting: IT WASN'T MY FAULT. Underneath, in yours: IT WASN'T YOURS EITHER.",
+  end:"Corvina: \"Disputing beliefs is like exorcism, darling. Same idea. Better lighting.\""})),
+ gkRoom(w2('g2',{name:'gk_g2b',v:0,mech:'stairs',ow:200,src:['ladder','station'],title:'The Grand Staircase',
+  card:"Abel hasn't been upstairs since Rosalind died. Corvina built him a fear hierarchy out of the staircase: one landing at a time.",
+  hints:["Walk up the stairs. Each landing holds an answer. Tap the landing with the true one.","IN ORDER rounds: the lowest step comes first, like a fear hierarchy."],
+  th:[[150,"At the bottom of the stairs, a spider in a jar. Abel rates it 10 out of 10. Corvina says start with a picture of a spider."],[760,"From the top landing you can see a door with a brass number on it. 4B."]],
+  greet:[300,0,"Corvina: \"One step at a time, darling. Breathe at every landing. That's systematic desensitization. Wolpe, not the spirits.\""],
+  learn:"Wolpe's systematic desensitization: relaxation plus a graded fear hierarchy. Flooding is full-intensity exposure all at once. Lazarus's BASIC ID. Glasser's reality therapy: the WDEP system, choice theory, and five needs (survival, love and belonging, power, freedom, fun).",
+  close:"At the top of the stairs: Rosalind's bedroom door. It's been locked for three years. The key is already in the lock, on a ring with your locker key.",
+  end:"Abel climbs one step higher than he ever has. Then he stops, and says: \"Who's in our bedroom?\""}))];
+GKR.g3=[
+ gkRoom(w2('g3',{name:'gk_g3a',v:1,mech:'tarot',src:['basement','carnival'],title:'The Card Library',
+  card:"Corvina's library. She reads Abel's earliest memories in tarot cards: the oldest child, the one who always had to be in charge.",
+  hints:["Tap a card to turn it over. Tap the same card again to draw it as your answer.","Only one card stays face up at a time."],
+  th:[[160,"Three photos on the shelf. Abel, his little brother, the baby. Abel is the one standing apart, arms folded."],[720,"Adler would ask about his first memory. Corvina just shuffles."]],
+  greet:[300,0,"Corvina: \"Tell me your earliest memory, Abel, and I'll tell you how you live. Adler did it without the cards. Show-off.\""],
+  learn:"Freud's defenses: displacement, sublimation, repression, projection, reaction formation. Resistance and transference. Adler: lifestyle, early recollections, family constellation (birth order), basic mistakes, social interest, inferiority feelings.",
+  close:"The last card in the deck isn't a tarot card. It's an Institute ID. The photo is torn off, but the name field says ARCHIVIST.",
+  end:"Corvina: \"Oldest children try to run the whole house, darling. Even after the house is gone.\""})),
+ gkRoom(w2('g3',{name:'gk_g3b',v:0,mech:'ropes',src:['clockwork'],title:'The Bell Board',
+  card:"The servants' bell board. Every room in Abel's childhood home had a bell. Corvina rings them to call the whole family to the table.",
+  hints:["Jump and tug the bell pull under the true answer.","Each tug rings that room's bell."],
+  th:[[160,"MOTHER. FATHER. BOY. The bells are labeled like a family. The boy's bell is the most worn."]],
+  greet:[300,0,"Corvina: \"Families are systems, darling. Ring one bell and the whole house answers.\""],
+  learn:"Family systems: the identified patient carries the family's symptom. Bowen: differentiation, triangles, emotional cutoff, multigenerational transmission. Satir: communication stances and congruence.",
+  close:"You've rung every true bell. Then a bell you never touched starts ringing. It's at the end of the row, unlabeled, and newer than the others. Corvina: \"That one's for Booth 4.\"",
+  end:"Corvina: \"Abel was the identified patient in his family. Funny. In this building, you are.\""}))];
+GKR.g4=[
+ gkRoom(w2('g4',{name:'gk_g4a',v:5,mech:'ghosts',src:['dawn','lighthouse'],title:'The Ghost Parlor',
+  card:"Abel's better days, drifting around the music room like ghosts. The future doesn't sit still, Corvina says. You have to corner it.",
+  hints:["Each ghost drifts away when you get close. Chase the true one into a corner and tap.","Ghosts can't pass the walls. Use them."],
+  th:[[160,"A scale from 1 to 10 painted on the wall. Abel is a 3 today. Corvina wants to know what a 4 would look like."]],
+  greet:[300,0,"Corvina: \"Imagine a miracle happened tonight, Abel. When you wake up, what's different? Catch that, darling. Hold onto it.\""],
+  learn:"Solution-focused: miracle, scaling and exception questions. Narrative (White and Epston): externalizing the problem, deconstruction, re-authoring. Motivational interviewing: OARS (open questions, affirmations, reflections, summaries), rolling with resistance, developing discrepancy.",
+  close:"You've caught every good day. One ghost is still loose. It looks like Abel, but younger. It looks right at the mirror and waves.",
+  end:"Abel: \"A four would be... sleeping upstairs. With the door open.\" He looks surprised he said it."})),
+ gkRoom(w2('g4',{name:'gk_g4b',v:6,mech:'sundial',src:['mirrorroom'],title:'The Hall of Mirrors',
+  card:"A hallway of tall mirrors and one enormous brass clock. Corvina says a counselor's influence comes in three reflections: what you know, how you come across, and whether you can be trusted.",
+  hints:["Walk left and right to swing the shadow across the clock.","When it points at the true answer, tap to read it."],
+  th:[[160,"In every mirror, your reflection is half a second late. Except the last one. That one is early."]],
+  greet:[300,0,"Corvina: \"Expertness, attractiveness, trustworthiness. Strong called it social influence. I call it charm.\""],
+  learn:"Strong's social influence model: expertness, attractiveness, trustworthiness. Immediacy addresses what's happening between counselor and client right now. Confrontation points out discrepancies. Structuring defines the limits and goals of counseling.",
+  close:"The last mirror shows the room behind the glass. There's a chair there, a lamp, and a coffee cup. The cup is still steaming.",
+  end:"Corvina: \"Immediacy, darling. Say what's happening in the room right now. Fine, I'll say it. Someone is watching us.\""}))];
+GKR.cn1=[
+ gkRoom(w2('cn1',{name:'gk_cn1a',v:2,mech:'valves',vl:['CLOSENESS','RULES'],tank:'THE HOUSE',ow:150,src:['dinnerpaint','genogramwall'],title:'The Dinner Table',
+  card:"The family dinner, replayed every night at seven. Two brass valves under the table control the house: closeness and rules. Minuchin would approve.",
+  hints:["Set the two valves, then pull the chain. Water runs to one pot.","Each valve has two positions. Four combinations, four pots."],
+  th:[[150,"Mother and son share everything. Father eats in the kitchen. Corvina says that's a boundary problem, not a ghost."]],
+  greet:[300,0,"Corvina: \"Too close and nobody can breathe. Too far and nobody notices you're gone. Turn the valves, darling.\""],
+  learn:"Structural family therapy (Minuchin): joining, boundaries, subsystems, enmeshment vs. disengagement. Whitaker: experiential, symbolic. A genogram maps at least three generations.",
+  close:"The pipes go quiet. Under the table, taped to the valve: a genogram. Abel's family, three generations. And one more box, connected by a dotted line, with no name in it.",
+  end:"Corvina: \"Every family has a box on the genogram nobody talks about, darling.\""})),
+ gkRoom(w2('cn1',{name:'gk_cn1b',v:5,mech:'ropes',skin:'puppets',src:['stancesloop','changedials'],title:'The Puppet Theater',
+  card:"A toy theater in the music room. Corvina uses marionettes to show how Abel's family talks when it's scared: placate, blame, compute, distract.",
+  hints:["Jump and tug the puppet that holds the true answer.","Each puppet dances when you pull it."],
+  th:[[160,"Four puppets. One apologizes. One points. One reads from a book. One won't stop dancing."]],
+  greet:[300,0,"Corvina: \"Satir called them stances, darling. I call them the family's ghosts. Pull the right strings.\""],
+  learn:"Satir's communication stances: placating, blaming, super-reasonable (computing), irrelevant (distracting), and congruent, where words and feelings match. Strategic therapy (Haley, Madanes): paradoxical interventions, prescribing the symptom, reframing.",
+  close:"The strings go slack. A fifth puppet is lying in the box. It's dressed exactly like you.",
+  end:"Corvina: \"The congruent puppet, darling. Words and feelings matching. I never could get it to stand up straight.\""})),
+ gkRoom(w2('cn1',{name:'gk_cn1c',v:3,mech:'ghosts',src:['cutoffphone'],title:'The Attic Telephone',
+  card:"The attic, where Abel keeps the phone he stopped answering. His brother called every Sunday for ten years. Then he stopped calling.",
+  hints:["The ghosts drift away from you. Corner the true one and tap.","They can't get past the trunks and the walls."],
+  th:[[160,"Dress forms. Trunks. A telephone with its cord cut clean through."]],
+  greet:[300,0,"Corvina: \"Cutting someone off doesn't make them leave, darling. It makes them haunt you.\""],
+  learn:"Bowen: emotional cutoff (distance to manage unresolved fusion), triangulation (pulling a third person into a two-person conflict), multigenerational transmission process, differentiation of self.",
+  close:"The cut telephone rings. Once. Corvina doesn't move. \"That line hasn't worked in thirty years,\" she says. \"Answer it if you like. I won't.\"",
+  end:"The phone in your pocket buzzes at the same moment. Unknown number. You let it go."}))];
+GKR.cn2=[
+ gkRoom(w2('cn2',{name:'gk_cn2a',v:2,mech:'stairs',ow:200,src:['crisisline','changestages'],title:'The Stairs to Change',
+  card:"The night Abel decided to clear out Rosalind's room. Corvina turned the staircase into the stages of change.",
+  hints:["Climb the stairs and tap the landing with the true answer.","IN ORDER rounds go from the bottom step up."],
+  th:[[160,"Each landing has a little brass sign. NOT YET. MAYBE. SOON. NOW. STILL."]],
+  greet:[300,0,"Corvina: \"Nobody leaps to the top, darling. You climb. And sometimes you slide back down.\""],
+  learn:"Prochaska's stages of change: precontemplation, contemplation, preparation, action, maintenance (and relapse). Crisis intervention: safety first, short-term and directive. DBT (Linehan) balances acceptance and change.",
+  close:"At the top landing, Rosalind's door is open. The room is empty except for a chair facing the window. The window looks into Booth 4.",
+  end:"Corvina: \"Maintenance, darling. The hardest stage. You have to keep choosing it every single night.\""})),
+ gkRoom(w2('cn2',{name:'gk_cn2b',v:4,mech:'fireflies',src:['egowire','rookconsult'],title:'The Ego Cellar',
+  card:"Corvina's consultation cellar. Abel's words float around in the dark as will-o'-the-wisps. Corvina sorts them by who said them: Parent, Adult, or Child.",
+  hints:["Walk up to the wisp carrying the true answer and tap to catch it.","IN ORDER rounds: catch the first step first."],
+  th:[[160,"'You should be ashamed of yourself.' That wisp floats by in Abel's mother's voice."]],
+  greet:[300,0,"Corvina: \"Berne said we all have three people inside. I have about nine. Catch the true one, darling.\""],
+  learn:"Transactional analysis (Berne): Parent, Adult and Child ego states; complementary vs. crossed transactions. Consultation stages and Schein's process model. James and Gilliland's six-step crisis model: define the problem, ensure safety, provide support, examine alternatives, make plans, obtain commitment.",
+  close:"The last wisp goes out over a reel of audio tape. The label: SÉANCE 12. RECORDED FROM BOOTH 4. OBSERVER PRESENT.",
+  end:"Corvina: \"Crossed transaction, darling. I asked the spirits a question and you answered.\""})),
+ gkRoom(w2('cn2',{name:'gk_cn2c',v:3,mech:'pond',src:['skillsloop'],title:'The Drowned Room',
+  card:"The flooded conservatory at the back of the house. Corvina teaches Abel to put each painful thought on a leaf and watch it float away.",
+  hints:["Hop across the stepping stones. Stand still on the true lily pad.","A false pad sinks. Cold water just puts you back on the bank."],
+  th:[[160,"Leaves drift past, each with a thought written on it. I'M ALONE NOW. I'M ALONE NOW. I'M ALONE NOW."]],
+  greet:[300,0,"Corvina: \"Leaves on a stream, darling. You don't have to catch every thought. Just notice it, and let it float past.\""],
+  learn:"ACT (Hayes): psychological flexibility, cognitive defusion ('I'm having the thought that...'), acceptance, values, committed action. DBT's four skill modules: mindfulness, distress tolerance, emotion regulation, interpersonal effectiveness.",
+  close:"The water goes still. Rosalind is standing on the far bank. She doesn't look at Abel. She looks at you, and points up, toward the fourth floor.",
+  end:"Corvina: \"Rosalind's moving on, darling. That's what the dead do, eventually. It's the living who stay behind the glass.\""}))];
+
+GK_CALLERS[2]={who:'Madame Corvina',tag:'THE PARLOR · SUITE 4B',open:["Madame Corvina. The candles told me to call.","Darling, quickly. The spirits are restless tonight.","I'm holding the crystal ball with one hand, so be brief."],
+ arc:["Darling. Madame Corvina. The spirits gave me your number. Don't ask how. They're terrible at explaining things.","Abel set the table for two again tonight. Rosalind's chair moved. Just an inch. Toward the glass.","I channel Rogers on Tuesdays and Perls on Thursdays. Last night a voice came through I didn't book. It sounded like you.","I'm not a fraud, darling. I'm a counselor with very good lighting. There's a difference. Mostly.","Rosalind asked for you by name. Not Abel. You. She said you'd know which booth.","Don't come to the next séance. I mean it. The chair at the head of the table already has your name card on it."]};
+
+/* Parlor chapter endings */
+function gkParlorBg(t){const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#2a0816');g.addColorStop(1,'#120610');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.fillStyle='rgba(216,176,96,.08)';for(let x=20;x<W;x+=70)for(let y=30;y<H;y+=80){ctx.beginPath();ctx.ellipse(x+((y/80|0)%2?35:0),y,7,14,0,0,7);ctx.fill()}}
+GKEND.g1={title:'Suite 4B · First séance',scene(t,e){gkParlorBg(t);rr(W/2-260,300,520,20,6,'#7a1428');rect(W/2-250,320,10,120,'#3a1a10');rect(W/2+240,320,10,120,'#3a1a10');for(let k=0;k<7;k++){const x=W/2-210+k*70,out=e>120+k*25;rr(x-4,270,8,30,2,'#f4ecd8');if(!out){glowDot(x,262,30,'rgba(255,200,120,.6)');ctx.fillStyle='#ffd27a';ctx.beginPath();ctx.ellipse(x,262,4,8,0,0,7);ctx.fill()}else{ctx.strokeStyle='rgba(200,200,200,.4)';ctx.beginPath();ctx.moveTo(x,262);ctx.quadraticCurveTo(x+10,240-((e-120-k*25)%60),x,200);ctx.stroke()}}
+  rr(W/2+150,210,60,60,4,'#5a2a1a');if(e>320){gkRos(W/2+180,t,Math.min(.5,(e-320)/100));}},
+ lines:["Every candle on the table goes out, one by one, from left to right.","CORVINA: \"That's not the spirits, darling. That's a draft. That's... a very specific draft.\"","4:17: There's no draft in Booth 4. Check the seat at the head of the table."]};
+GKEND.g2={title:'Suite 4B · Second séance',scene(t,e){gkParlorBg(t);const x=W/2;rr(x-90,60,180,H-60,6,'#2a1a10');rr(x-80,70,160,H-80,4,'#0e0a08');const y=Math.min(H-150,80+e*1.4);rect(x-1,70,2,y-70,e>260?'rgba(168,136,90,.3)':'#a8885a');rr(x-60,y,120,90,4,'#6a4a2e');if(e>200)gkCard(x,y+40,110,'IT WASN\'T YOURS EITHER','ok',{})},
+ lines:["The dumbwaiter rope snaps. The tray drops all the way to the cellar.","When it lands, the note on it is still facing up.","CORVINA: \"Darling, whose handwriting is that? Don't answer. I know whose it is.\""]};
+GKEND.g3={title:'Suite 4B · Third séance',scene(t,e){gkParlorBg(t);rr(W/2-300,120,600,30,6,'#3a2010');for(let k=0;k<8;k++){const x=W/2-260+k*74,a=e>60+k*20?Math.sin(t*.4+k)*.4:0;ctx.save();ctx.translate(x,160);ctx.rotate(a);ctx.fillStyle=k===7?'#ff6a8a':'#c8a04a';ctx.beginPath();ctx.moveTo(-16,0);ctx.quadraticCurveTo(-18,-30,0,-32);ctx.quadraticCurveTo(18,-30,16,0);ctx.fill();ctx.restore();sign(x,200,k===7?'BOOTH 4':['KITCHEN','PARLOR','STUDY','NURSERY','HALL','ATTIC','CELLAR'][k],7,k===7?'#ff8aa0':'#d8c8a8')}},
+ lines:["Every bell on the board rings at once. Nobody is pulling them.","The last bell, the one labeled BOOTH 4, rings longest.","CORVINA: \"Someone is calling for service, darling. From inside the glass.\""]};
+GKEND.g4={title:'Suite 4B · Fourth séance',scene(t,e){gkParlorBg(t);const cx=W/2,cy=230,r=110;glowDot(cx,cy,r*1.6,'rgba(160,220,255,.35)');ctx.fillStyle='rgba(200,230,255,.25)';ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.fill();ctx.save();ctx.beginPath();ctx.arc(cx,cy,r-4,0,7);ctx.clip();for(let i=0;i<20;i++){glowDot(cx+Math.sin(t*.02+i)*80,cy+Math.cos(t*.017+i*2)*70,30,'rgba(255,255,255,.12)')}if(e>200){ctx.globalAlpha=Math.min(1,(e-200)/120);ctx.translate(cx,cy+60);ctx.scale(1.6,1.6);drawBallerina(-11,-58,1,t,false,false,false)}ctx.restore();rr(cx-70,cy+r-10,140,30,10,'#5a1a6a')},
+ lines:["Corvina's crystal ball clears for the first time in forty years.","CORVINA: \"I see a girl in a booth, darling, watching a girl in a booth, watching a girl in a booth.\"","DISPATCH: Observer reflection detected in Suite 4B. Please dim your lamp."]};
+GKEND.cn1={title:'Suite 4B · The family séance',scene(t,e){gkParlorBg(t);const boxes=[[W/2-160,90,'GRANDFATHER'],[W/2+160,90,'GRANDMOTHER'],[W/2-80,200,'ABEL'],[W/2+80,200,'ROSALIND'],[W/2,320,'?']];ctx.strokeStyle='#d8b060';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(W/2-160,110);ctx.lineTo(W/2+160,110);ctx.moveTo(W/2,110);ctx.lineTo(W/2,160);ctx.moveTo(W/2-80,160);ctx.lineTo(W/2+80,160);ctx.moveTo(W/2-80,160);ctx.lineTo(W/2-80,180);ctx.moveTo(W/2+80,160);ctx.lineTo(W/2+80,180);ctx.stroke();if(e>160){ctx.setLineDash([5,5]);ctx.beginPath();ctx.moveTo(W/2,220);ctx.lineTo(W/2,300);ctx.stroke();ctx.setLineDash([])}
+  boxes.forEach(([x,y,n],i)=>{if(i===4&&e<160)return;rr(x-60,y-14,120,34,4,i===4?'#3a1020':'#f4ecd8');sign(x,y+8,i===4&&e>300?'ARCHIVIST':n,9,i===4?'#ff8aa0':'#3a2010')})},
+ lines:["Abel's genogram, three generations. A dotted line runs down to one more box.","It isn't a child. Abel and Rosalind never had children. The dotted line means someone who lived with them for a while.","CORVINA: \"A boarder, darling. A girl who studied in the attic. Abel says she never came down.\""]};
+GKEND.cn2={title:'Suite 4B · The last séance',scene(t,e){gkParlorBg(t);rr(W/2-300,100,600,300,30,'#c8a060');rr(W/2-290,110,580,280,26,'#d8b878');const L='ABCDEFGHIJKLM'.split(''),L2='NOPQRSTUVWXYZ'.split('');L.forEach((c,i)=>sign(W/2-250+i*42,200-Math.sin(i/12*Math.PI)*30,c,16,'#3a2010'));L2.forEach((c,i)=>sign(W/2-250+i*42,270-Math.sin(i/12*Math.PI)*30,c,16,'#3a2010'));sign(W/2-200,150,'YES',14,'#3a2010');sign(W/2+200,150,'NO',14,'#3a2010');
+  const word='ARCHIVIST',k=Math.min(word.length-1,Math.floor(e/34)),ch=word[k],idx='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.indexOf(ch),px=idx<13?W/2-250+idx*42:W/2-250+(idx-13)*42,py=idx<13?190:260;ctx.save();ctx.globalAlpha=.85;ctx.fillStyle='#f4ecd8';ctx.beginPath();ctx.moveTo(px,py-40);ctx.lineTo(px+30,py+10);ctx.lineTo(px-30,py+10);ctx.closePath();ctx.fill();ctx.strokeStyle='#3a2010';ctx.beginPath();ctx.arc(px,py-6,10,0,7);ctx.stroke();ctx.restore();sign(W/2,370,word.slice(0,k+1),18,'#6a1a2a')},
+ lines:["Abel's hand is on the planchette, but he isn't moving it.","It spells the same word four times before Corvina pulls his hand away.","CORVINA: \"That's enough for tonight. That's enough for every night, darling. Go home. If you have one.\""]};
 
 for(const k in GK_CALLERS)ARC[GK_CALLERS[k].who]=GK_CALLERS[k].arc;
 /*GK-END*/
