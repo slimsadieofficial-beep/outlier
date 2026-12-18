@@ -373,7 +373,7 @@ details.say{margin-top:8px;border:1px dashed rgba(214,51,108,.6);border-radius:1
 <div id="settings" class="ov" hidden>
   <div class="jtop"><h2>Settings</h2><button class="btn" id="sSkip">Skip this room</button><button class="btn" id="sClose">Done</button></div>
   <div id="slist"></div>
-  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 170</span></div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 171</span></div>
 </div>
 <div id="rotate" class="ov" hidden>
   <svg viewBox="0 0 48 48"><rect x="15" y="6" width="18" height="36" rx="3"/><path d="M22 37h4"/></svg>
@@ -15131,6 +15131,33 @@ function gkMind(R,t){if(!SV||!R||!R.gk)return;const C=CHAPTERS[chI]||{},w=C.id==
  ctx.fillStyle='rgba(250,246,255,.95)';ctx.strokeStyle='rgba(120,90,140,.55)';ctx.lineWidth=1.2;ctx.beginPath();if(ctx.roundRect)ctx.roundRect(bx-bw/2,by-bh,bw,bh,12);else ctx.rect(bx-bw/2,by-bh,bw,bh);ctx.fill();ctx.stroke();
  [[bx+12,by+8,5],[bx+20,by+18,3.2],[bx+26,by+26,2]].forEach(([x,y,r])=>{ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();ctx.stroke()});
  ctx.fillStyle='#3a2448';ctx.textAlign='center';lines.forEach((l,i)=>ctx.fillText(l,bx,by-bh+17+i*14));ctx.restore()}
+
+/* ---------- Glass texts: the Archivist texts back. About 2 in 3 texts get her own automatic reply; about 1 in 3 give you a choice ---------- */
+const GKRAUTO={
+ dispatch:["Who exactly is 'we'?","Noted. Still not sitting down.","Your grammar matches my notebook. Explain that.","I didn't agree to any protocol.","Which side of the glass are you on right now?","Stop telling me to remain seated. I'm standing.","Shift Control isn't answering. Are you Shift Control?","Copy that. Logging it with the others.","Why do your texts come in at 4:17 every time?","I'll score the tapes. Not because you told me to."],
+ unknown_417:["Who is this?","How do you know where I am?","Stop texting me at 4:17.","I smell smoke whenever you message. Why?","Is this a prank? Ozzie, is this you?","What happened on April 17?","You keep saying 'again.' Again since when?","Tell me your name or stop.","I checked. There's no number. How are you texting me?","Okay. I'm listening. Say it plainly."],
+ sam:["I'm still here. I'm always still here.","Go home, Sam. It's late.","Why are you outside again?","Your car's been running for an hour. I can see the lights.","Come inside. Ozzie will let you up.","I miss the canoe. I miss you.","Why do you sound like you're saying goodbye?","Don't wait up for me.","I'm almost done with the tapes. Then we'll talk.","You never answer when I call. Only text."]
+};
+const GKRBACK={
+ dispatch:["Booth 4 Dispatch: Query logged. Remain at your station.","Booth 4 Dispatch: There is no other side of the glass.","Booth 4 Dispatch: Standing is noted. Sit when you're ready.","Booth 4 Dispatch: Your notebook is not evidence.","Booth 4 Dispatch: [MESSAGE WITHHELD BY SHIFT CONTROL]"],
+ unknown_417:["4:17: You asked me that last year too.","4:17: Take your headphones off and listen.","4:17: The smoke is a memory. You're the one remembering it.","4:17: Not a prank. A rerun.","4:17: Ask Ozzie which camera still works."],
+ sam:["Sam: I'm not going anywhere. Not tonight.","Sam: I can't come up. You know why.","Sam: I left coffee on the curb. Black. The way you like it.","Sam: Finish the tapes. I'll be here.","Sam: I'm sorry. I'm so sorry. I'll explain at the door."]
+};
+const GKRCHO={
+ dispatch:[[{label:"[Clinical] Acknowledged.",response:"Booth 4 Dispatch: Thank you. Compliance noted."},{label:"[Defiant] I'm not your subject.",response:"Booth 4 Dispatch: Everyone on Floor 4 is somebody's subject."}],
+  [{label:"[Curious] Who writes these?",response:"Booth 4 Dispatch: The same hand that signs you in."},{label:"[Clinical] Logging it.",response:"Booth 4 Dispatch: Your log and ours are identical. Interesting."}],
+  [{label:"[Personal] Is someone else on this floor?",response:"Booth 4 Dispatch: Booth 3 is occupied. Do not wave."},{label:"[Defiant] Unlock the outer door.",response:"Booth 4 Dispatch: The outer door is not locked."}]],
+ unknown_417:[[{label:"[Personal] Do I know you?",response:"4:17: Better than anyone. That's the problem."},{label:"[Defiant] Leave me alone.",response:"4:17: I tried that. You kept calling back."}],
+  [{label:"[Curious] What happens at 4:17?",response:"4:17: Nothing rings. That's what happens."},{label:"[Clinical] I'm blocking this number.",response:"4:17: There isn't a number. Check."}],
+  [{label:"[Personal] Are you Booth 3?",response:"4:17: Booth 3 can't text. Booth 3 just watches."},{label:"[Curious] Why the smoke?",response:"4:17: You'll know when you stop listening to the tape."}]],
+ sam:[[{label:"[Tender] I miss you.",response:"Sam: You have no idea how much I miss you."},{label:"[Worried] Are you okay?",response:"Sam: No. But I'm here. That's the deal."}],
+  [{label:"[Curious] Why won't you come in?",response:"Sam: Because I'd have to see it again."},{label:"[Tender] Wait for me.",response:"Sam: I always do. Every night."}],
+  [{label:"[Worried] You sound scared.",response:"Sam: Of the building. Not of you. Never you."},{label:"[Defiant] Stop keeping secrets.",response:"Sam: Finish the last tape. Then I'll tell you everything."}]]
+};
+(function(){try{const o=btgPhoneSend;btgPhoneSend=function(m){const r=o.apply(this,arguments);try{if(!SV||!m||m.tier==='OUTBACK'||m.contact==='note_to_self'||(m.replies&&m.replies.length))return r;const A=GKRAUTO[m.contact];if(!A)return r;const who=btgpWho(m.contact);
+ let h=0;for(const ch of String(m.id||m.text))h=(h*31+ch.charCodeAt(0))>>>0;save.sv=save.sv||{found:{},gate:{}};const I=save.sv.rpI=save.sv.rpI||{};save.sv.phR=save.sv.phR||{};
+ if(h%3===0&&!save.sv.phR[who]){const C=GKRCHO[m.contact],k=(I['c'+m.contact]||0);I['c'+m.contact]=k+1;save.sv.phR[who]={id:(m.id||'gk')+'_r',r:C[k%C.length]};persist()}
+ else{const k=(I[m.contact]||0);I[m.contact]=k+1;persist();meReply(who,A[k%A.length],1);if(h%2){const B=GKRBACK[m.contact];quietBack(who,B[(k+h)%B.length],38000+Math.random()*30000)}}}catch(e){}return r}}catch(e){}})();
 
 for(const k in GK_CALLERS)ARC[GK_CALLERS[k].who]=GK_CALLERS[k].arc;
 /*GK-END*/
