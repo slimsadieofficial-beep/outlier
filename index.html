@@ -373,7 +373,7 @@ details.say{margin-top:8px;border:1px dashed rgba(214,51,108,.6);border-radius:1
 <div id="settings" class="ov" hidden>
   <div class="jtop"><h2>Settings</h2><button class="btn" id="sSkip">Skip this room</button><button class="btn" id="sClose">Done</button></div>
   <div id="slist"></div>
-  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 171</span></div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 172</span></div>
 </div>
 <div id="rotate" class="ov" hidden>
   <svg viewBox="0 0 48 48"><rect x="15" y="6" width="18" height="36" rx="3"/><path d="M22 37h4"/></svg>
@@ -10374,7 +10374,7 @@ function drawGlassEnd(t){const c=CHAPTERS[chI],L=GLEND[c.id]||[];save.sv=save.sv
  const ly=GWEND[c.id]?my+mh+96:my+mh+46;L.forEach((s,i)=>{const st=(GWEND[c.id]?150:50)+i*90;if(endT<st)return;const n=Math.min(s.length,Math.floor((endT-st)*1.8));tb(W/2,ly+i*42,820,s.slice(0,n),10,col(s))});
  vignette(.5);grain(.06)}
 function drawEnd(t){(SV&&typeof GKEND!=='undefined'&&GKEND[CHAPTERS[chI].id]?drawGkEnd:SV&&CHAPTERS[chI].id!=='fin'&&GLEND[CHAPTERS[chI].id]?drawGlassEnd:CHAPTERS[chI].end==='case'?drawCaseEnd:CHAPTERS[chI].end==='story'?drawStoryEnd:CHAPTERS[chI].end==='mirror'?drawMirror:CHAPTERS[chI].end==='helmet'?drawHelmetEnd:CHAPTERS[chI].end==='lift'?drawLiftEnd:CHAPTERS[chI].end==='engine'?drawEngineEnd:CHAPTERS[chI].end==='tail'?drawTailEnd:CHAPTERS[chI].end==='crib'?drawCribEnd:CHAPTERS[chI].end==='wren'?drawWrenEnd:CHAPTERS[chI].end==='roof'?drawRoofEnd:CHAPTERS[chI].end==='g1'?drawG1:CHAPTERS[chI].end==='g2'?drawG2:CHAPTERS[chI].end==='g3'?drawG3:CHAPTERS[chI].end==='g4'?drawG4:CHAPTERS[chI].end==='m1'?drawM1:CHAPTERS[chI].end==='m2'?drawM2:CHAPTERS[chI].end==='m3'?drawM3:CHAPTERS[chI].end==='e1'?drawE1:CHAPTERS[chI].end==='n1'?drawN1:CHAPTERS[chI].end==='en1'?drawEN1:CHAPTERS[chI].end==='ec1'?drawEC1:CHAPTERS[chI].end==='ec2'?drawEC2:CHAPTERS[chI].end==='ec3'?drawEC3:CHAPTERS[chI].end==='nc1'?drawNC1:CHAPTERS[chI].end==='nc2'?drawNC2:CHAPTERS[chI].end==='gc1'?drawGC1:CHAPTERS[chI].end==='gc2'?drawGC2:CHAPTERS[chI].end==='dx1'?drawDX1:drawFall)(t);if(mode==='end'){const _len=(((SV&&typeof GKEND!=='undefined'&&GKEND[(CHAPTERS[chI]||{}).id]||{}).len)||430);if(++endT===_len){if(SV)endHold=true;else openNotebook()}if(SV&&endHold){const a=.55+.45*Math.sin(endT*.08);ctx.save();ctx.font="700 14px Karla,sans-serif";ctx.textAlign='center';ctx.fillStyle='rgba(0,0,0,.55)';const tw=ctx.measureText('TAP TO CONTINUE  ▸').width+40;if(ctx.roundRect){ctx.beginPath();ctx.roundRect(W-tw-30,H-58,tw,34,17);ctx.fill()}else ctx.fillRect(W-tw-30,H-58,tw,34);ctx.globalAlpha=a;ctx.fillStyle='#fff6e0';ctx.fillText('TAP TO CONTINUE  ▸',W-30-tw/2,H-36);ctx.restore()}}}
-let endHold=false;cv.addEventListener('pointerdown',()=>{if(mode==='end'&&endHold){endHold=false;openNotebook()}});
+let endHold=false;cv.addEventListener('pointerdown',()=>{if(mode==='end'&&endHold){endHold=false;openNotebook()}});cv.addEventListener('pointerdown',e=>{try{const q=room&&room.say;if(!q||!q.hold||mode!=='play')return;const r=cv.getBoundingClientRect(),x=cam+(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;if(Math.abs(x-q.x)<120&&y>q.y-140&&y<q.y+24){room.say=null;thinkNext()}}catch(_){}});
 
 /* ---------- notebook recall ---------- */
 let rq=0,rscore=0,rorder=[];
@@ -10853,10 +10853,10 @@ function glR(C){const R={cfg:C,name:C.name,toy:1,w:C.w||1600,c0:C.c0||'#fff5ea',
  update(){C.update&&C.update.call(this);if(C.greet&&!this.gr&&P.x+11>C.greet[0]-240){this.gr=1;this.talk(C.greet[0],C.greet[1],C.greet[2],6000)}if(this.say&&T>this.say.t)this.say=null},
  far(t){C.far&&C.far.call(this,t)},
  mid(t){C.mid.call(this,t);spFlakesDraw(this.fx);planks([[0,this.w]],C.pk||'#e9c79a','rgba(150,100,50,.28)');
-  if(this.say)speech(this.say.x,this.say.y,this.say.s,10);
+  if(this.say){speech(this.say.x,this.say.y,this.say.s,10);if(this.say.hold){ctx.save();ctx.globalAlpha=.6+.4*Math.sin(T*.08);ctx.font="700 9px Karla,sans-serif";ctx.textAlign='center';ctx.fillStyle='#fff';ctx.shadowColor='#000';ctx.shadowBlur=4;ctx.fillText('TAP BUBBLE ▸',this.say.x+60,this.say.y+12);ctx.restore()}}
   if(C.sess&&this.solved()&&!this.ssDone()){const sd=C.sess.doll||{};doll(this.w-210,FLOOR,{s:1.05,dress:sd.dress||'#6a5a90',hair:sd.hair||'#2a1a14'});glowDot(this.w-210,FLOOR-60,40,'rgba(255,209,102,.35)');tp(this.w-210,FLOOR-104,'TALK · '+C.sess.who,8,'#c06a8a')}
   if(!this.solved()||!this.ssDone()){rr(this.w-92,FLOOR-302,30,302,5,C.door||'#d8b68a');if(this.fin){glowDot(this.w-150,FLOOR-90,30,'rgba(255,209,102,.55)');tp(this.w-150,FLOOR-150,'QUICK CHECK',9,'#c06a8a')}}},
- talk(x,y,s,ms){this.say={x,y,s,t:T+Math.round((ms||5000)/16.7)}},
+ talk(x,y,s,ms){const hold=SV&&String(s).length>60;this.say={x,y,s,hold,t:hold?1e12:T+Math.round((ms||5000)/16.7)}},
  finish(){if(this.solved()||this.fin)return;this.fin=1;setTimeout(()=>{if(room===this&&!this.solved())this.check()},C.vqDelay||3200)},
  check(){if(!C.vq||!C.vq.length){this.seal();return}spSeq(C.vqh||'QUICK CHECK',C.vq,this.vk||0,k=>{this.vk=k+1},()=>this.seal())},
  seal(){if(this.solved())return;save.run['pz_'+C.name]=1;persist();try{sfx('solved');stamp(C.stamp||'FILED','#e8e0d0',true)}catch(e){}if(C.why)setTimeout(()=>{if(room===this)think(C.why,9000)},900)},
@@ -15119,12 +15119,12 @@ GKMIND[6].push("Somebody laughed in the empty balcony. I counted heads. Eight.",
 GKMIND[7].push("Mare still logs the weather. Even when nobody's out there.","The canoe has nine paddles. We came home with eight.","Field note: the radio speaks first at 4:17, then the snow.","Sam's scores were too good. Too steady. Like someone was practicing.","If you study people long enough, they start studying back.");
 GKMIND[8].push("Booth 3 never blinks on camera. I checked the tapes.","Bed four is always made. Nobody's slept in it in three years.","Diagnosis is a map. The person is the territory.","The intercom crackles at 4:17. It sounds like someone breathing smoke.","They gave me a wristband with your name. I didn't ask why.");
 const GKMLEAD={0:["Rule of thumb, kid: ","Ozzie's notebook: "],1:["Remember, petal: ","Odile's label reads: "],2:["The spirits insist: ","Corvina hums: "],3:["Tonight's topic, caller: ","Ximena's cue card: "],4:["For the record: ","Hester underlines: "],5:["Tip from the counter, sugar: ","Dolores scribbles: "],6:["Note from the wings: ","Margaux's prompt book: "],7:["Field note: ","Mare radios: "],8:["Chart note: ","Booth 3 whispers: "]};
-function gkMindPool(R,w){if(R._mpool)return R._mpool;const L=GKMIND[w]||GKMIND[0],D=R.D||{},out=[];let h=0;for(const ch of R.name)h=(h*31+ch.charCodeAt(0))>>>0;
- let lt=String(D.learn||'').replace(/\s+/g,' ').trim();if(lt){let s=lt.split(/(?<=[.!?])\s/)[0];if(s.length>130)s=s.slice(0,127).replace(/\s\S*$/,'')+'…';const P=GKMLEAD[w]||GKMLEAD[0];out.push(P[h%P.length]+s)}
+function gkMindPool(R,w){if(R._mpool&&R._mDone===!!R.done)return R._mpool;const L=GKMIND[w]||GKMIND[0],D=R.D||{},out=[];let h=0;for(const ch of R.name)h=(h*31+ch.charCodeAt(0))>>>0;
+ let lt=String(D.learn||'').replace(/\s+/g,' ').trim();if(lt&&R.done){let s=lt.split(/(?<=[.!?])\s/)[0];if(s.length>130)s=s.slice(0,127).replace(/\s\S*$/,'')+'…';const P=GKMLEAD[w]||GKMLEAD[0];out.push(P[h%P.length]+s)}
  for(let k=0;k<3;k++)out.push(L[(h+k*7)%L.length]);
  const th=(D.th||[]).map(x=>Array.isArray(x)?x[1]:x).filter(x=>typeof x==='string'&&x.length<150);if(th.length)out.splice(2,0,th[h%th.length].replace(/^[^"]*"|"\s*$/g,''));
- return R._mpool=out}
-function gkMind(R,t){if(!SV||!R||!R.gk)return;const C=CHAPTERS[chI]||{},w=C.id==='fin'?0:gkWingOf(C);if(!GKMIND[w])return;const kx=255,near=Math.abs(gkPx()-kx)<240;
+ R._mpool=out;R._mDone=!!R.done;return out}
+function gkMind(R,t){if(!SV||!R||!R.gk||(R.say&&R.say.hold))return;const C=CHAPTERS[chI]||{},w=C.id==='fin'?0:gkWingOf(C);if(!GKMIND[w])return;const kx=255,near=Math.abs(gkPx()-kx)<240;
  if(near&&!R._mNear){R._mNear=1;R._mT=T;R._mi=(R._mi==null?0:R._mi+1)}else if(!near&&R._mNear){R._mNear=0;if(R._mT!=null)R._mT=Math.min(R._mT,T-520)}
  if(R._mT==null)return;const ph=T-R._mT,dur=560;if(ph>dur)return;const a=Math.min(1,ph/24,(dur-ph)/40);if(a<=0)return;
  const L=gkMindPool(R,w),txt=L[R._mi%L.length],bx=kx-30,by=FLOOR-178-(1-Math.min(1,ph/24))*10;ctx.save();ctx.globalAlpha=a*.96;ctx.font="italic 600 11px 'Cormorant Garamond',Georgia,serif";const lines=gkWrap(txt,170);const bw=196,bh=lines.length*14+14;
