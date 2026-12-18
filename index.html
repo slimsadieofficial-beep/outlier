@@ -373,7 +373,7 @@ details.say{margin-top:8px;border:1px dashed rgba(214,51,108,.6);border-radius:1
 <div id="settings" class="ov" hidden>
   <div class="jtop"><h2>Settings</h2><button class="btn" id="sSkip">Skip this room</button><button class="btn" id="sClose">Done</button></div>
   <div id="slist"></div>
-  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 169</span></div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 170</span></div>
 </div>
 <div id="rotate" class="ov" hidden>
   <svg viewBox="0 0 48 48"><rect x="15" y="6" width="18" height="36" rx="3"/><path d="M22 37h4"/></svg>
@@ -10282,7 +10282,7 @@ function drawRoom(t){
 
 /* ---------- chapter endings ---------- */
 const TAILNUMS=['+2.8','−3.2','+3.4','−2.6','+4.1','−3.9','+2.5','+3.1','−2.9','+3.7','−4.4','+2.7'];
-function startEnd(){if(mode==='end')return;try{if(sealGate())return}catch(e){}try{outSend(1)}catch(e){}try{if((CHAPTERS[chI]||{}).id!=='fin'){((CHAPTERS[chI]||{}).wing===1&&sndPlay('fx-toysdown.mp3',AU.fx,.8))||sndPlay('fx-droneheart.mp3',AU.fx,.7)||sfx('figure')}}catch(e){}try{bcPrewarm()}catch(e){}mode='end';$('skipPill').hidden=true;$('thought').classList.remove('on');endT=0;$('pad').hidden=true;$('bAct').classList.remove('hot');save.active=false;save.room=0;persist()}
+function startEnd(){if(mode==='end')return;try{if(sealGate())return}catch(e){}try{outSend(1)}catch(e){}try{if((CHAPTERS[chI]||{}).id!=='fin'){((CHAPTERS[chI]||{}).wing===1&&sndPlay('fx-toysdown.mp3',AU.fx,.8))||sndPlay('fx-droneheart.mp3',AU.fx,.7)||sfx('figure')}}catch(e){}try{bcPrewarm()}catch(e){}mode='end';$('skipPill').hidden=true;$('thought').classList.remove('on');endHold=false;endT=0;$('pad').hidden=true;$('bAct').classList.remove('hot');save.active=false;save.room=0;persist()}
 function drawFall(t){
   ctx.fillStyle=grad(0,H,'#0a0c0e','#020203');ctx.fillRect(0,0,W,H);
   const k=Math.min(1,endT/320),jy=60+k*300,rot=endT*.03;
@@ -10373,11 +10373,12 @@ function drawGlassEnd(t){const c=CHAPTERS[chI],L=GLEND[c.id]||[];save.sv=save.sv
  const col=s=>/^DISPATCH/.test(s)?'#8fd3ff':/^4:17/.test(s)?'#5ae0ec':'#ffd9a0';
  const ly=GWEND[c.id]?my+mh+96:my+mh+46;L.forEach((s,i)=>{const st=(GWEND[c.id]?150:50)+i*90;if(endT<st)return;const n=Math.min(s.length,Math.floor((endT-st)*1.8));tb(W/2,ly+i*42,820,s.slice(0,n),10,col(s))});
  vignette(.5);grain(.06)}
-function drawEnd(t){(SV&&typeof GKEND!=='undefined'&&GKEND[CHAPTERS[chI].id]?drawGkEnd:SV&&CHAPTERS[chI].id!=='fin'&&GLEND[CHAPTERS[chI].id]?drawGlassEnd:CHAPTERS[chI].end==='case'?drawCaseEnd:CHAPTERS[chI].end==='story'?drawStoryEnd:CHAPTERS[chI].end==='mirror'?drawMirror:CHAPTERS[chI].end==='helmet'?drawHelmetEnd:CHAPTERS[chI].end==='lift'?drawLiftEnd:CHAPTERS[chI].end==='engine'?drawEngineEnd:CHAPTERS[chI].end==='tail'?drawTailEnd:CHAPTERS[chI].end==='crib'?drawCribEnd:CHAPTERS[chI].end==='wren'?drawWrenEnd:CHAPTERS[chI].end==='roof'?drawRoofEnd:CHAPTERS[chI].end==='g1'?drawG1:CHAPTERS[chI].end==='g2'?drawG2:CHAPTERS[chI].end==='g3'?drawG3:CHAPTERS[chI].end==='g4'?drawG4:CHAPTERS[chI].end==='m1'?drawM1:CHAPTERS[chI].end==='m2'?drawM2:CHAPTERS[chI].end==='m3'?drawM3:CHAPTERS[chI].end==='e1'?drawE1:CHAPTERS[chI].end==='n1'?drawN1:CHAPTERS[chI].end==='en1'?drawEN1:CHAPTERS[chI].end==='ec1'?drawEC1:CHAPTERS[chI].end==='ec2'?drawEC2:CHAPTERS[chI].end==='ec3'?drawEC3:CHAPTERS[chI].end==='nc1'?drawNC1:CHAPTERS[chI].end==='nc2'?drawNC2:CHAPTERS[chI].end==='gc1'?drawGC1:CHAPTERS[chI].end==='gc2'?drawGC2:CHAPTERS[chI].end==='dx1'?drawDX1:drawFall)(t);if(mode==='end'&&++endT===(((SV&&typeof GKEND!=='undefined'&&GKEND[(CHAPTERS[chI]||{}).id]||{}).len)||430))openNotebook()}
+function drawEnd(t){(SV&&typeof GKEND!=='undefined'&&GKEND[CHAPTERS[chI].id]?drawGkEnd:SV&&CHAPTERS[chI].id!=='fin'&&GLEND[CHAPTERS[chI].id]?drawGlassEnd:CHAPTERS[chI].end==='case'?drawCaseEnd:CHAPTERS[chI].end==='story'?drawStoryEnd:CHAPTERS[chI].end==='mirror'?drawMirror:CHAPTERS[chI].end==='helmet'?drawHelmetEnd:CHAPTERS[chI].end==='lift'?drawLiftEnd:CHAPTERS[chI].end==='engine'?drawEngineEnd:CHAPTERS[chI].end==='tail'?drawTailEnd:CHAPTERS[chI].end==='crib'?drawCribEnd:CHAPTERS[chI].end==='wren'?drawWrenEnd:CHAPTERS[chI].end==='roof'?drawRoofEnd:CHAPTERS[chI].end==='g1'?drawG1:CHAPTERS[chI].end==='g2'?drawG2:CHAPTERS[chI].end==='g3'?drawG3:CHAPTERS[chI].end==='g4'?drawG4:CHAPTERS[chI].end==='m1'?drawM1:CHAPTERS[chI].end==='m2'?drawM2:CHAPTERS[chI].end==='m3'?drawM3:CHAPTERS[chI].end==='e1'?drawE1:CHAPTERS[chI].end==='n1'?drawN1:CHAPTERS[chI].end==='en1'?drawEN1:CHAPTERS[chI].end==='ec1'?drawEC1:CHAPTERS[chI].end==='ec2'?drawEC2:CHAPTERS[chI].end==='ec3'?drawEC3:CHAPTERS[chI].end==='nc1'?drawNC1:CHAPTERS[chI].end==='nc2'?drawNC2:CHAPTERS[chI].end==='gc1'?drawGC1:CHAPTERS[chI].end==='gc2'?drawGC2:CHAPTERS[chI].end==='dx1'?drawDX1:drawFall)(t);if(mode==='end'){const _len=(((SV&&typeof GKEND!=='undefined'&&GKEND[(CHAPTERS[chI]||{}).id]||{}).len)||430);if(++endT===_len){if(SV)endHold=true;else openNotebook()}if(SV&&endHold){const a=.55+.45*Math.sin(endT*.08);ctx.save();ctx.font="700 14px Karla,sans-serif";ctx.textAlign='center';ctx.fillStyle='rgba(0,0,0,.55)';const tw=ctx.measureText('TAP TO CONTINUE  ▸').width+40;if(ctx.roundRect){ctx.beginPath();ctx.roundRect(W-tw-30,H-58,tw,34,17);ctx.fill()}else ctx.fillRect(W-tw-30,H-58,tw,34);ctx.globalAlpha=a;ctx.fillStyle='#fff6e0';ctx.fillText('TAP TO CONTINUE  ▸',W-30-tw/2,H-36);ctx.restore()}}}
+let endHold=false;cv.addEventListener('pointerdown',()=>{if(mode==='end'&&endHold){endHold=false;openNotebook()}});
 
 /* ---------- notebook recall ---------- */
 let rq=0,rscore=0,rorder=[];
-function openNotebook(){mode='notebook';rq=0;rscore=0;$('notebook').hidden=false;paused=true;renderNB()}
+function openNotebook(){endHold=false;mode='notebook';rq=0;rscore=0;$('notebook').hidden=false;paused=true;renderNB()}
 function renderNB(){
   const nb=$('nb'),C=CHAPTERS[chI],RC=C.recall;
   if(rq>=RC.length){save.done[C.id]=1;save.best[C.id]=Math.max(save.best[C.id]||0,rscore);persist();
