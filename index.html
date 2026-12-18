@@ -373,7 +373,7 @@ details.say{margin-top:8px;border:1px dashed rgba(214,51,108,.6);border-radius:1
 <div id="settings" class="ov" hidden>
   <div class="jtop"><h2>Settings</h2><button class="btn" id="sSkip">Skip this room</button><button class="btn" id="sClose">Done</button></div>
   <div id="slist"></div>
-  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 160</span></div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 161</span></div>
 </div>
 <div id="rotate" class="ov" hidden>
   <svg viewBox="0 0 48 48"><rect x="15" y="6" width="18" height="36" rx="3"/><path d="M22 37h4"/></svg>
@@ -2904,7 +2904,7 @@ const SEATS=['SOUTH (YOU)','EAST','NORTH','WEST'];
 const VESS=[{n:'TALL GLASS',c:2,w:16,h:78},{n:'WIDE BOWL',c:3,w:66,h:24},{n:'LITTLE CUP',c:1,w:24,h:26}];
 
 /* ================= dollhouse characters ================= */
-function drawBallerina(x,y,face,t,moving,air,dark){const cx=x+11,by=y+58;ctx.save();ctx.translate(cx,by);ctx.scale(face*1.08,1.08);if(!dark){ctx.shadowColor='rgba(20,8,16,.7)';ctx.shadowBlur=5}
+function drawBallerina(x,y,face,t,moving,air,dark){const cx=x+11,by=y+58;ctx.save();ctx.translate(cx,by);ctx.scale(face*1.08,1.08);const GL=(SV&&!dark&&typeof gkLook==='function')?gkLook():null;if(GL&&GL.sc)ctx.scale(GL.sc,GL.sc);if(!dark){ctx.shadowColor='rgba(20,8,16,.7)';ctx.shadowBlur=5}
   const sw=moving?Math.sin(t*.28)*8:0,skin=dark?'#2a2228':'#eadbd2',skinD=dark?'#151015':'#bfa79b';
   ctx.lineCap='round';ctx.lineWidth=4;ctx.strokeStyle=skin;
   if(air){line(-1,-22,6,-9);line(6,-9,4,-1);line(1,-22,-6,-13);line(-6,-13,-3,-5)}else{line(-1,-22,sw,-2);line(1,-22,-sw,-2)}
@@ -2920,7 +2920,7 @@ function drawBallerina(x,y,face,t,moving,air,dark){const cx=x+11,by=y+58;ctx.sav
   const hg=ctx.createRadialGradient(3,-54,1,1,-51,9);hg.addColorStop(0,skin);hg.addColorStop(1,skinD);ctx.fillStyle=hg;ctx.beginPath();ctx.arc(1,-51,7,0,7);ctx.fill();
   ctx.fillStyle=dark?'#000':'#3b2420';ctx.beginPath();ctx.arc(1,-53,7.4,Math.PI*1.02,Math.PI*1.98);ctx.fill();ctx.beginPath();ctx.arc(-5,-58,4.2,0,7);ctx.fill();
   ctx.fillStyle=dark?'#ff3b5c':'#1d1418';ctx.beginPath();ctx.arc(4,-51,1.3,0,7);ctx.fill();if(!dark){ctx.fillStyle='rgba(220,110,130,.45)';ctx.beginPath();ctx.arc(5,-48,1.8,0,7);ctx.fill()}
-  ctx.restore()}
+  if(GL&&GL.draw){ctx.shadowBlur=0;try{GL.draw(moving?Math.sin(t*.28)*8:0,air,moving,t)}catch(e){}}ctx.restore()}
 function drawNut(x,y,face,t,moving){const cx=x+11,by=y+58;ctx.save();ctx.translate(cx,by);ctx.scale(face,1);const sw=moving?Math.sin(t*.28)*7:0;
   ctx.lineCap='round';ctx.lineWidth=5;ctx.strokeStyle='#2b2b3a';line(-2,-22,sw,-1);line(2,-22,-sw,-1);
   const g=ctx.createLinearGradient(-8,0,8,0);g.addColorStop(0,'#7a1c26');g.addColorStop(1,'#b8323f');ctx.fillStyle=g;rr(-8,-46,16,26,3,g);rect(-8,-30,16,3,'#e8c26a');
@@ -14236,6 +14236,80 @@ gk_ch3b:gkS('Ozzie Brandt',{c:'#2a3a5a',h:'#d8d8d8',hs:'short',skin:'#c89a78',ri
 const GKPORT={'Hester Vey':{c:'#1a3a9a',h:'#d8dce8',hs:'bob',skin:'#f0dcd0',rim:'rgba(255,60,80,.6)'}};
 for(const k in GKSESS){const s=GKSESS[k];if(s.fig&&!GKPORT[s.who])GKPORT[s.who]=s.fig}
 function gkPortrait(who){const f=GKPORT[who];if(!f)return null;const W0=240,H0=300;let url=null;ctx.save();try{ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,W0,H0);const g=ctx.createLinearGradient(0,0,0,H0);g.addColorStop(0,'#1a1220');g.addColorStop(1,'#08060c');ctx.fillStyle=g;ctx.fillRect(0,0,W0,H0);ctx.setTransform(3.8,0,0,3.8,120,412);gkFig(0,0,Object.assign({},f,{s:1,a:1,look:0}));ctx.setTransform(1,0,0,1,0,0);const pc=document.createElement('canvas');pc.width=W0;pc.height=H0;pc.getContext('2d').drawImage(cv,0,0,W0,H0,0,0,W0,H0);url=pc.toDataURL()}catch(e){url=null}ctx.restore();return url}
+
+/* ---------- Glass chapter intros: her videos and stills, matched to the Glass story chapter by chapter ----------
+   [chapter, video file, still, [subtitle 1, subtitle 2], still caption, subtitle times] */
+const GKINTRO=[
+ ['ch1','bt_cn2','btgi_cn2',["The security desk, 3 a.m. Ozzie's coffee is still warm. His phone is off the hook.","Somebody signed you in tonight. It's your signature, and you don't remember writing it."],"Every shift starts at the front desk. Sign in."],
+ ['ch2','bt_halls','btgi_w4',["Every clock on the fourth-floor hall says a different time. The windows are open. It's April.","Ozzie says the curtains do this every night. He says it like he's apologizing."],"The tapes are down this hall. So is the draft."],
+ ['ch3','bt_w5','btgi_w5',["The Institute's instruments: tests, scales, a magnifier left on page 417.","Someone's been reading over your shoulder. The page is still warm."],"Every test was built by someone. Read the fine print."],
+ ['ch4','bt_jars','btgi_w1',["The research wing. Every study the Institute ever ran, kept under glass.","One jar is labeled CONTROL GROUP. It's been watched for three years. It's never been opened."],"Somebody has to be the control group. Somebody always is.",[800,3800]],
+ ['ch5','bt_w7','btgi_w7',["The engine room under the Institute. The gears run on averages.","Ozzie says it skipped a beat three years ago, and it's been counting backward since."],"The mean holds everything together. Until one number doesn't."],
+ ['ch6','bt_w8','btgi_w8',["The last stretch of 4th Street, where the lamps stop. The tail of the curve.","Ozzie's flashlight goes out here every night. He keeps walking anyway."],"Nobody ends up out here by accident."],
+ ['d1','bt_w1','btgi_w1',["The Hothouse. Odile keeps every season of a life under glass: Della at one, at two, at five.","One jar is fogged from the inside. Odile says that's normal. Odile says that about everything."],"Forty years of one girl, labeled and kept warm."],
+ ['d2','bt_d2','btgi_w2',["Della's school years, pinned up one gold star at a time.","The train set runs on its own at night. Odile says Della never liked it. Odile kept it anyway."],"Watch what she can do at seven. Then at twelve."],
+ ['d3','bt_d3','btgi_dx5',["The upper floor, where Della grew up and moved out and kept coming back.","The rocking chair moves when nobody's in it. The clock has been stopped at 4:17 for three years."],"Grown up, and still being measured."],
+ ['dv1','bt_w2','btgi_w2',["Della's dollhouse, open on one side like a confession.","Every little chair has been turned to face the glass. Odile swears she didn't touch it."],"Same house. You're on the other side of it now."],
+ ['g1','bt_g','btgi_g',["The Parlor. Madame Corvina's two chairs, an hourglass, and a stack of dead men's notes.","Tonight she channels Carl Rogers. He only answers if you mean it."],"Two chairs. Somebody's always listening from the third."],
+ ['g2','bt_g2','btgi_g',["Corvina's thought machine. Feed it a belief, and it sorts it: thought, feeling, behavior.","Abel feeds it the same one every night. 'It was my fault.'"],"Watch which one he blames."],
+ ['g3','bt_g3','btgi_g',["The card library. Every family that ever sat at Corvina's table has a drawer.","Abel's drawer is the only one that's locked from the inside."],"Every family keeps a drawer it won't open."],
+ ['g4','bt_g4','btgi_g',["The ghost parlor. Two chairs where the sessions used to end.","Rosalind's chair is always warm. Corvina says that's not a ghost. That's grief."],"Termination is planned. Abandonment isn't."],
+ ['cn1','bt_cn1','btgi_cn1',["Dinner at the Parlor. Every place is set. Rosalind's plate is the only clean one.","Corvina asks who sits where. Abel never answers. He just moves the chairs."],"Every family has a seating chart. Someone always drew it."],
+ ['cn2','bt_basins','btgi_dx0',["The washroom under the Parlor. Every basin is full. Every bell jar is fogged.","Corvina says the water rises at 4:17. She says it's been rising for three years."],"Something in here is still under water."],
+ ['m1','bt_w3','btgi_w3',["The Night Market, where the canals hold the city upside down.","Ximena's voice comes off every radio in every stall: 'Caller, you're live.'"],"Down here, the reflection gets to answer first."],
+ ['m2','bt_m2','btgi_w3',["The market street in the rain. The Kim-Duarte stall is the only one still lit.","Halmeoni is still cooking for a family that doesn't come home for dinner anymore."],"The same street from every window. None of them wrong."],
+ ['m3','bt_c1','btgi_dx2',["WGLS, 104.17. Ximena's studio, midnight to six. Every radio is tuned between stations.","The request line lights up at 4:16 every night. Same caller. She sounds like you."],"Stay tuned. Someone out there is listening."],
+ ['cu1','bt_cu1','btgi_w3',["Every window on the block is somebody's whole culture.","Three generations of Kim-Duartes, three windows, three different ideas of home."],"Look for the window the plan left out."],
+ ['e0','bt_w6','btgi_w6',["The Glass Courthouse. Board v. Crane is in session.","Hester Vey is auditing everything. Including you, in the gallery."],"The board is in session. The witness is behind the glass."],
+ ['e1','bt_e1','btgi_cn2',["Hester's desk. A phone, a threat log, and a coffee nobody drank.","A client said a name tonight and said what he'd do to her. The clock's running."],"Off the record is a promise. Know when it breaks."],
+ ['e2','bt_e2','btgi_w6',["The Institute gala. Champagne, a string quartet, and Dr. Silas Crane smiling at everyone.","Nadia is here too. She wasn't invited. Neither were you."],"Every line is a boundary. Some are drawn by law."],
+ ['e3','bt_e3','btgi_w6',["The hearing room. Files, scales, and one record that someone took from the vault.","Hester says the board only knows what someone tells it. Tonight that someone is you."],"The board only knows what someone tells it."],
+ ['n0','bt_dv1','btgi_dx6',["Backstage at the Starlight Lounge. The bulbs come on one by one before every show.","Teddy 'Velvet' Ruiz has worn this mirror out for twenty years. Tonight she's asking it what comes next."],"Every act ends. The good ones plan the next one."],
+ ['c1','bt_c2b','btgi_cn2',["The Starlight Diner, 3 a.m. Dolores rings the bell, pours the coffee, reads your chart.","Booth 4 has had the same order for three years: one black coffee. Nobody drinks it."],"Every shift ends. Every choice keeps a schedule."],
+ ['c2','bt_w4','btgi_w4',["The motel hallway behind the diner. Every door looks the same height from here.","Teddy's room is the only one with the light on. She's packing. Or unpacking."],"Every choice you made is on file. So is every one you didn't."],
+ ['cr1','bt_cr1','btgi_w7',["Dolores's star chart. Six types on a hexagon, twelve signs, one empty house.","She says your chart has a planet she's never seen before. She says it's sitting very still."],"Six types, one hexagon. Find where you fit."],
+ ['en0','bt_w6b','btgi_w6',["The Lyric. Margaux Thorne's stage, set for the Thursday Group: seven members, eight chairs.","Everyone auditions. Everyone wears a mask first."],"Same circle. One more chair than there are people."],
+ ['ens1','bt_w6b','btgi_w6',["Thursday again. Marcus is talking about his boat. Doreen is crying. Benny is leaving.","The eighth chair has moved six inches closer to the booth."],"Groups have stages. So do ghosts."],
+ ['ens2','bt_w6b','btgi_w6',["The last Thursday. Margaux has the ghost light on and the house empty.","She says every group ends. She says someone has to take that eighth chair home."],"Every group ends. Say goodbye properly."],
+ ['rs1','bt_rs1','btgi_dx7',["Camp Tamarack, 1996. Day one. Nine girls, one researcher, one lantern.","Mare's logbook is open on the table. Eight names. The ninth has been scratched out."],"Two cabins, one study. Find the difference."],
+ ['rs2','bt_w7','btgi_w7',["The camp observatory. The girls found north with this, the night the plane didn't come.","The planets are labeled in Sam's handwriting. The last label just says HERE."],"The numbers remember every run. Even the ones you'd take back."],
+ ['as1','bt_w5','btgi_w5',["The field station's test kit: scales, a magnifier, and nine score sheets.","One of them maxed out the test. The researchers wrote 'aggressive tendencies' in the margin."],"Every score needs a key. Check who held it."],
+ ['as2','bt_as2','btgi_w5',["The psychometrician's shelves. Every jar is a test. Every clock is a deadline.","Mare is on the radio: 'They graded us on a curve. Somebody always falls off.'"],"Nobody grades you on how scared you were."]
+];
+(function(){try{for(const [ch,v,still,c,cap,t] of GKINTRO){const k='gk_'+ch;CLIPS[k]={v,t:t||[1000,5200],c};BTCOLD[k]=[still,cap];BTCLIP[ch]=k}}catch(e){}})();
+
+/* ---------- The Archivist's looks in Behind the Glass ----------
+   Same person throughout. In the Hothouse she takes on Della's life stage (Odile keeps mistaking her for Della).
+   Everywhere else she wears something that fits the suite she's in. Drawn over the ballerina, in her local coordinates
+   (feet at 0, torso -44..-29, tutu at -24, head at (1,-51) r7, bun at (-5,-58)). */
+function gkArms(col,sw,air,moving,w){const ax=moving?sw*.6:0;ctx.strokeStyle=col;ctx.lineCap='round';ctx.lineWidth=w||3.6;line(-4,-42,-12-ax*.3,-34+(air?-10:0));line(4,-42,12+ax*.3,-34+(air?-10:0))}
+function gkTorso(col,y1,w1,w2){ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(-w1,-45);ctx.lineTo(w1,-45);ctx.lineTo(w2,y1);ctx.lineTo(-w2,y1);ctx.closePath();ctx.fill()}
+function gkHair(col){ctx.fillStyle=col;ctx.beginPath();ctx.arc(1,-53,7.5,Math.PI*1.02,Math.PI*1.98);ctx.fill();ctx.beginPath();ctx.arc(-5,-58,4.3,0,7);ctx.fill()}
+function gkShoes(col,sw,air,h){if(air)return;ctx.fillStyle=col;rr(sw-2.6,-3-(h||0),7.4,3+(h||0),1.5,col);rr(-sw-2.6,-3-(h||0),7.4,3+(h||0),1.5,col)}
+const GK_LOOKS={
+ /* prologue: the night Archivist. Moss cardigan, lanyard and visitor badge. */
+ 0:{draw(sw,air,mv){gkTorso('#3e5a48',-27,7.5,8.5);gkArms('#3e5a48',sw,air,mv);ctx.strokeStyle='#c8302a';ctx.lineWidth=.9;line(-3,-44,1,-36);line(5,-44,1,-36);rr(-2,-37,6,7,1,'#f4f0e8');rect(-1,-35,4,1,'#3a6ae8')}},
+ /* Hothouse: Della's life, one stage per chapter */
+ d1:{sc:.74,draw(sw,air,mv){gkTorso('#ffd24a',-26,7,9);ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(-1,-36,1.3,0,7);ctx.arc(3,-33,1.3,0,7);ctx.fill();gkShoes('#ffcf3a',sw,air,3);ctx.fillStyle='#3b2420';ctx.beginPath();ctx.arc(-6,-50,2.6,0,7);ctx.arc(8,-50,2.6,0,7);ctx.fill();rect(-7,-52,2,2,'#ff7ac8');rect(7,-52,2,2,'#ff7ac8')}},
+ d2:{sc:.9,draw(sw,air,mv){gkTorso('#4a6ae8',-27,7,8);rect(-7,-31,14,3,'#2a3a8a');ctx.strokeStyle='#8a5a2a';ctx.lineWidth=1.6;line(-5,-45,3,-30);rr(-12,-44,6,12,2,'#c8582a');ctx.strokeStyle='#ff4a8a';ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(1,-53,7.6,Math.PI*1.15,Math.PI*1.85);ctx.stroke();gkShoes('#f4f0e8',sw,air,1)}},
+ d3:{draw(sw,air,mv){gkTorso('#6a8a5a',-20,7,9);rr(-6,-40,12,14,2,'#e8d8b0');rect(-3,-36,6,4,'#c8a070');gkArms('#6a8a5a',sw,air,mv,3);ctx.fillStyle='#4ac87a';ctx.beginPath();ctx.ellipse(12,-34,3,1.6,.5,0,7);ctx.fill()}},
+ dv1:{sc:.97,draw(sw,air,mv){gkHair('#cfc8d0');gkTorso('#9a7a8a',-24,8,9.5);gkArms('#9a7a8a',sw,air,mv,3.8);for(let y=-42;y<-26;y+=4)rect(-.6,y,1.2,1.2,'#f4f0e8');ctx.strokeStyle='rgba(40,30,40,.85)';ctx.lineWidth=.8;ctx.strokeRect(1.5,-53,4,3);ctx.strokeRect(-3.5,-53,4,3)}},
+ /* Parlor: mourning lace and long gloves */
+ 2:{draw(sw,air,mv){gkArms('#14101a',sw,air,mv,3.2);ctx.fillStyle='rgba(20,14,26,.55)';ctx.beginPath();ctx.moveTo(-7,-58);ctx.quadraticCurveTo(1,-66,9,-58);ctx.lineTo(10,-44);ctx.lineTo(-8,-44);ctx.closePath();ctx.fill();ctx.strokeStyle='rgba(255,255,255,.25)';ctx.lineWidth=.5;for(let k=-6;k<9;k+=3)line(k,-60,k+1,-45);ctx.fillStyle='#d8b04a';ctx.beginPath();ctx.arc(0,-41,1.4,0,7);ctx.fill()}},
+ /* Night Market: red bomber and headphones */
+ 3:{draw(sw,air,mv){gkTorso('#d8283a',-28,8.5,9);rect(-9,-30,18,2.5,'#1a1a1a');gkArms('#d8283a',sw,air,mv,4.2);ctx.strokeStyle='#1a1a1a';ctx.lineWidth=1.8;ctx.beginPath();ctx.arc(1,-44,5,Math.PI*.1,Math.PI*.9);ctx.stroke();rr(-5,-45,3,4,1,'#ff4ab8');rr(5,-45,3,4,1,'#ff4ab8')}},
+ /* Courthouse: navy blazer, white collar, gold pin */
+ 4:{draw(sw,air,mv){gkTorso('#1a2a6a',-27,7.5,8.5);ctx.fillStyle='#f4f4f8';ctx.beginPath();ctx.moveTo(-3,-45);ctx.lineTo(0,-39);ctx.lineTo(3,-45);ctx.fill();gkArms('#1a2a6a',sw,air,mv,3.8);ctx.fillStyle='#e8c060';ctx.beginPath();ctx.arc(4,-40,1.3,0,7);ctx.fill();gkShoes('#1a1a1a',sw,air,1)}},
+ /* Starlight: pink satin jacket, rhinestone choker, platforms */
+ 5:{draw(sw,air,mv,t){gkTorso('#ff6ab8',-30,8,8);gkArms('#ff6ab8',sw,air,mv,4);for(let k=-4;k<=5;k+=2){ctx.fillStyle=(k+(t>>3))%4?'#fff':'#bff';ctx.beginPath();ctx.arc(k,-44.5,.9,0,7);ctx.fill()}gkShoes('#ff3a9a',sw,air,5);ctx.fillStyle='rgba(255,255,255,.35)';ctx.fillRect(-6,-43,2,11)}},
+ /* Lyric: the black swan */
+ 6:{draw(sw,air,mv){const tg=ctx.createLinearGradient(0,-31,0,-18);tg.addColorStop(0,'#2a2030');tg.addColorStop(1,'#050307');ctx.fillStyle=tg;ctx.beginPath();ctx.ellipse(0,-24,15.5,5.8,0,0,7);ctx.fill();ctx.beginPath();ctx.ellipse(0,-26,12.5,4.2,0,0,7);ctx.fill();gkTorso('#0a0610',-29,6,4.2);for(let k=-2;k<=2;k++){ctx.fillStyle='#0a0610';ctx.beginPath();ctx.moveTo(-5+k*3,-58);ctx.lineTo(-4+k*3,-65-Math.abs(k));ctx.lineTo(-3+k*3,-58);ctx.fill()}ctx.fillStyle='#ff2a5a';ctx.beginPath();ctx.arc(4,-51,1.4,0,7);ctx.fill()}},
+ /* Camp Tamarack, 1996: orange parka, beanie, snow boots */
+ 7:{draw(sw,air,mv){gkTorso('#e8642a',-24,9,10);rect(-10,-34,20,2,'#c84a1a');gkArms('#e8642a',sw,air,mv,5);ctx.fillStyle='#4a6a8a';ctx.beginPath();ctx.arc(1,-55,7.8,Math.PI,0);ctx.fill();ctx.fillStyle='#f4f0e8';ctx.beginPath();ctx.arc(1,-63,2.4,0,7);ctx.fill();gkShoes('#5a3a24',sw,air,4)}},
+ /* Ward 4: oversized pale cardigan, hospital wristband, grip socks */
+ 8:{draw(sw,air,mv){gkTorso('#b8c8d8',-22,9,10);gkArms('#b8c8d8',sw,air,mv,4.4);ctx.strokeStyle='rgba(90,110,130,.6)';ctx.lineWidth=.7;for(let y=-42;y<-24;y+=3)line(-7,y,7,y);const ax=mv?sw*.6:0;rect(10+ax*.3,-36,4,2,'#f4f4f8');gkShoes('#9ab8d8',sw,air,1)}}
+};
+function gkLook(){try{const C=CHAPTERS[chI]||{};if(!C.id||C.id==='fin'||C.id==='board')return null;if(GK_LOOKS[C.id])return GK_LOOKS[C.id];const w=gkWingOf(C);return w===1?null:GK_LOOKS[w]||null}catch(e){return null}}
 
 for(const k in GK_CALLERS)ARC[GK_CALLERS[k].who]=GK_CALLERS[k].arc;
 /*GK-END*/
