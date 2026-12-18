@@ -117,7 +117,7 @@ h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;margin:0
 <div id="cold" hidden><div id="cdimg"></div><div class="cdbar t"></div><div class="cdbar b"></div><div class="cdtxt"><p id="cdprev"></p><p id="cdn"></p><h2 id="cdt"></h2><p id="cdl"></p><p id="cdgo">tap to begin</p><button id="cdclip" hidden>▶ watch the story so far</button></div></div>
 <div id="clip" hidden><video id="clipv" playsinline preload="none"></video><div id="clipcap"></div><p id="clipskip">tap to skip</p></div>
 <div id="cine" hidden><div class="cnbar t"></div><div class="cnbar b"></div><div class="cntxt"><p id="cnroom"></p><p id="cntext"></p><p id="cngo">tap to continue</p></div></div>
-<div id="pm" hidden><div class="pmbox"><h2 id="pmt">Paused</h2><p class="pmg" id="pmg"></p><div class="pmgrid"><button class="btn main" id="pmRes">Resume</button><button class="btn" id="pmLog">Story so far</button><button class="btn" id="pmCard">This room's intro</button><button class="btn" id="pmHint">Hint</button><button class="btn" id="pmFiles">Case files</button><button class="btn" id="pmStuck">I'm stuck, move me</button><button class="btn" id="pmRestart">Restart this room</button><button class="btn" id="pmRestartCh">Restart this chapter</button><button class="btn" id="pmSkip">Skip this room</button><button class="btn" id="pmSave">Back up my save</button></div><div id="pmlog"></div></div></div>
+<div id="pm" hidden><div class="pmbox"><h2 id="pmt">Paused</h2><p class="pmg" id="pmg"></p><div class="pmgrid"><button class="btn main" id="pmRes">Resume</button><button class="btn" id="pmLog">Story so far</button><button class="btn" id="pmCard">This room's intro</button><button class="btn" id="pmHint">Hint</button><button class="btn" id="pmFiles">Case files</button><button class="btn" id="pmStuck">I'm stuck, move me</button><button class="btn" id="pmRestart">Restart this room</button><button class="btn" id="pmRestartCh">Restart this chapter</button><button class="btn" id="pmResetTx">Reset Glass texts</button><button class="btn" id="pmSkip">Skip this room</button><button class="btn" id="pmSave">Back up my save</button></div><div id="pmlog"></div></div></div>
 <div id="card"></div>
 <div id="nameask" hidden><div class="nmbox"><p class="nmq">Before the Institute opens its doors: what's your name?</p><p class="nmh">It stays only on this phone. The story will use it.</p><input id="nmIn" maxlength="24" autocomplete="off" placeholder="Your first name"><div class="nmrow"><button class="btn main" id="nmGo">Enter</button><button class="btn" id="nmSkip">Leave it blank</button></div></div></div>
 <div id="zoom" hidden><div id="zim"></div><div class="zpanel"><p id="zcap"></p><p id="zq"></p><div id="zo"></div><p id="zfb"></p></div><button class="btn" id="zX">Step back</button></div>
@@ -373,7 +373,7 @@ details.say{margin-top:8px;border:1px dashed rgba(214,51,108,.6);border-radius:1
 <div id="settings" class="ov" hidden>
   <div class="jtop"><h2>Settings</h2><button class="btn" id="sSkip">Skip this room</button><button class="btn" id="sClose">Done</button></div>
   <div id="slist"></div>
-  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 164</span></div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 165</span></div>
 </div>
 <div id="rotate" class="ov" hidden>
   <svg viewBox="0 0 48 48"><rect x="15" y="6" width="18" height="36" rx="3"/><path d="M22 37h4"/></svg>
@@ -9636,7 +9636,7 @@ setInterval(()=>{try{const g=$('spGaze'),r=$('spReset');if(!g||!r)return;const o
 /* ===================== BOOTH 4 OBSERVER ROOMS (Behind the Glass only)
    16 rooms, 2 per CPCE wing. You are in the booth: a console at the bottom, a one-way window into the wing's room.
    Each room: a booth task you do with the console -> it opens one question card -> 3 rounds -> the booth door unlocks. */
-const B4X=360,B4Y=84,B4W=780;function B4H(){return FLOOR-B4Y-150}
+const B4X=360,B4Y=132,B4W=780;function B4H(){return FLOOR-B4Y-150}
 function b4Box(t,x,y,w,txt,col){rr(x-w/2,y-16,w,24,5,'rgba(10,12,16,.86)');ctx.strokeStyle=col||'rgba(160,230,255,.5)';ctx.lineWidth=1.5;ctx.strokeRect(x-w/2+.5,y-15.5,w-1,23);sign(x,y+1,txt,9,col||'#cfe8f2')}
 function b4Key(x,lab,on,col){rr(x-26,FLOOR-96,52,30,6,on?(col||'#9be7b0'):'#2a2e36');ctx.strokeStyle='rgba(255,255,255,.25)';ctx.strokeRect(x-25.5,FLOOR-95.5,51,29);sign(x,FLOOR-76,lab,8,on?'#10141a':'#e8e0d0')}
 function b4Room(C,S){const Q=C.qs;return spRoom(Object.assign({art:'b_x_supervision',dim:.62,w:1500,b4:C.b4||'The glass only works one way. She checked twice.'},C),Object.assign({},S,{
@@ -9649,7 +9649,7 @@ function b4Room(C,S){const Q=C.qs;return spRoom(Object.assign({art:'b_x_supervis
     sign(B4X+B4W-60,B4Y+H2+8,'BOOTH 4 · ONE-WAY',8,'rgba(160,230,255,.6)');rr(300,F-62,920,62,4,'#2a2420');rect(300,F-62,920,4,'#4a3c30');
     for(let i=0;i<Q.length;i++)rr(312+i*22,F-52,14,8,2,i<this.k?'#9be7b0':'rgba(255,255,255,.15)');S.mid.call(this,t);
     if(this.pend){glowDot(1180,F-90,26,'rgba(255,209,102,.5)');b4Key(1180,'LOG IT',1,'#ffd166')}
-    if(this.k>=Q.length){rr(1300,F-130,56,130,4,'#2f8a4a');sign(1328,F-140,'OUT',9,'#9be7b0')}spFlakesDraw(this.fx)},
+    if(this.k>=Q.length){rr(1300,F-130,56,130,4,'#2f8a4a');sign(1328,F-140,'OUT',9,'#9be7b0')}spFlakesDraw(this.fx);if(C.ttl)tb(cam+W/2-60,68,520,NMX(C.ttl),9,'#ffd166');const tip=(C.hints||[])[0];if(tip)tb(cam+W/2-60,100,660,NMX(tip),8,'#cfe8ff')},
   update(){S.update&&S.update.call(this);if(this.k>=Q.length&&P.x>1250&&P.on)this.solve()},
   ok1(){this.pend=1;try{sfx('typebell')}catch(e){}ripple(750,B4Y+B4H()/2,'155,231,176');spFlakes(this.fx,750,B4Y+40,'#bfefff',10);this.ask()},
   ask(){spSeq(C.head||'BOOTH 4 LOG',[Q[this.k]],0,()=>{this.pend=0;this.k++;S.next&&S.next.call(this);if(this.k>=Q.length)setTimeout(()=>{if(room===this){think('The booth door clicks. Logged, signed, filed.',4000);try{sndPlay('fx-reelff.mp3',AU.fx,.7)}catch(e){}}},2600)})}}))}
@@ -10220,7 +10220,8 @@ function pmClose(){$('pm').hidden=true;paused=false}
 $('bPause').onclick=pmOpen;$('pmRes').onclick=pmClose;
 $('pmLog').onclick=()=>{const L=(save.slog||[]).slice().reverse();const el=$('pmlog');el.style.display=el.style.display==='block'?'none':'block';el.innerHTML=L.length?L.map(x=>`<p class="${x.c}">${String(x.t).replace(/</g,'&lt;')}</p>`).join(''):'<p>Nothing yet.</p>'};
 $('pmCard').onclick=()=>{const ct=room&&(room.card||DCARDS[room.name]);pmClose();if(ct)card(NMX(ct))};
-$('pmRestartCh').onclick=e=>{const b=e.currentTarget;if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Tap again: restart from the top';setTimeout(()=>{delete b.dataset.arm;b.textContent='Restart this chapter'},3500);return}delete b.dataset.arm;b.textContent='Restart this chapter';pmClose();P.carry=null;const c=chI;fadeTo(()=>startChapter(c,0,true))};
+$('pmResetTx').onclick=e=>{const b=e.currentTarget;if(!SV){think('This resets Behind the Glass texts. Switch to Behind the Glass first.',3000);return}if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Tap again: clear all Glass texts';setTimeout(()=>{delete b.dataset.arm;b.textContent='Reset Glass texts'},3500);return}delete b.dataset.arm;b.textContent='Reset Glass texts';try{const sv=save.sv=save.sv||{found:{},gate:{}};sv.ph={};sv.phR={};sv.phCh={};save.msgs=(save.msgs||[]).filter(o=>o.r!=='b');if(save.calls2)save.calls2=save.calls2.filter(o=>o.r!=='b');if(save.ur)Object.keys(save.ur).forEach(k=>{if(k.startsWith('b|'))delete save.ur[k]});save.unread=0;try{phoneBadge(0)}catch(_){}persist();think('Glass texts cleared. They will arrive fresh as you play.',3200)}catch(_){}};
+$('pmRestartCh').onclick=e=>{const b=e.currentTarget;if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Tap again: restart from the top';setTimeout(()=>{delete b.dataset.arm;b.textContent='Restart this chapter'},3500);return}delete b.dataset.arm;b.textContent='Restart this chapter';pmClose();P.carry=null;const c=chI;try{gkResetChTexts(c)}catch(e){}fadeTo(()=>startChapter(c,0,true))};
 $('pmRestart').onclick=()=>{pmClose();try{delete save.run['ev_'+room.name]}catch(e){}P.carry=null;respawn(room.spawn);fadeTo(()=>loadRoom(ri))};
 $('pmStuck').onclick=()=>{pmClose();try{stuckNow()}catch(e){}};$('pmHint').onclick=()=>{pmClose();hint()};$('pmFiles').onclick=()=>{$('pm').hidden=true;toggleJournal(true)};$('pmSkip').onclick=()=>{$('pm').hidden=true;$('skip').hidden=false;paused=true};
 
@@ -10261,7 +10262,7 @@ function drawRoom(t){
   if(!room.toy){ctx.fillStyle='rgba(110,125,128,.12)';ctx.fillRect(0,0,W,H)}
   obsBg(t);ctx.save();ctx.translate(-cam,0);npcBase=mode==='play'?ctx.getTransform():null;npcRec=npcBase?[]:null;room.mid&&room.mid(t);propDraw(t);
   if(room.n&&room.n.on&&!(room.n.delay>0))drawOrderly(room.n,t);
-  if(room.pflip){ctx.save();ctx.translate(0,2*P.y+58);ctx.scale(1,-1)}if(room.noplayer){}else if(room.colef){if(P.on){ctx.fillStyle='rgba(0,0,0,.4)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawCole(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.mira){if(P.on){ctx.fillStyle='rgba(30,20,40,.25)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawMira(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.balle){if(P.on){ctx.fillStyle='rgba(30,12,24,.28)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawBallerina(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.remy){if(P.on){ctx.fillStyle='rgba(30,12,24,.25)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawRemy(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.dsm){if(P.on){ctx.fillStyle='rgba(0,0,0,.4)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawHale(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.possess){drawJune(room.jx-11,FLOOR-58,1,0,false,false);drawHelmet(room.jx+1,FLOOR-62);drawSpec(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.ens){if(P.on){ctx.fillStyle='rgba(0,0,0,.4)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawJuno(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.nite){if(P.on){ctx.fillStyle='rgba(0,0,0,.4)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawCole(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.eth){if(P.on){ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawSloane(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.mv){if(P.on){ctx.fillStyle='rgba(30,20,40,.25)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawMira(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.gospel){if(P.on){ctx.fillStyle='rgba(30,12,24,.25)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawRemy(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.toy){if(P.on){ctx.fillStyle='rgba(30,12,24,.28)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawBallerina(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else drawJune(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on);if(room.pflip)ctx.restore();
+  if(room.pflip){ctx.save();ctx.translate(0,2*P.y+58);ctx.scale(1,-1)}if(room.noplayer){}else if(SV&&!room.possess){if(P.on){ctx.fillStyle='rgba(30,12,24,.28)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawBallerina(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.colef){if(P.on){ctx.fillStyle='rgba(0,0,0,.4)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawCole(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.mira){if(P.on){ctx.fillStyle='rgba(30,20,40,.25)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawMira(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.balle){if(P.on){ctx.fillStyle='rgba(30,12,24,.28)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawBallerina(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.remy){if(P.on){ctx.fillStyle='rgba(30,12,24,.25)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawRemy(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.dsm){if(P.on){ctx.fillStyle='rgba(0,0,0,.4)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawHale(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.possess){drawJune(room.jx-11,FLOOR-58,1,0,false,false);drawHelmet(room.jx+1,FLOOR-62);drawSpec(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.ens){if(P.on){ctx.fillStyle='rgba(0,0,0,.4)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawJuno(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.nite){if(P.on){ctx.fillStyle='rgba(0,0,0,.4)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawCole(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.eth){if(P.on){ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawSloane(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.mv){if(P.on){ctx.fillStyle='rgba(30,20,40,.25)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawMira(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.gospel){if(P.on){ctx.fillStyle='rgba(30,12,24,.25)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawRemy(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else if(room.toy){if(P.on){ctx.fillStyle='rgba(30,12,24,.28)';ctx.beginPath();ctx.ellipse(P.x+11,P.y+58,14,3.5,0,0,7);ctx.fill()}drawBallerina(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on)}else drawJune(P.x,P.y,P.face,P.step,!!P.vx&&P.on,!P.on);if(room.pflip)ctx.restore();
   if(trail.length>10&&((chI===3&&save.run.jFree&&room.name!=='blind')||(chI===4&&!(room.name==='core'&&P.x>950))||(chI===5&&(save.jSaved||save.run.jFound)))){const q=trail[0];drawJ41(q.x-38*q.f,q.y,q.f,q.s,q.m,q.a,.7)}
   if(P.carry){if(P.carry.label)drawTag(P.x+11,P.y-12,P.carry.label,'rgba(255,232,180,.97)')}
   room.front&&room.front(t);if(npcRec){npcList=npcRec;npcRec=null}try{npcTick();npcDraw()}catch(e){}svDraw(t);try{svPropsDraw(t);svSessDraw(t)}catch(e){}svQDraw(t);evDraw(t);rareDraw(t);ripDraw();
@@ -10667,15 +10668,16 @@ const BTGM={
   mid(R,t){rect(220,FLOOR-8,60,8,R.pal[1]);ctx.strokeStyle=R.pal[1];ctx.globalAlpha=.4;ctx.lineWidth=2;ctx.strokeRect(760-3,40,6,FLOOR-40);ctx.globalAlpha=1},
   front(R,t){for(let j=0;j<4;j++){const x=this.pos(R,j),sx=Math.cos(Math.PI*(1-R.fa));ctx.save();ctx.translate(x,0);ctx.scale(Math.abs(sx)<.08?.08*Math.sign(sx||1):sx,1);btgPlate(0,FLOOR-170,180,R.opt(j),R.pal[1]);ctx.restore();rect(x-3,FLOOR-140,6,140,'rgba(40,44,50,.8)')}}},
  /* 5. PRISM SPLIT: crank the prism; only the lit door opens. */
- prism:{w:1400,tip:'Turn the crank to aim the prism. Only the door the light falls on will open.',X:[640,830,1020,1210],
+ prism:{w:1400,tip:'Tap a door to swing the light onto it (or turn the crank). Tap the lit door again to choose that answer.',X:[640,830,1020,1210],
   init(R){R.k=R.k||0;R.aim=R.aim==null?this.X[R.k]:R.aim},
-  items(R){return[{x:300,y:FLOOR-70,keep:1,act:()=>{R.k=(R.k+1)%4;sfx('lever')}},...this.X.map((x,j)=>({x,y:FLOOR-90,act:()=>{if(R.k!==j||Math.abs(R.aim-x)>10){think('Dark. The light isn\'t on this door.',2200);return}R.pick(j)}}))]},
+  items(R){return[{x:300,y:FLOOR-70,keep:1,act:()=>{R.k=(R.k+1)%4;sfx('lever')}},...this.X.map((x,j)=>({x,y:FLOOR-90,act:()=>{if(R.k!==j){R.k=j;try{sfx('lever')}catch(e){}think('The prism swings toward this door. Tap again once the light lands to choose it.',2400);return}if(Math.abs(R.aim-x)>10){return}R.pick(j)}}))]},
   update(R){R.aim+=(this.X[R.k]-R.aim)*.08},
-  mid(R,t){const F=FLOOR;rect(290,F-60,20,60,'#3a3f44');ctx.fillStyle='#bfe8ff';ctx.beginPath();ctx.moveTo(420,60);ctx.lineTo(446,104);ctx.lineTo(394,104);ctx.closePath();ctx.fill();
-   const cols=['#ff5a5a','#ffb347','#ffe066','#7be37b','#5ab4ff','#b57bff'];cols.forEach((c,i)=>{ctx.strokeStyle=c;ctx.globalAlpha=.35;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(420,96);ctx.lineTo(R.aim-30+i*12,F-150);ctx.stroke()});ctx.globalAlpha=1;
-   ctx.fillStyle=R.pal[1]+'55';ctx.beginPath();ctx.moveTo(420,96);ctx.lineTo(R.aim-40,F);ctx.lineTo(R.aim+40,F);ctx.closePath();ctx.fill();
-   this.X.forEach((x,j)=>{const lit=Math.abs(R.aim-x)<12;rect(x-45,F-150,90,150,lit?'#3c4a44':'#1b1f23');ctx.strokeStyle=lit?R.pal[1]:'#444';ctx.lineWidth=3;ctx.strokeRect(x-45,F-150,90,150);if(lit)glowDot(x,F-75,60,R.pal[1]+'55')})},
-  front(R,t){this.X.forEach((x,j)=>btgPlate(x,FLOOR-200,175,R.opt(j),R.pal[1],Math.abs(R.aim-x)<12?1:.55))}},
+  mid(R,t){const F=FLOOR;rect(296,F-70,8,70,'#5a6068');ctx.save();ctx.translate(300,F-78);ctx.rotate(t*.02+R.k*1.57);ctx.strokeStyle='#d8e4ec';ctx.lineWidth=4;ctx.beginPath();ctx.arc(0,0,18,0,7);ctx.stroke();for(let a=0;a<4;a++){ctx.rotate(1.57);rect(-2,0,4,18,'#d8e4ec')}rr(14,-4,16,8,3,'#ffd24a');ctx.restore();tp(300,F-112,'CRANK · AIMS THE LIGHT',7,'#ffe7a0');
+   ctx.fillStyle='#bfe8ff';ctx.beginPath();ctx.moveTo(420,60);ctx.lineTo(446,104);ctx.lineTo(394,104);ctx.closePath();ctx.fill();glowDot(420,90,40,'rgba(190,232,255,.5)');
+   const cols=['#ff5a5a','#ffb347','#ffe066','#7be37b','#5ab4ff','#b57bff'];cols.forEach((c,i)=>{ctx.strokeStyle=c;ctx.globalAlpha=.55;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(420,96);ctx.lineTo(R.aim-30+i*12,F-212);ctx.stroke()});ctx.globalAlpha=1;
+   ctx.fillStyle='rgba(255,250,220,.16)';ctx.beginPath();ctx.moveTo(420,96);ctx.lineTo(R.aim-40,F);ctx.lineTo(R.aim+40,F);ctx.closePath();ctx.fill();glowDot(R.aim,F-212,80,'rgba(255,250,210,.45)');
+   this.X.forEach((x,j)=>{const lit=Math.abs(R.aim-x)<12;rect(x-45,F-150,90,150,lit?'#4c5a54':'#2b3035');ctx.strokeStyle=lit?'#fff4c0':'#6a7078';ctx.lineWidth=3;ctx.strokeRect(x-45,F-150,90,150);if(lit){glowDot(x,F-75,60,'rgba(255,244,192,.35)');tp(x,F-160,'LIT · TAP TO CHOOSE',6,'#fff4c0')}else if(R.k===j)tp(x,F-160,'TURNING…',6,'#bfe8ff')})},
+  front(R,t){this.X.forEach((x,j)=>{const lit=Math.abs(R.aim-x)<12;if(lit){ctx.save();ctx.strokeStyle='#fff4c0';ctx.lineWidth=3;ctx.shadowColor='#fff4c0';ctx.shadowBlur=16;ctx.strokeRect(x-92,FLOOR-226,184,52);ctx.restore()}btgPlate(x,FLOOR-200,175,R.opt(j),lit?'#fff4c0':R.pal[1],lit?1:.85)})}},
  /* 6. WIND TUNNEL: the lever picks a vent; ride the updraft to that ledge. */
  wind:{w:1500,tip:'The lever switches which vent is blowing. Stand over it and ride the updraft, then step onto the ledge and choose.',VX:[360,620,880,1140],
   init(R){R.k=R.k||0},
@@ -11591,11 +11593,11 @@ function gkRoom(D){const C={name:D.name,w:D.w||1300,c0:D.c0||'#1a1420',c1:D.c1||
  movers(){const M=GKM[D.mech];return M&&M.movers&&!this.done?M.movers(this)||[]:[]},
  update(){const M=GKM[D.mech];if(this.wait>0){this.wait--;if(this.wait===0&&this.adv){this.adv=0;this.k++;if(this.k>=this.RS.length){this.done=1;try{sfx('stinger')}catch(e){}if(D.close)think(D.close,8000);setTimeout(()=>{if(room===this)this.seal()},1800)}else gkStart(this)}}
   if(!this.done&&M&&M.update)M.update(this)},
- mid(t){const B=GKBG[D.bg];try{if(B)B(this,t,D.v||0)}catch(e){}const PP=typeof GKPROPS!=='undefined'&&GKPROPS[D.name];try{if(PP&&PP.props)PP.props(this,t)}catch(e){}const M=GKM[D.mech];try{if(M&&M.draw)M.draw(this,t)}catch(e){}
+ mid(t){const B=GKBG[D.bg];try{if(B)B(this,t,D.v||0)}catch(e){}const PP=typeof GKPROPS!=='undefined'&&GKPROPS[D.name];try{if(PP&&PP.props)PP.props(this,t)}catch(e){}const M=GKM[D.mech];try{if(M&&M.draw)M.draw(this,t)}catch(e){}try{if(typeof gkMind==='function')gkMind(this,t)}catch(e){}
   if(!this.done&&this.r&&!this.wait&&!S&&!paused){const M2=GKM[D.mech];glBan(M2&&M2.label?M2.label(this):gkCurLabel(this),D.ban||'#7a3a6a',48)}if(this.done&&!this.solved())sign(this.w/2,120,'· · ·',20,'rgba(255,255,255,.5)')}};
  const R=glR(C);R.gk=1;R.svNoLabel=1;return R}
 /* chapter assembly: Glass replay rooms (Outlier puzzles in the same places) are replaced by the chapter's Glass Kit rooms */
-function gkCompose(c,rooms){const L=GKR[c.id];if(!L||!L.length)return rooms;const own=c.rooms||[],keep=rooms.filter(r=>r&&!r.svr&&(r.btg||!own.includes(r))),head=keep[0]&&keep[0].btg?[keep[0]]:[],rest=keep.slice(head.length),out=[...head];
+function gkCompose(c,rooms){const L=GKR[c.id];if(!L||!L.length)return rooms;const own=c.rooms||[],keep=rooms.filter(r=>r&&!r.svr&&(r.btg||!own.includes(r))),head=keep[0]&&keep[0].btg?[keep[0]]:[],_sc=(head[0]&&typeof gkStoryCard==='function')?(head[0].card=gkStoryCard(c)||head[0].card):0,rest=keep.slice(head.length),out=[...head];
  const n=Math.max(L.length,rest.length);for(let i=0;i<n;i++){if(L[i])out.push(L[i]);if(rest[i])out.push(rest[i])}return out}
 /* chapter end: an animated scene for each Glass chapter */
 function drawGkEnd(t){const c=CHAPTERS[chI],E=GKEND[c.id];save.sv=save.sv||{found:{},gate:{}};if(endT===1){save.sv.ends=save.sv.ends||{};save.sv.ends[c.id]=1;persist()}
@@ -14640,6 +14642,236 @@ function gkTxtFix(R){const L=GKTXT[R&&R.name];if(!L||(R.cfg&&R.cfg._tx))return;c
  const walk=(o,d)=>{if(d>5||!o)return;for(const k in o){const v=o[k];if(typeof v==='string')o[k]=fix(v);else if(v&&typeof v==='object'&&k!=='rounds_')walk(v,d+1)}};
  try{if(R.cfg){walk(R.cfg,0);R.cfg._tx=1}if(typeof R.card==='string')R.card=fix(R.card);(R.th||[]).forEach(o=>{if(o&&typeof o.t==='string')o.t=fix(o.t)});if(R._so)walk(R._so,0)}catch(e){}}
 try{window.__gk={GKM,GKR,GKBG}}catch(e){}
+
+/* ---------- Thought bubbles: the person standing in a Glass room thinks out loud (silent, not voiced) ---------- */
+const GKMIND={
+ 0:["Forty years on this desk. Same coffee. Same 3 a.m.","She signed in again. Doesn't remember. They never do.","Floor 4's lights came on by themselves. Again.","Reliable isn't the same as right. Ask my ex-wife.","Every study needs a control group. Somebody's always the control.","Don't look at the clock, kid. It's looking at you.","I've seen people walk up those stairs and come down different.","The mean holds the building up. The outliers hold it together.","I should've retired in '09. Somebody has to watch the watchers.","She's closer this year. Closer than last."],
+ 1:["Della at two: object permanence. Della at forty: none.","Assimilate, accommodate. I've been accommodating her absence for three years.","She has her mother's hands. I measured them.","Secure base. I was supposed to be the secure base.","Formal operations, they said. She could think about thinking. She thought about leaving.","Water the seedlings. Don't think about the jar with the fog in it.","Every spring, a new measurement. Every spring, a little less of her.","Erikson was right. At my age, it's integrity or despair. I'm still deciding.","She looks just like Della did at that age. Doesn't she? Doesn't she?","Conservation: the amount doesn't change when you pour it somewhere new. Grief doesn't either."],
+ 2:["Rogers says genuine. I say a good fog machine.","Abel tips well. Guilt always tips well.","Freud would call this a cigar. Freud would be lying.","The dead don't need me. The living pay for them.","Empty chair. Rosalind's favorite trick. My favorite too.","Unconditional positive regard. Conditional on the check clearing.","If she stops watching, who'll keep the room from flooding?","Every widower thinks he's the first. Universality, darling.","Adler would ask who's the baby of this family. It's me. It's always me.","Transference is just love with a forwarding address."],
+ 3:["Caller, you're live. Caller, you're always live.","Halmeoni's still cooking for four. Two come home.","Etic, emic. Inside, outside. She's always on the other side of the glass.","Every window on this block is a whole country.","Bea says she's not a phase. I believe her. Her grandmother's catching up.","Microaggressions don't feel micro at 2 a.m.","Broach it. Name it. Then shut up and listen.","My mother's accent comes back when I'm tired. I'm always tired.","The 4:16 caller sounds like her. I'm not saying it on air.","Integration. Keep the recipes, change the music."],
+ 4:["Everyone is guilty of something, sweetheart. The code just tells you which.","Five years. Not two. Five.","Confidentiality is a promise with an exit door.","Consult, document, consult again.","Crane thinks charm is a defense. Charm is Exhibit A.","Duty to warn. Duty to protect. Duty to stop lying to yourself.","The gallery glass fogs when she breathes. She doesn't know I can see that.","Informed consent isn't a signature. It's a conversation.","A boundary crossing becomes a violation the moment it serves you.","Who audits the auditor? Nobody. That's the problem."],
+ 5:["Coffee's on. Booth 4's cup has been cold for three years.","Mercury's retrograde, sugar. So's your career.","Holland would call me Social. My feet would call me Realistic.","Teddy's packing again. Or unpacking. Same suitcase.","Circumscription. I ruled out astronaut at eight.","Every trucker at this counter is between something and something.","Self-efficacy is ordering the pie you actually want.","The jukebox only plays one song after midnight.","Planned happenstance. Fancy words for 'I got lost and liked it.'","She keeps reading the menu. Never orders."],
+ 6:["From the top. Again. Again.","Seven chairs, eight people. Someone always counts wrong.","Storming is just forming with the lights on.","Perfect is nothing. It feels like nothing.","Doreen will cry by minute six. Marcus will talk by minute seven.","Every group has a scapegoat. Ours is a chair.","Role reversal: let them play me. They'd hate it.","Cohesion is an applause sound effect. Don't trust it.","The ghost light stays on so nobody falls into the pit.","She'd be a good understudy. She already knows all the lines."],
+ 7:["Day nineteen. Log it anyway.","Eight names in the report. Nine in the snow.","History. Maturation. Testing. We had all three in a week.","Sam always hit the ceiling of every test we gave her.","Debrief them, they said. Debrief nineteen days of hunger.","The radio clicks at 4:17. I don't answer anymore.","N equals nine. Then n equals eight. Then n equals me.","Regression to the mean, my ass. Some kids just get better.","Informed consent at sixteen is a signature and a prayer.","She keeps turning back at the glass. Sam keeps waiting."],
+ 8:["Count the tiles. Count them again.","Nurse Hollis checks the locks. Felix checks Nurse Hollis.","Two weeks of nothing. That's a diagnosis, not a mood.","The voices aren't real. The fear is.","I'm not sick. I'm on a streak.","Same ward, new wristband. Mine had a name already.","Booth 3 sees everything. She used to sit where you're sitting.","Criteria aren't a person. Write the person anyway.","If I stop counting, someone gets hurt. That's the lie OCD tells.","The window's open. Nobody's gone through it in three years."]
+};
+function gkMind(R,t){if(!SV||!R||!R.gk)return;const C=CHAPTERS[chI]||{},L=GKMIND[gkWingOf(C)];if(!L)return;const kx=255;if(Math.abs(gkPx()-kx)>620)return;
+ let h=0;for(const ch of R.name)h=(h*31+ch.charCodeAt(0))>>>0;const cyc=540,ph=(T+h%cyc)%cyc,idx=(Math.floor((T+h%cyc)/cyc)+h)%L.length;if(ph>470)return;const a=Math.min(1,ph/40,(470-ph)/40);if(a<=0)return;
+ const txt=L[idx],bx=kx-30,by=FLOOR-178;ctx.save();ctx.globalAlpha=a*.95;ctx.font="italic 600 11px 'Cormorant Garamond',Georgia,serif";const lines=gkWrap(txt,170);const bw=196,bh=lines.length*14+14;
+ ctx.fillStyle='rgba(250,246,255,.94)';ctx.strokeStyle='rgba(120,90,140,.55)';ctx.lineWidth=1.2;ctx.beginPath();if(ctx.roundRect)ctx.roundRect(bx-bw/2,by-bh,bw,bh,12);else ctx.rect(bx-bw/2,by-bh,bw,bh);ctx.fill();ctx.stroke();
+ [[bx+12,by+8,5],[bx+20,by+18,3.2],[bx+26,by+26,2]].forEach(([x,y,r])=>{ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();ctx.stroke()});
+ ctx.fillStyle='#3a2448';ctx.textAlign='center';lines.forEach((l,i)=>ctx.fillText(l,bx,by-bh+17+i*14));ctx.restore()}
+
+/* ---------- Story beat at the top of each chapter: who, what's happening tonight, and why you look the way you do ---------- */
+const GKLOOKWHY={
+ 0:"You're in the night Archivist's moss cardigan with a visitor badge. Ozzie says the staff badges stopped printing your name three years ago.",
+ 1:"In the Hothouse you look like Della at whatever age the tape is on. Odile keeps calling you by her name. The mirror doesn't argue.",
+ 2:"Corvina makes everyone at her table wear mourning black and gloves. 'The dead talk to people who dress for them, darling.'",
+ 3:"Ximena lent you her spare studio jacket and headphones. On her frequency, you can hear every caller.",
+ 4:"Hester dressed you as a witness: navy, collar, pin. 'You'll be called, sweetheart. Everyone is.'",
+ 5:"Teddy put you in her opening-act satin and platforms. 'If they're going to stare, give them a reason, babe.'",
+ 6:"Margaux put you in the understudy's black swan costume. Someone always has to be ready to go on.",
+ 7:"Mare's tapes run cold. You're in a 1996 Camp Tamarack parka. There's a number 9 stitched inside the collar.",
+ 8:"Ward 4 issues a cardigan and a wristband at the door. Yours was already printed."
+};
+const GKSTORY={
+ ch1:"SHIFT 04 · You're the night Archivist at the Hollow Glass Institute on 4th Street, the last week before it closes on April 17. Ozzie, the night guard, signs you in. Your job: score 8 sealed tapes from Floor 4. Something keeps texting you as 'Dispatch.'",
+ ch2:"SHIFT 04 · The tape archive. Every reel on Floor 4 was recorded behind one-way glass. Ozzie keeps the ferns watered and the clocks wrong. Dispatch says the tapes have to be scored in order.",
+ ch3:"SHIFT 04 · The instrument room, where the Institute built its tests. Ozzie's ex-wife used to read the inkblots. Somebody left a magnifier on page 417.",
+ ch4:"SHIFT 04 · The research wing. Forty years of studies under glass. One jar is labeled CONTROL GROUP and has never been opened. Ozzie won't say who's in it.",
+ ch5:"SHIFT 04 · The engine room under the Institute, where the numbers run. Dispatch is getting specific: it knows what you had for dinner.",
+ ch6:"SHIFT 04 · The end of 4th Street, past the last lamp. Ozzie walks you out to the tail of the curve. He says only one lift still goes all the way to Floor 4.",
+ d1:"TAPE 1 · THE HOTHOUSE · Dr. Odile Pell has followed one girl, Della Calloway, for forty years, measuring every season of her life under glass. Tonight's tape: Della's first years. Odile calls you 'petal.'",
+ d2:"TAPE 1 · THE HOTHOUSE · Della's school years. Odile kept every gold star and every report card. The toy train still runs at night. Odile has started calling you Della.",
+ d3:"TAPE 1 · THE HOTHOUSE · Della grows up, moves out, comes back. Her mother is fading. The clock in the attic stopped at 4:17 three years ago.",
+ dv1:"TAPE 1 · THE HOTHOUSE · Three years ago Della stopped coming. Her file has no last page. Tonight Odile opens the dollhouse, and every little chair is facing the glass.",
+ g1:"TAPE 2 · THE PARLOR · Madame Corvina 'channels' dead theorists for paying clients. Her regular, Abel, is a widower who comes every night to speak to his wife, Rosalind.",
+ g2:"TAPE 2 · THE PARLOR · Corvina's thought machine sorts beliefs into thoughts, feelings and behavior. Abel feeds it the same one every night: 'It was my fault.'",
+ g3:"TAPE 2 · THE PARLOR · The basement, where the old theories are kept: defenses, birth order, family systems. Corvina's secret is down here too.",
+ g4:"TAPE 2 · THE PARLOR · The last sessions. Rosalind's chair is always warm. Abel has to decide whether to let her go.",
+ cn1:"TAPE 2 · THE PARLOR · Dinner at the Parlor. Every place is set. Corvina asks who sits where. Abel moves the chairs.",
+ cn2:"TAPE 2 · THE PARLOR · Under the Parlor, the water rises at 4:17. Corvina admits what she is, and asks what you're afraid of.",
+ m1:"TAPE 3 · THE NIGHT MARKET · Ximena Vargas hosts the overnight radio show from a booth above the market. The Kim-Duarte family runs the stall below: Halmeoni, her son, and her granddaughter Bea.",
+ m2:"TAPE 3 · THE NIGHT MARKET · Three generations, three ideas of home. Bea brought home a girlfriend. Halmeoni is still cooking for a family that doesn't come home for dinner.",
+ m3:"TAPE 3 · THE NIGHT MARKET · Ximena's studio, midnight to six. The request line lights up at 4:16 every night: the same caller, studying for something. She sounds like you.",
+ cu1:"TAPE 3 · THE NIGHT MARKET · Every window on the block is someone's whole culture. Tonight the family has to decide what to keep.",
+ e0:"TAPE 4 · THE GLASS COURTHOUSE · Board v. Crane is in session. Dr. Silas Crane, a charming counselor, is accused of crossing lines with a client, Nadia Bell. Hester Vey audits everything, including you.",
+ e1:"TAPE 4 · THE GLASS COURTHOUSE · Hester's threat log. A client said a name tonight and said what he'd do to her. The clock is running.",
+ e2:"TAPE 4 · THE GLASS COURTHOUSE · The Institute gala. Crane is charming everyone. Nadia came uninvited. So did you.",
+ e3:"TAPE 4 · THE GLASS COURTHOUSE · The hearing. Records are missing from the vault. Hester says the board only knows what someone tells it.",
+ n0:"TAPE 5 · THE STARLIGHT · A diner, a lounge and a motel off the highway. Teddy 'Velvet' Ruiz has danced here twenty years and is aging out. Dolores, the astrologer waitress, reads everyone's chart.",
+ c1:"TAPE 5 · THE STARLIGHT · 3 a.m. at the diner counter. Booth 4 has had the same order for three years: one black coffee. Nobody drinks it.",
+ c2:"TAPE 5 · THE STARLIGHT · The motel hallway behind the diner. Teddy is packing, or unpacking. The night delivery is late.",
+ cr1:"TAPE 5 · THE STARLIGHT · Dolores's star chart: six types on a hexagon, twelve signs, one empty house. She says your chart has a planet sitting very still.",
+ en0:"TAPE 6 · THE LYRIC · Margaux Thorne, a former prima ballerina, runs the Thursday Group on her stage: seven members, eight chairs. Nobody will say who the eighth is for.",
+ ens1:"TAPE 6 · THE LYRIC · The group is storming. Marcus monopolizes. Doreen cries. Benny wants to quit. The eighth chair keeps moving closer to the booth.",
+ ens2:"TAPE 6 · THE LYRIC · The last Thursday. The ghost light is on. Margaux says every group ends, and someone has to take the eighth chair home.",
+ rs1:"TAPE 7 · CAMP TAMARACK, 1996 · Nine teenage girls, one researcher, Mare Calder, and a 'leadership retreat' that was really an isolation study. The plane didn't come for nineteen days. The report lists eight girls.",
+ rs2:"TAPE 7 · CAMP TAMARACK · The ninth girl was Sam. Mare dropped her from the data. The girls found north with the camp's orrery, the night the plane didn't land.",
+ as1:"TAPE 7 · CAMP TAMARACK · The tests they gave the girls on day one. Sam scored 'below average.' Then she kept eight people alive.",
+ as2:"TAPE 7 · CAMP TAMARACK · The last morning on the lake. Sam still radios on 146.52 every night at 4:17, waiting for someone to walk out of the building on 4th Street.",
+ dx0:"TAPE 8 · WARD 4 · The night ward. The woman in Booth 3 watches over seven patients and talks to you through the intercom. Tonight: Ruth, who doesn't feel anything anymore.",
+ dx2:"TAPE 8 · WARD 4 · Felix checks the locks 412 times a night. Down the hall, a man talks to someone who isn't there.",
+ dx3:"TAPE 8 · WARD 4 · Mona loses time and always knows where the exits are. Booth 3 says something happened. Mona doesn't remember it.",
+ dx4:"TAPE 8 · WARD 4 · Gus hasn't slept in three days. He's 'up' forty dollars and down a car.",
+ dx5:"TAPE 8 · WARD 4 · The professor, a former child psychologist, still does his rounds for patients discharged decades ago.",
+ dx6:"TAPE 8 · WARD 4 · Dot has tried on every personality in the ward. The hydrotherapy room's screens hide the rest.",
+ dx7:"TAPE 8 · WARD 4 · Tilly built forty kites overnight. The last group meets at dawn.",
+ dxz:"TAPE 8 · WARD 4 · Booth 3, at last. She says she's been sitting there for three years. She says she knows you."
+};
+function gkStoryCard(c){const s=GKSTORY[c.id];if(!s)return null;const w=gkWingOf(c);return s+(GKLOOKWHY[w]?' \u2014 '+GKLOOKWHY[w]:'')}
+
+/* ---------- 9 more end-of-room talks ---------- */
+Object.assign(GKSESS,{
+gk_d1b:gkS('Dr. Odile Pell',{c:'#6a8a5a',h:'#e8e8f0',hs:'bun',skin:'#e8d0c0',rim:'rgba(200,255,200,.55)'},[
+ ["Della at eighteen months. I hid her rattle under a blanket and she went looking for it. I cried, petal. Do you know why that made me cry?",[
+  ['Piaget',"Because she knew it still existed when she couldn't see it. Object permanence. She'd started holding you in mind too.","Object permanence develops across the sensorimotor stage (birth to about 2), clearly by 8–12 months and fully, with invisible displacements, by about 18–24 months. It's the cognitive root of being able to miss someone.","Holding me in mind. Yes. Nobody's held me in mind since."],
+  ['Piaget',"Because she'd reached the preoperational stage.","Preoperational (about 2–7) is symbolic thought, egocentrism and lack of conservation. Searching for a hidden object is sensorimotor.","Wrong drawer, petal."],
+  ['Piaget',"Because she'd mastered conservation.","Conservation is concrete operational, around 7–11."],
+  ['Attachment',"Because she showed stranger anxiety.","Stranger anxiety (about 6–8 months) is an attachment milestone. Searching for a hidden toy is object permanence."]]],
+ ["At four she told me the moon followed our car because it liked her. At four she couldn't see my side of the table, literally. Three mountains, Piaget's little trick. What was she missing?",[
+  ['Piaget',"Perspective-taking. Preoperational egocentrism: she assumed everyone sees what she sees. And believing the moon likes her is animism.","Preoperational (2–7): egocentrism (the three mountains task), animism, centration, irreversibility. Not selfish, just a stage.","Animism. She gave the moon feelings. I gave a plant a name."],
+  ['Piaget',"Object permanence.","She mastered that years earlier."],
+  ['Piaget',"Formal operational abstract reasoning.","Formal operations come around 11+."],
+  ['Theory of mind',"She had no theory of mind at all.","Theory of mind develops around 4–5 and coexists with lingering egocentrism. 'Perspective-taking' is the Piaget answer here."]]],
+ ["Seven. I poured her juice from a short glass into a tall one, and she laughed at me. 'It's the same, Odile. You just made it tall.' That was the day I knew I'd lose her. Why?",[
+  ['Piaget',"She'd reached concrete operations: conservation and reversibility. She could see past how things looked, and that includes you.","Concrete operational (7–11): conservation, reversibility, decentration, classification, seriation. Logical about concrete things, not yet hypothetical.","She saw through appearances. Then she saw through me."],
+  ['Piaget',"She'd reached formal operations.","Formal operations means hypothetical-deductive reasoning, around 11+."],
+  ['Piaget',"She was still preoperational.","A preoperational child says the tall glass has more."],
+  ['Vygotsky',"She was in the zone of proximal development.","The ZPD is Vygotsky: what a child can do with help. The juice task is Piaget's conservation."]]]]),
+gk_g4b:gkS('Rosalind',{c:'#c8d8e8',h:'#d8c8a8',hs:'long',skin:'#f0e0d8',rim:'rgba(200,230,255,.7)',a:.75},[
+ ["Don't scream, I'm not that kind of ghost. I'm the kind that can't leave because a man sets two plates. Do you know how fucking exhausting it is to be missed this hard?",[
+  ['Reflection',"You can't rest while he holds on, and you can't tell him to stop without hurting him.","It reflects her double bind. Grief work is about the living, but the bond goes both ways in his mind.","Exactly. I'm stuck being his reason."],
+  ['Reassure',"I'm sure he'll be fine.","Hollow reassurance.","He's not fine. He talks to a fog machine."],
+  ['Confront',"You should just go.","It ignores what keeps her there: his grief."],
+  ['Inform',"Ghosts aren't real.","Breaking the frame isn't the point here. Meet her where she is."]]],
+ ["Corvina says healthy grief means Abel 'lets go.' My mother kept my grandfather's chair for forty years and she was the sanest woman I knew. Who's right?",[
+  ['Theory',"Neither all the way. Continuing bonds theory says the bond can stay and change shape. Problems come when it stops him from living.","Klass, Silverman & Nickman: continuing bonds. Worden's fourth task: find an enduring connection while embarking on a new life.","So I don't have to vanish. I just have to move to a different room."],
+  ['Theory',"Corvina's right: detachment is the goal.","Freud's older 'decathexis' model. Modern grief theory allows ongoing bonds."],
+  ['Theory',"Your mother had pathological grief.","Keeping a chair isn't pathology."],
+  ['Theory',"Grief should be resolved within a year.","There's no fixed timeline. Prolonged grief disorder needs impairment, not just time."]]],
+ ["Stroebe says grief swings between loss and restoration. Abel only ever swings one way. What's he missing?",[
+  ['Dual process',"The restoration side: new roles, new routines, time off from grief. Healthy grieving oscillates between the two.","The dual process model (Stroebe & Schut): loss-oriented and restoration-oriented coping, with healthy oscillation between them.","Time off from me. God. Yes. Let the man watch the Knicks."],
+  ['Dual process',"He needs to stay in loss-orientation longer.","He's stuck there already."],
+  ['Kübler-Ross',"He needs to reach acceptance, the last stage.","Stages aren't linear. Stroebe's model is about oscillation."],
+  ['Worden',"He's on Worden's first task.","He knows she's dead. He's stuck adjusting to a world without her."]]]]),
+gk_m3b:gkS('Bea Kim-Duarte',{c:'#7a3ad8',h:'#1a1a1a',hs:'bob',skin:'#d8b090',rim:'rgba(255,120,220,.6)'},[
+ ["My grandmother thinks I 'caught' being gay at art school. Like mono. I've known since I was twelve. I just didn't have the words.",[
+  ['Validate',"Knowing at twelve and finding the words later is a really common path. Your identity didn't start at art school.","It validates without debate and reflects the developmental reality of sexual identity.","Thank you. Say that to her in Korean."],
+  ['Explore',"Are you sure it's not a phase?","Invalidating.","Wow. You and Halmeoni should start a podcast."],
+  ['Inform',"Sexual orientation is chosen.","False."],
+  ['Redirect',"Let's focus on your art instead.","Avoids what she brought."]]],
+ ["Cass's model, right? I'm somewhere in there. I'm out, I'm proud, I'm kind of angry at everyone straight right now. Which stage is that?",[
+  ['Cass',"That sounds like identity pride: strong pride, immersion in the community, and anger toward heterosexual culture.","Cass (1979): identity confusion, comparison, tolerance, acceptance, pride, synthesis. Synthesis integrates the identity into the whole self.","Pride. Ha. Halmeoni would say I skipped humility."],
+  ['Cass',"Identity synthesis.","Synthesis is integration, without the us-versus-them anger."],
+  ['Cass',"Identity confusion.","That's the first stage, when you first wonder."],
+  ['Cass',"Identity tolerance.","Tolerance is 'I probably am,' with tentative contact."]]],
+ ["Last thing. I'm Korean, Mexican, queer, an artist, and a granddaughter. Which one am I supposed to lead with?",[
+  ['Intersectionality',"Maybe none of them has to lead. Intersectionality says they interact. You're not a stack of separate identities.","Crenshaw: intersecting identities create unique experiences of privilege and oppression. Counselors explore how they interact rather than ranking them.","Not a stack. A mural. Okay. I like that."],
+  ['Rank',"Your race, since it's most visible.","It imposes a ranking."],
+  ['Rank',"Your sexuality, since it's newest.","It imposes a ranking."],
+  ['Avoid',"Identity labels don't matter.","Dismissive, a color-blind move."]]]]),
+gk_e1c:gkS('Hester Vey',{c:'#1a3a9a',h:'#d8dce8',hs:'bob',skin:'#f0dcd0',rim:'rgba(255,60,80,.6)'},[
+ ["A client sat in my chair tonight and said, 'I'll kill her.' Her name, her street, her shift times. Pop quiz, sweetheart. What does Tarasoff actually say?",[
+  ['Law',"When a client poses a serious danger of violence to an identifiable person, the therapist has a duty to take reasonable steps to protect that person.","Tarasoff (1976, California): duty to protect. State laws vary (mandatory, permissive or none), so know your state.","Reasonable steps. Not panic. Good."],
+  ['Law',"You must always call the police first.","Duty to protect can be met in several ways: warn the victim, notify police, hospitalize, or intensify treatment, depending on state law."],
+  ['Law',"Confidentiality is absolute unless the client consents.","Wrong. Danger to others is a classic exception."],
+  ['Law',"Tarasoff applies only to psychiatrists.","It applies broadly to mental health professionals, varying by state."]]],
+ ["Same client. Says he'd 'never really do it, I'm just pissed.' No weapon. No history. What now?",[
+  ['Risk',"Assess further: intent, plan, means, history, impulsivity, protective factors. Consult and document whatever you decide.","Risk assessment comes before action. Consult and document. Not every angry statement triggers the duty.","Consult and document. Tattoo it somewhere private."],
+  ['Risk',"Breach confidentiality immediately.","Premature without assessment."],
+  ['Risk',"Drop it, since he took it back.","Taking it back doesn't remove the need to assess."],
+  ['Risk',"Terminate with him.","Abandonment, and it doesn't reduce risk."]]],
+ ["You've been sitting behind that glass for three years, writing down other people's danger. Who's assessing yours?",[
+  ['Self-care',"Nobody. Which is a problem. Counselors are supposed to monitor their own impairment and get help when they need it.","ACA C.2.g: counselors monitor themselves for impairment and refrain from practicing when impaired.","Good. Now act like you believe it."],
+  ['Deflect',"I'm fine.","Deflection.","That's what impaired people say, sweetheart."],
+  ['Deflect',"That's not your business.","Defensive."],
+  ['Rationalize',"Watching isn't practicing.","A rationalization."]]]]),
+gk_c2c:gkS('Reuben',{c:'#6a5a3a',h:'#3a3a3a',hs:'short',skin:'#8a5a3a',rim:'rgba(255,200,90,.6)'},[
+ ["Twenty-six years driving for one company. They sold the trucks to a robot. I'm fifty-eight. Dolores says I'm 'in transition.' I say I'm fucked.",[
+  ['Empathy',"Twenty-six years and a phone call. That's a loss, not just a job change.","It names job loss as loss. Unemployment brings grief, identity disruption and depression risk.","A phone call. Yeah. Not even a cake."],
+  ['Reframe',"Look at it as an opportunity!","Premature positive reframing.","Get out of my booth."],
+  ['Advice',"Have you tried LinkedIn?","Advice before rapport."],
+  ['Inform',"Lots of people are unemployed.","Minimizing."]]],
+ ["My wife wants me to retire. I want to work. Super says I'm in 'disengagement.' I don't feel disengaged. I feel thrown out.",[
+  ['Super',"Super's stages aren't fixed by age. You can recycle into exploration or establishment at 58. Disengagement is a choice, not a sentence.","Super's later work: maxicycles and minicycles. People recycle through stages at transitions.","Recycle. Like the trucks. Funny."],
+  ['Super',"At 58 you're in disengagement, so retirement makes sense.","Stage-by-age thinking. Super allows recycling."],
+  ['Holland',"Take the SDS first.","Testing before exploring the meaning."],
+  ['Ginzberg',"Career choice is fixed by adulthood.","Ginzberg himself revised that."]]],
+ ["What's that theory where your whole life is a story and you write the next chapter? Dolores said it like a horoscope.",[
+  ['Savickas',"Career construction theory, Savickas. You tell your career story, find your life themes, and author what's next. It focuses on adaptability.","Savickas: vocational personality, life themes, career adaptability (concern, control, curiosity, confidence). The Career Construction Interview uses role models, favorite stories and mottos.","Life themes. Mine's been 'keep moving.' Maybe it still is."],
+  ['Krumboltz',"Krumboltz's happenstance theory.","Happenstance is about chance events. The storytelling approach is Savickas."],
+  ['Holland',"Holland's RIASEC.","Holland is trait-based."],
+  ['Roe',"Roe's needs theory.","Roe is early parent-child climate."]]]]),
+gk_ens2a:gkS('Doreen',{c:'#c86a8a',h:'#8a6a4a',hs:'curls',skin:'#f0d0c0',rim:'rgba(255,58,200,.6)'},[
+ ["Everybody calls me 'the crier.' Six minutes in, I go. I don't even feel sad half the time. It's like the group needs someone to do it.",[
+  ['Group process',"Sounds like you've been given a role the group needs. Groups assign roles, and you get to decide whether to keep this one.","Group roles (maintenance, task, self-oriented). Members can get stuck in roles that serve the group's avoidance.","Assigned. God. Like a chore wheel."],
+  ['Reassure',"Crying is healthy!","Misses the role dynamic.","I know crying's healthy. I'm asking why it's always me."],
+  ['Probe',"What makes you so emotional?","Pathologizes her."],
+  ['Advice',"Try not to cry next time.","Directive, and it ignores the process."]]],
+ ["Margaux had me play Marcus, and Marcus play me. He cried. I talked about my boat. Everyone laughed. Why did that work?",[
+  ['Psychodrama',"Role reversal lets members step into each other's experience. It builds empathy and breaks rigid roles.","Moreno: role reversal and doubling. Also Yalom's interpersonal learning.","He cried. Boat Marcus cried. I'll never recover."],
+  ['Psychodrama',"That's mirroring.","Mirroring is watching someone replay your behavior."],
+  ['Gestalt',"It's the empty chair.","The empty chair is talking to an imagined person."],
+  ['Behavioral',"It's modeling.","Modeling is learning by observation. Role reversal is a psychodrama technique."]]],
+ ["It's the last Thursday. I'm scared I'll lose all of this when the group ends. Is that stupid?",[
+  ['Termination',"No. Anxiety about endings is normal. Let's talk about how to take what you learned with you.","Final stage: address separation feelings, consolidate learning, plan the transfer to outside life.","Take it with me. In my purse. Next to the tissues."],
+  ['Termination',"You can keep the group going yourself.","It fosters dependency."],
+  ['Termination',"Don't think about it.","Avoidance."],
+  ['Termination',"We'll add more sessions.","It avoids termination work."]]]]),
+gk_rs2a:gkS('Jo, Participant 4',{c:'#3a8a6a',h:'#6a4a2a',hs:'long',skin:'#e8c8a8',rim:'rgba(74,255,154,.6)'},[
+ ["Participant four. I'm forty-six now. They never debriefed us. I found out it was an isolation study from a fucking footnote in 2009.",[
+  ['Validate',"That must have felt like being studied twice: once on the lake, once in the footnote.","It validates the harm of missing debriefing. Debriefing is required, especially after deception.","Twice. Yes. And nobody asked me either time."],
+  ['Inform',"At least the research was published.","Dismissive.","Great. My trauma has a DOI."],
+  ['Rationalize',"It was the nineties, the rules were different.","The Belmont Report dates to 1979, and IRBs existed."],
+  ['Probe',"What do you remember about day 19?","Pushing for trauma details."]]],
+ ["Now some grad student wants to interview us for a follow-up. Twenty-nine years later. Can she use the old data without asking us?",[
+  ['Ethics',"Not without new consent or an IRB-approved exception. People keep their right to know and to withdraw.","Secondary use of identifiable data needs IRB review and usually consent. Participants can withdraw.","Withdraw. I didn't know I could."],
+  ['Ethics',"Yes, the data belongs to the researchers.","Researchers are stewards, not owners, of participant data."],
+  ['Ethics',"Yes, if it's anonymized, no review is ever needed.","Some de-identified data is exempt, but an IRB determines that."],
+  ['Ethics',"Only if Mare approves.","Mare isn't the ethics board."]]],
+ ["Twenty-nine years following the same nine girls. What kind of study is that, and what's its curse?",[
+  ['Design',"Longitudinal. Its curse is attrition: people drop out, and the ones who stay aren't like the ones who leave.","Longitudinal designs suffer attrition, practice effects and cost. Cross-sectional designs suffer cohort effects.","Attrition. Sam's the attrition. Except she never left."],
+  ['Design',"Cross-sectional. Its curse is cohort effects.","Cross-sectional compares different ages at one time."],
+  ['Design',"A case study. Its curse is low reliability.","A case study is one unit in depth."],
+  ['Design',"A cohort-sequential design. Its curse is too much data.","Cohort-sequential combines longitudinal and cross-sectional."]]]]),
+gk_dx0b:gkS('Nurse Hollis',{c:'#e8f0f4',h:'#3a2a1a',hs:'bun',skin:'#a87858',rim:'rgba(154,240,208,.6)'},[
+ ["Ruth asked me tonight what the point is. Not dramatic, just tired. I've been a nurse thirty years. What's the first thing you do?",[
+  ['Risk',"Ask directly about suicide. Asking doesn't plant the idea. It opens the door.","Asking directly about suicidal thoughts doesn't increase risk. Then assess ideation, plan, means, intent, history and protective factors.","Directly. Yes. Nobody believes me when I tell new staff that."],
+  ['Risk',"Don't mention suicide, it might give her ideas.","A myth. Asking doesn't increase risk."],
+  ['Risk',"Have her sign a no-harm contract.","No-suicide contracts aren't supported by evidence. Use a collaborative safety plan."],
+  ['Risk',"Tell her she has so much to live for.","Dismissive."]]],
+ ["She says she's thought about it. No plan. She has a daughter she won't leave. How do we hold that?",[
+  ['Safety plan',"Build a safety plan with her: warning signs, coping strategies, people and places, crisis contacts, and limiting access to means. Name her daughter as a reason for living.","Stanley-Brown Safety Planning Intervention. Protective factors (children, connection, religion) matter, as does reducing access to lethal means.","Write it with her, not for her. Okay."],
+  ['Safety plan',"Hospitalize her involuntarily now.","Ideation without a plan and with protective factors usually calls for outpatient safety planning, not involuntary commitment."],
+  ['Safety plan',"Nothing, ideation is common.","Too dismissive. It still needs a plan."],
+  ['Safety plan',"Give her a hotline number and leave it there.","Necessary, but not sufficient."]]],
+ ["Which of these raises her risk the most, if it showed up tomorrow?",[
+  ['Risk factors',"A sudden calm after weeks of despair, with her giving her things away.","Sudden calm with giving belongings away can signal a decision has been made. Other big risk factors: a previous attempt, a plan, access to means, hopelessness.","Sudden calm. That's the one that scares me most. Thirty years and it still does."],
+  ['Risk factors',"She cries during group.","Crying isn't a specific risk marker."],
+  ['Risk factors',"She asks for her daughter's photo.","Possibly protective."],
+  ['Risk factors',"She sleeps more than usual.","A depressive symptom, but not the strongest warning sign."]]]]),
+gk_ch5b:gkS('Dispatch',{c:'#2a2a3a',h:'#1a1a1a',hs:'bob',skin:'#e8dcd8',rim:'rgba(255,40,60,.7)',a:.6},[
+ ["Hello, Archivist. Don't look for me. I'm on every screen in the mailroom. You had cereal for dinner. Correlation question: ice cream sales and drownings rise together. What's going on?",[
+  ['Statistics',"A third variable, like heat or summer. Correlation doesn't mean causation.","A confound or third variable. Correlation only shows association, and r ranges from −1 to +1.","Good. You're less predictable than cereal."],
+  ['Statistics',"Ice cream causes drowning.","Causal language from correlational data."],
+  ['Statistics',"It's a negative correlation.","Both rise together, so it's positive."],
+  ['Statistics',"r = 2.0.","r can't exceed ±1."]]],
+ ["Mean 100, standard deviation 15, standard error of measurement 3. Someone scores 106. Where's her true score, 95% of the time?",[
+  ['Statistics',"About 100 to 112: plus or minus 2 SEM.","68% falls within ±1 SEM, 95% within ±2 (1.96). The SEM builds a confidence band around an observed score.","100 to 112. Just like you. Somewhere in a range."],
+  ['Statistics',"Exactly 106.","Observed scores contain error."],
+  ['Statistics',"76 to 136.","That's ±2 SD of the population, not the SEM."],
+  ['Statistics',"103 to 109, 95% of the time.","That's ±1 SEM, which is 68%."]]],
+ ["Last one, then I'll let you go back to pretending you can't hear me. Comparing three groups' means at once. Which test, and why not just run t-tests?",[
+  ['Statistics',"One-way ANOVA. Running several t-tests inflates Type I error.","Multiple comparisons inflate alpha. ANOVA (F test) first, then post hoc tests like Tukey.","Inflated error. Like three years of second-guessing."],
+  ['Statistics',"Several t-tests are fine.","They inflate the familywise Type I error."],
+  ['Statistics',"Chi-square.","Chi-square is for categorical frequencies."],
+  ['Statistics',"Pearson r.","Pearson r is for relationships, not group differences."]]]])
+});
+
+for(const k in GKSESS){const q=GKSESS[k];if(q.fig&&!GKPORT[q.who])GKPORT[q.who]=q.fig}
+(function(){try{const o=btgPhoneSend;btgPhoneSend=function(m){try{const c=CHAPTERS[chI];if(SV&&c&&m&&m.id){save.sv=save.sv||{found:{},gate:{}};const L=(save.sv.phCh=save.sv.phCh||{});L[c.id]=L[c.id]||[];if(!L[c.id].includes(m.id))L[c.id].push(m.id)}}catch(e){}return o.apply(this,arguments)}}catch(e){}})();
+function gkResetChTexts(c){try{if(!SV)return;const id=CHAPTERS[c].id,sv=save.sv||{},L=(sv.phCh||{})[id]||[];if(sv.ph)L.forEach(k=>{delete sv.ph[k]});if(sv.phCh)sv.phCh[id]=[];persist()}catch(e){}}
 
 for(const k in GK_CALLERS)ARC[GK_CALLERS[k].who]=GK_CALLERS[k].arc;
 /*GK-END*/
