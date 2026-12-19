@@ -373,7 +373,7 @@ details.say{margin-top:8px;border:1px dashed rgba(214,51,108,.6);border-radius:1
 <div id="settings" class="ov" hidden>
   <div class="jtop"><h2>Settings</h2><button class="btn" id="sSkip">Skip this room</button><button class="btn" id="sClose">Done</button></div>
   <div id="slist"></div>
-  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 182</span></div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 183</span></div>
 </div>
 <div id="rotate" class="ov" hidden>
   <svg viewBox="0 0 48 48"><rect x="15" y="6" width="18" height="36" rx="3"/><path d="M22 37h4"/></svg>
@@ -15140,9 +15140,78 @@ const GKSTARS={
  7:[["🛶","A Canoe Paddle","Sam's. The handle is worn smooth on one side. · One-group pretest-posttest can't rule out history or maturation."],["📻","Mare's Ham Radio","Set to 146.52. It clicks at 4:17. · Belmont: respect for persons, beneficence, justice."],["🧭","The Camp Compass","It points at a lit window, not north. · Predictive validity: do scores forecast a later criterion?"],["❄️","A Frost Flower","It never melted. · Attrition threatens longitudinal research; the ones who stay differ from those who leave."],["📓","The Logbook","Day nineteen: nine names. Eight crossed out. · Excluding data without a disclosed reason is falsification."],["🎒","Participant 9's Pack","A pencil, a flashlight, and a photo of someone you know. · z = −1 is about the 16th percentile; T = 40."]],
  8:[["💊","An Empty Med Cup","Tilly's. Kite number 41. · Bipolar I needs a manic episode; Bipolar II needs hypomania plus major depression."],["🔒","Felix's Lock","Checked 412 times. Then once. Then not at all. · ERP: exposure plus response prevention for OCD."],["🏷️","A Hospital Wristband","Printed before you arrived. · PTSD: 1+ month; acute stress disorder: 3 days to 1 month."],["🎟️","Gus's Token Cup","'Chasing.' · Gambling disorder sits with the substance-related and addictive disorders."],["🎶","Booth 3's Music Box","The dancer turns to face Booth 4. · Depersonalization: detached from yourself, reality testing intact."],["🖍️","Ruth's Mood Chart","Flat, flat, flat, one bright day. · Anhedonia alone can anchor a major depressive episode."]]
 };
-function gkStarShow(){try{if(!SV||!room)return;const C=CHAPTERS[chI]||{},w=C.id==='fin'?0:gkWingOf(C),L=GKSTARS[w];if(!L)return;let h=0;for(const ch of room.name)h=(h*31+ch.charCodeAt(0))>>>0;const r=L[h%L.length],el=$('rare');if(!el)return;
+function gkStarShowOld(){try{if(!SV||!room)return;const C=CHAPTERS[chI]||{},w=C.id==='fin'?0:gkWingOf(C),L=GKSTARS[w];if(!L)return;let h=0;for(const ch of room.name)h=(h*31+ch.charCodeAt(0))>>>0;const r=L[h%L.length],el=$('rare');if(!el)return;
  const n=Object.keys((save.sv&&save.sv.found)||{}).length;el.hidden=false;$('rrI').textContent=r[0];$('rrK').textContent='✦ STAR FOUND · '+(C.t||'').toUpperCase();$('rrN').textContent=r[1];$('rrD').textContent=r[2];$('rrC').textContent=n+(n===1?' star':' stars')+' found behind the glass';
  el.classList.remove('go');void el.offsetWidth;el.classList.add('go');try{burst(50,40,'#ff9ad8',26)}catch(e){}try{sfx('note')}catch(e){}clearTimeout(rareShow.t);rareShow.t=setTimeout(()=>el.hidden=true,7600);el.onclick=()=>el.hidden=true}catch(e){}}
+/* ---------- themed stars: zodiac, witchy, wigs, dancer, makeup, ward, conspiracy, gossip, sci-fi. Each one tied to a CPCE fact ---------- */
+const GKTHEME=[
+ ["ZODIAC","♈","Aries Matchbook","Cardinal fire: always the one who starts things. · Erikson's initiative vs. guilt (about 3–6): kids start things and learn whether starting is okay."],
+ ["ZODIAC","♉","Taurus Paperweight","Fixed earth. Will not be moved. · Precontemplation (Prochaska): not even considering change yet."],
+ ["ZODIAC","♊","Gemini Locket","Two photos, same face. · Twin studies: comparing identical and fraternal twins estimates how much of a trait is heritable."],
+ ["ZODIAC","♋","Cancer Keychain","Ruled by the 4th house: home. · Bowlby: a secure base lets a child go out and explore."],
+ ["ZODIAC","♌","Leo Spotlight","Born for center stage. · Elkind's imaginary audience: teens feel like everyone is watching them."],
+ ["ZODIAC","♍","Virgo Planner","Color-coded. Judging you. · Ellis called rigid 'musts' and 'shoulds' irrational beliefs."],
+ ["ZODIAC","♎","Libra Scales","Air sign, obsessed with fairness. · Justice (ACA): treating clients fairly and equitably."],
+ ["ZODIAC","♏","Scorpio Diary","8th house: secrets. · Confidentiality has limits: duty to warn and protect (Tarasoff)."],
+ ["ZODIAC","♐","Sagittarius Passport","Every stamp a new direction. · Super's exploration stage: about ages 15 to 24."],
+ ["ZODIAC","♑","Capricorn Briefcase","10th house: career and status. · Holland's Enterprising type: leading, persuading, selling."],
+ ["ZODIAC","♒","Aquarius Protest Sign","Tell her no and watch. · Reactance: pushing back when freedom feels threatened. MI answers it by rolling with resistance."],
+ ["ZODIAC","♓","Pisces Mood Ring","Feels everything in the room. · Rogers: empathy, congruence and unconditional positive regard."],
+ ["WITCHY","🔮","Crystal Ball","It only shows what's coming. · Predictive validity: does the score forecast a later outcome?"],
+ ["WITCHY","🕯️","Black Candle","Burned all the way down for someone. · Worden's tasks of mourning: accept, feel the pain, adjust, find an enduring connection."],
+ ["WITCHY","🌙","Moon Calendar","Three nights circled. No sleep on any of them. · A decreased need for sleep is a classic sign of mania."],
+ ["WITCHY","🃏","The Tower Card","Lightning, a falling crown. · A crisis is an event perceived as overwhelming your usual ways of coping."],
+ ["WITCHY","🧿","Evil Eye Charm","Protection, passed down three generations. · DSM-5 Cultural Concepts of Distress: cultural ways of expressing suffering, like ataque de nervios."],
+ ["WITCHY","🌿","Sage Bundle","Cleanse the room. Cleanse yourself. · Counselor self-care: the ACA Code asks you to watch for your own impairment."],
+ ["WITCHY","🧹","Cursed Broom","It sweeps everything into one pile. · Overgeneralization: one bad thing means everything is bad (Beck's distortions)."],
+ ["WIGS","💇‍♀️","Platinum Bob Wig","A whole new person by 9 p.m. · Jung's persona: the mask we show the world."],
+ ["WIGS","🩷","Hot Pink Lace Front","Everyone checks if hers is better. · Festinger's social comparison: judging ourselves against others."],
+ ["WIGS","🎀","Wig Cap","Holds everything in place until you don't need it. · Vygotsky's scaffolding: support that comes off as skill grows."],
+ ["WIGS","🗿","Mannequin Head","Wears every look, keeps none. · Rogers: incongruence between real self and ideal self breeds anxiety."],
+ ["WIGS","✂️","Wig Shears","Trim a little at a time. · Shaping: reinforcing successive approximations (Skinner)."],
+ ["DANCER","👠","Eight-Inch Pleasers","Nobody walks in these on night one. · Bandura: mastery experiences are the strongest source of self-efficacy."],
+ ["DANCER","💵","A Stack of Ones","Some nights rain, some nights nothing. · Variable-ratio reinforcement: unpredictable rewards resist extinction best."],
+ ["DANCER","🪩","Disco Ball","Enough nerves to sparkle, not enough to freeze. · Yerkes–Dodson: performance peaks at moderate arousal."],
+ ["DANCER","🌀","Chrome Pole","Her body remembers the spin. · Procedural memory: implicit 'how-to' memory."],
+ ["DANCER","📋","The House Mom's Rules","Never written down. Everyone knows them. · Group norms: the shared, often unspoken rules of a group."],
+ ["DANCER","🎤","DJ Booth Mic","'Next on the main stage...' · Primacy and recency: first and last items are remembered best."],
+ ["MAKEUP","💄","Red Lipstick","One bold feature and the whole face reads 'confident.' · Halo effect: one good trait colors the whole rating."],
+ ["MAKEUP","🎨","Foundation Swatches","Same shade every time isn't always the right shade. · Reliability is consistency; validity is accuracy."],
+ ["MAKEUP","✨","Highlighter","Makes one thing pop off the background. · Gestalt figure-ground: what stands out vs. what fades back."],
+ ["MAKEUP","💡","Ring Light","Shows what you see, and what you don't. · The Johari window: open, blind, hidden and unknown selves."],
+ ["MAKEUP","🖌️","Contour Brush","Built up in thin layers. · Chunking: grouping information into meaningful units helps memory."],
+ ["MAKEUP","💧","Waterproof Mascara","Cried all night. Still on. · Resilience: adapting well in the face of adversity."],
+ ["WARD","📓","Ward Diary, 1967","Pages about the girls on the hall. · Borderline personality disorder: unstable relationships, self-image and emotions. Linehan's DBT is a first-line treatment."],
+ ["WARD","🗝️","Nurses' Key Ring","Every door has a reason to be locked. · Involuntary commitment usually requires danger to self or others, or grave disability."],
+ ["WARD","🎹","Day-Room Piano","Somebody plays it at 2 a.m. · Milieu therapy: the whole environment is part of treatment."],
+ ["WARD","🍨","Ice Cream Parlor Spoon","The night they snuck out. · Antisocial personality disorder: 18+, with conduct disorder before age 15."],
+ ["WARD","📝","Voluntary Admission Form","Signed in a hurry. · Informed consent needs capacity, information and voluntariness."],
+ ["CONSPIRACY","🛸","Area 51 File","Every page redacted except the parts that agree with you. · Confirmation bias: noticing only the evidence that fits."],
+ ["CONSPIRACY","🌕","Moon Landing Photo","Look how the flag moves. · Illusory correlation: seeing a link that isn't there."],
+ ["CONSPIRACY","🔺","Pyramid Eye Pin","Everything connects if you need it to. · Cognitive dissonance (Festinger): changing beliefs to ease the clash."],
+ ["CONSPIRACY","🐦","'Birds Aren't Real' Sticker","Started as a joke. Some people forgot. · Group polarization: groups drift to more extreme positions."],
+ ["CONSPIRACY","🥫","Tinfoil Hat","Her whole family wears one. · A belief shared by a person's culture or group isn't a delusion."],
+ ["CONSPIRACY","📼","Grainy Bigfoot Tape","Shot from far away. Always. · Construct validity: are you measuring what you think you're measuring?"],
+ ["GOSSIP","🗣️","Whisper Network Note","'Don't tell her I told you.' · Triangulation (Bowen): pulling a third person into a two-person conflict."],
+ ["GOSSIP","📱","Group Chat Screenshot","Forwarded four times. · Confidentiality can't be guaranteed in groups. Leaders explain that up front (ASGW)."],
+ ["GOSSIP","☕","Spilled Tea","She told the room something too personal. · Counselor self-disclosure should be brief and for the client's benefit."],
+ ["GOSSIP","👀","Side-Eye","Said nothing. Said everything. · Egan's SOLER: the nonverbals of attending."],
+ ["GOSSIP","💬","'Did You Hear?' Sticky Note","Different every time it's retold. · Loftus: memory is reconstructive and easy to distort."],
+ ["GOSSIP","💅","Fresh Manicure","'I'm not jealous. I'm just saying.' · Projection: putting your own unwanted feelings onto someone else."],
+ ["SCI-FI","🧊","Cryo Pod Log","Subject frozen at one stage for years. · Freud's fixation: getting stuck at a psychosexual stage."],
+ ["SCI-FI","👽","Universal Translator","It translates words, not meanings. · Emic (inside meaning) vs. etic (outside, universal categories)."],
+ ["SCI-FI","🤖","Android Emotion Chip","It feels things. It can't name them. · Alexithymia: difficulty identifying and describing emotions."],
+ ["SCI-FI","🛰️","Simulation Glitch","The world looks like a set. · Derealization: things feel unreal, but reality testing stays intact."],
+ ["SCI-FI","⏳","Time Loop Remote","The old habit came back for one day. · Spontaneous recovery: an extinguished response briefly returns."],
+ ["SCI-FI","🧬","Clone Lab Badge","Identical DNA, different lives. · Twins reared apart (Minnesota study): genes matter, environment matters too."],
+ ["SCI-FI","🚀","Launch Countdown","Ten seconds of panic, then liftoff. · Systematic desensitization (Wolpe): relaxation plus a step-by-step fear hierarchy."]
+];
+function gkStarShow(){const base=gkStarShowOld;try{if(!SV||!room)return base();const C=CHAPTERS[chI]||{},w=C.id==='fin'?0:gkWingOf(C),L=GKSTARS[w]||[];save.sv=save.sv||{found:{},gate:{}};const M=save.sv.starMap=save.sv.starMap||{};
+ const pool=[];GKTHEME.forEach((x,i)=>pool.push('t'+i));L.forEach((x,i)=>pool.push('w'+w+'_'+i));let key=M[room.name];
+ if(!key){const used=new Set(Object.values(M));let h=0;for(const ch of room.name)h=(h*31+ch.charCodeAt(0))>>>0;const themed=(h%3)!==0;const cand=pool.filter(k=>(themed?k[0]==='t':k[0]==='w')&&!used.has(k));const any=pool.filter(k=>!used.has(k));const list=cand.length?cand:any.length?any:pool;key=list[h%list.length];M[room.name]=key;persist()}
+ let theme,ic,name,desc;if(key[0]==='t'){[theme,ic,name,desc]=GKTHEME[+key.slice(1)]}else{const [ww,ii]=key.slice(1).split('_').map(Number);[ic,name,desc]=(GKSTARS[ww]||L)[ii];theme=(C.t||'BEHIND THE GLASS').toUpperCase()}
+ const el=$('rare');if(!el)return;const n=Object.keys(save.sv.found||{}).length;el.hidden=false;$('rrI').textContent=ic;$('rrK').textContent='✦ STAR FOUND · '+theme;$('rrN').textContent=name;$('rrD').textContent=desc;$('rrC').textContent=n+(n===1?' star':' stars')+' found behind the glass';
+ el.classList.remove('go');void el.offsetWidth;el.classList.add('go');try{burst(50,40,'#ff9ad8',26)}catch(e){}try{sfx('note')}catch(e){}clearTimeout(rareShow.t);rareShow.t=setTimeout(()=>el.hidden=true,7600);el.onclick=()=>el.hidden=true}catch(e){try{base()}catch(_){}}}
 
 /* ---------- Ward 4 re-dress: each diagnosis chapter gets its own color grade, flickering lights and story props ---------- */
 (function(){const base=GKBG.ward;if(!base)return;
