@@ -373,7 +373,7 @@ details.say{margin-top:8px;border:1px dashed rgba(214,51,108,.6);border-radius:1
 <div id="settings" class="ov" hidden>
   <div class="jtop"><h2>Settings</h2><button class="btn" id="sSkip">Skip this room</button><button class="btn" id="sClose">Done</button></div>
   <div id="slist"></div>
-  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 173</span></div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 174</span></div>
 </div>
 <div id="rotate" class="ov" hidden>
   <svg viewBox="0 0 48 48"><rect x="15" y="6" width="18" height="36" rx="3"/><path d="M22 37h4"/></svg>
@@ -432,10 +432,13 @@ document.querySelectorAll('#pad button').forEach(b=>{
 /* ================= ui helpers ================= */
 let thoughtTimer=0;
 let thoughtPin=false;function slog(t,cls){try{save.slog=save.slog||[];const last=save.slog[save.slog.length-1];if(last&&last.t===t)return;save.slog.push({t,c:cls||'',ch:(CHAPTERS[chI]||{}).t||''});if(save.slog.length>80)save.slog=save.slog.slice(-80)}catch(e){}}
-let lastThink='';let thinkQ=[];function thinkBusy(){const el=$('thought'),c=$('card'),cn=$('cine');return (el.classList.contains('on')&&!el.classList.contains('hint'))||(c&&c.classList.contains('on'))||(SV&&cn&&!cn.hidden)||(SV&&(!$('clip').hidden||!$('cold').hidden))||(SV&&typeof S!=='undefined'&&!!S)}
+let lastThink='';let thinkQ=[],cardQ=[];function introBusy(){const cn=$('cine');return (SV&&cn&&!cn.hidden)||(SV&&(!$('clip').hidden||!$('cold').hidden))||(SV&&typeof S!=='undefined'&&!!S)}
+function thinkBusy(){const el=$('thought');return (el.classList.contains('on')&&!el.classList.contains('hint'))||introBusy()||(!SV&&$('card').classList.contains('on'))}
+function cardBusy(){return $('card').classList.contains('on')||introBusy()}
+function cardNext(){clearTimeout(cardNext.t);cardNext.t=setTimeout(()=>{if(!cardQ.length||cardBusy()||mode!=='play')return;cardShow(cardQ.shift())},420)}
 function thinkMore(){const el=$('thought');el.classList.toggle('more',thinkQ.length>0)}
-function thinkNext(){clearTimeout(thinkNext.t);thinkNext.t=setTimeout(()=>{if(!thinkQ.length||thinkBusy()||mode==='end'||mode==='notebook')return;const q=thinkQ.shift();if(q[2]==='card')cardShow(q[0]);else think(q[0],q[1],false,true)},420)}
-setInterval(()=>{try{if(SV&&thinkQ.length&&!thinkBusy()&&mode==='play')thinkNext()}catch(e){}},800);
+function thinkNext(){clearTimeout(thinkNext.t);thinkNext.t=setTimeout(()=>{if(!thinkQ.length||thinkBusy()||mode==='end'||mode==='notebook')return;const q=thinkQ.shift();think(q[0],q[1],false,true)},420)}
+setInterval(()=>{try{if(!SV||mode!=='play')return;if(thinkQ.length&&!thinkBusy())thinkNext();if(cardQ.length&&!cardBusy())cardNext()}catch(e){}},800);
 function think(t,ms,isHint,fromQ){if(mode==='end'||mode==='notebook')return;if(!isHint){if(!fromQ){if(t===lastThink&&$('thought').classList.contains('on'))return;if(thinkBusy()||thinkQ.length){if(!thinkQ.some(q=>q[0]===t)){thinkQ.push([t,ms,'t']);if(thinkQ.length>5)thinkQ.shift()}thinkMore();if(!thinkBusy())thinkNext();return}}slog(t);lastThink=t;ms=Math.max(ms||7000,3800+String(t).length*72)}const el=$('thought');el._sc=(el._sc||0)+1;let wv=0;try{wv=room&&mode==='play'?room.warp||0:0}catch(e){}if(!isHint&&wv>.35)thinkScramble(el,t,wv);else el.textContent=t;el.classList.toggle('hint',!!isHint);el.classList.add('on');clearTimeout(thoughtTimer);el.classList.remove('pin');thoughtPin=false;thinkMore();if(SV&&!isHint)return;thoughtTimer=setTimeout(()=>{if(!thoughtPin){el.classList.remove('on');thinkNext()}},ms||5600)}
 let toastTimer=0;
 function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('on'),3200)}
@@ -2942,7 +2945,7 @@ function giantEye(x,y,s,t,open){if(open<=0)return;ctx.save();ctx.translate(x,y);
 function dropHome(){const c=P.carry;if(!c)return;c.held=false;c.x=Math.max(40,Math.min(room.w-80,P.x+11+P.face*18));c.fy=P.on?Math.min(FLOOR,P.y+P.h):FLOOR;P.carry=null}
 function homeOf(c){c.x=c.hx;c.fy=c.hfy}
 function dropHere(c){c=c||P.carry;if(!c)return;c.held=false;c.x=Math.max(40,Math.min(room.w-80,P.x+11+P.face*18));c.fy=P.on?Math.min(FLOOR,P.y+P.h):FLOOR;if(P.carry===c)P.carry=null}
-let cardT=0;function card(t){if(SV){if(thinkBusy()||thinkQ.length){if(!thinkQ.some(q=>q[0]===t))thinkQ.push([t,0,'card']);thinkMore();if(!thinkBusy())thinkNext();return}cardShow(t);return}slog(t,'card');const el=$('card');el.textContent=t;el.classList.add('on');clearTimeout(cardT);cardT=setTimeout(()=>{el.classList.remove('on');thinkNext()},Math.max(8000,String(t).length*80))}
+let cardT=0;function card(t){if(SV){if(cardBusy()||cardQ.length){if(!cardQ.includes(t))cardQ.push(t);if(!cardBusy())cardNext();return}cardShow(t);return}slog(t,'card');const el=$('card');el.textContent=t;el.classList.add('on');clearTimeout(cardT);cardT=setTimeout(()=>{el.classList.remove('on');thinkNext()},Math.max(8000,String(t).length*80))}
 function cardShow(t){slog(t,'card');const el=$('card');el.textContent=t;el.classList.add('on');clearTimeout(cardT)}
 /* ================= dollhouse redo: new rooms ================= */
 const FITB=[{n:'ROSE',d:'Eats and sleeps on schedule. Smiles at new faces.',t:'EASY'},{n:'IRIS',d:'Cries hard and often. Any change upsets her.',t:'DIFFICULT'},{n:'JUNIPER',d:'Quiet. Pulls back from new things. Warms up slowly.',t:'SLOW-TO-WARM-UP'}];
@@ -10216,7 +10219,7 @@ function skipRoom(){$('skip').hidden=true;paused=false;(SKIPFILES[room.name]||[]
 $('skYes').onclick=skipRoom;$('skNo').onclick=()=>{$('skip').hidden=true;paused=false};
 $('bHint').onclick=hint;
 $('thought').onclick=()=>{const el=$('thought');thoughtPin=false;el.classList.remove('pin');el.classList.remove('on');thinkNext()};
-$('card').onclick=()=>{$('card').classList.remove('on');thinkNext()};
+$('card').onclick=()=>{$('card').classList.remove('on');cardNext();thinkNext()};
 $('brX').onclick=()=>mgQuit('brew');$('tkX').onclick=()=>mgQuit('trk');
 $('bTip').onclick=()=>{const el=$('thought');if(el.classList.contains('on')){thoughtPin=false;el.classList.remove('pin','on');return}if(!lastThink)return;el.textContent=lastThink;el.classList.remove('hint');el.classList.add('on','pin');thoughtPin=true;clearTimeout(thoughtTimer)};
 ['thought','card','cine'].forEach(id=>{const el=$(id);let y0=null;el.addEventListener('pointerdown',e=>{y0=e.clientY;try{el.setPointerCapture(e.pointerId)}catch(_){}},{passive:true});el.addEventListener('pointerup',e=>{if(y0!=null&&y0-e.clientY>28){if(id==='cine'){el.hidden=true;el.onclick=null;paused=!!(S||!$('chat').hidden||!$('call').hidden||!$('pm').hidden||!$('zoom').hidden||!$('grid').hidden)}else{el.classList.remove('on');if(id==='thought'){thoughtPin=false;el.classList.remove('pin')}}}y0=null},{passive:true})});
