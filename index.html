@@ -373,7 +373,7 @@ details.say{margin-top:8px;border:1px dashed rgba(214,51,108,.6);border-radius:1
 <div id="settings" class="ov" hidden>
   <div class="jtop"><h2>Settings</h2><button class="btn" id="sSkip">Skip this room</button><button class="btn" id="sClose">Done</button></div>
   <div id="slist"></div>
-  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 184</span></div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 185</span></div>
 </div>
 <div id="rotate" class="ov" hidden>
   <svg viewBox="0 0 48 48"><rect x="15" y="6" width="18" height="36" rx="3"/><path d="M22 37h4"/></svg>
@@ -10661,7 +10661,7 @@ function btgFor(c){const C=CHAPTERS[c],cfg=BTG[C.id];if(!cfg)return null;const w
   hints:['No hints behind the glass.'],
   init(){for(const k of ['g','flip','fa','k','a','b','LX','lc','h','off','aim','ph'])delete this[k];this.r=0;this.solved=!!save.run['btg_'+C.id];if(this.solved)this.r=cfg.q.length;this.red=!(save.sv&&save.sv.btg&&save.sv.btg[C.id]);this.lock=0;this.fb=0;this.flash=0;this.pflip=0;this.th=trig(SV?[]:[[70,M.tip]]);this.newRound();setTimeout(()=>sfx('intercomclick'),350);const me=this;clearTimeout(window.__btgKnock);if(!this.solved)window.__btgKnock=setTimeout(()=>{if(room===me&&!me.solved&&!paused)sfx('glasstap')},26000)},
   Q(qi){return cfg.q[Math.min(qi==null?this.r:qi,cfg.q.length-1)]},
-  newRound(){const q=this.Q();this.ord=btgShuf((q.o||[]).length);this.prog=[];M.init&&M.init(this)},
+  newRound(){const q=this.Q();if(!q.o&&q.word)btgWordOpts(q);this.ord=btgShuf((q.o||[]).length);this.prog=[];M.init&&M.init(this)},
   opt(j,qi){const q=this.Q(qi);return q.o[(qi==null?this.ord:this.ordB)[j]]},
   isOk(j){const q=this.Q(),k=this.ord[j];return q.k?k<q.k:k===0},
   pick(j){if(this.solved||this.lock)return;if(this.isOk(j))this.win();else this.lose()},
@@ -10683,6 +10683,7 @@ function btgFor(c){const C=CHAPTERS[c],cfg=BTG[C.id];if(!cfg)return null;const w
    if(!this.solved){const q=this.Q(),y=M.qy||112;if(!M.ownQ)tb(cam+W/2,y,Math.min(720,W-160),q.q,10,pal[1]);ctx.save();ctx.font='800 11px Karla, sans-serif';ctx.textAlign='left';ctx.fillStyle=pal[1];ctx.fillText('BEHIND THE GLASS · '+Math.min(this.r+1,cfg.q.length)+' / '+cfg.q.length,cam+16,24);ctx.restore()}
    if(this.fb){ctx.fillStyle='rgba(255,40,60,'+(this.fb/40*.18)+')';ctx.fillRect(cam,0,W,H)}if(this.flash){ctx.fillStyle='rgba(255,255,255,'+(this.flash/40*.16)+')';ctx.fillRect(cam,0,W,H)}}};
  const C0=(C.rooms||[])[0]||{};for(const f of ['colef','mira','balle','remy','dsm','ens','nite','eth','mv','gospel','toy'])if(C0[f])R[f]=C0[f];return R}
+function btgWordOpts(q){const D={MEDIATOR:["Mediator","Moderator","Confounding variable","Covariate"],MODERATOR:["Moderator","Mediator","Confounding variable","Dependent variable"],SNOWBALL:["Snowball sampling","Stratified random sampling","Cluster sampling","Systematic sampling"],MEDIAN:["Median","Mean","Mode","Range"],FORECLOSURE:["Foreclosure","Moratorium","Identity achievement","Identity diffusion"],AUDIENCE:["Audience","Personal fable","Egocentric speech","Centration"]};const w=String(q.word).toUpperCase();q.o=D[w]||[w.charAt(0)+w.slice(1).toLowerCase(),"None of these","Not enough information","Both"];q.q=String(q.q).replace(/^Snip the false direct wire[^.]*\.\s*/,'').replace(/\s*Spell the /,' Choose the ').replace(/\bSpell\b/,'Choose')}
 const BTGM={
  /* 1. TETHER LEAD: four live wires, one real. Cut the three that aren't best. */
  tether:{w:1500,tip:'Four wires feed one pipe. Only one is real. Cut the three that aren\'t the best answer.',X:[460,680,900,1120],
