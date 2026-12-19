@@ -373,7 +373,7 @@ details.say{margin-top:8px;border:1px dashed rgba(214,51,108,.6);border-radius:1
 <div id="settings" class="ov" hidden>
   <div class="jtop"><h2>Settings</h2><button class="btn" id="sSkip">Skip this room</button><button class="btn" id="sClose">Done</button></div>
   <div id="slist"></div>
-  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 176</span></div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 177</span></div>
 </div>
 <div id="rotate" class="ov" hidden>
   <svg viewBox="0 0 48 48"><rect x="15" y="6" width="18" height="36" rx="3"/><path d="M22 37h4"/></svg>
@@ -14602,7 +14602,7 @@ gk_as2b:gkS('Sam',{c:'#3a6a8a',h:'#e8d088',hs:'long',skin:'#f0d8c0',rim:'rgba(20
   ['Reliability',"It had low reliability.","Reliability is consistency. A test can be perfectly consistent and still predict nothing.","Consistently wrong, then."],
   ['Validity',"Its content validity was poor.","Content validity is about whether the items sample the domain. That's not the main failure here."],
   ['Validity',"Its face validity was too high.","Face validity isn't the issue."]]],
- ["My score was 85. Mean 100, SD 15. Mare told everyone I was 'in the bottom fifth.' Was she right?",[
+ ["My score was 85. Mean 100, SD 15. Mare told everyone I was 'in the bottom 2 percent.' Was she right?",[
   ['Scores',"No. 85 is one SD below the mean, around the 16th percentile. Low average, not extreme.","z = −1, about the 16th percentile, T = 40. About 68% of scores fall within ±1 SD.","Sixteenth. Still not great. But not 'leave her on the ice.'"],
   ['Scores',"Yes. 85 is about the 2nd percentile.","That's z = −2, a score of 70.","Jesus. No."],
   ['Scores',"85 is a T-score of 35.","T = 50 + 10z = 40."],
@@ -15163,6 +15163,14 @@ const GKRCHO={
  let h=0;for(const ch of String(m.id||m.text))h=(h*31+ch.charCodeAt(0))>>>0;save.sv=save.sv||{found:{},gate:{}};const I=save.sv.rpI=save.sv.rpI||{};save.sv.phR=save.sv.phR||{};
  if(h%3===0&&!save.sv.phR[who]){const C=GKRCHO[m.contact],k=(I['c'+m.contact]||0);I['c'+m.contact]=k+1;save.sv.phR[who]={id:(m.id||'gk')+'_r',r:C[k%C.length]};persist()}
  else{const k=(I[m.contact]||0);I[m.contact]=k+1;persist();meReply(who,A[k%A.length],1);if(h%2){const B=GKRBACK[m.contact];quietBack(who,B[(k+h)%B.length],38000+Math.random()*30000)}}}catch(e){}return r}}catch(e){}})();
+
+/* ---------- Readout above the player for rooms where you steer a light from far away (sundial, orrery): shows which answer is lit ---------- */
+function gkReadout(lbl,txt,col){const x=Math.max(170,Math.min((room?room.w:W)-170,P.x+11)),y=P.y-70;ctx.save();ctx.font="600 13px Karla,sans-serif";const lines=gkWrap(txt,230,13,600);ctx.font="600 13px Karla,sans-serif";const h=26+lines.length*16,w=270;
+ ctx.fillStyle='rgba(12,10,24,.88)';ctx.strokeStyle=col||'#ffe07a';ctx.lineWidth=2;ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x-w/2,y-h,w,h,10);else ctx.rect(x-w/2,y-h,w,h);ctx.fill();ctx.stroke();
+ ctx.fillStyle=col||'#ffe07a';ctx.beginPath();ctx.moveTo(x-7,y);ctx.lineTo(x+7,y);ctx.lineTo(x,y+9);ctx.fill();
+ ctx.textAlign='center';ctx.font="800 9px Karla,sans-serif";ctx.fillStyle=col||'#ffe07a';ctx.fillText(lbl,x,y-h+14);ctx.font="600 13px Karla,sans-serif";ctx.fillStyle='#fff8ec';lines.forEach((l,i)=>ctx.fillText(l,x,y-h+31+i*16));ctx.restore()}
+(function(){try{const sd=GKM.sundial.draw;GKM.sundial.draw=function(R,t){sd.call(this,R,t);const i=GKM.sundial.hot(R);if(i>=0)gkReadout('☀ SHADOW POINTS AT · TAP ✋ TO CHOOSE',R.opts[i].t,'#ffd27a');else gkReadout('☀ SHADOW POINTS AT','nothing yet · keep walking','#a89070')}}catch(e){}
+ try{const od=GKM.orrery.draw;GKM.orrery.draw=function(R,t){od.call(this,R,t);if(!R.ped)return;const i=GKM.orrery.top(R);gkReadout('🔭 UNDER THE TELESCOPE',i>=0?R.opts[i].t:'nothing yet · keep turning','#ffe07a')}}catch(e){}})();
 
 for(const k in GK_CALLERS)ARC[GK_CALLERS[k].who]=GK_CALLERS[k].arc;
 /*GK-END*/
