@@ -373,7 +373,7 @@ details.say{margin-top:8px;border:1px dashed rgba(214,51,108,.6);border-radius:1
 <div id="settings" class="ov" hidden>
   <div class="jtop"><h2>Settings</h2><button class="btn" id="sSkip">Skip this room</button><button class="btn" id="sClose">Done</button></div>
   <div id="slist"></div>
-  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 174</span></div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 175</span></div>
 </div>
 <div id="rotate" class="ov" hidden>
   <svg viewBox="0 0 48 48"><rect x="15" y="6" width="18" height="36" rx="3"/><path d="M22 37h4"/></svg>
@@ -435,7 +435,7 @@ let thoughtPin=false;function slog(t,cls){try{save.slog=save.slog||[];const last
 let lastThink='';let thinkQ=[],cardQ=[];function introBusy(){const cn=$('cine');return (SV&&cn&&!cn.hidden)||(SV&&(!$('clip').hidden||!$('cold').hidden))||(SV&&typeof S!=='undefined'&&!!S)}
 function thinkBusy(){const el=$('thought');return (el.classList.contains('on')&&!el.classList.contains('hint'))||introBusy()||(!SV&&$('card').classList.contains('on'))}
 function cardBusy(){return $('card').classList.contains('on')||introBusy()}
-function cardNext(){clearTimeout(cardNext.t);cardNext.t=setTimeout(()=>{if(!cardQ.length||cardBusy()||mode!=='play')return;cardShow(cardQ.shift())},420)}
+function cardNext(){clearTimeout(cardNext.t);cardNext.t=setTimeout(()=>{if(!cardQ.length||cardBusy()||mode!=='play')return;const q=cardQ.shift();if(q.r&&q.r!==room)think(q.t);else cardShow(q.t)},420)}
 function thinkMore(){const el=$('thought');el.classList.toggle('more',thinkQ.length>0)}
 function thinkNext(){clearTimeout(thinkNext.t);thinkNext.t=setTimeout(()=>{if(!thinkQ.length||thinkBusy()||mode==='end'||mode==='notebook')return;const q=thinkQ.shift();think(q[0],q[1],false,true)},420)}
 setInterval(()=>{try{if(!SV||mode!=='play')return;if(thinkQ.length&&!thinkBusy())thinkNext();if(cardQ.length&&!cardBusy())cardNext()}catch(e){}},800);
@@ -2945,7 +2945,7 @@ function giantEye(x,y,s,t,open){if(open<=0)return;ctx.save();ctx.translate(x,y);
 function dropHome(){const c=P.carry;if(!c)return;c.held=false;c.x=Math.max(40,Math.min(room.w-80,P.x+11+P.face*18));c.fy=P.on?Math.min(FLOOR,P.y+P.h):FLOOR;P.carry=null}
 function homeOf(c){c.x=c.hx;c.fy=c.hfy}
 function dropHere(c){c=c||P.carry;if(!c)return;c.held=false;c.x=Math.max(40,Math.min(room.w-80,P.x+11+P.face*18));c.fy=P.on?Math.min(FLOOR,P.y+P.h):FLOOR;if(P.carry===c)P.carry=null}
-let cardT=0;function card(t){if(SV){if(cardBusy()||cardQ.length){if(!cardQ.includes(t))cardQ.push(t);if(!cardBusy())cardNext();return}cardShow(t);return}slog(t,'card');const el=$('card');el.textContent=t;el.classList.add('on');clearTimeout(cardT);cardT=setTimeout(()=>{el.classList.remove('on');thinkNext()},Math.max(8000,String(t).length*80))}
+let cardT=0;function card(t){if(SV){const r=room;if(r&&r._cardUsed){think(t);return}if(r)r._cardUsed=1;if(cardBusy()||cardQ.length){if(!cardQ.some(q=>q.t===t))cardQ.push({t,r});if(!cardBusy())cardNext();return}cardShow(t);return}slog(t,'card');const el=$('card');el.textContent=t;el.classList.add('on');clearTimeout(cardT);cardT=setTimeout(()=>{el.classList.remove('on');thinkNext()},Math.max(8000,String(t).length*80))}
 function cardShow(t){slog(t,'card');const el=$('card');el.textContent=t;el.classList.add('on');clearTimeout(cardT)}
 /* ================= dollhouse redo: new rooms ================= */
 const FITB=[{n:'ROSE',d:'Eats and sleeps on schedule. Smiles at new faces.',t:'EASY'},{n:'IRIS',d:'Cries hard and often. Any change upsets her.',t:'DIFFICULT'},{n:'JUNIPER',d:'Quiet. Pulls back from new things. Warms up slowly.',t:'SLOW-TO-WARM-UP'}];
