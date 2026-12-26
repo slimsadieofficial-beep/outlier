@@ -373,7 +373,7 @@ details.say{margin-top:8px;border:1px dashed rgba(214,51,108,.6);border-radius:1
 <div id="settings" class="ov" hidden>
   <div class="jtop"><h2>Settings</h2><button class="btn" id="sSkip">Skip this room</button><button class="btn" id="sClose">Done</button></div>
   <div id="slist"></div>
-  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 201</span></div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 202</span></div>
 </div>
 <div id="rotate" class="ov" hidden>
   <svg viewBox="0 0 48 48"><rect x="15" y="6" width="18" height="36" rx="3"/><path d="M22 37h4"/></svg>
@@ -2913,19 +2913,19 @@ const VESS=[{n:'TALL GLASS',c:2,w:16,h:78},{n:'WIDE BOWL',c:3,w:66,h:24},{n:'LIT
 /* ================= dollhouse characters ================= */
 function drawBallerina(x,y,face,t,moving,air,dark){const cx=x+11,by=y+58;ctx.save();ctx.translate(cx,by);ctx.scale(face*1.08,1.08);const GL=(SV&&!dark&&typeof gkLook==='function')?gkLook():null;if(GL&&GL.sc)ctx.scale(GL.sc,GL.sc);if(!dark){ctx.shadowColor='rgba(20,8,16,.7)';ctx.shadowBlur=5}
   const sw=moving?Math.sin(t*.28)*8:0,skin=dark?'#2a2228':'#eadbd2',skinD=dark?'#151015':'#bfa79b';
-  ctx.lineCap='round';ctx.lineWidth=4;ctx.strokeStyle=skin;
+  ctx.lineCap='round';ctx.lineWidth=4;ctx.strokeStyle=(GL&&GL.legs&&!dark)?GL.legs:skin;
   if(air){line(-1,-22,6,-9);line(6,-9,4,-1);line(1,-22,-6,-13);line(-6,-13,-3,-5)}else{line(-1,-22,sw,-2);line(1,-22,-sw,-2)}
-  ctx.fillStyle=dark?'#0d0a0d':'#c9788f';if(!air){ctx.beginPath();ctx.ellipse(sw+1,-1,3.4,1.8,0,0,7);ctx.ellipse(-sw+1,-1,3.4,1.8,0,0,7);ctx.fill()}
-  const tg=ctx.createLinearGradient(0,-31,0,-18);tg.addColorStop(0,dark?'#3a2c38':'#f4e4e8');tg.addColorStop(1,dark?'#120d12':'#b9939f');ctx.fillStyle=tg;
+  ctx.fillStyle=dark?'#0d0a0d':'#c9788f';if(!air&&!(GL&&GL.noTutu)){ctx.beginPath();ctx.ellipse(sw+1,-1,3.4,1.8,0,0,7);ctx.ellipse(-sw+1,-1,3.4,1.8,0,0,7);ctx.fill()}
+  if(!(GL&&GL.noTutu)){const tg=ctx.createLinearGradient(0,-31,0,-18);tg.addColorStop(0,dark?'#3a2c38':'#f4e4e8');tg.addColorStop(1,dark?'#120d12':'#b9939f');ctx.fillStyle=tg;
   ctx.beginPath();ctx.ellipse(0,-24,15,5.5,0,0,7);ctx.fill();ctx.beginPath();ctx.ellipse(0,-26,12,4,0,0,7);ctx.fill();
-  ctx.strokeStyle=dark?'rgba(255,255,255,.12)':'rgba(110,60,80,.35)';ctx.lineWidth=1;for(let i=-12;i<=12;i+=4)line(i,-27,i*1.18,-20.5);
+  ctx.strokeStyle=dark?'rgba(255,255,255,.12)':'rgba(110,60,80,.35)';ctx.lineWidth=1;for(let i=-12;i<=12;i+=4)line(i,-27,i*1.18,-20.5);}
   const bg=ctx.createLinearGradient(-6,0,6,0);bg.addColorStop(0,dark?'#0c090c':'#3a2630');bg.addColorStop(1,dark?'#221a22':'#5e3d4b');ctx.fillStyle=bg;
   ctx.beginPath();ctx.moveTo(-6,-44);ctx.lineTo(6,-44);ctx.lineTo(4,-29);ctx.lineTo(-4,-29);ctx.closePath();ctx.fill();
   rect(-4.5,-31,9,2.5,dark?'#4a1020':'#9e2b3a');
   ctx.strokeStyle=skin;ctx.lineWidth=3;const ax=moving?sw*.6:0;line(-4,-42,-12-ax*.3,-34+(air?-10:0));line(4,-42,12+ax*.3,-34+(air?-10:0));
-  const kx=-8,ky=-37,ka=moving?t*.25:t*.03;ctx.save();ctx.translate(kx,ky);ctx.rotate(ka);ctx.strokeStyle='#b89650';ctx.lineWidth=2;line(0,0,-6,0);ctx.beginPath();ctx.ellipse(-8,-2.5,2.5,2,0,0,7);ctx.ellipse(-8,2.5,2.5,2,0,0,7);ctx.stroke();ctx.restore();
+  if(!(GL&&GL.noTutu)){const kx=-8,ky=-37,ka=moving?t*.25:t*.03;ctx.save();ctx.translate(kx,ky);ctx.rotate(ka);ctx.strokeStyle='#b89650';ctx.lineWidth=2;line(0,0,-6,0);ctx.beginPath();ctx.ellipse(-8,-2.5,2.5,2,0,0,7);ctx.ellipse(-8,2.5,2.5,2,0,0,7);ctx.stroke();ctx.restore();}
   const hg=ctx.createRadialGradient(3,-54,1,1,-51,9);hg.addColorStop(0,skin);hg.addColorStop(1,skinD);ctx.fillStyle=hg;ctx.beginPath();ctx.arc(1,-51,7,0,7);ctx.fill();
-  ctx.fillStyle=dark?'#000':'#3b2420';ctx.beginPath();ctx.arc(1,-53,7.4,Math.PI*1.02,Math.PI*1.98);ctx.fill();ctx.beginPath();ctx.arc(-5,-58,4.2,0,7);ctx.fill();
+  if(GL&&GL.hair&&!dark){try{GL.hair(t)}catch(e){}}else{ctx.fillStyle=dark?'#000':'#3b2420';ctx.beginPath();ctx.arc(1,-53,7.4,Math.PI*1.02,Math.PI*1.98);ctx.fill();ctx.beginPath();ctx.arc(-5,-58,4.2,0,7);ctx.fill()}
   ctx.fillStyle=dark?'#ff3b5c':'#1d1418';ctx.beginPath();ctx.arc(4,-51,1.3,0,7);ctx.fill();if(!dark){ctx.fillStyle='rgba(220,110,130,.45)';ctx.beginPath();ctx.arc(5,-48,1.8,0,7);ctx.fill()}
   if(GL&&GL.draw){ctx.shadowBlur=0;try{GL.draw(moving?Math.sin(t*.28)*8:0,air,moving,t)}catch(e){}}ctx.restore()}
 function drawNut(x,y,face,t,moving){const cx=x+11,by=y+58;ctx.save();ctx.translate(cx,by);ctx.scale(face,1);const sw=moving?Math.sin(t*.28)*7:0;
@@ -16568,42 +16568,31 @@ try{R3LIST.push({id:'r3w3',title:'Reared Apart',genre:'Psychological thriller',a
 
 /* ---------- RUN 3 · NEW-STYLE KIT: detailed characters (xFig), Run-3-only puzzles (xfog, xcradle, xescort, xshell, xpour), and a 5-room TEST RUN of "Reared Apart" ---------- */
 /* xFig: each character gets a build, outfit, hair, skin and accessories so nobody looks like a recolor. */
-function xFig(x,o,t){const s=o.s||1,H=(o.h||1),W=(o.w||1),sk=o.skin||'#f0d0b8',T=t||0,br=1+Math.sin(T*.05+x)*.012,bl=((T+x*3)%260)<6;ctx.save();ctx.translate(x,FLOOR);ctx.scale(s*(o.f||1),s);
- const legH=46*H,bodyTop=-legH-48*H,headY=bodyTop-16;
- /* legs + shoes */const lc=o.legs||'#2a2a34';if(o.outfit!=='gown'){rr(-9*W,-legH,7*W,legH,2,lc);rr(2*W,-legH,7*W,legH,2,lc)}rr(-11*W,-5,10*W,5,2,o.shoes||'#141418');rr(1*W,-5,10*W,5,2,o.shoes||'#141418');
- ctx.save();ctx.translate(0,-legH);ctx.scale(1,br);ctx.translate(0,legH);
- /* body by outfit */const c=o.c||'#6a4a9a',c2=o.c2||'#fff';
- if(o.outfit==='dress'||o.outfit==='gown'){ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(-12*W,bodyTop+2);ctx.lineTo(12*W,bodyTop+2);ctx.lineTo(19*W,o.outfit==='gown'?-4:-legH+18);ctx.lineTo(-19*W,o.outfit==='gown'?-4:-legH+18);ctx.fill();rect(-12*W,bodyTop+18*H,24*W,3,c2)}
- else{rr(-13*W,bodyTop+2,26*W,50*H,6,c);if(o.outfit==='suit'){ctx.fillStyle=c2;ctx.beginPath();ctx.moveTo(-4,bodyTop+2);ctx.lineTo(4,bodyTop+2);ctx.lineTo(0,bodyTop+22);ctx.fill();rect(-1.5,bodyTop+6,3,22,o.tie||'#8a1a2a');ctx.strokeStyle='rgba(0,0,0,.35)';ctx.lineWidth=1.2;line(-4,bodyTop+2,-9*W,bodyTop+26);line(4,bodyTop+2,9*W,bodyTop+26);for(let k=0;k<2;k++)glowDot(0,bodyTop+34+k*8,1.5,'#222')}
-  if(o.outfit==='flannel'){ctx.save();ctx.globalAlpha=.35;for(let k=-12;k<14;k+=6)rect(k*W,bodyTop+2,2,50*H,'#1a1a1a');for(let k=0;k<50;k+=8)rect(-13*W,bodyTop+2+k*H,26*W,2,'#1a1a1a');ctx.restore()}
-  if(o.outfit==='scrubs'){ctx.fillStyle=sk;ctx.beginPath();ctx.moveTo(-5,bodyTop+2);ctx.lineTo(5,bodyTop+2);ctx.lineTo(0,bodyTop+12);ctx.fill();rr(5*W,bodyTop+20,7,7,1,'rgba(0,0,0,.15)')}
-  if(o.outfit==='cardigan'){rr(-13*W,bodyTop+2,8*W,50*H,5,c2);rr(5*W,bodyTop+2,8*W,50*H,5,c2);for(let k=0;k<4;k++)glowDot(-5*W,bodyTop+10+k*10,1.3,'#8a7a6a')}
-  if(o.apron){rr(-10*W,bodyTop+16,20*W,46*H,4,o.apron);rect(-10*W,bodyTop+16,20*W,3,'rgba(0,0,0,.15)')}}
- /* arms */const sw=Math.sin(T*.06+x)*3,ac=o.arms||c;rr(-18*W,bodyTop+4,6*W,40*H,3,ac);rr(12*W,bodyTop+4,6*W,40*H,3,ac);glowDot(-15*W,bodyTop+46*H+sw*.2,3.4,sk);glowDot(15*W,bodyTop+46*H-sw*.2,3.4,sk);
- if(o.clip){rr(16*W,bodyTop+30*H,14,18,2,'#c8a878');rect(18*W,bodyTop+33*H,10,1.5,'#fff');rect(18*W,bodyTop+37*H,10,1.5,'#fff')}
- if(o.cane){ctx.strokeStyle='#6a4a2a';ctx.lineWidth=3;line(20*W,bodyTop+46*H,24*W,-2);ctx.beginPath();ctx.arc(17*W,bodyTop+44*H,4,Math.PI,0);ctx.stroke()}
- /* neck + head */rect(-3,bodyTop-4,6,7,sk);glowDot(0,headY,13,sk);ctx.fillStyle=sk;ctx.beginPath();ctx.arc(0,headY,13,0,7);ctx.fill();
- /* hair */const hc=o.hair||'#2a1a14',hs=o.hs||'bob';ctx.fillStyle=hc;
- if(hs==='bob'||hs==='wig'){ctx.beginPath();ctx.arc(0,headY-2,15,Math.PI*.95,Math.PI*2.05);ctx.fill();rr(-15,headY-4,6,18,3,hc);rr(9,headY-4,6,18,3,hc);if(hs==='wig'){ctx.save();ctx.globalAlpha=.5;ctx.strokeStyle='#fff';ctx.lineWidth=1;for(let k=-10;k<12;k+=4)line(k,headY-15,k+2,headY+8);ctx.restore()}}
- else if(hs==='updo'||hs==='bun'){ctx.beginPath();ctx.arc(0,headY-3,14,Math.PI,Math.PI*2);ctx.fill();glowDot(hs==='bun'?0:4,headY-17,hs==='bun'?7:9,hc);ctx.beginPath();ctx.arc(hs==='bun'?0:4,headY-17,hs==='bun'?7:9,0,7);ctx.fill()}
- else if(hs==='afro'||hs==='curly'){const r=hs==='afro'?21:16;for(let k=0;k<12;k++){const a=Math.PI*.9+k/11*Math.PI*1.2;ctx.beginPath();ctx.arc(Math.cos(a)*r*.75,headY-4+Math.sin(a)*r*.75,hs==='afro'?9:6,0,7);ctx.fill()}}
- else if(hs==='long'||hs==='ponytail'){ctx.beginPath();ctx.arc(0,headY-2,14.5,Math.PI,Math.PI*2);ctx.fill();if(hs==='long'){rr(-15,headY-4,7,34,3,hc);rr(8,headY-4,7,34,3,hc)}else{ctx.save();ctx.translate(12,headY-6);ctx.rotate(.5+Math.sin(T*.08)*.15);rr(-3,0,7,26,3,hc);ctx.restore()}}
- else if(hs==='buzz'){ctx.beginPath();ctx.arc(0,headY-2,13.5,Math.PI*1.05,Math.PI*1.95);ctx.fill()}
- else if(hs==='braids'){ctx.beginPath();ctx.arc(0,headY-2,14.5,Math.PI,Math.PI*2);ctx.fill();for(let k=0;k<5;k++){rr(-14+k*7,headY,4,26+(k%2)*4,2,hc)}}
- /* face */if(o.mask){ctx.fillStyle='#f8f4f0';ctx.beginPath();ctx.ellipse(0,headY+1,11,12.5,0,0,7);ctx.fill();ctx.fillStyle='#1a1a1a';ctx.beginPath();ctx.ellipse(-4.5,headY-1,2.4,1.2,0,0,7);ctx.ellipse(4.5,headY-1,2.4,1.2,0,0,7);ctx.fill();ctx.fillStyle='#e07a8a';ctx.beginPath();ctx.arc(0,headY+6,1.6,0,7);ctx.fill();glowDot(-6,headY+3,3,'rgba(255,150,170,.5)');glowDot(6,headY+3,3,'rgba(255,150,170,.5)')}
- else{ctx.fillStyle='#1a1418';if(bl){rect(-6,headY-1,4,1.2,'#1a1418');rect(2,headY-1,4,1.2,'#1a1418')}else{ctx.beginPath();ctx.arc(-4,headY-1,1.6,0,7);ctx.arc(4,headY-1,1.6,0,7);ctx.fill()}ctx.strokeStyle='rgba(40,20,20,.7)';ctx.lineWidth=1;line(-6,headY-5,-2,headY-5.5);line(2,headY-5.5,6,headY-5);ctx.beginPath();ctx.arc(0,headY+4,3.4,.2,Math.PI-.2);ctx.stroke();if(o.lips){ctx.fillStyle=o.lips;ctx.beginPath();ctx.ellipse(0,headY+6,2.6,1.2,0,0,7);ctx.fill()}}
- if(o.beard){ctx.fillStyle=o.beard;ctx.beginPath();ctx.arc(0,headY+5,11,0,Math.PI);ctx.fill()}
- if(o.glasses){ctx.strokeStyle=o.glasses;ctx.lineWidth=1.3;ctx.beginPath();ctx.arc(-4.5,headY-1,3.6,0,7);ctx.stroke();ctx.beginPath();ctx.arc(4.5,headY-1,3.6,0,7);ctx.stroke();line(-1,headY-1,1,headY-1)}
- if(o.headset){ctx.strokeStyle='#222';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,headY-2,15,Math.PI,Math.PI*2);ctx.stroke();rr(-17,headY-4,5,8,2,'#222');line(-14,headY+3,-6,headY+8)}
- if(o.pearls)for(let k=0;k<7;k++)glowDot(-6+k*2,bodyTop+3+Math.sin(k/6*Math.PI)*3,1.4,'#fffaf0');
- if(o.earrings){glowDot(-13,headY+5,2.2,o.earrings);glowDot(13,headY+5,2.2,o.earrings)}
- if(o.thread){ctx.strokeStyle='#e0203a';ctx.lineWidth=1.2;line(-15*W,bodyTop+40*H,-12*W,bodyTop+42*H)}
- ctx.restore();ctx.restore();if(o.n)sign(x,FLOOR-(150*H*s),o.n,4,o.nc||'#ffffff')}
-const XCAST={vale:{n:'DR. AUGUSTINE VALE',outfit:'suit',c:'#7a7e86',c2:'#f0f0f0',tie:'#8a1a2a',hair:'#e4e6ea',hs:'wig',skin:'#e8d0c0',glasses:'#c8a050',h:1.12,w:.92,clip:1,legs:'#5a5e66'},
- mother:{n:'"MOTHER" · AN ACTOR',outfit:'dress',c:'#efe0cc',c2:'#c8a080',hair:'#8a3a1a',hs:'updo',mask:1,pearls:1,legs:'#e8d8c8',shoes:'#8a6a5a'},
- stranger:{n:'"THE STRANGER" · AN ACTOR',outfit:'scrubs',c:'#2a9a9a',hair:'#1a1010',hs:'ponytail',skin:'#7a4a2a',headset:1,legs:'#2a9a9a',shoes:'#f0f0f0',lips:'#8a2a3a',h:1.04},
- dad:{n:'"DAD" · AN ACTOR',outfit:'flannel',c:'#b83a2a',hair:'#c8642a',hs:'buzz',beard:'#b85a2a',skin:'#f4d0b8',w:1.25,h:1.08,legs:'#3a4a6a',shoes:'#5a3a1a'},
- bev:{n:'BEV · THE COOK (AN ACTOR)',outfit:'dress',c:'#4a7ac8',c2:'#ffffff',apron:'#ffe06a',hair:'#b8b8b8',hs:'curly',skin:'#5a3420',earrings:'#ffd24a',w:1.15,h:.94,legs:'#4a3020',shoes:'#2a1a10'}};
+/* xFig: same human build as the other characters (gkFig), plus each person's own hair, skin, clothes and accessories. */
+function xFig(x,o,t){const T=t||0,bob=Math.sin(T*.05+x)*.8;ctx.save();ctx.translate(0,bob);gkFig(x,FLOOR,{c:o.c,h:o.hair,hs:o.hs,skin:o.skin,build:o.build,acc:0,rim:o.rim||'rgba(255,255,255,.35)',s:o.s||1,f:o.f});
+ const s=o.s||1;ctx.save();ctx.translate(x,FLOOR);ctx.scale(s*(o.f||1),s);
+ if(o.apron){rr(-9,-58,18,44,3,o.apron);rect(-9,-58,18,2,'rgba(0,0,0,.18)')}
+ if(o.tie){rect(-1.2,-64,2.4,20,o.tie)}
+ if(o.pearls)for(let k=0;k<7;k++)glowDot(-6+k*2,-65+Math.sin(k/6*Math.PI)*3,1.3,'#fffaf0');
+ if(o.mask){ctx.fillStyle='#f8f4f0';ctx.beginPath();ctx.ellipse(0,-83,9.6,13,0,0,7);ctx.fill();ctx.fillStyle='#1a1a1a';ctx.beginPath();ctx.ellipse(-4,-85,2.2,1,0,0,7);ctx.ellipse(4,-85,2.2,1,0,0,7);ctx.fill();ctx.fillStyle='#e07a8a';ctx.beginPath();ctx.arc(0,-76,1.4,0,7);ctx.fill();glowDot(-5.5,-80,2.6,'rgba(255,150,170,.55)');glowDot(5.5,-80,2.6,'rgba(255,150,170,.55)')}
+ if(o.glasses){ctx.strokeStyle=o.glasses;ctx.lineWidth=1.1;ctx.beginPath();ctx.arc(-4.2,-84.5,3.3,0,7);ctx.stroke();ctx.beginPath();ctx.arc(4.2,-84.5,3.3,0,7);ctx.stroke();line(-1,-84.5,1,-84.5)}
+ if(o.beard){ctx.fillStyle=o.beard;ctx.beginPath();ctx.ellipse(0,-74.5,8.6,6.5,0,0,Math.PI);ctx.fill();rr(-3.6,-78.2,7.2,1.8,.9,o.beard)}
+ if(o.headset){ctx.strokeStyle='#1a1a1a';ctx.lineWidth=1.8;ctx.beginPath();ctx.ellipse(0,-88,12,12,0,Math.PI,0);ctx.stroke();rr(-13.5,-88,4,7,1.5,'#1a1a1a');line(-11,-82,-5,-77)}
+ if(o.earrings){glowDot(-10.6,-79,2,o.earrings);glowDot(10.6,-79,2,o.earrings)}
+ if(o.clip){rr(10,-50,11,14,1.5,'#c8a878');rect(12,-47,7,1.2,'#fff');rect(12,-44,7,1.2,'#fff');rect(12,-41,5,1.2,'#fff')}
+ if(o.cane){ctx.strokeStyle='#6a4a2a';ctx.lineWidth=2.4;line(16,-36,19,-1)}
+ if(o.wig){ctx.save();ctx.globalAlpha=.45;ctx.strokeStyle='#ffffff';ctx.lineWidth=.8;for(let k=-9;k<11;k+=4)line(k,-96,k+.6,-84);ctx.restore()}
+ ctx.restore();ctx.restore();if(o.n)sign(x,FLOOR-(124*(o.s||1)),o.n,4,o.nc||'#ffffff')}
+const XCAST={vale:{n:'DR. AUGUSTINE VALE',c:'#7a7e86',hair:'#e4e6ea',hs:'bob',wig:1,skin:'#ecd4c4',glasses:'#c8a050',clip:1,tie:'#8a1a2a',build:1},
+ mother:{n:'"MOTHER" · AN ACTOR',c:'#efe0cc',hair:'#8a3a1a',hs:'bun',mask:1,pearls:1,build:0},
+ stranger:{n:'"THE STRANGER" · AN ACTOR',c:'#2a9a9a',hair:'#1a1010',hs:'long',skin:'#7a4a2a',headset:1,build:2},
+ dad:{n:'"DAD" · AN ACTOR',c:'#b83a2a',hair:'#c8642a',hs:'short',beard:'#b85a2a',skin:'#f4d0b8',build:3},
+ bev:{n:'BEV · THE COOK (AN ACTOR)',c:'#4a7ac8',hair:'#b8b8b8',hs:'curls',skin:'#5a3420',apron:'#ffe06a',earrings:'#ffd24a',build:0}};
+/* Run 3 players: each story has its own main character, not the ballerina (no tutu, slippers or bun) */
+try{Object.assign(GK_LOOKS.r3w1,{noTutu:1,legs:'#1a1c24',hair(){ctx.fillStyle='#0e0e12';ctx.beginPath();ctx.arc(1,-53,7.8,Math.PI*1.0,Math.PI*2.0);ctx.fill();rr(-6.8,-55,4.2,11,1.5,'#0e0e12');rr(4.8,-55,4.2,11,1.5,'#0e0e12');rect(-5,-57,12,3,'#0e0e12')}});
+ Object.assign(GK_LOOKS.r3w2,{noTutu:1,legs:'#c8a898',hair(){ctx.fillStyle='#d8b878';ctx.beginPath();ctx.arc(1,-53,7.6,Math.PI*1.0,Math.PI*2.0);ctx.fill();ctx.beginPath();ctx.arc(-6,-49,3.8,0,7);ctx.fill();ctx.strokeStyle='#b8985a';ctx.lineWidth=.8;line(2,-60,-2,-54)}});
+ Object.assign(GK_LOOKS.r3w3,{noTutu:1,hair(t){ctx.fillStyle='#8a3a20';ctx.beginPath();ctx.arc(1,-53,7.9,Math.PI*.98,Math.PI*2.02);ctx.fill();for(let k=0;k<3;k++){const w=Math.sin((t||0)*.05+k)*.8;ctx.beginPath();ctx.ellipse(-6.5+w,-50+k*4.2,2.6,3,0,0,7);ctx.ellipse(8+w,-50+k*4.2,2.4,3,0,0,7);ctx.fill()}}});
+ GK_LOOKS.r3t3=GK_LOOKS.r3w3}catch(e){}
 /* ---- FOG: breathe on the one-way mirror until the answer appears, then press your palm to the true pane ---- */
 GKM.xfog={round(R){R.px=gkXs(R.opts.length,470,R.w-210);R.fog=R.opts.map(()=>0);R.slap=null},
  update(R){const px=gkPx();R.opts.forEach((o,i)=>{const nr=Math.abs(px-R.px[i])<60;R.fog[i]=Math.max(0,Math.min(1,R.fog[i]+(nr?.022:-.003)))});if(R.slap&&--R.slap.t<=0)R.slap=null},
@@ -16631,7 +16620,7 @@ GKM.xescort={round(R){R.sx=gkXs(R.opts.length,520,R.w-220);if(R.mx==null)R.mx=14
  update(R){const tx=P.x-50,d=tx-R.mx;R.mx+=Math.max(-2.4,Math.min(2.4,d*.04))},
  items(R){return R.opts.map((o,i)=>o.gone||o.bad?null:{x:R.sx[i],y:FLOOR-50,act:()=>{if(Math.abs(R.mx-R.sx[i])>90){think("She's too far behind. Walk slowly so she can keep up.",2000);return}try{sfx('door')}catch(e){}gkPick(R,o,R.sx[i],FLOOR-230)}}).filter(Boolean)},
  draw(R,t){const px=gkPx();R.opts.forEach((o,i)=>{const x=R.sx[i];ctx.save();ctx.globalAlpha=o.bad?.2:.55+.15*Math.sin(t*.06+i);const c=o.gone?'#ffe9a0':'#c8d8ff';glowDot(x,FLOOR-40,40,o.gone?'rgba(255,220,140,.5)':'rgba(160,190,255,.25)');ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,FLOOR-62,10,0,7);ctx.fill();rr(x-9,FLOOR-52,18,30,8,c);rr(x-8,FLOOR-22,6,18,3,c);rr(x+2,FLOOR-22,6,18,3,c);ctx.restore();sign(x,FLOOR-96,'TAPE '+(i+1),5,'#c8d8ff');gkCard(x,FLOOR-150,128,o.t,gkSt(R,o,Math.abs(px-x)<55&&Math.abs(R.mx-x)<90),{bg:'#f4f4ff',fg:'#1a1a3a',edge:'#9ab0ff'})});
-  xFig(R.mx,Object.assign({},XCAST.mother,{n:'',s:.9}),t);rr(60,FLOOR-210,90,210,4,'#4a3a5a');sign(105,FLOOR-222,'EXIT · EPISODE 4',5,'#ff6a8a');
+  xFig(R.mx,Object.assign({},XCAST.mother,{n:''}),t);rr(60,FLOOR-210,90,210,4,'#4a3a5a');sign(105,FLOOR-222,'EXIT · EPISODE 4',5,'#ff6a8a');
   if(R.k===0&&!R.misses)sign(R.w/2,FLOOR+20,'"Mother" follows you · lead her to the child whose reunion fits the answer · tap when she\'s beside it',8,'rgba(40,30,60,.85)')}};
 /* ---- SHELL: watch where the answer goes. Blankets cover the cards and shuffle (object permanence!). Lift the true one. ---- */
 GKM.xshell={round(R){R.sx=gkXs(R.opts.length,500,R.w-230);R.perm=R.opts.map((o,i)=>i);R.ph='wait';R.pt=0;R.sw=null;R.swaps=0;R.lift={}},
