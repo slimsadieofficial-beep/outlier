@@ -373,7 +373,7 @@ details.say{margin-top:8px;border:1px dashed rgba(214,51,108,.6);border-radius:1
 <div id="settings" class="ov" hidden>
   <div class="jtop"><h2>Settings</h2><button class="btn" id="sSkip">Skip this room</button><button class="btn" id="sClose">Done</button></div>
   <div id="slist"></div>
-  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 239</span></div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 240</span></div>
 </div>
 <div id="rotate" class="ov" hidden>
   <svg viewBox="0 0 48 48"><rect x="15" y="6" width="18" height="36" rx="3"/><path d="M22 37h4"/></svg>
@@ -16932,6 +16932,153 @@ function r3Polaroid(id,after){const D=R3POL[id];if(!D){after&&after();return}con
  const fin=()=>{el.remove();try{save.r3pol=save.r3pol||{};save.r3pol[id]=1;persist()}catch(e){}after&&after()};el.onclick=()=>{if(n<D.photos.length){n++;render()}};n=1;render()}
 try{window.r3Polaroid=r3Polaroid;window.R3POLIDS=Object.keys(R3POL)}catch(e){}
 
+/* ---------- RUN 3 · WING 3 REBUILD (v240): "REARED APART" in the new style ----------
+   Same story, questions and canon. Rooms 1–5 use the test-run puzzles (xfog, xcradle, xescort, xshell, xpour).
+   Rooms 6–20 get 15 brand-new Run-3-only puzzles. Cast uses xFig with its own looks. Room names stay gk_r3w3_i, so progress is kept.
+   All puzzle state uses q-prefixed fields so nothing collides with room fields. */
+try{Object.assign(XCAST,{
+ pruitt:{n:'"MS. PRUITT"',c:'#6a8a5a',hair:'#c89a5a',hs:'bun',skin:'#f0d8c4',glasses:'#8a6a3a',earrings:'#e8c070',build:1},
+ theo:{n:'THEO',c:'#2a4a6a',hair:'#1a1210',hs:'short',skin:'#a87048',build:2},
+ june:{n:'NANA JUNE',c:'#9a7ab8',hair:'#f4f4f4',hs:'bun',skin:'#d8b090',glasses:'#c8c8c8',pearls:1,build:0},
+ silas:{n:'SILAS',c:'#4a3a3a',hair:'#2a1a14',hs:'short',skin:'#e8c8b0',tie:'#a01a2a',build:2}})}catch(e){}
+
+const RX={tip(R,t){if(R.k===0)sign(R.w/2,FLOOR+20,t,8,'rgba(250,240,240,.9)')},
+ pal:{bg:'#fff6f4',fg:'#2a1418',edge:'#e0203a'},
+ card(R,o,x,y,w){gkCard(x,y,w||130,o.t,gkSt(R,o,Math.abs(gkPx()-x)<55),RX.pal)},
+ near(x){return Math.abs(gkPx()-x)<55},
+ thread(x1,y1,x2,y2,t){ctx.save();ctx.strokeStyle='rgba(220,30,50,.85)';ctx.lineWidth=1.6;ctx.shadowColor='#ff2a4a';ctx.shadowBlur=6;ctx.beginPath();ctx.moveTo(x1,y1);ctx.quadraticCurveTo((x1+x2)/2,Math.max(y1,y2)+24+Math.sin((t||0)*.05)*5,x2,y2);ctx.stroke();ctx.restore()}};
+
+/* 6 · Backyard Fort: HAMMER the nails, but only when a nail glints. Three clean hits free a plank. */
+GKM.xhammer={round(R){R.qx=gkXs(R.opts.length,460,R.w-200);R.qn=R.opts.map(()=>0);R.qhit=R.opts.map(()=>0)},
+ glint(i){return ((T+i*29)%84)<16},
+ items(R){return R.opts.map((o,i)=>o.gone||o.bad?null:{x:R.qx[i],y:FLOOR-60,act:()=>{if(GKM.xhammer.glint(i)){R.qn[i]++;R.qhit[i]=12;try{sfx('ok')}catch(e){}if(R.qn[i]>=3)gkPick(R,o,R.qx[i],FLOOR-200)}else{R.qhit[i]=-10;try{sfx('rattle')}catch(e){}think('Missed the nail. Wait for it to glint ✨, then swing.',1200)}}}).filter(Boolean)},
+ update(R){R.qhit=R.qhit.map(v=>v>0?v-1:v<0?v+1:0)},
+ draw(R,t){R.opts.forEach((o,i)=>{const x=R.qx[i],y=FLOOR-150;rr(x-74,y-20,148,90,4,o.bad?'#6a5a4a':'#b88a5a');for(let k=0;k<4;k++)rect(x-74,y-20+k*22,148,1,'rgba(60,30,10,.35)');RX.card(R,o,x,y-80,132);
+  for(let n=0;n<3;n++){const nx=x-50+n*50,ny=y+50,dn=n<R.qn[i];rr(nx-3,ny-(dn?2:16),6,dn?4:16,1,'#c8c8d0');rr(nx-6,ny-(dn?4:18),12,4,1,'#e8e8f0');if(!dn&&GKM.xhammer.glint(i)&&!o.gone&&!o.bad)glowDot(nx,ny-18,14,'rgba(255,250,200,.9)')}
+  if(R.qhit[i]){ctx.save();ctx.translate(x+30,y+10);ctx.rotate(R.qhit[i]>0?-.2:.6);rr(-4,-40,8,44,3,'#8a5a2a');rr(-14,-48,28,12,3,'#5a5a64');ctx.restore()}});
+  RX.tip(R,'Pick a plank and hammer its 3 nails · only hit when a nail glints ✨ · the right answer frees the plank')}};
+
+/* 7 · Ms. Pruitt's Classroom: SCAFFOLDING. Cards sit too high. Stack 3 hint blocks under one to reach it; the blocks fade once you've got it. */
+GKM.xsteps={round(R){R.qx=gkXs(R.opts.length,460,R.w-200);R.qb=R.opts.map(()=>0);R.qfade=R.opts.map(()=>1)},
+ items(R){return R.opts.map((o,i)=>o.gone||o.bad?null:{x:R.qx[i],y:FLOOR-40,act:()=>{if(R.qb[i]<3){R.qb[i]++;try{sfx('note')}catch(e){}if(R.qb[i]===3)think('You can reach it now. Act again to take it.',1300)}else gkPick(R,o,R.qx[i],FLOOR-260)}}).filter(Boolean)},
+ update(R){R.opts.forEach((o,i)=>{if(o.gone&&R.qfade[i]>0)R.qfade[i]=Math.max(0,R.qfade[i]-.01)})},
+ draw(R,t){R.opts.forEach((o,i)=>{const x=R.qx[i];ctx.save();ctx.globalAlpha=R.qfade[i];for(let b=0;b<R.qb[i];b++){rr(x-34,FLOOR-34-b*40,68,36,4,['#7ac8a0','#e8c860','#e88a8a'][b]);sign(x,FLOOR-12-b*40,'HINT '+(b+1),10,'#1a2a20')}ctx.restore();RX.card(R,o,x,FLOOR-290,132);if(R.qb[i]===3&&!o.gone)glowDot(x,FLOOR-290,40,'rgba(255,240,180,.35)')});
+  RX.tip(R,'Stack 3 hint blocks under the answer you think is right, then take it · the hints fade once you can do it alone')}};
+
+/* 8 · The Star Chart: CONNECT THE STARS. Under each card are 4 numbered stars. Light one card's stars 1 → 4 in order. */
+GKM.xdots={round(R){R.qx=gkXs(R.opts.length,460,R.w-200);R.qord=R.opts.map(()=>[1,2,3,4].sort(()=>Math.random()-.5));R.qlit=R.opts.map(()=>0)},
+ items(R){const out=[];R.opts.forEach((o,i)=>{if(o.gone||o.bad)return;R.qord[i].forEach((num,d)=>{out.push({x:R.qx[i]-54+d*36,y:FLOOR-40,act:()=>{if(num===R.qlit[i]+1){R.qlit[i]++;try{sfx('note')}catch(e){}if(R.qlit[i]===4)gkPick(R,o,R.qx[i],FLOOR-200)}else{R.qlit[i]=0;try{sfx('rattle')}catch(e){}think('Out of order. That card\'s stars reset. Start at 1.',1300)}}})})});return out},
+ draw(R,t){R.opts.forEach((o,i)=>{const x=R.qx[i];RX.card(R,o,x,FLOOR-200,132);const pts=R.qord[i].map((num,d)=>[x-54+d*36,FLOOR-70-(d%2)*18,num]);const lit=pts.filter(p=>p[2]<=R.qlit[i]).sort((a,b)=>a[2]-b[2]);ctx.strokeStyle='#e0a020';ctx.lineWidth=3;for(let k=1;k<lit.length;k++)line(lit[k-1][0],lit[k-1][1],lit[k][0],lit[k][1]);pts.forEach(([px,py,num])=>{const on=num<=R.qlit[i];ctx.fillStyle=on?'#ffc83a':'#2a2440';ctx.beginPath();ctx.arc(px,py,11,0,7);ctx.fill();if(on)glowDot(px,py,22,'rgba(255,210,90,.6)');sign(px,py+5,String(num),11,on?'#2a1a00':'#fff')})});
+  RX.tip(R,'Light the 4 stars under ONE card in order: 1, 2, 3, 4 · a wrong star resets that card')}};
+
+/* 9 · The Attic Dollhouses: MATCHING PAIRS. Each answer has a furniture icon. Flip two face-down tiles; a matching pair picks that answer. */
+GKM.xmatch={ic:['🛋️','🪑','🛏️','🕰️','🧸'],round(R){const n=R.opts.length;R.qx=gkXs(n,460,R.w-200);const tiles=[];for(let i=0;i<n;i++)tiles.push(i,i);tiles.sort(()=>Math.random()-.5);R.qt=tiles;R.qtx=gkXs(tiles.length,360,R.w-120);R.qup=[];R.qback=0;R.qmatched=[]},
+ items(R){return R.qt.map((v,j)=>{const o=R.opts[v];if(o.gone||o.bad||R.qmatched.includes(j)||R.qup.includes(j)||R.qback)return null;return{x:R.qtx[j],y:FLOOR-30,act:()=>{R.qup.push(j);try{sfx('note')}catch(e){}if(R.qup.length===2){const[a,b]=R.qup;if(R.qt[a]===R.qt[b]){R.qmatched.push(a,b);R.qup=[];gkPick(R,R.opts[R.qt[a]],R.qx[R.qt[a]],FLOOR-260)}else R.qback=50}}}}).filter(Boolean)},
+ update(R){if(R.qback){R.qback--;if(!R.qback)R.qup=[]}},
+ draw(R,t){const I=GKM.xmatch.ic;R.opts.forEach((o,i)=>{const x=R.qx[i];RX.card(R,o,x,FLOOR-280,124);sign(x,FLOOR-228,I[i%5],16,'#fff')});
+  R.qt.forEach((v,j)=>{const x=R.qtx[j],up=R.qup.includes(j)||R.qmatched.includes(j)||R.opts[v].gone||R.opts[v].bad;rr(x-26,FLOOR-80,52,60,6,up?'#fff6e8':'#5a3a2a');if(up)sign(x,FLOOR-44,I[v%5],18,'#2a1a10');else{rect(x-20,FLOOR-74,40,2,'rgba(255,200,150,.3)');sign(x,FLOOR-44,'?',10,'#e8c8a8')}});
+  RX.tip(R,'Each answer has a furniture icon · flip two tiles · a matching pair chooses that answer · a mismatch flips back')}};
+
+/* 10 · The Teenage Bedroom: GLOW STARS. Stand under a card so your lamp charges its glow-in-the-dark stars. Fully charged, act to light it. */
+GKM.xglow={round(R){R.qx=gkXs(R.opts.length,460,R.w-200);R.qch=R.opts.map(()=>0)},
+ update(R){const px=gkPx();R.opts.forEach((o,i)=>{if(o.gone||o.bad)return;if(Math.abs(px-R.qx[i])<50)R.qch[i]=Math.min(120,R.qch[i]+1);else R.qch[i]=Math.max(0,R.qch[i]-.4)})},
+ items(R){return R.opts.map((o,i)=>o.gone||o.bad?null:{x:R.qx[i],y:FLOOR-40,act:()=>{if(R.qch[i]>=120)gkPick(R,o,R.qx[i],FLOOR-220);else think('Not charged yet. Stand under it a little longer.',1100)}}).filter(Boolean)},
+ draw(R,t){R.opts.forEach((o,i)=>{const x=R.qx[i],f=R.qch[i]/120;for(let s=0;s<5;s++){const a=s/5*Math.PI*2+t*.01;glowDot(x+Math.cos(a)*80,FLOOR-230+Math.sin(a)*40,4+f*10,`rgba(160,255,190,${.15+f*.8})`)}RX.card(R,o,x,FLOOR-230,124);ctx.strokeStyle='rgba(160,255,190,.9)';ctx.lineWidth=4;ctx.beginPath();ctx.arc(x,FLOOR-120,18,-Math.PI/2,-Math.PI/2+f*Math.PI*2);ctx.stroke();if(f>=1)sign(x,FLOOR-90,'charged',10,'#a0ffbe')});
+  ctx.save();ctx.globalAlpha=.25;ctx.fillStyle='#fff6c8';ctx.beginPath();ctx.moveTo(gkPx(),FLOOR-60);ctx.lineTo(gkPx()-60,FLOOR-260);ctx.lineTo(gkPx()+60,FLOOR-260);ctx.fill();ctx.restore();
+  RX.tip(R,'Stand under a card so your lamp charges its stars · when the ring is full, act to light it')}};
+
+/* 11 · The Vanity Mirror: THE IMAGINARY AUDIENCE. A cardboard face stares at each card and slowly turns. You can only pick a card while its face looks away. */
+GKM.xcrowd={round(R){R.qx=gkXs(R.opts.length,460,R.w-200);R.qoff=R.opts.map((o,i)=>i*53+Math.floor(Math.random()*40))},
+ away(i,R){const p=((T+R.qoff[i])%200)/200;return p>.62&&p<.95},
+ items(R){return R.opts.map((o,i)=>o.gone||o.bad?null:{x:R.qx[i],y:FLOOR-40,act:()=>{if(GKM.xcrowd.away(i,R))gkPick(R,o,R.qx[i],FLOOR-200);else think('That face is still staring. Wait until it turns away. (It was never really looking.)',1500)}}).filter(Boolean)},
+ draw(R,t){R.opts.forEach((o,i)=>{const x=R.qx[i],p=((t+R.qoff[i])%200)/200,sc=Math.cos(p*Math.PI*2),away=GKM.xcrowd.away(i,R);RX.card(R,o,x,FLOOR-230,124);ctx.save();ctx.translate(x,FLOOR-110);ctx.scale(Math.max(.08,Math.abs(sc)),1);ctx.fillStyle=away?'#3a2a2a':'#f0d8c8';ctx.beginPath();ctx.ellipse(0,0,30,38,0,0,7);ctx.fill();if(!away){ctx.fillStyle='#1a1a1a';ctx.beginPath();ctx.arc(-10,-6,4,0,7);ctx.arc(10,-6,4,0,7);ctx.fill()}ctx.restore();rect(x-2,FLOOR-72,4,72,'#8a6a5a');if(away)sign(x,FLOOR-160,'looking away',10,'#ffb8c8')});
+  RX.tip(R,'Cardboard faces "watch" each card · pick a card only while its face is turned away')}};
+
+/* 12 · The Diary Under UV: PEEL THE PLAN. Each card is covered by a sticker someone else wrote. Act to grab its corner, then walk AWAY without stepping back. */
+GKM.xpeel={round(R){R.qx=gkXs(R.opts.length,460,R.w-200);R.qpl=null},
+ update(R){const q=R.qpl;if(!q)return;const d=Math.abs(gkPx()-q.x0);if(d>q.max)q.max=d;if(q.max-d>24){R.qpl=null;try{sfx('rattle')}catch(e){}think('You stepped back. The sticker snapped back on.',1200);return}if(d>=150){const o=R.opts[q.i];R.qpl=null;gkPick(R,o,R.qx[q.i],FLOOR-220)}},
+ items(R){if(R.qpl)return[];return R.opts.map((o,i)=>o.gone||o.bad?null:{x:R.qx[i],y:FLOOR-40,act:()=>{R.qpl={i,x0:gkPx(),max:0};try{sfx('note')}catch(e){}}}).filter(Boolean)},
+ draw(R,t){R.opts.forEach((o,i)=>{const x=R.qx[i];RX.card(R,o,x,FLOOR-220,128);if(!o.gone&&!o.bad){const q=R.qpl&&R.qpl.i===i?Math.min(1,Math.abs(gkPx()-R.qpl.x0)/150):0;ctx.save();ctx.translate(x,FLOOR-262+q*40);ctx.rotate(-.08-q*.5);rr(-58,-12,116*(1-q*.5),24,4,'#f8e8a8');sign(0-q*20,5,'"PARENTS SAID"',10,'#6a4a1a');ctx.restore();if(q>0){ctx.strokeStyle='rgba(248,232,168,.9)';ctx.lineWidth=3;line(x+40,FLOOR-262,gkPx(),FLOOR-60)}}});
+  RX.tip(R,'Each card is covered by a plan someone else wrote · act to grab the sticker, then walk away from the card · stepping back snaps it on again')}};
+
+/* 13 · The Locker Hallway: THE RIGHT MASK. Lockers only open for one mask. Swap masks at the rack, then open the locker of your answer. */
+GKM.xmask={ic:['🎭','🖤','😇','🏈','🤓'],nm:['the drama kid','the goth','the good girl','the jock','the nerd'],
+ round(R){R.qx=gkXs(R.opts.length,560,R.w-160);R.qm=-1;R.qmap=R.opts.map((o,i)=>i).sort(()=>Math.random()-.5)},
+ items(R){const out=[{x:300,y:FLOOR-40,act:()=>{R.qm=(R.qm+1)%R.opts.length;try{sfx('note')}catch(e){}}}];R.opts.forEach((o,i)=>{if(o.gone||o.bad)return;out.push({x:R.qx[i],y:FLOOR-40,act:()=>{if(R.qm===R.qmap[i])gkPick(R,o,R.qx[i],FLOOR-220);else think('This locker only opens for '+GKM.xmask.nm[R.qmap[i]%5]+' '+GKM.xmask.ic[R.qmap[i]%5]+'. Swap masks at the rack.',1600)}})});return out},
+ draw(R,t){const I=GKM.xmask.ic;rr(260,FLOOR-170,80,150,6,'#3a2a3a');sign(300,FLOOR-182,'MASK RACK',10,'#e8d8f0');for(let k=0;k<R.opts.length;k++)sign(272+(k%3)*28,FLOOR-140+Math.floor(k/3)*30,I[k%5],12,'#fff');
+  R.opts.forEach((o,i)=>{const x=R.qx[i];rr(x-40,FLOOR-170,80,150,4,o.gone?'#8a6a3a':'#4a5a6a');rect(x-40,FLOOR-110,80,2,'rgba(0,0,0,.3)');sign(x,FLOOR-140,I[R.qmap[i]%5],18,'#fff');RX.card(R,o,x,FLOOR-240,124)});
+  if(R.qm>=0)sign(gkPx(),P.y-40,I[R.qm%5],18,'#fff');
+  RX.tip(R,'Each locker opens only for the mask shown on it · act at the rack to swap masks · then open your answer\'s locker')}};
+
+/* 14 · The Pond at Dusk: THE ICE. The pond froze in the dream. You keep sliding after you stop. Come to a full stop on an answer's pad, then act. */
+GKM.xslide={round(R){R.qx=gkXs(R.opts.length,460,R.w-200);R.qv=0;R.ql=gkPx()},
+ update(R){const px=gkPx(),d=px-R.ql;R.qv=R.qv*.94+d*.06;if(Math.abs(d)<.05&&Math.abs(R.qv)>.15){P.x+=R.qv*2.2;P.x=Math.max(40,Math.min(R.w-40,P.x))}R.ql=gkPx()},
+ items(R){return R.opts.map((o,i)=>o.gone||o.bad?null:{x:R.qx[i],y:FLOOR-30,act:()=>{if(Math.abs(R.qv)>.3)think('Still sliding! Wait until you come to a full stop.',1100);else gkPick(R,o,R.qx[i],FLOOR-200)}}).filter(Boolean)},
+ draw(R,t){ctx.fillStyle='rgba(200,230,255,.18)';ctx.fillRect(360,FLOOR-6,R.w-460,12);for(let k=0;k<8;k++)rect(380+k*((R.w-500)/8),FLOOR-2,40,1,'rgba(255,255,255,.4)');R.opts.forEach((o,i)=>{const x=R.qx[i];rr(x-44,FLOOR-8,88,10,5,'rgba(255,220,160,.6)');RX.card(R,o,x,FLOOR-200,128)});if(Math.abs(R.qv)>.3)sign(gkPx(),P.y-30,'sliding…',10,'#c8e8ff');
+  RX.tip(R,'The pond is frozen: you keep sliding after you let go · stop fully on an answer\'s glowing pad, then act')}};
+
+/* 15 · Crossing the Lake: PAPER LANTERNS. Release a lantern; the wind (arrow) carries it. Land it at an answer's dock on the far shore. */
+GKM.xdrift={round(R){R.qx=gkXs(R.opts.length,460,R.w-200);R.qfly=null},
+ wind(){return Math.sin(T*.012)*1.4},
+ update(R){const f=R.qfly;if(!f)return;f.x+=GKM.xdrift.wind();f.y-=.35;f.life--;if(f.life<=0){R.qfly=null;let best=-1,bd=70;R.qx.forEach((x,i)=>{const o=R.opts[i];if(!o.gone&&!o.bad&&Math.abs(x-f.x)<bd){bd=Math.abs(x-f.x);best=i}});if(best>=0)gkPick(R,R.opts[best],R.qx[best],FLOOR-220);else think('The lantern drifted between docks. Try again, and watch the wind.',1400)}},
+ items(R){return R.qfly?[]:[{x:gkPx(),y:FLOOR-40,act:()=>{R.qfly={x:gkPx(),y:FLOOR-70,life:150};try{sfx('note')}catch(e){}}}]},
+ draw(R,t){const wd=GKM.xdrift.wind();ctx.fillStyle='rgba(40,60,110,.35)';ctx.fillRect(360,FLOOR-30,R.w-460,30);R.opts.forEach((o,i)=>{const x=R.qx[i];rr(x-36,FLOOR-36,72,8,3,'#6a4a2a');RX.card(R,o,x,FLOOR-250,124)});sign(R.w/2,60,'WIND '+(wd>0?'→':'←').repeat(1+Math.round(Math.abs(wd)*2)),9,'#e8f0ff');
+  if(R.qfly){const f=R.qfly;glowDot(f.x,f.y,30,'rgba(255,190,90,.5)');rr(f.x-10,f.y-14,20,24,6,'#ffb050')}
+  RX.tip(R,'Act anywhere to release a paper lantern · the wind arrow pushes it left or right · land it at your answer\'s dock')}};
+
+/* 16 · Vale's Office: APPROVED. Ink the stamp at the pad, then stamp your answer before the ink dries. */
+GKM.xstamp={round(R){R.qx=gkXs(R.opts.length,600,R.w-160);R.qink=0},
+ update(R){if(R.qink>0)R.qink--},
+ items(R){const out=[{x:320,y:FLOOR-40,act:()=>{R.qink=260;try{sfx('note')}catch(e){}}}];R.opts.forEach((o,i)=>{if(o.gone||o.bad)return;out.push({x:R.qx[i],y:FLOOR-40,act:()=>{if(R.qink>0){R.qink=0;gkPick(R,o,R.qx[i],FLOOR-220)}else think('The stamp is dry. Ink it at the pad first.',1200)}})});return out},
+ draw(R,t){rr(290,FLOOR-70,60,30,4,'#2a1a3a');rr(296,FLOOR-66,48,22,3,'#a01a3a');sign(320,FLOOR-84,'INK PAD',10,'#f0d0e0');R.opts.forEach((o,i)=>{RX.card(R,o,R.qx[i],FLOOR-200,132)});if(R.qink>0){rr(gkPx()+20,P.y-10,18,20,3,'#6a4a2a');rr(gkPx()+16,P.y+8,26,8,2,'#a01a3a');const f=R.qink/260;rr(gkPx()-30,P.y-56,60,6,3,'rgba(255,255,255,.2)');rr(gkPx()-30,P.y-56,60*f,6,3,'#e04a6a');sign(gkPx(),P.y-64,'ink drying',9,'#ffc0d0')}
+  RX.tip(R,'Act at the ink pad, then stamp your answer before the ink bar runs out · the cards are far away, so hurry')}};
+
+/* 17 · The Night Shift: TRACKING. Each monitor is fuzzy. Act to start the tracking needle, act again to stop it in the green band. A clear picture picks that answer. */
+GKM.xtrack={round(R){R.qx=gkXs(R.opts.length,460,R.w-200);R.qrun=-1;R.qa=0},
+ update(R){if(R.qrun>=0)R.qa+=.035},
+ pos(R){return (Math.sin(R.qa)+1)/2},
+ items(R){return R.opts.map((o,i)=>o.gone||o.bad?null:{x:R.qx[i],y:FLOOR-40,act:()=>{if(R.qrun!==i){R.qrun=i;R.qa=Math.random()*6;try{sfx('note')}catch(e){}return}const p=GKM.xtrack.pos(R);R.qrun=-1;if(p>.42&&p<.58)gkPick(R,o,R.qx[i],FLOOR-220);else{try{sfx('rattle')}catch(e){}think('Still fuzzy. Start the needle again and stop it in the green.',1300)}}}).filter(Boolean)},
+ draw(R,t){R.opts.forEach((o,i)=>{const x=R.qx[i];rr(x-72,FLOOR-250,144,100,6,'#0a0a10');const clear=o.gone;if(!clear)for(let k=0;k<60;k++){ctx.fillStyle=`rgba(255,255,255,${Math.random()*.25})`;ctx.fillRect(x-66+Math.random()*132,FLOOR-244+Math.random()*88,3,2)}RX.card(R,o,x,FLOOR-200,124);rr(x-50,FLOOR-130,100,10,5,'#2a2a34');rr(x-8,FLOOR-130,16,10,3,'rgba(90,220,130,.8)');if(R.qrun===i){const p=GKM.xtrack.pos(R);rect(x-50+p*100-1,FLOOR-136,3,22,'#ffd24a')}sign(x,FLOOR-104,'TRACKING',9,'#a8b8c8')});
+  RX.tip(R,'Act at a monitor to start its tracking needle · act again to stop it in the green band · a clear picture picks that answer')}};
+
+/* 18 · The Greenhouse: THE WATERING CAN. Each plant needs exactly 3 pours to bloom. The can holds 3. Refill at the tap. */
+GKM.xwater={round(R){R.qx=gkXs(R.opts.length,560,R.w-160);R.qw=3;R.qp=R.opts.map(()=>0)},
+ items(R){const out=[{x:320,y:FLOOR-40,act:()=>{R.qw=3;try{sfx('pour')}catch(e){}}}];R.opts.forEach((o,i)=>{if(o.gone||o.bad)return;out.push({x:R.qx[i],y:FLOOR-40,act:()=>{if(R.qw<=0){think('The can is empty. Refill it at the tap.',1100);return}R.qw--;R.qp[i]++;try{sfx('pour')}catch(e){}if(R.qp[i]>=3)gkPick(R,o,R.qx[i],FLOOR-240)}})});return out},
+ draw(R,t){rr(300,FLOOR-120,40,100,4,'#5a7a6a');rr(310,FLOOR-130,20,14,3,'#8aa89a');sign(320,FLOOR-142,'TAP',10,'#d8f0e0');R.opts.forEach((o,i)=>{const x=R.qx[i],g=R.qp[i];rr(x-26,FLOOR-40,52,40,6,'#8a5a3a');ctx.strokeStyle='#4a8a4a';ctx.lineWidth=4;line(x,FLOOR-40,x,FLOOR-80-g*20);for(let k=0;k<g;k++)glowDot(x+(k%2?12:-12),FLOOR-70-k*20,8,'rgba(120,200,120,.9)');if(o.gone)glowDot(x,FLOOR-150,26,'rgba(255,150,200,.9)');RX.card(R,o,x,FLOOR-250,124);sign(x,FLOOR-24,g+'/3',10,'#f0e0d0')});rr(gkPx()+18,P.y-4,22,16,4,'#7a9aaa');sign(gkPx(),P.y-34,'💧'.repeat(R.qw)||'empty',8,'#c8e8ff');
+  RX.tip(R,'Water your answer\'s plant 3 times to make it bloom · the can holds 3 pours · refill at the tap')}};
+
+/* 19 · The Grief Garden: THE BIRDS. Put seed in your answer's feeder, then step back and wait. Three birds landing picks it. Get close and they scatter. */
+GKM.xbirds={round(R){R.qx=gkXs(R.opts.length,460,R.w-200);R.qs=R.opts.map(()=>0);R.qb=R.opts.map(()=>0);R.qtm=R.opts.map(()=>0)},
+ update(R){const px=gkPx();R.opts.forEach((o,i)=>{if(!R.qs[i]||o.gone||o.bad)return;const d=Math.abs(px-R.qx[i]);if(d<90&&R.qb[i]>0){R.qb[i]=0;R.qtm[i]=0;try{sfx('rattle')}catch(e){}}else if(d>=170){R.qtm[i]++;if(R.qtm[i]>=55){R.qtm[i]=0;R.qb[i]++;try{sfx('note')}catch(e){}if(R.qb[i]>=3)gkPick(R,o,R.qx[i],FLOOR-240)}}})},
+ items(R){return R.opts.map((o,i)=>o.gone||o.bad||R.qs[i]?null:{x:R.qx[i],y:FLOOR-40,act:()=>{R.qs.fill(0);R.qb.fill(0);R.qs[i]=1;think('Seed in. Now step back and give them space.',1300)}}).filter(Boolean)},
+ draw(R,t){R.opts.forEach((o,i)=>{const x=R.qx[i];rect(x-2,FLOOR-120,4,120,'#6a5a4a');rr(x-30,FLOOR-130,60,12,3,R.qs[i]?'#c8a060':'#7a6a5a');for(let b=0;b<R.qb[i];b++){const bx=x-20+b*20;ctx.fillStyle='#3a3a4a';ctx.beginPath();ctx.ellipse(bx,FLOOR-140,8,6,0,0,7);ctx.fill();glowDot(bx+5,FLOOR-142,2,'#ffd24a')}RX.card(R,o,x,FLOOR-240,124);if(R.qs[i]&&Math.abs(gkPx()-x)<170)sign(x,FLOOR-100,'too close',9,'#ffc0c0')});
+  RX.tip(R,'Act to put seed in your answer\'s feeder, then step far away and wait · 3 birds landing picks it · getting close scares them off')}};
+
+/* 20 · The Unmasking: THE MARIONETTE. Pull the left or right string to swing the puppet's arm. When it points at your answer, pull the BOW lever. */
+GKM.xpuppet={round(R){R.qx=gkXs(R.opts.length,430,R.w-170);R.qang=0;R.qpx=R.w/2},
+ aimOf(R,i){return Math.atan2(R.qx[i]-R.qpx,(FLOOR-150)-(FLOOR-300))*180/Math.PI},
+ items(R){return[{x:260,y:FLOOR-40,act:()=>{R.qang=Math.max(-70,R.qang-6);try{sfx('note')}catch(e){}}},{x:R.w-140,y:FLOOR-40,act:()=>{R.qang=Math.min(70,R.qang+6);try{sfx('note')}catch(e){}}},{x:R.qpx,y:FLOOR-40,act:()=>{let best=-1,bd=7;R.opts.forEach((o,i)=>{if(o.gone||o.bad)return;const d=Math.abs(GKM.xpuppet.aimOf(R,i)-R.qang);if(d<bd){bd=d;best=i}});if(best>=0)gkPick(R,R.opts[best],R.qx[best],FLOOR-300);else think('The puppet isn\'t pointing at a card yet. Adjust the strings.',1300)}}]},
+ draw(R,t){const cx=R.qpx;R.opts.forEach((o,i)=>RX.card(R,o,R.qx[i],FLOOR-300,156));ctx.strokeStyle='rgba(255,255,255,.4)';ctx.lineWidth=1;line(cx,0,cx,FLOOR-180);rr(cx-24,FLOOR-180,48,60,8,'#e8c0a0');rr(cx-18,FLOOR-120,36,60,6,'#a01a2a');ctx.save();ctx.translate(cx,FLOOR-150);ctx.rotate(R.qang*Math.PI/180);ctx.strokeStyle='#e8c0a0';ctx.lineWidth=6;line(0,0,0,-110);ctx.restore();ctx.save();ctx.translate(cx,FLOOR-150);ctx.rotate(R.qang*Math.PI/180);ctx.setLineDash([6,8]);ctx.strokeStyle='rgba(255,220,120,.5)';ctx.lineWidth=2;line(0,-110,0,-200);ctx.restore();
+  rr(240,FLOOR-160,40,140,4,'#6a3a2a');sign(260,FLOOR-172,'◀ LEFT',10,'#ffd8c0');rr(R.w-160,FLOOR-160,40,140,4,'#6a3a2a');sign(R.w-140,FLOOR-172,'RIGHT ▶',10,'#ffd8c0');rr(cx-14,FLOOR-50,28,40,4,'#ffd24a');sign(cx,FLOOR-60,'BOW',10,'#2a1a10');
+  RX.tip(R,'Pull the LEFT or RIGHT string to swing the puppet\'s arm · when it points at your answer, pull the BOW lever in the middle')}};
+
+/* ---- rebuild the chapter in place (same room names, same story questions) ---- */
+(function(){try{
+ const MECH=['xfog','xcradle','xescort','xshell','xpour','xhammer','xsteps','xdots','xmatch','xglow','xcrowd','xpeel','xmask','xslide','xdrift','xstamp','xtrack','xwater','xbirds','xpuppet'];
+ const CASTMAP={vale:'vale',mother:'mother',father:'dad',pruitt:'pruitt',theo:'theo',june:'june',silas:'silas'};
+ const NM={vale:'Dr. Augustine Vale',mother:'"Mother"',father:'"Dad"',pruitt:'"Ms. Pruitt"',theo:'Theo',june:'Nana June',silas:'Silas',stranger:'"The Stranger"',bev:'Bev'};
+ const TEST={0:['vale',"Good morning, Wren. Welcome to the Lifeline House. Every room ahead is one stage of a life. Yours, mostly."],1:['mother',"I'm only an actor, sweetheart. They paid me to rock the cradle and leave the room. Watch the tape."],2:['stranger',"I'm the stranger in episode three. Also an actor. Your 'mother' wandered off. Bring her back to the right child."],3:['dad',"Peekaboo, kiddo. Watch where it goes. Just because you can't see it doesn't mean it's gone."],4:['bev',"I'm Bev. I play the cook. Two glasses every morning for thirty years of pretend breakfasts. Pour."]};
+ const old=GKR.r3w3.slice();const rooms=RA.map((r,i)=>{const [title,v,,card,gw,gt,cast,sq,close,ew,et]=r,nm='gk_r3w3_'+i,mech=MECH[i];
+  const who=TEST[i]?TEST[i][0]:gw,greet=TEST[i]?TEST[i][1]:gt,looks=(TEST[i]?[TEST[i][0]]:cast.map(c=>CASTMAP[c]||c)).filter(c=>XCAST[c]);
+  GKPROPS[nm]={props(R,tt){looks.forEach((c,j)=>xFig(j===0?(mech==='xescort'?R.w-150:250):R.w-120,XCAST[c],tt))},win(R,tt,x,y){RX.thread(x+30,y+40,x+130,y+40,tt);glowDot(x+80,y+62,10,'rgba(255,60,80,.6)')}};
+  const learn=(old[i]&&old[i].D&&old[i].D.learn)||'';
+  return gkRoom({ch:'r3w3',bg:i===2?'rearx':'rear',v:i===2?10:v,mech,src:[],name:nm,title:(i===2?'The Playroom':title),w:1400,c0:'#1a1418',c1:'#0a0808',pk:'#2a1a1e',door:'#a02a3a',ban:'#3a1a22',miss:RA_MISS,card,hints:["Each puzzle works differently. Read the line at the bottom of the screen.","A wrong pick costs a little. Just try another."],th:[[260,card.split('. ')[0]+'.']],greet:[300,0,(NM[who]||who)+': "'+greet+'"'],learn,story:sq,area:'Human Growth & Development',close,end:(NM[ew]||ew).replace(/ \(an actor\)/,'')+': '+et})});
+ GKR.r3w3.length=0;rooms.forEach(r=>GKR.r3w3.push(r));
+ /* the test-run chapter is now part of the real wing */
+ try{const k=R3LIST.findIndex(x=>x.id==='r3t3');if(k>=0)R3LIST.splice(k,1)}catch(e){}
+ try{const c=CHAPTERS.findIndex(x=>x.id==='r3t3');if(c>=0)CHAPTERS.splice(c,1)}catch(e){}
+}catch(e){console.warn('r3w3 rebuild',e)}})();
+
 /* ---------- RUN 3 · WING 4 · COUNSELING & HELPING: "THE HUSH" (horror) · PART 1 (rooms 1–10) ----------
    Saint Ives Night Clinic, 3 a.m. Night counselor Jo Marlow works the overnight shift while something called the Hush moves through the walls, whispering each client's worst story about themselves.
    Color psychology (new for this story): sodium amber = fragile safety; bile green = sickness and dread; bruise violet = what's hidden; phosphor green = the clinic's tired machines; the Hush is a light-eating near-black with pale eyes. */
@@ -18884,6 +19031,10 @@ try{DSCENES.push({id:'hu1',story:'r3w4',title:'The Hush · Deleted Scene: "Hallo
  {bg:null,draw(){ctx.save();ctx.translate(0,-120);dsBg('#12201c','#040806');rr(380,180,200,300,8,'#1a2a26');rr(392,192,176,276,6,'rgba(160,220,200,.14)');ctx.save();ctx.globalAlpha=.9;hushShadow(480,T,.85,1.25);ctx.restore();ctx.save();ctx.font='italic 600 16px Georgia';ctx.fillStyle='rgba(230,230,255,.85)';ctx.textAlign='center';ctx.fillText('"You\u2019re too tired',480,218);ctx.fillText('to help anyone."',480,240);ctx.restore();ctx.restore()},cap:"3:40 a.m., the staff bathroom. A client she'd worried about for months stopped coming, and she never found out why. She's at the sink when the mirror shows something standing where she should be. It has her glasses. It whispers the thing she's been thinking all year."},
  {bg:['hush2',17],draw(){ctx.save();ctx.translate(0,-120);xFig(450,{c:'#7a2a3a',hair:'#3a2418',hs:'bun',skin:'#e8d0c0',glasses:'#c8a050'},200);rr(510,FLOOR-120,26,40,4,'#2a2a2a');rr(500,FLOOR-80,48,8,2,'#3a3a3a');pTxt('THURS 4PM',600,FLOOR-150,12,'#ffd27a');ctx.restore()},cap:"At 4:10 a.m. she does the hardest thing a helper ever does: she calls for help. Her old supervisor answers on the second ring. By Monday she has her own therapist. Thursdays, 4 p.m. She never misses one in thirty-seven years."},
  {bg:['hush',3],draw(){ctx.save();ctx.translate(0,-120);rr(380,230,200,190,4,'#f4efe6');ctx.save();ctx.textAlign='center';ctx.fillStyle='#3a1a1a';ctx.font='700 14px Georgia';ctx.fillText('NIGHT RULES',480,260);ctx.font='600 12px Georgia';ctx.fillText('1. Keep your flashlight on.',480,295);ctx.fillText('2. Don\u2019t let them believe',480,320);ctx.fillText('what the Hush whispers.',480,338);ctx.fillStyle='#8a1a1a';ctx.fillText('3. That includes you.',480,375);ctx.restore();xFig(640,{c:'#b8a0d8',hair:'#2a1a14',hs:'long',skin:'#4a2a18',glasses:'#c8c8c8'},200);ctx.restore()},cap:"She writes the night rules on an index card and tapes it above the desk. Years later, a young nurse named Ofelia memorizes rules one and two. Everybody does. Rule three is the one nobody follows until the night it saves them. Halloran knew Jo would need it too."}]})}catch(e){}
+
+/* ---------- RUN 3 TIP FIX (v240): the one-line "how this puzzle works" tip was drawn at FLOOR+20, under the bottom bar, so it was invisible.
+   In Run 3 rooms, move it to a readable pill just under the question banner, centered on the view. ---------- */
+try{(function(){const old=sign;sign=function(x,y,t,size,col,align){try{const R=window.__o&&__o.room;if(y===FLOOR+20&&typeof t==='string'&&t.length>30&&R&&R.D&&String(R.D.ch||'').startsWith('r3')){const cx=Math.max(480,Math.min(R.w-480,gkPx()));ctx.save();tpx(cx,100,'💡 '+t,7.5,'rgba(16,10,22,.86)');ctx.restore();return}}catch(e){}return old(x,y,t,size,col,align)}})()}catch(e){}
 
 for(const k in GK_CALLERS)ARC[GK_CALLERS[k].who]=GK_CALLERS[k].arc;
 /*GK-END*/
