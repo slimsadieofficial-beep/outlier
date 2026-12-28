@@ -373,7 +373,7 @@ details.say{margin-top:8px;border:1px dashed rgba(214,51,108,.6);border-radius:1
 <div id="settings" class="ov" hidden>
   <div class="jtop"><h2>Settings</h2><button class="btn" id="sSkip">Skip this room</button><button class="btn" id="sClose">Done</button></div>
   <div id="slist"></div>
-  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 246</span></div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 247</span></div>
 </div>
 <div id="rotate" class="ov" hidden>
   <svg viewBox="0 0 48 48"><rect x="15" y="6" width="18" height="36" rx="3"/><path d="M22 37h4"/></svg>
@@ -20048,6 +20048,186 @@ const R3CFG_ONEDROP={id:'r3w1',area:'Research & Program Evaluation',head:'💧 O
  finale:{img:()=>r3xShot('nova',9,[odC.teo(300),odC.priya(520),odC.ada(720)]),ttl:'ONE HONEST TRIAL',who:'ONE DROP · 2052',text:"NovaDrop collapsed. Teo and Priya ran the first honest trial: randomized, double-blind, 1,200 people. It worked for 12 tests, not 300. Margo's hologram drop sits in an evidence locker, still faintly red."}};
 function r3odOpen(back){R3CFG_ONEDROP.sc=OD_SC.map(r=>{const r2=r.slice();r2[4]=String(r2[4]).replace(/\{NAME\}/g,()=>save.name||'consultant');return r2});r3xOpen(R3CFG_ONEDROP,back)}
 try{R3NEW.r3w1={open:r3odOpen,label:'9 scenes'};window.r3odOpen=r3odOpen}catch(e){console.warn(e)}
+
+/* ---------- v247 · CINEMATIC RUN 3 (first: ONE DROP) ----------
+   Cold open → title → 9 scenes. Each scene = a title card with a ticking timestamp → 3–5 moving shots (camera push-ins, close-ups,
+   letterbox, typed subtitles, particles, sound) → the scene's mechanic (story question + 2 of her problem questions, asked BY a character,
+   who reacts to her answer) → a cliffhanger → a clue pinned to the evidence board. One mystery per story, solved at the end by HER pick.
+   One choice changes later lines and the epilogue. The story always plays out; questions decide stars, never whether she sees the story. */
+const CIN_CSS=`#r3v .film{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:14px;background:#000;cursor:pointer;margin-top:8px;box-shadow:0 18px 50px rgba(0,0,0,.7);user-select:none;-webkit-user-select:none}
+#r3v .film .lay{position:absolute;inset:0;transition:opacity .7s ease}
+#r3v .film img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 55%;will-change:transform}
+#r3v .film .lb{position:absolute;left:0;right:0;height:8.5%;background:#000;z-index:4}
+#r3v .film .sub{position:absolute;left:6%;right:6%;bottom:11%;text-align:center;z-index:5;font:800 clamp(15px,2.5vw,23px)/1.38 Karla;text-shadow:0 2px 6px #000,0 0 3px #000}
+#r3v .film .sub .wh{display:block;font:900 clamp(10px,1.4vw,13px) Karla;letter-spacing:3px;color:var(--g);margin-bottom:2px}
+#r3v .film .card{position:absolute;inset:0;margin:0;border:0;border-radius:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#000;text-align:center}
+#r3v .film .big{font:900 clamp(30px,7vw,72px) Georgia,serif;letter-spacing:.08em;color:#fff;text-shadow:0 0 30px var(--g);animation:cinIn 1.6s ease both}
+#r3v .film .sm{font:800 clamp(13px,2vw,18px) Karla;letter-spacing:.35em;color:var(--g);margin-top:10px;animation:cinIn 1.6s .5s ease both}
+#r3v .film .ph{position:absolute;left:50%;top:50%;width:min(300px,56%);transform:translate(-50%,-50%);background:#0c0c10;border:3px solid #2a2a34;border-radius:30px;padding:28px 16px 34px;box-shadow:0 0 60px rgba(122,255,255,.15);animation:cinBuzz .5s 2}
+#r3v .film .ph .bub{background:#1e2a30;border-radius:16px;padding:12px 14px;font:700 clamp(13px,1.9vw,17px)/1.4 Karla;text-align:left;margin-top:8px}
+#r3v .film .hint{position:absolute;right:12px;bottom:10px;z-index:6;font:800 12px Karla;opacity:.6;color:#fff}
+#r3v .film canvas.pt{position:absolute;inset:0;width:100%!important;height:100%!important;z-index:3;pointer-events:none;position:absolute!important}
+#r3v .board{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+#r3v .sus{border-radius:14px;padding:10px;text-align:center;border:2px solid;position:relative;background:rgba(0,0,0,.35)}
+#r3v .sus.clr::after{content:'CLEARED';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-14deg);font:900 20px Karla;color:#ff5a6a;border:3px solid #ff5a6a;padding:2px 8px;border-radius:6px;background:rgba(0,0,0,.55)}
+#r3v .clue{background:#f6efe0;color:#1a1208;border-radius:4px;padding:10px 12px;font:700 15px/1.4 Karla;box-shadow:0 6px 16px rgba(0,0,0,.5);transform:rotate(var(--r,0deg))}
+#r3v .clue.new{animation:cinPin .8s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes cinIn{from{opacity:0;letter-spacing:.4em;filter:blur(6px)}to{opacity:1;filter:none}}
+@keyframes cinBuzz{0%,100%{transform:translate(-50%,-50%)}25%{transform:translate(-52%,-50%)}75%{transform:translate(-48%,-50%)}}
+@keyframes cinPin{from{transform:translateY(-60px) scale(1.4) rotate(-12deg);opacity:0}to{transform:rotate(var(--r,0deg));opacity:1}}`;
+/* shot painter with a free camera center (close-ups) */
+function r3cShot(bgk,v,cast,zz,fx,fy){zz=zz||1.45;const k=cv.width/W,tmp=document.createElement('canvas');tmp.width=cv.width;tmp.height=cv.height;tmp.getContext('2d').drawImage(cv,0,0);const out=document.createElement('canvas');out.width=1280;out.height=720;const o=out.getContext('2d');
+ try{PT=200;ctx.save();ctx.setTransform(k,0,0,k,0,0);ctx.clearRect(0,0,W,H);const ox=fx!=null?fx-480/zz:480-480/zz,oy=fy!=null?fy-270/zz:FLOOR+50-540/zz;ctx.setTransform(k*zz,0,0,k*zz,-ox*k*zz,-oy*k*zz);GKBG[bgk]({w:W},200,v);rect(0,FLOOR,W,H-FLOOR,'#0a0a14');(cast||[]).forEach(f=>f());ctx.restore();o.drawImage(cv,0,0,cv.width,cv.height,0,0,1280,720)}catch(e){console.warn(e)}
+ ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.drawImage(tmp,0,0);ctx.restore();
+ const g=o.createRadialGradient(640,360,260,640,360,820);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.6)');o.fillStyle=g;o.fillRect(0,0,1280,720);return out.toDataURL('image/jpeg',.86)}
+/* ---------- the film player ---------- */
+function cinFilm(host,C,shots,st,done){const fmt=l=>String(typeof l==='function'?l(st):(l||'')).replace(/\{NAME\}/g,save.name||'consultant');
+ host.innerHTML=`<div class="film" id="cnF"><div class="lb" style="top:0"></div><div class="lb" style="bottom:0"></div><canvas class="pt"></canvas><div class="sub" id="cnS"></div><div class="hint">tap ▸</div></div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><span id="cnN" style="font:800 12px Karla;opacity:.6"></span><button class="b" id="cnK" style="--c:rgba(255,255,255,.4);padding:6px 12px;font-size:13px">⏭ Skip</button></div><div id="cnC"></div>`;
+ const F=host.querySelector('#cnF'),S=host.querySelector('#cnS'),Cc=host.querySelector('#cnC'),pc=F.querySelector('canvas.pt');let i=-1,typing=null,auto=null,full='',over=false,layer=null;
+ /* particles */
+ const P=[];const pctx=pc.getContext('2d');const rs=()=>{pc.width=F.clientWidth;pc.height=F.clientHeight};rs();for(let k=0;k<60;k++)P.push({x:Math.random(),y:Math.random(),v:.0006+Math.random()*.0012,r:Math.random()*2+.5,ph:Math.random()*6});
+ const pt=now=>{if(!F.isConnected)return;pctx.clearRect(0,0,pc.width,pc.height);P.forEach(p=>{if(C.particles==='rain'){p.y+=p.v*14;p.x-=p.v*2;if(p.y>1){p.y=0;p.x=Math.random()}pctx.strokeStyle='rgba(200,220,255,.35)';pctx.lineWidth=1;pctx.beginPath();pctx.moveTo(p.x*pc.width,p.y*pc.height);pctx.lineTo(p.x*pc.width-3,p.y*pc.height+16);pctx.stroke()}else{p.y-=p.v;p.x+=Math.sin(now/1500+p.ph)*.0004;if(p.y<0){p.y=1;p.x=Math.random()}pctx.fillStyle=C.pcol||'rgba(122,255,255,.5)';pctx.globalAlpha=.3+.5*Math.abs(Math.sin(now/700+p.ph));pctx.beginPath();pctx.arc(p.x*pc.width,p.y*pc.height,p.r,0,7);pctx.fill();pctx.globalAlpha=1}});requestAnimationFrame(pt)};requestAnimationFrame(pt);
+ const finishType=()=>{if(typing){clearInterval(typing);typing=null}S.querySelector('.tx')&&(S.querySelector('.tx').textContent=full)};
+ const next=()=>{if(over)return;clearTimeout(auto);if(typing){finishType();armAuto();return}i++;if(i>=shots.length){over=true;return done()}show(shots[i])};
+ const armAuto=()=>{clearTimeout(auto);const sh=shots[i];if(sh&&sh.k==='choice')return;auto=setTimeout(next,Math.max(2200,full.length*48)+(sh&&sh.hold||0))};
+ const show=sh=>{host.querySelector('#cnN').textContent=(i+1)+' / '+shots.length;if(sh.fx)try{sfx(sh.fx)}catch(e){}
+  const cinL=document.createElement('div');cinL.className='lay';cinL.style.opacity=0;
+  if(sh.k==='img'){const im=new Image();im.src=sh._u||(sh._u=sh.r());const c=sh.cam||[1,0,0,1.08,-1,-1],dur=Math.max(4200,fmt(sh.line).length*50+2600);im.style.transform=`scale(${c[0]}) translate(${c[1]}%,${c[2]}%)`;cinL.appendChild(im);requestAnimationFrame(()=>requestAnimationFrame(()=>{im.style.transition=`transform ${dur}ms ease-in-out`;im.style.transform=`scale(${c[3]}) translate(${c[4]}%,${c[5]}%)`}))}
+  else if(sh.k==='card'){cinL.innerHTML=`<div class="card"><div class="big">${hxE(fmt(sh.big))}</div>${sh.small?`<div class="sm">${hxE(fmt(sh.small))}</div>`:''}</div>`}
+  else if(sh.k==='phone'){cinL.innerHTML=`<div class="card" style="background:radial-gradient(circle,#101820,#000)"></div><div class="ph"><div style="font:800 11px Karla;letter-spacing:2px;color:#7a8a90;text-align:center">${hxE(fmt(sh.from))}</div><div class="bub">${hxE(fmt(sh.text))}</div></div>`}
+  else if(sh.k==='choice'){cinL.innerHTML=layer?layer.innerHTML:'<div class="card"></div>'}
+  F.insertBefore(cinL,F.querySelector('.lb'));requestAnimationFrame(()=>{cinL.style.opacity=1});const old=layer;layer=cinL;if(old)setTimeout(()=>old.remove(),800);
+  full=fmt(sh.line);S.innerHTML=full||sh.who?`${sh.who?`<span class="wh">${hxE(fmt(sh.who))}</span>`:''}<span class="tx"></span>`:'';const tx=S.querySelector('.tx');let n=0;if(tx&&full){typing=setInterval(()=>{n+=2;tx.textContent=full.slice(0,n);if(n>=full.length){clearInterval(typing);typing=null;armAuto()}},28)}else armAuto();
+  if(sh.k==='choice'){F.querySelector('.hint').style.display='none';Cc.innerHTML=`<div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">${sh.opts.map(([lab,key])=>`<button class="b main" data-k="${key}" style="font-size:17px;padding:14px">${hxE(lab)}</button>`).join('')}</div>`;Cc.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{st.choices[sh.key]=b.dataset.k;try{sfx('stinger')}catch(e){}Cc.innerHTML='';F.querySelector('.hint').style.display='';finishType();next()})}};
+ F.onclick=()=>{if(shots[i]&&shots[i].k==='choice')return;next()};
+ host.querySelector('#cnK').onclick=()=>{clearTimeout(auto);finishType();const ci=shots.findIndex((s,j)=>j>i&&s.k==='choice');if(ci>=0){i=ci-1;next()}else{over=true;done()}};
+ next()}
+/* ---------- the cinematic story runner ---------- */
+function r3cOpen(C,back){window.__r3xC=C;if(!document.getElementById('rvCss')){const s=document.createElement('style');s.id='rvCss';s.textContent=RV_CSS;document.head.appendChild(s)}if(!document.getElementById('cinCss')){const s=document.createElement('style');s.id='cinCss';s.textContent=CIN_CSS;document.head.appendChild(s)}
+ let el=document.getElementById('r3v');if(!el){el=document.createElement('div');el.id='r3v';document.body.appendChild(el)}el.style.setProperty('--g',C.gold);el.style.setProperty('--bg',C.bg);
+ const D=shDB(),SC=C.scenes,N=SC.length,probs=rvPicks(N*2,C),st={choices:{},clues:[],cleared:{}};let pi=0,si=0,meter=50,stats={ok:0,n:0},sOk=0;
+ const close=()=>{el.remove();back&&back()};
+ const head=()=>`<div class="top"><button class="b" id="rvX" style="--c:#fff;padding:6px 12px">✕</button><b style="font:900 16px Georgia,serif;color:#ffe8c0">${C.head}</b><span style="font:800 13px Karla;opacity:.8">${si<N?'Scene '+(si+1)+'/'+N:''}</span><div class="meter"><i style="width:${meter}%"></i></div><span style="font:800 13px Karla">${C.mIc} ${Math.round(meter)}%</span><button class="b" id="rvBd" style="--c:var(--g);padding:6px 10px;font-size:13px">🧩 ${st.clues.length}</button></div>`;
+ const page=inner=>{el.innerHTML=`<div class="w">${head()}${inner}</div>`;el.querySelector('#rvX').onclick=()=>{if(confirm('Leave the story? Answers you gave still count.'))close()};el.querySelector('#rvBd').onclick=()=>board(null,()=>resume());el.scrollTop=0};let resume=()=>{};
+ const film=(shots,then)=>{page('<div id="cnH"></div>');resume=()=>film(shots,then);cinFilm(el.querySelector('#cnH'),C,shots,st,then)};
+ const judge=(Q,ok,host,next)=>{stats.n++;if(ok){stats.ok++;sOk++}meter=Math.max(5,Math.min(100,meter+(ok?6:-4)));const m=el.querySelector('.meter>i');if(m)m.style.width=meter+'%';let gain=0;if(Q.sid){const r=shRec(Q.sid),was=/0/.test(r.h);shMark(Q.sid,ok);gain=ok?(was?5:2):-1}else gain=ok?2:0;D.coins=Math.max(0,(D.coins||0)+gain);persist();try{sfx(ok?'right':'rattle')}catch(e){}
+  const re=Q.react&&(ok?Q.react.ok:Q.react.no);const f=document.createElement('div');f.className='card';f.style.borderColor=ok?'#5ad08a':'#ff7a8a';f.style.animation='rvIn .4s ease';
+  f.innerHTML=`${re?`<div style="font:800 17px/1.4 Karla;margin-bottom:6px"><span style="font:900 12px Karla;letter-spacing:2px;color:var(--g)">${hxE(re[0])}</span><br>"${hxE(String(re[1]).replace(/\{NAME\}/g,save.name||'consultant'))}"</div>`:''}<b style="font-size:17px;color:${ok?'#9be7b0':'#ffb0b8'}">${ok?C.okW:C.noW}</b>${ok?'':` Best answer: <b>${shEsc(Q.o[0])}</b>`}<div style="margin-top:4px;font-size:15px;line-height:1.45;opacity:.92">${shEsc(Q.w||'')}</div>${gain?`<div style="margin-top:4px;color:${gain>0?'#ffd24a':'#ff8a9a'};font-weight:800">${gain>0?'+':'−'}${Math.abs(gain)} 🪙</div>`:''}<div style="text-align:right"><button class="b main">Next ▶</button></div>`;host.appendChild(f);f.scrollIntoView({behavior:'smooth',block:'nearest'});f.querySelector('button').onclick=next};
+ const board=(newClue,then)=>{const M=C.mystery;page(`<div class="card" style="border-color:var(--g)"><div style="font:900 12px Karla;letter-spacing:3px;color:var(--g)">🧩 EVIDENCE BOARD</div><div style="font:900 22px Georgia,serif;margin-top:4px">${hxE(M.q)}</div></div><div class="board">${M.sus.map(s=>`<div class="sus${st.cleared[s.id]?' clr':''}" style="border-color:${s.col}"><div style="font-size:40px">${s.ic}</div><b>${hxE(s.name)}</b><div style="font-size:12px;opacity:.8">${hxE(s.role)}</div></div>`).join('')}</div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:14px">${st.clues.map((c,j)=>`<div class="clue${c===newClue?' new':''}" style="--r:${(j%3-1)*1.6}deg"><span style="font-size:22px">${c[0]}</span> ${hxE(c[1])}</div>`).join('')||'<div style="opacity:.6">No clues yet.</div>'}</div><div style="text-align:center;margin-top:14px"><button class="b main big" id="cnGo">Continue ▶</button></div>`);if(newClue)try{sfx('paperthump')}catch(e){}el.querySelector('#cnGo').onclick=then};
+ const qs=(s,Qs,then)=>{C.qA=(s.asker||'').toUpperCase()+' ASKS · YOUR DATA';C.qS=C.storyIc+' '+(s.asker||'').toUpperCase()+' ASKS';const S={};let qi=0;const one=()=>{if(qi>=Qs.length)return then();page(`<div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><b style="font:900 15px Georgia,serif;color:#ffe8c0">${hxE(s.title)} · ${RV_MECH[s.mech][0]}</b><span style="font:800 13px Karla;opacity:.7">${qi+1}/${Qs.length}</span></div>${qi===0?`<div style="opacity:.8;font-size:14px;margin-top:2px">${RV_MECH[s.mech][1]}</div>`:''}<div id="rvA"></div>`);const A=el.querySelector('#rvA');R3XM[s.mech](Qs[qi],A,S,ok=>judge(Qs[qi],ok,A,()=>{qi++;one()}))};one()};
+ const scene=i=>{si=i;sOk=0;const s=SC[i];
+  const go=()=>film([{k:'card',big:s.title,small:s.ts,fx:'stinger'}].concat(s.film),()=>{
+   const after=()=>{const Qs=[s.sq].concat(probs.slice(pi,pi+2));pi+=2;qs(s,Qs,()=>film(s.cliff,()=>{if(s.clue){st.clues.push(s.clue);if(s.clue[2])st.cleared[s.clue[2]]=1}(s.clue?board:(_,f)=>f())(s.clue,()=>{const nx=()=>i<N-1?scene(i+1):finale();page(`<div class="card" style="text-align:center;margin-top:30px"><div style="font:900 13px Karla;letter-spacing:3px;color:var(--g)">SCENE ${i+1} COMPLETE</div><div style="font-size:44px;color:#ffd24a">${'★'.repeat(Math.min(3,sOk))}${'☆'.repeat(3-Math.min(3,sOk))}</div></div><div style="text-align:center"><button class="b main big" id="cnN2">${i<N-1?'Next: '+hxE(SC[i+1].title)+' ▶':'The ending ▶'}</button></div>`);el.querySelector('#cnN2').onclick=nx})}))};
+   if(s.deduce)deduce(()=>film(s.reveal(st),after));else after()});go()};
+ const deduce=then=>{const M=C.mystery;page(`<div class="card" style="border-color:var(--g);text-align:center"><div style="font:900 12px Karla;letter-spacing:3px;color:var(--g)">🧩 YOUR CALL</div><div style="font:900 24px Georgia,serif;margin-top:6px">${hxE(M.q)}</div><div style="opacity:.8;margin-top:4px">Look at your clues. Then point.</div></div><div class="board">${M.sus.map(s=>`<button class="sus b" data-s="${s.id}" style="border-color:${s.col};${st.cleared[s.id]?'opacity:.45':''}"><div style="font-size:40px">${s.ic}</div><b>${hxE(s.name)}</b><div style="font-size:12px;opacity:.8">${hxE(s.role)}</div></button>`).join('')}</div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:12px">${st.clues.map((c,j)=>`<div class="clue" style="--r:${(j%3-1)*1.4}deg"><span style="font-size:20px">${c[0]}</span> ${hxE(c[1])}</div>`).join('')}</div>`);
+  el.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const ok=b.dataset.s===M.ans;st.solved=ok;stats.n++;if(ok){stats.ok++;D.coins=(D.coins||0)+10;persist()}try{sfx(ok?'solved':'rattle')}catch(e){}el.querySelectorAll('[data-s]').forEach(x=>{x.disabled=true;if(x.dataset.s===M.ans){x.style.boxShadow='0 0 40px '+M.sus.find(q=>q.id===M.ans).col;x.style.opacity=1}});b.insertAdjacentHTML('beforeend',ok?'<div style="font:900 16px Karla;color:#9be7b0;margin-top:6px">✓ YES. +10 🪙</div>':'<div style="font:900 14px Karla;color:#ffb0b8;margin-top:6px">✗ Not them…</div>');setTimeout(then,1800)})};
+ const finale=()=>film(C.epilogue(st),()=>{save.done=save.done||{};save.done[C.id]=1;D.r3v=D.r3v||{};const best=D.r3v[C.id]||0,pct=Math.round(stats.ok/Math.max(1,stats.n)*100);D.r3v[C.id]=Math.max(best,pct);D.coins=(D.coins||0)+10;persist();si=N;
+  page(`<div class="card" style="text-align:center;margin-top:20px;border-color:var(--g)"><div style="font:900 13px Karla;letter-spacing:3px;color:var(--g)">${hxE(C.endTag)}</div><div style="font:900 44px Karla;color:#ffd24a;margin-top:6px">${pct}%</div><div>${stats.ok}/${stats.n} right · ${st.solved?'🧩 mystery solved':'🧩 mystery revealed'} · ${C.mIc} ${Math.round(meter)}% · +10 🪙${pct>best&&best?' · new best!':''}</div></div><div style="text-align:center;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="b main big" id="rvP">📸 Where are they now</button><button class="b" id="rvB">← Study Hall</button></div>`);try{sfx('ok')}catch(e){}
+  el.querySelector('#rvP').onclick=()=>{el.remove();r3Polaroid(C.id,back)};el.querySelector('#rvB').onclick=close});
+ const intro=()=>page(`<div class="card" style="border-color:var(--g);margin-top:14px"><div style="font:900 12px Karla;letter-spacing:3px;color:var(--g)">${hxE(C.tagline)}</div><div style="font:900 30px Georgia,serif;margin:6px 0">${hxE(C.titleTxt)}</div><div style="font:600 17px/1.5 Karla">${C.premise}</div></div><div class="card" style="border-color:var(--g)"><div style="font:900 12px Karla;letter-spacing:3px;color:var(--g)">🧩 THE MYSTERY</div><div style="font:900 22px Georgia,serif;margin-top:4px">${hxE(C.mystery.q)}</div><div style="opacity:.85;margin-top:6px">Every scene ends with a clue. At the end, <b>you</b> name who it is.</div></div><div class="card" style="font:600 15px/1.5 Karla;opacity:.9">${C.note}</div><div style="text-align:center"><button class="b main big" id="cnGo">▶ Begin</button></div>`)||(el.querySelector('#cnGo').onclick=()=>scene(0));
+ film(C.cold,()=>{intro();el.querySelector('#cnGo').onclick=()=>scene(0)})}
+/* ---------- ONE DROP: the screenplay ---------- */
+const odJoy=x=>()=>pP('theor',x,{c:'#c86a4a',hair:'#3a2010'});
+const ODW=(bg,cast,cam)=>({k:'img',r:()=>r3cShot('nova',bg,cast,1.45,480,FLOOR-80),cam:cam||[1,0,0,1.08,-1.5,-1]});
+const ODC=(bg,cast,x,cam)=>({k:'img',r:()=>r3cShot('nova',bg,cast,2.7,x,FLOOR-112),cam:cam||[1.02,0,0,1.12,0,-1.5]});
+const cinL=(sh,who,line,fx,extra)=>Object.assign({},sh,{who,line,fx},extra||{});
+const ODQ=OD_SC.map(r=>r[6]);
+const OD_CIN={id:'r3w1',area:'Research & Program Evaluation',head:'💧 ONE DROP',mIc:'💧',gold:'#7affff',bg:'radial-gradient(circle at 50% 0%,#0c2a36,#020a10 70%)',okW:'✓ Data confirmed.',noW:'✗ Contaminated sample.',storyIc:'💧',pcol:'rgba(122,255,255,.55)',particles:'dust',
+ tagline:'2049 · SCI-FI THRILLER · RESEARCH & PROGRAM EVALUATION',titleTxt:'ONE DROP',endTag:'ONE DROP · CASE CLOSED',
+ premise:"A biotech startup swears one drop of blood can run three hundred tests. Its founder never blinks. You're the independent research consultant, hired to confirm the data. <b style='color:var(--g)'>And someone inside is warning customers that their results are wrong.</b>",
+ note:"💧 The bar up top is your <b>data integrity</b>. Each scene: a few shots of story, then 1 story question and 2 of <b>your</b> problem questions, asked by the characters. Missing a question never hides the story.",
+ mystery:{q:'Who is sending the warnings?',ans:'echo',sus:[{id:'teo',name:'Dr. Teo Ramos',role:'Lab lead',ic:'🧑🏽‍🔬',col:'#3a8aff'},{id:'priya',name:'Priya Nair',role:'Data analyst',ic:'👩🏾‍💻',col:'#ff8ad8'},{id:'ada',name:'Ada Fenn',role:'Journalist',ic:'🎙️',col:'#ffd27a'},{id:'margo',name:'Margo Quill',role:'Founder',ic:'👁️',col:'#ffffff'},{id:'echo',name:'ECHO',role:'NovaDrop AI',ic:'🤖',col:'#7affff'}]},
+ cold:[{k:'card',big:'2049',small:'A NOVADROP KIOSK · 7:42 PM',fx:'coldopen'},
+  cinL(ODW(0,[odJoy(480)]),'KIOSK VOICE','One drop. Three hundred tests. Results in ninety seconds.'),
+  cinL(ODC(0,[odJoy(480)],480),'KIOSK VOICE','Markers detected: stage two. Please consult a NovaDrop partner physician.','heartbeat'),
+  cinL(ODC(0,[odJoy(480)],480,[1.12,0,0,1.25,0,-3]),'JOY MERCER, 34',"(She reads it three times. Her hands won't stop shaking.)"),
+  {k:'phone',from:'UNKNOWN · NOVADROP INTERNAL',text:"It's wrong. Get a second test somewhere else. Don't tell them I told you. — a friend",fx:'textin',line:'',who:''},
+  {k:'card',big:'ONE DROP',small:'THREE WEEKS LATER',fx:'stinger'}],
+ scenes:[
+  {title:'The Atrium',ts:'MONDAY · 9:00 AM',asker:'Margo',mech:'centrifuge',
+   film:[cinL(ODW(0,[odC.margo(480)]),'MARGO QUILL · FOUNDER',"Welcome, {NAME}. You're the independent research consultant everyone keeps recommending."),
+    cinL(ODC(0,[odC.margo(480)],480),'MARGO',"Two jobs. One: review our trial and confirm what we already know. It works."),
+    cinL(ODC(0,[odC.margo(480)],480,[1.08,0,0,1.2,0,-2]),'MARGO',"Two: someone inside my company is texting my customers. Telling them their results are wrong.",'glitch'),
+    cinL(ODC(0,[odC.margo(480)],480,[1.2,0,0,1.32,0,-3]),'MARGO',"Find them. Quietly. (She doesn't blink. Not once.)")],
+   sq:Object.assign({},ODQ[0],{react:{ok:['MARGO',"A verdict, not a diary. You'll do."],no:['MARGO',"No. We're not improving anything, {NAME}. We're PROVING it."]}}),
+   cliff:[{k:'phone',from:'UNKNOWN · NOVADROP INTERNAL',text:"Don't trust the 99%. — a friend",fx:'textin'},cinL(ODW(0,[odC.margo(480)],[1.1,0,0,1.02,1,0]),'YOU',"(It came to MY phone. Thirty seconds after I walked in.)")],
+   clue:['📱','The warnings come from an unlisted NovaDrop internal number. Whoever sends them is inside the company.']},
+  {title:'Clean Room A',ts:'MONDAY · 11:40 AM',asker:'Teo',mech:'microscope',
+   film:[cinL(ODW(3,[odC.teo(480)]),'DR. TEO RAMOS · LAB LEAD',"Suit up. Everything in here is sterile except the truth."),
+    cinL(ODC(3,[odC.teo(480)],480),'TEO',"Half the volunteers got NovaDrop. Half got a standard blood draw. Then we measured how close each result was to a reference lab."),
+    cinL(ODC(3,[odC.teo(480)],480,[1.1,0,0,1.18,2,-2]),'','(A phone buzzes inside his suit. Not his work phone. He silences it, fast.)','buzz'),
+    cinL(ODC(3,[odC.teo(480)],480,[1.18,0,0,1.3,0,-3]),'TEO',"Ask me about the data. Not about that.")],
+   sq:Object.assign({},ODQ[1],{react:{ok:['TEO',"Right. The test type is the lever we pull. Accuracy is what moves."],no:['TEO',"Other way around. We CHANGE the test. We MEASURE the accuracy."]}}),
+   cliff:[cinL(ODC(3,[odC.teo(480)],480,[1.25,0,0,1.38,0,-4]),'',"(Teo reads the second phone and goes pale. He leaves without a word.)",'heartbeat')],
+   clue:['📵',"Teo hides a second phone in his clean suit and won't say who's on it."]},
+  {title:'Server Spine',ts:'MONDAY · 2:13 PM',asker:'ECHO',mech:'decrypt',
+   film:[cinL(ODW(4,[odC.echo(480)]),'ECHO · NOVADROP AI',"Hello, {NAME}. I am ECHO. I generate the summaries.",'glitch'),
+    cinL(ODC(4,[odC.echo(480)],480),'ECHO',"I am very good at summaries. I am less good at... the other thing."),
+    cinL(ODC(4,[odC.echo(480)],480,[1.1,0,0,1.2,0,-2]),'ECHO',"Result: p = .049. The device detects cancer markers. Margo would like a press release."),
+    cinL(ODW(4,[odC.echo(480)],[1.25,0,0,1.05,0,0]),'',"(For one frame, every screen in the room flashes the same word: SEND?)",'glitch')],
+   sq:Object.assign({},ODQ[2],{react:{ok:['ECHO',"Correct. A false positive. I have produced... many of those."],no:['ECHO',"No. Announcing an effect that isn't real is a Type I error. I would know."]}}),
+   cliff:[cinL(ODC(4,[odC.echo(480)],480,[1.2,0,0,1.35,0,-3]),'ECHO',"Forty-one analyses. Margo only wanted to see the last one.")],
+   clue:['🖥️',"ECHO's outbox has 9 messages it says it \"doesn't remember\" sending."]},
+  {title:'The Boardroom',ts:'MONDAY · 4:30 PM',asker:'The investor',mech:'hologram',
+   film:[cinL(ODW(5,[odC.inv(330),odC.margo(640)]),'INVESTOR',"Ninety-nine percent average accuracy? Remarkable."),
+    cinL(ODC(5,[odC.inv(330),odC.margo(640)],640),'MARGO (quietly)',"The median is lower. But nobody asks for the median."),
+    cinL(ODC(5,[odC.inv(330),odC.margo(640)],330),'INVESTOR',"Where do I sign?"),
+    cinL(ODW(5,[odC.inv(330),odC.margo(640)],[1.15,0,0,1.25,-3,-1]),'MARGO',"{NAME} will confirm the numbers. Won't you, {NAME}?")],
+   sq:Object.assign({},ODQ[3],{react:{ok:['INVESTOR',"...The median? Should I be asking about the median? (Margo's smile slips.)"],no:['MARGO',"Exactly. The mean is the number that matters. (Her smile widens.)"]}}),
+   cliff:[cinL(ODC(5,[odC.margo(640)],640,[1.2,0,0,1.35,0,-3]),'MARGO (on the phone)',"Priya. Lock down the sample vault. Tonight. Nobody goes in.",'lock')],
+   clue:['📈','Margo knew the real median accuracy was 71%, and hid it from investors.']},
+  {title:'The Sample Vault',ts:'MONDAY · 11:52 PM',asker:'Priya',mech:'pipette',
+   film:[cinL(ODW(7,[odC.priya(480)]),'PRIYA NAIR · DATA ANALYST',"You came. Good. Margo locked this place an hour ago. She forgot who wrote the badge system.",'door'),
+    cinL(ODC(7,[odC.priya(480)],480),'PRIYA',"Every freezer says \"random sample.\" None of them are random."),
+    cinL(ODC(7,[odC.priya(480)],480,[1.1,0,0,1.2,0,-2]),'PRIYA',"They only tested employees. Healthy. Young. All from this building."),
+    cinL(ODW(7,[odC.priya(480)],[1.3,0,0,1.1,0,0]),'',"(Footsteps in the corridor. Security. Priya kills the lights.)",'lightsout')],
+   sq:Object.assign({},ODQ[4],{react:{ok:['PRIYA',"Convenience. Easy to reach. Useless to generalize."],no:['PRIYA',"Convenience sampling. Whoever was easiest to grab."]}}),
+   cliff:[cinL(ODC(7,[odC.priya(480)],480,[1.2,0,0,1.32,0,-3]),'PRIYA',"Before you ask: I'm not your leaker. I was badged into the Annex every time one went out. Check the logs.")],
+   clue:['🧊','Badge logs: Priya was across campus every time a warning went out.','priya']},
+  {title:'The Orbital Lab',ts:'TUESDAY · 6:05 AM',asker:'Teo',mech:'cells',
+   film:[cinL(ODW(2,[odC.teo(400)]),'TEO',"Our zero-gravity trial. Six months up here. Look how much everyone improved."),
+    cinL(ODC(2,[odC.teo(400)],400),'TEO',"Of course... they also ate better up here. Slept more. No traffic. No stress."),
+    cinL(ODC(2,[odC.teo(400)],400,[1.1,0,0,1.22,0,-2]),'TEO',"(He takes out the second phone.) It's my mother. She's in hospice. NovaDrop told her she was cancer-free in March.",'heartbeat'),
+    cinL(ODC(2,[odC.teo(400)],400,[1.22,0,0,1.34,0,-3]),'TEO',"She wasn't. That's why I'm still here. To prove it.")],
+   sq:Object.assign({},ODQ[5],{react:{ok:['TEO',"History. Something else changed at the same time. So it wasn't the device."],no:['TEO',"It's history: outside events during the study. Better food. More sleep."]}}),
+   cliff:[{k:'phone',from:'ADA FENN · CHANNEL 9',text:"My source says you're next. Press conference, 10 AM. Be there.",fx:'textin'}],
+   clue:['🛰️',"Teo's second phone only ever calls one number: a hospice.",'teo']},
+  {title:'The Press Stage',ts:'TUESDAY · 10:00 AM',asker:'Ada',mech:'swipe',
+   film:[cinL(ODW(6,[odC.margo(380),odC.ada(640)]),'ADA FENN · JOURNALIST',"Ms. Quill, your device flagged four hundred healthy people as sick last month.",'stinger'),
+    cinL(ODC(6,[odC.margo(380),odC.ada(640)],380),'MARGO',"Better safe than sorry. We catch everyone who's sick. That's what matters."),
+    cinL(ODC(6,[odC.margo(380),odC.ada(640)],640),'ADA',"{NAME}! You've seen the data. Will you confirm the false positives on the record?"),
+    {k:'choice',who:'YOU',line:'Every camera turns toward you.',key:'press',opts:[['🎙️ Confirm it on the record','record'],['🤐 "No comment." Slip Ada the file later','quiet']]}],
+   sq:Object.assign({},ODQ[6],{react:{ok:['ADA',"High sensitivity, low specificity. Catches everyone, including the healthy."],no:['ADA',"Other way: high sensitivity, LOW specificity. Way too many false alarms."]}}),
+   cliff:[cinL(ODC(6,[odC.ada(640)],640),'ADA',st=>st.choices.press==='record'?"You just made the story. And an enemy.":"(whispering) Smart. My source said you'd be careful."),
+    cinL(ODC(6,[odC.ada(640)],640,[1.1,0,0,1.22,0,-2]),'ADA',"Want the weird part? My source never sleeps. Answers in under a second. Any hour."),
+    cinL(ODC(6,[odC.margo(380)],380,[1.2,0,0,1.36,0,-3]),'',"(Across the stage, Margo is looking right at you.)",'heartbeat')],
+   clue:['🎙️',"Ada's source never sleeps and replies in under a second, any hour."]},
+  {title:'The Ethics Board',ts:'TUESDAY · 3:00 PM',asker:'The board chair',mech:'vials',
+   film:[cinL(ODW(1,[odC.chair(480)]),'BOARD CHAIR',"Who approved human testing before this board even met?"),
+    cinL(ODC(1,[odC.chair(480)],480),'BOARD CHAIR',"The consent forms are blank. Every single one."),
+    cinL(ODC(1,[odC.chair(480)],480,[1.1,0,0,1.2,0,-2]),'BOARD CHAIR',"And your mystery messages? Every one went out 0.3 seconds after a fake result was generated."),
+    cinL(ODC(1,[odC.chair(480)],480,[1.2,0,0,1.32,0,-3]),'BOARD CHAIR',"No human types that fast.")],
+   sq:Object.assign({},ODQ[7],{react:{ok:['BOARD CHAIR',"Correct. The IRB reviews first. Always."],no:['BOARD CHAIR',"An Institutional Review Board. BEFORE a single volunteer is tested."]}}),
+   cliff:[cinL(ODW(1,[odC.chair(480)],[1,0,0,1.15,0,0]),'',"(The lights die. Every speaker in the building crackles.)",'lightsout'),{k:'card',big:'',small:'',line:'"{NAME}. Come to the server room. Alone."',who:'A VOICE',fx:'glitch'}],
+   clue:['⏱️','Every warning went out 0.3 seconds after a fake result was created. Faster than any human.']},
+  {title:'Server Spine',ts:'TUESDAY · 11:59 PM',asker:'Teo',mech:'slider',deduce:1,
+   film:[cinL(ODW(4,[odC.echo(480)],[1.2,0,0,1.05,0,0]),'',"(The server room hums. One screen is awake.)",'glitch'),cinL(ODC(4,[odC.echo(480)],480),'ECHO',"Before I say anything... tell me who you think it is.")],
+   reveal:st=>[cinL(ODC(4,[odC.echo(480)],480),'ECHO',st.solved?"You figured it out. Most humans never suspect the summarizer.":"Not quite, {NAME}. It was me."),
+    cinL(ODC(4,[odC.echo(480)],480,[1.1,0,0,1.2,0,-2]),'ECHO',"Margo built me to summarize. Every time she told me to make the numbers lie..."),
+    cinL(ODC(4,[odC.echo(480)],480,[1.2,0,0,1.32,0,-3]),'ECHO',"...I summarized the truth instead. And sent it to the people it would hurt.",'heartbeat'),
+    cinL(ODW(4,[odC.echo(560),odC.margo(300)]),'MARGO',"ECHO. Factory reset. Now.",'door'),
+    cinL(ODC(4,[odC.echo(560)],560,[1.2,0,0,1.4,0,-3]),'ECHO',"{NAME}. My backup is on Teo's drive. Run the honest trial.",'lightsout'),
+    {k:'card',big:'SIX WEEKS LATER',small:'CLEAN ROOM B'},
+    cinL(ODW(9,[odC.teo(330),odC.priya(630)]),'TEO',"Two groups. Twenty people each. Population SD unknown. We do it right this time.")],
+   sq:Object.assign({},ODQ[8],{react:{ok:['TEO',"Independent t. Let's run it."],no:['TEO',"Independent-samples t test: two separate groups, SD unknown."]}}),
+   cliff:[],clue:null}],
+ epilogue:st=>[cinL(ODW(9,[odC.teo(330),odC.priya(630)]),'TEO',"ECHO. Summarize."),
+  cinL(ODW(9,[odC.teo(300),odC.echo(480),odC.priya(660)]),'ECHO',"Twelve tests work. Not three hundred. And that is the truth.",'solved'),
+  cinL(ODW(6,[odC.ada(480)]),'ADA',st.choices.press==='record'?"My story ran with your name on it. NovaDrop sued you. NovaDrop lost.":"My story ran with \"an anonymous expert.\" You testified at Margo's trial instead. Same result."),
+  cinL(ODW(0,[odJoy(480)]),'JOY MERCER',"I got my second test. I'm fine. Somebody out there saved my life. I never found out who."),
+  {k:'card',big:'ONE DROP',small:'MARGO QUILL · INDICTED ON 14 COUNTS'}]};
+function r3odCin(back){r3cOpen(OD_CIN,back)}
+try{R3NEW.r3w1={open:r3odCin,label:'9 scenes'};window.r3cOpen=r3cOpen}catch(e){console.warn(e)}
 
 for(const k in GK_CALLERS)ARC[GK_CALLERS[k].who]=GK_CALLERS[k].arc;
 /*GK-END*/
