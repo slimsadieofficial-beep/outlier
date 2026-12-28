@@ -373,7 +373,7 @@ details.say{margin-top:8px;border:1px dashed rgba(214,51,108,.6);border-radius:1
 <div id="settings" class="ov" hidden>
   <div class="jtop"><h2>Settings</h2><button class="btn" id="sSkip">Skip this room</button><button class="btn" id="sClose">Done</button></div>
   <div id="slist"></div>
-  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 247</span></div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 248</span></div>
 </div>
 <div id="rotate" class="ov" hidden>
   <svg viewBox="0 0 48 48"><rect x="15" y="6" width="18" height="36" rx="3"/><path d="M22 37h4"/></svg>
@@ -20089,10 +20089,10 @@ function cinFilm(host,C,shots,st,done){const fmt=l=>String(typeof l==='function'
  const pt=now=>{if(!F.isConnected)return;pctx.clearRect(0,0,pc.width,pc.height);P.forEach(p=>{if(C.particles==='rain'){p.y+=p.v*14;p.x-=p.v*2;if(p.y>1){p.y=0;p.x=Math.random()}pctx.strokeStyle='rgba(200,220,255,.35)';pctx.lineWidth=1;pctx.beginPath();pctx.moveTo(p.x*pc.width,p.y*pc.height);pctx.lineTo(p.x*pc.width-3,p.y*pc.height+16);pctx.stroke()}else{p.y-=p.v;p.x+=Math.sin(now/1500+p.ph)*.0004;if(p.y<0){p.y=1;p.x=Math.random()}pctx.fillStyle=C.pcol||'rgba(122,255,255,.5)';pctx.globalAlpha=.3+.5*Math.abs(Math.sin(now/700+p.ph));pctx.beginPath();pctx.arc(p.x*pc.width,p.y*pc.height,p.r,0,7);pctx.fill();pctx.globalAlpha=1}});requestAnimationFrame(pt)};requestAnimationFrame(pt);
  const finishType=()=>{if(typing){clearInterval(typing);typing=null}S.querySelector('.tx')&&(S.querySelector('.tx').textContent=full)};
  const next=()=>{if(over)return;clearTimeout(auto);if(typing){finishType();armAuto();return}i++;if(i>=shots.length){over=true;return done()}show(shots[i])};
- const armAuto=()=>{clearTimeout(auto);const sh=shots[i];if(sh&&sh.k==='choice')return;auto=setTimeout(next,Math.max(2200,full.length*48)+(sh&&sh.hold||0))};
+ const armAuto=()=>{clearTimeout(auto);const sh=shots[i];if(sh&&sh.k==='choice')return;if(i>=shots.length-1){const h=F.querySelector('.hint');if(h){h.textContent='tap to continue ▸';h.style.opacity=1;h.style.fontSize='14px'}return}auto=setTimeout(next,Math.max(4000,full.length*95)+(sh&&sh.hold||0))};
  const show=sh=>{host.querySelector('#cnN').textContent=(i+1)+' / '+shots.length;if(sh.fx)try{sfx(sh.fx)}catch(e){}
   const cinL=document.createElement('div');cinL.className='lay';cinL.style.opacity=0;
-  if(sh.k==='img'){const im=new Image();im.src=sh._u||(sh._u=sh.r());const c=sh.cam||[1,0,0,1.08,-1,-1],dur=Math.max(4200,fmt(sh.line).length*50+2600);im.style.transform=`scale(${c[0]}) translate(${c[1]}%,${c[2]}%)`;cinL.appendChild(im);requestAnimationFrame(()=>requestAnimationFrame(()=>{im.style.transition=`transform ${dur}ms ease-in-out`;im.style.transform=`scale(${c[3]}) translate(${c[4]}%,${c[5]}%)`}))}
+  if(sh.k==='img'){const im=new Image();im.src=sh._u||(sh._u=sh.r());const c=sh.cam||[1,0,0,1.08,-1,-1],dur=Math.max(5200,fmt(sh.line).length*95+3000);im.style.transform=`scale(${c[0]}) translate(${c[1]}%,${c[2]}%)`;cinL.appendChild(im);requestAnimationFrame(()=>requestAnimationFrame(()=>{im.style.transition=`transform ${dur}ms ease-in-out`;im.style.transform=`scale(${c[3]}) translate(${c[4]}%,${c[5]}%)`}))}
   else if(sh.k==='card'){cinL.innerHTML=`<div class="card"><div class="big">${hxE(fmt(sh.big))}</div>${sh.small?`<div class="sm">${hxE(fmt(sh.small))}</div>`:''}</div>`}
   else if(sh.k==='phone'){cinL.innerHTML=`<div class="card" style="background:radial-gradient(circle,#101820,#000)"></div><div class="ph"><div style="font:800 11px Karla;letter-spacing:2px;color:#7a8a90;text-align:center">${hxE(fmt(sh.from))}</div><div class="bub">${hxE(fmt(sh.text))}</div></div>`}
   else if(sh.k==='choice'){cinL.innerHTML=layer?layer.innerHTML:'<div class="card"></div>'}
