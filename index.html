@@ -373,7 +373,7 @@ details.say{margin-top:8px;border:1px dashed rgba(214,51,108,.6);border-radius:1
 <div id="settings" class="ov" hidden>
   <div class="jtop"><h2>Settings</h2><button class="btn" id="sSkip">Skip this room</button><button class="btn" id="sClose">Done</button></div>
   <div id="slist"></div>
-  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 240</span></div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 241</span></div>
 </div>
 <div id="rotate" class="ov" hidden>
   <svg viewBox="0 0 48 48"><rect x="15" y="6" width="18" height="36" rx="3"/><path d="M22 37h4"/></svg>
@@ -17078,6 +17078,169 @@ GKM.xpuppet={round(R){R.qx=gkXs(R.opts.length,430,R.w-170);R.qang=0;R.qpx=R.w/2}
  try{const k=R3LIST.findIndex(x=>x.id==='r3t3');if(k>=0)R3LIST.splice(k,1)}catch(e){}
  try{const c=CHAPTERS.findIndex(x=>x.id==='r3t3');if(c>=0)CHAPTERS.splice(c,1)}catch(e){}
 }catch(e){console.warn('r3w3 rebuild',e)}})();
+
+/* ---------- RUN 3 · WING 2 REBUILD (v241): "THE VERDICT" with 20 brand-new puzzles ----------
+   Same story, cast (gkFig via vFig), questions and room names (gk_r3w2_i). Only each room's puzzle changes.
+   Puzzle state uses q-prefixed fields. */
+const RV={pal:{bg:'#fbf3e0',fg:'#2a1408',edge:'#c8962a'},
+ card(R,o,x,y,w){gkCard(x,y,w||140,o.t,gkSt(R,o,Math.abs(gkPx()-x)<55),RV.pal)},
+ cards(R,y,w){R.opts.forEach((o,i)=>RV.card(R,o,R.qx[i],y,w))},
+ tip(R,t){if(R.k===0)sign(R.w/2,FLOOR+20,t,8,'rgba(250,240,220,.9)')},
+ pad(x,lab,col){rr(x-26,FLOOR-14,52,14,4,col||'#c8962a');sign(x,FLOOR-22,lab,10,'#f8ecd0')},
+ locked(R){if(!R.qopen){think('Locked. Solve the puzzle first, then pick your answer.',1200);return true}return false},
+ pickItems(R,y){return R.opts.map((o,i)=>o.gone||o.bad?null:{x:R.qx[i],y:y||FLOOR-40,act:()=>{if(!RV.locked(R))gkPick(R,o,R.qx[i],FLOOR-220)}}).filter(Boolean)},
+ lockSign(R,x,y){sign(x,y,R.qopen?'🔓 UNLOCKED · pick your answer':'🔒 LOCKED',11,R.qopen?'#9be7b0':'#ffb0a0')}};
+
+/* 1 · Steps in the Rain: HAIL THE CAB. Taxis loop past with an answer on each roof. Act when your answer's cab is right in front of you. */
+GKM.xtaxi={round(R){const n=R.opts.length;R.qtx=R.opts.map((o,i)=>i*(R.w/n));R.qx=R.qtx},
+ update(R){R.qtx=R.qtx.map(x=>{x+=1.25;return x>R.w+80?x-(R.w+160):x});R.qx=R.qtx},
+ items(R){return[{x:gkPx(),y:FLOOR-40,act:()=>{let b=-1,bd=48;R.qtx.forEach((x,i)=>{const o=R.opts[i];if(!o.gone&&!o.bad&&Math.abs(x-gkPx())<bd){bd=Math.abs(x-gkPx());b=i}});if(b>=0)gkPick(R,R.opts[b],R.qtx[b],FLOOR-200);else think('No cab in front of you. Wait for yours to pull up.',1100)}}]},
+ draw(R,t){R.opts.forEach((o,i)=>{const x=R.qtx[i];rr(x-56,FLOOR-52,112,36,10,o.bad?'#6a6a5a':'#f0c020');rr(x-36,FLOOR-74,72,24,8,o.bad?'#5a5a4a':'#e0b010');rr(x-30,FLOOR-70,26,16,3,'#2a3a4a');rr(x+4,FLOOR-70,26,16,3,'#2a3a4a');ctx.fillStyle='#1a1a1a';ctx.beginPath();ctx.arc(x-32,FLOOR-14,11,0,7);ctx.arc(x+32,FLOOR-14,11,0,7);ctx.fill();sign(x,FLOOR-80,'TAXI',9,'#2a1a00');RV.card(R,o,x,FLOOR-160,136)});
+  for(let k=0;k<30;k++){const rx=(k*97+t*3)%R.w,ry=(k*53+t*9)%(FLOOR);ctx.strokeStyle='rgba(180,200,255,.25)';line(rx,ry,rx-3,ry+12)}
+  RV.tip(R,'Taxis loop past, each carrying an answer · act when YOUR answer\'s cab is right in front of you')}};
+
+/* 2 · Department 4: THE JURY. Twelve jurors hold up letters. Act on a juror to change their vote. Get 7 to agree and that answer is the verdict. */
+GKM.xjury={round(R){const n=R.opts.length;R.qx=gkXs(n,420,R.w-180);R.qjx=gkXs(12,320,R.w-80);let v;do{v=Array.from({length:12},()=>Math.floor(Math.random()*n))}while(Math.max(...R.opts.map((o,j)=>v.filter(q=>q===j).length))>4);R.qv=v},
+ items(R){return R.qjx.map((x,j)=>({x,y:FLOOR-30,act:()=>{const n=R.opts.length;let nv=(R.qv[j]+1)%n,g=0;while((R.opts[nv].bad)&&g++<n)nv=(nv+1)%n;R.qv[j]=nv;try{sfx('note')}catch(e){}const c=R.opts.map((o,i)=>R.qv.filter(q=>q===i).length);const w=c.findIndex(q=>q>=7);if(w>=0){const o=R.opts[w];gkPick(R,o,R.qx[w],FLOOR-260);if(o.bad){let v;do{v=R.qv.map(()=>Math.floor(Math.random()*n))}while(Math.max(...R.opts.map((oo,jj)=>v.filter(q=>q===jj).length))>4);R.qv=v}}}}))},
+ draw(R,t){const L='ABCDE',C=['#e85a5a','#5a9ae8','#e8c84a','#7ac87a','#c87ae8'];R.opts.forEach((o,i)=>{RV.card(R,o,R.qx[i],FLOOR-270,140);rr(R.qx[i]-14,FLOOR-236,28,22,5,C[i]);sign(R.qx[i],FLOOR-219,L[i],12,'#1a1008');sign(R.qx[i],FLOOR-196,R.qv.filter(q=>q===i).length+'/7',11,'#f8ecd0')});
+  R.qjx.forEach((x,j)=>{rr(x-14,FLOOR-30,28,30,5,'#5a3a2a');ctx.fillStyle='#d8b090';ctx.beginPath();ctx.arc(x,FLOOR-44,9,0,7);ctx.fill();rr(x-12,FLOOR-92,24,22,4,C[R.qv[j]]);sign(x,FLOOR-75,L[R.qv[j]],11,'#1a1008');rect(x-1,FLOOR-70,2,16,'#8a6a4a')});
+  RV.tip(R,'Act on a juror to change their placard · when 7 of the 12 show the same letter, that answer is the verdict')}};
+
+/* 3 · The Law Library: THE TYPEWRITER. Each answer has a 3-letter case code. Type a code on the keys to file that answer. */
+GKM.xtype={round(R){const pool=['LEX','JUS','REM','VOX','DEX','SUB','PRO','TOR'].sort(()=>Math.random()-.5);R.qcode=R.opts.map((o,i)=>pool[i]);R.qx=gkXs(R.opts.length,440,R.w-160);const ks=[...new Set(R.qcode.join(''))].sort(()=>Math.random()-.5);R.qk=ks;R.qkx=gkXs(ks.length,300,R.w-100);R.qbuf=''},
+ items(R){return R.qk.map((ch,j)=>({x:R.qkx[j],y:FLOOR-30,act:()=>{const nb=R.qbuf+ch;const live=R.qcode.filter((c,i)=>!R.opts[i].bad&&!R.opts[i].gone&&c.startsWith(nb));try{sfx('note')}catch(e){}if(!live.length){R.qbuf='';think('No case code starts with "'+nb+'". The page resets.',1200);return}R.qbuf=nb;if(nb.length===3){const i=R.qcode.indexOf(nb);R.qbuf='';gkPick(R,R.opts[i],R.qx[i],FLOOR-240)}}}))},
+ draw(R,t){R.opts.forEach((o,i)=>{RV.card(R,o,R.qx[i],FLOOR-260,140);rr(R.qx[i]-26,FLOOR-226,52,22,5,'#2a1a10');sign(R.qx[i],FLOOR-209,R.qcode[i],11,'#ffd27a')});rr(R.w/2-110,60,220,34,6,'#f4ecd8');sign(R.w/2,84,'FILED: '+(R.qbuf.padEnd(3,'_')),13,'#2a1408');
+  R.qk.forEach((ch,j)=>{const x=R.qkx[j];ctx.fillStyle='#1a1410';ctx.beginPath();ctx.arc(x,FLOOR-24,18,0,7);ctx.fill();ctx.strokeStyle='#c8962a';ctx.lineWidth=2;ctx.stroke();sign(x,FLOOR-18,ch,14,'#f8ecd0')});
+  RV.tip(R,'Each answer has a 3-letter case code · walk the typewriter keys and type your answer\'s code')}};
+
+/* 4 · Judge's Chambers: TIC-TAC-TOE. Okafor plays O. Win or tie a game to unlock the answers. The 9 floor tiles match the 9 squares. */
+GKM.xtictac={round(R){R.qx=gkXs(R.opts.length,420,R.w-160);R.qb=Array(9).fill(0);R.qopen=0;R.qtx=gkXs(9,330,R.w-110);R.qmsg=''},
+ lines:[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]],
+ win(b,p){return GKM.xtictac.lines.some(l=>l.every(k=>b[k]===p))},
+ ai(b){const L=GKM.xtictac.lines,emp=b.map((v,k)=>v?-1:k).filter(k=>k>=0);for(const p of [2,1])for(const k of emp){const c=b.slice();c[k]=p;if(GKM.xtictac.win(c,p))return k}if(Math.random()<.5&&!b[4])return 4;return emp[Math.floor(Math.random()*emp.length)]},
+ items(R){const out=RV.pickItems(R,FLOOR-160);if(R.qopen)return out;R.qtx.forEach((x,k)=>{if(!R.qb[k])out.push({x,y:FLOOR-30,act:()=>{const T3=GKM.xtictac;R.qb[k]=1;try{sfx('note')}catch(e){}if(T3.win(R.qb,1)){R.qopen=1;R.qmsg='You win!';return}if(R.qb.every(v=>v)){R.qopen=1;R.qmsg='A tie. Fair enough.';return}const a=T3.ai(R.qb);R.qb[a]=2;if(T3.win(R.qb,2)){R.qmsg='Okafor wins. New game.';setTimeout(()=>{R.qb=Array(9).fill(0)},700);return}if(R.qb.every(v=>v)){R.qopen=1;R.qmsg='A tie. Fair enough.'}}})});return out},
+ draw(R,t){const bx=R.w/2-60,by=110;rr(bx-10,by-10,140,140,8,'rgba(20,12,6,.75)');for(let k=0;k<9;k++){const x=bx+(k%3)*40,y=by+Math.floor(k/3)*40;rr(x,y,36,36,4,'#f4ecd8');if(R.qb[k])sign(x+18,y+27,R.qb[k]===1?'X':'O',20,R.qb[k]===1?'#2a5aa8':'#a8202a');else sign(x+18,y+24,String(k+1),9,'#b8a888')}sign(R.w/2+150,by+40,R.qmsg,11,'#ffd27a');
+  R.qtx.forEach((x,k)=>{rr(x-18,FLOOR-16,36,16,4,R.qb[k]?'#5a4a3a':'#c8962a');sign(x,FLOOR-22,String(k+1),11,'#f8ecd0')});RV.cards(R,FLOOR-160,140);RV.lockSign(R,R.w/2+170,by+70);
+  RV.tip(R,'You are X, Judge Okafor is O · floor tiles 1-9 match the squares · win or tie to unlock, then pick your answer')}};
+
+/* 5 · Witness Holding: THE FINGERPRINT. Match the print on the evidence card to one of the four on file. A match unlocks the answers. */
+GKM.xprint={round(R){R.qx=gkXs(R.opts.length,640,R.w-140);R.qopen=0;GKM.xprint.deal(R)},
+ deal(R){R.qref={ty:Math.floor(Math.random()*3),rot:Math.floor(Math.random()*4)};const c=[{...R.qref}];while(c.length<4){const p={ty:Math.floor(Math.random()*3),rot:Math.floor(Math.random()*4)};if(!c.some(q=>q.ty===p.ty&&q.rot===p.rot))c.push(p)}R.qpr=c.sort(()=>Math.random()-.5);R.qpx=[300,370,440,510]},
+ fp(x,y,p,s){ctx.save();ctx.translate(x,y);ctx.rotate(p.rot*Math.PI/2);ctx.strokeStyle='#3a2a1a';ctx.lineWidth=1.6;for(let k=1;k<6;k++){ctx.beginPath();if(p.ty===0)ctx.arc(0,0,k*s,0,7);else if(p.ty===1){ctx.ellipse(0,-k*s*.3,k*s*.8,k*s,0,Math.PI,0)}else{ctx.moveTo(-k*s*1.2,k*s*.5);ctx.quadraticCurveTo(0,-k*s*1.2,k*s*1.2,k*s*.5)}ctx.stroke()}rr(-2,-6*s,4,4,2,'#a01a2a');ctx.restore()},
+ items(R){const out=RV.pickItems(R);if(R.qopen)return out;R.qpx.forEach((x,j)=>out.push({x,y:FLOOR-30,act:()=>{const p=R.qpr[j];if(p.ty===R.qref.ty&&p.rot===R.qref.rot){R.qopen=1;try{sfx('ok')}catch(e){}}else{try{sfx('rattle')}catch(e){}think('No match. New prints are pulled from the file.',1200);GKM.xprint.deal(R)}}}));return out},
+ draw(R,t){rr(260,90,70,80,6,'#f4ecd8');sign(295,84,'EVIDENCE',9,'#ffd27a');GKM.xprint.fp(295,130,R.qref,4);if(!R.qopen)R.qpx.forEach((x,j)=>{rr(x-28,FLOOR-110,56,64,6,'#e8e0d0');GKM.xprint.fp(x,FLOOR-78,R.qpr[j],3.4);rr(x-18,FLOOR-14,36,14,4,'#c8962a')});RV.cards(R,FLOOR-230,140);RV.lockSign(R,640,60);
+  RV.tip(R,'Find the file print that matches the EVIDENCE print exactly (same pattern, same direction) · a match unlocks the answers')}};
+
+/* 6 · The Press Scrum: DODGE THE MICS. Boom mics swing down. A hit knocks you back to the steps. Reach your answer and act. */
+GKM.xdodge={round(R){R.qx=gkXs(R.opts.length,700,R.w-140);R.qm=[];R.qt=0;R.qopen=1},
+ update(R){R.qt++;if(R.qt%42===0)R.qm.push({x:420+Math.random()*(R.w-560),y:-20,v:3+Math.random()*2});R.qm.forEach(m=>m.y+=m.v);R.qm=R.qm.filter(m=>m.y<FLOOR+20);const px=gkPx();for(const m of R.qm){if(Math.abs(m.x-px)<22&&Math.abs(m.y-(P.y+20))<30){P.x=220;m.y=FLOOR+40;try{sfx('rattle')}catch(e){}think('A mic caught you! Back to the steps.',1000)}}},
+ items(R){return RV.pickItems(R,FLOOR-40)},
+ draw(R,t){R.qm.forEach(m=>{ctx.strokeStyle='#888';ctx.lineWidth=2;line(m.x,0,m.x,m.y-14);rr(m.x-9,m.y-16,18,26,8,'#2a2a2a');rr(m.x-6,m.y-12,12,6,3,'#5a5a5a')});RV.cards(R,FLOOR-200,140);
+  RV.tip(R,'Boom mics drop from above · dodge them (a hit sends you back) · reach your answer and act')}};
+
+/* 7 · Lucky's Diner: THE JUKEBOX. Each answer has a code like B3. Set the letter dial and the number dial, then press PLAY. */
+GKM.xjukebox={round(R){const n=R.opts.length,codes=[];while(codes.length<n){const c='ABCD'[Math.floor(Math.random()*4)]+(1+Math.floor(Math.random()*4));if(!codes.includes(c))codes.push(c)}R.qcode=codes;R.qx=gkXs(n,560,R.w-140);R.ql=0;R.qn=1},
+ items(R){return[{x:300,y:FLOOR-30,act:()=>{R.ql=(R.ql+1)%4;try{sfx('note')}catch(e){}}},{x:370,y:FLOOR-30,act:()=>{R.qn=R.qn%4+1;try{sfx('note')}catch(e){}}},{x:450,y:FLOOR-30,act:()=>{const c='ABCD'[R.ql]+R.qn,i=R.qcode.indexOf(c);if(i<0||R.opts[i].bad){think('No record is filed under '+c+'.',1100);return}gkPick(R,R.opts[i],R.qx[i],FLOOR-240)}}]},
+ draw(R,t){rr(270,FLOOR-200,210,186,30,'#c8203a');rr(286,FLOOR-180,178,90,20,'#ffd27a');sign(375,FLOOR-130,'ABCD'[R.ql]+R.qn,30,'#6a0a1a');for(let k=0;k<5;k++)glowDot(290+k*42,FLOOR-196,6,`hsla(${(t*3+k*60)%360},90%,60%,.9)`);RV.pad(300,'LETTER');RV.pad(370,'NUMBER');RV.pad(450,'PLAY ▶','#3a8a4a');
+  R.opts.forEach((o,i)=>{RV.card(R,o,R.qx[i],FLOOR-230,140);rr(R.qx[i]-20,FLOOR-196,40,22,5,'#c8203a');sign(R.qx[i],FLOOR-179,R.qcode[i],11,'#fff')});
+  RV.tip(R,'Each answer has a jukebox code · set the LETTER and NUMBER dials to your answer\'s code, then press PLAY')}};
+
+/* 8 · The Jury Room: THE TIMELINE. Four exhibits are out of order. Swap neighbors until the dates run earliest → latest to unlock. */
+GKM.xtimeline={mo:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],round(R){R.qx=gkXs(R.opts.length,640,R.w-140);R.qopen=0;const d=[];while(d.length<4){const v=Math.floor(Math.random()*330);if(!d.some(q=>Math.abs(q-v)<20))d.push(v)}let s;do{s=d.slice().sort(()=>Math.random()-.5)}while(s.join()===d.slice().sort((a,b)=>a-b).join());R.qd=s;R.qsx=[300,380,460,540]},
+ lab(v){return GKM.xtimeline.mo[Math.floor(v/28)%12]+' '+(1+v%28)},
+ items(R){const out=RV.pickItems(R);if(R.qopen)return out;[0,1,2].forEach(k=>out.push({x:(R.qsx[k]+R.qsx[k+1])/2,y:FLOOR-30,act:()=>{const d=R.qd;[d[k],d[k+1]]=[d[k+1],d[k]];try{sfx('note')}catch(e){}if(d.every((v,j)=>!j||d[j-1]<v)){R.qopen=1;try{sfx('ok')}catch(e){}}}}));return out},
+ draw(R,t){R.qsx.forEach((x,k)=>{rr(x-34,FLOOR-130,68,80,4,'#f4ecd8');sign(x,FLOOR-108,'EXHIBIT',9,'#8a6a3a');sign(x,FLOOR-80,GKM.xtimeline.lab(R.qd[k]),13,'#2a1408');if(k<3){const sx=(x+R.qsx[k+1])/2;rr(sx-14,FLOOR-16,28,16,4,R.qopen?'#5a4a3a':'#c8962a');sign(sx,FLOOR-22,'⇄',12,'#f8ecd0')}});RV.cards(R,FLOOR-230,140);RV.lockSign(R,420,FLOOR-160);
+  RV.tip(R,'Put the exhibits in date order, earliest on the left · act on a ⇄ pad to swap the two exhibits beside it · sorted = unlocked')}};
+
+/* 9 · Records Basement: REDACTED. Black out the answers you're sure are WRONG. When only one is left showing, it's submitted. */
+GKM.xredact={round(R){R.qx=gkXs(R.opts.length,440,R.w-160);R.qr=R.opts.map(()=>0)},
+ items(R){return R.opts.map((o,i)=>o.gone||o.bad||R.qr[i]?null:{x:R.qx[i],y:FLOOR-40,act:()=>{R.qr[i]=1;try{sfx('note')}catch(e){}const left=R.opts.map((q,j)=>j).filter(j=>!R.qr[j]&&!R.opts[j].bad&&!R.opts[j].gone);if(left.length===1){const j=left[0];gkPick(R,R.opts[j],R.qx[j],FLOOR-220);if(R.opts[j].bad)R.qr=R.opts.map(()=>0)}}}).filter(Boolean)},
+ draw(R,t){R.opts.forEach((o,i)=>{RV.card(R,o,R.qx[i],FLOOR-200,140);if(R.qr[i]&&!o.gone){rr(R.qx[i]-72,FLOOR-222,144,44,3,'#0a0a0a');sign(R.qx[i],FLOOR-196,'REDACTED',11,'#3a3a3a')}});
+  RV.tip(R,'Act on an answer to black it out · redact every WRONG answer · the last one showing gets submitted')}};
+
+/* 10 · Cross-Examination: THE VELVET ROPE. Spectators queue with signs. NEXT sends the front person to the back. ADMIT lets them in with their sign. */
+GKM.xqueue={round(R){R.qx=gkXs(R.opts.length,640,R.w-140);const q=R.opts.map((o,i)=>i);q.push(-1,-1);R.qq=q.sort(()=>Math.random()-.5)},
+ items(R){return[{x:300,y:FLOOR-30,act:()=>{R.qq.push(R.qq.shift());try{sfx('note')}catch(e){}}},{x:380,y:FLOOR-30,act:()=>{const f=R.qq[0];if(f<0||R.opts[f].bad){think(f<0?'This spectator has no sign. Send them to the back.':'That answer was already ruled out.',1200);return}gkPick(R,R.opts[f],R.qx[f],FLOOR-220)}}]},
+ draw(R,t){const L='ABCDE';R.qq.forEach((v,j)=>{const x=440+j*30,y=FLOOR;ctx.fillStyle=['#8a4a3a','#3a5a8a','#5a8a4a','#8a7a3a','#6a3a8a','#4a4a4a'][(v+6)%6];ctx.fillRect(x-8,y-44,16,44);ctx.fillStyle='#d8b090';ctx.beginPath();ctx.arc(x,y-52,8,0,7);ctx.fill();if(v>=0){rr(x-11,y-86,22,20,3,'#f4ecd8');sign(x,y-71,L[v],11,'#2a1408')}});glowDot(440,FLOOR-96,14,'rgba(255,220,120,.6)');sign(440,FLOOR-104,'FRONT',9,'#ffd27a');
+  ctx.strokeStyle='#a01a2a';ctx.lineWidth=5;line(260,FLOOR-40,420,FLOOR-40);RV.pad(300,'NEXT');RV.pad(380,'ADMIT','#3a8a4a');R.opts.forEach((o,i)=>{RV.card(R,o,R.qx[i],FLOOR-230,140);sign(R.qx[i],FLOOR-196,L[i],13,'#ffd27a')});
+  RV.tip(R,'The spectator at the FRONT holds a letter sign · NEXT sends them to the back · ADMIT lets them in and submits their letter\'s answer')}};
+
+/* 11 · Law Library at Midnight: THE STACKS MAZE. Steer the token through the maze with the arrow pads. Each exit on the right leads to an answer. */
+GKM.xmaze={round(R){const C=5,Rw=4;R.qC=C;R.qRw=Rw;const wall={};const key=(a,b,c,d)=>a+','+b+'|'+c+','+d;const all=[];for(let y=0;y<Rw;y++)for(let x=0;x<C;x++){if(x<C-1)all.push([x,y,x+1,y]);if(y<Rw-1)all.push([x,y,x,y+1])}all.forEach(e=>wall[key(...e)]=1);const seen={},st=[[0,Math.floor(Rw/2)]];seen[st[0]]=1;while(st.length){const [cx,cy]=st[st.length-1];const nb=[[cx+1,cy],[cx-1,cy],[cx,cy+1],[cx,cy-1]].filter(([a,b])=>a>=0&&b>=0&&a<C&&b<Rw&&!seen[[a,b]]).sort(()=>Math.random()-.5);if(!nb.length){st.pop();continue}const [nx,ny]=nb[0];seen[[nx,ny]]=1;const e=[Math.min(cx,nx),Math.min(cy,ny),Math.max(cx,nx),Math.max(cy,ny)];delete wall[key(...e)];st.push([nx,ny])}for(let k=0;k<3;k++){const e=all[Math.floor(Math.random()*all.length)];delete wall[key(...e)]}R.qwall=wall;R.qk=key;R.qpos=[0,Math.floor(Rw/2)];R.qx=R.opts.map(()=>R.w/2+230)},
+ open(R,x,y,dx,dy){const nx=x+dx,ny=y+dy;if(nx===R.qC&&dx===1)return true;if(nx<0||ny<0||nx>=R.qC||ny>=R.qRw)return false;const e=[Math.min(x,nx),Math.min(y,ny),Math.max(x,nx),Math.max(y,ny)];return !R.qwall[R.qk(...e)]},
+ mv(R,dx,dy){const [x,y]=R.qpos;if(!GKM.xmaze.open(R,x,y,dx,dy)){try{sfx('rattle')}catch(e){}return}if(x+dx===R.qC){const i=y%R.opts.length;if(y<R.opts.length&&!R.opts[i].bad&&!R.opts[i].gone){gkPick(R,R.opts[i],R.w/2+170,GKM.xmaze.cy(R,i));R.qpos=[0,Math.floor(R.qRw/2)]}return}R.qpos=[x+dx,y+dy];try{sfx('note')}catch(e){}},
+ cy(R,i){return 118+i*56+28},
+ items(R){const c=R.w/2-120;return[[c,-1,0,'◀'],[c+60,0,-1,'▲'],[c+120,0,1,'▼'],[c+180,1,0,'▶']].map(([x,dx,dy])=>({x,y:FLOOR-30,act:()=>GKM.xmaze.mv(R,dx,dy)}))},
+ draw(R,t){const ox=R.w/2-210,oy=118,s=56;rr(ox-8,oy-8,s*R.qC+16,s*R.qRw+16,6,'rgba(30,20,10,.85)');ctx.strokeStyle='#c8962a';ctx.lineWidth=3;for(let y=0;y<R.qRw;y++)for(let x=0;x<R.qC;x++){const X=ox+x*s,Y=oy+y*s;if(x<R.qC-1&&R.qwall[R.qk(x,y,x+1,y)])line(X+s,Y,X+s,Y+s);if(y<R.qRw-1&&R.qwall[R.qk(x,y,x,y+1)])line(X,Y+s,X+s,Y+s)}ctx.strokeRect(ox,oy,s*R.qC,s*R.qRw);R.opts.forEach((o,i)=>{if(i<R.qRw){ctx.clearRect;rect(ox+s*R.qC-1,oy+i*s+6,4,s-12,'#2a1a10');gkCard(ox+s*R.qC+112,oy+i*s+s/2,200,o.t,gkSt(R,o,false),RV.pal)}});glowDot(ox+R.qpos[0]*s+s/2,oy+R.qpos[1]*s+s/2,14,'rgba(255,210,90,.95)');
+  const c=R.w/2-120;['◀','▲','▼','▶'].forEach((a,k)=>RV.pad(c+k*60,a));
+  RV.tip(R,'Steer the glowing token with the arrow pads · walls block you · leave through an exit on the right to pick that row\'s answer')}};
+
+/* 12 · Chambers, Again: THE MAIL CART. Deliver each letter to the slot with its first letter. Four right deliveries unlock the answers. */
+GKM.xmail={round(R){R.qx=gkXs(R.opts.length,700,R.w-140);R.qopen=0;R.qsl=['A–F','G–L','M–R','S–Z'];R.qsx=[300,370,440,510];R.qdone=0;GKM.xmail.next(R)},
+ nm:['Abernathy','Bell','Castillo','Duarte','Fontaine','Garza','Hollis','Ingram','Jaffee','Kowalski','Lindqvist','Marsh','Navarro','Okafor','Pike','Quinn','Ruiz','Stroud','Tarasoff','Underwood','Vance','Whitmore','Young','Zane'],
+ next(R){R.qletter=GKM.xmail.nm[Math.floor(Math.random()*24)]},
+ slotOf(n){const c=n[0];return c<='F'?0:c<='L'?1:c<='R'?2:3},
+ items(R){const out=RV.pickItems(R);if(R.qopen)return out;R.qsx.forEach((x,k)=>out.push({x,y:FLOOR-30,act:()=>{if(GKM.xmail.slotOf(R.qletter)===k){R.qdone++;try{sfx('note')}catch(e){}if(R.qdone>=4){R.qopen=1;try{sfx('ok')}catch(e){}}else GKM.xmail.next(R)}else{R.qdone=0;try{sfx('rattle')}catch(e){}think('Wrong slot. The count starts over.',1100);GKM.xmail.next(R)}}}));return out},
+ draw(R,t){R.qsx.forEach((x,k)=>{rr(x-28,FLOOR-120,56,104,4,'#5a3a2a');rr(x-20,FLOOR-110,40,10,2,'#1a0a04');sign(x,FLOOR-80,R.qsl[k],10,'#f8ecd0')});if(!R.qopen){rr(gkPx()-40,P.y-62,80,30,4,'#f4ecd8');sign(gkPx(),P.y-42,'✉ '+R.qletter,10,'#2a1408')}sign(405,FLOOR-140,'delivered '+R.qdone+'/4',11,'#ffd27a');RV.cards(R,FLOOR-230,140);RV.lockSign(R,405,FLOOR-164);
+  RV.tip(R,'You\'re carrying a letter (shown above you) · drop it in the slot for its first letter · 4 right in a row unlocks the answers')}};
+
+/* 13 · The Steps at Dawn: THE KNIGHT. Move the knight in L-shapes. Numbered squares show where it can go; the matching floor pads move it. Land on an answer square to pick it. */
+GKM.xknight={round(R){R.qC=5;R.qRw=4;R.qk=[0,3];const cells=[];for(let y=0;y<4;y++)for(let x=0;x<5;x++)if(!(x===0&&y===3)&&(x+y)>2)cells.push([x,y]);cells.sort(()=>Math.random()-.5);R.qa=R.opts.map((o,i)=>cells[i]);R.qx=R.opts.map(()=>R.w/2)},
+ moves(R){const [x,y]=R.qk;return[[1,2],[2,1],[2,-1],[1,-2],[-1,-2],[-2,-1],[-2,1],[-1,2]].map(([a,b])=>[x+a,y+b]).filter(([a,b])=>a>=0&&b>=0&&a<R.qC&&b<R.qRw)},
+ items(R){const mv=GKM.xknight.moves(R);return mv.map((m,j)=>({x:R.w/2-180+j*60,y:FLOOR-30,act:()=>{R.qk=m;try{sfx('note')}catch(e){}const i=R.qa.findIndex(a=>a[0]===m[0]&&a[1]===m[1]);if(i>=0&&!R.opts[i].bad&&!R.opts[i].gone){gkPick(R,R.opts[i],R.w/2,120);R.qk=[0,3]}}}))},
+ draw(R,t){const s=54,ox=R.w/2-s*2.5,oy=96;for(let y=0;y<4;y++)for(let x=0;x<5;x++)rr(ox+x*s,oy+y*s,s-2,s-2,3,(x+y)%2?'#c8b898':'#6a5a4a');const L='ABCDE';R.qa.forEach(([x,y],i)=>{const o=R.opts[i];rr(ox+x*s+4,oy+y*s+4,s-10,s-10,4,o.bad?'#5a5a5a':o.gone?'#3a9a5a':'#e8b840');sign(ox+x*s+s/2-1,oy+y*s+s/2+9,L[i],24,'#2a1408')});R.opts.forEach((o,i)=>{const cx=gkXs(R.opts.length,ox-260,ox+s*5+260)[i];gkCard(cx,FLOOR-110,170,L[i]+' · '+o.t,gkSt(R,o,false),RV.pal)});const mv=GKM.xknight.moves(R);mv.forEach(([x,y],j)=>{glowDot(ox+x*s+s/2,oy+y*s+s-14,9,'rgba(120,220,255,.9)');sign(ox+x*s+s/2,oy+y*s+s-10,String(j+1),10,'#0a2a3a');RV.pad(R.w/2-180+j*60,String(j+1),'#3a7a9a')});sign(ox+R.qk[0]*s+s/2,oy+R.qk[1]*s+s/2+10,'♞',30,'#1a0a04');
+  RV.tip(R,'Move the knight ♞ in L-shapes · each blue number is a square it can reach · act on that number\'s floor pad · land on your answer\'s gold square')}};
+
+/* 14 · Lucky's, Closing Time: THE CHECK. Add up the diner check. Pay with the stack of bills that matches the total to unlock the answers. */
+GKM.xreceipt={round(R){R.qx=gkXs(R.opts.length,640,R.w-140);R.qopen=0;GKM.xreceipt.deal(R)},
+ deal(R){const it=[['Cherry pie',[3.5,4,4.5]],['Coffee',[1.25,1.5,2]],['Grilled cheese',[5,5.5,6.25]],['Milkshake',[3.75,4.25]],['Fries',[2.5,2.75]]].sort(()=>Math.random()-.5).slice(0,3).map(([n,p])=>[n,p[Math.floor(Math.random()*p.length)]]);R.qit=it;const tot=it.reduce((a,b)=>a+b[1],0);const ch=[tot,tot+1,tot-.5,tot+.25].sort(()=>Math.random()-.5);R.qch=ch;R.qtot=tot;R.qcx=[300,370,440,510]},
+ items(R){const out=RV.pickItems(R);if(R.qopen)return out;R.qcx.forEach((x,j)=>out.push({x,y:FLOOR-30,act:()=>{if(Math.abs(R.qch[j]-R.qtot)<.001){R.qopen=1;try{sfx('ok')}catch(e){}}else{try{sfx('rattle')}catch(e){}think('That doesn\'t add up. Here\'s a new check.',1200);GKM.xreceipt.deal(R)}}}));return out},
+ draw(R,t){rr(250,70,170,120,4,'#fffdf4');sign(335,90,"LUCKY'S",12,'#a0102a');R.qit.forEach(([n,p],k)=>{ctx.save();ctx.font='600 12px Karla';ctx.fillStyle='#2a1408';ctx.textAlign='left';ctx.fillText(n,262,114+k*20);ctx.textAlign='right';ctx.fillText('$'+p.toFixed(2),408,114+k*20);ctx.restore()});sign(335,182,'TOTAL: $ ?',11,'#2a1408');
+  if(!R.qopen)R.qcx.forEach((x,j)=>{rr(x-28,FLOOR-60,56,46,5,'#3a7a4a');sign(x,FLOOR-32,'$'+R.qch[j].toFixed(2),11,'#f8ffe8')});RV.cards(R,FLOOR-230,140);RV.lockSign(R,400,FLOOR-160);
+  RV.tip(R,'Add up the 3 items on the check · act on the stack of bills that matches the total · that unlocks the answers')}};
+
+/* 15 · Records Basement, Night: THE PULLEY. Haul your answer's file box up by pulling its LEFT and RIGHT ropes in turn. Same rope twice and it slips. */
+GKM.xpulley={round(R){R.qx=gkXs(R.opts.length,460,R.w-180);R.qh=R.opts.map(()=>0);R.qlast=R.opts.map(()=>0)},
+ items(R){const out=[];R.opts.forEach((o,i)=>{if(o.gone||o.bad)return;[-1,1].forEach(sd=>out.push({x:R.qx[i]+sd*34,y:FLOOR-30,act:()=>{if(R.qlast[i]===sd){R.qh[i]=Math.max(0,R.qh[i]-1);try{sfx('rattle')}catch(e){}think('Same rope twice. The box slipped. Alternate LEFT, RIGHT.',1200)}else{R.qh[i]++;try{sfx('note')}catch(e){}}R.qlast[i]=sd;if(R.qh[i]>=6)gkPick(R,o,R.qx[i],FLOOR-260)}}))});return out},
+ draw(R,t){R.opts.forEach((o,i)=>{const x=R.qx[i],h=R.qh[i]/6;ctx.strokeStyle='#c8a878';ctx.lineWidth=2;line(x-34,40,x-34,FLOOR-20);line(x+34,40,x+34,FLOOR-20);const by=FLOOR-70-h*120;rr(x-40,by,80,50,4,'#8a6a4a');sign(x,by+30,'FILE',10,'#f4e8d0');RV.card(R,o,x,by-50,136);rr(x-42,FLOOR-14,16,14,3,R.qlast[i]===-1?'#ffd27a':'#c8962a');rr(x+26,FLOOR-14,16,14,3,R.qlast[i]===1?'#ffd27a':'#c8962a');sign(x,FLOOR-24,Math.round(h*6)+'/6',10,'#f8ecd0')});
+  RV.tip(R,'Pull your answer\'s LEFT and RIGHT ropes in turn (L, R, L, R…) · 6 good pulls raise its file box · pulling the same rope twice makes it slip')}};
+
+/* 16 · Pike on the Stand: THE POLYGRAPH. Each answer has a needle. Act when its needle crosses the center line. Three clean hits in a row picks that answer. */
+GKM.xpoly={round(R){R.qx=gkXs(R.opts.length,460,R.w-180);R.qf=R.opts.map(()=>.035+Math.random()*.03);R.qph=R.opts.map(()=>Math.random()*6);R.qn=R.opts.map(()=>0)},
+ val(R,i){return Math.sin(T*R.qf[i]+R.qph[i])},
+ items(R){return R.opts.map((o,i)=>o.gone||o.bad?null:{x:R.qx[i],y:FLOOR-40,act:()=>{if(Math.abs(GKM.xpoly.val(R,i))<.18){R.qn[i]++;try{sfx('note')}catch(e){}if(R.qn[i]>=3)gkPick(R,o,R.qx[i],FLOOR-240)}else{R.qn[i]=0;try{sfx('rattle')}catch(e){}think('Off the line. That needle\'s count resets.',1000)}}}).filter(Boolean)},
+ draw(R,t){R.opts.forEach((o,i)=>{const x=R.qx[i];rr(x-70,FLOOR-150,140,70,4,'#f4f0e4');rect(x-70,FLOOR-116,140,2,'rgba(160,30,40,.5)');ctx.strokeStyle='#1a1a2a';ctx.lineWidth=1.5;ctx.beginPath();for(let k=0;k<70;k++){const yy=FLOOR-115-Math.sin((t-70+k)*R.qf[i]+R.qph[i])*28;k?ctx.lineTo(x-70+k*2,yy):ctx.moveTo(x-70,yy)}ctx.stroke();glowDot(x+70,FLOOR-115-GKM.xpoly.val(R,i)*28,6,'rgba(255,60,60,.9)');for(let k=0;k<3;k++)glowDot(x-20+k*20,FLOOR-66,7,k<R.qn[i]?'rgba(120,230,140,.95)':'rgba(255,255,255,.2)');RV.card(R,o,x,FLOOR-210,136)});
+  RV.tip(R,'Act on an answer when its red needle crosses the center line · 3 clean hits in a row picks it · a miss resets that needle')}};
+
+/* 17 · Witness Holding, Ray: KEEP WATCH. Footsteps come from the left or right. Close that side's blind in time. Three in a row and Ray gets his minute; then pick. */
+GKM.xwatch={round(R){R.qx=gkXs(R.opts.length,520,R.w-300);R.qopen=0;R.qok=0;R.qft=null;R.qcd=90},
+ update(R){if(R.qopen)return;if(R.qft){R.qft.t--;if(R.qft.t<=0){R.qok=0;R.qft=null;R.qcd=80;try{sfx('rattle')}catch(e){}think('Too slow. A guard looked in. Start over.',1200)}}else if(--R.qcd<=0)R.qft={sd:Math.random()<.5?-1:1,t:150}},
+ items(R){const out=RV.pickItems(R);if(R.qopen)return out;[[280,-1],[R.w-140,1]].forEach(([x,sd])=>out.push({x,y:FLOOR-30,act:()=>{if(R.qft&&R.qft.sd===sd){R.qok++;R.qft=null;R.qcd=60+Math.random()*60;try{sfx('note')}catch(e){}if(R.qok>=3){R.qopen=1;try{sfx('ok')}catch(e){}}}else{think('No one\'s coming from that side.',900)}}}));return out},
+ draw(R,t){[[280,-1],[R.w-140,1]].forEach(([x,sd])=>{rr(x-34,FLOOR-170,68,156,4,'#3a4a5a');rr(x-14,FLOOR-140,28,24,3,'#a8c8e8');const on=R.qft&&R.qft.sd===sd;if(on){glowDot(x,FLOOR-128,24,'rgba(255,80,80,.7)');sign(x,FLOOR-186,sd<0?'◀ footsteps':'footsteps ▶',11,'#ffb0a0')}rr(x-20,FLOOR-14,40,14,4,'#c8962a')});sign(R.w/2,60,'watch '+R.qok+'/3',12,'#ffd27a');RV.cards(R,FLOOR-230,140);RV.lockSign(R,R.w/2,80);
+  RV.tip(R,'Footsteps come from the left or the right · run to that side\'s door and act to close the blind in time · 3 in a row unlocks the answers')}};
+
+/* 18 · The Steps, Live: THE SHIELD. Camera flashes fly at Marsh. Stand in their path to block them. Block 4 and the answers unlock. */
+GKM.xshield={round(R){R.qx=gkXs(R.opts.length,360,R.w-160);R.qopen=0;R.qok=0;R.qfl=[];R.qmx=R.w/2;R.qcd=60},
+ update(R){if(R.qopen)return;if(--R.qcd<=0&&R.qfl.length<2){const sd=Math.random()<.5?-1:1;R.qfl.push({x:sd<0?40:R.w-40,v:sd<0?2.4:-2.4});R.qcd=70}R.qfl.forEach(f=>{f.x+=f.v;if(Math.abs(f.x-gkPx())<20){f.dead=1;R.qok++;try{sfx('note')}catch(e){}if(R.qok>=4){R.qopen=1;try{sfx('ok')}catch(e){}}}else if(Math.abs(f.x-R.qmx)<18){f.dead=1;R.qok=0;try{sfx('rattle')}catch(e){}think('A flash got Marsh. The count resets.',1000)}});R.qfl=R.qfl.filter(f=>!f.dead)},
+ items(R){return RV.pickItems(R)},
+ draw(R,t){gkFig(R.qmx,FLOOR,{c:'#4a5a6a',h:'#8a6a4a',hs:'bob',skin:'#e8c8b0'});sign(R.qmx,FLOOR-140,'MARSH',10,'#f4e8d0');R.qfl.forEach(f=>{glowDot(f.x,FLOOR-60,16,'rgba(255,255,230,.95)');glowDot(f.x,FLOOR-60,34,'rgba(255,255,200,.3)')});sign(R.w/2,60,'blocked '+R.qok+'/4',12,'#ffd27a');if(R.qopen)RV.cards(R,FLOOR-230,140);RV.lockSign(R,R.w/2,80);
+  RV.tip(R,'Camera flashes fly toward Marsh from both sides · stand in their path to block them · block 4 in a row and the answers appear')}};
+
+/* 19 · Deliberation: THE VAULT. Crack the 3-number combination. The click light glows when the dial is on the right number; ENTER locks it in. */
+GKM.xvault={round(R){R.qx=gkXs(R.opts.length,640,R.w-140);R.qopen=0;R.qcmb=[0,0,0].map(()=>Math.floor(Math.random()*10));R.qd=0;R.qs=0},
+ items(R){const out=RV.pickItems(R);if(R.qopen)return out;out.push({x:300,y:FLOOR-30,act:()=>{R.qd=(R.qd+9)%10;try{sfx('note')}catch(e){}}},{x:370,y:FLOOR-30,act:()=>{R.qd=(R.qd+1)%10;try{sfx('note')}catch(e){}}},{x:450,y:FLOOR-30,act:()=>{if(R.qd===R.qcmb[R.qs]){R.qs++;try{sfx('ok')}catch(e){}if(R.qs>=3)R.qopen=1}else{R.qs=0;try{sfx('rattle')}catch(e){}think('Wrong number. The vault resets to the first number.',1200)}}});return out},
+ draw(R,t){const cx=375,cy=FLOOR-130;ctx.fillStyle='#3a3a40';ctx.beginPath();ctx.arc(cx,cy,56,0,7);ctx.fill();ctx.strokeStyle='#c8962a';ctx.lineWidth=4;ctx.stroke();for(let k=0;k<10;k++){const a=k/10*Math.PI*2-Math.PI/2-R.qd/10*Math.PI*2;sign(cx+Math.cos(a)*40,cy+Math.sin(a)*40+4,String(k),11,k===R.qd?'#ffd27a':'#c8c8d0')}rr(cx-3,cy-62,6,12,2,'#ffd27a');const click=!R.qopen&&R.qd===R.qcmb[R.qs];glowDot(cx+76,cy-40,click?14:6,click?'rgba(120,255,140,.95)':'rgba(255,255,255,.2)');sign(cx+76,cy-56,'CLICK',9,'#c8e8c8');sign(cx,cy+76,'number '+Math.min(R.qs+1,3)+' of 3',10,'#ffd27a');
+  RV.pad(300,'◀ −');RV.pad(370,'+ ▶');RV.pad(450,'ENTER','#3a8a4a');RV.cards(R,FLOOR-230,140);RV.lockSign(R,640,60);
+  RV.tip(R,'Turn the dial with − and + · when the CLICK light glows, press ENTER · 3 numbers open the vault and unlock the answers')}};
+
+/* 20 · The Rooftop at Sunrise: SOAP BUBBLES. Blow a bubble from where you stand. It floats up, swaying side to side, and pops on the first answer it touches. */
+GKM.xbubbles={round(R){R.qx=gkXs(R.opts.length,420,R.w-180);R.qbub=null},
+ update(R){const b=R.qbub;if(!b)return;b.y-=1.4;b.x=b.x0+Math.sin(b.a)*46;b.a+=.045;for(let i=0;i<R.opts.length;i++){const o=R.opts[i];if(o.gone||o.bad)continue;if(Math.abs(b.x-R.qx[i])<70&&Math.abs(b.y-(FLOOR-260))<24){R.qbub=null;gkPick(R,o,R.qx[i],FLOOR-260);return}}if(b.y<20){R.qbub=null;think('It floated past everything. Try again.',1000)}},
+ items(R){return R.qbub?[]:[{x:gkPx(),y:FLOOR-40,act:()=>{R.qbub={x0:gkPx(),x:gkPx(),y:FLOOR-70,a:0};try{sfx('note')}catch(e){}}}]},
+ draw(R,t){RV.cards(R,FLOOR-260,140);if(R.qbub){const b=R.qbub;ctx.strokeStyle='rgba(200,230,255,.9)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(b.x,b.y,16,0,7);ctx.stroke();glowDot(b.x-5,b.y-6,4,'rgba(255,255,255,.9)')}else{ctx.setLineDash([3,6]);ctx.strokeStyle='rgba(200,230,255,.35)';ctx.beginPath();for(let k=0;k<40;k++){const y=FLOOR-70-k*1.4*4.6,x=gkPx()+Math.sin(k*.045*4.6)*46;k?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke();ctx.setLineDash([])}
+  RV.tip(R,'Act to blow a bubble from where you stand · it floats up swaying (the dotted line shows its path) · it pops on the first answer it touches')}};
+
+(function(){try{const NEW=['xtaxi','xjury','xtype','xtictac','xprint','xdodge','xjukebox','xtimeline','xredact','xqueue','xmaze','xmail','xknight','xreceipt','xpulley','xpoly','xwatch','xshield','xvault','xbubbles'];GKR.r3w2.forEach((rm,i)=>{if(rm&&rm.D&&NEW[i]){rm.D.mech=NEW[i];rm.D.hints=["Each puzzle works differently. Read the 💡 line under the question.","A wrong pick costs a little. Just try another."]}})}catch(e){console.warn('r3w2 rebuild',e)}})();
 
 /* ---------- RUN 3 · WING 4 · COUNSELING & HELPING: "THE HUSH" (horror) · PART 1 (rooms 1–10) ----------
    Saint Ives Night Clinic, 3 a.m. Night counselor Jo Marlow works the overnight shift while something called the Hush moves through the walls, whispering each client's worst story about themselves.
