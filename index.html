@@ -373,7 +373,7 @@ details.say{margin-top:8px;border:1px dashed rgba(214,51,108,.6);border-radius:1
 <div id="settings" class="ov" hidden>
   <div class="jtop"><h2>Settings</h2><button class="btn" id="sSkip">Skip this room</button><button class="btn" id="sClose">Done</button></div>
   <div id="slist"></div>
-  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 243</span></div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 244</span></div>
 </div>
 <div id="rotate" class="ov" hidden>
   <svg viewBox="0 0 48 48"><rect x="15" y="6" width="18" height="36" rx="3"/><path d="M22 37h4"/></svg>
@@ -16268,7 +16268,7 @@ function fqOpen(){try{const el=document.getElementById('fq')||(()=>{const d=docu
   el.querySelector('[data-copy]').onclick=()=>{const t=shCopyWeak();el.querySelector('#shCopied').innerHTML=`<p style="color:#9be7b0">Copied! Paste it to me in our chat.</p><textarea style="width:100%;height:120px;background:#120e1c;color:#eee;border-radius:8px">${t.replace(/</g,'&lt;')}</textarea>`};
   el.querySelector('[data-ms]').onclick=()=>{const pool=shAll().filter(x=>shLv(x.id)===1).sort(()=>Math.random()-.5);if(!pool.length)return;start(pool,25,'Mastered Challenge · ⬆️ Lv 2',true,true,true)};
   el.querySelector('[data-ml]').onclick=()=>{const L=shAll().filter(x=>shStatus(x.id)==='mastered');el.innerHTML=wrap(`<h2>🏆 Mastered (${L.length})</h2>${L.map(x=>`<div class="shc"><small style="color:${SH_COL[x.area]||'#fff'}">${x.area}</small><p style="margin:4px 0">${shEsc(x.q)}</p><p style="margin:0;color:#9be7b0">✓ ${shEsc(x.ps.find(p=>p.ok).t)}</p></div>`).join('')||'<p>Nothing yet. 3 in a row (or right on 2 different days) and it lands here.</p>'}`)+`<div class="bar"><button class="btn" id="shB">← Back</button><span></span></div>`;el.querySelector('#shB').onclick=menu};
-  el.querySelectorAll('[data-lab]').forEach(b=>b.onclick=()=>lab(b.dataset.lab));el.querySelectorAll('[data-r3]').forEach(b=>b.onclick=()=>r3Play(b.dataset.r3));el.querySelectorAll('[data-shop]').forEach(b=>b.onclick=()=>shopOpen(el,wrap,menu,b.dataset.shop));el.querySelectorAll('[data-ds]').forEach(b=>b.onclick=()=>dsShopClick(b.dataset.ds,menu));el.querySelectorAll('[data-pd]').forEach(b=>b.onclick=()=>pdClick(b.dataset.pd,menu));el.querySelectorAll('[data-hl]').forEach(b=>b.onclick=()=>hlPair(el,menu,wrap,PLABS[b.dataset.hl]));el.querySelectorAll('[data-pol]').forEach(b=>b.onclick=()=>r3Polaroid(b.dataset.pol,()=>{}));el.querySelectorAll('[data-r3anim]').forEach(b=>b.onclick=()=>r3Play(b.dataset.r3anim));el.querySelectorAll('[data-r3go]').forEach(b=>b.onclick=()=>r3Start(b.dataset.r3go));const _ps=el.querySelector('[data-r3ps]');if(_ps)_ps.onclick=()=>r3SamplerTest();el.querySelector('#shX').onclick=close;el.querySelectorAll('[data-resume]').forEach(b=>b.onclick=()=>resume(b.dataset.resume));el.querySelectorAll('[data-discard]').forEach(b=>b.onclick=()=>{if(!confirm('Discard this paused quiz? Your answers still count, but you lose your place.'))return;shDB().paused=(shDB().paused||[]).filter(c=>c.pid!==b.dataset.discard);persist();menu()})};
+  el.querySelectorAll('[data-lab]').forEach(b=>b.onclick=()=>lab(b.dataset.lab));el.querySelectorAll('[data-r3]').forEach(b=>b.onclick=()=>r3Play(b.dataset.r3));el.querySelectorAll('[data-shop]').forEach(b=>b.onclick=()=>shopOpen(el,wrap,menu,b.dataset.shop));el.querySelectorAll('[data-ds]').forEach(b=>b.onclick=()=>dsShopClick(b.dataset.ds,menu));el.querySelectorAll('[data-pd]').forEach(b=>b.onclick=()=>pdClick(b.dataset.pd,menu));el.querySelectorAll('[data-hl]').forEach(b=>b.onclick=()=>{const L=PLABS[b.dataset.hl];if(L&&L.v2&&typeof cbOpen==='function')cbOpen(L,menu);else hlPair(el,menu,wrap,L)});el.querySelectorAll('[data-pol]').forEach(b=>b.onclick=()=>r3Polaroid(b.dataset.pol,()=>{}));el.querySelectorAll('[data-r3anim]').forEach(b=>b.onclick=()=>r3Play(b.dataset.r3anim));el.querySelectorAll('[data-r3go]').forEach(b=>b.onclick=()=>r3Start(b.dataset.r3go));const _ps=el.querySelector('[data-r3ps]');if(_ps)_ps.onclick=()=>r3SamplerTest();el.querySelector('#shX').onclick=close;el.querySelectorAll('[data-resume]').forEach(b=>b.onclick=()=>resume(b.dataset.resume));el.querySelectorAll('[data-discard]').forEach(b=>b.onclick=()=>{if(!confirm('Discard this paused quiz? Your answers still count, but you lose your place.'))return;shDB().paused=(shDB().paused||[]).filter(c=>c.pid!==b.dataset.discard);persist();menu()})};
  /* ---------- QUIZ ---------- */
  const st={qs:[],k:0,ok:0,miss:[],by:{},title:'',events:[],life:{}};
  const saveCur=()=>{const D=shDB();D.paused=D.paused||[];const rec={pid:st.pid,mode:st.mode||'',title:st.title,ids:st.qs.map(q=>[q.id,q.isAlt?1:0]),k:st.k,ok:st.ok,by:st.by,miss:st.miss.map(q=>q.id)};const i=D.paused.findIndex(c=>c.pid===st.pid);if(i>=0)D.paused[i]=rec;else D.paused.push(rec);persist()};
@@ -19679,6 +19679,188 @@ try{Object.assign(LAB,{
   explain:[["🗣️","Hall: high-context cultures read the situation; low-context cultures say it outright."],["🫧","Wrenn (1962): cultural encapsulation = judging everyone by your own culture's yardstick."],["🌱","Phinney: unexamined → exploration (moratorium) → achieved ethnic identity."],["🏮","Enculturation = your heritage. Acculturation = adapting to the dominant culture (Berry's 4 strategies)."]]}})}catch(e){console.warn(e)}
 try{if(LAB.savickas&&!LAB.savickas.qt)LAB.savickas.qt=['savickas','schlossberg']}catch(e){}
 try{window.HXG=HXG;window.hxOpen=hxOpen;window.hxBtns=hxBtns}catch(e){}
+
+/* ---------- v244 · COMIC-BEAT LABS (prototype: Starship Lumen v2) ----------
+   Each step: HOOK → WATCH (3–4 tap-through comic beats, captions sit ON the picture, one thing moves at a time)
+   → GUESS before the reveal → DO IT (drag; the picture reacts live) → SAME MOVE, NEW COSTUME (2 transfer items) → RULE CARD.
+   Fixed color code: blue = average (μ) · pink = the person's score · orange = distance · green = SD strides · violet = z / percentile · gold = rules. */
+const CB_CSS=`#cb{position:fixed;inset:0;z-index:99998;overflow:auto;-webkit-overflow-scrolling:touch;font-family:Karla,system-ui,sans-serif;color:#fff}
+#cb .w{max-width:980px;margin:0 auto;padding:10px 12px 40px;box-sizing:border-box}
+#cb .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#cb .dot{width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font:800 13px Karla;border:2px solid rgba(255,255,255,.25);margin:0 2px}
+#cb .stage{position:relative;width:100%;border-radius:20px;overflow:hidden;box-shadow:0 14px 50px rgba(0,0,0,.6),0 0 0 2px rgba(255,255,255,.08);margin-top:8px;touch-action:none}
+#cb canvas{display:block;position:relative!important;inset:auto!important;width:100%!important;height:auto!important;transform:none!important}
+#cb .cap{position:absolute;left:0;right:0;bottom:0;padding:14px 18px 16px;background:linear-gradient(180deg,rgba(4,6,20,0),rgba(4,6,20,.82) 30%);font:800 clamp(17px,2.6vw,25px)/1.3 Karla,sans-serif;text-shadow:0 2px 8px #000;pointer-events:none;animation:cbIn .45s ease}
+#cb .tag{position:absolute;top:12px;left:12px;font:800 13px Karla;padding:5px 12px;border-radius:20px;background:rgba(0,0,0,.55);border:1.5px solid rgba(255,255,255,.3)}
+#cb .ctl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+#cb .b{border:2px solid var(--c,#fff);background:rgba(0,0,0,.35);color:#fff;border-radius:16px;padding:13px 18px;font:800 17px Karla,sans-serif;cursor:pointer;min-width:90px;transition:transform .12s}
+#cb .b:active{transform:scale(.95)}#cb .b[disabled]{opacity:.4}
+#cb .main{background:var(--acc);color:#10081a;border-color:var(--acc)}
+#cb .card{background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.16);border-radius:18px;padding:16px 18px;margin:12px 0}
+#cb .rule{background:linear-gradient(135deg,#ffd24a,#ff9a3a);color:#2a1606;border-radius:20px;padding:18px 20px;margin:12px 0;box-shadow:0 0 40px rgba(255,210,74,.45);animation:cbPop .6s cubic-bezier(.2,1.5,.4,1)}
+#cb .shake{animation:cbShake .4s}
+@keyframes cbIn{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+@keyframes cbPop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes cbShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+#cb .k-mu{color:#6ac8ff}#cb .k-x{color:#ff7ac8}#cb .k-d{color:#ffa94a}#cb .k-sd{color:#5ae08a}#cb .k-z{color:#c89aff}#cb .k-g{color:#ffd24a}`;
+const CW=960,CH=700;const lmN=v=>String(v).replace("-","−");
+/* ------------- the Lumen scene ------------- */
+const LM2={cx:480,u:130,ry:372};
+const lmX=z=>LM2.cx+z*LM2.u;
+const lmPhi=z=>{const t=1/(1+.2316419*Math.abs(z)),d=.3989423*Math.exp(-z*z/2),p=d*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return z>0?1-p:p};
+let LM2STARS=null;
+function lmDraw(c,t,P,V){V=V||{};
+ /* sky: bright nebula window */
+ const g=c.createLinearGradient(0,0,0,CH);g.addColorStop(0,'#1b1050');g.addColorStop(.55,'#3a1a6a');g.addColorStop(1,'#0b0a24');c.fillStyle=g;c.fillRect(0,0,CW,CH);
+ [[180,120,260,'rgba(255,106,200,.28)'],[760,90,300,'rgba(90,200,255,.25)'],[480,220,340,'rgba(160,110,255,.22)']].forEach(([x,y,r,col])=>{const rg=c.createRadialGradient(x,y,0,x,y,r);rg.addColorStop(0,col);rg.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=rg;c.fillRect(0,0,CW,CH)});
+ if(!LM2STARS){LM2STARS=[];for(let i=0;i<110;i++)LM2STARS.push([Math.random()*CW,Math.random()*300,Math.random()*1.8+.4,Math.random()*6])}
+ LM2STARS.forEach(([x,y,r,ph])=>{c.globalAlpha=.4+.6*Math.abs(Math.sin(t*1.3+ph));c.fillStyle='#fff';c.beginPath();c.arc(x,y,r,0,7);c.fill()});c.globalAlpha=1;
+ /* the crowd: a bell made of people */
+ const crowdH=200,base=LM2.ry-14;const lit=V.lit!=null?V.lit:null,band=V.band||0;
+ for(let z=-3.1;z<=3.1;z+=.13){const h=crowdH*Math.exp(-z*z/2),x=lmX(z);for(let yy=0;yy<h;yy+=15){const inBand=band&&Math.abs(z)<=band,isLit=lit!=null&&z<=lit;let col='rgba(190,200,240,.32)';if(inBand)col=['','#5ae08a','#ffd24a','#ff7ac8'][Math.ceil(band)]||'#5ae08a';if(isLit)col='#c89aff';c.fillStyle=col;c.beginPath();c.arc(x+Math.sin(z*40+yy)*1.5,base-yy-6,5.2,0,7);c.fill()}}
+ if(V.curve){c.strokeStyle='rgba(255,255,255,.85)';c.lineWidth=3;c.beginPath();for(let z=-3.2;z<=3.2;z+=.05){const y=base-crowdH*Math.exp(-z*z/2)-12;z===-3.2?c.moveTo(lmX(z),y):c.lineTo(lmX(z),y)}c.stroke()}
+ /* runway */
+ const rg=c.createLinearGradient(0,LM2.ry,0,LM2.ry+30);rg.addColorStop(0,'#f4f0ff');rg.addColorStop(1,'#8a80c0');c.fillStyle=rg;c.fillRect(40,LM2.ry,CW-80,26);
+ for(let k=-3;k<=3;k++){const x=lmX(k);c.fillStyle=k===0?'#6ac8ff':'rgba(40,30,80,.6)';c.fillRect(x-1.5,LM2.ry,3,26)}
+ /* average spotlight */
+ if(V.spot!==0){const a=V.spot==null?1:V.spot;c.save();c.globalAlpha=.55*a;const sg=c.createLinearGradient(0,0,0,LM2.ry);sg.addColorStop(0,'rgba(106,200,255,.0)');sg.addColorStop(1,'rgba(106,200,255,.75)');c.fillStyle=sg;c.beginPath();c.moveTo(LM2.cx-18,0);c.lineTo(LM2.cx+18,0);c.lineTo(LM2.cx+70,LM2.ry);c.lineTo(LM2.cx-70,LM2.ry);c.fill();c.restore();
+  c.globalAlpha=a;lmPill(c,LM2.cx,LM2.ry+48,'AVERAGE μ = '+P.mu,'#6ac8ff','#06122a');c.globalAlpha=1}
+ /* score tick labels under runway */
+ if(V.ticks!==0){c.font='800 15px Karla';c.textAlign='center';for(let k=-3;k<=3;k++){if(k===0)continue;c.fillStyle='rgba(255,255,255,.75)';c.fillText(P.mu+k*P.sd,lmX(k),LM2.ry+46)}}
+ /* SD strides (green boot-print blocks) */
+ if(V.strides){const n=V.strides,dir=n<0?-1:1,full=Math.abs(n);for(let i=0;i<Math.ceil(full);i++){const w=Math.min(1,full-i);const x0=lmX(dir*i),x1=lmX(dir*(i+w));const L=Math.min(x0,x1),R=Math.max(x0,x1);c.fillStyle=i%2?'#3ac070':'#5ae08a';c.fillRect(L+2,LM2.ry-26,R-L-4,20);c.fillStyle='#08301a';c.font='800 13px Karla';c.textAlign='center';if(R-L>40)c.fillText(w<1?'½ SD':'1 SD = '+P.sd,(L+R)/2,LM2.ry-11);
+  lmFoot(c,(L+R)/2,LM2.ry-40,t+i)}}
+ /* distance tape */
+ if(V.tape!=null){const zt=V.tape,x0=LM2.cx,x1=lmX(zt),y=LM2.ry-64;c.strokeStyle='#ffa94a';c.lineWidth=7;c.lineCap='round';c.beginPath();c.moveTo(x0,y);c.lineTo(x1,y);c.stroke();c.lineWidth=3;[x0,x1].forEach(x=>{c.beginPath();c.moveTo(x,y-14);c.lineTo(x,y+14);c.stroke()});if(Math.abs(x1-x0)>20)lmPill(c,(x0+x1)/2,y-28,(V.tapeLbl!=null?V.tapeLbl:Math.round(zt*P.sd)),'#ffa94a','#2a1404')}
+ /* the person */
+ if(V.who!=null)lmPerson(c,lmX(V.who),LM2.ry,t,V.walk,P.name);
+ /* z badge */
+ if(V.zbig!=null){c.save();c.globalAlpha=Math.min(1,V.zbA==null?1:V.zbA);lmPill(c,lmX(V.who!=null?V.who:0),110,'z = '+V.zbig,'#c89aff','#1a0a30',30);c.restore()}
+ /* percentile counter */
+ if(V.pct!=null){c.save();c.font='900 54px Karla';c.textAlign='left';c.fillStyle='#c89aff';c.shadowColor='#c89aff';c.shadowBlur=20;c.fillText(Math.round(V.pct)+'%',40,90);c.shadowBlur=0;c.font='800 16px Karla';c.fillStyle='#fff';c.fillText('of the crowd scored LOWER',42,116);c.restore()}
+ /* landmarks */
+ if(V.marks){[[0,'50th'],[1,'84th'],[2,'98th'],[-1,'16th'],[-2,'2nd']].forEach(([z,l],i)=>{if(i>=V.marks)return;lmPill(c,lmX(z),150,l,'#c89aff','#1a0a30',15)})}
+ /* 68-95-99.7 band label */
+ if(band){const pc={1:'68%',2:'95%',3:'99.7%'}[Math.ceil(band)];[-band,band].forEach(z=>{c.strokeStyle='#fff';c.setLineDash([6,6]);c.lineWidth=2;c.beginPath();c.moveTo(lmX(z),120);c.lineTo(lmX(z),LM2.ry);c.stroke();c.setLineDash([])});if(V.bandLbl!==0)lmPill(c,LM2.cx,100,pc+' within ±'+band+' SD'+(P.crew?' · '+Math.round(P.crew*parseFloat(pc)/100)+' of '+P.crew+' crew':''),'#ffd24a','#2a1a04',22)}
+ /* rulers: same spot, different language */
+ if(V.rulers){const R=[['z',0,1,'#c89aff'],['T',50,10,'#5ae0d0'],['IQ',100,15,'#ff7ac8'],['SAT',500,100,'#ffd24a']].slice(0,V.rulers);const top=LM2.ry+70;c.fillStyle='rgba(6,6,24,.85)';c.fillRect(30,top-8,CW-60,R.length*36+10);R.forEach(([n,m,s,col],i)=>{const y=top+i*36+14;c.fillStyle=col;c.font='900 16px Karla';c.textAlign='left';c.fillText(n,44,y+5);c.strokeStyle=col;c.lineWidth=2;c.beginPath();c.moveTo(lmX(-3),y);c.lineTo(lmX(3),y);c.stroke();c.font='700 13px Karla';c.textAlign='center';for(let k=-3;k<=3;k++){c.fillRect(lmX(k)-1,y-6,2,12);c.fillText(m+k*s,lmX(k),y+20)}});
+  if(V.laser!=null){const x=lmX(V.laser);c.strokeStyle='#ff4ab0';c.lineWidth=3;c.shadowColor='#ff4ab0';c.shadowBlur=14;c.beginPath();c.moveTo(x,LM2.ry);c.lineTo(x,top+R.length*36);c.stroke();c.shadowBlur=0;if(V.laserVals)R.forEach(([n,m,s,col],i)=>{if(i===0&&V.laserVals<2)return;if(i>=V.laserVals+1)return;lmPill(c,x+(x>760?-60:60),top+i*36+10,n+' '+(+(m+V.laser*s).toFixed(1)),col,'#10081a',14)})}}
+ /* drag handle hint */
+ if(V.handle!=null){const x=lmX(V.handle),y=V.handleY||LM2.ry-64;c.fillStyle='#fff';c.beginPath();c.arc(x,y,16,0,7);c.fill();c.strokeStyle=V.handleCol||'#ffa94a';c.lineWidth=5;c.stroke();if(V.hint){c.font='34px serif';c.textAlign='center';c.fillText('👆',x+20,y+48+Math.sin(t*6)*6)}}
+ if(V.conf)lmConfetti(c,V.conf)}
+function lmPill(c,x,y,txt,col,ink,sz){sz=sz||17;c.save();c.font=`900 ${sz}px Karla`;const w=c.measureText(String(txt)).width+sz*1.2,h=sz*1.7;c.fillStyle=col;c.shadowColor=col;c.shadowBlur=14;c.beginPath();if(c.roundRect)c.roundRect(x-w/2,y-h/2,w,h,h/2);else c.rect(x-w/2,y-h/2,w,h);c.fill();c.shadowBlur=0;c.fillStyle=ink;c.textAlign='center';c.textBaseline='middle';c.fillText(txt,x,y+1);c.restore()}
+function lmFoot(c,x,y,t){c.save();c.fillStyle='rgba(90,224,138,.9)';c.beginPath();c.ellipse(x-6,y,5,9,-.2,0,7);c.ellipse(x+7,y+3,5,9,.2,0,7);c.fill();c.restore()}
+function lmPerson(c,x,y,t,walk,name){const bob=walk?Math.abs(Math.sin(t*9))*6:Math.sin(t*2)*1.5;c.save();c.translate(x,y-bob);
+ c.fillStyle='rgba(0,0,0,.35)';c.beginPath();c.ellipse(0,bob+2,26,6,0,0,7);c.fill();
+ const sw=walk?Math.sin(t*9)*10:0;c.strokeStyle='#ff7ac8';c.lineWidth=11;c.lineCap='round';c.beginPath();c.moveTo(-7,-36);c.lineTo(-7-sw*.6,-2);c.moveTo(7,-36);c.lineTo(7+sw*.6,-2);c.stroke();
+ c.fillStyle='#ff7ac8';c.beginPath();if(c.roundRect)c.roundRect(-20,-88,40,56,14);else c.rect(-20,-88,40,56);c.fill();c.fillStyle='#ffd24a';c.fillRect(-20,-62,40,6);
+ c.fillStyle='#fff';c.beginPath();c.arc(0,-108,24,0,7);c.fill();c.fillStyle='#2a1440';c.beginPath();c.ellipse(0,-106,16,12,0,0,7);c.fill();c.fillStyle='rgba(255,255,255,.7)';c.beginPath();c.ellipse(-6,-110,5,3,-.4,0,7);c.fill();
+ c.restore();lmPill(c,x,y-160,name,'#ff7ac8','#2a0a1a',15)}
+function lmConfetti(c,a){const T=a;for(let i=0;i<60;i++){const ang=i*2.4,r=T*420*(.5+(i%7)/7);c.fillStyle=['#ffd24a','#ff7ac8','#5ae08a','#6ac8ff','#c89aff'][i%5];c.globalAlpha=Math.max(0,1-T);c.fillRect(CW/2+Math.cos(ang)*r,240+Math.sin(ang)*r+T*T*200,8,12)}c.globalAlpha=1}
+const lmPick=a=>a[Math.random()*a.length|0];
+const LM2CREW=['Pilot Ramírez','Medic Adeyemi','Chef Kowalski','Navigator Sato','Mechanic Bell','Botanist Okafor','Comms Officer Vance','Cadet Moreau'];
+function lmGen(zs){const mu=lmPick([50,60,70,80,100]),sd=lmPick([5,8,10,12,15]),z=lmPick(zs||[-2,-1.5,-1,-.5,.5,1,1.5,2]);return{mu,sd,z,x:mu+z*sd,name:lmPick(LM2CREW)}}
+const lmOpts=(right,wrongs)=>{const s=[right].concat(wrongs.filter(w=>w!==right)).slice(0,4);return s.map(String)};
+/* ------------- the lab script ------------- */
+const LUMEN2={id:'lumen',v2:1,title:'🚀 Starship Lumen',sub:'z-scores · percentiles · T-scores · 68-95-99.7',acc:'#c89aff',tags:['stats-desc','norms','scores','assess-scores'],draw:lmDraw,
+ story:"The ship's AI, <b>HALCYON</b>, rates every crew member's stress score before a deep-space jump. It wants to eject whoever is \"too unusual.\" You're the counselor. Prove what <span class='k-z'>unusual</span> really means.",
+ ex:{mu:70,sd:8,z:2,x:86,name:'Engineer Okoye'},
+ steps:[
+ {name:'How far from average?',ic:'📏',hook:'Every score question on the CPCE starts with one move: <b>how far is this person from the average?</b>',
+  beats:[{say:"The <span class='k-mu'>blue spotlight</span> marks the AVERAGE. Here, μ = 70.",v:p=>({spot:p})},
+   {say:"Engineer Okoye scored <span class='k-x'>86</span>. She walks out to her spot.",v:p=>({who:p*2,walk:p<1})},
+   {say:"Measure the gap with the <span class='k-d'>orange tape</span>: 86 − 70 = <span class='k-d'>16</span>.",v:p=>({who:2,tape:2*p})}],
+  guess:{at:2,q:'How far is Okoye from the average?',o:['16','86','156','8'],why:'Distance = score − average = 86 − 70 = 16.'},
+  base:{who:2,tape:2},
+  do:{say:P=>`<span class='k-x'>${P.name}</span> scored <span class='k-x'>${P.x}</span>. Drag the <span class='k-d'>tape</span> from the spotlight to their spot.`,gen:()=>lmGen(),init:P=>({e:0}),view:(S,P)=>({who:P.z,tape:S.e,handle:S.e,hint:!S.moved,tapeLbl:Math.round(S.e*P.sd)}),drag:(S,z)=>{S.e=Math.round(z*4)/4;S.moved=1},
+   check:(S,P)=>({ok:Math.abs(S.e-P.z)<.13,msg:Math.abs(S.e-P.z)<.13?`${P.x} − ${P.mu} = ${lmN(P.x-P.mu)}.`+(P.z<0?' Negative = BELOW average.':''):'Stretch the tape all the way to their spot, then lock it in.'})},
+  costume:[{ic:'🧠',q:'IQ: average 100. A client scores 85. Distance from average?',o:['−15','15','85','185'],why:'85 − 100 = −15. The minus sign means BELOW average.'},{ic:'📝',q:'BDI-II: clinic average 20. A client scores 32. Distance?',o:['12','32','52','−12'],why:'32 − 20 = 12 points above average.'}],
+  rule:['📏','Distance = score − average.','Minus = below average. This is always step 1.']},
+ {name:'Count the strides (z)',ic:'🟩',hook:"Raw distance can fool you. 16 points is huge on one test and tiny on another. So we measure in <span class='k-sd'>strides</span>, where each stride is one SD.",
+  beats:[{say:"Each <span class='k-sd'>green stride</span> is ONE standard deviation. On this ship, 1 SD = 8.",v:p=>({who:2,tape:2,strides:p*1})},
+   {say:"Okoye's 16-point gap fits exactly <span class='k-sd'>2 strides</span>.",v:p=>({who:2,tape:2,strides:1+p})},
+   {say:"Number of strides = <span class='k-z'>z</span>. So z = 16 ÷ 8 = <span class='k-z'>2</span>.",v:p=>({who:2,tape:2,strides:2,zbig:2,zbA:p})}],
+  guess:{at:1,q:'Each stride = 8 points. Her gap is 16. How many strides?',o:['2','16','8','128'],why:'16 ÷ 8 = 2 strides, so z = 2.'},base:{who:2,tape:2,strides:2,zbig:2},
+  do:{say:P=>`<span class='k-x'>${P.name}</span>: score ${P.x}, average ${P.mu}, 1 SD = <span class='k-sd'>${P.sd}</span>. Drag to lay down strides until they cover the tape.`,gen:()=>lmGen(),init:P=>({k:0}),view:(S,P)=>({who:P.z,tape:P.z,strides:S.k,handle:S.k,handleY:LM2.ry-16,handleCol:'#5ae08a',hint:!S.moved,zbig:S.k?S.k:null}),drag:(S,z)=>{S.k=Math.round(z*2)/2;S.moved=1},
+   check:(S,P)=>({ok:S.k===P.z,msg:S.k===P.z?`(${P.x} − ${P.mu}) ÷ ${P.sd} = ${lmN(P.z)}. z = ${lmN(P.z)}.`:'Make the green strides end exactly where the tape ends.'})},
+  costume:[{ic:'🧠',q:'IQ: mean 100, SD 15. A score of 130 is z = ?',o:['2','30','1.3','15'],why:'(130 − 100) ÷ 15 = 2.'},{ic:'📊',q:'Mean 50, SD 10. A score of 35 is z = ?',o:['−1.5','1.5','−15','3.5'],why:'(35 − 50) ÷ 10 = −1.5. Minus = below the mean.'}],
+  rule:['🟩','z = (score − average) ÷ SD','= how many strides from the middle. z = 0 is exactly average.']},
+ {name:'Percentile = crowd you passed',ic:'🌌',hook:"Percentile is NOT percent correct. It's the <span class='k-z'>part of the crowd you scored higher than</span>.",
+  beats:[{say:"The crowd is shaped like a <b>bell</b>: most people bunch up near the middle.",v:p=>({curve:p>.3,who:0})},
+   {say:"Okoye walks to z = 2. Everyone to her <span class='k-z'>LEFT lights up</span>: she outscored them.",v:p=>({curve:1,who:2*p,walk:p<1,lit:2*p,pct:lmPhi(2*p)*100})},
+   {say:"Landmarks: z 0 = 50th · z +1 = 84th · z +2 = 98th · z −1 = 16th · z −2 = 2nd",v:p=>({curve:1,who:2,lit:2,pct:97.7,marks:Math.ceil(p*5)})}],
+  guess:{at:1,q:'Okoye is at z = +2. About what percent of the crowd scored lower?',o:['98%','2%','68%','95%'],why:'z = +2 is about the 98th percentile (97.7%). 95% is the ±2 band, a different question.'},base:{curve:1,who:2,lit:2,pct:97.7},
+  do:{say:P=>`<span class='k-x'>${P.name}</span> is at <span class='k-z'>z = ${P.z}</span>. Drag them to their spot and watch the crowd light up.`,gen:()=>lmGen([-2,-1,0,1,2]),init:P=>({w:0}),view:(S,P)=>({curve:1,who:S.w,lit:S.w,handle:S.w,handleY:LM2.ry-140,handleCol:'#c89aff',hint:!S.moved,marks:0}),drag:(S,z)=>{S.w=Math.max(-3,Math.min(3,Math.round(z*2)/2));S.moved=1},
+   check:(S,P)=>{const ok=S.w===P.z;return{ok,msg:ok?'Right spot. Now name the percentile.':'They belong at z = '+P.z+'. Drag the circle there.',ask:ok?{q:'About what percentile?',o:lmOpts({'-2':'2nd','-1':'16th','0':'50th','1':'84th','2':'98th'}[P.z],hxShuf(['2nd','16th','50th','84th','98th','68th'])),why:'Landmarks: −2 → 2nd · −1 → 16th · 0 → 50th · +1 → 84th · +2 → 98th.'}:null}}},
+  costume:[{ic:'🎓',q:"A student's percentile rank is 16. About what z-score?",o:['−1','+1','16','−2'],why:'The 16th percentile sits one SD below the mean: z = −1.'},{ic:'🧠',q:'IQ 130 (z = +2). Percentile?',o:['98th','95th','130th','68th'],why:'z = +2 → about the 98th percentile. Only ~2% score higher.'}],
+  rule:['🌌','Percentile = % of the crowd who scored LOWER.','z 0 → 50th · ±1 → 84th/16th · ±2 → 98th/2nd.']},
+ {name:'Same spot, different language',ic:'🛰️',hook:'T-scores, IQ and SAT look different, but they are all <span class="k-z">z wearing a different outfit</span>. Find z first, then translate.',
+  beats:[{say:"Stack the rulers: <span class='k-z'>z</span>, <span style='color:#5ae0d0'>T</span>, <span class='k-x'>IQ</span>, <span class='k-g'>SAT</span>. Each one is the same runway, relabeled.",v:p=>({who:2,rulers:Math.ceil(p*4),spot:0})},
+   {say:"A laser drops from Okoye at z = 2 ... <span style='color:#5ae0d0'>T = 50 + 10 × 2 = 70</span>",v:p=>({who:2,rulers:4,laser:2,laserVals:1,spot:0})},
+   {say:"<span class='k-x'>IQ = 100 + 15 × 2 = 130</span> · <span class='k-g'>SAT = 500 + 100 × 2 = 700</span>",v:p=>({who:2,rulers:4,laser:2,laserVals:3,spot:0})}],
+  guess:{at:1,q:'Okoye is at z = 2. What is her T-score? (T = 50 + 10z)',o:['70','52','20','60'],why:'50 + 10 × 2 = 70.'},base:{who:2,rulers:4,laser:2,laserVals:3,spot:0},
+  do:{say:P=>`<span class='k-x'>${P.name}</span> is at <span class='k-z'>z = ${P.z}</span>. Drag the laser to them.`,gen:()=>lmGen([-2,-1.5,-1,1,1.5,2]),init:P=>({l:0}),view:(S,P)=>({who:P.z,rulers:4,laser:S.l,laserVals:0,spot:0,handle:S.l,handleY:LM2.ry+50,handleCol:'#ff4ab0',hint:!S.moved}),drag:(S,z)=>{S.l=Math.max(-3,Math.min(3,Math.round(z*2)/2));S.moved=1},
+   check:(S,P)=>{const ok=S.l===P.z,T=50+10*P.z;return{ok,msg:ok?'Laser on target. Now translate.':'Line the laser up with z = '+P.z+'.',ask:ok?{q:`z = ${P.z}. T-score = 50 + 10 × (${P.z}) = ?`,o:lmOpts(T,hxShuf([T,50+P.z,10*P.z+100,T+10,T-10,50-10*P.z])),why:`50 + 10 × (${P.z}) = ${T}.`}:null}}},
+  costume:[{ic:'🧠',q:'A deviation IQ of 85 is z = ?',o:['−1','−15','+1','0.85'],why:'(85 − 100) ÷ 15 = −1.'},{ic:'📋',q:'A T-score of 30 is z = ?',o:['−2','−3','+2','−20'],why:'(30 − 50) ÷ 10 = −2.'}],
+  rule:['🛰️','T = 50 + 10z · IQ = 100 + 15z · SAT = 500 + 100z','Going backwards: z = (score − mean) ÷ SD.']},
+ {name:'The 68 · 95 · 99.7 rule',ic:'✨',hook:'Want a shortcut the CPCE loves? Count how much of the crowd lives within 1, 2 or 3 strides of the middle.',
+  beats:[{say:"Within <span class='k-sd'>1 stride</span> either way: <b>68%</b> of the crowd.",v:p=>({curve:1,band:1,who:null})},
+   {say:"Within <span class='k-g'>2 strides</span>: <b>95%</b>.",v:p=>({curve:1,band:2})},
+   {say:"Within <span class='k-x'>3 strides</span>: <b>99.7%</b>. Almost everyone.",v:p=>({curve:1,band:3})},
+   {say:"With 200 crew: about <b>136</b>, <b>190</b> and <b>199</b> people. Outside ±2 SD: ~2.5% per side.",v:p=>({curve:1,band:2})}],
+  guess:{at:1,q:'About what percent fall within ±2 SD of the mean?',o:['95%','68%','99.7%','50%'],why:'68 (±1) · 95 (±2) · 99.7 (±3).'},base:{curve:1,band:2},
+  do:{say:P=>`HALCYON asks: what share of the crew is within <span class='k-sd'>±${P.k} SD</span>? Drag the band open to ±${P.k}.`,gen:()=>Object.assign(lmGen(),{k:lmPick([1,2,3]),crew:lmPick([100,200,400])}),init:P=>({b:.5}),view:(S,P)=>({curve:1,band:S.b,bandLbl:0,handle:S.b,handleY:LM2.ry-200,handleCol:'#ffd24a',hint:!S.moved}),drag:(S,z)=>{S.b=Math.max(.5,Math.min(3,Math.round(Math.abs(z)*2)/2));S.moved=1},
+   check:(S,P)=>{const ok=S.b===P.k,pc={1:'68%',2:'95%',3:'99.7%'}[P.k];return{ok,msg:ok?'Band set at ±'+P.k+' SD.':'Open the band to exactly ±'+P.k+' SD.',ask:ok?{q:`What percent is within ±${P.k} SD?`,o:lmOpts(pc,hxShuf(['68%','95%','99.7%','50%','34%'])),why:'68 · 95 · 99.7. With '+P.crew+' crew that\'s about '+Math.round(P.crew*parseFloat(pc)/100)+' people.'}:null}}},
+  costume:[{ic:'🧠',q:'About what percent of people have an IQ between 85 and 115?',o:['68%','95%','99.7%','34%'],why:'85 to 115 = ±1 SD (SD 15), so about 68%.'},{ic:'🧠',q:'About what percent have an IQ ABOVE 130?',o:['2.5%','5%','95%','16%'],why:'95% are within ±2 SD (70–130). The other 5% splits into two tails: ~2.5% above 130.'}],
+  rule:['✨','68 · 95 · 99.7 = within 1 · 2 · 3 SDs.','Tails: ~16% beyond +1 SD · ~2.5% beyond +2 SD (each side).']}]};
+/* ------------- engine ------------- */
+function cbOpen(L,back){if(!document.getElementById('cbCss')){const st=document.createElement('style');st.id='cbCss';st.textContent=CB_CSS;document.head.appendChild(st)}
+ let el=document.getElementById('cb');if(!el){el=document.createElement('div');el.id='cb';document.body.appendChild(el)}
+ el.style.background='radial-gradient(circle at 50% 0%,#2a1650,#08061a 70%)';el.style.setProperty('--acc',L.acc);
+ const D=shDB();D.lab2=D.lab2||{};const R=D.lab2[L.id]=D.lab2[L.id]||{xp:0,stars:{},solo:0,best:0};R.stars=R.stars||{};
+ let raf=0,view={},anim=null,cv=null,cx=null,conf=0;const close=()=>{cancelAnimationFrame(raf);el.remove();back&&back()};
+ const loop=now=>{if(!cv||!cv.isConnected)return;const t=now/1000;let V=view;if(anim){const p=Math.min(1,(now-anim.t0)/anim.ms),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;V=anim.fn(e);if(p>=1){view=V;anim=null}}if(conf){const a=(now-conf)/1400;if(a<1)V=Object.assign({},V,{conf:a});else conf=0}cx.setTransform(1,0,0,1,0,0);const k=cv.width/CW;cx.scale(k,k);try{L.draw(cx,t,curP,V)}catch(e){console.warn(e)}raf=requestAnimationFrame(loop)};
+ let curP=L.ex;try{window.__cbP=()=>curP}catch(e){}
+ const top=(si,label)=>`<div class="top"><button class="b" id="cbX" style="--c:#fff;padding:6px 12px;min-width:0;font-size:15px">✕</button><b style="font-size:17px">${L.title}</b><span style="flex:1"></span>${L.steps.map((s,i)=>`<span class="dot" style="${i===si?'background:var(--acc);color:#10081a;border-color:var(--acc)':R.stars[i]?'border-color:#ffd24a;color:#ffd24a':''}">${R.stars[i]?'★'.repeat(R.stars[i]).slice(0,1):i+1}</span>`).join('')}</div>${label?`<div style="margin-top:6px;font:800 15px Karla;opacity:.85">${label}</div>`:''}`;
+ const stage=(tag,cap)=>`<div class="stage"><canvas id="cbCv"></canvas>${tag?`<div class="tag">${tag}</div>`:''}<div class="cap" id="cbCap">${cap||''}</div></div>`;
+ const mount=()=>{cancelAnimationFrame(raf);cv=el.querySelector('#cbCv');const dpr=Math.min(2,window.devicePixelRatio||1);const w=Math.min(el.querySelector('.w').clientWidth-24,980);cv.width=w*dpr;cv.height=w*dpr*CH/CW;cx=cv.getContext('2d');raf=requestAnimationFrame(loop);el.querySelector('#cbX').onclick=close};
+ const play=(fn,ms)=>{anim={fn,t0:performance.now(),ms:ms||1500}};
+ const setCap=h=>{const c=el.querySelector('#cbCap');c.style.animation='none';void c.offsetWidth;c.style.animation='';c.innerHTML=h};
+ const zOf=e=>{const r=cv.getBoundingClientRect();return((e.clientX-r.left)/r.width*CW-LM2.cx)/LM2.u};
+ /* ---- map ---- */
+ const map=()=>{curP=L.ex;el.innerHTML=`<div class="w">${top(-1)}${stage('🗺️ Mission map',L.story)}<div class="ctl" style="flex-direction:column;align-items:stretch;max-width:620px;margin:12px auto">${L.steps.map((s,i)=>`<button class="b" data-s="${i}" style="--c:${R.stars[i]?'#ffd24a':'var(--acc)'};text-align:left;display:flex;align-items:center;gap:12px"><span style="font-size:28px">${s.ic}</span><span style="flex:1">${i+1}. ${s.name}</span><span style="color:#ffd24a">${'★'.repeat(R.stars[i]||0)}${'☆'.repeat(3-(R.stars[i]||0))}</span></button>`).join('')}<button class="b" id="cbDeck" style="--c:#ffd24a">🃏 My rule deck (${Object.keys(R.stars).length}/${L.steps.length})</button><button class="b" id="cbCk" style="--c:#5ae08a">✅ Real CPCE questions</button></div></div>`;
+  mount();view={curve:1,who:0,spot:1};el.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>step(+b.dataset.s));el.querySelector('#cbDeck').onclick=deck;el.querySelector('#cbCk').onclick=()=>check(null)};
+ /* ---- a step ---- */
+ const step=si=>{const S=L.steps[si];let score={g:0,d:0,c:0},bi=0;curP=L.ex;
+  el.innerHTML=`<div class="w">${top(si,S.ic+' Step '+(si+1)+': '+S.name)}${stage('💡 Why it matters',S.hook)}<div class="ctl"><button class="b main" id="cbN">▶ Show me</button></div></div>`;mount();view={curve:1,who:0,spot:1};try{sfx('note')}catch(e){}
+  el.querySelector('#cbN').onclick=()=>beat();
+  const beat=()=>{const B=S.beats[bi];if(S.guess&&bi===S.guess.at&&!score.gd)return guess();el.querySelector('.tag').textContent='🎬 WATCH · '+(bi+1)+'/'+S.beats.length;setCap(B.say);play(B.v,1600);try{sfx('page')}catch(e){}
+   el.querySelector('.ctl').innerHTML=`<button class="b" id="cbR" style="--c:#fff">↺ Replay</button><button class="b main" id="cbN">${bi<S.beats.length-1?'Next ▶':'✋ My turn ▶'}</button>`;el.querySelector('#cbR').onclick=()=>{play(B.v,1600)};el.querySelector('#cbN').onclick=()=>{bi++;if(bi<S.beats.length)beat();else doIt(true)}};
+  const guess=()=>{const G=S.guess,o=hxShuf(G.o);el.querySelector('.tag').textContent='🤔 GUESS FIRST';setCap(G.q);el.querySelector('.ctl').innerHTML=o.map(x=>`<button class="b" data-g="${hxE(x)}" style="--c:#c89aff;font-size:22px">${hxE(x)}</button>`).join('');
+   el.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const ok=b.dataset.g===G.o[0];score.gd=1;if(ok){score.g=1;conf=performance.now();try{sfx('right')}catch(e){}}else{b.classList.add('shake');try{sfx('rattle')}catch(e){}}setCap((ok?'✅ Nice guess! ':'🤯 Surprise! ')+G.why+' Watch it happen…');el.querySelectorAll('[data-g]').forEach(x=>{x.disabled=true;if(x.dataset.g===G.o[0]){x.style.background='#2a8a4a';x.disabled=false}});setTimeout(beat,1700)})};
+  let tries=0;const doIt=first=>{const X=S.do,P=X.gen();curP=P;anim=null;let St=X.init(P);if(first)tries=0;el.querySelector('.tag').textContent='✋ YOUR TURN';setCap(X.say(P));view=X.view(St,P);
+   el.querySelector('.ctl').innerHTML=`<button class="b main" id="cbL">🔒 Lock it in</button>`;let dn=0;
+   cv.onpointerdown=e=>{dn=1;cv.setPointerCapture&&cv.setPointerCapture(e.pointerId);X.drag(St,zOf(e),P);view=X.view(St,P)};cv.onpointermove=e=>{if(!dn)return;X.drag(St,zOf(e),P);view=X.view(St,P)};cv.onpointerup=()=>{dn=0};
+   el.querySelector('#cbL').onclick=()=>{const r=X.check(St,P);tries++;if(!r.ok){el.querySelector('.stage').classList.remove('shake');void cv.offsetWidth;el.querySelector('.stage').classList.add('shake');setCap('🔁 '+r.msg);try{sfx('rattle')}catch(e){}return}
+    cv.onpointerdown=cv.onpointermove=null;try{sfx('right')}catch(e){}conf=performance.now();const fin=okAsk=>{if(tries===1&&okAsk!==false)score.d=1;setCap('✅ '+r.msg+(r.ask?'':''));el.querySelector('.ctl').innerHTML=`<button class="b main" id="cbN">New costume ▶</button>`;el.querySelector('#cbN').onclick=()=>costume(0)};
+    if(r.ask){const A=r.ask,o=A.o,od=hxShuf(o);setCap('✅ '+r.msg+' '+A.q);el.querySelector('.ctl').innerHTML=od.map(x=>`<button class="b" data-a="${hxE(x)}" style="--c:#c89aff;font-size:20px">${hxE(x)}</button>`).join('');el.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const ok=b.dataset.a===String(o[0]);el.querySelectorAll('[data-a]').forEach(x=>x.disabled=true);if(ok){try{sfx('ok')}catch(e){}setCap('✅ '+A.why);if(tries===1)score.d=1}else{b.classList.add('shake');try{sfx('rattle')}catch(e){}setCap('❌ It\'s '+o[0]+'. '+A.why)}el.querySelector('.ctl').insertAdjacentHTML('beforeend',`<button class="b main" id="cbN">New costume ▶</button>`);el.querySelector('#cbN').onclick=()=>costume(0)})}
+    else fin()}};
+  const costume=ci=>{const C=S.costume[ci],o=hxShuf(C.o);el.innerHTML=`<div class="w">${top(si,'🎭 Same move, new costume · '+(ci+1)+'/'+S.costume.length)}<div class="card" style="text-align:center;border-color:var(--acc);padding:26px 18px"><div style="font-size:64px;line-height:1">${C.ic}</div><div style="font:800 23px/1.4 Karla;margin-top:10px">${hxE(C.q)}</div></div><div class="ctl">${o.map(x=>`<button class="b" data-c="${hxE(x)}" style="--c:#c89aff;font-size:24px;min-width:120px">${hxE(x)}</button>`).join('')}</div><div id="cbW"></div></div>`;el.querySelector('#cbX').onclick=close;
+   el.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const ok=b.dataset.c===C.o[0];el.querySelectorAll('[data-c]').forEach(x=>{x.disabled=true;if(x.dataset.c===C.o[0]){x.style.background='#2a8a4a';x.disabled=false}});if(ok){score.c+=.5;try{sfx('right')}catch(e){}}else{b.classList.add('shake');try{sfx('rattle')}catch(e){}}
+    el.querySelector('#cbW').innerHTML=`<div class="card" style="border-color:${ok?'#5ae08a':'#ff7a8a'};font:700 19px/1.45 Karla">${ok?'✅ Same move!':'❌ Not quite.'} ${hxE(C.why)}</div><div class="ctl"><button class="b main" id="cbN">${ci<S.costume.length-1?'Another costume ▶':'Get the rule card ▶'}</button></div>`;el.querySelector('#cbN').onclick=()=>ci<S.costume.length-1?costume(ci+1):rule()})};
+  const rule=()=>{const st=Math.max(1,score.g+score.d+(score.c>=1?1:0)),prev=R.stars[si]||0;R.stars[si]=Math.max(prev,st);const coins=st*2;D.coins=(D.coins||0)+coins;persist();try{sfx('ok')}catch(e){}const [ic,a,b]=S.rule;
+   el.innerHTML=`<div class="w">${top(si,'🃏 Rule card unlocked')}<div class="rule"><div style="font-size:54px">${ic}</div><div style="font:900 26px/1.3 Karla">${hxE(a)}</div><div style="font:700 18px/1.4 Karla;margin-top:6px">${hxE(b)}</div></div><div class="card" style="text-align:center"><div style="font-size:40px;color:#ffd24a">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div><div style="opacity:.85">★ guess right · ★ did it first try · ★ both costumes right · +${coins} 🪙</div></div><div class="ctl">${si<L.steps.length-1?`<button class="b main" id="cbNx">Next: ${L.steps[si+1].ic} ${L.steps[si+1].name} ▶</button>`:`<button class="b main" id="cbCk2">✅ Try 3 real CPCE questions</button>`}<button class="b" id="cbAg" style="--c:#fff">↺ Redo this step</button><button class="b" id="cbM" style="--c:#fff">🗺️ Map</button></div></div>`;el.querySelector('#cbX').onclick=close;
+   const nx=el.querySelector('#cbNx');if(nx)nx.onclick=()=>step(si+1);const ck=el.querySelector('#cbCk2');if(ck)ck.onclick=()=>check(null);el.querySelector('#cbAg').onclick=()=>step(si);el.querySelector('#cbM').onclick=map};
+ };
+ const deck=()=>{el.innerHTML=`<div class="w">${top(-1,'🃏 My rule deck: the whole lab on one screen')}${L.steps.map((S,i)=>R.stars[i]?`<div class="rule" style="animation-delay:${i*.08}s"><span style="font-size:34px">${S.rule[0]}</span> <b style="font-size:21px">${hxE(S.rule[1])}</b><div style="font-weight:700;margin-top:4px">${hxE(S.rule[2])}</div></div>`:`<div class="card" style="opacity:.6">🔒 ${S.ic} ${S.name}: finish this step to unlock its card</div>`).join('')}<div class="ctl"><button class="b main" id="cbM">🗺️ Map</button></div></div>`;el.querySelector('#cbX').onclick=close;el.querySelector('#cbM').onclick=map};
+ const check=ck=>{if(!ck){const w={struggling:5,shaky:4,learning:3,new:2,progress:2,mastered:1};ck={pool:shItemsCPCE().filter(x=>L.tags.includes(x.tag)).sort((a,b)=>w[shStatus(b.id)]-w[shStatus(a.id)]+(Math.random()-.5)).slice(0,3),i:0,ok:0}}
+  if(ck.i>=ck.pool.length){el.innerHTML=`<div class="w">${top(-1)}<div class="card" style="text-align:center"><div style="font-size:50px">${ck.ok===ck.pool.length?'🏆':'🌱'}</div><h2>${ck.ok}/${ck.pool.length} on real CPCE questions</h2><p>These count toward mastery.</p></div><div class="ctl"><button class="b main" id="cbAg">New questions</button><button class="b" id="cbM" style="--c:#fff">🗺️ Map</button></div></div>`;el.querySelector('#cbX').onclick=close;el.querySelector('#cbAg').onclick=()=>check(null);el.querySelector('#cbM').onclick=map;return}
+  const it=ck.pool[ck.i],s2=shStatus(it.id),V=it.alt&&(s2==='mastered'||s2==='shaky'||s2==='learning')?Object.assign({},it,it.alt):it,ops=V.ps.slice().sort(()=>Math.random()-.5);
+  el.innerHTML=`<div class="w">${top(-1,'✅ Real CPCE question '+(ck.i+1)+' of '+ck.pool.length)}<div class="card" style="font:600 19px/1.45 Karla">${shEsc(V.q)}</div><div style="display:flex;flex-direction:column;gap:6px">${ops.map((p,i)=>`<button class="b" data-o="${i}" style="--c:#c89aff;text-align:left;font-weight:700">${shEsc(p.t)}</button>`).join('')}</div><div id="cbW"></div></div>`;el.querySelector('#cbX').onclick=close;
+  el.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const p=ops[+b.dataset.o];el.querySelectorAll('[data-o]').forEach(x=>{x.disabled=true;x.style.background=ops[+x.dataset.o].ok?'#1f6a3a':x===b?'#7a1f2a':''});if(p.ok){ck.ok++;shMark(it.id,true);D.coins=(D.coins||0)+2;try{sfx('right')}catch(e){}}else{shMark(it.id,false);try{sfx('rattle')}catch(e){}}persist();
+   el.querySelector('#cbW').innerHTML=`<div class="card" style="border-color:${p.ok?'#5ae08a':'#ff7a8a'}">${p.ok?'✅':'❌ Best answer: <b>'+shEsc(V.ps.find(x=>x.ok).t)+'</b><br>'} ${shEsc(V.w||'')}</div><div class="ctl"><button class="b main" id="cbN">Next ▶</button></div>`;el.querySelector('#cbN').onclick=()=>{ck.i++;check(ck)}})};
+ map()}
+try{PLABS.lumen=LUMEN2;window.cbOpen=cbOpen}catch(e){console.warn(e)}
 
 for(const k in GK_CALLERS)ARC[GK_CALLERS[k].who]=GK_CALLERS[k].arc;
 /*GK-END*/
