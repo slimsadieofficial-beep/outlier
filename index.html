@@ -373,7 +373,7 @@ details.say{margin-top:8px;border:1px dashed rgba(214,51,108,.6);border-radius:1
 <div id="settings" class="ov" hidden>
   <div class="jtop"><h2>Settings</h2><button class="btn" id="sSkip">Skip this room</button><button class="btn" id="sClose">Done</button></div>
   <div id="slist"></div>
-  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 265</span></div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 266</span></div>
 </div>
 <div id="rotate" class="ov" hidden>
   <svg viewBox="0 0 48 48"><rect x="15" y="6" width="18" height="36" rx="3"/><path d="M22 37h4"/></svg>
@@ -21715,6 +21715,7 @@ const dpSh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(
 const dpV=p=>(typeof DPV!=='undefined'&&DPV[p[0]])||null;
 const dpHue=t=>{let h=0;for(const c of String(t))h=(h*31+c.charCodeAt(0))%360;return h};
 const dpPic=(p,sz)=>{const art=typeof dpArt==='function'?dpArt(p[0]):'';if(art)return `<div class="dpPic" style="--h:${typeof dpMoodHue==="function"?dpMoodHue(p[0]):dpHue(p[0])};--s:${sz||1}">${art}</div>`;const v=dpV(p),e=v?v[0]:[p[2]];return `<div class="dpPic" style="--h:${dpHue(p[0])};--s:${sz||1}"><span class="a">${e[0]}</span>${e[1]?`<span class="b">${e[1]}</span>`:''}${e[2]?`<span class="c">${e[2]}</span>`:''}</div>`};
+const dpCap=p=>(typeof DPC!=='undefined'&&DPC[p[0]])||p[3];
 const dpPicTxt=p=>{const v=dpV(p);return v?v[0].join(''):p[2]};
 const dpCue=p=>{const v=dpV(p);return v&&v[1]?`<div class="dpCue">💡 <b>Memory cue:</b> ${dpE(v[1])}</div>`:''};
 const dpS=k=>{const DB=shDB();DB.deep=DB.deep||{};return DB.deep[k]=DB.deep[k]||{m:{},lad:{s:0,c:0},pv:0}};
@@ -21755,15 +21756,15 @@ function dpCaseItems(T,lim){return dpSh(T.cases).slice(0,lim||99).map(([s,a,w])=
 /* ---------- modes ---------- */
 function dpOpen(k,mode,el,wrap,back){dpCss();const T=DEEP[k],ctx={el,wrap,back:()=>back()},again=()=>dpOpen(k,mode,el,wrap,back);{const mi=DP_MODES.findIndex(m=>m[0]===mode),nm=DP_MODES[mi+1];if(nm&&mode!=='ladder')ctx.next=[()=>dpOpen(k,nm[0],el,wrap,back),DP_NUM[mi+1]+' '+(nm[0]==='build'?dpBuildName(k):nm[1])]}
  const fin=(name,p,ex)=>{dpRec(k,mode,p);dpResult(ctx,name,p,ex,again)};
- if(mode==='gallery'){const items=dpSh(T.parts).flatMap(p=>[{q:`🖼️ "${p[3]}" Which term is this picture?`,pic:dpPic(p),ans:p[0],opts:dpOptsFor(T,p[0]),why:p[1]}]).concat(dpSh(T.parts).map(p=>{const others=dpSh(T.parts.filter(x=>x!==p)).slice(0,3);return{q:`Which picture goes with "${p[0]}"?`,ans:p[0],opts:others.map(x=>x[0]).concat([p[0]]),html:t=>{const pp=T.parts.find(x=>x[0]===t);return `<span style="display:flex;align-items:center;gap:12px">${dpPic(pp,.62)}<span style="font:italic 700 14px/1.35 Georgia">${dpE(pp[3])}</span></span>`},why:p[1]}}));
-  if(!dpS(k).m.gallery){/* first visit: show the gallery before testing */let j=0;const walk=()=>{const p=T.parts[j];el.innerHTML=wrap(`<div class="dpWrap"><p style="opacity:.7">🖼️ The Bizarre Gallery · ${j+1}/${T.parts.length} · look first, then you'll be tested</p><div class="dpCard" style="text-align:center">${dpPic(p,1.25)}<h2 style="margin:10px 0 6px">${dpE(p[0])}</h2><p style="font:italic 700 17px/1.4 Georgia">"${dpE(p[3])}"</p><p style="opacity:.85">${dpE(p[1])}</p>${dpCue(p)}</div></div>`)+`<div class="bar"><button class="btn" id="dpX">✕ Back</button><button class="btn main" id="dpN">${j<T.parts.length-1?'Next picture →':'Test me ▶'}</button></div>`;el.querySelector('#dpX').onclick=ctx.back;el.querySelector('#dpN').onclick=()=>{j++;if(j<T.parts.length)walk();else dpRound(ctx,{title:'🖼️ Bizarre Gallery',items,guess:true,onEnd:p=>fin('🖼️ Bizarre Gallery',p)})}};walk();return}
+ if(mode==='gallery'){const items=dpSh(T.parts).flatMap(p=>[{q:`🖼️ "${dpCap(p)}" Which term is this picture?`,pic:dpPic(p),ans:p[0],opts:dpOptsFor(T,p[0]),why:p[1]}]).concat(dpSh(T.parts).map(p=>{const others=dpSh(T.parts.filter(x=>x!==p)).slice(0,3);return{q:`Which picture goes with "${p[0]}"?`,ans:p[0],opts:others.map(x=>x[0]).concat([p[0]]),html:t=>{const pp=T.parts.find(x=>x[0]===t);return `<span style="display:flex;align-items:center;gap:12px">${dpPic(pp,.62)}<span style="font:italic 700 14px/1.35 Georgia">${dpE(dpCap(pp))}</span></span>`},why:p[1]}}));
+  if(!dpS(k).m.gallery){/* first visit: show the gallery before testing */let j=0;const walk=()=>{const p=T.parts[j];el.innerHTML=wrap(`<div class="dpWrap"><p style="opacity:.7">🖼️ The Bizarre Gallery · ${j+1}/${T.parts.length} · look first, then you'll be tested</p><div class="dpCard" style="text-align:center">${dpPic(p,1.25)}<h2 style="margin:10px 0 6px">${dpE(p[0])}</h2><p style="font:italic 700 17px/1.4 Georgia">"${dpE(dpCap(p))}"</p><p style="opacity:.85">${dpE(p[1])}</p>${dpCue(p)}</div></div>`)+`<div class="bar"><button class="btn" id="dpX">✕ Back</button><button class="btn main" id="dpN">${j<T.parts.length-1?'Next picture →':'Test me ▶'}</button></div>`;el.querySelector('#dpX').onclick=ctx.back;el.querySelector('#dpN').onclick=()=>{j++;if(j<T.parts.length)walk();else dpRound(ctx,{title:'🖼️ Bizarre Gallery',items,guess:true,onEnd:p=>fin('🖼️ Bizarre Gallery',p)})}};walk();return}
   return dpRound(ctx,{title:'🖼️ Bizarre Gallery',items,guess:true,onEnd:p=>fin('🖼️ Bizarre Gallery',p)})}
  if(mode==='zodiac'){const deck=T.parts;let j=0;const S=dpS(k);S.zc=S.zc||{};
   const card=()=>{const p=deck[j];el.innerHTML=wrap(`<div class="dpWrap"><p style="opacity:.7">♈ Zodiac Cards · ${j+1}/${deck.length} · tap the card to flip it</p><div class="dpFlip" id="dpF"><div><div class="fa" style="background:radial-gradient(circle at 50% 20%,#3a2a6a,#120a24);border:2px solid #c8a8ff"><div style="font-size:70px">${p[5].split(' ')[0]}</div><h2 style="margin:6px 0;color:#e8d8ff">${dpE(p[5])}</h2><small style="opacity:.75">Which concept lives under this sign?</small></div><div class="fb" style="background:radial-gradient(circle at 50% 20%,#ffd24a33,#1a1030);border:2px solid #ffd24a">${dpPic(p,.55)}<h2 style="margin:6px 0 8px">${dpE(p[0])}</h2><p style="font:700 15px/1.45 Karla">${dpE(p[6])}</p><small style="opacity:.8">${dpE(p[1])}</small></div></div></div><p style="text-align:center;opacity:.8">Collected: ${Object.keys(S.zc).length}/${deck.length}</p></div>`)+`<div class="bar"><button class="btn" id="dpX">✕ Back</button><button class="btn main" id="dpN">${j<deck.length-1?'Next card →':'Read the stars (quiz) ▶'}</button></div>`;
    el.querySelector('#dpF').onclick=()=>{el.querySelector('#dpF').classList.toggle('f');if(!S.zc[j]){S.zc[j]=1;persist()}};el.querySelector('#dpX').onclick=ctx.back;el.querySelector('#dpN').onclick=()=>{j++;if(j<deck.length)card();else quiz()}};
   const quiz=()=>dpRound(ctx,{title:'♈ Read the stars',guess:true,items:dpSh(deck).flatMap(p=>[{q:`${p[5]}: "${p[6]}" Which concept is this?`,pic:p[5].split(' ')[0],ans:p[0],opts:dpOptsFor(T,p[0]),why:p[1]}]),onEnd:p=>fin('♈ Zodiac Cards',p)});card();return}
  if(mode==='palace'){const R=T.room,S=dpS(k),ps=T.parts,n=ps.length;const pos=ps.map((p,i)=>[8+(i%3)*31,8+Math.floor(i/3)*(84/Math.ceil(n/3))]);
-  let j=0;const walk=()=>{const p=ps[j];el.innerHTML=wrap(`<div class="dpWrap"><p style="opacity:.7">🏛️ ${dpE(R.name)} · walk-through ${j+1}/${n}</p><div class="dpCard" style="background:${R.bg};text-align:center;min-height:230px"><p style="font:900 13px Karla;letter-spacing:2px;opacity:.85">📍 ${dpE(R.st[j%R.st.length]).toUpperCase()}</p>${dpPic(p,1.15)}<h2 style="margin:10px 0 4px">${dpE(p[0])}</h2><p style="font:italic 700 15px/1.4 Georgia">${dpE(R.say?R.say[j]||p[3]:p[3])}</p><small style="opacity:.85">${dpE(p[1])}</small>${dpCue(p)}</div><p style="opacity:.75;text-align:center">Picture it sitting right there: 📍 ${dpE(R.st[j%R.st.length])}.</p></div>`)+`<div class="bar"><button class="btn" id="dpX">✕ Back</button><button class="btn main" id="dpN">${j<n-1?'Walk on →':'Match the pictures ▶'}</button></div>`;el.querySelector('#dpX').onclick=ctx.back;el.querySelector('#dpN').onclick=()=>{j++;if(j<n)walk();else match()}};
+  let j=0;const walk=()=>{const p=ps[j];el.innerHTML=wrap(`<div class="dpWrap"><p style="opacity:.7">🏛️ ${dpE(R.name)} · walk-through ${j+1}/${n}</p><div class="dpCard" style="background:${R.bg};text-align:center;min-height:230px"><p style="font:900 13px Karla;letter-spacing:2px;opacity:.85">📍 ${dpE(R.st[j%R.st.length]).toUpperCase()}</p>${dpPic(p,1.15)}<h2 style="margin:10px 0 4px">${dpE(p[0])}</h2><p style="font:italic 700 15px/1.4 Georgia">${dpE(dpCap(p))}</p><small style="opacity:.85">${dpE(p[1])}</small>${dpCue(p)}</div><p style="opacity:.75;text-align:center">Picture it sitting right there: 📍 ${dpE(R.st[j%R.st.length])}.</p></div>`)+`<div class="bar"><button class="btn" id="dpX">✕ Back</button><button class="btn main" id="dpN">${j<n-1?'Walk on →':'Match the pictures ▶'}</button></div>`;el.querySelector('#dpX').onclick=ctx.back;el.querySelector('#dpN').onclick=()=>{j++;if(j<n)walk();else match()}};
   let mPct=null;const match=()=>{const pi=dpSh(ps.map((p,i)=>i)),wi=dpSh(ps.map((p,i)=>i));const done=new Set(),missed=new Set();let sel=-1;
    const draw=()=>{el.innerHTML=wrap(`<div class="dpWrap"><p style="opacity:.7">🏛️ ${dpE(R.name)} · match each picture to its word (${done.size}/${n})</p><div class="dpCard" style="text-align:center">${pi.map(i=>`<button class="dpMT${done.has(i)?' ok':''}${sel===i?' sel':''}" data-p="${i}" ${done.has(i)?'disabled':''}>${dpPic(ps[i],.62)}</button>`).join('')}</div><div style="text-align:center">${wi.map(i=>`<button class="dpChip${done.has(i)?' ok':''}" data-w="${i}" ${done.has(i)?'disabled':''}>${dpE(ps[i][0])}</button>`).join('')}</div><p style="opacity:.8;text-align:center">Tap a picture, then tap its word.</p></div>`)+`<div class="bar"><button class="btn" id="dpX">✕ Back</button><span></span></div>`;
     el.querySelector('#dpX').onclick=ctx.back;el.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{sel=+b.dataset.p;draw()});
@@ -21813,7 +21814,7 @@ function dpLadder(k,T,ctx,again){const{el,wrap}=ctx,S=dpS(k),L=S.lad;const today
  const pass=(i,clean)=>{if(i===9){if(clean>=90){S.star=today;persist();dpResult(ctx,'🌙 Overnight check',clean,'<p>⭐ Stamped! This topic is ready for 🏆 mastered.</p>',menu)}else{L.done=today;persist();dpResult(ctx,'🌙 Overnight check',clean,'<p>Not quite. Try again tomorrow, it\'ll stick.</p>',menu)}return}
   let msg='';if(i===L.s){L.last=clean;if(clean>=90){L.c++;if(L.c>=2){L.s++;L.c=0;if(L.s>=6)L.done=today;msg=L.s>=6?'<p>🎉 <b>You climbed the whole ladder!</b> Come back tomorrow for the overnight check and the ⭐.</p>':'<p>🔓 <b>Next step unlocked!</b></p>'}else msg='<p>One clean pass. Do it once more to unlock the next step.</p>'}else{L.c=0;msg='<p>You need 90% with no guesses, twice in a row, to unlock the next step.</p>'}}persist();dpResult(ctx,DP_STEPS[Math.min(i,5)][0],clean,msg,menu);const a=el.querySelector('#dpA');if(a)a.textContent='🪜 Back to the ladder'};
  const run=i=>{const name=i===9?'🌙 Overnight check':DP_STEPS[i][0];
-  if(i===0)return dpRound(ctx,{title:name,guess:true,items:dpSh(T.parts).flatMap(p=>[{q:`"${p[3]}"`,pic:dpPic(p),ans:p[0],opts:dpOptsFor(T,p[0]),why:p[1]},{q:`Which term means: ${p[1]}`,ans:p[0],opts:dpOptsFor(T,p[0]),why:''}]),onEnd:(a,c)=>pass(i,c)});
+  if(i===0)return dpRound(ctx,{title:name,guess:true,items:dpSh(T.parts).flatMap(p=>[{q:`"${dpCap(p)}"`,pic:dpPic(p),ans:p[0],opts:dpOptsFor(T,p[0]),why:p[1]},{q:`Which term means: ${p[1]}`,ans:p[0],opts:dpOptsFor(T,p[0]),why:''}]),onEnd:(a,c)=>pass(i,c)});
   if(i===1)return dpChipRound(ctx,{title:name,items:dpRecallItems(T),onEnd:p=>pass(i,p)});
   if(i===2)return dpRound(ctx,{title:name,guess:true,timer:10,items:dpTwinItems(T,10),onEnd:(a,c)=>pass(i,c)});
   if(i===3)return dpRound(ctx,{title:name,guess:true,items:dpCaseItems(T,8),onEnd:(a,c)=>pass(i,c)});
@@ -21872,6 +21873,44 @@ const AK={
  check:(x,y,s,col)=>`<path d="M${x-s} ${y} L${x-s*.3} ${y+s*.7} L${x+s} ${y-s*.8}" stroke="${col||AC.green}" stroke-width="${s*.55}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
  xx:(x,y,s,col)=>AK.l(x-s,y-s,x+s,y+s,col||AC.red,s*.55)+AK.l(x+s,y-s,x-s,y+s,col||AC.red,s*.55),
  bubble:(x,y,w,h,txt,s)=>AK.p(`M${x} ${y} h${w} v${h} h-${w*.6} l-6 7 v-7 h-${w*.4}Z`,AC.cream)+AK.t(x+w/2,y+h*.68,s||9,txt)};
+/* v266 scene props: each picture is now a little story that IS the memory hook */
+Object.assign(AK,{
+ cake:(x,y,s,f)=>AK.r(x-16*s,y-14*s,32*s,14*s,f||AC.pink,3)+AK.r(x-11*s,y-24*s,22*s,10*s,AC.cream,3)+AK.p(`M${x-16*s} ${y-10*s} q4 4 8 0 q4 4 8 0 q4 4 8 0 q4 4 8 0`,null),
+ candle:(x,y,s,lit)=>AK.r(x-2.5*s,y-14*s,5*s,14*s,AC.sky,1)+(lit?AK.p(`M${x} ${y-24*s} q5 6 0 9 q-5 -3 0 -9Z`,AC.gold):''),
+ truck:(x,y,s,f)=>AK.r(x-30*s,y-20*s,44*s,18*s,f||AC.red,3)+AK.r(x+14*s,y-16*s,16*s,14*s,f||AC.red,3)+AK.r(x+17*s,y-14*s,9*s,6*s,AC.sky,1)+AK.l(x-28*s,y-24*s,x+8*s,y-28*s,AC.cream,3)+AK.l(x-28*s,y-24*s,x-28*s,y-20*s,AC.cream,2)+AK.c(x-20*s,y-1*s,5*s,AC.dark)+AK.c(x+20*s,y-1*s,5*s,AC.dark)+AK.c(x+22*s,y-23*s,3.5*s,AC.sky),
+ siren:(x,y,s)=>AK.p(`M${x-7*s} ${y} Q${x} ${y-14*s} ${x+7*s} ${y}Z`,AC.red)+AK.p(`M${x-12*s} ${y-12*s} l-5 -4 M${x+12*s} ${y-12*s} l5 -4 M${x} ${y-18*s} l0 -5`,null),
+ cauldron:(x,y,s,f)=>AK.p(`M${x-20*s} ${y-16*s} Q${x-22*s} ${y+4*s} ${x} ${y+4*s} Q${x+22*s} ${y+4*s} ${x+20*s} ${y-16*s}Z`,AC.dark)+AK.e(x,y-16*s,21*s,5*s,f||AC.green)+AK.c(x-8*s,y-20*s,3*s,f||AC.green)+AK.c(x+6*s,y-23*s,2.4*s,f||AC.green),
+ swan:(x,y,s,f)=>AK.p(`M${x-18*s} ${y} Q${x-14*s} ${y-14*s} ${x+6*s} ${y-10*s} Q${x+2*s} ${y-22*s} ${x+8*s} ${y-30*s} Q${x+14*s} ${y-34*s} ${x+16*s} ${y-28*s} L${x+21*s} ${y-27*s} L${x+15*s} ${y-25*s} Q${x+10*s} ${y-20*s} ${x+14*s} ${y-10*s} Q${x+20*s} ${y} ${x-18*s} ${y}Z`,f||AC.cream),
+ wighead:(x,y,s,hair)=>AK.p(`M${x-8*s} ${y} L${x+8*s} ${y} L${x+5*s} ${y-8*s} L${x-5*s} ${y-8*s}Z`,AC.grey)+AK.e(x,y-18*s,9*s,11*s,AC.cream)+AK.p(`M${x-11*s} ${y-12*s} Q${x-14*s} ${y-34*s} ${x} ${y-32*s} Q${x+14*s} ${y-34*s} ${x+11*s} ${y-12*s} Q${x+12*s} ${y-2*s} ${x+15*s} ${y} Q${x+4*s} ${y-6*s} ${x+6*s} ${y-22*s} Q${x} ${y-26*s} ${x-6*s} ${y-22*s} Q${x-4*s} ${y-6*s} ${x-15*s} ${y} Q${x-12*s} ${y-2*s} ${x-11*s} ${y-12*s}Z`,hair||AC.pink),
+ lipstick:(x,y,s,f)=>AK.r(x-5*s,y-12*s,10*s,12*s,AC.gold,2)+AK.p(`M${x-4*s} ${y-12*s} L${x-4*s} ${y-20*s} L${x+4*s} ${y-25*s} L${x+4*s} ${y-12*s}Z`,f||AC.red),
+ mirror:(x,y,w,h,f)=>AK.e(x,y,w/2+4,h/2+4,AC.gold)+AK.e(x,y,w/2,h/2,f||'#d8f0ff')+[0,1,2,3,4,5].map(i=>{const a=Math.PI*(i/5)+Math.PI;return `<circle cx="${(x+Math.cos(a)*(w/2+4)).toFixed(1)}" cy="${(y+Math.sin(a)*(h/2+4)).toFixed(1)}" r="2.4" fill="#fff8c8" stroke="#1d1028" stroke-width="1.2"/>`}).join(''),
+ pole:(x,y,h)=>AK.r(x-2.5,y-h,5,h,'#e8e8f0',2)+AK.e(x,y,10,3,AC.grey),
+ jar:(x,y,s,f,label)=>AK.p(`M${x-12*s} ${y-26*s} L${x+12*s} ${y-26*s} L${x+14*s} ${y} L${x-14*s} ${y}Z`,f||'rgba(255,255,255,.45)')+AK.r(x-13*s,y-31*s,26*s,6*s,AC.gold,2)+(label?AK.t(x,y-10*s,7*s,label):''),
+ coupe:(x,y,s,lvl)=>AK.p(`M${x-12*s} ${y-22*s} Q${x} ${y-8*s} ${x+12*s} ${y-22*s}Z`,lvl?AC.gold:AC.cream)+AK.l(x,y-15*s,x,y-3*s)+AK.l(x-6*s,y-2*s,x+6*s,y-2*s),
+ ufo:(x,y,s)=>AK.e(x,y-6*s,10*s,8*s,'rgba(180,255,220,.7)')+AK.e(x,y,22*s,7*s,AC.grey)+[-12,0,12].map(d=>AK.c(x+d*s,y+1*s,1.8*s,AC.gold)).join(''),
+ alien:(x,y,s)=>AK.e(x,y-14*s,9*s,11*s,AC.green)+AK.e(x-4*s,y-15*s,3*s,4.5*s,AC.plum)+AK.e(x+4*s,y-15*s,3*s,4.5*s,AC.plum)+AK.l(x-4*s,y-25*s,x-7*s,y-31*s)+AK.l(x+4*s,y-25*s,x+7*s,y-31*s)+AK.r(x-5*s,y-4*s,10*s,8*s,AC.green,3),
+ foot:(x,y,s)=>AK.e(x,y,9*s,14*s,AC.coral)+[-7,-2,3,8].map((d,i)=>AK.c(x+d*s,y-16*s+Math.abs(d)*.3*s,2.6*s,AC.coral)).join(''),
+ shark:(x,y,s)=>AK.p(`M${x-16*s} ${y} Q${x-2*s} ${y-6*s} ${x+2*s} ${y-22*s} Q${x+6*s} ${y-6*s} ${x+16*s} ${y}Z`,AC.grey)+AK.p(`M${x-26*s} ${y+1*s} q6 -4 12 0 q6 4 12 0 q6 -4 12 0 q6 4 12 0 q6 -4 12 0`,null),
+ cone:(x,y,s,f)=>AK.p(`M${x-9*s} ${y-12*s} L${x} ${y+10*s} L${x+9*s} ${y-12*s}Z`,AC.gold)+AK.c(x,y-16*s,9*s,f||AC.pink),
+ umb:(x,y,s,f)=>AK.p(`M${x-24*s} ${y} Q${x-24*s} ${y-24*s} ${x} ${y-26*s} Q${x+24*s} ${y-24*s} ${x+24*s} ${y} Q${x+16*s} ${y-6*s} ${x+8*s} ${y} Q${x} ${y-6*s} ${x-8*s} ${y} Q${x-16*s} ${y-6*s} ${x-24*s} ${y}Z`,f||AC.lilac)+AK.p(`M${x} ${y-2*s} L${x} ${y+22*s} q0 5 -5 5`,null),
+ orb:(x,y,s,txt)=>AK.c(x,y,14*s,'rgba(210,180,255,.75)')+AK.p(`M${x-12*s} ${y+18*s} L${x+12*s} ${y+18*s} L${x+8*s} ${y+11*s} L${x-8*s} ${y+11*s}Z`,AC.gold)+(txt?AK.t(x,y+4*s,10*s,txt):''),
+ magnet:(x,y,s,f)=>AK.p(`M${x-12*s} ${y-14*s} L${x-12*s} ${y+2*s} Q${x-12*s} ${y+14*s} ${x} ${y+14*s} Q${x+12*s} ${y+14*s} ${x+12*s} ${y+2*s} L${x+12*s} ${y-14*s} L${x+5*s} ${y-14*s} L${x+5*s} ${y+2*s} Q${x+5*s} ${y+7*s} ${x} ${y+7*s} Q${x-5*s} ${y+7*s} ${x-5*s} ${y+2*s} L${x-5*s} ${y-14*s}Z`,f||AC.red)+AK.r(x-12*s,y-18*s,7*s,5*s,AC.cream,1)+AK.r(x+5*s,y-18*s,7*s,5*s,AC.cream,1),
+ pointe:(x,y,s,f)=>AK.p(`M${x-14*s} ${y} Q${x-16*s} ${y-8*s} ${x-6*s} ${y-9*s} L${x+12*s} ${y-4*s} Q${x+16*s} ${y-2*s} ${x+12*s} ${y} Z`,f||AC.pink)+AK.p(`M${x-6*s} ${y-9*s} q-4 -14 6 -20 M${x+2*s} ${y-6*s} q8 -12 -2 -22`,null),
+ phone:(x,y,s,txt)=>AK.r(x-10*s,y-18*s,20*s,36*s,AC.dark,4)+AK.r(x-8*s,y-14*s,16*s,26*s,AC.sky,2)+(txt?AK.t(x,y+2*s,8*s,txt):''),
+ cam:(x,y,s)=>AK.r(x-16*s,y-10*s,32*s,22*s,AC.dark,4)+AK.r(x-6*s,y-14*s,12*s,5*s,AC.dark,2)+AK.c(x,y+1*s,8*s,AC.sky)+AK.c(x,y+1*s,4*s,AC.plum)+AK.c(x+11*s,y-5*s,2*s,AC.red),
+ clock:(x,y,r,h,m)=>AK.c(x,y,r,AC.cream)+AK.l(x,y,x+Math.cos(h)*r*.5,y+Math.sin(h)*r*.5,AC.plum,3)+AK.l(x,y,x+Math.cos(m)*r*.8,y+Math.sin(m)*r*.8,AC.plum,2),
+ flower:(x,y,s,f)=>AK.l(x,y,x,y-18*s,AC.green,3)+[0,1,2,3,4].map(i=>{const a=i*Math.PI*2/5;return AK.c(x+Math.cos(a)*5*s,y-22*s+Math.sin(a)*5*s,4*s,f||AC.pink)}).join('')+AK.c(x,y-22*s,3.5*s,AC.gold),
+ plant:(x,y,s)=>AK.p(`M${x} ${y} Q${x-2*s} ${y-12*s} ${x} ${y-20*s}`,null)+AK.e(x-6*s,y-14*s,6*s,3*s,AC.green)+AK.e(x+6*s,y-18*s,6*s,3*s,AC.green),
+ gavel:(x,y,s)=>`<g transform="rotate(-30 ${x} ${y})">${AK.r(x-12*s,y-6*s,24*s,12*s,AC.coral,3)}${AK.r(x-2*s,y+6*s,4*s,22*s,AC.dark,2)}</g>`,
+ brain:(x,y,s,f)=>AK.e(x,y,16*s,12*s,f||AC.pink)+AK.p(`M${x-10*s} ${y-2*s} q4 -6 8 0 q4 -6 8 0 M${x-6*s} ${y+5*s} q4 -5 8 0 q4 -5 6 0 M${x} ${y-12*s} L${x} ${y+12*s}`,null),
+ spray:(x,y,s)=>AK.r(x-7*s,y-12*s,14*s,20*s,AC.pink,4)+AK.r(x-3*s,y-18*s,6*s,6*s,AC.gold,1)+[0,1,2].map(i=>`<circle cx="${x+12*s+i*6*s}" cy="${y-16*s+i*1.5*s}" r="${(2.6-i*.6)*s}" fill="#fff" opacity=".8"/>`).join(''),
+ yoyo:(x,y,s,f,sx,sy)=>AK.l(sx,sy,x,y,AC.plum,1.6)+AK.c(x,y,8*s,f||AC.pink)+AK.c(x,y,3*s,AC.cream),
+ bus:(x,y,s)=>AK.r(x-26*s,y-18*s,52*s,20*s,AC.gold,5)+[-18,-6,6].map(d=>AK.r(x+d*s,y-15*s,9*s,8*s,AC.sky,1)).join('')+AK.c(x-15*s,y+2*s,5*s,AC.dark)+AK.c(x+15*s,y+2*s,5*s,AC.dark),
+ hourglass:(x,y,s)=>AK.r(x-12*s,y-24*s,24*s,4*s,AC.coral,1)+AK.r(x-12*s,y+20*s,24*s,4*s,AC.coral,1)+AK.p(`M${x-9*s} ${y-20*s} L${x+9*s} ${y-20*s} L${x+1.5*s} ${y} L${x+9*s} ${y+20*s} L${x-9*s} ${y+20*s} L${x-1.5*s} ${y}Z`,'rgba(255,255,255,.6)')+AK.p(`M${x-6*s} ${y+20*s} L${x+6*s} ${y+20*s} L${x} ${y+12*s}Z`,AC.gold),
+ spot:(x,y,w)=>`<path d="M${x-4} 0 L${x+4} 0 L${x+w/2} ${y} L${x-w/2} ${y}Z" fill="#fff" opacity=".22"/>`,
+ ribbon:(x,y,w,txt,f)=>AK.p(`M${x-w/2-8} ${y-6} L${x-w/2} ${y-6} L${x-w/2} ${y+6} L${x-w/2-8} ${y+6} L${x-w/2-4} ${y}Z`,AC.coral)+AK.p(`M${x+w/2+8} ${y-6} L${x+w/2} ${y-6} L${x+w/2} ${y+6} L${x+w/2+8} ${y+6} L${x+w/2+4} ${y}Z`,AC.coral)+AK.r(x-w/2,y-8,w,16,f||AC.red,2)+AK.t(x,y+4,9,txt,AC.cream)});
+/* captions that match the new scenes (used wherever the picture's caption shows) */
+const DPC={};
 const DPA={};
 /* COLOR PSYCHOLOGY MOODS: [top, mid, deep, glow, hue]
    danger = errors, threats, biases (alarm red/magenta = arousal, "watch out")
@@ -22095,6 +22134,125 @@ Object.assign(DPA,{
 'Novelty effect':()=>AK.r(40,24,40,70,AC.dark,8)+AK.r(44,30,32,56,AC.sky,4)+AK.spark(30,30,8,AC.gold)+AK.spark(92,40,6,AC.gold)+AK.arr(86,72,104,96,AC.red)+AK.tag(60,108,'shiny, then fades',AC.gold,8),
 'Internal vs. external tradeoff':()=>AK.l(14,78,106,58,AC.plum,5)+AK.p('M54 74 L60 92 L66 74Z',AC.gold)+AK.lock(28,62,10)+AK.c(94,46,10,AC.sky)+AK.p('M88 42 q6 4 4 10',AC.green)+AK.tag(60,108,'control ↔ real life',AC.gold,8)
 });
+
+/* v266 scene redraw A: every picture is a tiny story that IS the hook (threats, designs, Type I/II, sens/spec, which test, reliability types, validity evidence) */
+Object.assign(DPC,{
+'History':'A TV news alert bursts onto the club\'s stage mid-show, and every dancer in the study freezes at once.',
+'Maturation':'A dancer walks in as a teen and walks out with gray hair. Nobody coached her. The clock did it.',
+'Testing':'Nina\'s first performance (the pretest) is a dress rehearsal. The second one is better just because she did it once.',
+'Instrumentation':'The judge is falling asleep. Her score paddle droops from a 9 to a 6. The dancer didn\'t change. The judge did.',
+'Statistical regression':'Two yo-yos: one flung to the ceiling, one dropped to the floor. Both snap back to the middle on their own.',
+'Selection bias':'Regina hand-picks the Plastics for the "treatment" table before the study even starts.',
+'Attrition':'The unhappy dancers sneak out the back exit with their bags. Only the smiling ones are left for the final survey.',
+'Diffusion of treatment':'A cloud of the secret perfume drifts under the door into the control group\'s dressing room.',
+'True experiment':'A dice-rolling robot sorts girls into two tables, then a hand turns the dial for only one table.',
+'Quasi-experiment':'Two whole homerooms glued to their desks. You can\'t shuffle them, so the dice gets a big X.',
+'Correlational design':'Two girls walk in perfect step with matching shopping bags. Together? Yes. One caused the other? No idea.',
+'Single-case design':'One girl alone on a stage. The spotlight goes OFF, ON, OFF: baseline, treatment, back to baseline.',
+'Pretest-posttest control group':'Before-and-after makeover photos, but the bottom girl got no makeover. She\'s the control.',
+'Solomon four-group':'Four lunch tables. Two got the pretest quiz, two didn\'t, so you can see if the quiz itself changed them.',
+'Cross-sectional':'One class photo on one day: a kid, a teen, a mom and a grandma, all side by side.',
+'Longitudinal':'A filmstrip of the SAME girl at 10, 20, 40 and 70.',
+'Type I error':'A fire truck screams up to a birthday cake with one tiny candle. FALSE ALARM.',
+'Type II error':'The guard snores while the wedding cake is on fire behind him. MISSED IT.',
+'Alpha (α)':'Before the party starts, the alpha bride posts the rule on the door: only a .05 chance of a false alarm.',
+'Beta (β)':'A bridesmaid in a blindfold walks right past the real bouquet. Beta = the chance you MISS it.',
+'Power':'A bridesmaid with a charged battery for a heart catches the bouquet every time. Power = 1 − β.',
+'Null hypothesis':'An empty wedding dress on a hanger labeled H₀: "nobody\'s in here." You\'re trying to prove otherwise.',
+'p-value':'A pair of dice rolls a .03 and slides under the .05 line. Reject the null!',
+'Sensitivity':'A bloodhound sniffs out EVERY fake ID in the line. Nobody who has it slips past.',
+'Specificity':'A bouncer waves every real ID through without hassle. Nobody healthy gets falsely flagged.',
+'True positive':'McLovin\'s fake ID, caught in the scanner\'s red beam. Has it, flagged.',
+'False positive':'A real, very confused dad gets carded and stamped FAKE. Healthy, but flagged.',
+'False negative':'A fake ID slides right under the scanner and out the door. Has it, missed.',
+'True negative':'A real ID gets a green light and a wave. Healthy, cleared.',
+'Base rate':'A jar of 100 jellybeans with only 2 green ones. When it\'s rare, even good tests throw false alarms.',
+'Independent-samples t-test':'Two separate teams on a seesaw: lizard people vs. humans. Two groups, compare the means.',
+'Paired-samples t-test':'The same agent before and after the memory wipe, connected by a loop arrow. Same person, twice.',
+'One-way ANOVA':'A trident with three prongs, each skewering a different group. One handle (one IV), 3+ groups.',
+'Factorial ANOVA':'Two dials, therapy and age, plugged into one machine. The spark where they cross is the interaction.',
+'Chi-square':'A conspiracy tally board: tick marks under ALIENS and BIGFOOT. Counts in categories.',
+'Pearson r':'Two UFOs flying up together in a tight diagonal line. A relationship between two number scores.',
+'Regression':'A crystal ball sitting on the end of a scatterplot line, showing the NEXT dot.',
+'Nonparametric test':'A lumpy, lopsided rock refuses to fit under the bell-curve cake cover.',
+'Test-retest reliability':'The same foundation swatched on Monday and again on Friday. Identical shade both days.',
+'Alternate-forms reliability':'Two different lipstick tubes, Form A and Form B, leave identical kisses.',
+'Split-half reliability':'A wig cut straight down the middle. Both halves still look like the same style.',
+'Internal consistency':'Every lash on the strip points the exact same direction.',
+'Inter-rater reliability':'Two judges at the makeup competition hold up the exact same score: 9 and 9.',
+'Standard error of measurement (SEM)':'One lipstick kiss, redone five times, lands a little left, right, up or down. That wiggle is the SEM.',
+'Confidence band':'A pink ribbon wrapped around the score: thin ribbon = 68% sure, wide ribbon = 95% sure.',
+'Reliability coefficient':'A glitter .80 trophy on the vanity. .80 or higher = dependable.',
+'Content validity':'A test that is a whole bookshelf: one book for EVERY chapter, nothing left out.',
+'Face validity':'A wig on a mannequin that looks real from across the room. Up close? No proof.',
+'Criterion-related validity':'The test stands back-to-back with a real-life trophy to see if they measure up.',
+'Concurrent validity':'Two clocks showing the exact same minute: the new test and the doctor\'s diagnosis, same day.',
+'Predictive validity':'A crystal ball showing next year\'s report card: today\'s score predicts tomorrow.',
+'Construct validity':'A giant umbrella labeled "THE TRAIT." Every other kind of validity stands underneath it.',
+'Convergent validity':'Two anxiety-test magnets SNAP together. Same trait, high correlation.',
+'Discriminant validity':'A magnet refuses to stick to a banana. Unrelated trait, low correlation.'});
+Object.assign(DPA,{
+/* ---------- threats to internal validity ---------- */
+'History':()=>AK.r(14,14,92,44,AC.dark,4)+AK.r(18,18,84,36,AC.sky,2)+AK.r(18,40,84,12,AC.red,0)+AK.t(60,50,9,'BREAKING NEWS',AC.cream)+AK.bolt(30,30,10)+AK.t(70,32,8,'⚡ STORM')+AK.pole(24,110,40)+AK.gal(48,110,.62,AC.pink,'shock')+AK.gal(72,110,.62,AC.lilac,'shock')+AK.gal(96,110,.62,AC.sky,'shock')+AK.tag(60,66,'hits EVERYONE',AC.gold,8),
+'Maturation':()=>AK.gal(22,108,.55,AC.pink)+AK.hourglass(60,66,1)+AK.gal(98,108,.8,AC.pink,'stand','#d8d8e8')+AK.arr(34,98,46,98)+AK.arr(74,98,86,98)+AK.plant(60,110,.6)+AK.tag(60,18,'time did it',AC.mint),
+'Testing':()=>AK.spot(30,100,40)+AK.spot(90,100,40)+AK.gal(30,96,.6,AC.cream,'stand')+AK.gal(90,96,.6,AC.cream,'up')+AK.tag(30,20,'1st',AC.cream,9)+AK.tag(90,20,'2nd ✨',AC.gold,9)+AK.star(104,40,6)+AK.arr(44,60,74,60)+AK.t(60,112,8,'the pretest itself changed her'),
+'Instrumentation':()=>AK.gal(34,108,.85,AC.lilac,'sleep')+AK.zz(46,46)+AK.r(64,30,30,24,AC.cream,3)+AK.t(79,48,18,'9',AC.green)+AK.arr(79,58,79,68)+AK.r(64,70,30,24,AC.cream,3)+AK.t(79,88,18,'6',AC.red)+AK.tag(60,18,'the JUDGE changed',AC.gold,8),
+'Statistical regression':()=>AK.r(6,8,108,6,AC.dark,1)+AK.r(6,106,108,6,AC.dark,1)+AK.l(6,60,114,60,AC.gold,3)+AK.t(108,56,7,'MEAN')+AK.yoyo(36,22,1,AC.pink,36,60)+AK.arr(36,32,36,52,AC.plum)+AK.yoyo(84,98,1,AC.sky,84,60)+AK.arr(84,88,84,68,AC.plum)+AK.tag(60,86,'snap back',AC.cream,8),
+'Selection bias':()=>AK.r(8,64,50,30,AC.gold,6)+AK.r(64,64,50,30,AC.grey,6)+AK.gal(20,62,.45,AC.pink)+AK.gal(34,62,.45,AC.pink)+AK.gal(48,62,.45,AC.pink)+AK.crown(34,24,7)+AK.gal(78,62,.42,AC.cream)+AK.gal(98,62,.42,AC.cream)+AK.gal(60,48,.6,AC.pink,'point')+AK.tag(60,108,'rigged from the START',AC.gold,8),
+'Attrition':()=>AK.r(8,96,104,8,AC.dark,1)+AK.door(78,34,30,62,AC.coral,1)+AK.gal(24,96,.55,AC.pink,'up')+AK.gal(44,96,.55,AC.lilac,'up')+AK.gal(94,96,.5,AC.grey,'walk')+AK.r(98,74,10,8,AC.dark,2)+AK.arr(106,60,118,60,AC.red)+AK.tag(34,22,'only the happy stay',AC.gold,8),
+'Diffusion of treatment':()=>AK.r(56,14,8,96,AC.grey,2)+AK.r(58,92,4,18,AC.dark,0)+AK.spray(24,70,1.1)+AK.p('M36 98 q8 -6 16 0 q8 6 16 0 q8 -6 16 0 q8 6 16 0',AC.pink)+AK.gal(92,98,.55,AC.cream,'shock')+AK.heart(98,42,6)+AK.tag(24,24,'TREATED',AC.mint,8)+AK.tag(92,24,'control',AC.cream,8),
+/* ---------- research designs ---------- */
+'True experiment':()=>AK.r(42,16,36,30,AC.grey,6)+AK.c(52,28,4,AC.sky)+AK.c(68,28,4,AC.sky)+AK.dice(60,56,18,AC.cream)+AK.r(8,76,44,24,AC.pink,6)+AK.r(68,76,44,24,AC.sky,6)+AK.dial(90,62,10,-.8)+AK.t(30,92,8,'TABLE A')+AK.t(90,92,8,'TABLE B')+AK.tag(60,112,'random + YOU change it',AC.gold,8),
+'Quasi-experiment':()=>AK.r(8,50,46,40,AC.coral,4)+AK.r(66,50,46,40,AC.sky,4)+[[18,62],[32,62],[44,62],[18,78],[32,78],[44,78]].map(([x,y])=>AK.r(x-4,y,8,6,AC.dark,1)+AK.r(x+58,y,8,6,AC.dark,1)).join('')+AK.dice(60,26,20)+AK.xx(60,26,12)+AK.tag(60,106,'groups already made',AC.gold,8),
+'Correlational design':()=>AK.gal(40,104,.75,AC.pink,'walk')+AK.gal(78,104,.75,AC.lilac,'walk')+AK.r(48,72,12,14,AC.gold,2)+AK.r(86,72,12,14,AC.gold,2)+AK.p('M24 40 L44 32 L64 26 L94 16',null)+AK.dots([[24,40],[44,32],[64,26],[94,16]],AC.mint)+AK.t(100,48,22,'?',AC.gold)+AK.tag(40,56,'in step',AC.mint,8),
+'Single-case design':()=>AK.spot(60,96,50)+AK.gal(60,92,.7,AC.pink,'up')+['OFF','ON','OFF'].map((t,i)=>AK.r(10+i*36,98,28,16,i===1?AC.gold:AC.dark,3)+AK.t(24+i*36,110,8,t,i===1?AC.plum:AC.cream)).join('')+AK.tag(60,16,'ONE person · A-B-A',AC.mint,8),
+'Pretest-posttest control group':()=>AK.r(8,16,48,40,AC.cream,3)+AK.r(64,16,48,40,AC.cream,3)+AK.gal(32,52,.42,AC.grey)+AK.gal(88,52,.42,AC.pink,'up')+AK.star(104,24,5)+AK.r(8,64,48,40,AC.cream,3)+AK.r(64,64,48,40,AC.cream,3)+AK.gal(32,100,.42,AC.grey)+AK.gal(88,100,.42,AC.grey)+AK.t(32,14,7,'BEFORE')+AK.t(88,14,7,'AFTER')+AK.tag(60,112,'bottom = control',AC.gold,8),
+'Solomon four-group':()=>[[10,16,1,AC.pink],[64,16,1,AC.sky],[10,64,0,AC.pink],[64,64,0,AC.sky]].map(([x,y,pre,f])=>AK.r(x,y,46,40,f,8)+(pre?AK.doc(x+28,y+4,14,16,'',AC.cream):'')+AK.gal(x+16,y+36,.38,AC.cream)).join('')+AK.tag(60,60,'2 quizzed · 2 not',AC.gold,8),
+'Cross-sectional':()=>AK.r(6,18,108,86,AC.cream,6)+AK.r(10,22,100,78,'#bfe8ff',3)+AK.gal(26,96,.4,AC.pink)+AK.gal(46,96,.58,AC.lilac)+AK.gal(70,96,.75,AC.sky)+AK.gal(94,96,.78,AC.coral,'stand','#d8d8e8')+AK.cam(98,14,.6)+AK.tag(46,112,'ONE day, all ages',AC.gold,8),
+'Longitudinal':()=>AK.film(4,28,112,60)+AK.gal(20,80,.38,AC.pink)+AK.gal(46,80,.5,AC.pink)+AK.gal(74,80,.55,AC.pink)+AK.gal(100,80,.55,AC.pink,'stand','#d8d8e8')+['10','20','40','70'].map((t,i)=>AK.t(20+i*27,100,8,t,AC.cream)).join('')+AK.tag(60,18,'SAME girl, years',AC.mint),
+/* ---------- Type I / II ---------- */
+'Type I error':()=>AK.truck(46,92,1.1,AC.red)+AK.siren(46,58,.8)+AK.cake(94,104,.8)+AK.candle(94,84,.8,1)+AK.tag(60,18,'FALSE ALARM',AC.gold,10)+AK.t(94,62,8,'just 1 candle'),
+'Type II error':()=>AK.cake(84,104,1.3,AC.pink)+AK.candle(78,72,.8,1)+AK.p('M70 60 q-8 -16 4 -30 q2 12 8 8 q8 14 -2 22Z',AC.coral)+AK.p('M90 64 q-6 -12 4 -24 q2 10 6 6 q6 12 -2 18Z',AC.gold)+AK.gal(30,108,.85,AC.sky,'sleep')+AK.zz(38,46)+AK.tag(60,16,'MISSED it',AC.gold),
+'Alpha (α)':()=>AK.door(40,20,44,84,AC.coral)+AK.r(46,34,32,30,AC.cream,3)+AK.t(62,52,18,'α',AC.pink)+AK.t(62,62,8,'= .05')+AK.c(78,66,3,AC.gold)+AK.gal(100,108,.6,AC.cream,'point')+AK.tag(40,14,'rule set BEFORE',AC.gold,8),
+'Beta (β)':()=>AK.gal(42,106,.85,AC.lilac,'walk')+AK.r(34,72,17,5,AC.plum,2)+AK.flower(96,104,1,AC.pink)+AK.flower(104,108,.8,AC.cream)+AK.t(70,40,26,'β',AC.sky)+AK.tag(60,16,'walked right past it',AC.gold,8),
+'Power':()=>AK.gal(58,104,.95,AC.mint,'up')+AK.r(48,58,20,12,AC.green,2)+AK.bolt(58,64,5)+AK.flower(58,26,.8,AC.pink)+AK.flower(64,24,.7,AC.cream)+AK.tag(60,112,'catches it: 1 − β',AC.gold,8),
+'Null hypothesis':()=>AK.l(60,8,60,18)+AK.p('M42 24 Q60 12 78 24',null)+AK.p('M46 24 L74 24 L90 104 L30 104Z',AC.cream)+AK.p('M46 24 Q60 40 74 24',null)+AK.t(60,72,20,'H₀')+AK.tag(60,112,'"nobody\'s in here"',AC.gold,8),
+'p-value':()=>AK.dice(36,40,30,AC.cream,'.03')+AK.dice(80,46,22,AC.pink)+AK.l(8,80,112,80,AC.red,3)+AK.t(100,76,8,'.05')+AK.arr(36,58,36,92,AC.green)+AK.tag(60,108,'under .05 → reject',AC.gold,8),
+/* ---------- sensitivity / specificity ---------- */
+'Sensitivity':()=>AK.e(40,86,24,14,AC.coral)+AK.c(60,66,12,AC.coral)+AK.e(68,66,5,4,AC.plum)+AK.p('M50 56 q-6 -12 2 -14',AC.coral)+AK.card(74,26,40,26,AC.coral,'FAKE')+AK.card(78,56,36,24,AC.coral,'FAKE')+AK.check(104,22,6)+AK.tag(40,22,'sniffs out ALL',AC.gold,8),
+'Specificity':()=>AK.gal(30,106,.9,AC.dark,'point')+AK.card(60,30,48,30,AC.mint,'REAL')+AK.card(66,66,44,28,AC.mint,'REAL')+AK.c(104,24,6,AC.green)+AK.tag(60,112,'no false alarms',AC.gold,8),
+'True positive':()=>AK.r(10,60,100,14,AC.grey,3)+AK.card(34,26,52,34,AC.coral,'HAS IT')+AK.p('M14 66 L106 66',null)+`<rect x="10" y="62" width="100" height="6" fill="#ff4a5a" opacity=".7"/>`+AK.check(86,30,8)+AK.tag(60,100,'has it · flagged',AC.cream,8),
+'False positive':()=>AK.gal(34,108,.9,AC.sky,'shock')+AK.t(30,46,14,'?!',AC.gold)+AK.card(60,30,50,32,AC.mint,'REAL')+`<g transform="rotate(-14 86 46)">${AK.r(66,40,40,14,'none',2)}${AK.t(86,51,10,'FAKE',AC.red)}</g>`+AK.tag(76,80,'healthy · flagged',AC.cream,8),
+'False negative':()=>AK.r(40,18,8,86,AC.grey,2)+AK.r(40,58,60,8,AC.grey,2)+AK.card(56,76,40,26,AC.coral,'FAKE')+AK.arr(98,90,114,90,AC.red)+AK.gal(20,104,.7,AC.cream,'sleep')+AK.tag(70,30,'slipped through',AC.gold,8),
+'True negative':()=>AK.c(30,40,14,AC.green)+AK.c(30,40,6,'#dfffe6')+AK.card(52,34,56,34,AC.mint,'REAL')+AK.gal(80,106,.6,AC.pink,'walk')+AK.tag(40,96,'healthy · cleared',AC.cream,8),
+'Base rate':()=>AK.jar(60,108,2.3,'rgba(255,255,255,.4)')+AK.dots([[44,64],[56,72],[68,62],[78,76],[48,84],[60,92],[72,88],[82,96],[42,98],[54,102],[66,100],[50,74],[64,80],[76,66],[46,90]],AC.pink)+AK.dots([[58,84],[74,98]],AC.green)+AK.tag(60,26,'only 2 of 100',AC.gold),
+/* ---------- which test ---------- */
+'Independent-samples t-test':()=>AK.l(10,86,110,72,AC.plum,4)+AK.p('M56 82 L60 98 L64 82Z',AC.gold)+AK.alien(24,82,.8)+AK.alien(40,80,.8)+AK.gal(80,76,.5,AC.pink)+AK.gal(96,74,.5,AC.pink)+AK.tag(32,24,'group 1',AC.cream,8)+AK.tag(88,24,'group 2',AC.cream,8)+AK.t(60,112,10,'two separate groups'),
+'Paired-samples t-test':()=>AK.gal(30,100,.8,AC.grey)+AK.gal(90,100,.8,AC.mint,'up')+AK.p('M34 34 Q60 6 86 34',null)+AK.arr(82,30,88,36)+AK.p('M86 42 Q60 66 34 42',null)+AK.tag(30,112,'before',AC.cream,8)+AK.tag(90,112,'after',AC.cream,8)+AK.tag(60,50,'SAME person',AC.gold,8),
+'One-way ANOVA':()=>AK.r(56,10,8,50,AC.gold,2)+AK.p('M30 58 L30 34 M60 58 L60 30 M90 58 L90 34 M30 58 L90 58',null)+AK.p('M26 34 L30 24 L34 34Z',AC.gold)+AK.p('M56 30 L60 20 L64 30Z',AC.gold)+AK.p('M86 34 L90 24 L94 34Z',AC.gold)+AK.gal(30,104,.5,AC.pink)+AK.gal(60,104,.5,AC.sky)+AK.gal(90,104,.5,AC.mint)+AK.tag(60,72,'1 IV · 3+ groups',AC.cream,8),
+'Factorial ANOVA':()=>AK.r(30,46,60,44,AC.grey,8)+AK.dial(44,36,10,-1,AC.pink)+AK.dial(76,36,10,-2,AC.sky)+AK.t(44,22,7,'therapy')+AK.t(76,22,7,'age')+AK.star(60,68,10)+AK.bolt(60,68,6,AC.cream)+AK.tag(60,108,'the interaction',AC.gold,8),
+'Chi-square':()=>AK.r(8,24,104,70,'#e8d8b8',4)+AK.ufo(32,44,.6)+AK.foot(88,46,.6)+AK.t(32,78,14,'||||| ||')+AK.t(88,78,14,'||||')+AK.l(60,28,60,90,AC.red,1.5)+AK.t(60,112,18,'χ²',AC.pink),
+'Pearson r':()=>AK.l(14,104,14,14)+AK.l(14,104,110,104)+[[28,90],[46,74],[64,58],[82,42],[100,26]].map(([x,y])=>AK.ufo(x,y,.38)).join('')+AK.tag(38,22,'r = +.85',AC.gold),
+'Regression':()=>AK.dots([[16,96],[28,88],[40,80],[52,72]],AC.pink)+AK.l(10,100,70,60)+AK.p('M70 60 L84 50','none')+`<path d="M70 60 L84 50" stroke="#fff" stroke-width="2" stroke-dasharray="3 3"/>`+AK.orb(94,42,1,'next')+AK.tag(36,24,'PREDICT',AC.gold),
+'Nonparametric test':()=>AK.p('M14 96 Q14 46 60 46 Q106 46 106 96Z','rgba(255,255,255,.35)')+AK.p('M44 96 Q30 80 46 70 Q56 56 74 66 Q92 62 84 84 Q90 96 76 96Z',AC.grey)+AK.t(60,30,20,'✋',AC.gold)+AK.tag(60,112,'won\'t fit the bell',AC.gold,8),
+/* ---------- reliability types ---------- */
+'Test-retest reliability':()=>AK.r(8,26,48,58,AC.cream,4)+AK.r(64,26,48,58,AC.cream,4)+AK.t(32,40,9,'MONDAY')+AK.t(88,40,9,'FRIDAY')+AK.p('M20 62 Q32 52 44 62 Q32 72 20 62Z','#d89a74')+AK.p('M76 62 Q88 52 100 62 Q88 72 76 62Z','#d89a74')+AK.t(60,64,16,'=')+AK.tag(60,104,'same shade, both days',AC.gold,8),
+'Alternate-forms reliability':()=>AK.lipstick(36,84,1.4,AC.red)+AK.lipstick(84,84,1.4,AC.red)+AK.tag(36,100,'Form A',AC.cream,8)+AK.tag(84,100,'Form B',AC.cream,8)+AK.p('M48 30 q6 -6 12 0 q6 -6 12 0 q-6 10 -12 12 q-6 -2 -12 -12Z',AC.red)+AK.t(60,18,8,'same kiss'),
+'Split-half reliability':()=>AK.wighead(60,104,1.6,AC.lilac)+AK.l(60,10,60,80,AC.red,2.5)+AK.p('M50 8 l20 10 M70 8 l-20 10',null)+AK.tag(30,30,'odd',AC.cream,8)+AK.tag(92,30,'even',AC.cream,8)+AK.tag(60,112,'+ Spearman-Brown',AC.gold,8),
+'Internal consistency':()=>AK.e(60,84,46,12,AC.dark)+AK.e(60,50,30,16,AC.cream)+AK.c(60,50,10,AC.sky)+AK.c(60,50,4,AC.plum)+Array.from({length:13},(z,i)=>AK.l(30+i*5,64,26+i*5,82,AC.plum,2)).join('')+AK.tag(60,18,'all items agree · α',AC.gold,8),
+'Inter-rater reliability':()=>AK.gal(28,106,.75,AC.pink)+AK.gal(92,106,.75,AC.sky)+AK.r(10,26,36,30,AC.cream,3)+AK.r(74,26,36,30,AC.cream,3)+AK.l(28,56,28,72)+AK.l(92,56,92,72)+AK.t(28,50,22,'9')+AK.t(92,50,22,'9')+AK.t(60,46,14,'=')+AK.tag(60,14,'judges AGREE',AC.gold,8),
+'Standard error of measurement (SEM)':()=>AK.c(60,58,30,'rgba(255,255,255,.4)')+[[60,58],[50,50],[70,62],[56,68],[68,48]].map(([x,y],i)=>`<path d="M${x-7} ${y} q3.5 -4 7 0 q3.5 -4 7 0 q-3.5 6 -7 7 q-3.5 -1 -7 -7Z" fill="#ff4a5a" opacity="${i?0.55:1}" stroke="#1d1028" stroke-width="1.2"/>`).join('')+AK.tag(60,104,'the wiggle',AC.gold),
+'Confidence band':()=>AK.ribbon(60,40,40,'68%',AC.pink)+AK.ribbon(60,78,76,'95%',AC.red)+AK.c(60,60,5,AC.gold)+AK.tag(60,104,'±1 SEM · ±2 SEM',AC.cream,8),
+'Reliability coefficient':()=>AK.p('M40 30 L80 30 L76 58 Q60 70 44 58Z',AC.gold)+AK.r(52,66,16,12,AC.gold,2)+AK.r(42,78,36,8,AC.coral,2)+AK.t(60,50,14,'.80')+AK.spark(30,30,6)+AK.spark(92,44,5)+AK.tag(60,104,'.80+ = dependable',AC.mint,8),
+/* ---------- validity evidence ---------- */
+'Content validity':()=>AK.r(8,92,104,6,'#8a5a3a',1)+[0,1,2,3,4,5].map(i=>AK.r(12+i*16,48-(i%2)*6,13,44+(i%2)*6,[AC.pink,AC.sky,AC.gold,AC.lilac,AC.coral,AC.mint][i],2)+AK.t(18.5+i*16,82,7,'Ch'+(i+1))).join('')+AK.check(104,30,7)+AK.tag(52,22,'every chapter',AC.gold,8),
+'Face validity':()=>AK.wighead(40,104,1.5,AC.gold)+AK.mag(88,52,14)+AK.t(88,56,14,'?')+AK.tag(40,24,'looks real…',AC.cream,8)+AK.tag(88,96,'no proof',AC.red,8),
+'Criterion-related validity':()=>AK.doc(14,30,40,64,'TEST')+AK.p('M70 36 L100 36 L96 60 Q85 70 74 60Z',AC.gold)+AK.r(80,68,10,12,AC.gold,2)+AK.r(72,80,26,8,AC.coral,2)+AK.l(54,36,70,36,AC.red,2)+AK.t(62,30,8,'↔')+AK.tag(60,108,'vs. real life',AC.mint,8),
+'Concurrent validity':()=>AK.clock(34,52,22,-1.57,-.5)+AK.clock(86,52,22,-1.57,-.5)+AK.t(60,56,16,'=')+AK.tag(34,92,'new test',AC.cream,8)+AK.tag(86,92,'diagnosis',AC.cream,8)+AK.tag(60,16,'SAME time',AC.gold),
+'Predictive validity':()=>AK.orb(60,52,1.8)+AK.r(46,40,28,22,AC.cream,2)+AK.t(60,50,7,'NEXT YR')+AK.t(60,59,9,'A+',AC.green)+AK.tag(60,104,'predicts tomorrow',AC.gold,8),
+'Construct validity':()=>AK.umb(60,50,1.9,AC.lilac)+AK.t(60,40,8,'THE TRAIT',AC.cream)+AK.gal(40,108,.45,AC.pink)+AK.gal(60,108,.45,AC.gold)+AK.gal(80,108,.45,AC.sky)+AK.tag(60,14,'the big umbrella',AC.gold,8),
+'Convergent validity':()=>AK.magnet(38,60,1.2,AC.red)+AK.magnet(82,60,1.2,AC.sky)+AK.heart(60,44,7)+AK.spark(60,72,6,AC.gold)+AK.tag(38,100,'anxiety A',AC.cream,8)+AK.tag(82,100,'anxiety B',AC.cream,8)+AK.tag(60,16,'SNAP: high r',AC.gold),
+'Discriminant validity':()=>AK.magnet(38,60,1.2,AC.red)+AK.p('M74 44 Q100 50 102 86 Q92 60 74 54Z',AC.gold)+AK.p('M74 44 l-2 -6',null)+AK.xx(60,60,7)+AK.tag(60,16,'no stick: low r',AC.cream,8)+AK.t(88,104,8,'unrelated')});
 
 /* v262 Learn It Deep · themed picture + memory cue for every term. The SAME picture is used everywhere the term appears
    (palace, gallery, zodiac back, ladder, recall, explainer cards). Key = exact term. [ [center, orbit1, orbit2], cue ] */
