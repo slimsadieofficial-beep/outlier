@@ -373,7 +373,7 @@ details.say{margin-top:8px;border:1px dashed rgba(214,51,108,.6);border-radius:1
 <div id="settings" class="ov" hidden>
   <div class="jtop"><h2>Settings</h2><button class="btn" id="sSkip">Skip this room</button><button class="btn" id="sClose">Done</button></div>
   <div id="slist"></div>
-  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 263</span></div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 264</span></div>
 </div>
 <div id="rotate" class="ov" hidden>
   <svg viewBox="0 0 48 48"><rect x="15" y="6" width="18" height="36" rx="3"/><path d="M22 37h4"/></svg>
@@ -21714,7 +21714,7 @@ const dpE=s=>typeof shEsc==='function'?shEsc(String(s)):String(s).replace(/[&<>"
 const dpSh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const dpV=p=>(typeof DPV!=='undefined'&&DPV[p[0]])||null;
 const dpHue=t=>{let h=0;for(const c of String(t))h=(h*31+c.charCodeAt(0))%360;return h};
-const dpPic=(p,sz)=>{const v=dpV(p),e=v?v[0]:[p[2]];return `<div class="dpPic" style="--h:${dpHue(p[0])};--s:${sz||1}"><span class="a">${e[0]}</span>${e[1]?`<span class="b">${e[1]}</span>`:''}${e[2]?`<span class="c">${e[2]}</span>`:''}</div>`};
+const dpPic=(p,sz)=>{const art=typeof dpArt==='function'?dpArt(p[0]):'';if(art)return `<div class="dpPic" style="--h:${dpHue(p[0])};--s:${sz||1}">${art}</div>`;const v=dpV(p),e=v?v[0]:[p[2]];return `<div class="dpPic" style="--h:${dpHue(p[0])};--s:${sz||1}"><span class="a">${e[0]}</span>${e[1]?`<span class="b">${e[1]}</span>`:''}${e[2]?`<span class="c">${e[2]}</span>`:''}</div>`};
 const dpPicTxt=p=>{const v=dpV(p);return v?v[0].join(''):p[2]};
 const dpCue=p=>{const v=dpV(p);return v&&v[1]?`<div class="dpCue">💡 <b>Memory cue:</b> ${dpE(v[1])}</div>`:''};
 const dpS=k=>{const DB=shDB();DB.deep=DB.deep||{};return DB.deep[k]=DB.deep[k]||{m:{},lad:{s:0,c:0},pv:0}};
@@ -21731,12 +21731,12 @@ function dpBtns(k){if(!DEEP[k])return '';dpCss();const S=dpS(k),p=dpPct(k);const
 function dpRound(ctx,o){/* o:{title,items:[{q,pic,ans,opts,why}],guess,timer,onEnd(pct,clean)} */
  const{el,wrap}=ctx;let i=0,ok=0,clean=0,tmr=null;const N=o.items.length;
  const show=()=>{clearInterval(tmr);const it=o.items[i];let gs=false;const opts=dpSh(it.opts);
-  el.innerHTML=wrap(`<div class="dpWrap"><p style="opacity:.7;margin:0">${o.title} · ${i+1}/${N}</p><div class="dpProg"><i style="width:${i/N*100}%"></i></div>${it.pic?`<div class="dpBig">${it.pic}</div>`:''}<h3 style="line-height:1.45">${dpE(it.q)}</h3>${o.timer?`<div class="dpProg" style="height:5px"><i id="dpT" style="width:100%;background:#ff7ac8;transition:width .1s linear"></i></div>`:''}<div id="dpO">${opts.map(t=>`<button class="dpOpt" data-t="${dpE(t)}">${dpE(t)}</button>`).join('')}</div>${o.guess?`<button class="dpChip" id="dpG" style="margin-top:6px">🎲 I'm guessing</button><small style="opacity:.65;margin-left:6px">A right guess doesn't count toward passing.</small>`:''}<div id="dpW"></div></div>`)+`<div class="bar"><button class="btn" id="dpX">✕ Back</button><span></span></div>`;
+  el.innerHTML=wrap(`<div class="dpWrap"><p style="opacity:.7;margin:0">${o.title} · ${i+1}/${N}</p><div class="dpProg"><i style="width:${i/N*100}%"></i></div>${it.pic?`<div class="dpBig">${it.pic}</div>`:''}<h3 style="line-height:1.45">${dpE(it.q)}</h3>${o.timer?`<div class="dpProg" style="height:5px"><i id="dpT" style="width:100%;background:#ff7ac8;transition:width .1s linear"></i></div>`:''}<div id="dpO">${opts.map((t,ix)=>`<button class="dpOpt" data-ix="${ix}">${it.html?it.html(t):dpE(t)}</button>`).join('')}</div>${o.guess?`<button class="dpChip" id="dpG" style="margin-top:6px">🎲 I'm guessing</button><small style="opacity:.65;margin-left:6px">A right guess doesn't count toward passing.</small>`:''}<div id="dpW"></div></div>`)+`<div class="bar"><button class="btn" id="dpX">✕ Back</button><span></span></div>`;
   el.querySelector('#dpX').onclick=()=>{clearInterval(tmr);ctx.back()};const g=el.querySelector('#dpG');if(g)g.onclick=()=>{gs=!gs;g.classList.toggle('on',gs)};
-  const pick=t=>{clearInterval(tmr);const right=t===it.ans;if(right)ok++;if(right&&!gs)clean++;el.querySelectorAll('.dpOpt').forEach(b=>{b.disabled=true;if(b.textContent===it.ans)b.classList.add('ok');else if(b.textContent===t)b.classList.add('no')});try{sfx(right?'right':'rattle')}catch(e){}
+  const pick=ix=>{clearInterval(tmr);const t=ix>=0?opts[ix]:null;const right=t===it.ans;if(right)ok++;if(right&&!gs)clean++;el.querySelectorAll('.dpOpt').forEach(b=>{b.disabled=true;const v=opts[+b.dataset.ix];if(v===it.ans)b.classList.add('ok');else if(+b.dataset.ix===ix)b.classList.add('no')});try{sfx(right?'right':'rattle')}catch(e){}
    el.querySelector('#dpW').innerHTML=`<div class="dpWhy">${right?(gs?'🎲 Right, but it was a guess. It won\'t count toward passing.':'✅ Yes!'):'❌ It\'s <b>'+dpE(it.ans)+'</b>.'} ${dpE(it.why||'')}</div><div style="text-align:right;margin-top:8px"><button class="btn main" id="dpN">${i<N-1?'Next →':'Finish ✓'}</button></div>`;el.querySelector('#dpN').onclick=()=>{i++;if(i<N)show();else o.onEnd(Math.round(ok/N*100),Math.round(clean/N*100))}};
-  el.querySelectorAll('.dpOpt').forEach(b=>b.onclick=()=>pick(b.textContent));
-  if(o.timer){const T0=performance.now();tmr=setInterval(()=>{const p=1-(performance.now()-T0)/(o.timer*1000);const t=el.querySelector('#dpT');if(t)t.style.width=Math.max(0,p*100)+'%';if(p<=0)pick('__timeout__')},100)}};show()}
+  el.querySelectorAll('.dpOpt').forEach(b=>b.onclick=()=>pick(+b.dataset.ix));
+  if(o.timer){const T0=performance.now();tmr=setInterval(()=>{const p=1-(performance.now()-T0)/(o.timer*1000);const t=el.querySelector('#dpT');if(t)t.style.width=Math.max(0,p*100)+'%';if(p<=0)pick(-1)},100)}};show()}
 function dpChipRound(ctx,o){/* o:{title,items:[{q,pic,right:[...],dec:[...],why}],onEnd(pct)} : pick ALL the right chips, no fewer, no extras */
  const{el,wrap}=ctx;let i=0,sc=0;const N=o.items.length;
  const show=()=>{const it=o.items[i];const chips=dpSh(it.right.concat(it.dec));const on=new Set();
@@ -21755,7 +21755,7 @@ function dpCaseItems(T,lim){return dpSh(T.cases).slice(0,lim||99).map(([s,a,w])=
 /* ---------- modes ---------- */
 function dpOpen(k,mode,el,wrap,back){dpCss();const T=DEEP[k],ctx={el,wrap,back:()=>back()},again=()=>dpOpen(k,mode,el,wrap,back);{const mi=DP_MODES.findIndex(m=>m[0]===mode),nm=DP_MODES[mi+1];if(nm&&mode!=='ladder')ctx.next=[()=>dpOpen(k,nm[0],el,wrap,back),DP_NUM[mi+1]+' '+(nm[0]==='build'?dpBuildName(k):nm[1])]}
  const fin=(name,p,ex)=>{dpRec(k,mode,p);dpResult(ctx,name,p,ex,again)};
- if(mode==='gallery'){const items=dpSh(T.parts).flatMap(p=>[{q:`🖼️ "${p[3]}" Which term is this picture?`,pic:dpPic(p),ans:p[0],opts:dpOptsFor(T,p[0]),why:p[1]}]).concat(dpSh(T.parts).map(p=>{const others=dpSh(T.parts.filter(x=>x!==p)).slice(0,3);return{q:`Which picture goes with "${p[0]}"?`,ans:dpPicTxt(p)+'  '+p[3],opts:others.map(x=>dpPicTxt(x)+'  '+x[3]).concat([dpPicTxt(p)+'  '+p[3]]),why:p[1]}}));
+ if(mode==='gallery'){const items=dpSh(T.parts).flatMap(p=>[{q:`🖼️ "${p[3]}" Which term is this picture?`,pic:dpPic(p),ans:p[0],opts:dpOptsFor(T,p[0]),why:p[1]}]).concat(dpSh(T.parts).map(p=>{const others=dpSh(T.parts.filter(x=>x!==p)).slice(0,3);return{q:`Which picture goes with "${p[0]}"?`,ans:p[0],opts:others.map(x=>x[0]).concat([p[0]]),html:t=>{const pp=T.parts.find(x=>x[0]===t);return `<span style="display:flex;align-items:center;gap:12px">${dpPic(pp,.62)}<span style="font:italic 700 14px/1.35 Georgia">${dpE(pp[3])}</span></span>`},why:p[1]}}));
   if(!dpS(k).m.gallery){/* first visit: show the gallery before testing */let j=0;const walk=()=>{const p=T.parts[j];el.innerHTML=wrap(`<div class="dpWrap"><p style="opacity:.7">🖼️ The Bizarre Gallery · ${j+1}/${T.parts.length} · look first, then you'll be tested</p><div class="dpCard" style="text-align:center">${dpPic(p,1.25)}<h2 style="margin:10px 0 6px">${dpE(p[0])}</h2><p style="font:italic 700 17px/1.4 Georgia">"${dpE(p[3])}"</p><p style="opacity:.85">${dpE(p[1])}</p>${dpCue(p)}</div></div>`)+`<div class="bar"><button class="btn" id="dpX">✕ Back</button><button class="btn main" id="dpN">${j<T.parts.length-1?'Next picture →':'Test me ▶'}</button></div>`;el.querySelector('#dpX').onclick=ctx.back;el.querySelector('#dpN').onclick=()=>{j++;if(j<T.parts.length)walk();else dpRound(ctx,{title:'🖼️ Bizarre Gallery',items,guess:true,onEnd:p=>fin('🖼️ Bizarre Gallery',p)})}};walk();return}
   return dpRound(ctx,{title:'🖼️ Bizarre Gallery',items,guess:true,onEnd:p=>fin('🖼️ Bizarre Gallery',p)})}
  if(mode==='zodiac'){const deck=T.parts;let j=0;const S=dpS(k);S.zc=S.zc||{};
@@ -21822,7 +21822,251 @@ function dpLadder(k,T,ctx,again){const{el,wrap}=ctx,S=dpS(k),L=S.lad;const today
   return dpRound(ctx,{title:name,guess:true,timer:15,items:mix,onEnd:(a,c)=>pass(i,c)})};
  menu()}
 /* new topics get a normal Struggle Lab box built from their deep data (pairs, speed sort, explainer) */
-function dpAddTopic(k,T){DEEP[k]=T;if(typeof LAB==='undefined'||LAB[k])return;const tw=T.twins[0];LAB[k]={title:T.title,ic:T.ic,qt:T.qt||[],pairs:T.parts.map(p=>[p[0],p[1]]),sort:{a:tw[0],b:tw[1],items:T.twins.filter(t=>t[0]===tw[0]&&t[1]===tw[1]).flatMap(t=>t[3]).map(([s,w])=>[s,w])},explain:T.parts.map(p=>[dpPicTxt(p),p[0]+': '+p[1]+(dpV(p)&&dpV(p)[1]?'  💡 '+dpV(p)[1]:'')])}}
+function dpAddTopic(k,T){DEEP[k]=T;if(typeof LAB==='undefined'||LAB[k])return;const tw=T.twins[0];LAB[k]={title:T.title,ic:T.ic,qt:T.qt||[],pairs:T.parts.map(p=>[p[0],p[1]]),sort:{a:tw[0],b:tw[1],items:T.twins.filter(t=>t[0]===tw[0]&&t[1]===tw[1]).flatMap(t=>t[3]).map(([s,w])=>[s,w])},explain:T.parts.map(p=>[(typeof DPA!=='undefined'&&DPA[p[0]])?dpPic(p,.9):dpPicTxt(p),p[0]+': '+p[1]+(dpV(p)&&dpV(p)[1]?'  💡 '+dpV(p)[1]:'')])}}
+
+/* v264 · LEARN IT DEEP ART KIT: one hand-drawn sticker illustration per term (SVG, original art, no copyrighted characters).
+   Same style everywhere: thick plum outlines, flat candy colors, white sticker labels. DPA[term] = () => svg body (viewBox 0 0 120 120).
+   dpPic() uses DPA when a term has art, so the SAME picture shows in the palace, gallery, zodiac, ladder, matching and games. */
+const AO='stroke="#1d1028" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"';
+const AC={pink:'#ff7ac8',mint:'#7affc8',gold:'#ffd24a',sky:'#7ac8ff',lilac:'#b89aff',coral:'#ff8a6a',cream:'#fff8f0',plum:'#1d1028',red:'#ff4a5a',green:'#4ad88a',grey:'#a8a0b8',skin:'#e8b48a',skin2:'#9a6a4a',dark:'#3a2a4a'};
+const AK={
+ r:(x,y,w,h,f,rx)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx||4}" fill="${f}" ${AO}/>`,
+ c:(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${AO}/>`,
+ e:(x,y,rx,ry,f)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}" ${AO}/>`,
+ p:(d,f)=>`<path d="${d}" fill="${f||'none'}" ${AO}/>`,
+ l:(x1,y1,x2,y2,col,w)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col||AC.plum}" stroke-width="${w||2.4}" stroke-linecap="round"/>`,
+ t:(x,y,s,txt,col,anchor)=>`<text x="${x}" y="${y}" font-family="Karla,Arial,sans-serif" font-weight="900" font-size="${s}" fill="${col||AC.plum}" text-anchor="${anchor||'middle'}">${txt}</text>`,
+ tag:(x,y,txt,f,s)=>{s=s||9;const L=String(txt).length;s=Math.min(s,96/(L*.6));let w=Math.max(18,L*s*.6+8);y=Math.max(s+4,Math.min(108,y));x=Math.max(w/2+8,Math.min(112-w/2,x));return `<rect x="${x-w/2}" y="${y-s}" width="${w}" height="${s*1.55}" rx="${s*.7}" fill="${f||AC.cream}" ${AO}/>`+AK.t(x,y+s*.28,s,txt)},
+ arr:(x1,y1,x2,y2,col)=>{const a=Math.atan2(y2-y1,x2-x1),h=6;return AK.l(x1,y1,x2,y2,col,3)+`<path d="M${x2} ${y2} L${x2-h*Math.cos(a-.5)} ${y2-h*Math.sin(a-.5)} M${x2} ${y2} L${x2-h*Math.cos(a+.5)} ${y2-h*Math.sin(a+.5)}" stroke="${col||AC.plum}" stroke-width="3" stroke-linecap="round" fill="none"/>`},
+ star:(x,y,r,f)=>{let d='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;d+=(i?'L':'M')+(x+Math.cos(a)*rr).toFixed(1)+' '+(y+Math.sin(a)*rr).toFixed(1)}return AK.p(d+'Z',f||AC.gold)},
+ spark:(x,y,s,f)=>`<path d="M${x} ${y-s} Q${x} ${y} ${x+s} ${y} Q${x} ${y} ${x} ${y+s} Q${x} ${y} ${x-s} ${y} Q${x} ${y} ${x} ${y-s}Z" fill="${f||AC.cream}"/>`,
+ /* a stylized dancer/woman figure, poses: stand, up, shock, trip, sleep, point, walk */
+ gal:(x,y,s,dress,pose,hair)=>{s=s||1;const H=hair||AC.plum,k=v=>v*s;let arms='';const sh=y-k(26);
+  if(pose==='up')arms=AK.l(x-k(5),sh,x-k(14),sh-k(14))+AK.l(x+k(5),sh,x+k(14),sh-k(14));else if(pose==='shock')arms=AK.l(x-k(5),sh,x-k(15),sh-k(8))+AK.l(x+k(5),sh,x+k(15),sh-k(8));else if(pose==='point')arms=AK.l(x-k(5),sh,x-k(10),sh+k(10))+AK.l(x+k(5),sh,x+k(18),sh-k(4));else arms=AK.l(x-k(5),sh,x-k(10),sh+k(11))+AK.l(x+k(5),sh,x+k(10),sh+k(11));
+  const legs=pose==='walk'?AK.l(x-k(3),y-k(6),x-k(8),y)+AK.l(x+k(3),y-k(6),x+k(7),y):AK.l(x-k(3),y-k(6),x-k(4),y)+AK.l(x+k(3),y-k(6),x+k(4),y);
+  const face=pose==='sleep'?AK.l(x-k(3),y-k(36),x-k(1),y-k(36),AC.plum,1.6)+AK.l(x+k(1),y-k(36),x+k(3),y-k(36),AC.plum,1.6):pose==='shock'?`<circle cx="${x}" cy="${y-k(33)}" r="${k(1.6)}" fill="${AC.plum}"/>`:'';
+  const g=`<g>${legs}${AK.p(`M${x-k(5)} ${sh} L${x+k(5)} ${sh} L${x+k(10)} ${y-k(5)} L${x-k(10)} ${y-k(5)}Z`,dress||AC.pink)}${arms}${AK.c(x,y-k(36),k(7),AC.skin)}${AK.p(`M${x-k(7)} ${y-k(37)} Q${x} ${y-k(48)} ${x+k(7)} ${y-k(37)}`,H)}${AK.c(x+k(5),y-k(44),k(3.5),H)}${face}</g>`;
+  return pose==='trip'?`<g transform="rotate(70 ${x} ${y})">${g}</g>`:g},
+ bell:(x,y,w,h,f,skew)=>{let d=`M${x} ${y}`;for(let i=0;i<=24;i++){const u=i/24,z=(u-.5)*6+(skew||0)*(u-.5)*(u-.5)*4,yy=y-h*Math.exp(-z*z/2);d+=` L${(x+u*w).toFixed(1)} ${yy.toFixed(1)}`}return AK.p(d+` L${x+w} ${y}Z`,f||AC.mint)},
+ skew:(x,y,w,h,f,dir)=>{const N=30,fn=u=>Math.pow(u,1.5)*Math.exp(-6*u);let mx=0;for(let i=0;i<=N;i++)mx=Math.max(mx,fn(i/N));let d=`M${x} ${y}`;for(let i=0;i<=N;i++){const v=i/N,u=dir<0?1-v:v;d+=` L${(x+v*w).toFixed(1)} ${(y-h*fn(u)/mx).toFixed(1)}`}return AK.p(d+` L${x+w} ${y}Z`,f||AC.mint)},
+ bars:(x,y,hs,w,f,hl)=>hs.map((h,i)=>AK.r(x+i*(w+3),y-h,w,h,i===hl?AC.gold:(f||AC.sky),2)).join(''),
+ dots:(pts,f)=>pts.map(([a,b])=>`<circle cx="${a}" cy="${b}" r="3.2" fill="${f||AC.pink}" stroke="#1d1028" stroke-width="1.6"/>`).join(''),
+ doc:(x,y,w,h,title,f)=>AK.r(x,y,w,h,f||AC.cream,3)+(title?AK.t(x+w/2,y+12,9,title):'')+[0,1,2].map(i=>AK.l(x+6,y+19+i*7,x+w-6,y+19+i*7,AC.grey,2)).join(''),
+ dice:(x,y,s,f,txt)=>AK.r(x-s/2,y-s/2,s,s,f||AC.cream,s*.2)+(txt?AK.t(x,y+s*.13,s*.36,txt):[[-.22,-.22],[.22,.22],[0,0]].map(([a,b])=>`<circle cx="${x+a*s}" cy="${y+b*s}" r="${s*.07}" fill="#1d1028"/>`).join('')),
+ door:(x,y,w,h,f,open)=>AK.r(x,y,w,h,AC.dark,3)+(open?AK.p(`M${x} ${y} L${x+w*.55} ${y+6} L${x+w*.55} ${y+h-2} L${x} ${y+h}Z`,f||AC.coral):AK.r(x+2,y+2,w-4,h-4,f||AC.coral,3)),
+ heart:(x,y,s,f)=>AK.p(`M${x} ${y+s*.9} C${x-s*1.4} ${y} ${x-s*.7} ${y-s*.9} ${x} ${y-s*.2} C${x+s*.7} ${y-s*.9} ${x+s*1.4} ${y} ${x} ${y+s*.9}Z`,f||AC.pink),
+ bolt:(x,y,s,f)=>AK.p(`M${x} ${y-s} L${x-s*.5} ${y+s*.1} L${x} ${y+s*.1} L${x-s*.3} ${y+s} L${x+s*.55} ${y-s*.15} L${x+s*.05} ${y-s*.15}Z`,f||AC.gold),
+ scale:(x,y,tilt,lf,rf)=>{const t=tilt||0;return AK.l(x,y,x,y-34)+AK.p(`M${x-10} ${y} L${x+10} ${y}`)+`<g transform="rotate(${t} ${x} ${y-34})">${AK.l(x-28,y-34,x+28,y-34)}${AK.p(`M${x-38} ${y-20} Q${x-28} ${y-10} ${x-18} ${y-20}Z`,lf||AC.cream)}${AK.l(x-28,y-34,x-36,y-20,AC.plum,1.5)}${AK.l(x-28,y-34,x-20,y-20,AC.plum,1.5)}${AK.p(`M${x+18} ${y-20} Q${x+28} ${y-10} ${x+38} ${y-20}Z`,rf||AC.cream)}${AK.l(x+28,y-34,x+20,y-20,AC.plum,1.5)}${AK.l(x+28,y-34,x+36,y-20,AC.plum,1.5)}</g>`+AK.c(x,y-34,3,AC.gold)},
+ mag:(x,y,r,f)=>AK.l(x+r*.7,y+r*.7,x+r*1.6,y+r*1.6,AC.plum,5)+AK.c(x,y,r,f||'rgba(255,255,255,.55)'),
+ cloud:(x,y,s,f)=>AK.p(`M${x-s} ${y+s*.4} Q${x-s*1.3} ${y-s*.3} ${x-s*.5} ${y-s*.4} Q${x-s*.2} ${y-s} ${x+s*.4} ${y-s*.6} Q${x+s*1.2} ${y-s*.7} ${x+s*1.1} ${y+s*.1} Q${x+s*1.4} ${y+s*.5} ${x+s} ${y+s*.5}Z`,f||AC.cream),
+ zz:(x,y)=>AK.t(x,y,10,'z')+AK.t(x+7,y-8,13,'z')+AK.t(x+15,y-18,16,'Z'),
+ bulb:(x,y,s)=>AK.c(x,y,s,AC.gold)+AK.r(x-s*.45,y+s*.8,s*.9,s*.6,AC.grey,2),
+ lock:(x,y,s)=>AK.p(`M${x-s*.5} ${y} L${x-s*.5} ${y-s*.5} Q${x} ${y-s*1.2} ${x+s*.5} ${y-s*.5} L${x+s*.5} ${y}`)+AK.r(x-s*.75,y,s*1.5,s*1.1,AC.gold,3)+AK.c(x,y+s*.5,s*.15,AC.plum),
+ cup:(x,y,s,f,lvl)=>AK.p(`M${x-s} ${y-s*1.2} L${x+s} ${y-s*1.2} L${x+s*.75} ${y+s*.8} L${x-s*.75} ${y+s*.8}Z`,AC.cream)+(lvl?AK.p(`M${x-s*.88} ${y-s*.4} L${x+s*.88} ${y-s*.4} L${x+s*.75} ${y+s*.8} L${x-s*.75} ${y+s*.8}Z`,f||AC.pink):''),
+ dial:(x,y,r,ang,f)=>AK.c(x,y,r,f||AC.lilac)+AK.l(x,y,x+Math.cos(ang)*r*.8,y+Math.sin(ang)*r*.8,AC.plum,4)+AK.c(x,y,r*.2,AC.gold),
+ ruler:(x,y,w,f,rot)=>`<g transform="rotate(${rot||0} ${x+w/2} ${y+6})">${AK.r(x,y,w,12,f||AC.gold,2)}${Array.from({length:Math.floor(w/8)},(z,i)=>AK.l(x+4+i*8,y,x+4+i*8,y+(i%2?4:7),AC.plum,1.5)).join('')}</g>`,
+ film:(x,y,w,h)=>AK.r(x,y,w,h,AC.dark,3)+Array.from({length:Math.floor(w/10)},(z,i)=>AK.r(x+3+i*10,y+2,5,4,AC.cream,1)+AK.r(x+3+i*10,y+h-6,5,4,AC.cream,1)).join(''),
+ frame:(x,y,w,h,f)=>AK.r(x,y,w,h,f||AC.cream,3),
+ crown:(x,y,s,f)=>AK.p(`M${x-s} ${y+s*.5} L${x-s} ${y-s*.4} L${x-s*.5} ${y} L${x} ${y-s*.7} L${x+s*.5} ${y} L${x+s} ${y-s*.4} L${x+s} ${y+s*.5}Z`,f||AC.gold),
+ card:(x,y,w,h,f,txt,col)=>AK.r(x,y,w,h,f||AC.cream,4)+AK.c(x+w*.28,y+h*.42,h*.18,AC.skin)+[0,1].map(i=>AK.l(x+w*.52,y+h*(.35+i*.18),x+w*.88,y+h*(.35+i*.18),AC.grey,2)).join('')+(txt?AK.t(x+w/2,y+h*.9,8,txt,col):''),
+ check:(x,y,s,col)=>`<path d="M${x-s} ${y} L${x-s*.3} ${y+s*.7} L${x+s} ${y-s*.8}" stroke="${col||AC.green}" stroke-width="${s*.55}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+ xx:(x,y,s,col)=>AK.l(x-s,y-s,x+s,y+s,col||AC.red,s*.55)+AK.l(x+s,y-s,x-s,y+s,col||AC.red,s*.55),
+ bubble:(x,y,w,h,txt,s)=>AK.p(`M${x} ${y} h${w} v${h} h-${w*.6} l-6 7 v-7 h-${w*.4}Z`,AC.cream)+AK.t(x+w/2,y+h*.68,s||9,txt)};
+const DPA={};
+const dpArt=(term)=>{const f=DPA[term];if(!f)return '';try{return `<svg viewBox="0 0 120 120" width="100%" height="100%" style="position:absolute;inset:0">${f()}</svg>`}catch(e){return ''}};
+
+/* v264 art batch 1: threats to internal validity, designs, Type I/II, sensitivity/specificity, IV/DV, which test, descriptive stats */
+Object.assign(DPA,{
+/* ---- threats to internal validity (backstage at the club) ---- */
+'History':()=>AK.r(14,30,62,50,AC.cream,3)+AK.t(45,44,11,'BREAKING')+AK.l(20,52,70,52,AC.grey)+AK.l(20,60,62,60,AC.grey)+AK.l(20,68,66,68,AC.grey)+AK.bolt(92,34,16)+AK.gal(92,108,.75,AC.pink,'shock')+AK.gal(30,110,.5,AC.lilac,'shock')+AK.tag(60,18,'hits EVERYONE',AC.gold),
+'Maturation':()=>AK.p('M48 30 L72 30 L62 50 L72 70 L48 70 L58 50Z',AC.cream)+AK.p('M52 64 L68 64 L66 70 L54 70Z',AC.gold)+AK.gal(24,108,.55,AC.pink)+AK.arr(38,96,72,96)+AK.gal(94,108,.75,AC.lilac,'stand','#c8c8d8')+AK.p('M60 90 Q58 80 60 76',AC.green)+AK.e(55,79,5,3,AC.green)+AK.tag(60,18,'time did it',AC.mint),
+'Testing':()=>AK.doc(10,34,36,46,'PRE')+AK.arr(50,57,68,57)+AK.doc(72,34,36,46,'POST',AC.mint)+AK.check(90,64,7)+AK.bulb(28,20,7)+AK.tag(60,104,'pretest = practice',AC.gold),
+'Instrumentation':()=>AK.ruler(12,40,70,AC.gold,-14)+AK.p('M78 30 q8 8 0 16',AC.sky)+AK.r(66,62,30,30,AC.cream,3)+AK.t(81,84,18,'9',AC.green)+AK.arr(81,96,81,104)+AK.r(66,98,30,18,AC.cream,3)+AK.t(81,112,13,'6',AC.red)+AK.gal(30,110,.55,AC.coral,'stand')+AK.tag(34,22,'tool changed',AC.gold),
+'Statistical regression':()=>AK.l(10,60,110,60,AC.mint,3)+AK.t(100,56,8,'mean')+AK.c(30,24,8,AC.pink)+AK.l(30,32,30,52,AC.plum,1.8)+AK.arr(30,32,30,54)+AK.c(80,98,8,AC.sky)+AK.l(80,90,80,68,AC.plum,1.8)+AK.arr(80,90,80,66)+AK.tag(30,12,'top',AC.cream,8)+AK.tag(80,114,'bottom',AC.cream,8)+AK.t(58,76,9,'snap back'),
+'Selection bias':()=>AK.r(8,58,48,40,AC.gold,6)+AK.r(64,58,48,40,AC.grey,6)+AK.crown(20,52,7)+AK.crown(42,52,7)+AK.gal(20,96,.45,AC.pink)+AK.gal(42,96,.45,AC.pink)+AK.gal(78,96,.45,AC.cream)+AK.gal(100,96,.45,AC.cream)+AK.c(60,24,6,AC.red)+AK.c(70,22,6,AC.red)+AK.p('M60 18 Q64 8 72 10 M70 16 Q70 10 72 10',null)+AK.tag(60,112,'unequal from the START',AC.cream,8),
+'Attrition':()=>AK.door(70,28,30,70,AC.coral,1)+AK.gal(30,98,.55,AC.pink)+AK.gal(50,98,.55,AC.lilac)+AK.gal(92,98,.5,AC.sky,'walk')+AK.arr(98,70,114,70)+AK.tag(40,22,'12 → 5 left',AC.gold),
+'Diffusion of treatment':()=>AK.r(56,20,8,92,AC.grey,2)+AK.r(18,52,18,30,AC.pink,4)+AK.r(22,44,10,8,AC.gold,2)+AK.p('M40 60 q10 -8 20 0 q10 8 20 0 q8 -6 16 0',null)+AK.p('M40 70 q12 -8 24 0 q10 8 22 0',null)+AK.gal(96,108,.5,AC.cream,'shock')+AK.tag(28,104,'TREATED',AC.mint,8)+AK.tag(92,24,'control',AC.cream,8),
+/* ---- research designs (cafeteria) ---- */
+'True experiment':()=>AK.dice(30,40,26,AC.cream)+AK.dial(84,40,18,-0.6)+AK.r(16,72,40,34,AC.pink,6)+AK.r(66,72,40,34,AC.sky,6)+AK.t(36,94,9,'GROUP A')+AK.t(86,94,9,'GROUP B')+AK.tag(60,116,'random + you change it',AC.gold,8),
+'Quasi-experiment':()=>AK.r(10,50,44,40,AC.coral,4)+AK.r(66,50,44,40,AC.sky,4)+AK.t(32,74,9,'ROOM 1')+AK.t(88,74,9,'ROOM 2')+AK.dice(60,24,22,AC.cream)+AK.xx(60,24,12)+AK.tag(60,106,'already-made groups',AC.gold,8),
+'Correlational design':()=>AK.p('M14 92 L40 70 L64 58 L96 30',null)+AK.p('M14 104 L40 84 L64 72 L96 46','none')+AK.c(96,30,5,AC.pink)+AK.c(96,46,5,AC.sky)+AK.e(52,40,9,6,'none')+AK.e(64,40,9,6,'none')+AK.tag(60,16,'move together',AC.mint)+AK.tag(40,112,'cause? 🤷',AC.cream,8),
+'Single-case design':()=>AK.gal(60,64,.8,AC.pink)+AK.r(10,82,30,24,AC.grey,3)+AK.r(45,82,30,24,AC.gold,3)+AK.r(80,82,30,24,AC.grey,3)+AK.t(25,98,13,'A')+AK.t(60,98,13,'B')+AK.t(95,98,13,'A')+AK.tag(60,16,'ONE person',AC.mint),
+'Pretest-posttest control group':()=>AK.r(8,26,50,36,AC.cream,4)+AK.r(62,26,50,36,AC.cream,4)+AK.t(33,22,9,'BEFORE')+AK.t(87,22,9,'AFTER')+AK.gal(33,60,.4,AC.grey)+AK.gal(87,60,.4,AC.pink,'up')+AK.r(8,70,50,36,AC.cream,4)+AK.r(62,70,50,36,AC.cream,4)+AK.gal(33,104,.4,AC.grey)+AK.gal(87,104,.4,AC.grey)+AK.tag(60,116,'control: no makeover',AC.gold,8),
+'Solomon four-group':()=>[[8,22,1],[62,22,1],[8,66,0],[62,66,0]].map(([x,y,pre],i)=>AK.r(x,y,50,40,[AC.pink,AC.sky,AC.pink,AC.sky][i],5)+(pre?AK.tag(x+25,y+14,'PRE',AC.gold,8):AK.tag(x+25,y+14,'no pre',AC.cream,8))+AK.t(x+25,y+32,9,i%2?'control':'treat')).join('')+AK.t(60,116,10,'4 GROUPS'),
+'Cross-sectional':()=>AK.r(8,22,104,76,AC.cream,6)+AK.gal(26,90,.45,AC.pink)+AK.gal(46,90,.6,AC.lilac)+AK.gal(68,90,.75,AC.sky)+AK.gal(92,90,.85,AC.coral,'stand','#c8c8d8')+AK.c(98,32,5,AC.red)+AK.tag(60,112,'ages 8 · 12 · 30 · 70, ONE day',AC.gold,8),
+'Longitudinal':()=>AK.film(6,30,108,56)+AK.gal(24,80,.42,AC.pink)+AK.gal(50,80,.5,AC.pink)+AK.gal(76,80,.55,AC.pink)+AK.gal(100,80,.55,AC.pink,'stand','#c8c8d8')+AK.arr(14,100,106,100)+AK.tag(60,18,'SAME person, years',AC.mint),
+/* ---- Type I / II (bridal shop) ---- */
+'Type I error':()=>AK.c(60,40,20,AC.red)+AK.c(60,40,10,AC.gold)+AK.p('M30 20 q-8 20 0 40 M90 20 q8 20 0 40',null)+AK.p('M22 14 q-12 26 0 52 M98 14 q12 26 0 52',null)+AK.r(30,74,60,34,AC.cream,4)+AK.t(60,94,10,'empty room')+AK.xx(60,92,0)+AK.tag(60,116,'FALSE ALARM',AC.gold,9),
+'Type II error':()=>AK.p('M76 70 q-10 -20 4 -36 q2 14 10 10 q8 16 -2 26Z',AC.coral)+AK.r(66,70,40,26,AC.pink,4)+AK.gal(30,104,.75,AC.sky,'sleep')+AK.zz(40,48)+AK.tag(60,16,'MISSED it',AC.gold),
+'Alpha (α)':()=>AK.t(50,84,78,'α',AC.pink)+AK.tag(92,36,'.05',AC.gold,14)+AK.tag(60,108,'set BEFORE',AC.cream),
+'Beta (β)':()=>AK.t(56,86,78,'β',AC.sky)+AK.r(28,44,60,12,AC.plum,4)+AK.tag(60,110,'chance of a MISS',AC.cream),
+'Power':()=>AK.p('M20 96 Q20 60 46 56 Q50 34 66 34 Q78 36 76 48 Q70 54 62 52 Q60 62 70 70 L100 70 L100 96Z',AC.skin)+AK.r(78,18,30,18,AC.mint,3)+AK.r(108,23,4,8,AC.plum,1)+AK.t(93,31,9,'1−β')+AK.tag(46,112,'catches real effects',AC.gold,8),
+'Null hypothesis':()=>AK.l(60,14,60,24)+AK.p('M44 30 Q60 18 76 30',null)+AK.p('M48 30 L72 30 L82 98 L38 98Z',AC.cream)+AK.t(60,70,20,'H₀')+AK.tag(60,112,'nothing happening',AC.gold,8),
+'p-value':()=>AK.dice(38,50,34,AC.cream,'p')+AK.dice(80,58,26,AC.pink,'.03')+AK.l(10,90,110,90,AC.red,3)+AK.t(100,86,8,'.05 line')+AK.tag(60,108,'p < α → reject',AC.gold,8),
+/* ---- sensitivity / specificity (ID check) ---- */
+'Sensitivity':()=>AK.mag(48,48,26,'rgba(255,122,200,.3)')+AK.dots([[40,40],[54,46],[44,58]],AC.red)+AK.check(84,24,8)+AK.tag(60,110,'catches who HAS it',AC.gold,8),
+'Specificity':()=>AK.p('M60 20 L90 30 Q90 74 60 92 Q30 74 30 30Z',AC.mint)+AK.check(60,54,12,AC.plum)+AK.dots([[16,100],[28,106],[92,104],[104,98]],AC.green)+AK.tag(60,116,'clears who DOESN\'T',AC.gold,8),
+'True positive':()=>AK.card(18,30,84,54,AC.coral,'HAS IT')+AK.check(86,40,10)+AK.tag(60,104,'has it + test YES',AC.cream,8),
+'False positive':()=>AK.card(18,30,84,54,AC.mint,'HEALTHY')+AK.tag(60,24,'FLAGGED!',AC.red,10)+AK.xx(90,36,8)+AK.tag(60,104,'healthy + test YES',AC.cream,8),
+'False negative':()=>AK.r(66,22,8,80,AC.grey,2)+AK.card(14,44,50,34,AC.coral,'HAS IT')+AK.arr(64,62,104,62)+AK.t(92,52,9,'slips by',AC.red)+AK.tag(60,108,'has it + test NO',AC.cream,8),
+'True negative':()=>AK.card(18,30,84,54,AC.mint,'HEALTHY')+AK.check(86,40,10)+AK.tag(60,104,'healthy + test NO',AC.cream,8),
+'Base rate':()=>AK.p('M30 30 L90 30 L94 104 L26 104Z','rgba(255,255,255,.4)')+AK.r(28,22,64,10,AC.gold,3)+AK.dots([[40,50],[52,60],[64,48],[76,62],[44,72],[58,80],[70,76],[82,88],[40,92],[52,96],[66,92],[78,74]],AC.pink)+AK.dots([[48,84],[74,52]],AC.green)+AK.tag(60,116,'only 2 have it',AC.cream,8),
+/* ---- IV / DV (Kate's apartment) ---- */
+'Independent variable (IV)':()=>AK.dial(46,56,30,-0.9)+AK.gal(96,104,.6,AC.pink,'point')+AK.tag(46,104,'I change it',AC.gold),
+'Dependent variable (DV)':()=>AK.p('M20 90 A40 40 0 0 1 100 90',AC.cream)+AK.l(60,90,84,58,AC.red,4)+AK.c(60,90,5,AC.plum)+AK.t(28,84,8,'lo')+AK.t(92,84,8,'hi')+AK.tag(60,108,'what you MEASURE',AC.gold,8),
+'Levels of the IV':()=>AK.l(30,20,30,104)+AK.l(80,20,80,104)+[36,62,88].map((y,i)=>AK.l(30,y,80,y)+AK.tag(55,y-3,['a lot','some','none'][i],[AC.pink,AC.gold,AC.cream][i],8)).join('')+AK.tag(60,112,'one IV, 3 levels',AC.cream,8),
+'Control variable':()=>AK.cup(30,62,12,AC.pink,1)+AK.cup(60,62,12,AC.pink,1)+AK.cup(90,62,12,AC.pink,1)+AK.l(14,58,106,58,AC.red,1.8)+AK.lock(60,26,14)+AK.tag(60,104,'held the SAME',AC.gold,8),
+'Confounding variable':()=>AK.dial(40,62,24,-0.4)+AK.p('M78 20 Q96 24 92 40 Q88 52 70 54 L58 58',AC.dark)+AK.t(96,90,30,'?',AC.pink)+AK.tag(44,104,'hidden 3rd cause',AC.gold,8),
+'Moderator':()=>AK.r(20,52,80,10,AC.grey,5)+AK.c(76,57,9,AC.gold)+AK.p('M14 30 L24 30 L32 22 L32 46 L24 38 L14 38Z',AC.sky)+AK.p('M38 26 q6 8 0 16 M44 22 q10 12 0 24',null)+AK.p('M84 84 L92 84 L98 78 L98 98 L92 92 L84 92Z',AC.sky)+AK.tag(60,112,'stronger for WHOM',AC.cream,8),
+'Mediator':()=>AK.p('M10 80 Q60 30 110 80',null)+AK.l(10,80,110,80)+[30,45,60,75,90].map(x=>AK.l(x,80,x,60+Math.abs(x-60)*.4,AC.plum,1.8)).join('')+AK.tag(16,96,'IV',AC.pink)+AK.tag(60,40,'M',AC.gold,12)+AK.tag(104,96,'DV',AC.sky)+AK.tag(60,112,'HOW / WHY',AC.cream,8),
+'Operational definition':()=>AK.p('M30 14 L90 14 L90 106 L84 100 L78 106 L72 100 L66 106 L60 100 L54 106 L48 100 L42 106 L36 100 L30 106Z',AC.cream)+AK.t(60,32,9,'ANXIETY')+AK.t(60,48,9,'= BAI score')+AK.l(38,60,82,60,AC.grey)+AK.t(60,76,14,'27',AC.pink)+AK.tag(60,92,'exactly HOW',AC.gold,8),
+/* ---- which test (conspiracy HQ) ---- */
+'Independent-samples t-test':()=>AK.gal(24,96,.6,AC.pink)+AK.gal(40,96,.6,AC.pink)+AK.gal(80,96,.6,AC.green)+AK.gal(96,96,.6,AC.green)+AK.r(57,40,6,64,AC.grey,2)+AK.tag(32,30,'group 1',AC.cream,8)+AK.tag(88,30,'group 2',AC.cream,8)+AK.t(60,18,11,'t'),
+'Paired-samples t-test':()=>AK.gal(34,96,.7,AC.grey)+AK.gal(86,96,.7,AC.pink,'up')+AK.p('M40 30 Q60 10 80 30',null)+AK.arr(76,26,82,32)+AK.tag(34,110,'before',AC.cream,8)+AK.tag(86,110,'after',AC.cream,8)+AK.tag(60,46,'SAME person',AC.gold,8),
+'One-way ANOVA':()=>AK.bars(22,96,[44,62,30],20,AC.sky,1)+AK.tag(60,20,'1 IV · 3+ groups',AC.gold,9)+AK.t(60,112,9,'F'),
+'Factorial ANOVA':()=>AK.l(14,96,108,96)+AK.l(14,96,14,22)+AK.p('M24 80 L96 34',null)+AK.p('M24 40 L96 86','none')+AK.c(24,80,4,AC.pink)+AK.c(96,34,4,AC.pink)+AK.c(24,40,4,AC.sky)+AK.c(96,86,4,AC.sky)+AK.star(60,58,8)+AK.tag(60,112,'2+ IVs · interaction',AC.gold,8),
+'Chi-square':()=>AK.r(10,30,46,58,AC.cream,4)+AK.r(64,30,46,58,AC.cream,4)+AK.t(33,44,8,'ALIENS')+AK.t(87,44,8,'BIGFOOT')+AK.t(33,72,16,'||||  |')+AK.t(87,72,16,'|||')+AK.t(60,112,22,'χ²',AC.pink),
+'Pearson r':()=>AK.l(16,100,16,20)+AK.l(16,100,106,100)+AK.dots([[28,88],[38,80],[46,76],[56,64],[66,60],[76,50],[86,40],[96,32]],AC.pink)+AK.l(24,92,102,28,AC.plum,2)+AK.tag(40,30,'r = .85',AC.gold),
+'Regression':()=>AK.dots([[20,90],[30,84],[40,76],[50,70]],AC.pink)+AK.l(16,94,64,62)+AK.p('M64 62 L80 52',null)+AK.c(92,42,16,'rgba(184,154,255,.6)')+AK.t(92,47,12,'ŷ')+AK.r(80,58,24,6,AC.gold,2)+AK.tag(40,24,'PREDICT',AC.gold),
+'Nonparametric test':()=>AK.skew(10,80,100,50,AC.lilac,1)+AK.r(46,40,22,18,AC.grey,9)+AK.xx(57,49,7)+AK.tag(30,100,'1st',AC.gold,8)+AK.tag(60,100,'2nd',AC.cream,8)+AK.tag(90,100,'3rd',AC.cream,8)+AK.t(60,118,8,'ranks / not normal'),
+/* ---- descriptive stats (Hollywoo) ---- */
+'Mean':()=>AK.p('M20 80 L100 64',null)+AK.p('M56 74 L60 96 L64 74Z',AC.gold)+AK.c(28,72,6,AC.sky)+AK.c(40,70,6,AC.sky)+AK.c(52,68,6,AC.sky)+AK.r(80,38,22,22,AC.gold,3)+AK.t(91,54,12,'$$')+AK.tag(60,112,'dragged by outliers',AC.cream,8),
+'Median':()=>AK.bars(12,96,[16,24,32,44,54,62,74],11,AC.sky,3)+AK.l(60,20,60,104,AC.red,2)+AK.tag(60,14,'the MIDDLE one',AC.gold,8),
+'Mode':()=>AK.bars(16,100,[30,72,40,24],18,AC.pink,1)+AK.crown(51,20,10)+AK.tag(60,114,'most common',AC.cream,8),
+'Range':()=>AK.r(8,70,16,26,AC.sky,3)+AK.r(96,30,16,66,AC.pink,3)+AK.l(16,58,104,58)+AK.arr(60,58,16,58)+AK.arr(60,58,104,58)+AK.tag(60,46,'high − low',AC.gold)+AK.t(16,110,9,'42')+AK.t(104,110,9,'98'),
+'Standard deviation':()=>AK.bell(10,96,100,60,AC.mint)+AK.l(60,36,60,96,AC.plum,1.8)+AK.arr(60,74,44,74)+AK.arr(60,74,76,74)+AK.tag(60,112,'σ = spread',AC.gold,8),
+'Variance':()=>AK.r(28,28,64,64,AC.lilac,4)+AK.t(60,68,26,'σ²')+AK.tag(60,112,'SD squared',AC.gold,8),
+'Positive skew':()=>AK.skew(8,92,104,62,AC.mint,1)+AK.arr(70,74,108,74,AC.red)+AK.tag(84,56,'tail →',AC.gold,8)+AK.t(60,110,8,'mean > median > mode'),
+'Negative skew':()=>AK.skew(8,92,104,62,AC.pink,-1)+AK.arr(50,74,12,74,AC.red)+AK.tag(36,56,'← tail',AC.gold,8)+AK.t(60,110,8,'mean < median < mode')
+});
+
+/* v264 art batch 2: program evaluation, qualitative, sampling, reliability vs validity, testing history, standard scores, reliability types */
+Object.assign(DPA,{
+/* ---- program evaluation (Amateur Night) ---- */
+'Needs assessment':()=>AK.r(14,64,92,30,AC.dark,4)+AK.p('M20 64 Q60 52 100 64',AC.pink)+AK.mag(52,40,18,'rgba(255,255,255,.4)')+AK.t(52,45,16,'?')+AK.tag(60,108,'BEFORE: is it needed?',AC.gold,8),
+'Formative evaluation':()=>AK.gal(40,100,.8,AC.pink,'up')+AK.p('M78 30 L96 48 L90 54 L72 36Z',AC.grey)+AK.c(74,32,8,AC.grey)+AK.p('M84 70 a10 10 0 1 1 -2 -10',null)+AK.arr(82,60,84,70)+AK.tag(60,16,'DURING: fix it',AC.mint),
+'Summative evaluation':()=>AK.r(16,82,88,10,AC.dark,3)+AK.p('M60 24 L80 44 L74 50 L54 30Z',AC.coral)+AK.r(66,46,8,36,AC.dark,2)+AK.r(28,56,64,16,AC.cream,3)+AK.t(60,68,9,'KEEP or CUT?')+AK.tag(60,108,'END: the verdict',AC.gold,8),
+'Process evaluation':()=>AK.r(26,16,68,88,AC.cream,5)+AK.r(46,10,28,12,AC.grey,4)+[34,52,70,88].map((y,i)=>AK.check(38,y,5)+AK.l(48,y,84,y,AC.grey,2.5)).join('')+AK.tag(60,112,'run as planned?',AC.gold,8),
+'Outcome evaluation':()=>AK.l(16,96,104,96)+AK.l(16,96,16,24)+AK.bars(24,96,[18,30,46,66],14,AC.green,3)+AK.arr(24,84,100,28,AC.pink)+AK.tag(46,24,'did it WORK?',AC.gold),
+'Logic model':()=>['IN','DO','OUT','WIN'].map((t,i)=>AK.r(6+i*28,46,22,26,[AC.sky,AC.lilac,AC.pink,AC.gold][i],5)+AK.t(17+i*28,63,8,t)).join('')+[0,1,2].map(i=>AK.arr(28+i*28,59,34+i*28,59)).join('')+AK.tag(60,24,'inputs → impact',AC.mint,8)+AK.t(60,96,8,'activities · outputs · outcomes'),
+'Cost-benefit analysis':()=>AK.scale(60,100,8,AC.green,AC.green)+AK.t(26,82,14,'$')+AK.t(94,72,14,'$$$')+AK.tag(26,96,'cost',AC.cream,8)+AK.tag(94,88,'benefit',AC.cream,8)+AK.tag(60,16,'both in $',AC.gold),
+'Stakeholders':()=>AK.gal(22,100,.55,AC.gold)+AK.gal(42,100,.6,AC.pink)+AK.gal(62,100,.62,AC.sky)+AK.gal(82,100,.6,AC.lilac)+AK.gal(100,100,.55,AC.coral)+AK.heart(60,28,12)+AK.tag(60,112,'everyone with a stake',AC.cream,8),
+/* ---- qualitative (cosmic simulator) ---- */
+'Grounded theory':()=>AK.r(20,80,80,16,AC.coral,2)+AK.r(28,62,64,16,AC.coral,2)+AK.r(38,44,44,16,AC.coral,2)+AK.p('M60 20 L82 42 L38 42Z',AC.gold)+AK.t(60,38,8,'THEORY')+AK.p('M14 104 q8 -10 16 0 q8 -10 16 0 q8 -10 16 0 q8 -10 16 0 q8 -10 16 0',AC.green)+AK.t(60,116,8,'built from the data up'),
+'Phenomenology':()=>AK.heart(60,50,24,AC.pink)+AK.c(52,46,5,AC.cream)+AK.c(68,46,5,AC.cream)+AK.c(52,46,2,AC.plum)+AK.c(68,46,2,AC.plum)+AK.tag(60,100,'what is it LIKE?',AC.gold),
+'Ethnography':()=>AK.p('M20 90 L60 40 L100 90Z',AC.lilac)+AK.p('M52 90 L60 66 L68 90Z',AC.dark)+AK.gal(26,104,.45,AC.coral)+AK.gal(94,104,.45,AC.sky)+AK.c(98,24,8,AC.gold)+AK.tag(40,20,'live in the culture',AC.mint,8),
+'Case study':()=>AK.r(30,40,60,50,AC.pink,4)+AK.r(26,32,68,12,AC.coral,3)+AK.l(60,32,60,90,AC.gold,4)+AK.star(60,30,7)+AK.mag(92,82,12)+AK.tag(60,16,'ONE case, deep',AC.gold),
+'Narrative research':()=>AK.p('M14 34 Q36 26 60 36 L60 96 Q36 86 14 94Z',AC.cream)+AK.p('M106 34 Q84 26 60 36 L60 96 Q84 86 106 94Z',AC.cream)+[48,60,72].map(y=>AK.l(22,y,52,y-2,AC.grey,2)+AK.l(68,y-2,98,y,AC.grey,2)).join('')+AK.bubble(70,6,44,18,'once…',9)+AK.tag(60,110,'life STORIES',AC.gold),
+'Triangulation':()=>AK.p('M60 20 L100 92 L20 92Z',AC.gold)+AK.c(60,20,7,AC.pink)+AK.c(100,92,7,AC.sky)+AK.c(20,92,7,AC.mint)+AK.star(60,68,9,AC.cream)+AK.tag(60,112,'3 sources agree',AC.cream,8),
+'Member checking':()=>AK.doc(14,30,44,56,'MY NOTES')+AK.gal(90,100,.8,AC.pink,'point')+AK.bubble(62,14,52,18,'that\'s me!',8)+AK.tag(36,104,'participants check',AC.gold,8),
+'Saturation':()=>AK.r(26,40,68,40,AC.gold,10)+[36,50,64,78].map(x=>AK.c(x,52,3,AC.coral)+AK.c(x+6,66,3,AC.coral)).join('')+AK.p('M60 14 Q66 24 60 30 Q54 24 60 14Z',AC.sky)+AK.arr(78,22,100,22,AC.red)+AK.tag(60,104,'nothing new → stop',AC.cream,8),
+/* ---- sampling (witch academy) ---- */
+'Simple random sample':()=>AK.p('M24 56 Q24 96 60 96 Q96 96 96 56Z',AC.dark)+AK.r(20,50,80,10,AC.grey,4)+AK.p('M60 50 L56 20 L70 16 L72 50',AC.cream)+AK.t(64,32,7,'NAME')+AK.spark(36,30,5)+AK.spark(90,36,4)+AK.tag(60,112,'equal chance for all',AC.gold,8),
+'Stratified random sample':()=>[AC.pink,AC.cream,AC.sky,AC.gold].map((f,i)=>AK.r(24,30+i*16,72,16,f,2)).join('')+[0,1,2,3].map(i=>AK.p(`M96 ${34+i*16} l12 4 l-12 4Z`,AC.coral)).join('')+AK.tag(60,104,'some from EVERY layer',AC.mint,8),
+'Cluster sample':()=>[[30,46],[60,40],[90,48],[44,80],[78,82]].map(([x,y],i)=>[[0,0],[-6,8],[6,8],[0,16]].map(([a,b])=>AK.c(x+a,y+b,5,i===1||i===4?AC.lilac:AC.grey)).join('')).join('')+AK.tag(60,112,'ALL of some bunches',AC.gold,8),
+'Systematic sample':()=>Array.from({length:10},(z,i)=>AK.gal(10+i*11,96,.34,i%3===2?AC.pink:AC.grey)).join('')+AK.p('M30 40 L60 16 L90 40Z',AC.dark)+AK.l(60,40,72,24,AC.gold,3)+AK.tag(60,112,'every Nth',AC.cream),
+'Convenience sample':()=>AK.r(16,62,88,30,AC.coral,10)+AK.r(10,56,14,40,AC.coral,6)+AK.r(96,56,14,40,AC.coral,6)+AK.gal(48,72,.5,AC.lilac,'sleep')+AK.gal(72,72,.5,AC.sky,'sleep')+AK.tag(60,22,'whoever\'s handy',AC.gold),
+'Purposive sample':()=>AK.c(60,52,30,AC.cream)+AK.c(60,52,20,AC.red)+AK.c(60,52,10,AC.cream)+AK.spark(60,52,7,AC.gold)+AK.arr(14,20,52,46)+AK.tag(60,104,'chosen for a trait',AC.mint,8),
+'Snowball sample':()=>AK.c(84,72,24,AC.cream)+AK.c(46,82,13,AC.cream)+AK.c(22,88,7,AC.cream)+AK.gal(84,56,.32,AC.pink)+AK.gal(74,70,.3,AC.lilac)+AK.gal(94,70,.3,AC.sky)+AK.tag(46,24,'friends bring friends',AC.gold,8),
+'Quota sample':()=>AK.r(30,20,60,82,AC.cream,5)+AK.r(48,14,24,12,AC.grey,4)+AK.t(60,46,10,'need 10')+AK.t(60,62,10,'need 10')+AK.t(60,78,10,'need 10')+AK.dice(96,92,18,AC.cream)+AK.xx(96,92,10)+AK.tag(46,112,'numbers, not random',AC.gold,8),
+/* ---- reliability vs validity (beauty counter) ---- */
+'Reliability':()=>[30,60,90].map(x=>AK.r(x-10,40,20,50,AC.pink,4)+AK.r(x-8,30,16,14,AC.red,3)).join('')+AK.t(60,104,10,'same · same · same')+AK.tag(60,18,'CONSISTENT',AC.gold),
+'Validity':()=>AK.c(60,58,34,AC.cream)+AK.c(60,58,22,AC.sky)+AK.c(60,58,10,AC.red)+AK.l(96,20,64,54,AC.plum,4)+AK.p('M96 20 l8 -2 l-2 8Z',AC.gold)+AK.tag(60,108,'ACCURATE',AC.gold),
+'Reliable but not valid':()=>AK.c(60,58,34,AC.cream)+AK.c(60,58,22,AC.sky)+AK.c(60,58,10,AC.red)+AK.dots([[30,34],[34,30],[28,30],[33,36]],AC.pink)+AK.tag(60,108,'same spot, WRONG spot',AC.gold,8),
+'Necessary but not sufficient':()=>AK.door(20,24,34,64,AC.coral)+AK.door(66,24,34,64,AC.green)+AK.c(46,58,3,AC.gold)+AK.p('M56 100 L80 100 M60 100 L60 106 M66 100 L66 104',null)+AK.c(52,100,6,AC.gold)+AK.xx(37,14,6)+AK.tag(60,116,'reliability: needed, not enough',AC.cream,7),
+'Unreliable means not valid':()=>AK.c(60,58,34,AC.cream)+AK.c(60,58,22,AC.sky)+AK.c(60,58,10,AC.red)+AK.dots([[24,30],[94,40],[40,92],[88,90],[70,24]],AC.pink)+AK.tag(60,108,'all over = can\'t be right',AC.gold,8),
+'Measurement error':()=>AK.r(20,30,80,60,AC.dark,6)+Array.from({length:22},(z,i)=>AK.l(24+((i*37)%72),34+((i*23)%52),28+((i*37)%72),34+((i*23)%52),AC.cream,2)).join('')+AK.c(60,60,12,AC.pink)+AK.tag(60,108,'noise vs. true score',AC.gold,8),
+/* ---- testing history (museum) ---- */
+'Galton (1880s)':()=>AK.c(60,62,20,AC.skin)+AK.r(44,32,32,8,AC.plum,2)+AK.r(50,16,20,18,AC.plum,2)+AK.p('M30 62 L30 40 L90 40 L90 62',null)+AK.l(30,62,40,62)+AK.l(90,62,80,62)+AK.tag(60,104,'1880s · measure everyone',AC.gold,8),
+'Cattell (1890)':()=>AK.p('M20 40 L80 40 L100 60 L80 80 L20 80Z',AC.gold)+AK.c(30,60,4,AC.cream)+AK.t(60,58,9,'MENTAL')+AK.t(60,70,9,'TEST')+AK.tag(60,104,'1890 · named it',AC.cream),
+'Binet & Simon (1905)':()=>AK.gal(46,100,.8,AC.sky)+AK.p('M34 52 Q46 40 58 52Z',AC.red)+AK.r(72,46,32,32,AC.cream,4)+AK.r(72,46,16,16,AC.pink,2)+AK.r(88,62,16,16,AC.gold,2)+AK.tag(60,18,'1905 · first IQ test',AC.mint,8),
+'Army Alpha & Beta (1917)':()=>Array.from({length:4},(z,i)=>AK.r(10+i*26,50,22,30,AC.cream,2)+AK.p(`M${12+i*26} 46 q9 -8 18 0Z`,AC.green)).join('')+AK.tag(60,92,'Alpha: reads',AC.gold,8)+AK.tag(60,108,'Beta: pictures',AC.sky,8)+AK.tag(60,18,'1917 · GROUP tests',AC.cream,8),
+'Wechsler (1939)':()=>AK.e(60,54,30,24,AC.pink)+AK.p('M42 50 q8 -10 16 0 q8 -10 16 0',null)+AK.r(44,78,32,22,AC.dark,3)+AK.t(60,94,12,'100',AC.gold)+AK.tag(60,18,'1939 · adult IQ',AC.mint),
+'Griggs v. Duke Power (1971)':()=>AK.doc(16,40,46,56,'JOB TEST')+AK.r(70,26,30,14,AC.coral,4)+AK.r(82,40,6,30,AC.dark,2)+AK.r(64,78,40,22,AC.cream,3)+AK.t(84,93,8,'JOB-')+AK.t(84,101,8,'RELATED')+AK.tag(60,16,'1971 · hiring',AC.gold),
+'Larry P. v. Riles (1979)':()=>AK.r(16,30,60,70,AC.cream,3)+AK.t(46,50,9,'IQ')+AK.t(46,62,8,'placement')+AK.xx(46,80,10)+AK.p('M86 50 l14 -14 l6 6 l-14 14Z',AC.coral)+AK.r(84,62,14,40,AC.dark,2)+AK.tag(60,16,'1979 · school bias',AC.gold,8),
+'Power vs. speed test':()=>AK.p('M10 100 L40 40 L70 100Z',AC.lilac)+AK.p('M30 60 L40 40 L50 60Z',AC.cream)+AK.c(90,60,22,AC.cream)+AK.l(90,60,90,44)+AK.l(90,60,102,62)+AK.r(86,32,8,6,AC.grey,2)+AK.tag(40,112,'power: harder',AC.gold,8)+AK.tag(92,112,'speed: timed',AC.sky,8),
+/* ---- standard scores (points board) ---- */
+'z-score':()=>AK.bell(10,92,100,56,AC.mint)+AK.l(60,36,60,92)+AK.tag(60,24,'mean 0 · SD 1',AC.gold)+AK.t(60,110,16,'z'),
+'T-score':()=>AK.p('M30 46 L90 46 L84 90 L36 90Z',AC.cream)+AK.p('M90 56 q16 4 0 22',null)+AK.t(60,74,18,'50')+AK.tag(60,24,'50 + 10z',AC.gold)+AK.tag(60,108,'SD 10 · MMPI',AC.cream,8),
+'Percentile rank':()=>[0,1,2,3,4].map(i=>AK.r(14+i*18,90-i*14,20,14+i*14,AC.sky,2)).join('')+AK.gal(104,30,.55,AC.pink,'up')+[0,1,2].map(i=>AK.gal(22+i*18,88-i*14,.3,AC.grey)).join('')+AK.tag(46,18,'% BELOW you',AC.gold),
+'Stanine':()=>Array.from({length:9},(z,i)=>AK.r(8+i*12,96-[10,18,28,40,52,40,28,18,10][i],10,[10,18,28,40,52,40,28,18,10][i],i===4?AC.gold:AC.lilac,2)).join('')+AK.t(54,38,12,'5')+AK.tag(60,18,'1–9 · SD 2',AC.mint)+AK.t(60,112,8,'standard NINE'),
+'Deviation IQ':()=>AK.e(60,56,30,24,AC.pink)+AK.p('M42 52 q8 -10 16 0 q8 -10 16 0',null)+AK.tag(60,24,'100',AC.gold,14)+AK.tag(60,100,'SD 15',AC.cream),
+'Empirical rule':()=>AK.bell(8,90,104,56,AC.mint)+AK.r(42,40,36,50,'rgba(255,122,200,.25)',1)+AK.t(60,80,9,'68%')+AK.t(60,104,9,'95% · 99.7%')+AK.tag(60,22,'±1 · ±2 · ±3 SD',AC.gold,8),
+'Normal curve equivalent (NCE)':()=>AK.r(14,52,92,38,AC.gold,8)+AK.c(34,94,8,AC.dark)+AK.c(86,94,8,AC.dark)+AK.bell(24,82,72,26,AC.cream)+AK.tag(60,24,'1–99 · mean 50',AC.mint,8),
+/* ---- reliability types & SEM (vanity) ---- */
+'Test-retest reliability':()=>AK.r(10,26,44,40,AC.cream,4)+AK.r(66,26,44,40,AC.cream,4)+AK.t(32,38,8,'MON')+AK.t(88,38,8,'FRI')+AK.e(32,54,12,6,AC.coral)+AK.e(88,54,12,6,AC.coral)+AK.t(60,52,14,'=')+AK.tag(60,92,'same test, twice',AC.gold),
+'Alternate-forms reliability':()=>AK.doc(14,28,40,56,'FORM A',AC.pink)+AK.doc(66,28,40,56,'FORM B',AC.sky)+AK.t(60,60,16,'≈')+AK.tag(60,104,'two equal versions',AC.gold,8),
+'Split-half reliability':()=>AK.doc(26,24,68,64,'TEST')+AK.l(60,16,60,96,AC.red,3)+AK.p('M54 10 l12 12 M66 10 l-12 12',null)+AK.t(42,82,8,'odd')+AK.t(78,82,8,'even')+AK.tag(60,108,'+ Spearman-Brown',AC.gold,8),
+'Internal consistency':()=>AK.e(60,70,40,10,AC.plum)+Array.from({length:11},(z,i)=>AK.l(26+i*7,66,30+i*7,40,AC.plum,2.2)).join('')+AK.tag(60,24,'items agree · α',AC.gold)+AK.t(60,100,8,'KR-20 for right/wrong'),
+'Inter-rater reliability':()=>AK.gal(30,100,.65,AC.pink)+AK.gal(90,100,.65,AC.sky)+AK.r(14,30,32,26,AC.cream,3)+AK.r(74,30,32,26,AC.cream,3)+AK.t(30,50,16,'9')+AK.t(90,50,16,'9')+AK.tag(60,16,'judges AGREE',AC.gold),
+'Standard error of measurement (SEM)':()=>AK.c(60,56,30,AC.cream)+AK.c(60,56,18,AC.pink)+AK.dots([[52,50],[66,60],[58,64],[64,48]],AC.red)+AK.arr(60,56,82,56)+AK.tag(60,104,'one person\'s wiggle',AC.gold,8),
+'Confidence band':()=>AK.l(10,60,110,60)+AK.r(34,48,52,24,'rgba(122,255,200,.4)',6)+AK.r(18,44,84,32,'none',8)+AK.c(60,60,5,AC.pink)+AK.t(60,40,8,'±1 SEM = 68%')+AK.t(60,92,8,'±2 SEM = 95%')+AK.tag(60,110,'a range, not a dot',AC.gold,8),
+'Reliability coefficient':()=>AK.r(20,34,80,46,AC.cream,8)+AK.t(60,66,26,'.80')+AK.spark(24,30,6,AC.gold)+AK.spark(98,84,6,AC.gold)+AK.tag(60,104,'.80+ is good',AC.gold)
+});
+
+/* v264 art batch 3: validity evidence, NOIR, correlation/effect/power, item analysis, norm/criterion/ipsative, famous tests, external validity */
+Object.assign(DPA,{
+/* ---- validity evidence ---- */
+'Content validity':()=>[0,1,2,3].map(i=>AK.r(14+i*24,30,20,56,[AC.pink,AC.sky,AC.gold,AC.lilac][i],3)+AK.check(24+i*24,96,5)).join('')+AK.tag(60,18,'covers it ALL',AC.mint),
+'Face validity':()=>AK.c(60,54,28,AC.gold)+AK.c(50,48,3,AC.plum)+AK.c(70,48,3,AC.plum)+AK.p('M48 62 Q60 72 72 62',null)+AK.r(30,84,60,16,AC.cream,4)+AK.t(60,96,9,'"I\'m legit"')+AK.tag(60,16,'just LOOKS right',AC.coral,8),
+'Criterion-related validity':()=>AK.doc(14,34,36,52,'TEST')+AK.r(70,40,36,46,AC.gold,4)+AK.star(88,56,10,AC.cream)+AK.l(50,60,70,60,AC.plum,3)+AK.c(60,60,4,AC.pink)+AK.tag(60,104,'vs. a real outcome',AC.mint,8),
+'Concurrent validity':()=>AK.c(34,56,24,AC.cream)+AK.c(86,56,24,AC.cream)+AK.l(34,56,34,40)+AK.l(34,56,46,56)+AK.l(86,56,86,40)+AK.l(86,56,98,56)+AK.t(60,60,14,'=')+AK.tag(60,100,'criterion NOW',AC.gold),
+'Predictive validity':()=>AK.c(52,52,28,'rgba(184,154,255,.6)')+AK.r(36,80,32,10,AC.gold,3)+AK.l(34,36,70,36,AC.green,3)+AK.arr(40,66,64,40,AC.green)+AK.t(52,72,8,'GPA')+AK.tag(92,24,'LATER',AC.pink)+AK.tag(60,108,'predicts the future',AC.cream,8),
+'Construct validity':()=>AK.p('M14 64 Q60 6 106 64Z',AC.lilac)+AK.l(60,64,60,100)+AK.p('M60 100 q0 8 -8 8',null)+AK.tag(30,82,'content',AC.cream,7)+AK.tag(90,82,'criterion',AC.cream,7)+AK.t(60,50,10,'THE TRAIT')+AK.tag(60,18,'the big umbrella',AC.gold,8),
+'Convergent validity':()=>AK.p('M14 40 L14 80 Q14 92 30 92 L44 92 L44 80 L30 80 L30 40Z',AC.red)+AK.p('M106 40 L106 80 Q106 92 90 92 L76 92 L76 80 L90 80 L90 40Z',AC.sky)+AK.heart(60,60,8)+AK.tag(60,20,'same trait → HIGH r',AC.gold,8),
+'Discriminant validity':()=>AK.p('M14 40 L14 80 Q14 92 30 92 L44 92 L44 80 L30 80 L30 40Z',AC.red)+AK.p('M78 44 Q100 50 102 84 Q96 60 78 56Z',AC.gold)+AK.xx(60,64,8)+AK.tag(60,20,'unrelated → LOW r',AC.cream,8),
+/* ---- NOIR ---- */
+'Nominal':()=>[['RED',AC.red],['WHITE',AC.cream],['ROSÉ',AC.pink]].map(([t,f],i)=>AK.r(10+i*36,40+(i%2)*16,32,24,f,6)+AK.t(26+i*36,56+(i%2)*16,8,t)).join('')+AK.tag(60,104,'N · names only',AC.gold),
+'Ordinal':()=>AK.r(44,46,32,50,AC.gold,2)+AK.r(10,64,32,32,AC.grey,2)+AK.r(78,80,32,16,AC.coral,2)+AK.t(60,62,14,'1')+AK.t(26,80,14,'2')+AK.t(94,92,12,'3')+AK.tag(60,22,'O · order, uneven gaps',AC.mint,8),
+'Interval':()=>AK.r(52,16,16,80,AC.cream,8)+AK.c(60,98,12,AC.red)+AK.r(56,50,8,46,AC.red,3)+[28,40,52,64,76].map(y=>AK.l(68,y,76,y)).join('')+AK.t(92,78,9,'0°')+AK.tag(28,40,'I · equal steps',AC.gold,8)+AK.t(28,60,8,'no true zero'),
+'Ratio':()=>AK.scale(60,96,0,AC.cream,AC.cream)+AK.tag(60,22,'R · real zero',AC.gold)+AK.t(26,74,10,'0 lb')+AK.t(94,74,10,'10 = 2×5'),
+'True zero':()=>AK.p('M40 20 L80 20 Q80 64 60 68 Q40 64 40 20Z','rgba(255,255,255,.35)')+AK.l(60,68,60,96)+AK.l(46,98,74,98)+AK.t(60,48,22,'0')+AK.tag(60,112,'zero = NONE',AC.gold,8),
+'Equal intervals':()=>AK.ruler(10,52,100,AC.gold,0)+[20,40,60,80,100].map(x=>AK.t(x,84,9,'↔')).join('')+AK.tag(60,26,'every step the same',AC.mint,8),
+'Likert scale':()=>[1,2,3,4,5].map(i=>AK.c(10+i*18,60,8,[AC.red,AC.coral,AC.gold,AC.mint,AC.green][i-1])+AK.t(10+i*18,64,9,String(i))).join('')+AK.t(28,84,8,'hate')+AK.t(100,84,8,'love')+AK.tag(60,26,'agree ↔ disagree',AC.gold,8),
+/* ---- correlation, effect size, power (conspiracy board) ---- */
+'Positive correlation':()=>AK.l(14,100,106,100)+AK.l(14,100,14,20)+AK.dots([[26,90],[38,78],[50,70],[62,58],[74,48],[86,38],[98,28]],AC.green)+AK.e(34,40,10,5,AC.grey)+AK.e(80,74,10,5,AC.grey)+AK.tag(64,16,'up together',AC.gold),
+'Negative correlation':()=>AK.l(14,100,106,100)+AK.l(14,100,14,20)+AK.dots([[26,30],[38,40],[50,50],[62,60],[74,70],[86,80],[98,90]],AC.red)+AK.tag(70,20,'one up, one down',AC.gold,8),
+'Strength of r':()=>AK.tag(32,50,'−.80',AC.pink,14)+AK.tag(88,50,'+.30',AC.sky,10)+AK.t(60,54,16,'>')+AK.t(32,76,9,'STRONGER')+AK.tag(60,104,'distance from 0',AC.gold,8),
+'Coefficient of determination (r²)':()=>AK.r(30,30,60,60,AC.cream,3)+AK.r(30,68,60,22,AC.green,0)+AK.t(60,58,16,'r²')+AK.t(60,84,9,'36%')+AK.tag(60,110,'r = .6 → 36%',AC.gold,8),
+'Correlation ≠ causation':()=>AK.p('M20 70 L30 40 L40 70Z',AC.gold)+AK.c(30,40,9,AC.pink)+AK.p('M78 60 L104 64 L78 70 L84 64Z',AC.grey)+AK.c(60,26,10,AC.gold)+[0,1,2,3,4,5].map(i=>AK.l(60+Math.cos(i)*14,26+Math.sin(i)*14,60+Math.cos(i)*18,26+Math.sin(i)*18,AC.gold,2)).join('')+AK.arr(54,36,36,52,AC.red)+AK.arr(66,36,84,54,AC.red)+AK.tag(60,104,'a 3rd thing did it',AC.cream,8),
+'Effect size':()=>AK.r(10,74,18,18,AC.lilac,2)+AK.r(36,62,28,30,AC.lilac,2)+AK.r(72,44,40,48,AC.lilac,2)+AK.t(19,104,9,'.2')+AK.t(50,104,9,'.5')+AK.t(92,104,9,'.8')+AK.tag(60,22,'Cohen\'s d: HOW BIG',AC.gold,8),
+'Statistical power':()=>AK.r(26,38,62,34,AC.cream,5)+AK.r(88,48,6,14,AC.plum,2)+AK.r(30,42,52,26,AC.green,3)+AK.bolt(56,55,10)+AK.gal(24,104,.35,AC.pink)+AK.gal(40,104,.35,AC.sky)+AK.gal(56,104,.35,AC.gold)+AK.gal(72,104,.35,AC.lilac)+AK.tag(60,22,'more people = power',AC.mint,8),
+'Restricted range':()=>AK.dots([[20,90],[34,78],[46,72],[58,60],[70,52],[84,40],[98,30]],AC.grey)+AK.r(52,40,26,40,'rgba(255,210,74,.35)',2)+AK.p('M48 30 l8 8 M48 38 l8 -8',null)+AK.tag(60,108,'narrow slice → weak r',AC.gold,8),
+/* ---- item analysis (studio) ---- */
+'Item difficulty (p)':()=>AK.r(30,40,60,56,AC.sky,6)+AK.r(26,32,68,12,AC.grey,3)+AK.t(60,74,18,'.90')+AK.tag(60,18,'p = % right',AC.gold)+AK.t(60,110,9,'high p = EASY'),
+'Item discrimination (D)':()=>AK.gal(30,96,.7,AC.gold,'up')+AK.gal(90,96,.7,AC.grey)+AK.check(30,34,8)+AK.xx(90,34,8)+AK.tag(60,112,'+D = good item',AC.mint,8),
+'Ceiling effect':()=>AK.r(6,16,108,10,AC.dark,2)+AK.bars(12,100,[72,74,74,74,73,74],14,AC.pink)+AK.tag(60,108,'too EASY',AC.gold),
+'Floor effect':()=>AK.r(6,96,108,10,AC.dark,2)+AK.bars(12,96,[4,6,5,4,8,5],14,AC.sky)+AK.tag(60,40,'too HARD',AC.gold),
+'Norm group (standardization sample)':()=>Array.from({length:12},(z,i)=>AK.gal(12+(i%6)*19,i<6?66:100,.4,[AC.pink,AC.sky,AC.gold,AC.lilac,AC.coral,AC.mint][i%6])).join('')+AK.tag(60,16,'the comparison crowd',AC.gold,8),
+'Distractor analysis':()=>['A','B','C','D'].map((t,i)=>AK.r(14+i*24,44,20,36,i===2?AC.grey:AC.pink,3)+AK.t(24+i*24,68,10,t)).join('')+AK.t(62,94,9,'nobody picks C')+AK.tag(60,20,'check the wrong options',AC.gold,8),
+'Item response theory (IRT)':()=>AK.r(36,36,48,44,AC.grey,8)+AK.c(50,54,5,AC.sky)+AK.c(70,54,5,AC.sky)+AK.l(60,36,60,26)+AK.c(60,24,4,AC.red)+AK.p('M14 104 C40 104 50 86 60 86 C70 86 80 70 106 70',null)+AK.tag(60,16,'item by item · adaptive',AC.gold,8),
+'Pilot testing':()=>AK.p('M30 96 L80 28 L92 36 L42 104Z',AC.gold)+AK.p('M30 96 L42 104 L28 108Z',AC.skin)+AK.p('M80 28 L92 36 L96 30 L86 22Z',AC.pink)+AK.tag(64,82,'try it FIRST',AC.mint,8),
+/* ---- norm / criterion / ipsative (ballet studio) ---- */
+'Norm-referenced':()=>AK.gal(22,96,.55,AC.grey)+AK.gal(44,96,.55,AC.grey)+AK.gal(66,96,.7,AC.cream,'up')+AK.gal(88,96,.55,AC.grey)+AK.tag(66,30,'beat 85%',AC.gold)+AK.tag(60,112,'vs. OTHER people',AC.cream,8),
+'Criterion-referenced':()=>AK.l(10,54,110,54,AC.gold,6)+AK.gal(60,100,.8,AC.cream,'up')+AK.tag(96,44,'80%',AC.pink)+AK.tag(36,22,'vs. a STANDARD',AC.mint,8),
+'Ipsative':()=>AK.r(66,20,44,80,'rgba(200,220,255,.5)',6)+AK.gal(36,100,.8,AC.cream,'up')+AK.gal(88,100,.8,AC.dark,'up')+AK.tag(60,112,'vs. YOURSELF',AC.gold),
+'Forced-choice format':()=>AK.r(10,40,44,40,AC.cream,6)+AK.r(66,40,44,40,AC.dark,6)+AK.p('M22 66 Q32 50 42 66 Q32 60 22 66Z',AC.cream)+AK.p('M78 66 Q88 50 98 66 Q88 60 78 66Z',AC.plum)+AK.t(60,64,12,'or')+AK.tag(60,20,'MUST pick one',AC.gold)+AK.t(60,100,8,'→ ipsative scores'),
+'Can\'t compare people':()=>AK.r(10,30,40,60,'rgba(200,220,255,.5)',6)+AK.r(70,30,40,60,'rgba(200,220,255,.5)',6)+AK.gal(30,82,.5,AC.pink)+AK.gal(90,82,.5,AC.sky)+AK.xx(60,60,8)+AK.tag(60,108,'ipsative ≠ between people',AC.gold,8),
+'Normative scores':()=>AK.r(26,16,68,90,AC.cream,4)+[32,48,64,80,96].map((y,i)=>AK.l(36,y,84-i*6,y,AC.grey,3)).join('')+AK.t(60,28,9,'CAST LIST')+AK.tag(60,112,'compare dancers',AC.gold,8),
+/* ---- famous tests (bridal shower) ---- */
+'MMPI (now MMPI-3)':()=>AK.doc(14,28,52,70,'T / F')+AK.check(28,60,5)+AK.xx(52,60,5)+AK.check(28,80,5)+AK.c(88,48,18,AC.gold)+AK.c(88,48,6,AC.red)+AK.t(88,80,8,'faking?')+AK.tag(60,112,'psychopathology',AC.pink,8),
+'WAIS (Wechsler Adult)':()=>AK.gal(40,100,.9,AC.lilac)+AK.p('M24 40 L40 32 L56 40 L40 48Z',AC.plum)+AK.r(70,40,34,34,AC.cream,4)+AK.r(70,40,17,17,AC.sky,2)+AK.r(87,57,17,17,AC.gold,2)+AK.tag(86,96,'16+',AC.gold),
+'WISC (Wechsler Children)':()=>AK.gal(40,100,.6,AC.sky)+AK.r(70,40,34,34,AC.cream,4)+AK.r(70,40,17,17,AC.pink,2)+AK.r(87,57,17,17,AC.gold,2)+AK.tag(86,96,'6–16',AC.gold)+AK.tag(36,24,'kids IQ',AC.mint),
+'Strong Interest Inventory':()=>AK.r(18,44,84,52,AC.coral,6)+AK.r(46,34,28,12,AC.dark,4)+['R','I','A','S','E','C'].map((t,i)=>AK.c(30+i*12,70,6,AC.cream)+AK.t(30+i*12,73,7,t)).join('')+AK.tag(60,110,'career INTERESTS',AC.gold,8),
+'MBTI':()=>['E','N','F','P'].map((t,i)=>AK.r(10+i*26,42,22,30,[AC.pink,AC.sky,AC.gold,AC.mint][i],5)+AK.t(21+i*26,63,14,t)).join('')+AK.tag(60,98,'type, NOT diagnosis',AC.cream,8),
+'Beck Depression Inventory (BDI-II)':()=>AK.cloud(60,40,26,AC.grey)+[40,52,64,76].map(x=>AK.l(x,62,x-3,72,AC.sky,2.5)).join('')+AK.r(34,76,52,32,AC.cream,3)+AK.t(60,96,10,'21 items')+AK.tag(60,16,'depression',AC.gold),
+'TAT (Thematic Apperception Test)':()=>AK.r(14,24,50,44,AC.cream,3)+AK.gal(30,62,.4,AC.grey)+AK.gal(48,62,.4,AC.grey)+AK.bubble(62,60,48,22,'and then…',8)+AK.tag(60,104,'tell a story',AC.gold),
+'Vineland Adaptive Behavior Scales':()=>AK.p('M20 60 L60 26 L100 60Z',AC.coral)+AK.r(28,60,64,40,AC.cream,2)+AK.r(52,74,16,26,AC.dark,2)+AK.check(40,74,5)+AK.check(80,74,5)+AK.tag(60,112,'everyday skills',AC.gold,8),
+/* ---- external validity (pastel ratings world) ---- */
+'External validity':()=>AK.c(60,56,30,AC.sky)+AK.p('M42 42 q10 6 6 16 q-8 4 -4 14 M70 36 q8 10 0 18 q10 8 4 18',AC.green)+AK.r(82,74,26,22,AC.coral,4)+AK.r(90,68,10,8,'none',2)+AK.tag(60,16,'does it TRAVEL?',AC.gold),
+'Internal validity':()=>AK.r(30,30,60,64,AC.grey,4)+AK.lock(60,62,16)+AK.tag(60,18,'nothing sneaks in',AC.gold,8)+AK.t(60,110,8,'IV really caused it'),
+'Population validity':()=>AK.gal(22,92,.55,AC.pink)+AK.gal(42,92,.55,AC.pink)+AK.star(32,28,8)+AK.arr(56,66,74,66)+AK.gal(84,92,.55,AC.coral)+AK.gal(100,92,.5,AC.sky,'stand','#c8c8d8')+AK.tag(60,110,'other PEOPLE?',AC.gold,8),
+'Ecological validity':()=>AK.r(10,40,40,50,AC.cream,4)+AK.t(30,56,8,'LAB')+AK.arr(54,66,70,66)+AK.p('M80 90 L80 56 L92 40 L104 56 L104 90Z',AC.green)+AK.r(86,70,12,20,AC.dark,2)+AK.tag(60,110,'real-world SETTING?',AC.gold,8),
+'Hawthorne effect':()=>AK.c(60,30,16,AC.cream)+AK.c(60,30,7,AC.sky)+AK.c(60,30,3,AC.plum)+AK.gal(36,104,.6,AC.pink,'up')+AK.gal(84,104,.6,AC.lilac,'up')+AK.tag(60,64,'being WATCHED',AC.gold,8),
+'Experimenter expectancy effect':()=>AK.gal(34,100,.75,AC.cream,'point')+AK.bubble(50,20,58,20,'hope it works!',8)+AK.gal(90,100,.6,AC.pink)+AK.heart(70,54,6)+AK.tag(60,112,'researcher\'s hopes',AC.gold,8),
+'Novelty effect':()=>AK.r(40,24,40,70,AC.dark,8)+AK.r(44,30,32,56,AC.sky,4)+AK.spark(30,30,8,AC.gold)+AK.spark(92,40,6,AC.gold)+AK.arr(86,72,104,96,AC.red)+AK.tag(60,108,'shiny, then fades',AC.gold,8),
+'Internal vs. external tradeoff':()=>AK.l(14,78,106,58,AC.plum,5)+AK.p('M54 74 L60 92 L66 74Z',AC.gold)+AK.lock(28,62,10)+AK.c(94,46,10,AC.sky)+AK.p('M88 42 q6 4 4 10',AC.green)+AK.tag(60,108,'control ↔ real life',AC.gold,8)
+});
 
 /* v262 Learn It Deep · themed picture + memory cue for every term. The SAME picture is used everywhere the term appears
    (palace, gallery, zodiac back, ladder, recall, explainer cards). Key = exact term. [ [center, orbit1, orbit2], cue ] */
@@ -22457,6 +22701,7 @@ function dpSticker(k,T,ctx,P,res,fin){const{el,wrap}=ctx,S=dpS(k);const earned=M
  set('testhist',{kind:'sticker',title:'The Museum of Testing poster'},'Answer each museum question first. Every right answer earns a sticker for your museum poster.');
  set('stats-desc',{kind:'sticker',title:'Hollywoo stats poster'},'Answer each question first. Every right answer earns a sticker for your Hollywoo poster.');
  set('items',{kind:'sticker',title:'Gallery wall'},'Answer each question first. Every right answer earns a sticker for your gallery wall.')})();
+try{window.__dp={DPA,dpPic,dpCss,DEEP}}catch(e){}
 
 for(const k in GK_CALLERS)ARC[GK_CALLERS[k].who]=GK_CALLERS[k].arc;
 /*GK-END*/
