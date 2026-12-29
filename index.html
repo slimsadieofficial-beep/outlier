@@ -373,7 +373,7 @@ details.say{margin-top:8px;border:1px dashed rgba(214,51,108,.6);border-radius:1
 <div id="settings" class="ov" hidden>
   <div class="jtop"><h2>Settings</h2><button class="btn" id="sSkip">Skip this room</button><button class="btn" id="sClose">Done</button></div>
   <div id="slist"></div>
-  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 268</span></div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 269</span></div>
 </div>
 <div id="rotate" class="ov" hidden>
   <svg viewBox="0 0 48 48"><rect x="15" y="6" width="18" height="36" rx="3"/><path d="M22 37h4"/></svg>
@@ -21938,9 +21938,33 @@ const DP_SCENE={
  data:P=>`<g opacity=".28" stroke="#fff" stroke-width=".8">${Array.from({length:7},(z,i)=>`<line x1="${i*20}" y1="0" x2="${i*20}" y2="120"/><line x1="0" y1="${i*20}" x2="120" y2="${i*20}"/>`).join('')}</g>${[[14,22],[104,30],[96,98],[20,100],[108,70]].map(([x,y])=>`<text x="${x}" y="${y}" font-family="Karla" font-weight="900" font-size="7" fill="#fff" opacity=".5" text-anchor="middle">${['01','σ','Σ','%','r'][(x+y)%5]}</text>`).join('')}`,
  history:P=>`<g opacity=".3" stroke="#3a2008" stroke-width=".7">${Array.from({length:10},(z,i)=>`<line x1="0" y1="${8+i*12}" x2="120" y2="${10+i*12}"/>`).join('')}</g><g fill="none" stroke="#fff4dc" stroke-opacity=".7" stroke-width="2"><path d="M6 18 V6 H18"/><path d="M114 18 V6 H102"/><path d="M6 102 V114 H18"/><path d="M114 102 V114 H102"/></g>`,
  glam:P=>`<path d="M60 -6 L22 120 L98 120Z" fill="#fff" opacity=".16"/><path d="M0 0 Q10 30 4 120 L0 120Z" fill="#7a0a4a" opacity=".55"/><path d="M120 0 Q110 30 116 120 L120 120Z" fill="#7a0a4a" opacity=".55"/>${[[18,20],[102,18],[96,62],[24,70],[60,10]].map(([x,y])=>`<path d="M${x} ${y-4} Q${x} ${y} ${x+4} ${y} Q${x} ${y} ${x} ${y+4} Q${x} ${y} ${x-4} ${y} Q${x} ${y} ${x} ${y-4}Z" fill="#fff" opacity=".85"/>`).join('')}`};
+/* v269 HOME WORLDS: each topic lives in one of her interests. Props sit at the edges, behind the scene, so every picture is "set" there. */
+const DPW_O=(x)=>`<g opacity="${x}">`;
+const DP_WORLD={
+ 'validity-int':()=>DPW_O(.75)+AK.pole(8,120,120)+AK.r(78,4,38,12,'#2a0a2a',3)+AK.t(97,13,8,'VELVET',AC.pink)+'</g>',
+ design:()=>DPW_O(.8)+AK.r(4,4,24,30,AC.pink,3)+AK.t(16,16,5,'BURN')+AK.t(16,23,5,'BOOK')+AK.heart(16,29,2.5,AC.red)+[0,1,2,3].map(i=>AK.r(88+i*7,92,7,28,AC.sky,1)).join('')+'</g>',
+ 'type-err':()=>DPW_O(.7)+`<path d="M0 6 Q30 20 60 6 T120 6" stroke="#fff" stroke-width="1.2" fill="none"/>`+[8,26,44,62,80,98,114].map((x,i)=>`<path d="M${x-4} ${8+Math.sin(i)*4} l4 7 l4 -7Z" fill="${['#fff','#ffc8e0','#ffe27a'][i%3]}"/>`).join('')+AK.p('M104 118 L108 92 Q112 84 116 92 L120 118Z',AC.cream)+'</g>',
+ 'sens-spec':()=>DPW_O(.7)+AK.r(4,4,40,12,'#1a0a14',3)+AK.t(24,13,7,'LIQUOR',AC.red)+[0,1,2,3,4].map(i=>AK.r(86+i*6,98-(i%2)*6,5,22+(i%2)*6,['#8a3a1a','#2a6a3a','#6a2a6a'][i%3],1)).join('')+'</g>',
+ ivdv:()=>DPW_O(.75)+AK.l(104,0,104,10,AC.plum,1)+AK.l(92,10,116,10,AC.plum,1.5)+AK.star(92,18,4)+AK.c(104,20,3,AC.pink)+AK.heart(116,18,3,AC.sky)+'</g>',
+ 'ttest-z':()=>DPW_O(.75)+AK.r(4,4,30,20,'#e8d090',2)+AK.t(19,16,5,'TOP SECRET',AC.red)+AK.e(108,12,9,6,AC.gold)+AK.e(108,12,2,5,AC.plum)+'</g>',
+ 'stats-desc':()=>DPW_O(.55)+['H','O','L','L','Y','W','O','O'].map((c,i)=>AK.t(14+i*13,14+Math.sin(i*.8)*2,10,c,'#fff')).join('')+'</g>',
+ scoresl:()=>DPW_O(.7)+AK.r(84,4,32,18,'#0a2a2a',3)+AK.t(100,16,8,'+12.5',AC.mint)+AK.p('M4 120 Q20 100 36 108 Q44 96 56 104',AC.green)+'</g>',
+ reltypes:()=>DPW_O(.8)+[10,30,50,70,90,110].map(x=>`<circle cx="${x}" cy="5" r="3.6" fill="#fff6c8" stroke="#1d1028" stroke-width="1"/>`).join('')+'</g>',
+ relval:()=>DPW_O(.75)+[0,1,2,3,4,5].map(i=>AK.lipstick(8+i*7,120,.5,[AC.red,AC.pink,AC.coral][i%3])).join('')+'</g>',
+ eval:()=>DPW_O(.8)+AK.r(30,2,60,12,'#2a0a2a',3)+AK.t(60,11,6,'★ AMATEUR NIGHT ★',AC.gold)+'</g>',
+ qual:()=>DPW_O(.65)+AK.c(10,14,7,AC.coral)+`<ellipse cx="10" cy="14" rx="12" ry="3" fill="none" stroke="#fff" stroke-width="1"/>`+AK.c(110,112,5,AC.mint)+'</g>',
+ sampling:()=>DPW_O(.8)+AK.p('M2 22 L12 2 L22 22Z',AC.dark)+AK.e(12,22,12,3,AC.dark)+AK.p('M100 22 L110 4 L120 22Z',AC.dark)+AK.candle(110,120,.6,1)+'</g>',
+ testhist:()=>DPW_O(.6)+AK.r(4,4,16,20,'#c8a050',1)+AK.r(7,7,10,14,'#6a8aa8',0)+AK.r(100,4,16,20,'#c8a050',1)+AK.r(103,7,10,14,'#a86a6a',0)+'</g>',
+ valev:()=>DPW_O(.8)+AK.c(8,10,3,AC.gold)+AK.l(8,13,8,20,AC.gold,1.5)+AK.c(8,22,3,AC.cream)+AK.p('M98 4 L118 8 L98 14Z',AC.coral)+AK.l(98,4,98,22,AC.plum,1.5)+'</g>',
+ scales:()=>DPW_O(.75)+[0,1,2,3].map(i=>AK.r(90+i*7,94,6,26,['#5a0a2a','#2a5a2a','#7a1a3a','#c8b070'][i],2)+AK.r(91.5+i*7,88,3,7,'#2a1a1a',1)).join('')+'</g>',
+ corr:()=>DPW_O(.8)+[[6,6],[114,6],[6,114],[114,114]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="#ff4a5a" stroke="#1d1028" stroke-width="1"/>`).join('')+`<path d="M6 6 L114 114 M114 6 L6 114" stroke="#ff4a5a" stroke-width=".8" opacity=".6"/>`+'</g>',
+ items:()=>DPW_O(.7)+[[8,10,AC.pink],[16,6,AC.sky],[112,108,AC.gold],[104,114,AC.mint],[6,112,AC.lilac]].map(([x,y,f])=>`<circle cx="${x}" cy="${y}" r="4" fill="${f}"/>`).join('')+'</g>',
+ ipsative:()=>DPW_O(.6)+AK.l(0,30,120,30,'#e8d0a0',2.5)+AK.pointe(108,118,.45,AC.pink)+'</g>',
+ famous:()=>DPW_O(.75)+AK.e(8,12,6,8,AC.pink)+AK.l(8,20,10,34,AC.plum,1)+AK.e(112,12,6,8,AC.gold)+AK.l(112,20,110,34,AC.plum,1)+AK.r(102,104,16,14,AC.sky,2)+AK.l(110,104,110,118,AC.pink,2)+'</g>',
+ extval:()=>DPW_O(.8)+[0,1,2,3,4].map(i=>AK.star(78+i*9,8,3.8,i<4?AC.gold:AC.grey)).join('')+'</g>'};
 let dpAid=0;
 const dpArt=(term)=>{const f=DPA[term];if(!f)return '';try{const P=DPM_PAL[dpMood(term)],id='dpa'+(++dpAid),mood=dpMood(term);
- return `<svg viewBox="0 0 120 120" width="100%" height="100%" style="position:absolute;inset:0"><defs><linearGradient id="${id}g" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="${P[0]}"/><stop offset=".55" stop-color="${P[1]}"/><stop offset="1" stop-color="${P[2]}"/></linearGradient><radialGradient id="${id}r" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="${P[3]}" stop-opacity=".75"/><stop offset="1" stop-color="${P[3]}" stop-opacity="0"/></radialGradient><radialGradient id="${id}v" cx=".5" cy=".45" r=".72"><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></radialGradient><filter id="${id}s" x="-15%" y="-15%" width="130%" height="135%"><feDropShadow dx="0" dy="2.6" stdDeviation="1.5" flood-color="#08020e" flood-opacity=".6"/></filter></defs><rect width="120" height="120" fill="url(#${id}g)"/>${DP_SCENE[mood](P)}<ellipse cx="60" cy="60" rx="52" ry="48" fill="url(#${id}r)"/><g filter="url(#${id}s)">${f()}</g><rect width="120" height="120" fill="url(#${id}v)"/><path d="M10 16 Q34 4 66 7" stroke="#fff" stroke-opacity=".32" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>`}catch(e){return ''}};
+ return `<svg viewBox="0 0 120 120" width="100%" height="100%" style="position:absolute;inset:0"><defs><linearGradient id="${id}g" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="${P[0]}"/><stop offset=".55" stop-color="${P[1]}"/><stop offset="1" stop-color="${P[2]}"/></linearGradient><radialGradient id="${id}r" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="${P[3]}" stop-opacity=".75"/><stop offset="1" stop-color="${P[3]}" stop-opacity="0"/></radialGradient><radialGradient id="${id}v" cx=".5" cy=".45" r=".72"><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></radialGradient><filter id="${id}s" x="-15%" y="-15%" width="130%" height="135%"><feDropShadow dx="0" dy="2.6" stdDeviation="1.5" flood-color="#08020e" flood-opacity=".6"/></filter></defs><rect width="120" height="120" fill="url(#${id}g)"/>${DP_SCENE[mood](P)}${(()=>{try{if(!dpTermTopic||!dpTermTopic[term]){dpTermTopic={};for(const k in DEEP)DEEP[k].parts.forEach(p=>dpTermTopic[p[0]]=k)}const tp=dpTermTopic[term];return tp&&DP_WORLD[tp]?DP_WORLD[tp]():''}catch(e){return ''}})()}<ellipse cx="60" cy="60" rx="52" ry="48" fill="url(#${id}r)"/><g filter="url(#${id}s)">${f()}</g><rect width="120" height="120" fill="url(#${id}v)"/><path d="M10 16 Q34 4 66 7" stroke="#fff" stroke-opacity=".32" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>`}catch(e){return ''}};
 
 /* v264 art batch 1: threats to internal validity, designs, Type I/II, sensitivity/specificity, IV/DV, which test, descriptive stats */
 Object.assign(DPA,{
