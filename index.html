@@ -373,7 +373,7 @@ details.say{margin-top:8px;border:1px dashed rgba(214,51,108,.6);border-radius:1
 <div id="settings" class="ov" hidden>
   <div class="jtop"><h2>Settings</h2><button class="btn" id="sSkip">Skip this room</button><button class="btn" id="sClose">Done</button></div>
   <div id="slist"></div>
-  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 259</span></div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 260</span></div>
 </div>
 <div id="rotate" class="ov" hidden>
   <svg viewBox="0 0 48 48"><rect x="15" y="6" width="18" height="36" rx="3"/><path d="M22 37h4"/></svg>
@@ -22200,7 +22200,7 @@ const SYN={
  glasstap(t){for(let k=0;k<2;k++){const s=t+k*.17;atone(150,s,{a:.002,h:.01,r:.1,v:.34,f2:105});anoise(s,{type:'lowpass',f:650,a:.001,h:.008,r:.07,v:.34});atone(1850,s,{a:.001,h:.002,r:.14,v:.018,rev:.15})}}};
 /* Run 2 only: muffle ambient room tone through the two-way glass inside Behind the Glass booths */
 setInterval(()=>{try{if(!AU.ctx||!AU.ambLP)return;const on=mode==='play'&&room&&room.btg;const f=on?550:Math.min(20000,AU.ctx.sampleRate/2-100);if(Math.abs(AU.ambLP.frequency.value-f)>5)AU.ambLP.frequency.setTargetAtTime(f,AU.ctx.currentTime,.25)}catch(e){}},400);
-function sfx(n,o){try{if(!sndOn())return;const c=auInit();if(!c||c.state!=='running')return;const now=c.currentTime;if(AU.last[n]&&now-AU.last[n]<({right:1.2,streak:.8,wrong:1.2,switch:.3,pour:.4}[n]||.05))return;AU.last[n]=now;
+function sfx(n,o){try{if(n==='page')return;/* v260: page-turn sound removed (her call: too repetitive) */if(!sndOn())return;const c=auInit();if(!c||c.state!=='running')return;const now=c.currentTime;if(AU.last[n]&&now-AU.last[n]<({right:1.2,streak:.8,wrong:1.2,switch:.3,pour:.4}[n]||.05))return;AU.last[n]=now;
   if(n==='ring'){if(o&&o.loop)ringStart();return}if(n==='dark')n='lightsout';let FF=(FXFILES[n]||[]).filter(sndHas);try{if(n==='lightsout'&&!WHISPW.includes((CHAPTERS[chI]||{}).wing||0))FF=FF.filter(f=>!/whisp/.test(f))}catch(e){}try{if(n==='stinger'&&((CHAPTERS[chI]||{}).wing||0)===1&&sndHas('fx-musicbox.mp3'))FF=FF.concat(['fx-musicbox.mp3','fx-musicbox.mp3'])}catch(e){}const sc=SET().scare||'full';
   if(n==='stinger'){if(sc==='off')return;if(FF.length&&Math.random()<.5){sndPlay(FF[Math.floor(Math.random()*FF.length)],AU.fx,sc==='gentle'?.45:1);return}SYN.stinger(now,o&&o.n);return}
   if(FF.length){const f0=FF[Math.floor(Math.random()*FF.length)];if(n==='mirror'){sndPlay(f0,AU.fx,.8);return}if(n==='figure'){if(sc!=='off')sndPlay(f0,AU.fx,sc==='gentle'?.4:.8)}if(n==='lightsout'){SYN.lightsout(now);setTimeout(()=>{if(sc!=='off')sndPlay(f0,AU.fx,.7)},700);return}
