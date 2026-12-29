@@ -373,7 +373,7 @@ details.say{margin-top:8px;border:1px dashed rgba(214,51,108,.6);border-radius:1
 <div id="settings" class="ov" hidden>
   <div class="jtop"><h2>Settings</h2><button class="btn" id="sSkip">Skip this room</button><button class="btn" id="sClose">Done</button></div>
   <div id="slist"></div>
-  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 266</span></div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 267</span></div>
 </div>
 <div id="rotate" class="ov" hidden>
   <svg viewBox="0 0 48 48"><rect x="15" y="6" width="18" height="36" rx="3"/><path d="M22 37h4"/></svg>
@@ -22253,6 +22253,123 @@ Object.assign(DPA,{
 'Construct validity':()=>AK.umb(60,50,1.9,AC.lilac)+AK.t(60,40,8,'THE TRAIT',AC.cream)+AK.gal(40,108,.45,AC.pink)+AK.gal(60,108,.45,AC.gold)+AK.gal(80,108,.45,AC.sky)+AK.tag(60,14,'the big umbrella',AC.gold,8),
 'Convergent validity':()=>AK.magnet(38,60,1.2,AC.red)+AK.magnet(82,60,1.2,AC.sky)+AK.heart(60,44,7)+AK.spark(60,72,6,AC.gold)+AK.tag(38,100,'anxiety A',AC.cream,8)+AK.tag(82,100,'anxiety B',AC.cream,8)+AK.tag(60,16,'SNAP: high r',AC.gold),
 'Discriminant validity':()=>AK.magnet(38,60,1.2,AC.red)+AK.p('M74 44 Q100 50 102 86 Q92 60 74 54Z',AC.gold)+AK.p('M74 44 l-2 -6',null)+AK.xx(60,60,7)+AK.tag(60,16,'no stick: low r',AC.cream,8)+AK.t(88,104,8,'unrelated')});
+
+/* v267 scene redraw B: IV/DV, descriptive stats, standard scores, program evaluation, qualitative, sampling, reliability vs validity */
+Object.assign(DPC,{
+'Independent variable (IV)':'A DJ\'s hand cranks the club\'s music dial. The IV is the lever YOU control.',
+'Dependent variable (DV)':'The dance-floor energy meter jumps when the music changes. It DEPENDS on the dial.',
+'Levels of the IV':'Three cups of the same smoothie: empty, half and full. One IV, three levels.',
+'Control variable':'Every cup filled to the exact same taped line, locked with a padlock. Held the SAME.',
+'Confounding variable':'A sneaky hand reaches in from behind the curtain and turns the dial too. Now who caused it?',
+'Moderator':'One song blasts LOUD in one dancer\'s headphones and soft in another\'s. Same song, different strength.',
+'Mediator':'The effect walks across a bridge: therapy → better thoughts → less anxiety. The bridge is HOW.',
+'Operational definition':'A long receipt that spells out exactly how "anxiety" was counted: BAI score = 27.',
+'Mean':'One mega-rich horse sits on the seesaw, and the "average" tips way up toward him.',
+'Median':'A line of partygoers from shortest to tallest. The one in the exact middle wears the crown.',
+'Mode':'Everyone at the party is wearing the SAME sunglasses. Most common = mode.',
+'Range':'A tape measure stretched from the tiniest car to the biggest limo. High minus low.',
+'Standard deviation':'Partygoers drifting farther and farther from the pool. Bigger SD = more spread out.',
+'Variance':'The SD wears a square crown: variance is SD squared.',
+'Positive skew':'A whale tail slaps out to the RIGHT. A few huge paychecks drag the mean that way.',
+'Negative skew':'The whale tail drags out to the LEFT, like an easy test where a few people bombed.',
+'z-score':'A ballerina standing on the center mark labeled 0, taking 1 big step = 1 SD.',
+'T-score':'A teacup labeled 50, with ten sugar cubes stacked beside it. Mean 50, SD 10.',
+'Percentile rank':'A dancer on a staircase with a crowd standing on the steps BELOW her.',
+'Stanine':'Nine cats lined up by height, the middle one wearing a "5" collar.',
+'Deviation IQ':'A brain lifting a 100-pound barbell, with 15-pound plates on each side.',
+'Empirical rule':'A bell rings out three shock waves: 68, 95, 99.7.',
+'Normal curve equivalent (NCE)':'A school bus shaped like a bell curve with seats numbered 1 to 99.',
+'Needs assessment':'A detective with a magnifying glass checks the empty stage: does anyone even NEED Amateur Night?',
+'Formative evaluation':'A stagehand tightens the pole WHILE the show is running. Fix it during.',
+'Summative evaluation':'Closing time: a judge slams a gavel on KEEP or CUT.',
+'Process evaluation':'A clipboard checking off each step of the night: did it run as planned?',
+'Outcome evaluation':'A tip jar overflowing with confidence stars. Did it WORK?',
+'Logic model':'An eyeliner treasure map: money → shows → dancers → confidence → glow-up.',
+'Cost-benefit analysis':'A scale with a small bag of $ on one side and a giant bag of $$$ on the other.',
+'Stakeholders':'Everyone in one big group hug: funder, manager, dancer, regular, neighbor.',
+'Grounded theory':'A theory-house that builds itself brick by brick up from a pile of interview notes.',
+'Phenomenology':'A heart with eyes, wearing headphones, feeling exactly what it\'s LIKE.',
+'Ethnography':'A researcher moves into a tent in another world and wears their clothes.',
+'Case study':'One glowing gift box under a giant magnifying glass. One case, deep.',
+'Narrative research':'Grandma\'s life story pops out of a book like a pop-up scene.',
+'Triangulation':'Three flashlights from three corners all hit the same star.',
+'Member checking':'The researcher holds up her notes and the participant gives a thumbs up: "That\'s me."',
+'Saturation':'A sponge so full that the next drop of water just rolls off. Stop collecting.',
+'Simple random sample':'A ghost hand pulls one name from a bubbling cauldron of every witch\'s name.',
+'Stratified random sample':'A fork takes a bite from EVERY layer of the cake.',
+'Cluster sample':'Two whole bunches of grapes plucked at random. Every grape in them counts.',
+'Systematic sample':'A metronome taps every 3rd witch on the staircase.',
+'Convenience sample':'Only surveying the witches already lounging on the couch.',
+'Purposive sample':'The Supreme points her wand only at witches who can levitate.',
+'Snowball sample':'A snowball rolls down the hill, picking up one friend after another.',
+'Quota sample':'A bouncer with a clipboard: "10 more swamp witches, anyone!" Numbers, not random.',
+'Reliability':'Three lipstick swatches that come out EXACTLY the same every time.',
+'Validity':'An arrow hits the bull\'s-eye dead center. It measures what it claims.',
+'Reliable but not valid':'A bathroom scale that says +5 lbs every single morning. Consistent, consistently wrong.',
+'Necessary but not sufficient':'A key fits the lock perfectly, but opens the wrong door.',
+'Unreliable means not valid':'Darts scattered all over the board. If it can\'t be consistent, it can\'t be right.',
+'Measurement error':'Static on the photo booth camera changes your shade in every snapshot.'});
+Object.assign(DPA,{
+/* ---------- IV / DV ---------- */
+'Independent variable (IV)':()=>AK.r(14,52,92,40,AC.dark,6)+AK.dial(40,72,14,-.6,AC.pink)+AK.dial(80,72,14,1.2,AC.sky)+AK.p('M40 40 Q46 30 56 34 L50 58 Q44 60 40 52Z',AC.skin)+AK.tag(60,18,'I change it',AC.gold)+AK.t(60,104,8,'the DJ\'s dial'),
+'Dependent variable (DV)':()=>AK.p('M14 84 A46 46 0 0 1 106 84Z',AC.cream)+AK.p('M14 84 A46 46 0 0 1 36 46 L60 84Z',AC.mint)+AK.p('M84 46 A46 46 0 0 1 106 84 L60 84Z',AC.red)+AK.l(60,84,90,52,AC.plum,4)+AK.c(60,84,6,AC.plum)+AK.gal(26,112,.4,AC.pink,'up')+AK.gal(96,112,.4,AC.sky,'up')+AK.tag(60,18,'what you MEASURE',AC.gold,8),
+'Levels of the IV':()=>AK.cup(28,70,13,AC.pink,0)+AK.p('M46 66 L74 66 L70 88 L50 88Z',AC.cream)+AK.p('M48 76 L72 76 L70 88 L50 88Z',AC.pink)+AK.cup(92,70,13,AC.pink,1)+AK.tag(28,104,'none',AC.cream,8)+AK.tag(60,104,'some',AC.cream,8)+AK.tag(92,104,'a lot',AC.cream,8)+AK.tag(60,22,'1 IV, 3 levels',AC.gold,8),
+'Control variable':()=>AK.cup(30,66,13,AC.pink,1)+AK.cup(60,66,13,AC.pink,1)+AK.cup(90,66,13,AC.pink,1)+AK.l(10,58,110,58,AC.red,2)+AK.lock(60,22,12)+AK.tag(60,104,'held the SAME',AC.gold,8),
+'Confounding variable':()=>AK.r(4,10,20,100,'#7a0a4a',2)+AK.r(96,10,20,100,'#7a0a4a',2)+AK.dial(60,64,22,-.5,AC.lilac)+AK.p('M24 40 Q40 36 44 50 L50 58 Q42 62 36 56 Q30 50 24 48Z',AC.dark)+AK.t(92,48,26,'?',AC.gold)+AK.tag(60,104,'a sneaky 3rd hand',AC.gold,8),
+'Moderator':()=>AK.gal(30,106,.75,AC.pink,'up')+AK.gal(90,106,.75,AC.sky)+AK.p('M22 58 Q30 44 38 58',null)+AK.p('M82 58 Q90 44 98 58',null)+AK.t(30,34,14,'🔊')+AK.t(90,36,10,'🔈')+AK.tag(60,16,'stronger for WHOM',AC.gold,8),
+'Mediator':()=>AK.p('M6 92 Q60 36 114 92',null)+AK.l(6,92,114,92,AC.plum,3)+[22,38,54,70,86,102].map(x=>AK.l(x,92,x,92-Math.max(0,(46-Math.abs(x-60))*.85),AC.plum,1.6)).join('')+AK.tag(14,106,'therapy',AC.pink,7)+AK.tag(60,46,'better thoughts',AC.gold,7)+AK.tag(104,106,'calm',AC.sky,7)+AK.gal(60,60,.42,AC.cream,'walk'),
+'Operational definition':()=>AK.p('M30 8 L90 8 L90 108 L84 102 L78 108 L72 102 L66 108 L60 102 L54 108 L48 102 L42 108 L36 102 L30 108Z',AC.cream)+AK.t(60,24,8,'★ RECEIPT ★')+AK.t(60,40,8,'"ANXIETY"')+AK.t(60,52,8,'= BAI total')+AK.l(38,60,82,60,AC.grey)+AK.t(60,78,16,'27',AC.pink)+AK.tag(60,94,'exactly HOW',AC.gold,8),
+/* ---------- descriptive stats ---------- */
+'Mean':()=>AK.l(10,92,110,64,AC.plum,4)+AK.p('M56 82 L60 100 L64 82Z',AC.gold)+AK.gal(18,88,.38,AC.cream)+AK.gal(30,85,.38,AC.cream)+AK.gal(42,82,.38,AC.cream)+AK.p('M84 64 Q84 46 96 44 L104 30 L106 46 Q110 60 102 66Z',AC.coral)+AK.r(88,26,20,10,AC.gold,2)+AK.t(98,34,7,'$$$')+AK.tag(40,22,'pulled by outliers',AC.gold,8),
+'Median':()=>[0,1,2,3,4].map(i=>AK.gal(16+i*22,104,.36+i*.09,i===2?AC.gold:AC.grey)).join('')+AK.crown(60,46,7)+AK.l(60,14,60,30,AC.red,2)+AK.tag(60,18,'the MIDDLE one',AC.gold,8),
+'Mode':()=>[0,1,2,3].map(i=>AK.gal(18+i*28,106,.62,[AC.pink,AC.sky,AC.lilac,AC.mint][i])+AK.r(10+i*28,76,16,5,AC.plum,2)).join('')+AK.tag(60,22,'everyone has the same',AC.gold,8),
+'Range':()=>AK.r(8,76,20,12,AC.sky,3)+AK.c(12,90,3,AC.dark)+AK.c(24,90,3,AC.dark)+AK.r(62,70,52,18,AC.dark,5)+AK.c(70,90,4,AC.grey)+AK.c(106,90,4,AC.grey)+AK.ruler(14,48,92,AC.gold,0)+AK.tag(60,24,'high − low',AC.gold),
+'Standard deviation':()=>AK.e(60,90,28,10,AC.sky)+AK.gal(60,84,.4,AC.pink)+AK.gal(32,74,.4,AC.lilac)+AK.gal(88,74,.4,AC.mint)+AK.gal(14,62,.4,AC.gold)+AK.gal(106,62,.4,AC.coral)+AK.arr(60,50,30,50)+AK.arr(60,50,90,50)+AK.tag(60,22,'spread out',AC.gold),
+'Variance':()=>AK.r(30,40,60,60,AC.lilac,4)+AK.crown(60,34,12)+AK.t(60,80,24,'σ²')+AK.tag(60,112,'SD squared',AC.gold,8),
+'Positive skew':()=>AK.skew(6,100,108,56,AC.sky,1)+AK.p('M86 96 Q100 70 112 80 Q104 86 112 96Z',AC.dark)+AK.arr(60,68,104,68,AC.red)+AK.tag(36,24,'tail → RIGHT',AC.gold,8)+AK.t(46,112,7,'mean > median'),
+'Negative skew':()=>AK.skew(6,100,108,56,AC.pink,-1)+AK.p('M34 96 Q20 70 8 80 Q16 86 8 96Z',AC.dark)+AK.arr(60,68,16,68,AC.red)+AK.tag(84,24,'← LEFT tail',AC.gold,8)+AK.t(74,112,7,'mean < median'),
+/* ---------- standard scores ---------- */
+'z-score':()=>AK.e(60,96,40,8,AC.cream)+AK.t(60,100,9,'0')+AK.gal(60,92,.7,AC.pink,'up')+AK.arr(60,58,96,58)+AK.t(80,54,8,'1 SD')+AK.tag(60,18,'mean 0 · SD 1',AC.gold),
+'T-score':()=>AK.p('M24 52 L72 52 L66 92 L30 92Z',AC.cream)+AK.p('M72 60 q14 4 0 22',null)+AK.t(48,78,16,'50')+[0,1,2,3,4].map(i=>AK.r(84,94-i*9,14,8,AC.cream,1)).join('')+AK.tag(60,18,'mean 50 · SD 10',AC.gold,8)+AK.t(92,104,7,'×10'),
+'Percentile rank':()=>[0,1,2,3,4].map(i=>AK.r(8+i*20,92-i*14,22,14+i*14,AC.lilac,2)).join('')+AK.gal(98,34,.55,AC.gold,'up')+[0,1,2,3].map(i=>AK.gal(16+i*20,90-i*14,.3,AC.grey)).join('')+AK.tag(40,18,'% BELOW you',AC.gold),
+'Stanine':()=>Array.from({length:9},(z,i)=>{const h=[14,20,28,36,44,36,28,20,14][i];return AK.e(10+i*12.5,100-h,5,5,i===4?AC.gold:AC.cream)+AK.r(7+i*12.5,100-h,6,h,i===4?AC.gold:AC.cream,3)}).join('')+AK.tag(60,40,'5',AC.gold,10)+AK.tag(60,18,'1–9 · SD 2',AC.mint),
+'Deviation IQ':()=>AK.brain(60,44,1,AC.pink)+AK.l(14,74,106,74,AC.grey,4)+AK.r(10,64,10,20,AC.dark,2)+AK.r(100,64,10,20,AC.dark,2)+AK.t(15,96,7,'15')+AK.t(105,96,7,'15')+AK.tag(60,104,'100',AC.gold,12),
+'Empirical rule':()=>AK.bell(10,96,100,56,AC.mint)+[16,28,40].map((r,i)=>`<ellipse cx="60" cy="60" rx="${r}" ry="${r*.7}" fill="none" stroke="#fff" stroke-width="2" opacity="${.9-i*.25}"/>`).join('')+AK.tag(60,18,'68 · 95 · 99.7',AC.gold),
+'Normal curve equivalent (NCE)':()=>AK.p('M14 88 Q14 46 60 40 Q106 46 106 88Z',AC.gold)+AK.r(24,58,72,14,AC.sky,3)+AK.c(34,92,8,AC.dark)+AK.c(86,92,8,AC.dark)+AK.t(60,68,8,'1 · · · 50 · · · 99')+AK.tag(60,18,'school bus · 1–99',AC.mint,8),
+/* ---------- program evaluation ---------- */
+'Needs assessment':()=>AK.r(10,72,100,26,AC.dark,4)+AK.pole(80,72,40)+AK.gal(36,110,.7,AC.cream,'point')+AK.mag(70,46,14,'rgba(255,255,255,.4)')+AK.t(70,51,14,'?')+AK.tag(60,16,'needed? BEFORE',AC.gold,8),
+'Formative evaluation':()=>AK.spot(40,100,44)+AK.pole(40,100,70)+AK.gal(26,100,.55,AC.pink,'up')+AK.gal(80,104,.7,AC.grey,'point')+AK.p('M94 52 L106 64 L102 68 L90 56Z',AC.grey)+AK.tag(60,16,'fix it DURING',AC.mint,8),
+'Summative evaluation':()=>AK.clock(28,32,14,-1.57,1.57)+AK.gavel(70,58,1.4)+AK.r(18,88,84,10,'#8a5a3a',2)+AK.tag(36,76,'KEEP',AC.green,8)+AK.tag(88,76,'CUT',AC.red,8)+AK.tag(60,112,'the END verdict',AC.gold,8),
+'Process evaluation':()=>AK.r(26,14,68,92,AC.cream,5)+AK.r(46,8,28,12,AC.grey,4)+[[32,'doors 9pm'],[50,'DJ set'],[68,'shows'],[86,'sign-ups']].map(([y,t])=>AK.check(38,y,5)+AK.t(70,y+3,8,t)).join('')+AK.tag(60,112,'ran as planned?',AC.gold,8),
+'Outcome evaluation':()=>AK.jar(60,104,2,'rgba(255,255,255,.45)','TIPS')+AK.star(46,52,7)+AK.star(60,44,8)+AK.star(74,52,7)+AK.star(54,26,5)+AK.star(70,24,5)+AK.tag(60,112,'did it WORK?',AC.gold,8),
+'Logic model':()=>AK.p('M10 90 Q30 60 50 80 T90 50 L108 30',null)+`<path d="M10 90 Q30 60 50 80 T90 50 L108 30" stroke="#fff" stroke-width="1.6" stroke-dasharray="3 4" fill="none"/>`+[[10,90,'$'],[34,70,'🎤'],[58,76,'💃'],[86,54,'💪']].map(([x,y,t])=>AK.c(x,y,8,AC.cream)+AK.t(x,y+4,9,t)).join('')+AK.star(108,28,9)+AK.tag(46,18,'inputs → impact',AC.gold,8),
+'Cost-benefit analysis':()=>AK.scale(60,104,10,AC.cream,AC.cream)+AK.r(18,60,20,16,AC.green,5)+AK.t(28,72,8,'$')+AK.r(78,54,36,28,AC.green,6)+AK.t(96,72,11,'$$$')+AK.tag(60,16,'both in dollars',AC.gold,8),
+'Stakeholders':()=>[0,1,2,3,4].map(i=>AK.gal(16+i*22,104,.62,[AC.gold,AC.pink,AC.sky,AC.lilac,AC.coral][i],'up')).join('')+AK.heart(60,30,12)+AK.tag(60,112,'everyone with a stake',AC.cream,8),
+/* ---------- qualitative ---------- */
+'Grounded theory':()=>AK.doc(10,84,26,24,'')+AK.doc(30,90,26,20,'')+AK.doc(70,88,26,22,'')+AK.r(36,64,48,20,AC.coral,2)+AK.r(42,46,36,18,AC.coral,2)+AK.p('M60 18 L86 44 L34 44Z',AC.gold)+AK.t(60,38,8,'THEORY')+AK.arr(60,84,60,66)+AK.tag(96,20,'from the data UP',AC.mint,7),
+'Phenomenology':()=>AK.heart(60,58,26,AC.pink)+AK.c(52,52,5,AC.cream)+AK.c(68,52,5,AC.cream)+AK.c(52,52,2,AC.plum)+AK.c(68,52,2,AC.plum)+AK.p('M32 46 Q60 4 88 46',null)+AK.r(26,42,10,18,AC.dark,4)+AK.r(84,42,10,18,AC.dark,4)+AK.tag(60,104,'what is it LIKE?',AC.gold,8),
+'Ethnography':()=>AK.p('M14 96 L52 40 L90 96Z',AC.lilac)+AK.p('M44 96 L52 72 L60 96Z',AC.dark)+AK.gal(100,104,.6,AC.gold,'up')+AK.p('M96 70 Q100 62 104 70',AC.coral)+AK.c(100,22,8,'#f4e8ff')+AK.tag(40,22,'live with them',AC.mint,8),
+'Case study':()=>AK.r(26,48,52,44,AC.pink,4)+AK.r(22,40,60,12,AC.coral,3)+AK.l(52,40,52,92,AC.gold,4)+AK.star(52,36,7)+AK.mag(88,72,18,'rgba(255,255,255,.35)')+AK.tag(52,18,'ONE case, deep',AC.gold,8),
+'Narrative research':()=>AK.p('M10 92 Q34 84 60 92 L60 104 Q34 96 10 104Z',AC.cream)+AK.p('M110 92 Q86 84 60 92 L60 104 Q86 96 110 104Z',AC.cream)+AK.p('M28 90 L28 52 L48 40 L68 52 L68 90Z',AC.coral)+AK.r(42,70,12,20,AC.dark,1)+AK.gal(86,90,.5,AC.cream,'stand','#d8d8e8')+AK.bubble(70,16,40,18,'once…',8)+AK.tag(40,22,'life STORY',AC.gold,8),
+'Triangulation':()=>AK.p('M14 104 L44 70',null)+AK.p('M106 104 L76 70',null)+AK.p('M60 12 L60 44',null)+`<path d="M14 104 L56 56 M106 104 L64 56 M60 12 L60 52" stroke="#fff8c8" stroke-width="5" opacity=".6"/>`+AK.r(6,98,14,10,AC.dark,2)+AK.r(100,98,14,10,AC.dark,2)+AK.r(54,6,12,10,AC.dark,2)+AK.star(60,58,10)+AK.tag(60,86,'3 agree',AC.gold,8),
+'Member checking':()=>AK.doc(10,34,44,56,'NOTES')+AK.gal(90,106,.85,AC.pink,'up')+AK.bubble(64,12,48,18,'that\'s me!',8)+AK.p('M100 70 l4 -8 l4 2 l-2 8Z',AC.skin)+AK.tag(34,104,'participant checks',AC.gold,7),
+'Saturation':()=>AK.r(24,52,72,34,AC.gold,12)+[34,48,62,76].map(x=>AK.c(x,62,3,AC.coral)+AK.c(x+6,76,3,AC.coral)).join('')+AK.p('M60 10 Q68 22 60 30 Q52 22 60 10Z',AC.sky)+AK.p('M90 86 Q96 96 92 104',AC.sky)+AK.tag(60,40,'FULL',AC.cream,9)+AK.tag(60,112,'nothing new → stop',AC.gold,8),
+/* ---------- sampling ---------- */
+'Simple random sample':()=>AK.cauldron(60,100,1.9,AC.green)+AK.p('M70 70 L66 30 Q74 22 82 30 L80 70Z','rgba(255,255,255,.6)')+AK.r(66,36,16,10,AC.cream,1)+AK.t(74,44,6,'NAME')+AK.spark(36,40,5)+AK.spark(96,52,4)+AK.tag(36,18,'equal chance',AC.gold,8),
+'Stratified random sample':()=>[AC.pink,AC.cream,AC.sky,AC.gold].map((f,i)=>AK.r(24,36+i*14,64,14,f,2)).join('')+AK.p('M98 24 L98 56 M92 24 L92 36 M104 24 L104 36 M92 36 Q98 42 104 36',null)+[0,1,2,3].map(i=>AK.c(80,43+i*14,3,AC.red)).join('')+AK.tag(56,104,'a bite from EVERY layer',AC.mint,8),
+'Cluster sample':()=>[[30,40,1],[60,34,0],[90,42,1],[42,76,0],[78,78,0]].map(([x,y,on])=>[[0,0],[-6,9],[6,9],[0,18],[-6,27],[6,27]].map(([a,b])=>AK.c(x+a,y+b-8,5,on?AC.lilac:AC.grey)).join('')).join('')+AK.dice(104,100,14)+AK.tag(56,112,'ALL of 2 bunches',AC.gold,8),
+'Systematic sample':()=>Array.from({length:9},(z,i)=>AK.r(6+i*12,96-i*7,14,7+i*7,AC.dark,1)+AK.gal(13+i*12,95-i*7,.3,i%3===2?AC.pink:AC.grey)).join('')+AK.p('M28 34 L46 14 L64 34Z',AC.gold)+AK.l(46,34,56,18,AC.plum,2.5)+AK.tag(90,18,'every 3rd',AC.cream,8),
+'Convenience sample':()=>AK.r(14,64,92,28,AC.coral,12)+AK.r(8,56,16,40,AC.coral,7)+AK.r(96,56,16,40,AC.coral,7)+AK.gal(46,74,.5,AC.lilac,'sleep')+AK.gal(72,74,.5,AC.sky,'sleep')+AK.zz(80,46)+AK.tag(50,22,'whoever\'s handy',AC.gold,8),
+'Purposive sample':()=>AK.gal(28,106,.8,AC.dark,'point')+AK.p('M42 64 L76 46',null)+AK.spark(80,44,7,AC.gold)+AK.gal(94,92,.55,AC.lilac,'up')+AK.e(94,98,12,3,'rgba(255,255,255,.5)')+AK.tag(60,18,'chosen for a TRAIT',AC.mint,8),
+'Snowball sample':()=>AK.p('M4 30 L116 104',null)+AK.c(92,84,20,AC.cream)+AK.c(52,58,11,AC.cream)+AK.c(26,42,6,AC.cream)+AK.gal(86,72,.28,AC.pink)+AK.gal(96,72,.28,AC.sky)+AK.gal(92,88,.28,AC.lilac)+AK.tag(36,92,'friends of friends',AC.gold,8),
+'Quota sample':()=>AK.gal(30,106,.85,AC.dark)+AK.r(52,24,44,62,AC.cream,4)+AK.r(64,18,20,10,AC.grey,3)+[40,54,68].map(y=>AK.t(74,y,8,'need 10')).join('')+AK.dice(100,96,14)+AK.xx(100,96,8)+AK.tag(60,112,'numbers, not random',AC.gold,8),
+/* ---------- reliability vs validity ---------- */
+'Reliability':()=>[30,60,90].map(x=>AK.p(`M${x-12} 70 Q${x} 54 ${x+12} 70 Q${x} 80 ${x-12} 70Z`,AC.red)+AK.lipstick(x,104,.9,AC.red)).join('')+AK.tag(60,22,'same · same · same',AC.gold,8),
+'Validity':()=>AK.c(52,62,34,AC.cream)+AK.c(52,62,23,AC.sky)+AK.c(52,62,11,AC.red)+AK.l(108,14,58,58,AC.plum,4)+AK.p('M108 14 l8 -2 l-2 8Z',AC.gold)+AK.p('M104 10 l8 0 M112 18 l0 -8',null)+AK.tag(52,108,'bull\'s-eye',AC.gold),
+'Reliable but not valid':()=>AK.r(28,60,64,40,AC.cream,8)+AK.r(36,68,48,16,AC.dark,3)+AK.t(60,80,11,'+5 lb',AC.red)+AK.t(34,34,9,'MON')+AK.t(60,30,9,'TUE')+AK.t(86,34,9,'WED')+AK.t(60,48,9,'+5 · +5 · +5',AC.red)+AK.tag(60,112,'consistently WRONG',AC.gold,8),
+'Necessary but not sufficient':()=>AK.door(14,20,38,76,AC.coral)+AK.door(68,20,38,76,AC.green)+AK.c(44,60,3,AC.gold)+AK.p('M44 60 L60 60 M54 60 L54 66 M58 60 L58 64',null)+AK.star(87,14,6)+AK.xx(33,12,6)+AK.tag(60,112,'needed, not enough',AC.cream,8),
+'Unreliable means not valid':()=>AK.c(60,60,34,AC.cream)+AK.c(60,60,23,AC.sky)+AK.c(60,60,11,AC.red)+[[20,26,-40],[100,34,30],[30,98,-120],[96,96,120],[74,18,10]].map(([x,y,r])=>`<g transform="rotate(${r} ${x} ${y})">${AK.l(x-10,y,x+4,y,AC.plum,3)}${AK.p(`M${x+4} ${y-3} l5 3 l-5 3Z`,AC.gold)}</g>`).join('')+AK.tag(60,110,'all over the place',AC.gold,8),
+'Measurement error':()=>AK.r(18,20,84,70,AC.dark,6)+AK.r(24,26,72,58,AC.sky,3)+Array.from({length:26},(z,i)=>AK.l(26+((i*37)%68),28+((i*23)%54),31+((i*37)%68),28+((i*23)%54),AC.cream,1.6)).join('')+AK.gal(60,80,.5,AC.pink)+AK.tag(60,106,'static = error',AC.gold,8)});
 
 /* v262 Learn It Deep · themed picture + memory cue for every term. The SAME picture is used everywhere the term appears
    (palace, gallery, zodiac back, ladder, recall, explainer cards). Key = exact term. [ [center, orbit1, orbit2], cue ] */
