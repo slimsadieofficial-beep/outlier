@@ -373,7 +373,7 @@ details.say{margin-top:8px;border:1px dashed rgba(214,51,108,.6);border-radius:1
 <div id="settings" class="ov" hidden>
   <div class="jtop"><h2>Settings</h2><button class="btn" id="sSkip">Skip this room</button><button class="btn" id="sClose">Done</button></div>
   <div id="slist"></div>
-  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 252</span></div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 253</span></div>
 </div>
 <div id="rotate" class="ov" hidden>
   <svg viewBox="0 0 48 48"><rect x="15" y="6" width="18" height="36" rx="3"/><path d="M22 37h4"/></svg>
@@ -20622,6 +20622,105 @@ const OD_CIN={id:'r3w1',area:'Research & Program Evaluation',head:'💧 ONE DROP
   {k:'card',big:'ONE DROP',small:'MARGO QUILL · INDICTED ON 14 COUNTS'}]};
 function r3odCin(back){r3cOpen(OD_CIN,back)}
 try{R3NEW.r3w1={open:r3odCin,label:'9 scenes'};window.r3cOpen=r3cOpen}catch(e){console.warn(e)}
+try{window.__shotVerd=v=>r3cShot('verd',v,[],1)}catch(e){}
+
+/* ---------- v253 · CINEMATIC: THE VERDICT ----------
+   Mystery: who changed Marsh's notes? (answer: Pike, her supervisor; suspects Stroud, Ray, Kit and Marsh are cleared clue by clue).
+   Choice: accuse Pike on the stand tomorrow, or find proof first. Keeps the 9 courtroom mechanics. */
+const vC=(k,x)=>()=>{const old=sign;sign=()=>{};try{vFig(k,x,200)}finally{sign=old}};
+const VW=(bg,cast,cam)=>({k:'img',r:()=>r3cShot('verd',bg,cast,1.45,480,FLOOR-80),cam:cam||[1,0,0,1.08,-1.5,-1]});
+const VCU=(bg,cast,x,cam)=>({k:'img',r:()=>r3cShot('verd',bg,cast,2.7,x,FLOOR-112),cam:cam||[1.02,0,0,1.12,0,-1.5]});
+const VQ=RV_SC.map(r=>r[6]);
+const VERD_CIN={id:'r3w2',area:'Professional Orientation & Ethics',head:'⚖️ THE VERDICT',mIc:'⚖️',gold:'#d8b060',bg:'radial-gradient(circle at 50% 0%,#3a0e14,#0a0204 70%)',okW:'✓ Sustained!',noW:'✗ Overruled.',storyIc:'⚖️',particles:'rain',
+ tagline:'COURTROOM DRAMA · PROFESSIONAL ORIENTATION & ETHICS',titleTxt:'THE VERDICT',endTag:'RUIZ v. MARSH · CASE CLOSED',
+ premise:"A counselor warned a woman that her brother was coming to hurt her. Now the brother is suing the counselor. You're the ethics expert witness. <b style='color:var(--g)'>And the session notes in evidence say something Dr. Marsh swears she never wrote.</b>",
+ note:"⚖️ The gold bar is your <b>case strength</b>. Each scene plays out, then the characters ask you 1 story question and 2 of <b>your</b> problem questions. Misses never hide the story.",
+ mystery:{q:"Who changed Marsh's notes?",ans:'pike',sus:[{id:'stroud',name:'Dahlia Stroud',role:"Plaintiff's attorney",ic:'💼',col:'#c8283c'},{id:'ray',name:'Ray Ruiz',role:'The client suing',ic:'🧢',col:'#ff9a3a'},{id:'kit',name:'Kit Navarro',role:'TV reporter',ic:'🎤',col:'#ffd24a'},{id:'marsh',name:'Dr. Lena Marsh',role:'The defendant',ic:'📝',col:'#5ad08a'},{id:'pike',name:'Dr. Pike',role:"Marsh's supervisor",ic:'🥃',col:'#b98aff'}]},
+ cold:[{k:'card',big:'MARCH 3',small:'DR. MARSH\'S OFFICE · 10:52 PM',fx:'coldopen'},
+  cinL(VW(7,[vC('marsh',480)]),'',"(Rain on the blinds. The last client left an hour ago. Lena Marsh can't stop rereading one sentence in her notes.)"),
+  cinL(VCU(7,[vC('marsh',480)],480),'DR. LENA MARSH',"\"I'm going to her place tonight. I've got my gun.\" He said it like he was ordering coffee.",'heartbeat'),
+  cinL(VCU(7,[vC('marsh',480)],480,[1.1,0,0,1.24,0,-3]),'DR. LENA MARSH (on the phone)',"Tessa? It's Dr. Marsh, your brother's counselor. Lock your door. Call 911. Ray is on his way.",'buzz'),
+  cinL(VW(5,[vC('tessa',480)]),'',"(Ten minutes later. Headlights. Footsteps on Tessa's porch. Then sirens.)",'thud'),
+  {k:'card',big:'THE VERDICT',small:'SIX MONTHS LATER',fx:'stinger'}],
+ scenes:[
+  {title:'The Steps in the Rain',ts:'MONDAY · 11:48 PM',asker:'Bell',mech:'locker',
+   film:[cinL(VW(0,[vC('bell',330),vC('marsh',640)]),'MARCUS BELL · DEFENSE',"You're the ethics expert? Good. Trial starts at nine. Ray Ruiz is suing Dr. Marsh for breaking his confidentiality."),
+    cinL(VCU(0,[vC('marsh',640)],640),'DR. LENA MARSH',"I warned his sister. She's alive. I'd do it again tomorrow."),
+    cinL(VCU(0,[vC('bell',330)],330),'BELL',"Here's my problem. The session notes in evidence say Ray never made a threat. Not one word about a gun."),
+    cinL(VCU(0,[vC('marsh',640)],640,[1.1,0,0,1.24,0,-3]),'MARSH',"Those aren't my notes. I write everything by hand. Those are typed.",'heartbeat')],
+   sq:Object.assign({},VQ[0],{react:{ok:['BELL',"Nonmaleficence. Say it just like that tomorrow."],no:['BELL',"No. Preventing serious harm is nonmaleficence. Do no harm. Learn it by morning."]}}),
+   cliff:[cinL(VCU(0,[vC('bell',330)],330,[1.15,0,0,1.3,0,-3]),'BELL',"So somebody rewrote a counselor's notes to make her look like a liar. Find out who, and we win.")],
+   clue:['📝','The notes in evidence are TYPED. Marsh writes every note by hand.']},
+  {title:'Department 4',ts:'TUESDAY · 9:00 AM',asker:'Judge Okafor',mech:'holdit',
+   film:[cinL(VW(1,[vC('stroud',300),vC('okafor',660)]),'DAHLIA STROUD · PLAINTIFF',"Ladies and gentlemen, confidentiality is sacred. Ray Ruiz trusted his counselor, and she went behind his back.",'stinger'),
+    cinL(VCU(1,[vC('stroud',300)],300),'STROUD',"And her OWN records prove it. Read them. No threat. No gun. Nothing."),
+    cinL(VCU(1,[vC('okafor',660)],660),'JUDGE OKAFOR',"The expert will explain to this jury when a counselor may break confidentiality."),
+    cinL(VW(1,[vC('stroud',300),vC('okafor',660)],[1.12,0,0,1.2,0,-1]),'STROUD',"Go ahead, expert. Tell them her silence was optional.")],
+   sq:Object.assign({},VQ[1],{react:{ok:['JUDGE OKAFOR',"Tarasoff. The jury will note that precedent."],no:['JUDGE OKAFOR',"The precedent is Tarasoff: the duty to protect an identifiable person. Noted for the record."]}}),
+   cliff:[cinL(VCU(1,[vC('stroud',300)],300,[1.12,0,0,1.28,0,-3]),'STROUD',"(She holds up the typed notes.) Exhibit 7. Printed on the clinic's own letterhead."),
+    cinL(VW(1,[vC('stroud',300),vC('okafor',660)],[1.2,0,0,1.05,0,0]),'',"(At the defense table, Marsh whispers: \"That letterhead is from the supervisor's office.\")")],
+   clue:['🖨️',"The typed notes were printed on the clinic's supervisor-office letterhead."]},
+  {title:'The Law Library',ts:'TUESDAY · 11:40 PM',asker:'Bell',mech:'rapid',
+   film:[cinL(VW(2,[vC('bell',480)]),'BELL',"Stroud just subpoenaed every record Marsh ever wrote about Ray. Four hundred pages of case law. Three hours. Let's go."),
+    cinL(VCU(2,[vC('bell',480)],480),'BELL',"And here's something interesting. Stroud got Exhibit 7 through discovery. The date stamp on the edits..."),
+    cinL(VCU(2,[vC('bell',480)],480,[1.1,0,0,1.22,0,-2]),'BELL',"...is two weeks BEFORE Ray ever filed the lawsuit.")],
+   sq:Object.assign({},VQ[2],{react:{ok:['BELL',"Privilege first, lawyer second, client informed. You're good at this."],no:['BELL',"A subpoena isn't a court order. Protect privilege, get legal advice, tell the client."]}}),
+   cliff:[cinL(VCU(2,[vC('bell',480)],480,[1.2,0,0,1.34,0,-3]),'BELL',"So Stroud didn't change them. Somebody handed her a loaded gun.")],
+   clue:['📅','The edits were made two weeks BEFORE the lawsuit was filed. Stroud got them already changed.','stroud']},
+  {title:'Witness Holding',ts:'WEDNESDAY · 10:15 AM',asker:'Tessa',mech:'redact',
+   film:[cinL(VW(4,[vC('tessa',480)]),'TESSA RUIZ',"She called me at eleven. Ten minutes later Ray was on my porch. I'm alive because she broke the rules."),
+    cinL(VCU(4,[vC('tessa',480)],480),'TESSA',"Did she break the rules? Everyone keeps saying she did."),
+    cinL(VCU(4,[vC('tessa',480)],480,[1.1,0,0,1.22,0,-2]),'TESSA',"And Ray didn't change any notes. The clinic banned him from the building in March. He couldn't get past the lobby.")],
+   sq:Object.assign({},VQ[3],{react:{ok:['TESSA',"So she didn't break the rules. She followed them. (She exhales for the first time.)"],no:['TESSA',"It's a recognized limit of confidentiality. She was allowed. She was supposed to."]}}),
+   cliff:[cinL(VCU(4,[vC('tessa',480)],480,[1.2,0,0,1.34,0,-3]),'TESSA',"Whoever did this had keys. And a reason.")],
+   clue:['🚫','Ray was banned from the clinic in March and had no file access.','ray']},
+  {title:'The Press Scrum',ts:'WEDNESDAY · 12:30 PM',asker:'Kit',mech:'flash',
+   film:[cinL(VW(5,[vC('kit',480)]),'KIT NAVARRO · CHANNEL 6',"Is Ray Ruiz Dr. Marsh's client? Yes or no? My viewers deserve to know!",'stinger'),
+    cinL(VCU(5,[vC('kit',480)],480),'KIT',"Come on. Just a yes or no."),
+    cinL(VCU(5,[vC('kit',480)],480,[1.1,0,0,1.2,0,-2]),'KIT (lowering the mic)',"Off the record: somebody mailed me those typed notes before the trial. Anonymous.")],
+   sq:Object.assign({},VQ[4],{react:{ok:['KIT',"Neither confirm nor deny. You'd be terrible on TV. That was the right answer."],no:['KIT',"You can't even confirm someone IS a client. Not without consent."]}}),
+   cliff:[cinL(VCU(5,[vC('kit',480)],480,[1.2,0,0,1.34,0,-3]),'KIT',"The envelope smelled like whiskey and cough drops. Whoever sent it wanted this trial on the news.")],
+   clue:['🥃',"Kit was SENT the notes anonymously. The envelope smelled like whiskey and cough drops.",'kit']},
+  {title:"Lucky's Diner",ts:'WEDNESDAY · 8:05 PM',asker:'Bell',mech:'chess',
+   film:[cinL(VW(6,[vC('bell',300),vC('stroud',660)]),'BELL',"Stroud's in the back booth eating MY pie. She says Marsh and Ray's family go to the same church. 'Dual relationship.'"),
+    cinL(VCU(6,[vC('stroud',660)],660),'STROUD',"Small town, Bell. Church Sunday, counseling Monday. Your client crossed a line."),
+    cinL(VCU(6,[vC('bell',300)],300),'BELL',"Play me for it, expert. Every right answer is a move.")],
+   sq:Object.assign({},VQ[5],{react:{ok:['BELL',"A boundary to manage, not a crime. Checkmate's coming."],no:['BELL',"It's a boundary extension to manage carefully. Not automatically unethical."]}}),
+   cliff:[cinL(VCU(6,[vC('bell',300)],300,[1.1,0,0,1.24,0,-2]),'BELL',"(He slides a paper across the table.) One week before the notes changed, Marsh filed an impairment report. On her own supervisor. Dr. Pike.",'heartbeat'),
+    {k:'choice',who:'BELL',line:"Pike drinks. Everyone knows. Do we accuse him on the stand tomorrow, or go find proof first?",key:'pike',opts:[['🎤 Accuse Pike on the stand tomorrow','accuse'],['🔦 Find proof first','proof']]}],
+   clue:['📋',"One week before the edits, Marsh reported her supervisor, Dr. Pike, as impaired."]},
+  {title:'The Jury Room',ts:'THURSDAY · 2:00 PM',asker:'Judge Okafor',mech:'jury',
+   film:[cinL(VW(7,[vC('okafor',480)]),'JUDGE OKAFOR',st=>st.choices.pike==='accuse'?"Yesterday you named Dr. Pike with no evidence. I struck it from the record. Careful, expert.":"The jury has a question for the expert before deliberations."),
+    cinL(VCU(7,[vC('okafor',480)],480),'JUDGE OKAFOR',"Ray paid for some sessions by fixing Dr. Marsh's car. Twelve people want to know: is that allowed?"),
+    cinL(VCU(7,[vC('okafor',480)],480,[1.1,0,0,1.2,0,-2]),'JUDGE OKAFOR',"(Quietly) And the defense's sealed motion says Dr. Marsh's handwritten originals were found. Locked in her desk.")],
+   sq:Object.assign({},VQ[6],{react:{ok:['JUDGE OKAFOR',"Requested by the client, not exploitive, accepted in the community. The foreperson is nodding."],no:['JUDGE OKAFOR',"Only if the client requests it, it isn't exploitive and it's culturally accepted. With a contract."]}}),
+   cliff:[cinL(VCU(7,[vC('okafor',480)],480,[1.2,0,0,1.34,0,-3]),'JUDGE OKAFOR',"Her originals match her testimony word for word. Somebody else did the typing. One more day. Then they decide.")],
+   clue:['🔐',"Marsh's handwritten originals match her testimony word for word. She didn't change them.",'marsh']},
+  {title:'The Records Basement',ts:'THURSDAY · 11:59 PM',asker:'Bell',mech:'light',
+   film:[cinL(VW(8,[vC('bell',480)]),'BELL',st=>st.choices.pike==='proof'?"Good call waiting. If it's down here, it's real proof. The bulb barely works.":"Okafor struck your accusation. Now we NEED proof. The bulb barely works.",'lightsout'),
+    cinL(VCU(8,[vC('bell',480)],480),'BELL',"The clinic's electronic records keep a revision log. Every edit, every login, every time."),
+    cinL(VW(8,[vC('bell',480)],[1.25,0,0,1.05,0,0]),'',"(A filing cabinet drawer slides open by itself. Inside: the printout.)",'door')],
+   sq:Object.assign({},VQ[7],{q:"You find proof that a colleague altered clinical records to frame another counselor. If a counselor discovered this about a colleague, the FIRST step is usually to:",react:{ok:['BELL',"Informal first, when it's safe. This one's way past informal, though."],no:['BELL',"ACA I.2.a: try informal resolution first when it's appropriate. Serious harm goes to the board."]}}),
+   cliff:[cinL(VCU(8,[vC('bell',480)],480,[1.2,0,0,1.36,0,-3]),'BELL',"Every edit was made at 2:14 a.m. Under one login: the clinic SUPERVISOR's."),
+    cinL(VW(8,[vC('bell',480)],[1.1,0,0,1.18,0,-1]),'BELL',"Tomorrow, you tell the court who that is.")],
+   clue:['🗂️',"Revision log: every change was made at 2:14 a.m. under the clinic SUPERVISOR's login."]},
+  {title:'The Verdict',ts:'FRIDAY · 9:00 AM',asker:'Judge Okafor',mech:'scales',deduce:1,
+   film:[cinL(VW(1,[vC('okafor',480)]),'JUDGE OKAFOR',"Before the jury decides, the expert has asked to address the court about Exhibit 7.",'stinger'),cinL(VCU(1,[vC('okafor',480)],480),'JUDGE OKAFOR',"Go on. Who changed Dr. Marsh's notes?")],
+   reveal:st=>[cinL(VW(1,[vC('pike',480)]),'DR. PIKE',st.solved?"(He stands before anyone calls him.) ...You're right. It was me.":"No. You're wrong about that one. (He stands up.) It was me."),
+    cinL(VCU(1,[vC('pike',480)],480),'DR. PIKE',"She reported me. I'd been drinking for a year. I thought if she lost this case, nobody would believe her report."),
+    cinL(VCU(1,[vC('pike',480)],480,[1.1,0,0,1.24,0,-3]),'DR. PIKE',"So I typed new notes at two in the morning. And I mailed them to the news.",'heartbeat'),
+    cinL(VW(1,[vC('okafor',480)]),'JUDGE OKAFOR',st.choices.pike==='accuse'?"The court notes the expert said this two days ago. The record will reflect that.":"Bailiff. The court refers Dr. Pike to the licensing board, effective immediately.",'thud'),
+    cinL(VW(1,[vC('marsh',330),vC('bell',630)]),'BELL',"Members of the jury. Weigh it. That's all we ask.")],
+   sq:Object.assign({},VQ[8],{react:{ok:['JUDGE OKAFOR',"Duty to protect, AND competence. The jury will deliberate."],no:['JUDGE OKAFOR',"The duty to protect justified the warning. Competence is still required."]}}),
+   cliff:[],clue:null}],
+ epilogue:st=>[{k:'card',big:'NOT GUILTY',small:'OF BREACH OF CONFIDENTIALITY',fx:'solved'},
+  cinL(VW(9,[vC('marsh',300),vC('bell',520),vC('tessa',720)]),'',"(Sunrise on the courthouse roof. Bell brought coffee.)"),
+  cinL(VCU(9,[vC('marsh',300)],300),'DR. LENA MARSH',"Cleared of the breach. But I lose my supervision license for a year. I used a trauma technique I wasn't trained in. That one's on me."),
+  cinL(VCU(9,[vC('bell',520)],520),'BELL',st.choices.pike==='accuse'?"You called it two days early and got struck from the record for it. Next time, bring proof first.":"Proof first, then the punch. Textbook."),
+  cinL(VCU(9,[vC('tessa',720)],720),'TESSA RUIZ',"Ray's in treatment now. He wrote me a letter. I'm alive to read it. That was always the verdict that mattered."),
+  {k:'card',big:'THE VERDICT',small:'DR. PIKE · LICENSE REVOKED · NOW IN RECOVERY'}]};
+function r3vCin(back){r3cOpen(VERD_CIN,back)}
+try{R3NEW.r3w2={open:r3vCin,label:'9 scenes'}}catch(e){console.warn(e)}
 
 for(const k in GK_CALLERS)ARC[GK_CALLERS[k].who]=GK_CALLERS[k].arc;
 /*GK-END*/
