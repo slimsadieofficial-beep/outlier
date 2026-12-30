@@ -373,7 +373,7 @@ details.say{margin-top:8px;border:1px dashed rgba(214,51,108,.6);border-radius:1
 <div id="settings" class="ov" hidden>
   <div class="jtop"><h2>Settings</h2><button class="btn" id="sSkip">Skip this room</button><button class="btn" id="sClose">Done</button></div>
   <div id="slist"></div>
-  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 269</span></div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 270</span></div>
 </div>
 <div id="rotate" class="ov" hidden>
   <svg viewBox="0 0 48 48"><rect x="15" y="6" width="18" height="36" rx="3"/><path d="M22 37h4"/></svg>
@@ -21714,7 +21714,7 @@ const dpE=s=>typeof shEsc==='function'?shEsc(String(s)):String(s).replace(/[&<>"
 const dpSh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const dpV=p=>(typeof DPV!=='undefined'&&DPV[p[0]])||null;
 const dpHue=t=>{let h=0;for(const c of String(t))h=(h*31+c.charCodeAt(0))%360;return h};
-const dpPic=(p,sz)=>{const art=typeof dpArt==='function'?dpArt(p[0]):'';if(art)return `<div class="dpPic" style="--h:${typeof dpMoodHue==="function"?dpMoodHue(p[0]):dpHue(p[0])};--s:${sz||1}">${art}</div>`;const v=dpV(p),e=v?v[0]:[p[2]];return `<div class="dpPic" style="--h:${dpHue(p[0])};--s:${sz||1}"><span class="a">${e[0]}</span>${e[1]?`<span class="b">${e[1]}</span>`:''}${e[2]?`<span class="c">${e[2]}</span>`:''}</div>`};
+const dpPic=(p,sz)=>{if(typeof dpTile==='function')return dpTile(p,sz);const art=typeof dpArt==='function'?dpArt(p[0]):'';if(art)return `<div class="dpPic" style="--h:${typeof dpMoodHue==="function"?dpMoodHue(p[0]):dpHue(p[0])};--s:${sz||1}">${art}</div>`;const v=dpV(p),e=v?v[0]:[p[2]];return `<div class="dpPic" style="--h:${dpHue(p[0])};--s:${sz||1}"><span class="a">${e[0]}</span>${e[1]?`<span class="b">${e[1]}</span>`:''}${e[2]?`<span class="c">${e[2]}</span>`:''}</div>`};
 const dpCap=p=>(typeof DPC!=='undefined'&&DPC[p[0]])||p[3];
 const dpPicTxt=p=>{const v=dpV(p);return v?v[0].join(''):p[2]};
 const dpCue=p=>{const v=dpV(p);return v&&v[1]?`<div class="dpCue">💡 <b>Memory cue:</b> ${dpE(v[1])}</div>`:''};
@@ -21807,7 +21807,7 @@ function dpSandbox(ctx,end,ladder){const{el,wrap}=ctx;const cdf=z=>{const t=1/(1
   el.querySelector('#dpX').onclick=ctx.back;el.querySelectorAll('.dpOpt').forEach(b=>b.onclick=()=>{const r=b.dataset.o===right;if(r)ok++;el.querySelectorAll('.dpOpt').forEach(x=>{x.disabled=true;if(x.dataset.o===right)x.classList.add('ok');else if(x===b)x.classList.add('no')});try{sfx(r?'right':'rattle')}catch(e){}el.querySelector('#dpW').innerHTML=row(v,null)+`<div style="text-align:right;margin-top:8px"><button class="btn main" id="dpN">Next →</button></div>`;el.querySelector('#dpN').onclick=()=>{q++;quiz()}})};
  phase==='play'?play():quiz()}
 /* ---------- the ladder: gated, two clean passes per step, next-day stamp ---------- */
-const DP_STEPS=[['👀 Meet the pieces','Pictures and words. Pass it twice, clean.'],['🧩 Recall the pieces','Build each idea from its pieces. No answer choices to lean on.'],['👯 Tell the twins apart','Look-alike words, fast.'],['🎬 Use it','Real scenarios. Every term is a choice, so guessing barely works.'],['🔧 Build the whole thing','Put all the parts together yourself.'],['👑 Boss round','Mixed, timed, no mercy.']];
+const DP_STEPS=[['👀 Meet the pieces','Pictures and words. Pass it twice, clean.'],['🧩 Fix the definition','Fill the missing piece, or catch the imposter word and fix it. Every term, its real definition.'],['👯 Tell the twins apart','Look-alike words, fast.'],['🎬 Use it','Real scenarios. Every term is a choice, so guessing barely works.'],['🔧 Build the whole thing','Put all the parts together yourself.'],['👑 Boss round','Mixed, timed, no mercy.']];
 function dpLadder(k,T,ctx,again){const{el,wrap}=ctx,S=dpS(k),L=S.lad;const today=dpDay();
  const menu=()=>{const recheck=L.s>=6&&!S.star;el.innerHTML=wrap(`<div class="dpWrap"><div class="dpCard"><b>🪜 Build-Up Ladder: ${dpE(T.title||(LAB[k]||{}).title||k)}</b><p style="margin:6px 0 0;opacity:.85">Each step unlocks only after you pass the one before it <b>twice in a row</b> at 90% or better, with no guesses. ${dpE(T.hook||'')}</p></div>${DP_STEPS.map(([n,d],i)=>{const st=i<L.s?'✅':i===L.s?'👉':'🔒';return `<div class="dpCard" style="opacity:${i>L.s?.45:1};display:flex;gap:10px;align-items:center"><div style="font-size:26px">${st}</div><div style="flex:1"><b>${n}</b><br><small style="opacity:.8">${d}</small>${i===L.s?`<br><small style="color:#ffd24a">Clean passes: ${L.c}/2${L.last!=null?' · last try '+L.last+'%':''}</small>`:''}</div>${i===L.s&&L.s<6?`<button class="btn main" data-go="${i}">Go ▶</button>`:i<L.s?`<button class="btn" data-go="${i}">Practice</button>`:''}</div>`}).join('')}${L.s>=6?`<div class="dpCard" style="text-align:center">${S.star?'⭐ <b>Stamped.</b> You climbed it and it stuck overnight.':recheck&&L.done===today?'🌙 Come back <b>tomorrow</b> for the overnight check. That\'s what earns the ⭐.':`<button class="btn main" data-go="9">🌙 Overnight check for the ⭐ ▶</button>`}</div>`:''}</div>`)+`<div class="bar"><button class="btn" id="dpX">← Topic</button><span></span></div>`;
   el.querySelector('#dpX').onclick=ctx.back;el.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>run(+b.dataset.go))};
@@ -21815,7 +21815,7 @@ function dpLadder(k,T,ctx,again){const{el,wrap}=ctx,S=dpS(k),L=S.lad;const today
   let msg='';if(i===L.s){L.last=clean;if(clean>=90){L.c++;if(L.c>=2){L.s++;L.c=0;if(L.s>=6)L.done=today;msg=L.s>=6?'<p>🎉 <b>You climbed the whole ladder!</b> Come back tomorrow for the overnight check and the ⭐.</p>':'<p>🔓 <b>Next step unlocked!</b></p>'}else msg='<p>One clean pass. Do it once more to unlock the next step.</p>'}else{L.c=0;msg='<p>You need 90% with no guesses, twice in a row, to unlock the next step.</p>'}}persist();dpResult(ctx,DP_STEPS[Math.min(i,5)][0],clean,msg,menu);const a=el.querySelector('#dpA');if(a)a.textContent='🪜 Back to the ladder'};
  const run=i=>{const name=i===9?'🌙 Overnight check':DP_STEPS[i][0];
   if(i===0)return dpRound(ctx,{title:name,guess:true,items:dpSh(T.parts).flatMap(p=>[{q:`"${dpCap(p)}"`,pic:dpPic(p),ans:p[0],opts:dpOptsFor(T,p[0]),why:p[1]},{q:`Which term means: ${p[1]}`,ans:p[0],opts:dpOptsFor(T,p[0]),why:''}]),onEnd:(a,c)=>pass(i,c)});
-  if(i===1)return dpChipRound(ctx,{title:name,items:dpRecallItems(T),onEnd:p=>pass(i,p)});
+  if(i===1)return typeof dpClozeRound==='function'?dpClozeRound(ctx,{title:name,items:dpClozeItems(T),onEnd:p=>pass(i,p)}):dpChipRound(ctx,{title:name,items:dpRecallItems(T),onEnd:p=>pass(i,p)});
   if(i===2)return dpRound(ctx,{title:name,guess:true,timer:10,items:dpTwinItems(T,10),onEnd:(a,c)=>pass(i,c)});
   if(i===3)return dpRound(ctx,{title:name,guess:true,items:dpCaseItems(T,8),onEnd:(a,c)=>pass(i,c)});
   if(i===4)return dpBuild(k,T,ctx,p=>pass(i,p),true);
@@ -22697,6 +22697,101 @@ const DPV={
 'Novelty effect':[['✨','📱','📉'],'The shiny new app everyone loves for a week, then forgets.'],
 'Internal vs. external tradeoff':[['⚖️','🔐','🌍'],'A seesaw: lock the lab down tighter and it looks less like real life.']
 };
+
+/* ---------- v270 · Learn It Deep picture TILES (hands-on style, light cinematic) + 🧩 ladder step 2 rebuilt ----------
+   Every term gets a glowing emoji tile like the hands-on games, in a FEELING palette picked from what the idea is
+   (alarm red for false alarms, sleepy midnight for misses, win green for correct hits, icy blue for snowballs...).
+   Palettes are spread out so terms inside one topic don't all share a color. Red/green still mean wrong/right in answers. */
+const DPT_PAL={
+ alarm:['#ff2e4d','#ff9b3d'],sunset:['#ff7a00','#ff2d75'],ember:['#ff5a1f','#ffd23f'],velvet:['#a8003a','#ff6fa3'],
+ sleepy:['#16205e','#8a7dff'],storm:['#2e3b5c','#9fb4d9'],tealnight:['#00465c','#25c4a4'],dusk:['#ff6a88','#ffcf7a'],
+ win:['#10b56f','#d9ff5a'],gold:['#ff9f1a','#fff0a0'],mint:['#00c896','#c6ffe9'],lime:['#7be02b','#fff95b'],
+ ocean:['#0068ff','#00e0c6'],ice:['#3fb6ff','#eafcff'],royal:['#2236ff','#ffd23f'],cosmic:['#2c0b63','#ff5ec4'],
+ blush:['#ff73b0','#ffd9ea'],lavender:['#8a5cff','#ffc2f0'],peach:['#ff8f6b','#ffe1cf'],candy:['#ff3f9e','#ffe14f'],
+ neon:['#ff22d2','#22eeff'],witch:['#5a12e8','#19ff9c'],sprout:['#2fcf5e','#c4ff8a'],copper:['#a5491f','#ffc27a']};
+const DPT_RULES=[
+ [/type ii|beta|miss|sleep|blind|fail to|null hyp|underpower/i,['sleepy','storm','tealnight','lavender']],
+ [/type i\b|false alarm|error|false|bias|threat|attrition|mortality|fake|wrong|confound|contamin|diffusion|regression|halo|leniency|ceiling|floor|unreliab|discriminat|larry p|ruin/i,['alarm','sunset','ember','velvet']],
+ [/power|correct|hit|true pos|sensitiv|specific|valid|criterion-ref|pass|predict/i,['win','gold','mint','lime']],
+ [/reliab|consisten|stable|stabil|retest|agreement|alternate|split|kuder|alpha|sem\b|confidence|band/i,['ocean','ice','tealnight','mint']],
+ [/grow|matur|develop|time|longitud|history|maturation/i,['sprout','dusk','peach','ember']],
+ [/ipsative|self|mirror|own|forced|personal/i,['blush','lavender','peach','cosmic']],
+ [/hawthorne|observ|social|aware|attention|watch|reactiv|novel|john henry|demand|placebo|experimenter/i,['neon','candy','velvet','sunset']],
+ [/qualit|meaning|theme|phenomen|grounded|ethnog|narrative|case study|trustworth|saturation|member check|triangul|hidden/i,['witch','cosmic','lavender','tealnight']],
+ [/score|mean|median|mode|standard|percent|stanine|curve|z-|t-|deviation|range|correl|skew|nominal|ordinal|interval|ratio|scale|r²|coefficient/i,['lime','ocean','royal','candy','cosmic','gold']],
+ [/galton|binet|wechsler|cattell|simon|court|law|v\.|griggs|army|19\d\d|18\d\d|mmpi|famous/i,['copper','royal','dusk','gold']],
+ [/sample|random|snowball|cluster|stratif|quota|convenien|purposive|systematic/i,['ice','mint','candy','peach','witch']],
+];
+let dptMap=null;
+const dptBuild=()=>{dptMap={};const all=Object.keys(DPT_PAL);let g=0;
+ for(const k in DEEP){const used=new Set();DEEP[k].parts.forEach((p,ix)=>{const s=p[0]+' '+p[1];let pick=null;
+  for(const src of [p[0],s]){for(const [re,list] of DPT_RULES){if(re.test(src)){pick=list.find(n=>!used.has(n));if(pick)break}}if(pick)break}
+  if(!pick){for(let t=0;t<all.length;t++){const n=all[(g+t)%all.length];if(!used.has(n)){pick=n;g=(g+t+5)%all.length;break}}}
+  if(!pick)pick=all[ix%all.length];used.add(pick);dptMap[p[0]]=pick})}};
+const dptPal=term=>{if(!dptMap||!dptMap[term])dptBuild();return DPT_PAL[dptMap[term]]||DPT_PAL.ocean};
+const DPT_CSS=`.dpTile{position:relative;width:calc(118px*var(--s,1));height:calc(118px*var(--s,1));margin:0 auto;border-radius:calc(28px*var(--s,1));overflow:hidden;flex:0 0 auto;
+background:linear-gradient(150deg,var(--c1),var(--c2));box-shadow:0 calc(8px*var(--s,1)) calc(24px*var(--s,1)) color-mix(in srgb,var(--c1) 55%,transparent),inset 0 0 0 calc(3px*var(--s,1)) rgba(255,255,255,.32);animation:dptIn .55s cubic-bezier(.2,1.5,.4,1) both}
+.dpTile .vg{position:absolute;inset:0;background:radial-gradient(circle at 50% 46%,transparent 38%,rgba(0,0,0,.42) 100%)}
+.dpTile .sp{position:absolute;left:50%;top:50%;width:78%;height:78%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.75),rgba(255,255,255,.18) 45%,transparent 70%);animation:dptGlow 3.2s ease-in-out infinite}
+.dpTile .bm{position:absolute;left:50%;top:-12%;width:70%;height:75%;transform:translateX(-50%);background:linear-gradient(180deg,rgba(255,255,255,.35),transparent);clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);opacity:.55}
+.dpTile .a{position:absolute;left:50%;top:52%;font-size:calc(56px*var(--s,1));line-height:1;transform:translate(-50%,-50%);filter:drop-shadow(0 calc(5px*var(--s,1)) calc(6px*var(--s,1)) rgba(0,0,0,.5));animation:dptFl 3.4s ease-in-out infinite}
+.dpTile .b,.dpTile .c{position:absolute;font-size:calc(27px*var(--s,1));line-height:1;filter:drop-shadow(0 3px 4px rgba(0,0,0,.45));animation:dpBob 2.8s ease-in-out infinite}.dpTile .b{left:7%;top:6%}.dpTile .c{right:7%;bottom:6%;animation-delay:1.2s}
+.dpTile .tw{position:absolute;width:calc(5px*var(--s,1));height:calc(5px*var(--s,1));border-radius:50%;background:#fff;box-shadow:0 0 6px #fff;animation:dptTw 2.4s ease-in-out infinite}
+.dpTile .sh{position:absolute;top:-30%;left:-60%;width:40%;height:160%;transform:rotate(22deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);animation:dptSh 5s ease-in-out infinite}
+@keyframes dptIn{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes dptFl{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-50%,-56%)}}
+@keyframes dptGlow{0%,100%{opacity:.75}50%{opacity:1}}
+@keyframes dptTw{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1)}}
+@keyframes dptSh{0%,55%{left:-60%}85%,100%{left:130%}}
+@media (prefers-reduced-motion:reduce){.dpTile *,.dpTile{animation:none!important}}
+.dpBl{display:inline-block;min-width:70px;padding:0 8px;border-bottom:3px solid #ffd24a;color:#ffd24a;font-weight:900}
+.dpBl.ok{border-color:#5aff9a;color:#5aff9a}.dpBl.no{border-color:#ff5a6a;color:#ff5a6a}
+.dpSent{font:700 19px/1.9 Karla;text-align:left;padding:14px 16px;border-radius:16px;background:rgba(0,0,0,.28);border:1.5px solid rgba(255,255,255,.18);margin:10px 0}
+.dpW{cursor:pointer;border-radius:8px;padding:2px 3px;transition:background .15s}.dpW:active{background:rgba(255,255,255,.18)}
+.dpW.ok{background:rgba(255,90,106,.35);outline:2px solid #ff5a6a}.dpW.no{background:rgba(255,255,255,.12);text-decoration:line-through}.dpW.fix{background:rgba(90,255,154,.3);outline:2px solid #5aff9a}`;
+const dptCss=()=>{if(document.getElementById('dptCss'))return;const s=document.createElement('style');s.id='dptCss';s.textContent=DPT_CSS;document.head.appendChild(s)};
+const dpTile=(p,sz)=>{dptCss();const [c1,c2]=dptPal(p[0]);const v=dpV(p),e=v?v[0]:[p[2]];
+ const tw=[[18,30,0],[80,22,.8],[74,78,1.6]].map(([x,y,d])=>`<i class="tw" style="left:${x}%;top:${y}%;animation-delay:${d}s"></i>`).join('');
+ return `<div class="dpPic dpTile" style="--c1:${c1};--c2:${c2};--s:${sz||1};background:linear-gradient(150deg,${c1},${c2})"><i class="bm"></i><i class="sp"></i><i class="vg"></i>${tw}<span class="a">${e[0]}</span>${e[1]?`<span class="b">${e[1]}</span>`:''}${e[2]?`<span class="c">${e[2]}</span>`:''}<i class="sh"></i></div>`};
+
+/* ---------- 🧩 step 2: Fill the blank + Spot the imposter, built from the REAL definition ---------- */
+const dpHits=p=>{const d=p[1],dl=d.toLowerCase(),out=[];
+ p[4].forEach(g=>{for(const alt of g.split('|')){if(alt.length<2)continue;const esc=alt.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');const m=new RegExp('(^|[^A-Za-z0-9])('+esc+')(?![A-Za-z0-9])','i').exec(d);if(m){const ix=m.index+m[1].length;out.push({ix,len:m[2].length,text:m[2]});break}}});
+ out.sort((a,b)=>a.ix-b.ix);return out.filter((h,i)=>!out.slice(0,i).some(o=>h.ix<o.ix+o.len))};
+const dpDecoys=(T,p,ansList,n)=>{const dl=p[1].toLowerCase(),seen=new Set(ansList.map(a=>a.toLowerCase()));const res=[];
+ const add=(t,m)=>{const l=t.toLowerCase().trim();if(!l||seen.has(l)||dl.includes(l))return;seen.add(l);res.push({t,m})};
+ const mates=T.twins.filter(t=>t[0]===p[0]||t[1]===p[0]).map(t=>t[0]===p[0]?t[1]:t[0]);
+ mates.forEach(m=>{const q=T.parts.find(x=>x[0]===m);if(q)dpHits(q).forEach(h=>add(h.text,1))});
+ dpSh(T.parts.filter(x=>x[0]!==p[0])).forEach(q=>dpHits(q).forEach(h=>add(h.text,0)));
+ /* look-alike shape first: numbers with numbers, similar length, then twin-mates */
+ const a=ansList[0],num=s=>/\d/.test(s),wc=s=>s.trim().split(/\s+/).length,cap=s=>s===s.toUpperCase()&&/[A-Z]/.test(s);
+ const cost=o=>(num(o.t)!==num(a)?10:0)+Math.abs(wc(o.t)-wc(a))*1.5+(cap(o.t)!==cap(a)?.5:0)-(o.m?2.5:0);
+ res.sort((x,y)=>cost(x)-cost(y));return{list:res.slice(0,n).map(o=>o.t)}};
+const dpCase=(src,t)=>src===src.toUpperCase()&&/[A-Z]/.test(src)?t.toUpperCase():(src===src.toLowerCase()?t.toLowerCase():t);
+function dpClozeItems(T){return dpSh(T.parts).map((p,i)=>{const hits=dpHits(p);if(!hits.length)return null;
+ const h=hits[Math.random()*hits.length|0];
+ if(i%2===0){const dc=dpDecoys(T,p,[h.text],3).list;if(dc.length<2)return null;return{kind:'fill',p,h,opts:dc.concat([h.text])}}
+ const dc=dpDecoys(T,p,[h.text],3);if(!dc.list.length)return null;const fake=dpCase(h.text,dc.list[0]);
+ return{kind:'imp',p,h,fake,fix:dpSh([h.text].concat(dc.list.slice(1,3)))}}).filter(Boolean)}
+function dpClozeRound(ctx,o){const{el,wrap}=ctx;const items=o.items;const N=items.length;let i=0,sc=0;
+ const head=(it,lbl)=>`<div class="dpWrap"><p style="opacity:.7;margin:0">${o.title} · ${i+1}/${N}</p><div class="dpProg"><i style="width:${i/N*100}%"></i></div><div style="display:flex;gap:14px;align-items:center;margin:8px 0">${dpPic(it.p,.7)}<div style="flex:1"><div style="font:900 11px Karla;letter-spacing:2px;opacity:.75">${lbl}</div><h3 style="margin:.2em 0">${dpE(it.p[0])}</h3></div></div>`;
+ const foot=`<div class="bar"><button class="btn" id="dpX">✕ Back</button><span></span></div>`;
+ const next=(right,msg)=>{if(right)sc++;try{sfx(right?'right':'rattle')}catch(e){}el.querySelector('#dpW').innerHTML=`<div class="dpWhy">${msg}<br><span style="opacity:.85">📖 ${dpE(items[i].p[1])}</span></div><div style="text-align:right;margin-top:8px"><button class="btn main" id="dpN">${i<N-1?'Next →':'Finish ✓'}</button></div>`;el.querySelector('#dpN').onclick=()=>{i++;if(i<N)show();else o.onEnd(Math.round(sc/N*100))}};
+ const show=()=>{const it=items[i],d=it.p[1],pre=d.slice(0,it.h.ix),post=d.slice(it.h.ix+it.h.len);
+  if(it.kind==='fill'){const opts=dpSh(it.opts);
+   el.innerHTML=wrap(head(it,'✍️ FILL THE BLANK')+`<div class="dpSent">${dpE(pre)}<span class="dpBl" id="dpB">❓</span>${dpE(post)}</div><div id="dpO">${opts.map((t,ix)=>`<button class="dpChip" data-ix="${ix}" style="font-size:15px">${dpE(t.toLowerCase())}</button>`).join('')}</div><div id="dpW"></div></div>`)+foot;
+   el.querySelector('#dpX').onclick=ctx.back;
+   el.querySelectorAll('#dpO .dpChip').forEach(b=>b.onclick=()=>{const t=opts[+b.dataset.ix],right=t===it.h.text;el.querySelectorAll('#dpO .dpChip').forEach(x=>{x.disabled=true;if(opts[+x.dataset.ix]===it.h.text)x.classList.add('ok');else if(x===b)x.classList.add('no')});const B=el.querySelector('#dpB');B.textContent=it.h.text;B.classList.add(right?'ok':'no');next(right,right?'✅ Exactly the right piece.':`❌ The missing piece is <b>${dpE(it.h.text)}</b>.`)});return}
+  /* imposter */
+  const words=s=>s.split(/(\s+)/).map(w=>/^\s+$/.test(w)||!w?dpE(w):`<span class="dpW" data-w="0">${dpE(w)}</span>`).join('');
+  el.innerHTML=wrap(head(it,'🕵️ SPOT THE IMPOSTER')+`<p style="margin:4px 0;opacity:.9">One piece of this definition is <b>wrong</b>. Tap it.</p><div class="dpSent">${words(pre)}<span class="dpW" data-w="1">${dpE(it.fake)}</span>${words(post)}</div><div id="dpF"></div><div id="dpW"></div></div>`)+foot;
+  el.querySelector('#dpX').onclick=ctx.back;let done=false;
+  el.querySelectorAll('.dpW').forEach(w=>w.onclick=()=>{if(done)return;done=true;const imp=el.querySelector('.dpW[data-w="1"]');
+   if(w.dataset.w!=='1'){w.classList.add('no');imp.classList.add('ok');next(false,`❌ "${dpE(w.textContent)}" was fine. The imposter was <b>${dpE(it.fake)}</b>. It should say <b>${dpE(it.h.text)}</b>.`);return}
+   imp.classList.add('ok');el.querySelector('#dpF').innerHTML=`<p style="margin:6px 0">🎯 Caught it! Now fix it. What belongs there?</p>${it.fix.map((t,ix)=>`<button class="dpChip" data-f="${ix}" style="font-size:15px">${dpE(t.toLowerCase())}</button>`).join('')}`;
+   el.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{const t=it.fix[+b.dataset.f],right=t===it.h.text;el.querySelectorAll('[data-f]').forEach(x=>{x.disabled=true;if(it.fix[+x.dataset.f]===it.h.text)x.classList.add('ok');else if(x===b)x.classList.add('no')});imp.textContent=it.h.text;imp.classList.remove('ok');imp.classList.add('fix');next(right,right?'✅ Caught AND fixed.':`Half there: you caught it, but it should say <b>${dpE(it.h.text)}</b>.`)})})};
+ if(!N){o.onEnd(100);return}show()}
+window.__dpt={dpTile,dptPal,dpClozeItems,dpHits};
 
 /* v261 Learn It Deep · batch 1: threats to internal validity, research designs, standard scores, reliability types & SEM (new) */
 DEEP['validity-int']={title:'Threats to internal validity',hook:'Backstage at the Velvet Room: every threat is a way the night can go sideways.',
