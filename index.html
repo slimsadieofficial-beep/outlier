@@ -373,7 +373,7 @@ details.say{margin-top:8px;border:1px dashed rgba(214,51,108,.6);border-radius:1
 <div id="settings" class="ov" hidden>
   <div class="jtop"><h2>Settings</h2><button class="btn" id="sSkip">Skip this room</button><button class="btn" id="sClose">Done</button></div>
   <div id="slist"></div>
-  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 270</span></div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 271</span></div>
 </div>
 <div id="rotate" class="ov" hidden>
   <svg viewBox="0 0 48 48"><rect x="15" y="6" width="18" height="36" rx="3"/><path d="M22 37h4"/></svg>
@@ -21722,7 +21722,7 @@ const dpS=k=>{const DB=shDB();DB.deep=DB.deep||{};return DB.deep[k]=DB.deep[k]||
 const dpRec=(k,mode,pct)=>{const S=dpS(k),r=S.m[mode]=S.m[mode]||{b:0,l:0,n:0};r.l=pct;r.b=Math.max(r.b,pct);r.n++;persist()};
 const dpDay=()=>{try{return shDayN()}catch(e){return Math.floor(Date.now()/864e5)}};
 /* v263: easiest → hardest (her call). Look, then remember, then tell apart, then explain, then build, then the full climb. */
-const DP_MODES=[['gallery','🖼️ Bizarre Gallery'],['zodiac','♈ Zodiac Cards'],['palace','🏛️ Memory Palace'],['twins','👯 Twin Duels'],['teach','💅 Teach It to Regina'],['build',''],['ladder','🪜 Build-Up Ladder']];
+const DP_MODES=[['gallery','🖼️ Bizarre Gallery'],['zodiac','♈ Zodiac Cards'],['palace','🏛️ Memory Palace'],['twins','👯 Twin Duels'],['build',''],['ladder','🪜 Build-Up Ladder']];
 const DP_NUM=['①','②','③','④','⑤','⑥','⑦'];
 const dpBuildName=k=>{const b=DEEP[k].build||{};if(b.play)return {marble:'🎱 Marble Run',runway:'💃 Runway Walk',sticker:'🎨 Sticker Collage'}[b.play.kind];return {studio:'🧪 Design-a-Study Studio',flow:'🗺️ Draw-the-Flowchart',ruin:'☕ Who Ruined It?',sandbox:'📈 Score Translator Sandbox'}[b.kind]||'🧪 Build It Yourself'};
 const dpPct=k=>{if(!DEEP[k])return null;const S=dpS(k);const ms=DP_MODES.map(m=>m[0]).filter(m=>m!=='ladder');const v=ms.map(m=>(S.m[m]||{b:0}).b);const lad=Math.round(100*Math.min(6,S.lad.s)/6);return Math.round((v.reduce((a,b)=>a+b,0)+lad)/(v.length+1))};
