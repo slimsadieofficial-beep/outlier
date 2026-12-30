@@ -373,7 +373,7 @@ details.say{margin-top:8px;border:1px dashed rgba(214,51,108,.6);border-radius:1
 <div id="settings" class="ov" hidden>
   <div class="jtop"><h2>Settings</h2><button class="btn" id="sSkip">Skip this room</button><button class="btn" id="sClose">Done</button></div>
   <div id="slist"></div>
-  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 271</span></div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 272</span></div>
 </div>
 <div id="rotate" class="ov" hidden>
   <svg viewBox="0 0 48 48"><rect x="15" y="6" width="18" height="36" rx="3"/><path d="M22 37h4"/></svg>
@@ -21763,6 +21763,7 @@ function dpOpen(k,mode,el,wrap,back){dpCss();const T=DEEP[k],ctx={el,wrap,back:(
   const card=()=>{const p=deck[j];el.innerHTML=wrap(`<div class="dpWrap"><p style="opacity:.7">♈ Zodiac Cards · ${j+1}/${deck.length} · tap the card to flip it</p><div class="dpFlip" id="dpF"><div><div class="fa" style="background:radial-gradient(circle at 50% 20%,#3a2a6a,#120a24);border:2px solid #c8a8ff"><div style="font-size:70px">${p[5].split(' ')[0]}</div><h2 style="margin:6px 0;color:#e8d8ff">${dpE(p[5])}</h2><small style="opacity:.75">Which concept lives under this sign?</small></div><div class="fb" style="background:radial-gradient(circle at 50% 20%,#ffd24a33,#1a1030);border:2px solid #ffd24a">${dpPic(p,.55)}<h2 style="margin:6px 0 8px">${dpE(p[0])}</h2><p style="font:700 15px/1.45 Karla">${dpE(p[6])}</p><small style="opacity:.8">${dpE(p[1])}</small></div></div></div><p style="text-align:center;opacity:.8">Collected: ${Object.keys(S.zc).length}/${deck.length}</p></div>`)+`<div class="bar"><button class="btn" id="dpX">✕ Back</button><button class="btn main" id="dpN">${j<deck.length-1?'Next card →':'Read the stars (quiz) ▶'}</button></div>`;
    el.querySelector('#dpF').onclick=()=>{el.querySelector('#dpF').classList.toggle('f');if(!S.zc[j]){S.zc[j]=1;persist()}};el.querySelector('#dpX').onclick=ctx.back;el.querySelector('#dpN').onclick=()=>{j++;if(j<deck.length)card();else quiz()}};
   const quiz=()=>dpRound(ctx,{title:'♈ Read the stars',guess:true,items:dpSh(deck).flatMap(p=>[{q:`${p[5]}: "${p[6]}" Which concept is this?`,pic:p[5].split(' ')[0],ans:p[0],opts:dpOptsFor(T,p[0]),why:p[1]}]),onEnd:p=>fin('♈ Zodiac Cards',p)});card();return}
+ if(mode==='palace'&&typeof dpPalace2==='function'&&typeof DPP!=='undefined'&&DPP[k])return dpPalace2(k,T,ctx,fin);
  if(mode==='palace'){const R=T.room,S=dpS(k),ps=T.parts,n=ps.length;const pos=ps.map((p,i)=>[8+(i%3)*31,8+Math.floor(i/3)*(84/Math.ceil(n/3))]);
   let j=0;const walk=()=>{const p=ps[j];el.innerHTML=wrap(`<div class="dpWrap"><p style="opacity:.7">🏛️ ${dpE(R.name)} · walk-through ${j+1}/${n}</p><div class="dpCard" style="background:${R.bg};text-align:center;min-height:230px"><p style="font:900 13px Karla;letter-spacing:2px;opacity:.85">📍 ${dpE(R.st[j%R.st.length]).toUpperCase()}</p>${dpPic(p,1.15)}<h2 style="margin:10px 0 4px">${dpE(p[0])}</h2><p style="font:italic 700 15px/1.4 Georgia">${dpE(dpCap(p))}</p><small style="opacity:.85">${dpE(p[1])}</small>${dpCue(p)}</div><p style="opacity:.75;text-align:center">Picture it sitting right there: 📍 ${dpE(R.st[j%R.st.length])}.</p></div>`)+`<div class="bar"><button class="btn" id="dpX">✕ Back</button><button class="btn main" id="dpN">${j<n-1?'Walk on →':'Match the pictures ▶'}</button></div>`;el.querySelector('#dpX').onclick=ctx.back;el.querySelector('#dpN').onclick=()=>{j++;if(j<n)walk();else match()}};
   let mPct=null;const match=()=>{const pi=dpSh(ps.map((p,i)=>i)),wi=dpSh(ps.map((p,i)=>i));const done=new Set(),missed=new Set();let sel=-1;
@@ -22792,6 +22793,258 @@ function dpClozeRound(ctx,o){const{el,wrap}=ctx;const items=o.items;const N=item
    el.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{const t=it.fix[+b.dataset.f],right=t===it.h.text;el.querySelectorAll('[data-f]').forEach(x=>{x.disabled=true;if(it.fix[+x.dataset.f]===it.h.text)x.classList.add('ok');else if(x===b)x.classList.add('no')});imp.textContent=it.h.text;imp.classList.remove('ok');imp.classList.add('fix');next(right,right?'✅ Caught AND fixed.':`Half there: you caught it, but it should say <b>${dpE(it.h.text)}</b>.`)})})};
  if(!N){o.onEnd(100);return}show()}
 window.__dpt={dpTile,dptPal,dpClozeItems,dpHits};
+
+/* ---------- v272 · 🏛️ MEMORY PALACE rebuilt around PLACES and ORDER ----------
+   Each topic is one place from her interests with a walking route. Every term lives at a specific spot,
+   in a one-line scene where the idea HAPPENS at that spot. Order = real order where there is one (history, NOIR, program eval).
+   Rounds: 🚶 tour on the map → 🌑 lights out (put terms back on their spots) → 👣 retrace the route in order → 📍 "what happens here?" */
+const DPP={
+'validity-int':[
+ ['History','📺','the TV by the stage door','Breaking news blares on the TV by the stage door mid-shift, and every girl\'s night changes at once. One OUTSIDE event hit everyone.'],
+ ['Maturation','💄','the makeup mirror','The new girl at the makeup mirror looks older and surer of herself by month six. Nobody coached her. Time did it.'],
+ ['Testing','💃','the pole','Her second run on the pole is smoother only because she already did the first run. The PRETEST was practice.'],
+ ['Instrumentation','🎧','the DJ booth','The DJ judging the contest is sober at 9 and wasted by 2 a.m. The SCORER changed, not the dancers.'],
+ ['Statistical regression','💵','the tip jar','Her worst tip night ever: an empty jar. Next week it bounces back toward normal on its own. Extremes drift back to average.'],
+ ['Selection bias','💇‍♀️','the wig wall','The manager hand-picks the girls with the best wigs for the new-routine group. The groups were different before anything started.'],
+ ['Attrition','🔐','the lockers','Half the lockers are empty by the end. The girls who hated the routine quit, so only the happy ones are left to survey.'],
+ ['Diffusion of treatment','🚪','the back exit','Out by the back exit on a smoke break, the trained girls teach the control group the routine. The treatment leaked.']],
+'design':[
+ ['True experiment','👑','the Spring Fling stage','On the Spring Fling stage, names are drawn from the crown to RANDOMLY assign who gets the makeover. You control it AND randomize, so you can claim cause.'],
+ ['Quasi-experiment','🎨','the Art Freaks table','The whole Art Freaks table gets the program and the Mathletes don\'t. Groups that already sat together: NO random assignment.'],
+ ['Correlational design','💅','the Plastics table','At the Plastics table, wearing pink and it being Wednesday always go together. You only measure that they move together. Nothing manipulated, no cause.'],
+ ['Single-case design','🏫','the principal\'s office','ONE student in the principal\'s office, tracked every day: baseline, behavior plan, plan removed. One person, A-B-A.'],
+ ['Pretest-posttest control group','🏀','the gym','Everyone weighs in at the gym, half are randomly given the new workout, then everyone weighs in again. Pretest, treatment, posttest, control group.'],
+ ['Solomon four-group','🧮','the Mathletes corner','The Mathletes split into FOUR groups: two take the pretest, two skip it, to catch whether the pretest itself changed scores.'],
+ ['Cross-sectional','📖','the Burn Book locker','The Burn Book has a page on every grade, all written on the SAME day. Different people, one moment in time.'],
+ ['Longitudinal','🚌','the bus stop','The same girls photographed at the same bus stop every year, freshman year to the 10-year reunion. Same people, years of measurements.']],
+'scoresl':[
+ ['z-score','🕳️','Janet\'s void','Janet\'s empty white void is ZERO in every direction: mean 0, SD 1. Every other score is just z in a costume.'],
+ ['T-score','🍦','the frozen yogurt shop','The frozen yogurt shop has 50 flavors and you get 10 toppings: mean 50, SD 10. The MMPI orders T-scores.'],
+ ['Percentile rank','📊','the points board','The points board shows how many residents rank BELOW you. 84th percentile = you beat 84% of people, not 84% correct.'],
+ ['Stanine','📚','Chidi\'s bookshelf','Chidi\'s bookshelf has exactly NINE shelves. The middle one is 5 and each shelf is 2 apart. Standard nine: mean 5, SD 2.'],
+ ['Deviation IQ','🗂️','Michael\'s office','Michael\'s desk plaque reads 100, guarded by 15 tiny clay figures. Wechsler\'s deviation IQ: mean 100, SD 15.'],
+ ['Empirical rule','🤡','Eleanor\'s clown house','Eleanor\'s clown house has three rings of clowns around the middle: 68% inside ring 1, 95% by ring 2, 99.7% by ring 3.'],
+ ['Normal curve equivalent (NCE)','🚂','the train','The train has 99 equally spaced cars and car 50 is in the middle. NCE: 1 to 99, mean 50, equal steps, used in schools.']],
+'reltypes':[
+ ['Test-retest reliability','💡','the lighted mirror','Under the lighted mirror you swatch the same foundation Monday and again Friday. SAME test, same person, TWICE: stable over time.'],
+ ['Alternate-forms reliability','💄','the lipstick drawer','Two different tubes of the SAME shade in the lipstick drawer: Form A and Form B. Equivalent versions should match.'],
+ ['Split-half reliability','💇‍♀️','wig head #1','Wig head #1 gets parted right down the middle. Do both halves match? Then Spearman-Brown fixes the half-length.'],
+ ['Internal consistency','🖌️','the brush cup','Every brush in the cup is from one set and points the same way. All items hang together: Cronbach\'s alpha, KR-20 for right/wrong.'],
+ ['Inter-rater reliability','👩‍🦱','wig head #2','Two friends rate the wig on head #2 and hold up the SAME score. The raters agree: kappa.'],
+ ['Standard error of measurement (SEM)','📸','the ring light','Under the ring light your lip line lands a hair left, then a hair right, every time. That wiggle around YOUR true score is the SEM.'],
+ ['Confidence band','💨','the setting spray','A mist of setting spray around the score: ±1 SEM covers 68%, ±2 SEM covers 95%. Wider mist, more sure.'],
+ ['Reliability coefficient','🧴','the foundation shelf','The foundation shelf label reads .80. From 0 to 1, .80 or higher = dependable. 1 − r is the error part.']],
+'type-err':[
+ ['Null hypothesis','👗','the fitting room','The fitting room curtain opens on an EMPTY dress: "nothing is happening here." That\'s the null you\'re trying to reject.'],
+ ['Alpha (α)','🍾','the champagne tray','BEFORE the toast, the maid of honor sets the rule at the champagne tray: only 5 in 100 can be false alarms. α = .05, set in advance.'],
+ ['p-value','🧾','the cash register','AFTER the fitting, the register prints p: how weird is this result if nothing were real? Smaller than α? Reject the null.'],
+ ['Type I error','🎂','the cake table','The fire alarm screams at the cake table over one birthday candle. No fire. A false alarm: you rejected a TRUE null.'],
+ ['Type II error','👠','the shoe wall','The guard naps by the shoe wall while a REAL fire spreads. A miss: you failed to reject a FALSE null.'],
+ ['Beta (β)','👰','the veil rack','Someone drapes a veil over the guard\'s eyes at the veil rack. β is the risk of that blindfolded miss.'],
+ ['Power','🪞','the mirror stage','The whole bridal party crowds the mirror stage, five pairs of eyes. More people = more power to catch what\'s real. Power = 1 − β.']],
+'sens-spec':[
+ ['Base rate','🚪','the front door','At the front door, only 2 in 100 customers are actually underage. When something is rare, even good tests throw lots of false alarms.'],
+ ['Sensitivity','🔍','the ID scanner','The ID scanner catches nearly EVERY real fake ID. Of the people who HAVE it, the % flagged. SnNout.'],
+ ['Specificity','🧾','the counter','The clerk at the counter never turns away a real 21-year-old. Of the people who DON\'T have it, the % cleared. SpPin.'],
+ ['True positive','📹','the security camera','The security camera catches the kid with the fake Hawaiian ID. Has it, flagged.'],
+ ['False positive','🍺','the beer cooler','A real dad at the beer cooler gets carded and kicked out. Doesn\'t have it, flagged anyway.'],
+ ['False negative','🅿️','the parking lot','The kid with the fake ID strolls into the parking lot with the beer. Has it, missed.'],
+ ['True negative','🚓','the cop car','The cops check a real ID at the cop car and wave her on. Doesn\'t have it, cleared.']],
+'ivdv':[
+ ['Independent variable (IV)','🧃','the juice bar','Kate pulls the lever at the juice bar: SHE chooses which smoothie. The IV is what the researcher changes.'],
+ ['Levels of the IV','🥄','the kitchen counter','Three jars on the kitchen counter: 0, 1 and 2 scoops. Each amount is a LEVEL of the same IV.'],
+ ['Control variable','🥤','the closet','Every bottle in the closet is filled to the SAME line, so bottle size can\'t mess up the results. Held constant.'],
+ ['Operational definition','📋','the front door','A chart taped to the front door: "stress" = cortisol score. Exactly HOW you\'ll measure it.'],
+ ['Mediator','🛋️','the couch','On the couch: prenatal class → calmer breathing → better sleep. Breathing is the middle link that explains HOW.'],
+ ['Moderator','⚽','the birthing ball','The birthing ball helps a LOT for some moms and barely helps others. WHO you are changes the strength: moderator.'],
+ ['Confounding variable','🪟','the window','Someone secretly opens the window every night at the same time the juice changes. Now you can\'t tell what caused it.'],
+ ['Dependent variable (DV)','🍼','the nursery','In the nursery you MEASURE the outcome: the baby\'s health depends on what Kate did. DV = what you measure.']],
+'ttest-z':[
+ ['Independent-samples t-test','🦎','the lizard tank','Lizard people vs. humans: two SEPARATE groups on one scale by the tank. Compare the two means.'],
+ ['Paired-samples t-test','🧠','Reagan\'s lab','Reagan scans the SAME agent before and after a memory wipe. Same people, measured twice.'],
+ ['One-way ANOVA','🗳️','the Shadow Board table','Three Shadow Board factions vote on one plan. THREE or more groups, one IV.'],
+ ['Factorial ANOVA','🛗','the elevator','The elevator has two dials, floor AND speed. Two IVs, and the wild ride happens where they interact.'],
+ ['Chi-square','🌕','the moon-landing set','A tally sheet on the fake moon set: how many staffers believe vs. doubt. Counts in CATEGORIES.'],
+ ['Pearson r','☕','the break room','In the break room, coffee cups and typing speed rise together, from −1 to +1. A relationship between two number scores.'],
+ ['Regression','💼','Glenn\'s desk','Glenn uses last quarter\'s chaos to PREDICT next quarter\'s. Predict one variable from another.'],
+ ['Nonparametric test','🔒','the vault','The vault holds data that refuse the bell curve: ranks and skewed scores. Mann-Whitney instead of a t-test.']],
+'stats-desc':[
+ ['Mean','🍸','the bar cart','Add up everyone\'s paycheck at the bar cart and divide. BoJack\'s millions drag the average way up. The mean gets bullied by outliers.'],
+ ['Median','🚗','the driveway','Line every car down the driveway in order. The MIDDLE one is the median. BoJack\'s sports car at the end doesn\'t move it.'],
+ ['Mode','📺','the Horsin\' Around set','On the old sitcom set, the catchphrase everyone keeps repeating is the MOST frequent. The only one for categories.'],
+ ['Range','🏔️','the Hollywoo sign','From the bottom of the hill to the top of the sign: highest minus lowest. Quick but rough.'],
+ ['Standard deviation','🏊','the pool','How far the partygoers float from the middle of the pool, on average. Bigger SD = more spread out.'],
+ ['Variance','📑','Princess Carolyn\'s office','Princess Carolyn squares every number on the contract: variance = SD squared.'],
+ ['Positive skew','🐶','Mr. Peanutbutter\'s house','Most neighbors earn normal money, then Mr. Peanutbutter\'s giant mansion stretches the tail RIGHT. Mean > median > mode.'],
+ ['Negative skew','🛋️','Todd\'s couch','Everyone aces the easy quiz except Todd, asleep on the couch. A few LOW scores drag the tail LEFT. Mean < median < mode.']],
+'eval':[
+ ['Needs assessment','📝','the sign-up sheet','BEFORE Amateur Night exists, the sign-up sheet asks: does anyone want this, and who? Needs assessment comes first.'],
+ ['Stakeholders','🍹','the back bar','Around the back bar: the owner who pays, the staff, the dancers, the regulars, the neighbors. Everyone with a stake.'],
+ ['Logic model','💡','the neon sign','The neon sign lights up in order: inputs → activities → outputs → outcomes → impact. The program\'s map.'],
+ ['Process evaluation','📋','the manager\'s office','In the manager\'s office: did each night run the way it was PLANNED, and who showed up? Delivery and fidelity.'],
+ ['Formative evaluation','💄','the dressing room','Between sets in the dressing room, the coach fixes the routine WHILE it\'s running. Improve it during.'],
+ ['Outcome evaluation','💵','the tip jar','The tip jar at month\'s end: did the dancers actually gain confidence and money? Did it CHANGE anything?'],
+ ['Summative evaluation','🎭','the stage curtain','Final curtain: the owner decides whether Amateur Night stays or gets canceled. A verdict at the END.'],
+ ['Cost-benefit analysis','🎧','the DJ booth','The DJ\'s ledger: $5K spent on promo, $12K earned back. DOLLARS on both sides.']],
+'qual':[
+ ['Grounded theory','🌱','the garden planet','On the garden planet, a theory grows up out of the soil of the data. No theory to start; constant comparison builds it.'],
+ ['Ethnography','🌀','the portal','Clancy steps through the portal and lives inside another world\'s culture for months. Fieldwork, participant observation.'],
+ ['Phenomenology','🎙️','Clancy\'s mic','At Clancy\'s mic, a guest describes what dying FELT like from the inside. Lived experience and its essence.'],
+ ['Case study','🥚','the simulator pod','One simulator pod, one universe, studied from every angle. ONE bounded case, in depth.'],
+ ['Narrative research','🐈','the cat bartender','The cat bartender tells his whole life story, in order, while pouring drinks. Research built from STORIES.'],
+ ['Triangulation','🦌','the deer dog','The deer dog sniffs, looks and listens at the same clue from three directions. Multiple sources agree = credible.'],
+ ['Member checking','🚐','the space trailer','Back at the trailer, Clancy plays the episode for his guest: "Did I get you right?" Participants review the findings.'],
+ ['Saturation','🌌','the cosmic void','The last interview drifts into the cosmic void and adds NOTHING new. No new themes: time to stop.']],
+'sampling':[
+ ['Quota sample','🚪','the front gate','The gatekeeper with a clipboard: "Need 5 more Salem girls," and takes the first ones through. Numbers filled, NOT random.'],
+ ['Systematic sample','🪜','the grand staircase','Every 10th witch on the grand staircase gets tapped. Every Nth person from a list.'],
+ ['Stratified random sample','🌿','the greenhouse','Greenhouse plants are sorted into rows by type, then a few are picked at random from EACH row. Subgroups, random within each.'],
+ ['Purposive sample','✨','the Seven Wonders altar','At the altar, the Supreme hand-picks only witches with the exact power she\'s studying. ON PURPOSE.'],
+ ['Cluster sample','🧳','the attic','Two attic trunks are picked at random, and EVERY witch hiding inside gets studied. Whole groups.'],
+ ['Convenience sample','🛋️','the parlor','Whoever is already lounging in the parlor gets asked. Easy, fast, biased.'],
+ ['Snowball sample','🐊','the swamp','A hidden swamp witch brings a friend from the bayou, who brings another. Participants RECRUIT; great for hidden groups.'],
+ ['Simple random sample','🍲','the dining table','Every witch\'s name goes into the soup tureen at the dining table, and one is ladled out. Equal chance for everyone.']],
+'relval':[
+ ['Reliability','🧴','the foundation wall','Swatch the same foundation five times at the wall: the same shade every time. CONSISTENT.'],
+ ['Validity','💋','the lip bar','At the lip bar, the liner lands exactly on the lip line. ACCURATE: it measures what it claims.'],
+ ['Reliable but not valid','✏️','the brow station','The brow stencil lands in the same spot every time, an inch too high. Consistently WRONG.'],
+ ['Necessary but not sufficient','🪞','the mirror','The mirror has to be clean to see your face right, but a clean mirror doesn\'t do your makeup. Reliability is needed, not enough.'],
+ ['Unreliable means not valid','🧪','the sample tray','A tester that pumps out a different shade every time. If it can\'t be consistent, it can\'t be accurate.'],
+ ['Measurement error','💡','the ring light','The ring light flickers and shifts your shade in every photo. Random noise between your observed and true score.']],
+'testhist':[
+ ['Galton (1880s)','🔬','the 1880s lab','In the 1880s lab, a Victorian man times reaction speed and tests the senses. Individual differences, the anthropometric lab.'],
+ ['Cattell (1890)','🏷️','the 1890 brass plaque','A brass plaque from 1890 shows the first time anyone wrote the words "MENTAL TEST." Cattell coined it.'],
+ ['Binet & Simon (1905)','🥖','the Paris classroom','A Paris classroom, 1905: a test spots which schoolchildren need extra help. The first practical intelligence test.'],
+ ['Army Alpha & Beta (1917)','⛺','the WWI tent','Inside the 1917 army tent, hundreds of recruits test at ONCE. Alpha for readers, picture-based Beta for non-readers.'],
+ ['Wechsler (1939)','🩺','the 1939 clinic','The 1939 clinic tests ADULTS and hangs a sign: 100, give or take 15. The deviation IQ.'],
+ ['Griggs v. Duke Power (1971)','⚖️','the courtroom','A 1971 courtroom throws out a power company\'s test. Job tests must be related to the JOB.'],
+ ['Larry P. v. Riles (1979)','🏫','the school hallway','A California hallway, 1979: IQ tests can\'t be used to place Black students in EMR classes.'],
+ ['Power vs. speed test','⏱️','the stopwatch case','The last case: a mountain with no clock (power: items get harder) beside a stopwatch (speed: easy items, strict time).']],
+'valev':[
+ ['Content validity','📚','the locker','Her locker holds notes from every chapter, and the teacher checks that the test covers ALL of them. Coverage, judged by experts.'],
+ ['Face validity','🪞','the bathroom mirror','In the bathroom mirror the wig LOOKS real from across the room. It looks legit to the test taker, but that\'s not evidence.'],
+ ['Criterion-related validity','🗄️','the principal\'s desk','At the principal\'s desk, test scores are held up against a real-world OUTCOME. Concurrent now, predictive later.'],
+ ['Concurrent validity','📣','the cheer mat','Cheer tryout scores match the coach\'s ratings TODAY. A criterion measured at the SAME TIME.'],
+ ['Predictive validity','👑','the prom stage','Fall tryout scores predict who\'s crowned on the prom stage months later. A FUTURE criterion.'],
+ ['Construct validity','☂️','the bleachers','A giant umbrella over the bleachers with every other kind of validity sitting under it. Does it REALLY measure the trait?'],
+ ['Convergent validity','💎','the earrings case','The two magic earrings snap together: scores correlate HIGH with a test of the same trait.'],
+ ['Discriminant validity','🚗','the parking lot','In the parking lot the earrings won\'t stick to the car keys. LOW correlation with unrelated traits.']],
+'scales':[
+ ['Nominal','🧥','the coat check','Coat check ticket #12 just NAMES your coat. It isn\'t better than #3. Categories, no order.'],
+ ['Ordinal','🪑','the bar stools','The bar stools are ranked best seat, 2nd, 3rd, but the gaps between them aren\'t equal. Rank ORDER.'],
+ ['Interval','🌡️','the thermostat','The thermostat goes up in equal degrees, but 0° doesn\'t mean "no temperature." Equal steps, NO true zero.'],
+ ['Ratio','⚖️','the scale behind the bar','The scale behind the bar: 0 lbs means nothing is on it, and 10 lbs is truly twice 5. A TRUE zero.'],
+ ['True zero','🍷','the cellar','An EMPTY glass in the cellar: zero means none of it exists. Only ratio scales have it.'],
+ ['Equal intervals','📏','the chalkboard menu','The chalkboard menu\'s price ruler: every $1 step is exactly the same size. Interval and ratio scales.'],
+ ['Likert scale','💰','the tip jars','Five tip jars from "hated it" to "loved it." Technically ordinal, often treated as interval.']],
+'corr':[
+ ['Positive correlation','👽','the Area 51 photo','Two UFOs in the Area 51 photo rise side by side. Up together, down together: 0 to +1.'],
+ ['Negative correlation','🦶','the Bigfoot footprint','The deeper the footprint, the FEWER people believe it. One up, the other down: 0 to −1.'],
+ ['Strength of r','🎩','the tinfoil hat','The dial on the tinfoil hat: −.80 beats +.30. Distance from zero is strength; the sign only shows direction.'],
+ ['Coefficient of determination (r²)','🧶','the red string','Square the red string: r = .60 means 36% of the variance is explained.'],
+ ['Correlation ≠ causation','🌕','the moon-landing poster','Pinned to the poster: ice cream sales and shark attacks rise together. Summer caused both. A third variable.'],
+ ['Effect size','🫙','the alien jars','Small, medium and large alien jars: Cohen\'s d .2, .5, .8. How BIG, not just "is it real."'],
+ ['Statistical power','📁','the "TRUTH" folder','The "TRUTH" folder bulges with 1,000 witnesses. More people = more power to DETECT a real effect.'],
+ ['Restricted range','🌍','the flat-earth globe','Look at only one thin slice of the globe and the pattern looks weak. A narrow range makes r look WEAKER.']],
+'items':[
+ ['Pilot testing','✏️','the easel','A pencil sketch on the easel before any paint. Try the items on a small group FIRST.'],
+ ['Item difficulty (p)','🎨','the paint palette','90% of students can mix this palette color: p = .90, EASY. Higher p = easier item.'],
+ ['Item discrimination (D)','🖌️','the brush jar','One brush in the jar only the real artists can handle. It separates high scorers from low scorers: positive D.'],
+ ['Distractor analysis','🧪','the turpentine shelf','Fake paint tubes on the shelf that nobody ever grabs. Useless wrong answer choices.'],
+ ['Ceiling effect','🗄️','the drying rack','Every painting is stacked at the TOP of the drying rack. Too easy: everyone tops out.'],
+ ['Floor effect','🪑','the model\'s stool','Blank canvases piled on the floor by the model\'s stool. Too hard: everyone bottoms out.'],
+ ['Norm group (standardization sample)','🖼️','the gallery wall','The big, representative crowd at the gallery wall that every new painting gets compared to.'],
+ ['Item response theory (IRT)','🪟','the window','A robot by the window picks your next brushstroke based on your last one. Item by item, adaptive testing.']],
+'ipsative':[
+ ['Norm-referenced','📋','Thomas\'s office','The cast list in Thomas\'s office ranks Nina against every dancer in the company. You vs. OTHER PEOPLE.'],
+ ['Criterion-referenced','🩰','the barre','A bar set at a fixed height on the barre. Clear it or don\'t. You vs. a SET STANDARD.'],
+ ['Ipsative','🪞','the mirror wall','At the mirror wall, Nina\'s turns are ranked against her OWN jumps. Compared to YOURSELF.'],
+ ['Forced-choice format','🎹','the piano','The pianist makes her choose: white swan or black swan, which is MORE like you? Forced choice makes ipsative scores.'],
+ ['Can\'t compare people','💄','the dressing room','In the dressing room, each dancer\'s mirror only reflects herself. Ipsative scores can\'t compare people.'],
+ ['Normative scores','👟','the pointe shoes','Every pair of pointe shoes gets its own independent score, so you CAN compare across dancers.']],
+'famous':[
+ ['MMPI (now MMPI-3)','🎁','the gift table','A huge true/false quiz wrapped with a lie-detector bow (the validity scales). Personality and psychopathology, T-scores.'],
+ ['WAIS (Wechsler Adult)','🍫','the chocolate fountain','Adults only at the chocolate fountain, 16 and up. WAIS = adult intelligence.'],
+ ['WISC (Wechsler Children)','🍪','the giant cookie','The kids get the giant cookie, ages 6 to 16. WISC = kids\' intelligence.'],
+ ['Strong Interest Inventory','🪧','the welcome sign','The welcome sign lists six career words, the RIASEC codes. Strong = what work do you LIKE.'],
+ ['MBTI','📸','the photo booth','Four letters pose in the photo booth strip. Normal personality type, not a diagnosis.'],
+ ['Beck Depression Inventory (BDI-II)','🎤','the speech mic','At the speech mic, a sad bridesmaid reads her own 21-item checklist. Self-report depression severity.'],
+ ['TAT (Thematic Apperception Test)','🍰','the dessert bar','Each dessert has a blurry picture on it, and you tell a STORY about it. Projective.'],
+ ['Vineland Adaptive Behavior Scales','🐶','the puppy station','At the puppy station: can you feed it, walk it, ask for help? Everyday ADAPTIVE skills.']],
+'extval':[
+ ['External validity','✈️','the airport desk','At the airport desk: will the result fly to other people, places and times? Can it GENERALIZE?'],
+ ['Population validity','🏠','the apartment showroom','The showroom only lets in 4.5-star people. Would the result hold for the 2-stars? Other PEOPLE.'],
+ ['Ecological validity','🚚','the truck driver\'s cab','Out in the trucker\'s cab: real life, no filters. Does it work in REAL-WORLD settings?'],
+ ['Hawthorne effect','📱','the rating phone','Everyone smiles harder the second the rating phone points at them. Watched = acting different.'],
+ ['Experimenter expectancy effect','☕','the coffee shop','The barista expects a 5-star customer and adds extra foam. The researcher\'s hopes leak into the results.'],
+ ['Novelty effect','🚙','the rental car','The brand-new electric rental car thrills her for one day, then dies. Results from NEWNESS fade.'],
+ ['Internal validity','🔒','the jail cell','In the locked jail cell nothing sneaks in. The IV really CAUSED the change.'],
+ ['Internal vs. external tradeoff','💍','the wedding','The wedding is so scripted it\'s flawless but fake. Tighter control, less like real life.']]};
+const DPP_REAL={testhist:'This route is in REAL time order: 1880s → 1979.',scales:'This route is the real NOIR order: Nominal → Ordinal → Interval → Ratio.',eval:'This route follows a program\'s real life: before → during → end.',sampling:'',design:''};
+const DPP_CSS=`.dpMap{position:relative;border-radius:18px;overflow:hidden;box-shadow:inset 0 0 60px rgba(0,0,0,.55),0 10px 30px rgba(0,0,0,.4)}
+.dpMap svg.rt{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.dpNd{position:absolute;width:31%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;text-align:center;transition:transform .25s}
+.dpNd .o{width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;background:rgba(0,0,0,.45);border:3px solid rgba(255,255,255,.35);box-shadow:0 4px 14px rgba(0,0,0,.5);position:relative}
+.dpNd .n{position:absolute;top:-6px;left:-6px;width:22px;height:22px;border-radius:50%;background:#ffd24a;color:#140c18;font:900 12px/22px Karla}
+.dpNd .l{font:800 11px/1.15 Karla;padding:2px 6px;border-radius:8px;background:rgba(0,0,0,.55);max-width:100%}
+.dpNd .t{font:900 12px/1.2 Karla;color:#ffd24a;min-height:14px}
+.dpNd.here .o{border-color:#ffd24a;box-shadow:0 0 0 5px rgba(255,210,74,.3),0 0 26px rgba(255,210,74,.8);animation:dpPulse 1.2s ease-in-out infinite}
+.dpNd.sel .o{border-color:#7affc8;box-shadow:0 0 22px rgba(122,255,200,.9)}
+.dpNd.ok .o{border-color:#5aff9a}.dpNd.no .o{border-color:#ff5a6a}
+.dpMap.dark::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,rgba(0,0,0,.25),rgba(0,0,0,.7));pointer-events:none}
+.dpMap.dark .dpNd{z-index:2}
+@keyframes dpPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.dpScene{margin:10px 0;padding:12px 14px;border-radius:16px;background:rgba(0,0,0,.35);border:1.5px solid rgba(255,210,74,.45);display:flex;gap:12px;align-items:center;animation:hxIn .35s}
+.dpSeq{display:inline-flex;align-items:center;gap:6px;margin:4px;padding:8px 12px;border-radius:14px;border:2px solid rgba(255,255,255,.3);background:rgba(0,0,0,.3);color:inherit;font:800 14px Karla;cursor:pointer}
+.dpSeq b{display:inline-block;min-width:20px;height:20px;border-radius:50%;background:#ffd24a;color:#140c18;font:900 12px/20px Karla;text-align:center}`;
+const dppCss=()=>{try{dptCss()}catch(e){}if(document.getElementById('dppCss'))return;const s=document.createElement('style');s.id='dppCss';s.textContent=DPP_CSS;document.head.appendChild(s)};
+const DPP_BG={'validity-int':['#2a0010','#6b0030','#ff3d8b','🪩'],design:['#1a0820','#5a1050','#ff7ac8','📖'],scoresl:['#0b2a3a','#2f7d6b','#ffe27a','🍦'],reltypes:['#2a0d22','#7a2f5a','#ffd6a0','💄'],'type-err':['#2b0a18','#8a3a5a','#ffcfe0','👰'],'sens-spec':['#0a1430','#203a6b','#46ffb4','🍺'],ivdv:['#1c1030','#5b3a7a','#ffe39a','🍼'],'ttest-z':['#08180f','#1f4a32','#7dff6a','🦎'],'stats-desc':['#0b1030','#3a2a6b','#ff9ad0','🐴'],eval:['#25000f','#5e0a2a','#ffb300','🎤'],qual:['#06051a','#2a1a5e','#7af0ff','🌀'],sampling:['#05060a','#1c2a22','#5cff9e','🔮'],relval:['#2a1018','#7a3a48','#ffd2b0','💋'],testhist:['#1e140a','#5a3e22','#ffd27a','🏛️'],valev:['#2a0a2a','#8a2a7a','#7af4ff','💎'],scales:['#14040e','#4a0f2a','#ffb0c8','🍷'],corr:['#0a0f08','#2a3320','#ff4a4a','🛸'],items:['#0e1424','#2e4a6e','#ffcf5a','🎨'],ipsative:['#0a0a10','#3a3448','#ffffff','🦢'],famous:['#2a1020','#a04a7a','#ffe0f0','🎁'],extval:['#2a1a2a','#d48aa8','#fff0b0','⭐']};
+function dpPalace2(k,T,ctx,fin){dppCss();const{el,wrap}=ctx,R=T.room,S=dpS(k);
+ const route=DPP[k].filter(r=>T.parts.some(p=>p[0]===r[0]));const n=route.length;const part=t=>T.parts.find(p=>p[0]===t);
+ const rows=Math.ceil(n/3),H=rows*150+50;
+ const pos=route.map((r,i)=>{const row=Math.floor(i/3),c=i%3,col=row%2?2-c:c;return[18+col*32,(row*150+110)/H*100]});
+ const B=DPP_BG[k]||['#120818','#3a1a4a','#ffd24a','🏛️'];
+ const world=`<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,${B[2]}55,transparent 55%),radial-gradient(ellipse at 15% 100%,${B[2]}33,transparent 50%),linear-gradient(180deg,${B[0]},${B[1]})"></div><div style="position:absolute;inset:0;background-image:linear-gradient(${B[2]}14 1px,transparent 1px),linear-gradient(90deg,${B[2]}14 1px,transparent 1px);background-size:38px 38px;mask-image:linear-gradient(180deg,transparent,#000 40%);-webkit-mask-image:linear-gradient(180deg,transparent,#000 40%)"></div><div style="position:absolute;right:-30px;bottom:-40px;font-size:220px;opacity:.09;transform:rotate(-12deg)">${B[3]}</div>${[[8,12],[62,6],[90,30],[30,48],[75,64],[12,80],[50,90]].map(([x,y],i)=>`<i style="position:absolute;left:${x}%;top:${y}%;width:4px;height:4px;border-radius:50%;background:${B[2]};box-shadow:0 0 8px ${B[2]};animation:dptTw 2.6s ${i*.4}s ease-in-out infinite"></i>`).join('')}<div style="position:absolute;left:12px;top:10px;padding:4px 12px;border-radius:12px;background:rgba(0,0,0,.45);border:1px solid ${B[2]}88;font:900 12px Karla;letter-spacing:1px;color:${B[2]}">${B[3]} ${dpE(R.name).toUpperCase()}</div>`;
+ const glow=i=>{try{const c=dptPal(route[i][0]);return `background:radial-gradient(circle at 35% 30%,${c[1]},${c[0]});border-color:#fff;box-shadow:0 0 18px ${c[0]}`}catch(e){return ''}};
+ const path=`<svg class="rt" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="${pos.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${B[2]}" stroke-opacity=".6" stroke-width="2.4" stroke-dasharray="1 5" stroke-linecap="round" vector-effect="non-scaling-stroke" style="stroke-width:5px"/></svg>`;
+ const map=(node,cls)=>`<div class="dpMap ${cls||''}" style="height:${H}px;background:${R.bg}">${world}${path}${route.map((r,i)=>`<div class="dpNd ${node(i).c||''}" data-i="${i}" style="left:${pos[i][0]}%;top:${pos[i][1]}%"><div class="o" style="${node(i).g?glow(i):''}">${node(i).o}<span class="n">${i+1}</span></div><div class="l">${dpE(r[2])}</div><div class="t">${node(i).t||''}</div></div>`).join('')}</div>`;
+ const bar=(r)=>`<div class="bar"><button class="btn" id="dpX">✕ Back</button>${r||'<span></span>'}</div>`;
+ const real=DPP_REAL[k]?`<p style="margin:4px 0;color:#ffd24a;font:800 14px Karla">⭐ ${DPP_REAL[k]}</p>`:'';
+ let sc={};
+ /* 🚶 1 · the tour, on the map */
+ const tour=j=>{const r=route[j],p=part(r[0]);
+  el.innerHTML=wrap(`<div class="dpWrap"><p style="opacity:.7;margin:0">🏛️ ${dpE(R.name)} · 🚶 the tour, stop ${j+1}/${n}</p>${real}${map(i=>i<j?{o:r2e(i),t:dpE(route[i][0]),g:1}:i===j?{o:r[1],c:'here',g:1}:{o:'<span style="opacity:.4">'+route[i][1]+'</span>'})}<div class="dpScene">${dpPic(p,.62)}<div style="flex:1"><div style="font:900 11px Karla;letter-spacing:2px;color:#ffd24a">📍 STOP ${j+1}: ${dpE(r[2]).toUpperCase()}</div><h3 style="margin:.15em 0">${dpE(r[0])}</h3><div style="font:700 15px/1.45 Karla">${dpE(r[3])}</div></div></div></div>`)+bar(`<button class="btn main" id="dpN">${j<n-1?'Walk to stop '+(j+2)+' →':'🌑 Lights out ▶'}</button>`);
+  el.querySelector('#dpX').onclick=ctx.back;el.querySelector('#dpN').onclick=()=>j<n-1?tour(j+1):dark();el.querySelector('.dpNd.here').scrollIntoView({block:'center',behavior:'smooth'})};
+ const r2e=i=>route[i][1];
+ /* 🌑 2 · lights out: put every term back on its spot */
+ const dark=()=>{const placed={};let sel=-1;const decoy=dpSh((T.twins||[]).flatMap(t=>[t[0],t[1]]).filter(x=>!route.some(r=>r[0]===x))).slice(0,2);const tray=dpSh(route.map(r=>r[0]).concat(decoy));
+  const draw=()=>{el.innerHTML=wrap(`<div class="dpWrap"><p style="opacity:.7;margin:0">🏛️ ${dpE(R.name)} · 🌑 Lights out</p><p style="margin:4px 0">The lights went out. Tap a spot, then tap what lives there. <small style="opacity:.75">${decoy.length?'('+decoy.length+' words in the tray never lived here.)':''}</small></p>${map(i=>({o:route[i][1],t:placed[i]?dpE(placed[i]):'? ? ?',c:sel===i?'sel':''}),'dark')}<div style="margin-top:8px">${tray.map(t=>`<button class="dpChip" data-t="${dpE(t)}" ${Object.values(placed).includes(t)?'disabled style="opacity:.3"':''}>${dpE(t)}</button>`).join('')}</div></div>`)+bar(`<button class="btn main" id="dpC" ${Object.keys(placed).length<n?'disabled':''}>Lights on ✓</button>`);
+   el.querySelector('#dpX').onclick=ctx.back;
+   el.querySelectorAll('.dpNd').forEach(d=>d.onclick=()=>{const i=+d.dataset.i;delete placed[i];sel=i;draw()});
+   el.querySelectorAll('.dpChip').forEach(c=>c.onclick=()=>{if(c.disabled)return;if(sel<0){c.style.animation='dpShk .3s';return}placed[sel]=c.dataset.t;const nx=route.findIndex((r,i)=>!(i in placed));sel=nx;draw()});
+   el.querySelector('#dpC').onclick=()=>{let ok=0;route.forEach((r,i)=>{if(placed[i]===r[0])ok++});sc.dark=Math.round(ok/n*100);try{sfx(ok===n?'right':'rattle')}catch(e){}
+    el.innerHTML=wrap(`<div class="dpWrap"><p style="opacity:.7;margin:0">🌑 Lights on: ${ok}/${n} in the right spot</p>${map(i=>({o:route[i][1],t:(placed[i]===route[i][0]?'✅ ':'❌ ')+dpE(route[i][0]),c:placed[i]===route[i][0]?'ok':'no',g:placed[i]===route[i][0]}))}${route.map((r,i)=>placed[i]!==r[0]?`<div class="dpWhy">📍 <b>${dpE(r[2])}</b>: ${dpE(r[3])}</div>`:'').join('')}</div>`)+bar(`<button class="btn main" id="dpN">👣 Retrace the route ▶</button>`);
+    el.querySelector('#dpX').onclick=ctx.back;el.querySelector('#dpN').onclick=retrace}};
+  draw()};
+ /* 👣 3 · retrace the route in order, from memory */
+ const retrace=()=>{const order=[];const pool=dpSh(route.map(r=>r[0]));let miss=0;
+  const draw=(flash)=>{const next=order.length;el.innerHTML=wrap(`<div class="dpWrap"><p style="opacity:.7;margin:0">🏛️ 👣 Retrace the route</p><p style="margin:4px 0">Walk it from stop 1. Tap the terms <b>in the order you\'d pass them</b>. The map only shows the spots you\'ve already reached.</p>${real}${map(i=>i<next?{o:route[i][1],t:dpE(route[i][0]),c:'ok',g:1}:i===next?{o:'❔',c:'here'}:{o:'<span style="opacity:.25">•</span>'})}<div style="margin-top:8px">${pool.map(t=>`<button class="dpSeq" data-t="${dpE(t)}" ${order.includes(t)?'disabled style="opacity:.3"':''}>${order.includes(t)?'<b>'+(order.indexOf(t)+1)+'</b>':''}${dpE(t)}</button>`).join('')}</div>${flash||''}</div>`)+bar();
+   el.querySelector('#dpX').onclick=ctx.back;
+   el.querySelectorAll('.dpSeq').forEach(b=>b.onclick=()=>{if(b.disabled)return;const t=b.dataset.t;if(t===route[next][0]){order.push(t);try{sfx('right')}catch(e){}if(order.length===n){sc.order=Math.max(0,Math.round((n-miss)/n*100));setTimeout(meaning,450)}draw()}else{miss++;try{sfx('rattle')}catch(e){}b.style.animation='dpShk .3s';draw(`<div class="dpWhy">Not stop ${next+1}. Hint: stop ${next+1} is 📍 <b>${dpE(route[next][2])}</b>.</div>`)}})};
+  draw()};
+ /* 📍 4 · what happens here? (meaning, from the place) */
+ const meaning=()=>{const qs=dpSh(route.map((r,i)=>i)).slice(0,Math.min(5,n));let j=0,ok=0;
+  const show=()=>{const i=qs[j],r=route[i];const opts=dpSh([r[0]].concat(dpSh(route.filter(x=>x[0]!==r[0])).slice(0,2).map(x=>x[0])));
+   el.innerHTML=wrap(`<div class="dpWrap"><p style="opacity:.7;margin:0">🏛️ 📍 What happens here? ${j+1}/${qs.length}</p>${map(x=>x===i?{o:route[x][1],c:'here'}:{o:'<span style="opacity:.35">'+route[x][1]+'</span>'},'dark')}<h3 style="margin:10px 0 4px">You\'re standing at 📍 ${dpE(r[2])}. The thing that lives here means…</h3><div id="dpO">${opts.map((t,ix)=>`<button class="dpOpt" data-ix="${ix}">${dpE(part(t)[1])}</button>`).join('')}</div><div id="dpW"></div></div>`)+bar();
+   el.querySelector('#dpX').onclick=ctx.back;
+   el.querySelectorAll('.dpOpt').forEach(b=>b.onclick=()=>{const t=opts[+b.dataset.ix],right=t===r[0];if(right)ok++;try{sfx(right?'right':'rattle')}catch(e){}el.querySelectorAll('.dpOpt').forEach(x=>{x.disabled=true;if(opts[+x.dataset.ix]===r[0])x.classList.add('ok');else if(x===b)x.classList.add('no')});
+    el.querySelector('#dpW').innerHTML=`<div class="dpWhy">${right?'✅':'❌'} <b>${dpE(r[0])}</b> lives here. ${dpE(r[3])}</div><div style="text-align:right;margin-top:8px"><button class="btn main" id="dpN">${j<qs.length-1?'Next spot →':'Finish ✓'}</button></div>`;
+    el.querySelector('#dpN').onclick=()=>{j++;if(j<qs.length)show();else{sc.mean=Math.round(ok/qs.length*100);S.pv=(S.pv||0)+1;persist();const pct=Math.round((sc.dark+sc.order+sc.mean)/3);
+     fin('🏛️ Memory Palace',pct,`<p>🌑 Spots ${sc.dark}% · 👣 Route ${sc.order}% · 📍 Meaning ${sc.mean}%</p>${S.pv>=2?'<small style="opacity:.75">You\'ve walked it before, so next time you can skip straight to lights out.</small>':''}`)}}})};
+  show()};
+ /* start: first visits get the tour; after that she can skip it */
+ if(S.pv>=1){el.innerHTML=wrap(`<div class="dpWrap" style="text-align:center"><p style="opacity:.7">🏛️ ${dpE(R.name)}</p>${map(i=>({o:route[i][1],g:1}))}<p>You\'ve walked this place before.</p></div>`)+bar(`<span><button class="btn" id="dpT">🚶 Tour again</button> <button class="btn main" id="dpD">🌑 Straight to lights out ▶</button></span>`);el.querySelector('#dpX').onclick=ctx.back;el.querySelector('#dpT').onclick=()=>tour(0);el.querySelector('#dpD').onclick=dark}else tour(0)}
+window.__dpp={DPP,dpPalace2};
 
 /* v261 Learn It Deep · batch 1: threats to internal validity, research designs, standard scores, reliability types & SEM (new) */
 DEEP['validity-int']={title:'Threats to internal validity',hook:'Backstage at the Velvet Room: every threat is a way the night can go sideways.',
