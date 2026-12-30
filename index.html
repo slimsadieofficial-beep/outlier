@@ -373,7 +373,7 @@ details.say{margin-top:8px;border:1px dashed rgba(214,51,108,.6);border-radius:1
 <div id="settings" class="ov" hidden>
   <div class="jtop"><h2>Settings</h2><button class="btn" id="sSkip">Skip this room</button><button class="btn" id="sClose">Done</button></div>
   <div id="slist"></div>
-  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 274</span></div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 275</span></div>
 </div>
 <div id="rotate" class="ov" hidden>
   <svg viewBox="0 0 48 48"><rect x="15" y="6" width="18" height="36" rx="3"/><path d="M22 37h4"/></svg>
@@ -21727,7 +21727,7 @@ const DP_NUM=['①','②','③','④','⑤','⑥','⑦'];
 const dpBuildName=k=>{const b=DEEP[k].build||{};if(b.play)return {marble:'🎱 Marble Run',runway:'💃 Runway Walk',sticker:'🎨 Sticker Collage'}[b.play.kind];return {studio:'🧪 Design-a-Study Studio',flow:'🗺️ Draw-the-Flowchart',ruin:'☕ Who Ruined It?',sandbox:'📈 Score Translator Sandbox'}[b.kind]||'🧪 Build It Yourself'};
 const dpPct=k=>{if(!DEEP[k])return null;const S=dpS(k);const ms=DP_MODES.map(m=>m[0]).filter(m=>m!=='ladder');const v=ms.map(m=>(S.m[m]||{b:0}).b);const lad=Math.round(100*Math.min(6,S.lad.s)/6);return Math.round((v.reduce((a,b)=>a+b,0)+lad)/(v.length+1))};
 function dpBtns(k){if(!DEEP[k])return '';dpCss();const S=dpS(k),p=dpPct(k);const col=x=>x>=90?'#5aff9a':x>=70?'#ffd24a':x>0?'#ff9a7a':'#9a9aa8';
- return `<div style="width:100%;margin:10px 0 4px"><b style="color:#7affc8">🧠 Learn It Deep</b> <span class="dpBadge" style="color:${col(p)}">${p}% overall${S.star?' · ⭐ ladder stamped':''}</span><br><small style="opacity:.75">${p>=90?'This topic looks ready for 🏆 mastered.':'Get every mode to about 90% and finish the ladder, then it\'s ready for 🏆 mastered.'}</small></div>`+`<br><small style="opacity:.75">Go in order: ① is the easiest, ⑦ is the final climb.</small><br>`+DP_MODES.map(([m,lab],mi)=>{const r=S.m[m],b=m==='ladder'?Math.round(100*Math.min(6,S.lad.s)/6):(r?r.b:0);const nxt=DP_MODES.findIndex(([mm])=>mm==='ladder'?!S.lad.s:!S.m[mm]);return `<button class="pill" data-dp="${m}" style="border-color:${m==='ladder'?'#ffd24a':'#7affc8'}${mi===nxt?';box-shadow:0 0 14px rgba(122,255,200,.6)':''}">${DP_NUM[mi]} ${m==='build'?dpBuildName(k):lab}${mi===nxt?' 👈 next':''}<span class="dpBadge" style="color:${col(b)}">${m==='ladder'?(S.star?'⭐':'Step '+Math.min(6,S.lad.s+1)+'/6'):(r?b+'%':'new')}</span></button>`}).join('')}
+ return `<div style="width:100%;margin:10px 0 4px"><b style="color:#7affc8">🧠 Learn It Deep</b> <span class="dpBadge" style="color:${col(p)}">${p}% overall${S.star?' · ⭐ ladder stamped':''}</span><br><small style="opacity:.75">${p>=90?'This topic looks ready for 🏆 mastered.':'Get every mode to about 90% and finish the ladder, then it\'s ready for 🏆 mastered.'}</small></div>`+`<br><small style="opacity:.75">Go in order: ① is the easiest, ⑦ is the final climb.</small><br>`+DP_MODES.map(([m,lab],mi)=>{const r=S.m[m],b=m==='ladder'?Math.round(100*Math.min(6,S.lad.s)/6):(r?r.b:0);const nxt=DP_MODES.findIndex(([mm])=>mm==='ladder'?!S.lad.s:!S.m[mm]);return `<button class="pill" data-dp="${m}" style="border-color:${m==='ladder'?'#ffd24a':'#7affc8'}${mi===nxt?';box-shadow:0 0 14px rgba(122,255,200,.6)':''}">${DP_NUM[mi]} ${m==='build'?dpBuildName(k):lab}${mi===nxt?' 👈 next':''}<span class="dpBadge" style="color:${col(b)}">${m==='ladder'?(S.star?'⭐':'Step '+Math.min(6,S.lad.s+1)+'/6'):(r?b+'%':'new')}</span></button>`}).join('')+(typeof DP_SAND!=='undefined'&&DP_SAND[k]?`<br><button class="pill" data-dp="sand" style="border-color:#ff9ad0;box-shadow:0 0 14px rgba(255,154,208,.45)">🕹️ Sandbox: ${DP_SAND[k].name} <small>(trial)</small><span class="dpBadge" style="color:${col(S.m.sand?S.m.sand.b:0)}">${S.m.sand?S.m.sand.b+'%':'new'}</span></button>`:'')}
 /* ---------- shared rounds ---------- */
 function dpRound(ctx,o){/* o:{title,items:[{q,pic,ans,opts,why}],guess,timer,onEnd(pct,clean)} */
  const{el,wrap}=ctx;let i=0,ok=0,clean=0,tmr=null;const N=o.items.length;
@@ -21754,7 +21754,7 @@ function dpRecallItems(T){const all=T.parts.flatMap(dpKw);return dpSh(T.parts).m
 function dpTwinItems(T,lim){return dpSh(T.twins.flatMap(([a,b,diff,its])=>its.map(([s,w])=>({q:s,ans:w==='a'?a:b,opts:[a,b],why:diff})))).slice(0,lim||99)}
 function dpCaseItems(T,lim){return dpSh(T.cases).slice(0,lim||99).map(([s,a,w])=>({q:s,ans:a,opts:dpOptsFor(T,a,Math.min(6,T.parts.length)),why:w}))}
 /* ---------- modes ---------- */
-function dpOpen(k,mode,el,wrap,back){dpCss();const T=DEEP[k],ctx={el,wrap,back:()=>back()},again=()=>dpOpen(k,mode,el,wrap,back);{const mi=DP_MODES.findIndex(m=>m[0]===mode),nm=DP_MODES[mi+1];if(nm&&mode!=='ladder')ctx.next=[()=>dpOpen(k,nm[0],el,wrap,back),DP_NUM[mi+1]+' '+(nm[0]==='build'?dpBuildName(k):nm[1])]}
+function dpOpen(k,mode,el,wrap,back){dpCss();const T=DEEP[k],ctx={el,wrap,back:()=>back()},again=()=>dpOpen(k,mode,el,wrap,back);{const mi=DP_MODES.findIndex(m=>m[0]===mode),nm=DP_MODES[mi+1];if(nm&&mode!=='ladder'&&mode!=='sand')ctx.next=[()=>dpOpen(k,nm[0],el,wrap,back),DP_NUM[mi+1]+' '+(nm[0]==='build'?dpBuildName(k):nm[1])]}
  const fin=(name,p,ex)=>{dpRec(k,mode,p);dpResult(ctx,name,p,ex,again)};
  if(mode==='gallery'){const items=dpSh(T.parts).flatMap(p=>[{q:`🖼️ "${dpCap(p)}" Which term is this picture?`,pic:dpPic(p),ans:p[0],opts:dpOptsFor(T,p[0]),why:p[1]}]).concat(dpSh(T.parts).map(p=>{const others=dpSh(T.parts.filter(x=>x!==p)).slice(0,3);return{q:`Which picture goes with "${p[0]}"?`,ans:p[0],opts:others.map(x=>x[0]).concat([p[0]]),html:t=>{const pp=T.parts.find(x=>x[0]===t);return `<span style="display:flex;align-items:center;gap:12px">${dpPic(pp,.62)}<span style="font:italic 700 14px/1.35 Georgia">${dpE(dpCap(pp))}</span></span>`},why:p[1]}}));
   if(!dpS(k).m.gallery){/* first visit: show the gallery before testing */let j=0;const walk=()=>{const p=T.parts[j];el.innerHTML=wrap(`<div class="dpWrap"><p style="opacity:.7">🖼️ The Bizarre Gallery · ${j+1}/${T.parts.length} · look first, then you'll be tested</p><div class="dpCard" style="text-align:center">${dpPic(p,1.25)}<h2 style="margin:10px 0 6px">${dpE(p[0])}</h2><p style="font:italic 700 17px/1.4 Georgia">"${dpE(dpCap(p))}"</p><p style="opacity:.85">${dpE(p[1])}</p>${dpCue(p)}</div></div>`)+`<div class="bar"><button class="btn" id="dpX">✕ Back</button><button class="btn main" id="dpN">${j<T.parts.length-1?'Next picture →':'Test me ▶'}</button></div>`;el.querySelector('#dpX').onclick=ctx.back;el.querySelector('#dpN').onclick=()=>{j++;if(j<T.parts.length)walk();else dpRound(ctx,{title:'🖼️ Bizarre Gallery',items,guess:true,onEnd:p=>fin('🖼️ Bizarre Gallery',p)})}};walk();return}
@@ -21782,6 +21782,7 @@ function dpOpen(k,mode,el,wrap,back){dpCss();const T=DEEP[k],ctx={el,wrap,back:(
    el.innerHTML=wrap(`<div class="dpWrap"><h3>💅 Regina's checklist for ${dpE(p[0])}</h3><p style="opacity:.8">She auto-checked the words she heard. If you said it a different way, tap it to give yourself credit (be honest).</p><div>${keys.map((kw,i)=>`<button class="dpChip${got[i]?' ok':''}" data-i="${i}">${got[i]?'✅':'⬜'} ${dpE(kw.split('|')[0])}</button>`).join('')}</div><div class="dpWhy"><b>The full version:</b> ${dpE(p[1])}</div></div>`)+`<div class="bar"><button class="btn" id="dpX">✕ Back</button><button class="btn main" id="dpC">Score it ✓</button></div>`;
    el.querySelector('#dpX').onclick=ctx.back;el.querySelectorAll('.dpChip').forEach(c=>c.onclick=()=>{const i=+c.dataset.i;got[i]=!got[i];c.classList.toggle('ok',got[i]);c.textContent=(got[i]?'✅ ':'⬜ ')+keys[i].split('|')[0]});
    el.querySelector('#dpC').onclick=()=>{const pct=Math.round(got.filter(Boolean).length/keys.length*100);S.tw[p[0]]=(S.tw[p[0]]||0)+1;const all=T.parts.every(q=>S.tw[q[0]]);fin('💅 Teach It to Regina',pct,`<p>${pct>=90?'REGINA: "Okay, that was actually... fetch."':'REGINA: "You forgot stuff. Again. Tomorrow."'}</p><small style="opacity:.75">${all?'You\'ve taught her every part at least once.':'Next time she\'ll ask about a part you haven\'t taught yet.'}</small>`)}};return}
+ if(mode==='sand'&&typeof DP_SAND!=='undefined'&&DP_SAND[k])return DP_SAND[k].open(ctx,fin);
  if(mode==='build')return dpBuild(k,T,ctx,p=>fin(dpBuildName(k),p));
  if(mode==='ladder')return dpLadder(k,T,ctx,again)}
 /* ---------- build modes ---------- */
@@ -23146,6 +23147,79 @@ const DPG={
 const dpFresh=(k,n)=>{const g=DPG[k];if(!g)return[];const out=[],seen=new Set();for(let t=0;t<n*6&&out.length<n;t++){try{const it=g();if(!it||seen.has(it.q)||!it.opts.includes(it.ans))continue;seen.add(it.q);out.push(it)}catch(e){}}return out};
 window.__dpg={DPG,dpFresh};
 const dpFreshFor=(k,term)=>{const g=DPG[k];if(!g)return null;for(let t=0;t<80;t++){try{const it=g();if(it&&it.term===term&&it.opts.includes(it.ans))return it}catch(e){}}return null};
+
+/* ---------- v275 · 🕹️ SANDBOX trial: 🔔 Bell Curve Slider (scoresl) ----------
+   One draggable marker on the bell curve; z, T, IQ, percentile, stanine and NCE rulers all move together.
+   Free play first, then 5 fresh challenges. In the last 3 the asked-for ruler is HIDDEN, so she has to convert.
+   Trial mode: its own pill + best %, not counted in the topic's overall % yet. */
+const bcErf=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x);return s*y};
+const bcPct=z=>50*(1+bcErf(z/Math.SQRT2));
+const bcStan=z=>{const b=[-1.75,-1.25,-.75,-.25,.25,.75,1.25,1.75];let s=1;b.forEach(v=>{if(z>=v)s++});return s};
+const bcOrd=n=>{const v=n%100;return n+(v>=11&&v<=13?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'))};
+const BC_X0=70,BC_X1=690,BC_Z=3.5,bcX=z=>BC_X0+(z+BC_Z)/(2*BC_Z)*(BC_X1-BC_X0),bcZ=x=>(x-BC_X0)/(BC_X1-BC_X0)*2*BC_Z-BC_Z;
+const BC_ROWS=[
+ ['z','#7af4ff',z=>z.toFixed(2).replace('-','−'),[-3,-2,-1,0,1,2,3].map(v=>[v,String(v).replace('-','−')])],
+ ['T','#ff9ad0',z=>String(Math.round(50+10*z)),[-3,-2,-1,0,1,2,3].map(v=>[v,String(50+10*v)])],
+ ['IQ','#ffd24a',z=>String(Math.round(100+15*z)),[-3,-2,-1,0,1,2,3].map(v=>[v,String(100+15*v)])],
+ ['%ile','#7affa0',z=>bcOrd(Math.max(1,Math.min(99,Math.round(bcPct(z))))),[[-2.33,'1'],[-2,'2'],[-1.64,'5'],[-1,'16'],[0,'50'],[1,'84'],[1.64,'95'],[2,'98'],[2.33,'99']]],
+ ['Stanine','#c9a2ff',z=>String(bcStan(z)),null],
+ ['NCE','#ffb07a',z=>String(Math.max(1,Math.min(99,Math.round(50+21.06*z)))),[[-2.33,'1'],[-1,'29'],[0,'50'],[1,'71'],[2.33,'99']]]];
+const BC_CSS=`.bcWrap svg{width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none;display:block}
+.bcRead{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}.bcRead span{padding:5px 10px;border-radius:12px;font:900 14px Karla;background:rgba(0,0,0,.35);border:1.5px solid}
+.bcTask{padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,rgba(255,210,74,.18),rgba(255,90,170,.14));border:1.5px solid rgba(255,210,74,.5);font:800 17px/1.45 Karla;margin:8px 0}
+.bcNudge{display:flex;gap:8px;justify-content:center;margin:6px 0}.bcNudge button{min-width:64px}`;
+function bcSandbox(ctx,fin){const{el,wrap}=ctx;if(!document.getElementById('bcCss')){const s=document.createElement('style');s.id='bcCss';s.textContent=BC_CSS;document.head.appendChild(s)}
+ let z=0,mode='free',hide=-1,band=false,task=null,ti=0,ok=0,locked=false;const tasks=bcTasks();
+ const H=190+BC_ROWS.length*48+14;
+ const svg=()=>{const pts=[];for(let i=0;i<=140;i++){const zz=-BC_Z+i/140*2*BC_Z;pts.push([bcX(zz),180-Math.exp(-zz*zz/2)*150])}
+  const curve='M'+pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' L');
+  const sh=band?pts.filter(p=>Math.abs(bcZ(p[0]))<=Math.abs(z)):pts.filter(p=>p[0]<=bcX(z));
+  const shade=sh.length?`M${sh[0][0]},180 L`+sh.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' L')+` L${sh[sh.length-1][0]},180 Z`:'';
+  const mx=bcX(z),mx2=bcX(-Math.abs(z));
+  let rows='';BC_ROWS.forEach((r,i)=>{const y=200+i*48,hid=i===hide;
+   rows+=`<text x="8" y="${y+26}" fill="${r[1]}" font-size="15" font-weight="900" font-family="Karla">${r[0]}</text><line x1="${BC_X0}" x2="${BC_X1}" y1="${y+20}" y2="${y+20}" stroke="${r[1]}" stroke-opacity=".5" stroke-width="2"/>`;
+   if(r[0]==='Stanine'){const b=[-BC_Z,-1.75,-1.25,-.75,-.25,.25,.75,1.25,1.75,BC_Z];for(let s=0;s<9;s++){const a=bcX(b[s]),c=bcX(b[s+1]),cur=!hid&&bcStan(z)===s+1;rows+=`<rect x="${a+1}" y="${y+8}" width="${c-a-2}" height="24" rx="6" fill="${r[1]}" fill-opacity="${cur?.85:.14+.04*(s%2)}"/><text x="${(a+c)/2}" y="${y+25}" text-anchor="middle" fill="${cur?'#140c18':'#fff'}" font-size="13" font-weight="900" font-family="Karla">${s+1}</text>`}}
+   else r[3].forEach(([v,l])=>{rows+=`<line x1="${bcX(v)}" x2="${bcX(v)}" y1="${y+14}" y2="${y+26}" stroke="${r[1]}" stroke-width="2"/><text x="${bcX(v)}" y="${y+42}" text-anchor="middle" fill="#fff" fill-opacity=".7" font-size="11" font-weight="800" font-family="Karla">${l}</text>`});
+   if(hid)rows+=`<rect x="${BC_X0-4}" y="${y+2}" width="${BC_X1-BC_X0+8}" height="42" rx="10" fill="#140c18" fill-opacity=".92" stroke="${r[1]}" stroke-dasharray="4 4"/><text x="${(BC_X0+BC_X1)/2}" y="${y+28}" text-anchor="middle" fill="${r[1]}" font-size="14" font-weight="900" font-family="Karla">🙈 ${r[0]} ruler hidden: convert in your head</text>`;
+   else{const v=r[2](z),w=Math.max(34,v.length*9+14);rows+=`<rect x="${mx-w/2}" y="${y+6}" width="${w}" height="26" rx="13" fill="${r[1]}"/><text x="${mx}" y="${y+24}" text-anchor="middle" fill="#140c18" font-size="14" font-weight="900" font-family="Karla">${v}</text>`}});
+  return `<svg id="bcS" viewBox="0 0 700 ${H}"><defs><linearGradient id="bcG" x1="0" x2="1"><stop offset="0" stop-color="#ff5aa8"/><stop offset="1" stop-color="#ffd24a"/></linearGradient><filter id="bcF"><feGaussianBlur stdDeviation="4"/></filter></defs>
+   <rect x="0" y="0" width="700" height="${H}" rx="18" fill="#160c22"/>
+   ${[[-3,-2],[-2,-1],[-1,1],[1,2],[2,3]].map(([a,b],i)=>`<rect x="${bcX(a)}" y="18" width="${bcX(b)-bcX(a)}" height="162" fill="#fff" fill-opacity="${[.02,.04,.07,.04,.02][i]}"/>`).join('')}
+   <path d="${shade}" fill="url(#bcG)" fill-opacity=".55"/><path d="${curve}" fill="none" stroke="#fff" stroke-width="3"/>
+   <text x="${(BC_X0+BC_X1)/2}" y="14" text-anchor="middle" fill="#fff" fill-opacity=".55" font-size="12" font-weight="800" font-family="Karla">${mode==='chal'&&!locked?'drag the dot, then lock it in':band?'shaded = the middle '+(bcPct(Math.abs(z))-bcPct(-Math.abs(z))).toFixed(1)+'%':'shaded = '+bcPct(z).toFixed(1)+'% of people score BELOW this point'}</text>
+   ${band?`<line x1="${mx2}" x2="${mx2}" y1="20" y2="${H-8}" stroke="#ffd24a" stroke-opacity=".6" stroke-width="2" stroke-dasharray="5 4"/>`:''}
+   <line x1="${mx}" x2="${mx}" y1="20" y2="${H-8}" stroke="#ffd24a" stroke-width="3"/><circle cx="${mx}" cy="${180-Math.exp(-z*z/2)*150}" r="20" fill="#ffd24a" filter="url(#bcF)" opacity=".7"/><circle id="bcH" cx="${mx}" cy="${180-Math.exp(-z*z/2)*150}" r="14" fill="#ffd24a" stroke="#fff" stroke-width="3"/>
+   ${rows}</svg>`};
+ const read=()=>hide>=0||mode!=='free'?'':`<div class="bcRead">${BC_ROWS.map(r=>`<span style="border-color:${r[1]};color:${r[1]}">${r[0]} ${r[2](z)}</span>`).join('')}</div>`;
+ const paint=()=>{const box=el.querySelector('#bcBox');if(box)box.innerHTML=svg()+read();bind()};
+ const bind=()=>{const s=el.querySelector('#bcS');if(!s)return;let drag=false;const mv=e=>{const r=s.getBoundingClientRect();const x=(e.clientX-r.left)/r.width*700;z=Math.max(-3.3,Math.min(3.3,Math.round(bcZ(x)*20)/20));paint2()};
+  s.onpointerdown=e=>{if(locked)return;drag=true;try{s.setPointerCapture(e.pointerId)}catch(_){}mv(e)};s.onpointermove=e=>{if(drag&&!locked)mv(e)};s.onpointerup=s.onpointercancel=()=>{drag=false}};
+ const paint2=()=>{const box=el.querySelector('#bcBox');if(!box)return;box.innerHTML=svg()+read();bind()};
+ const nudge=`<div class="bcNudge"><button class="btn" data-n="-0.1">◀◀</button><button class="btn" data-n="-0.05">◀</button><button class="btn" data-n="0.05">▶</button><button class="btn" data-n="0.1">▶▶</button></div>`;
+ const bindN=()=>el.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{if(locked)return;z=Math.max(-3.3,Math.min(3.3,Math.round((z+ +b.dataset.n)*100)/100));paint2()});
+ const free=()=>{mode='free';hide=-1;band=false;
+  el.innerHTML=wrap(`<div class="dpWrap bcWrap"><p style="opacity:.7;margin:0">🕹️ Sandbox · 🔔 Bell Curve Slider</p><div class="bcTask">Drag the glowing dot. Every score below is the <b>same person</b>, just wearing a different outfit, like Janet changing costumes. Try z = 1, then z = −2, and watch them all move together.</div><div id="bcBox"></div>${nudge}<label style="display:block;text-align:center;font:800 14px Karla;margin:4px 0"><input type="checkbox" id="bcBand"> Shade the MIDDLE instead (for 68 · 95 · 99.7)</label></div>`)+`<div class="bar"><button class="btn" id="dpX">✕ Back</button><button class="btn main" id="bcGo">🎯 Start 5 challenges ▶</button></div>`;
+  el.querySelector('#dpX').onclick=ctx.back;el.querySelector('#bcGo').onclick=()=>{ti=0;ok=0;chal()};el.querySelector('#bcBand').onchange=e=>{band=e.target.checked;paint2()};bindN();paint2()};
+ const chal=()=>{task=tasks[ti];mode='chal';locked=false;z=gR([-0.3,0.3,0,-2.8,2.8]);band=!!task.band;hide=ti>=2?task.hide:-1;
+  el.innerHTML=wrap(`<div class="dpWrap bcWrap"><p style="opacity:.7;margin:0">🕹️ 🔔 Challenge ${ti+1}/5 ${ti>=2?'· 🙈 harder: the ruler you need is hidden':''}</p><div class="dpProg"><i style="width:${ti/5*100}%"></i></div><div class="bcTask">🎯 ${task.q}</div><div id="bcBox"></div>${nudge}<div id="bcW"></div></div>`)+`<div class="bar"><button class="btn" id="dpX">✕ Back</button><button class="btn main" id="bcL">🔒 Lock it in</button></div>`;
+  el.querySelector('#dpX').onclick=ctx.back;bindN();paint2();
+  el.querySelector('#bcL').onclick=()=>{if(locked)return;locked=true;const right=task.check(z);if(right)ok++;try{sfx(right?'right':'rattle')}catch(e){}const was=hide;hide=-1;const zt=task.z;
+   el.querySelector('#bcW').innerHTML=`<div class="dpWhy">${right?'✅ Nailed it.':'❌ Not quite.'} ${task.why}${!right?` <br>You landed at z = ${z.toFixed(2).replace('-','−')}${was>=0?' (the hidden ruler is showing now)':''}.`:''}</div>`;
+   if(!right&&zt!==undefined){z=zt}paint2();const L=el.querySelector('#bcL');L.textContent=ti<4?'Next ▶':'Finish ✓';L.onclick=()=>{ti++;if(ti<5)chal();else fin('🔔 Bell Curve Slider',Math.round(ok/5*100),`<p>${ok}/5 challenges. The point: z is the master key. T = 50 + 10z, IQ = 100 + 15z, and percentile is the area to the left.</p>`)}}};
+ free()}
+function bcTasks(){const nm=()=>gName();const pick=a=>a[Math.random()*a.length|0];const zs=[-2,-1.5,-1,-0.5,0.5,1,1.5,2];const tol=(zt,t)=>z=>Math.abs(z-zt)<=(t||0.06);
+ const mk={
+  iq:()=>{const zt=pick(zs),v=100+15*zt;return{q:`${nm()} scored an IQ of <b>${v}</b>. Put the marker there.`,z:zt,hide:2,check:tol(zt),why:`IQ ${v} → z = (${v} − 100) / 15 = ${String(zt).replace('-','−')}.`}},
+  t:()=>{const zt=pick(zs),v=50+10*zt;return{q:`${nm()}'s MMPI scale came back at <b>T = ${v}</b>. Put the marker there.`,z:zt,hide:1,check:tol(zt),why:`T ${v} → z = (${v} − 50) / 10 = ${String(zt).replace('-','−')}.`}},
+  pct:()=>{const o=pick([[-2,2],[-1,16],[0,50],[1,84],[2,98]]);return{q:`${nm()} did better than about <b>${o[1]}%</b> of people. Where is that?`,z:o[0],hide:3,check:tol(o[0],0.12),why:`${o[1]}th percentile ≈ z = ${String(o[0]).replace('-','−')}. (2 · 16 · 50 · 84 · 98)`}},
+  band:()=>{const k=pick([1,2,3]),p={1:'68%',2:'95%',3:'99.7%'}[k];return{band:true,q:`Shade the middle <b>${p}</b> of everyone. Drag to the edge of the band.`,z:k,hide:0,check:z=>Math.abs(Math.abs(z)-k)<=0.08,why:`The middle ${p} is ±${k} SD → z = ±${k}.`}},
+  stan:()=>{const s=pick([2,3,4,6,7,8]);const b=[-9,-1.75,-1.25,-.75,-.25,.25,.75,1.25,1.75,9];return{q:`Land anywhere inside <b>stanine ${s}</b>.`,z:(b[s-1]+b[s])/2,hide:4,check:z=>bcStan(z)===s,why:`Stanine = 5 + 2z, so each stanine is half an SD wide. Stanine ${s} runs from z = ${b[s-1]} to ${b[s]}.`}},
+  cmp:()=>{let a=pick(zs),b=pick(zs.filter(x=>x!==a));const A=nm();let B=nm();while(B===A)B=nm();const hi=a>b?[A,a]:[B,b];return{q:`${A} has <b>IQ ${100+15*a}</b>. ${B} has <b>T = ${50+10*b}</b>. Put the marker on whoever scored HIGHER for their test.`,z:hi[1],hide:-1,check:tol(hi[1]),why:`Turn both into z: ${A} = ${a}, ${B} = ${b}. ${hi[0]} is higher, at z = ${String(hi[1]).replace('-','−')}.`}},
+  nce:()=>{const o=pick([[-1,29],[0,50],[1,71]]);return{q:`A school reports an <b>NCE of ${o[1]}</b>. Find it.`,z:o[0],hide:5,check:tol(o[0],0.1),why:`NCE = 50 + 21.06z, so NCE ${o[1]} ≈ z = ${o[0]}. (NCE 1, 50 and 99 line up with percentiles 1, 50 and 99.)`}}};
+ const first=dpSh(['iq','t','pct']).slice(0,2),rest=dpSh(['iq','t','pct','band','stan','cmp','nce'].filter(x=>!first.includes(x))).slice(0,3);
+ return first.concat(rest).map(k=>mk[k]())}
+const DP_SAND={scoresl:{name:'🔔 Bell Curve Slider',open:bcSandbox}};
+window.__bc={bcSandbox,bcTasks,bcPct};
 
 /* v261 Learn It Deep · batch 1: threats to internal validity, research designs, standard scores, reliability types & SEM (new) */
 DEEP['validity-int']={title:'Threats to internal validity',hook:'Backstage at the Velvet Room: every threat is a way the night can go sideways.',
