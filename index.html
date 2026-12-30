@@ -373,7 +373,7 @@ details.say{margin-top:8px;border:1px dashed rgba(214,51,108,.6);border-radius:1
 <div id="settings" class="ov" hidden>
   <div class="jtop"><h2>Settings</h2><button class="btn" id="sSkip">Skip this room</button><button class="btn" id="sClose">Done</button></div>
   <div id="slist"></div>
-  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 272</span></div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 273</span></div>
 </div>
 <div id="rotate" class="ov" hidden>
   <svg viewBox="0 0 48 48"><rect x="15" y="6" width="18" height="36" rx="3"/><path d="M22 37h4"/></svg>
@@ -23039,9 +23039,19 @@ function dpPalace2(k,T,ctx,fin){dppCss();const{el,wrap}=ctx,R=T.room,S=dpS(k);
    el.querySelector('#dpX').onclick=ctx.back;
    el.querySelectorAll('.dpOpt').forEach(b=>b.onclick=()=>{const t=opts[+b.dataset.ix],right=t===r[0];if(right)ok++;try{sfx(right?'right':'rattle')}catch(e){}el.querySelectorAll('.dpOpt').forEach(x=>{x.disabled=true;if(opts[+x.dataset.ix]===r[0])x.classList.add('ok');else if(x===b)x.classList.add('no')});
     el.querySelector('#dpW').innerHTML=`<div class="dpWhy">${right?'✅':'❌'} <b>${dpE(r[0])}</b> lives here. ${dpE(r[3])}</div><div style="text-align:right;margin-top:8px"><button class="btn main" id="dpN">${j<qs.length-1?'Next spot →':'Finish ✓'}</button></div>`;
-    el.querySelector('#dpN').onclick=()=>{j++;if(j<qs.length)show();else{sc.mean=Math.round(ok/qs.length*100);S.pv=(S.pv||0)+1;persist();const pct=Math.round((sc.dark+sc.order+sc.mean)/3);
-     fin('🏛️ Memory Palace',pct,`<p>🌑 Spots ${sc.dark}% · 👣 Route ${sc.order}% · 📍 Meaning ${sc.mean}%</p>${S.pv>=2?'<small style="opacity:.75">You\'ve walked it before, so next time you can skip straight to lights out.</small>':''}`)}}})};
+    el.querySelector('#dpN').onclick=()=>{j++;if(j<qs.length)show();else{sc.mean=Math.round(ok/qs.length*100);real5()}}})};
   show()};
+ /* 🎓 5 · out in the real world: NEW exam-style cases with no palace clues, then the spot it lives at as the memory bridge */
+ const real5=()=>{const cs=dpSh((T.cases||[]).filter(c=>route.some(r=>r[0]===c[1]))).slice(0,4);if(!cs.length){sc.real=sc.mean;return done()}let j=0,ok=0;
+  const show=()=>{const [q,a,w]=cs[j];const opts=dpSh([a].concat(dpSh(route.map(r=>r[0]).filter(t=>t!==a)).slice(0,Math.min(4,n-1))));
+   el.innerHTML=wrap(`<div class="dpWrap"><p style="opacity:.7;margin:0">🏛️ 🎓 Out in the real world ${j+1}/${cs.length}</p><p style="margin:4px 0;opacity:.85">No palace here. A fresh case like the exam would give you. Which idea is it?</p><div class="dpCard" style="font:700 17px/1.5 Karla">${dpE(q)}</div><div id="dpO">${opts.map((t,ix)=>`<button class="dpOpt" data-ix="${ix}">${dpE(t)}</button>`).join('')}</div><div id="dpW"></div></div>`)+bar();
+   el.querySelector('#dpX').onclick=ctx.back;
+   el.querySelectorAll('.dpOpt').forEach(b=>b.onclick=()=>{const t=opts[+b.dataset.ix],right=t===a;if(right)ok++;try{sfx(right?'right':'rattle')}catch(e){}el.querySelectorAll('.dpOpt').forEach(x=>{x.disabled=true;if(opts[+x.dataset.ix]===a)x.classList.add('ok');else if(x===b)x.classList.add('no')});const r=route.find(x=>x[0]===a);
+    el.querySelector('#dpW').innerHTML=`<div class="dpWhy">${right?'✅':'❌ It\'s <b>'+dpE(a)+'</b>.'} ${dpE(w||'')}<div style="margin-top:6px;padding-top:6px;border-top:1px dashed rgba(255,255,255,.25)">🔗 <b>Bridge it:</b> this case lives at 📍 <b>${dpE(r[2])}</b>. ${dpE(r[3])}</div></div><div style="text-align:right;margin-top:8px"><button class="btn main" id="dpN">${j<cs.length-1?'Next case →':'Finish ✓'}</button></div>`;
+    el.querySelector('#dpN').onclick=()=>{j++;if(j<cs.length)show();else{sc.real=Math.round(ok/cs.length*100);done()}}})};
+  show()};
+ const done=()=>{S.pv=(S.pv||0)+1;persist();const pct=Math.round((sc.dark+sc.order+sc.mean+sc.real)/4);
+  fin('🏛️ Memory Palace',pct,`<p>🌑 Spots ${sc.dark}% · 👣 Route ${sc.order}% · 📍 Meaning ${sc.mean}% · 🎓 Real cases ${sc.real}%</p>${S.pv>=2?'<small style="opacity:.75">You\'ve walked it before, so next time you can skip straight to lights out.</small>':''}`)};
  /* start: first visits get the tour; after that she can skip it */
  if(S.pv>=1){el.innerHTML=wrap(`<div class="dpWrap" style="text-align:center"><p style="opacity:.7">🏛️ ${dpE(R.name)}</p>${map(i=>({o:route[i][1],g:1}))}<p>You\'ve walked this place before.</p></div>`)+bar(`<span><button class="btn" id="dpT">🚶 Tour again</button> <button class="btn main" id="dpD">🌑 Straight to lights out ▶</button></span>`);el.querySelector('#dpX').onclick=ctx.back;el.querySelector('#dpT').onclick=()=>tour(0);el.querySelector('#dpD').onclick=dark}else tour(0)}
 window.__dpp={DPP,dpPalace2};
