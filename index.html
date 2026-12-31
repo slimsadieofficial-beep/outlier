@@ -373,7 +373,7 @@ details.say{margin-top:8px;border:1px dashed rgba(214,51,108,.6);border-radius:1
 <div id="settings" class="ov" hidden>
   <div class="jtop"><h2>Settings</h2><button class="btn" id="sSkip">Skip this room</button><button class="btn" id="sClose">Done</button></div>
   <div id="slist"></div>
-  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 283</span></div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 284</span></div>
 </div>
 <div id="rotate" class="ov" hidden>
   <svg viewBox="0 0 48 48"><rect x="15" y="6" width="18" height="36" rx="3"/><path d="M22 37h4"/></svg>
@@ -20126,7 +20126,7 @@ function lmDraw(c,t,P,V){V=V||{};
  if(V.spot!==0){const a=V.spot==null?1:V.spot;c.save();c.globalAlpha=.55*a;const sg=c.createLinearGradient(0,0,0,LM2.ry);sg.addColorStop(0,'rgba(106,200,255,.0)');sg.addColorStop(1,'rgba(106,200,255,.75)');c.fillStyle=sg;c.beginPath();c.moveTo(LM2.cx-18,0);c.lineTo(LM2.cx+18,0);c.lineTo(LM2.cx+70,LM2.ry);c.lineTo(LM2.cx-70,LM2.ry);c.fill();c.restore();
   c.globalAlpha=a;lmPill(c,LM2.cx,LM2.ry+48,'AVERAGE μ = '+P.mu,'#6ac8ff','#06122a');c.globalAlpha=1}
  /* score tick labels under runway */
- if(V.ticks!==0){c.font='800 15px Karla';c.textAlign='center';for(let k=-3;k<=3;k++){if(k===0)continue;c.fillStyle='rgba(255,255,255,.75)';c.fillText(P.mu+k*P.sd,lmX(k),LM2.ry+46)}}
+ if(V.ticks!==0){c.font='800 15px Karla';c.textAlign='center';for(let k=-3;k<=3;k++){if(k===0&&V.spot!==0)continue;c.fillStyle=k===0?'#6ac8ff':'rgba(255,255,255,.75)';c.fillText(P.mu+k*P.sd,lmX(k),LM2.ry+46)}c.font='800 11px Karla';c.fillStyle='rgba(255,255,255,.55)';c.fillText('raw score',lmX(-3)-2,LM2.ry+62)}
  /* SD strides (green boot-print blocks) */
  if(V.strides){const n=V.strides,dir=n<0?-1:1,full=Math.abs(n);for(let i=0;i<Math.ceil(full);i++){const w=Math.min(1,full-i);const x0=lmX(dir*i),x1=lmX(dir*(i+w));const L=Math.min(x0,x1),R=Math.max(x0,x1);c.fillStyle=i%2?'#3ac070':'#5ae08a';c.fillRect(L+2,LM2.ry-26,R-L-4,20);c.fillStyle='#08301a';c.font='800 13px Karla';c.textAlign='center';if(R-L>40)c.fillText(w<1?'½ SD':'1 SD = '+P.sd,(L+R)/2,LM2.ry-11);
   lmFoot(c,(L+R)/2,LM2.ry-40,t+i)}}
@@ -20199,7 +20199,7 @@ const LUMEN2={id:'lumen',v2:1,title:'🚀 Starship Lumen',sub:'z-scores · perce
    {say:"A laser drops from Okoye at z = 2 ... <span style='color:#5ae0d0'>T = 50 + 10 × 2 = 70</span>",v:p=>({who:2,rulers:4,laser:2,laserVals:1,spot:0})},
    {say:"<span class='k-x'>IQ = 100 + 15 × 2 = 130</span> · <span class='k-g'>SAT = 500 + 100 × 2 = 700</span>",v:p=>({who:2,rulers:4,laser:2,laserVals:3,spot:0})}],
   guess:{at:1,q:'Okoye is at z = 2. What is her T-score? (T = 50 + 10z)',o:['70','52','20','60'],why:'50 + 10 × 2 = 70.'},base:{who:2,rulers:4,laser:2,laserVals:3,spot:0},
-  do:{say:P=>`<span class='k-x'>${P.name}</span> is at <span class='k-z'>z = ${P.z}</span>. Drag the laser to them.`,gen:()=>lmGen([-2,-1.5,-1,1,1.5,2]),init:P=>({l:0}),view:(S,P)=>({who:P.z,rulers:4,laser:S.l,laserVals:0,spot:0,handle:S.l,handleY:LM2.ry+50,handleCol:'#ff4ab0',hint:!S.moved}),drag:(S,z)=>{S.l=Math.max(-3,Math.min(3,Math.round(z*2)/2));S.moved=1},
+  do:{say:P=>`<span class='k-x'>${P.name}</span> is at <span class='k-z'>z = ${P.z}</span>. Drag the laser to them.`,gen:()=>lmGen([-2,-1.5,-1,1,1.5,2]),init:P=>({l:0}),view:(S,P)=>({who:P.z,rulers:4,laser:S.l,laserVals:0,spot:0,ticks:0,handle:S.l,handleY:LM2.ry+50,handleCol:'#ff4ab0',hint:!S.moved}),drag:(S,z)=>{S.l=Math.max(-3,Math.min(3,Math.round(z*2)/2));S.moved=1},
    check:(S,P)=>{const ok=S.l===P.z,T=50+10*P.z;return{ok,msg:ok?'Laser on target. Now translate.':'Line the laser up with z = '+P.z+'.',ask:ok?{q:`z = ${P.z}. T-score = 50 + 10 × (${P.z}) = ?`,o:lmOpts(T,hxShuf([T,50+P.z,10*P.z+100,T+10,T-10,50-10*P.z])),why:`50 + 10 × (${P.z}) = ${T}.`}:null}}},
   costume:[{ic:'🧠',q:'A deviation IQ of 85 is z = ?',o:['−1','−15','+1','0.85'],why:'(85 − 100) ÷ 15 = −1.'},{ic:'📋',q:'A T-score of 30 is z = ?',o:['−2','−3','+2','−20'],why:'(30 − 50) ÷ 10 = −2.'}],
   rule:['🛰️','T = 50 + 10z · IQ = 100 + 15z · SAT = 500 + 100z','Going backwards: z = (score − mean) ÷ SD.']},
@@ -20261,6 +20261,7 @@ function cbOpen(L,back){if(!document.getElementById('cbCss')){const st=document.
    el.querySelector('#cbW').innerHTML=`<div class="card" style="border-color:${p.ok?'#5ae08a':'#ff7a8a'}">${p.ok?'✅':'❌ Best answer: <b>'+shEsc(V.ps.find(x=>x.ok).t)+'</b><br>'} ${shEsc(V.w||'')}</div><div class="ctl"><button class="b main" id="cbN">Next ▶</button></div>`;el.querySelector('#cbN').onclick=()=>{ck.i++;check(ck)}})};
  map()}
 try{PLABS.lumen=LUMEN2;window.cbOpen=cbOpen}catch(e){console.warn(e)}
+try{window.__lmDraw=lmDraw}catch(e){}
 
 /* ---------- v245 · RUN 3 REMIX: THE VERDICT as a 9-scene courtroom game (replaces the 20 platform rooms) ----------
    Every scene: one painted story panel (the real Verdict sets and cast) → one courtroom mechanic carrying 3 questions
