@@ -373,7 +373,7 @@ details.say{margin-top:8px;border:1px dashed rgba(214,51,108,.6);border-radius:1
 <div id="settings" class="ov" hidden>
   <div class="jtop"><h2>Settings</h2><button class="btn" id="sSkip">Skip this room</button><button class="btn" id="sClose">Done</button></div>
   <div id="slist"></div>
-  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 290</span></div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px"><button class="btn" id="sUpd">Get the latest version</button><span id="sVer" style="opacity:.65;font-size:13px">Game version 291</span></div>
 </div>
 <div id="rotate" class="ov" hidden>
   <svg viewBox="0 0 48 48"><rect x="15" y="6" width="18" height="36" rx="3"/><path d="M22 37h4"/></svg>
@@ -24576,6 +24576,58 @@ HXG.corrb={title:'The Conspiracy Board',ic:'🧶',acc:'#ff4a4a',bg:'radial-gradi
   api.A.innerHTML=`<div class="card pop" style="background:#2a1a0a;border:2px solid #8a5a2a"><div style="font:900 12px Karla;letter-spacing:2px;color:#ff6a5a">${head}</div>${set==='A'?corbScatter(t):`<div style="font:700 18px/1.45 Karla;margin-top:6px">${hxE(t)}</div>`}</div><div style="display:grid;grid-template-columns:repeat(${L.length===5?5:3},1fr);gap:6px;margin-top:8px">${L.map((o,i)=>hxTile(o,i)).join('')}</div>`;
   api.A.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const o=L[+b.dataset.i],ok=o.n===ans,R=L.find(x=>x.n===ans);api.A.querySelectorAll('[data-i]').forEach(x=>{x.disabled=true;if(L[+x.dataset.i].n===ans){x.style.background=R.c;x.style.color='#10060a';x.classList.add('pop')}});if(!ok)b.classList.add('shake');res(ok,R.ic+' '+R.n,(set==='A'?'r ≈ '+(+t).toFixed(2).replace('-','−')+'. ':'')+R.s[0].toUpperCase()+R.s.slice(1)+'.')})})}};
 try{if(typeof HX_AT!=='undefined'&&!HX_AT.corrb)HX_AT.corrb=['corr']}catch(e){}
+/* ================= v291 · every topic teaches what ITS quiz asks =================
+   Audit (1 Jan): each box's "Quiz me on this topic" questions were checked against that box's own Gallery/Ladder/Match
+   content. Missing ideas are copied in from the box that already teaches them, or written fresh here. */
+(()=>{const find=t=>{for(const k in DEEP){const p=DEEP[k].parts.find(q=>q[0]===t);if(p)return p.slice()}return null};
+ const NEW={
+  'Test-retest interval':['Test-retest reliability is MOST affected by the time between testings: too short and people remember answers (inflated), too long and real change happens (deflated).','⏳','Swatch the same foundation Monday and again next year: your skin changed, not the makeup.',['time between|interval|length of time','remember|memory','change|real change'],'♑ Capricorn','Timing is everything.'],
+  'Low internal consistency':['When items correlate poorly with each other (low alpha), the items are measuring DIFFERENT things, not one construct.','🧩','A "lipstick quiz" where half the items are secretly about shoes.',['items|item','different things|different constructs','low alpha|correlate poorly|low correlation'],'♊ Gemini','Two things pretending to be one.'],
+  'T-score to percentile':['Convert through z: T 40 = z −1 ≈ 16th percentile, T 60 = z +1 ≈ 84th, T 30 ≈ 2nd, T 70 ≈ 98th.','🔁','T 40 → one SD below → only 16% scored lower.',['t 40|t score|t-score','z|sd','16th|84th|percentile'],'♎ Libra','Translate through z.'],
+  'Stanine 5':['Stanine 5 is the MIDDLE of the distribution (the average band). Stanines run 1 (lowest) to 9 (highest), mean 5, SD 2.','5️⃣','The middle shelf of Chidi\'s 9-shelf bookcase.',['middle|average','1 to 9|nine','mean 5|sd 2'],'♎ Libra','Dead center.'],
+  'Grade-equivalent score':['A 4th grader with a GE of 7.0 reads 4th-grade material as well as a typical 7th grader would. It does NOT mean they can do 7th-grade work.','📚','A 4th grader aces the 4th-grade book like a 7th grader would, but still can\'t do 7th-grade homework.',['typical|average student','grade level|grade','does not mean|not ready|7th-grade work'],'♐ Sagittarius','Misread all the time.'],
+  'Percent correct vs. percentile rank':['Percent correct = how many ITEMS you got right. Percentile rank = how many PEOPLE scored below you. 60% correct can be the 90th percentile on a hard test.','📊','60% of the quiz right, but better than 90% of the class.',['items|percent correct','people|percentile','different|not the same'],'♊ Gemini','Two different measures.'],
+  'Parametric assumptions':['Parametric tests (t-test, ANOVA, Pearson r) assume interval or ratio data, roughly NORMAL distributions, and EQUAL VARIANCES across groups.','📐','The bell has to be the right shape before the t-test will dance.',['interval|ratio','normal|normality','equal variances|homogeneity'],'♍ Virgo','Rules must be met.'],
+  'Confidence interval':['A 95% confidence interval gives a RANGE where we\'re fairly confident the true population value falls (e.g. 4.2 to 6.8).','🥅','A net thrown around the true mean: 95% of nets like it would catch it.',['range|interval','true population|true mean|population','95%|confident'],'♐ Sagittarius','Casts a wide net.'],
+  'Lowering alpha':['Moving alpha from .05 to .01 means FEWER false alarms (Type I), but a HIGHER chance of missing a real effect (Type II) and less power.','🔒','A stricter bouncer: fewer fake IDs get in, but more real 21-year-olds get turned away.',['fewer false alarms|type i|false alarm','missing|type ii|miss','power|less power'],'♑ Capricorn','Strict but costly.'],
+  'Statistical vs. clinical significance':['With huge samples, tiny differences become statistically significant but may not be CLINICALLY meaningful. Check the effect size.','🔬','25,000 people: a 0.3-point difference is "significant" but no client would notice.',['statistically significant|statistical','clinically meaningful|clinical|practical','effect size|huge samples|large samples'],'♉ Taurus','Practical first.'],
+  'Chi-square test of independence':['Tests whether TWO categorical variables are related (e.g. gender × preferred counseling format) using counts in a table. Goodness of fit = ONE variable vs. expected counts.','🧮','Counting who picks group vs. individual, split by men and women.',['two categorical|categorical','related|independence|associated','counts|table'],'♊ Gemini','Two categories, one table.'],
+  'Post hoc tests (Tukey HSD)':['After a significant ANOVA with 3+ groups, post hoc tests (like Tukey\'s HSD) show WHICH specific groups differ.','🔍','ANOVA says someone at the party is lying. Tukey finds out who.',['after|following','significant anova|anova','which groups|which specific'],'♏ Scorpio','Finds exactly who.'],
+  'Consensual qualitative research (CQR)':['Hill\'s CQR uses a TEAM of judges who reach CONSENSUS on the data, plus an outside AUDITOR who checks their work.','👥','A panel of judges agrees on every score, then an auditor double-checks.',['team|judges','consensus','auditor'],'♎ Libra','Decides together.'],
+  'Achievement vs. aptitude':['Achievement tests measure what someone has ALREADY LEARNED. Aptitude tests PREDICT future performance or potential.','🏆','The recital grade (achievement) vs. the audition for next year (aptitude).',['already learned|learned','predict|potential|future','aptitude|achievement'],'♑ Capricorn','Past vs. future.'],
+  'Standardized test':['A standardized test has UNIFORM procedures for giving and scoring it, plus NORMS from a representative group.','📏','Every dancer auditions on the same stage, same music, same judges.',['uniform|same procedures','scoring|administration','norms|norm group'],'♍ Virgo','Same for everyone.'],
+  'Projective tests':['Projective tests (Rorschach, TAT, drawings) use AMBIGUOUS stimuli, so clients reveal inner needs, conflicts and motives in their responses.','🦋','An inkblot: what you see says more about you than the blot.',['ambiguous','inner needs|conflicts|motives','rorschach|tat|drawings'],'♓ Pisces','Sees hidden meaning.'],
+  'Bender-Gestalt':['The Bender Visual-Motor Gestalt Test has clients COPY geometric designs, screening for visual-motor integration problems and possible NEUROLOGICAL impairment.','✏️','Copying shapes on a napkin, and the wobbles tell the story.',['copy|copying','visual-motor|visual motor','neurological|brain'],'♍ Virgo','Precise copying.'],
+  'Mood vs. affect':['MOOD = what the client SAYS they feel (subjective). AFFECT = what you OBSERVE (tearful, flat, bright). "I\'m fine" with a tearful face = incongruent.','🎭','Susanna says "fine," but her eyes are full of tears.',['mood|says|subjective','affect|observe|observed','incongruent|tearful'],'♋ Cancer','Inside vs. outside.'],
+  'SCID-5':['The Structured Clinical Interview for DSM-5: a SEMI-STRUCTURED interview used to make DSM diagnoses.','📋','A guided interview script with room for follow-up questions.',['semi-structured|structured interview','dsm','diagnoses|diagnosis'],'♍ Virgo','Follows the script.'],
+  'Asking about suicide':['Asking a client DIRECTLY about suicide does NOT increase risk. It helps you assess it accurately and often brings relief.','🗣️','Saying the word out loud opens the door; it doesn\'t plant the idea.',['directly|ask directly','does not increase|doesn\'t increase','assess|accurately'],'♒ Aquarius','Says the hard thing.'],
+  'Violence risk':['The best single predictor of future violence is a HISTORY of past violent behavior.','🚨','The chart with past assaults gets flagged first.',['history|past','violent behavior|violence','predictor|predicts'],'♈ Aries','The past repeats.'],
+  'Rule out medical causes':['Before diagnosing a mental disorder, RULE OUT medical conditions and substance effects (e.g. thyroid problems or caffeine can look like anxiety).','🩺','Check the thyroid before calling it panic disorder.',['rule out','medical|physical','substance|medication'],'♍ Virgo','Checks everything first.'],
+  'Multiple informants':['For things like ADHD in kids, gather ratings from SEVERAL informants (parents AND teachers) across settings.','👨‍👩‍👧','Mom\'s report AND the teacher\'s report, home AND school.',['several|multiple','informants|parents|teachers','settings|across'],'♊ Gemini','Many views.']};
+ const mk=t=>NEW[t]?[t].concat(NEW[t]):find(t);
+ const ADD={relval:['True-score variance','Concurrent validity','Predictive validity','Test-retest interval','Convergent validity','Discriminant validity','Restriction of range','Criterion contamination','Incremental validity','Low internal consistency'],
+  reltypes:['Test-retest interval','Low internal consistency'],
+  scoresl:['T-score to percentile','Stanine 5','Grade-equivalent score','Percent correct vs. percentile rank'],
+  'stats-desc':['Parametric assumptions','Confidence interval'],
+  design:['A-B-A-B (reversal) design','Carryover effect'],
+  'validity-int':['John Henry effect','Double-blind'],
+  extval:['Double-blind'],
+  patterns:['Factorial design (2 × 3)'],
+  'type-err':['Lowering alpha'],
+  corr:['Statistical vs. clinical significance','Directional hypothesis','Spearman rho'],
+  'ttest-z':['Chi-square test of independence','Post hoc tests (Tukey HSD)'],
+  qual:['Consensual qualitative research (CQR)'],
+  testhist:['Achievement vs. aptitude','Standardized test','Routine outcome monitoring'],
+  famous:['Projective tests','Bender-Gestalt','CAGE questionnaire','Big Five (NEO-PI-3)','16PF','Millon (MCMI)','Kinetic Family Drawing'],
+  observe:['Projective tests','MBTI'],
+  clinical:['Mood vs. affect','SCID-5','Asking about suicide','Violence risk','Rule out medical causes','Multiple informants'],
+  items:['Norm-referenced']};
+ const EMO={'Test-retest interval':['⏳','🧴','📅'],'Low internal consistency':['🧩','💄','👠'],'T-score to percentile':['🔁','📊','🪜'],'Stanine 5':['5️⃣','📚','🎯'],'Grade-equivalent score':['📚','🧒','7️⃣'],'Percent correct vs. percentile rank':['📊','✅','👥'],'Parametric assumptions':['📐','🔔','⚖️'],'Confidence interval':['🥅','🎯','📏'],'Lowering alpha':['🔒','🚨','😴'],'Statistical vs. clinical significance':['🔬','🧍','🤏'],'Chi-square test of independence':['🧮','👨','👩'],'Post hoc tests (Tukey HSD)':['🔍','🕵️','🎉'],'Consensual qualitative research (CQR)':['👥','🤝','🔍'],'Achievement vs. aptitude':['🏆','🔮','📚'],'Standardized test':['📏','🎤','⚖️'],'Projective tests':['🦋','🖼️','🎨'],'Bender-Gestalt':['✏️','🔺','🧠'],'Mood vs. affect':['🎭','😢','🙂'],'SCID-5':['📋','🗣️','📘'],'Asking about suicide':['🗣️','🚪','💛'],'Violence risk':['🚨','📁','⏪'],'Rule out medical causes':['🩺','🦋','☕'],'Multiple informants':['👨‍👩‍👧','🏫','📋']};
+ for(const k in ADD){if(!DEEP[k])continue;const parts=ADD[k].map(mk).filter(Boolean);const dpv={};parts.forEach(p=>{if(EMO[p[0]]&&NEW[p[0]])dpv[p[0]]=[EMO[p[0]],NEW[p[0]][2]]});
+  dpExtend(k,{parts,pairs:parts.map(p=>[p[0],p[1].split(/[.:]/)[0].slice(0,60)]),dpv})}
+ /* testhist quiz: personality/projective questions belong to the personality boxes */
+ if(LAB.testhist)LAB.testhist.qt=['Assessment:history','test-types','Assessment:law','standardized']})();
+(()=>{const find=t=>{for(const k in DEEP){const p=DEEP[k].parts.find(q=>q[0]===t);if(p)return p.slice()}return null};const ps=['Ipsative','Ceiling effect','MMPI (now MMPI-3)'].map(find).filter(Boolean);dpExtend('testhist',{parts:ps,pairs:ps.map(p=>[p[0],p[1].split(/[.:]/)[0].slice(0,60)])})})();
 
 for(const k in GK_CALLERS)ARC[GK_CALLERS[k].who]=GK_CALLERS[k].arc;
 /*GK-END*/
