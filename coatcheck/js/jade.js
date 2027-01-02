@@ -30,7 +30,7 @@ function jadeStep(J,dt){jadePose(J,dt);const A=J.ang,s=J.s,f=J.f;
   J.hair.forEach((c,i)=>{const[a,b]=W(hd.x+roots[i][0],hd.y+roots[i][1]);chain(c,a,b,(i<3?8.6:7.4)*s,dt,wind*(1+i*.1)-f*(i<3?62:18),(900+hy)*s,.965,snap)});
   const hm=[[-12,0],[-6.5,2],[0,3],[6.5,2],[12,0]];
   J.tail.forEach((c,i)=>{const[a,b]=W(hm[i][0],hipY+6);chain(c,a,b,13.6*s,dt,wind*.8+(i-2)*26*f,(1150+hy)*s,.94,snap);for(let j=1;j<4;j++){const min=(hm[i][0]+(i-2)*j*1.5)*f*s+J.x;c[j].x=lerp(c[j].x,min,.05)}})}
-function jadeDraw(J,o={}){if(J.hide)return;const c=C,A=J.ang,s=J.s,f=J.f;if(!J.hd)return;const rim=o.rim||'#ffe2b8',sil=o.sil||0;
+function jadeDraw(J,o={}){if(J.hide)return;if(J.kid)return kidDraw(J,o);const c=C,A=J.ang,s=J.s,f=J.f;if(!J.hd)return;const rim=o.rim||'#ffe2b8',sil=o.sil||0;
   const inv=p=>[(p.x-J.x)/(s*f),(p.y-J.y)/s];
   c.save();c.translate(J.x,J.y);c.scale(s*f,s);c.lineJoin=c.lineCap='round';
   const hip=J.hip,sh=J.sh,hd=J.hd;
