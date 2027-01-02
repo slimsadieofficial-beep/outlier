@@ -1,8 +1,8 @@
 /* Shared parts for rooms 2 and up: entering, leaving, choosing, placing, clues, people. */
 'use strict';
 const ROOMS={};let RX=null,G={};
-const CHS=[{name:'Going In',a:1},{name:'Small Jade',a:13}],chOf=n=>n>=300?n-300:n>=200?n-200:n>100?n-101:n>12?1:0,rmNo=n=>n>12?n-12:n,TOP=17;/* rooms 101 and up are Back Rooms, one per chapter */
-const CHEND={0:['There’s more of chapter 2 on the way.',''],17:['She crossed thin air, because Mom looked happy.','Next room: Inside the Drawing.']};/* what the end screen says after the newest room */
+const CHS=[{name:'Going In',a:1},{name:'Small Jade',a:13}],chOf=n=>n>=300?n-300:n>=200?n-200:n>100?n-101:n>12?1:0,rmNo=n=>n>12?n-12:n,TOP=20;/* rooms 101 and up are Back Rooms, one per chapter */
+const CHEND={0:['There’s more of chapter 2 on the way.',''],17:['She crossed thin air, because Mom looked happy.','Next room: Inside the Drawing.'],20:['She asked anyway, all the way back up to seven.','Next room: The Room Before the Room.']};/* what the end screen says after the newest room */
 const live=p=>{const t=G.tok;return p.then(v=>G.tok===t?v:new Promise(()=>{}))};
 const S=(w,t,o)=>live(say(w,t,o)),Wt=s=>live(wait(s)),TW=(s,f,e)=>live(tween(s,f,e)),U=f=>live(until(f));
 const aside=(w,t,h)=>{say(w,t,{wait:false,hold:h||0})};
@@ -11,7 +11,7 @@ function sky(a,b,c){look.mode=0;look.sky=[COL(a),COL(b),COL(c)]}
 /* ---------- going in and out ---------- */
 async function enterRX(n,o={}){timers.length=0;capClear();todo('');FM.on=false;FM.tok=null;R.tok=null;R.beat=0;R.flag=null;R.wave=null;R.stand=false;V.slow=1;MOTES.length=0;RX=ROOMS[n];
   G={n,t:0,fr:1,q:0,tags:[],tok:{},miss:{},marks:[],cl:null};Game.mode='room';IN.on=true;$('skip').hidden=true;document.body.classList.remove('filming');hudShow(true);
-  Object.assign(J,{x:RX.start?RX.start[0]:200,vx:0,vy:0,f:1,s:1.24,lock:false,push:0,gest:null,look:0,wide:0,mouth:0,shut:0,ready:false,ground:true,jumps:0,hide:false,falling:false,onLash:false,pl:null,kid:!!RX.kid,air:false});J.y=RX.start?RX.start[1]:RX.ground(J.x);G.safe=[J.x,J.y];
+  Object.assign(J,{x:RX.start?RX.start[0]:200,vx:0,vy:0,f:1,s:1.24,lock:false,push:0,gest:null,look:0,wide:0,mouth:0,shut:0,ready:false,ground:true,jumps:0,hide:false,falling:false,onLash:false,pl:null,kid:!!RX.kid,shoes:RX.shoes||1,air:false});J.y=RX.start?RX.start[1]:RX.ground(J.x);G.safe=[J.x,J.y];
   Object.assign(look,{fire:0,warp:0,ca:.004,bloom:1,dof:.8,vig:.5,flash:0,ring:0,bars:0,sat:1.12,tint:[1,1,1],fade:1,fadeC:COL(o.c||RX.c||'#1a0d33')});
   Game.follow=true;Game.touch=kTouch;Game.drag=kDrag;Game.drop=kDrop;RX.init&&RX.init();const c=RX.cam?RX.cam():[J.x+120,J.y-130,1.05];camCut(c[0],c[1],c[2]*1.12);AU.mood(RX.mood||'nerve');
   tween(.9,k=>look.fade=1-k);if(n<100)store.set({at:n,room:Math.max(store.get().room||1,n)});card(n,RX.name);
