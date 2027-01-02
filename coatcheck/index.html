@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Coat Check: first room</title>
+<meta name="claude:search" content="A cinematic side-view puzzle platformer set inside a brain. This is the opening film and the first playable room, where you learn how a nerve rests and fires by pushing a whole street up with your thumb. Painted, glowing look in peach, plum and gold.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes"><link rel="icon" href="data:,"><meta name="theme-color" content="#0b0613">
+<style>
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:600;src:url(fonts/cormorant-garamond-latin-600-italic.woff2)}
+@font-face{font-family:'Cormorant Garamond';font-weight:700;src:url(fonts/cormorant-garamond-latin-700-normal.woff2)}
+@font-face{font-family:Karla;font-weight:600;src:url(fonts/karla-latin-600-normal.woff2)}
+@font-face{font-family:Karla;font-weight:800;src:url(fonts/karla-latin-800-normal.woff2)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#0b0613;color:#fff6ec;font:600 17px/1.4 Karla,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none;user-select:none;-webkit-user-select:none;color-scheme:dark}
+body{display:grid;place-items:center}
+#stage{position:relative;overflow:hidden;--u:1px}
+#v{display:block;touch-action:none;outline:none}
+#cap{position:absolute;left:50%;bottom:calc(var(--u)*26);transform:translate(-50%,8px);max-width:min(86%,calc(var(--u)*860));text-align:center;font-size:max(17px,calc(var(--u)*25));line-height:1.3;text-wrap:balance;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;text-shadow:0 1px 2px #000,0 0 18px rgba(8,2,18,.95),0 0 34px rgba(8,2,18,.9)}
+#cap::before{content:"";position:absolute;inset:-18px -70px;background:radial-gradient(closest-side,rgba(12,4,26,.72),rgba(12,4,26,0));z-index:-1}
+#cap.on{opacity:1;transform:translate(-50%,0)}
+#who{display:block;font-weight:800;font-size:.68em;color:var(--c)}#who:empty{display:none}
+#cap[data-w=guide] #tx{font:italic 600 1.24em/1.2 'Cormorant Garamond',serif;color:var(--c)}
+#cap.wait::after{content:"tap";display:block;font-size:13px;font-weight:600;opacity:.7;animation:p 1.3s infinite alternate}
+@keyframes p{to{opacity:.25}}
+#todo{position:absolute;left:50%;top:calc(var(--u)*20);transform:translate(-50%,-10px);max-width:88%;padding:9px 18px;border-radius:99px;background:rgba(30,9,44,.8);color:#fff3dc;font-size:max(15px,calc(var(--u)*20));text-align:center;text-wrap:balance;opacity:0;transition:.35s;pointer-events:none}
+#todo.on{opacity:1;transform:translate(-50%,0)}
+.ov{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:10px;text-align:center;padding:16px;opacity:0;visibility:hidden;transition:opacity .9s,visibility .9s}
+.ov.on{opacity:1;visibility:visible}
+h1,h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;line-height:.95;margin:0;text-shadow:0 4px 40px rgba(6,2,16,.9)}
+h1{font-size:max(46px,calc(var(--u)*124))}h2{font-size:max(34px,calc(var(--u)*70))}
+.ov p{margin:0;max-width:34em;text-wrap:balance;text-shadow:0 1px 14px #0b0613}
+.ov i{font:italic 600 max(21px,calc(var(--u)*33))/1.15 'Cormorant Garamond',serif;color:#ffe0a3}
+#menu{background:radial-gradient(120% 90% at 50% 46%,rgba(14,6,26,.3),rgba(9,4,18,.86))}
+#title{pointer-events:none;align-content:start;padding-top:calc(var(--u)*104);transition:opacity 1.3s,visibility 1.3s}#title h1{color:#fff3d6;animation:none}
+#end{background:radial-gradient(100% 100% at 50% 40%,#3a1560,#0d0620)}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:900;src:url(fonts/cormorant-garamond-latin-700-italic.woff2)}
+@font-face{font-family:Karla;font-weight:700;src:url(fonts/karla-latin-700-normal.woff2)}
+:root{--ink:#efe9df;--rasp:#d6336c}
+button{font:600 15px Karla,sans-serif;color:var(--ink);cursor:pointer}button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.btn{min-height:44px;padding:8px 20px;border-radius:999px;border:1.5px solid rgba(239,233,223,.5);background:rgba(10,10,12,.45)}
+.btn.main{background:var(--ink);color:#141114;border-color:var(--ink);font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:12px}.row .btn{min-height:50px;font-size:17px;padding:8px 24px}
+.out{position:absolute;left:max(12px,env(safe-area-inset-left));top:max(10px,env(safe-area-inset-top))}.nx{opacity:.75;font-size:15px}
+.ib{width:44px;height:44px;border-radius:50%;border:1px solid rgba(239,233,223,.35);background:rgba(10,10,12,.4);display:grid;place-items:center;padding:0}
+.ib svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ib.pulse{animation:pu 1.3s ease-in-out infinite}@keyframes pu{50%{box-shadow:0 0 0 6px rgba(255,211,77,.35);border-color:#ffd34d}}
+#hud{position:absolute;top:max(8px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));display:flex;gap:8px;z-index:5}
+#skip{position:absolute;top:max(8px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));z-index:5}
+#pad{position:fixed;inset:auto 0 0 0;display:flex;justify-content:space-between;padding:0 max(14px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));pointer-events:none;z-index:4;--bs:clamp(54px,calc(var(--u)*78),78px)}
+#pad div{display:flex;gap:14px;pointer-events:auto}#pad.s-s{--bs:clamp(46px,calc(var(--u)*62),62px)}#pad.s-l{--bs:clamp(64px,calc(var(--u)*96),96px)}
+#pad.swap{flex-direction:row-reverse}#pad.faint button,#pad.faint #stick{opacity:.45}
+#pad button{width:var(--bs);height:var(--bs);border-radius:50%;border:1.5px solid rgba(255,255,255,.6);background:rgba(28,12,40,.5);display:grid;place-items:center;touch-action:none;padding:0}
+#pad button.down{background:rgba(239,233,223,.3)}#pad button.hot{border-color:#ffd34d;box-shadow:0 0 16px rgba(255,211,77,.75)}
+#pad svg{width:46%;height:46%;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#stick{width:calc(var(--bs)*2.2);height:var(--bs);border-radius:999px;border:1.5px solid rgba(255,255,255,.6);background:rgba(28,12,40,.5);position:relative;touch-action:none}
+#knob{position:absolute;left:50%;top:50%;width:calc(var(--bs)*.72);height:calc(var(--bs)*.72);margin:calc(var(--bs)*-.36) 0 0 calc(var(--bs)*-.36);border-radius:50%;background:rgba(239,233,223,.28);border:1.5px solid rgba(239,233,223,.6)}
+#bPhone.dock{position:fixed;left:calc(50% - 32px);bottom:max(12px,env(safe-area-inset-bottom));width:64px;height:64px;z-index:4;background:rgba(10,10,12,.55);border:1.5px solid rgba(239,233,223,.45)}#bPhone.dock svg{width:30px;height:30px}
+@media(max-height:520px){#bPhone.dock{width:46px;height:46px;left:calc(50% - 23px)}#bPhone.dock svg{width:22px;height:22px}}
+.playing #cap{bottom:max(88px,calc(var(--u)*92))}@media(max-height:520px){.playing #cap{bottom:66px}}
+.filming #cap{bottom:calc(var(--u)*26)}
+.big #cap{font-size:max(21px,calc(var(--u)*30))}.big #todo{font-size:max(18px,calc(var(--u)*24))}
+.pane{position:fixed;inset:0;z-index:11;background:rgba(4,4,8,.84);display:flex;align-items:center;justify-content:center;touch-action:pan-y}
+.pmbox{width:min(92%,640px);max-height:94%;overflow:auto;text-align:center;padding:4px}
+.pmbox h2{font:italic 600 32px/1.1 'Cormorant Garamond',serif;color:#f6efe6;margin:4px 0 2px;text-shadow:none}.pmg{font-size:15px;color:#ffd166;margin:0 0 12px}
+.pmgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pmgrid .btn{min-height:50px;font-size:16px}.wide{grid-column:1/-1}
+.shbox{width:min(94%,760px);max-height:94%;overflow:auto;padding:4px 6px;-webkit-overflow-scrolling:touch}
+.jtop{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px;position:sticky;top:0;background:#08070c;padding:6px 0;z-index:1}.jtop h2{font-size:36px;text-shadow:none}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid rgba(239,233,223,.12);flex-wrap:wrap}
+.srow .lab{display:flex;flex-direction:column;flex:1 1 240px}.srow .lab span{font-size:.84em;color:#c6bdca}
+.seg{display:flex;border:1px solid rgba(239,233,223,.35);border-radius:999px;overflow:hidden}.seg button{min-height:44px;padding:6px 15px;border:0;background:transparent}.seg button.on{background:var(--ink);color:#141114;font-weight:700}
+#shb p{margin:0 0 10px;user-select:text;-webkit-user-select:text}#shb .ln{border-left:3px solid #ffd34d;padding-left:10px}#shb .ln.g{font:italic 600 21px/1.25 'Cormorant Garamond',serif;border-color:#b79bff}
+#shb textarea{width:100%;height:110px;border-radius:12px;background:#1a1024;color:#fff;border:1.5px solid #6b4f86;padding:10px;font:16px/1.4 ui-monospace,monospace;user-select:text;-webkit-user-select:text}
+.map{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.map button{min-height:64px;border-radius:14px;border:1.5px solid rgba(239,233,223,.25);background:#1b1026;padding:6px;line-height:1.2;color:#a99bb5}.map button.open{background:#ffd34d;color:#2b0f2e;border-color:#ffd34d;font-weight:800}@media(max-width:600px){.map{grid-template-columns:repeat(3,1fr)}}
+#turn{display:none;font-size:15px;color:#ffe0a3}.tall #turn{display:block}
+#nogl{position:fixed;inset:0;display:grid;place-items:center;padding:30px;background:#0b0613;text-align:center}[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){#cap.wait::after{animation:none}}
+</style></head><body>
+<div id="stage"><canvas id="v" aria-label="Coat Check, the game"></canvas>
+<div id="todo" role="status"></div><div id="cap"><span id="who"></span><span id="tx"></span></div>
+<div id="title" class="ov"><h1>Coat Check</h1><i>1 · Going In</i></div>
+<button id="skip" class="btn" hidden>Skip film</button>
+<div id="hud" hidden>
+  <button class="ib" id="bTip" aria-label="Show or hide instructions"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></button>
+  <button class="ib" id="bSet" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+  
+  <button class="ib" id="bPause" aria-label="Pause menu"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+  <button class="ib" id="bMap" aria-label="Brain map"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></button>
+</div>
+<div id="pad" hidden>
+  <div id="padL">
+    <div id="stick" aria-label="Joystick: slide left or right to move" hidden><div id="knob"></div></div>
+    <button data-k="left" aria-label="Move left"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button data-k="right" aria-label="Move right"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <div id="padR">
+    <button data-k="act" id="bAct" aria-label="Use, pick up or push"><svg viewBox="0 0 24 24"><path d="M8 13V6.5a1.5 1.5 0 0 1 3 0V12M11 11V5a1.5 1.5 0 0 1 3 0v6M14 11V6.5a1.5 1.5 0 0 1 3 0V14c0 4-2.5 6-5.5 6S7 18.5 5.5 16L4 13.5a1.5 1.5 0 0 1 2.5-1.6L8 14"/></svg></button>
+    <button data-k="jump" aria-label="Jump"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg></button>
+  </div>
+</div>
+<button class="ib dock" id="bPhone" hidden aria-label="Phone"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg></button>
+<div id="pm" class="pane" hidden><div class="pmbox"><h2>1 · Going In</h2><p class="pmg" id="pmg"></p><div class="pmgrid"><button class="btn main" id="pmRes">Resume</button><button class="btn" id="pmLog">Story so far</button><button class="btn" id="pmCard">This room’s intro</button><button class="btn" id="pmHint">Hint</button><button class="btn" id="pmFiles">Case files</button><button class="btn" id="pmStuck">I’m stuck, move me</button><button class="btn" id="pmRestart">Restart this room</button><button class="btn" id="pmRestartCh">Restart this chapter</button><button class="btn" id="pmSkip">Skip this room</button><button class="btn" id="pmSave">Back up my save</button><button class="btn wide" id="pmHome">Leave to the title screen</button></div></div></div>
+<div id="sheet" class="pane" hidden><div class="shbox"><div class="jtop"><h2 id="sht"></h2><button class="btn" id="shx">Done</button></div><div id="shb"></div></div></div>
+<div id="menu" class="ov on"><button class="btn out" id="toOut" hidden>← Outlier</button><h1>Coat Check</h1><i>Everything that happens to you gets checked.</i><div class="row"><button id="go" class="btn main">Start with the film</button><button id="room" class="btn">Go to the room</button><button id="mSet" class="btn">⚙ Settings</button></div><p id="turn">It looks best with your screen sideways.</p></div>
+<div id="end" class="ov"><h2>Seventy Steps Down</h2><i>Resting potential. Threshold. All or none.</i><p id="found"></p><div class="row"><button id="again" class="btn main">Play the room again</button><button id="film" class="btn">Watch the film</button><button id="eHome" class="btn">Title screen</button></div><p class="nx">Next up: The String of Pearls. It isn’t built yet.</p></div>
+</div><div id="nogl" hidden>This browser can’t show the game’s lighting. Try Safari or Chrome.</div>
+<script src="js/gl.js"></script><script src="js/core.js"></script><script src="js/jade.js"></script><script src="js/room01.js"></script><script src="js/film.js"></script><script src="js/ui.js"></script><script src="js/main.js"></script>
+</body></html>
