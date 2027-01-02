@@ -113,4 +113,6 @@ ROOMS[402]={name:'The Front Desk',walk:1,c:'#7a3a5a',mood:'office',intro:'There 
  onFree(){G.al=3;G.u=-1},
  async outro(){J.lock=true;G.view=[1560,60,1.15];if(J.x<1480)J.x=Math.max(J.x,1380);await walkTo(1586);J.f=1;AU.mood('hold');AU.fx('drip');await S('jade','I know what that is.');AU.fx('creak',2);await TW(1.3,k=>G.pd=k);AU.fx('drip');await S('jade','It’s wet paint.');G.view=[1640,150,1.7];J.wide=1;spray(J.x,J.y-60,22,['#ffb8d6','#fff','#f784b0'],240,-20);AU.fx('name');J.kid=true;J.shoes=2;await Wt(.9);await S('jade','I’m seven.');look.fadeC=COL('#f784b0');await Wt(.3)}};
 window.goWalk=n=>{window.WSKIP=0;begin(false,n)};
+/* shared with the next walk and the chapter 4 film */
+window.WK={alarm,clerk,pink};
 })();
