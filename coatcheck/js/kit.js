@@ -1,7 +1,7 @@
 /* Shared parts for rooms 2 and up: entering, leaving, choosing, placing, clues, people. */
 'use strict';
 const ROOMS={};let RX=null,G={};
-const CHS=[{name:'Going In',a:1},{name:'Small Jade',a:13}],chOf=n=>n>12?1:0,rmNo=n=>n>12?n-12:n,TOP=13;
+const CHS=[{name:'Going In',a:1},{name:'Small Jade',a:13}],chOf=n=>n>100?n-101:n>12?1:0,rmNo=n=>n>12?n-12:n,TOP=13;/* rooms 101 and up are Back Rooms, one per chapter */
 const live=p=>{const t=G.tok;return p.then(v=>G.tok===t?v:new Promise(()=>{}))};
 const S=(w,t,o)=>live(say(w,t,o)),Wt=s=>live(wait(s)),TW=(s,f,e)=>live(tween(s,f,e)),U=f=>live(until(f));
 const aside=(w,t,h)=>{say(w,t,{wait:false,hold:h||0})};
@@ -13,7 +13,7 @@ async function enterRX(n,o={}){timers.length=0;capClear();todo('');FM.on=false;F
   Object.assign(J,{x:RX.start?RX.start[0]:200,vx:0,vy:0,f:1,s:1.24,lock:false,push:0,gest:null,look:0,wide:0,mouth:0,shut:0,ready:false,ground:true,jumps:0,hide:false,falling:false,onLash:false,pl:null});J.y=RX.start?RX.start[1]:RX.ground(J.x);G.safe=[J.x,J.y];
   Object.assign(look,{fire:0,warp:0,ca:.004,bloom:1,dof:.8,vig:.5,flash:0,ring:0,bars:0,sat:1.12,tint:[1,1,1],fade:1,fadeC:COL(o.c||RX.c||'#1a0d33')});
   Game.follow=true;Game.touch=kTouch;Game.drag=kDrag;Game.drop=kDrop;RX.init&&RX.init();const c=RX.cam?RX.cam():[J.x+120,J.y-130,1.05];camCut(c[0],c[1],c[2]*1.12);AU.mood(RX.mood||'nerve');
-  tween(.9,k=>look.fade=1-k);store.set({at:n,room:Math.max(store.get().room||1,n)});card(n,RX.name);
+  tween(.9,k=>look.fade=1-k);if(n<100)store.set({at:n,room:Math.max(store.get().room||1,n)});card(n,RX.name);
   try{await RX.run()}catch(e){console.error(e)}
   if(!RX.noFree)await freeTime();
   await leaveRX()}
@@ -21,14 +21,14 @@ async function enterRX(n,o={}){timers.length=0;capClear();todo('');FM.on=false;F
 const left=()=>(RX.clues||[]).filter(c=>!gotClue(c.id)).length;
 function freeLabel(){const a=(RX.clues||[]).length,l=left();$('bNextN').textContent=a?`Clues here: ${a-l} of ${a}`:'';if(G.free)todo(l?RX.freeText||'Look around for as long as you want. Something’s still hidden in here.':'You’ve found everything in here.')}
 async function freeTime(){G.free=1;G.ft=0;G.view=null;G.ch=G.pl=null;G.busyQ=0;Object.assign(J,{lock:false,air:false,gest:null,hide:false,mouth:0,look:0});RX.onFree&&RX.onFree();freeLabel();$('bNext').hidden=false;await live(new Promise(r=>G.go2=r));$('bNext').hidden=true;G.free=0;J.lock=true;todo('');if(RX.outro)await RX.outro()}
-function card(n,name){const t=$('title');t.querySelector('h1').textContent=name;t.querySelector('i').textContent=n?'Room '+rmNo(n)+' of 12':'';t.classList.add('small','on');clearTimeout(card.t);card.t=setTimeout(()=>t.classList.remove('on'),2600)}
-async function leaveRX(){const n=G.n,s=store.get(),q=s.q||{};q[n]=G.marks;store.set({q,room:Math.max(s.room||1,Math.min(TOP,n+1)),done:Object.assign({},s.done,{[n]:1})});look.fadeC=COL(ROOMS[n+1]?ROOMS[n+1].c||'#1a0d33':'#0d0620');AU.fx('wind');const z=cam.tz;if(Game.follow){Game.follow=false}tween(.9,k=>{cam.tz=z*(1+k*.5)});await TW(.95,k=>look.fade=k);if(n!==12&&ROOMS[n+1])enterRX(n+1);else endChapter(n)}
+function card(n,name){const t=$('title');t.querySelector('h1').textContent=name;t.querySelector('i').textContent=n>100?'Chapter '+(n-100):n?'Room '+rmNo(n)+' of 12':'';t.classList.add('small','on');clearTimeout(card.t);card.t=setTimeout(()=>t.classList.remove('on'),2600)}
+async function leaveRX(){const n=G.n,s=store.get(),q=s.q||{};q[n]=G.marks;store.set({q,room:n>100?s.room||1:Math.max(s.room||1,Math.min(TOP,n+1)),done:Object.assign({},s.done,{[n]:1})});look.fadeC=COL(ROOMS[n+1]?ROOMS[n+1].c||'#1a0d33':'#0d0620');AU.fx('wind');const z=cam.tz;if(Game.follow){Game.follow=false}tween(.9,k=>{cam.tz=z*(1+k*.5)});await TW(.95,k=>look.fade=k);if(n!==12&&ROOMS[n+1])enterRX(n+1);else endChapter(n)}
 /* first try counts; every try teaches */
 function mark(ok){const q=G.q;if(G.miss[q]==null){G.miss[q]=!ok;G.marks[q]=ok?1:0}if(ok){AU.fx('ding');G.idle=0}else AU.fx('no')}
 function ask(i,text){G.q=i;G.hint=0;G.idle=0;todo(text)}
 /* ---------- choose one thing in the room ---------- */
 const P2=i=>typeof i.p==='function'?i.p():i.p||[i.x,i.y];
-function choose(list,o={}){return live(new Promise(r=>{G.ch={list,foc:o.foc||0,r,dead:new Set()}})).then(i=>{G.ch=null;return i})}
+function choose(list,o={}){return live(new Promise(r=>{G.ch={list,foc:o.foc||0,quiet:o.quiet,r,dead:new Set()}})).then(i=>{G.ch=null;return i})}
 function kHit(list,w,skip){let b=-1,bd=1e9;list.forEach((i,n)=>{if(skip&&skip(i,n))return;const p=P2(i),d=Math.hypot(w.x-p[0],w.y-p[1]),r=(i.r||50)+22;if(d<r&&d<bd){bd=d;b=n}});return b}
 /* ---------- put things where they go ---------- */
 function place(toks,slots,done,o={}){toks.forEach(t=>{if(t.slot==null){t.x=t.hx;t.y=t.hy}});return live(new Promise(r=>{G.pl=Object.assign({toks,slots,done,foc:0,held:null,r},o)})).then(v=>{G.pl=null;return v})}
@@ -41,13 +41,13 @@ function kTouch(w){if(G.ch){const i=kHit(G.ch.list,w);if(i>=0){G.ch.foc=i;AU.fx(
   return RX.touch?!!RX.touch(w):false}
 function kDrag(w,p,g){if(G.pl&&G.pl.held){G.pl.held.x=w.x;G.pl.held.y=w.y}RX.drag&&RX.drag(w,p,g)}
 function kDrop(w){const P=G.pl;if(P&&P.held&&P.byTouch){const t=P.held;P.held=null;P.byTouch=false;let i=kHit(P.slots,{x:t.x,y:t.y});const still=Math.hypot(t.x-t.sx,t.y-t.sy)<14;if(still&&t.was==null){const u=P.slots.findIndex((s,n)=>!P.toks.some(q=>q.slot===n));if(P.tapFill!==false&&u>=0)i=u}if(still&&t.was!=null)i=-1;i>=0?putTok(t,i):goHome(t)}RX.drop&&RX.drop(w)}
-function kAxis(m){const C=G.ch,P=G.pl;if(C){C.foc=(C.foc+m+C.list.length)%C.list.length;AU.fx('pick')}else if(P&&!P.byTouch){const n=P.held?P.slots.length:P.toks.length;let f=P.foc;for(let i=0;i<n;i++){f=(f+m+n)%n;if(P.held||!P.toks[f].fix)break}P.foc=f;if(P.held){const p=P2(P.slots[f]);P.held.x=p[0];P.held.y=p[1]-34}AU.fx('pick')}else RX.axis&&RX.axis(m)}
+function kAxis(m){const C=G.ch,P=G.pl;if(C){if(C.quiet)C.quiet=0;else C.foc=(C.foc+m+C.list.length)%C.list.length;AU.fx('pick')}else if(P&&!P.byTouch){const n=P.held?P.slots.length:P.toks.length;let f=P.foc;for(let i=0;i<n;i++){f=(f+m+n)%n;if(P.held||!P.toks[f].fix)break}P.foc=f;if(P.held){const p=P2(P.slots[f]);P.held.x=p[0];P.held.y=p[1]-34}AU.fx('pick')}else RX.axis&&RX.axis(m)}
 function kNear(){if(G.ch)return'choose';if(G.pl)return'place';const r=RX.near&&RX.near();if(r)return r;if(RX.clues&&!J.lock&&!G.look)for(const c of RX.clues)if(!gotClue(c.id)&&(!c.when||c.when())&&Math.abs(P2(c)[0]-J.x)<62&&(G.free||Math.abs(P2(c)[1]-J.y)<560))return{clue:c};return null}
-function kAct(){const a=kNear();G.idle=0;if(!a)return;if(a==='choose'){AU.fx('pick');G.ch.r(G.ch.foc);return}
+function kAct(){const a=kNear();G.idle=0;if(!a)return;if(a==='choose'){if(G.ch.quiet){G.ch.quiet=0;return}AU.fx('pick');G.ch.r(G.ch.foc);return}
   if(a==='place'){const P=G.pl;if(!P.held){const t=P.toks[P.foc%P.toks.length];if(!t||t.fix)return;P.held=t;t.slot=null;P.ft=P.foc;P.foc=0;const u=P.slots.findIndex((s,n)=>!P.toks.some(q=>q.slot===n));if(u>=0)P.foc=u;const p=P2(P.slots[P.foc]);t.x=p[0];t.y=p[1]-34;AU.fx('pick');P.lift&&P.lift(t)}else{const t=P.held;P.held=null;const s=P.foc;P.foc=(P.ft+1)%P.toks.length;putTok(t,s)}return}
   if(a.clue){clue(a.clue);return}RX.act&&RX.act(a)}
 function kStep(d){G.t+=d;if(G.free){G.ft+=d;if(G.ft>9&&!G.look&&Math.random()<d*1.1)for(const c of RX.clues||[])if(!gotClue(c.id)){const p=P2(c);mote({x:p[0]+(Math.random()-.5)*50,y:p[1]+(Math.random()-.5)*50,vy:-16,l:1.1,r:2.6,c:'#fff6cf'})}}look.dof=damp(look.dof,(G.ch||G.pl||G.tr||G.sum||G.seen||G.p||G.hold||G.nm)?.04:.4,3,d);G.fr=damp(G.fr==null?1:G.fr,G.view?0:1,3,d);if(G.ch||G.pl||G.busyQ){G.idle=(G.idle||0)+d;if(G.idle>30&&!CAP.cur){G.idle=0;if(SET.autoHint&&!G.hint)hint();else $('bTip').classList.add('pulse')}}}
-function ringDraw(){const t=V.t,c=C;let p=null,r=50;if(G.ch){const i=G.ch.list[G.ch.foc];p=P2(i);r=i.r||50}else if(G.pl&&!G.pl.byTouch){const P=G.pl;if(P.held){const s=P.slots[P.foc];p=P2(s);r=s.r||46}else{const q=P.toks[P.foc%P.toks.length];if(q){p=[q.x,q.y];r=q.r||44}}}if(!p)return;c.strokeStyle='rgba(30,8,44,.7)';c.lineWidth=9;c.beginPath();c.arc(p[0],p[1],r+6+Math.sin(t*5)*2.5,0,TAU);c.stroke();c.strokeStyle='#fff';c.lineWidth=4.5;c.stroke();glow(p[0],p[1],r*1.5,'#fff3c8',.28)}
+function ringDraw(){const t=V.t,c=C;let p=null,r=50;if(G.ch&&!G.ch.quiet){const i=G.ch.list[G.ch.foc];p=P2(i);r=i.r||50}else if(G.pl&&!G.pl.byTouch){const P=G.pl;if(P.held){const s=P.slots[P.foc];p=P2(s);r=s.r||46}else{const q=P.toks[P.foc%P.toks.length];if(q){p=[q.x,q.y];r=q.r||44}}}if(!p)return;c.strokeStyle='rgba(30,8,44,.7)';c.lineWidth=9;c.beginPath();c.arc(p[0],p[1],r+6+Math.sin(t*5)*2.5,0,TAU);c.stroke();c.strokeStyle='#fff';c.lineWidth=4.5;c.stroke();glow(p[0],p[1],r*1.5,'#fff3c8',.28)}
 /* ---------- clues ---------- */
 const gotClue=i=>!!(store.get().cl||{})[i];
 async function clue(c){const s=store.get();store.set({cl:Object.assign({},s.cl,{[c.id]:1})});const a=[cam.tx,cam.ty,cam.tz],f=Game.follow,g=G;Game.follow=false;G.look=1;const p=P2(c);camTo(p[0],p[1]+(c.dy||0),c.z||2.3,2.4);AU.fx('name');await Wt(.9);await S('jade',c.say);g.look=0;if(g.free)freeLabel();Game.follow=f;if(!f)camTo(...a)}
@@ -105,6 +105,6 @@ function moveRX(dt){if(J.lock||G.look){J.vx=damp(J.vx,0,9,dt);if(J.ground&&!J.ai
 function followRX(){if(!Game.follow)return;const c=RX.cam?RX.cam():[J.x+(J.f>0?120:-70)+J.vx*.14,lerp(RX.ground(J.x),J.y,.4)-132,1.05];camTo(c[0],c[1],c[2],2.6)}
 function paintRX(){world(C);world(L,1,.5);RX.draw();world(C);world(L,1,.5);tagsDraw();if(!RX.jadeIn)jadeDraw(J,{rim:RX.rim||'#ffe6c0'});glow(J.x,J.y-90,130,RX.lit||'#ffcf9a',J.hide?0:.1);RX.over&&RX.over();world(C);world(L,1,.5);ringDraw();moteDraw();RX.front&&RX.front()}
 /* ---------- the end of the chapter ---------- */
-function endChapter(n=12){const c=chOf(n),s=store.get(),q=s.q||{};let a=0,b=0;for(const k in q)if(chOf(+k)===c)for(const v of q[k])if(v!=null){b++;a+=v}hudShow(false);R.done=true;$('endt').textContent=c?'To be continued':'Going In';$('endi').textContent=c?'She’s three, and she’s a psychologist, and somebody has her by the overalls.':'Every coat turned around to look at her.';const o=clueCount(c);$('found').textContent=`Right on the first try: ${a} of ${b}. Clues found: ${o[0]} of ${o[1]}.`;$('endn').textContent=c?'Next room: The Bridge That Shouldn’t Do That.':'';$('go2').hidden=!!c;$('again').classList.toggle('main',!!c);G.endC=c;$('end').classList.add('on');IN.on=false;if(!c)store.set({ch1:1,room:Math.max(store.get().room||1,13)})}
+function endChapter(n=12){const c=chOf(n),s=store.get(),q=s.q||{};let a=0,b=0;for(const k in q)if(n>100?+k===n:+k<100&&chOf(+k)===c)for(const v of q[k])if(v!=null){b++;a+=v}hudShow(false);R.done=true;const bk=n>100;$('endt').textContent=bk?'The Back Room':c?'To be continued':'Going In';$('endi').textContent=bk?'All twelve names are back where they belong.':c?'She’s three, and she’s a psychologist, and somebody has her by the overalls.':'Every coat turned around to look at her.';const o=clueCount(c);$('found').textContent=`Right on the first try: ${a} of ${b}. Clues found: ${o[0]} of ${o[1]}.`;$('back1').hidden=bk||!!c;$('back1').textContent=s.br1?'The Back Room again':'The Back Room';$('endn').textContent=bk?'You can come back any time. It’s on the brain map.':c?'Next room: The Bridge That Shouldn’t Do That.':'';$('go2').hidden=!!c;$('again').classList.toggle('main',!!c);G.endC=c;$('end').classList.add('on');IN.on=false;if(!c)store.set({ch1:1,room:Math.max(store.get().room||1,13)})}
 function roomClues(n){const s=store.get();if(n===1)return[(s.n19?1:0)+(s.wig?1:0),2];const c=(ROOMS[n]&&ROOMS[n].clues)||[];return[c.filter(q=>(s.cl||{})[q.id]).length,c.length]}
-function clueCount(c){let a=0,b=0;for(let n=CHS[c].a;n<CHS[c].a+12;n++){const q=roomClues(n);a+=q[0];b+=q[1]}return[a,b]}
+function clueCount(c){let a=0,b=0;for(let n=CHS[c].a;n<CHS[c].a+12;n++){const q=roomClues(n);a+=q[0];b+=q[1]}const q=roomClues(101+c);return[a+q[0],b+q[1]]}
