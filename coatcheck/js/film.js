@@ -111,6 +111,8 @@ async function playFilm(){FM.on=true;FM.sc='office';IN.on=false;const A=FM.tok={
   /* her pupil is a cup of tea */
   FM.sc='table';FM.px=FM.py=0;FM.tz=9;FM.tea=1;FM.tr=0;FM.sip=0;FM.hands=0;FM.drip=0;FM.rot=-.5;look.dof=.55;look.vig=.65;AU.mood('home');tween(1.6,k=>FM.tr=k);
   tween(4.6,k=>{FM.tz=lerp(9,1.02,1-Math.pow(1-k,2.4));FM.rot=-.5*(1-k)+.02},k=>ease(k));await wait(3.6);if(!ok())return;
+  await say('jade','There\u2019s a hole in me somewhere around nineteen. I\u2019ve walked around the edge of it for eleven years.');if(!ok())return;
+  await say('jade','And that girl said that sentence, and I thought, \u201cOh. That\u2019s mine.\u201d');if(!ok())return;
   await say('jade','So I go home. I don\u2019t text anybody to say what I\u2019m about to do.');if(!ok())return;
   await say('jade','It\u2019s mushroom tea. Dez made it. It\u2019s illegal, and there\u2019s a board that could take my license for it.');if(!ok())return;
   await tween(.9,k=>FM.hands=k);await tween(1.1,k=>FM.sip=k);FM.tea=.12;await wait(.8);await tween(1,k=>FM.sip=1-k);tween(.8,k=>FM.hands=1-k);if(!ok())return;
