@@ -1,8 +1,8 @@
 /* Shared parts for rooms 2 and up: entering, leaving, choosing, placing, clues, people. */
 'use strict';
 const ROOMS={};let RX=null,G={};
-const CHS=[{name:'Going In',a:1},{name:'Small Jade',a:13}],chOf=n=>n>=300?n-300:n>=200?n-200:n>100?n-101:n>12?1:0,rmNo=n=>n>12?n-12:n,TOP=20;/* rooms 101 and up are Back Rooms, one per chapter */
-const CHEND={0:['There’s more of chapter 2 on the way.',''],17:['She crossed thin air, because Mom looked happy.','Next room: Inside the Drawing.'],20:['She asked anyway, all the way back up to seven.','Next room: The Room Before the Room.']};/* what the end screen says after the newest room */
+const CHS=[{name:'Going In',a:1},{name:'Small Jade',a:13}],chOf=n=>n>=300?n-300:n>=200?n-200:n>100?n-101:n>12?1:0,rmNo=n=>n>12?n-12:n,TOP=22;/* rooms 101 and up are Back Rooms, one per chapter */
+const CHEND={0:['There’s more of chapter 2 on the way.',''],17:['She crossed thin air, because Mom looked happy.','Next room: Inside the Drawing.'],20:['She asked anyway, all the way back up to seven.','Next room: The Room Before the Room.'],22:['Nobody was holding the yarn for her.','Next room: Goed and Foots.']};/* what the end screen says after the newest room */
 const live=p=>{const t=G.tok;return p.then(v=>G.tok===t?v:new Promise(()=>{}))};
 const S=(w,t,o)=>live(say(w,t,o)),Wt=s=>live(wait(s)),TW=(s,f,e)=>live(tween(s,f,e)),U=f=>live(until(f));
 const aside=(w,t,h)=>{say(w,t,{wait:false,hold:h||0})};
